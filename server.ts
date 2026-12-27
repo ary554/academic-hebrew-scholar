@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import { execFile } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,6 +14,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname);
 const SCRIPTS_DIR = path.resolve(REPO_ROOT, '.agents/skills/manuscripts-genizah/scripts');
 const REFS_DIR = path.resolve(REPO_ROOT, '.agents/skills/manuscripts-genizah/references');
+
+// Bit-exact bounded cache for enhance_manuscript.py line_groups/ strips (zero accuracy loss, saves 5-10s on repeat reads)
+interface EnhancedStripCacheEntry {
+  stripFiles: Array<{ name: string; data: string }>;
+  hasCatchword: boolean;
+}
+const ENHANCE_STRIP_CACHE = new Map<string, EnhancedStripCacheEntry>();
+const MAX_STRIP_CACHE_ENTRIES = 16;
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -665,9 +674,9 @@ async function createServer() {
     }
   });
 
-  // 6. Gemini Multimodal Paleographic Pre-Check with Parallel Strip Reading (gemini-helium, free-tier, store: false)
+  // 6. Gemini Multimodal Paleographic Pipeline — Accuracy-First (high thinking + scribe anchor + bit-exact strip cache)
   app.post('/api/manuscript/analyze', async (req, res) => {
-    const { imageBase64, mimeType, traditionHint, inkMode } = req.body ?? {};
+    const { imageBase64, mimeType, traditionHint, inkMode, scribeAnchorBase64, scribeAnchorMimeType } = req.body ?? {};
     if (typeof imageBase64 !== 'string' || !imageBase64.trim()) {
       res.status(400).json({ error: 'חסרה תמונת כתב יד לניתוח.' });
       return;
@@ -685,40 +694,69 @@ async function createServer() {
         ? inkMode
         : 'auto';
     const rawBase64 = imageBase64.replace(/^data:[^;]+;base64,/, '');
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ahs-v36-an-'));
+    const anchorBase64 =
+      typeof scribeAnchorBase64 === 'string' && scribeAnchorBase64.trim()
+        ? scribeAnchorBase64.replace(/^data:[^;]+;base64,/, '')
+        : null;
+    const anchorMime =
+      scribeAnchorMimeType === 'image/png' || scribeAnchorMimeType === 'image/webp' || scribeAnchorMimeType === 'image/jpeg'
+        ? scribeAnchorMimeType
+        : 'image/png';
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ahs-v41-an-'));
 
     try {
       const traditionGuide = await loadTraditionGuide(typeof traditionHint === 'string' ? traditionHint : undefined);
       const guideSuffix = traditionGuide
         ? `\nReference paleography guide (${traditionGuide.name}):\n${traditionGuide.excerpt}`
         : '';
+      const anchorNote = anchorBase64
+        ? '\nA verified visual Scribe Anchor / Confusion-Pairs chart from this SAME scribe is attached first. Compare every ambiguous letter (ב/כ, ד/ר, ה/ח/ת, ו/י/ז/ן, ע/צ, ס/ם) directly against the scribe anchor before deciding.'
+        : '';
 
-      // Try cutting line_groups/ via enhance_manuscript.py for parallel strip reading (3-5x faster & sharper!)
-      const stripFiles: Array<{ name: string; data: string }> = [];
+      // Bit-exact cache lookup for enhanced line_groups/ strips (zero pixel difference)
+      const cacheKey = crypto.createHash('sha256').update(`${safeInkMode}|${rawBase64}`).digest('hex');
+      let stripFiles: Array<{ name: string; data: string }> = [];
       let hasCatchword = false;
-      try {
-        const ext = safeMime === 'image/png' ? '.png' : safeMime === 'image/webp' ? '.webp' : '.jpg';
-        const inputImg = path.join(tmpDir, `folio${ext}`);
-        const prepDir = path.join(tmpDir, 'prep');
-        await fs.writeFile(inputImg, Buffer.from(rawBase64, 'base64'));
-        const enhArgs = ['--input', inputImg, '--out-dir', prepDir, '--deskew', '--lines', '--columns', 'auto', '--ink-mode', safeInkMode];
-        if (safeInkMode === 'bled' || safeInkMode === 'faded') enhArgs.push('--pca');
-        await runPython(path.join(SCRIPTS_DIR, 'enhance_manuscript.py'), enhArgs, 30000);
-        const groupsDir = path.join(prepDir, 'line_groups');
-        const names = (await fs.readdir(groupsDir).catch(() => [])).filter((f) => f.endsWith('.png')).sort().slice(0, 6);
-        for (const f of names) {
-          const buf = await fs.readFile(path.join(groupsDir, f));
-          stripFiles.push({ name: f, data: buf.toString('base64') });
-        }
+      let cacheHit = false;
+
+      const cached = ENHANCE_STRIP_CACHE.get(cacheKey);
+      if (cached) {
+        stripFiles = cached.stripFiles;
+        hasCatchword = cached.hasCatchword;
+        cacheHit = true;
+      } else {
+        // Cut line_groups/ via enhance_manuscript.py for parallel strip reading (sharper & faster with zero accuracy loss)
         try {
-          const cwBuf = await fs.readFile(path.join(prepDir, 'catchword.png'));
-          stripFiles.push({ name: 'catchword.png', data: cwBuf.toString('base64') });
-          hasCatchword = true;
+          const ext = safeMime === 'image/png' ? '.png' : safeMime === 'image/webp' ? '.webp' : '.jpg';
+          const inputImg = path.join(tmpDir, `folio${ext}`);
+          const prepDir = path.join(tmpDir, 'prep');
+          await fs.writeFile(inputImg, Buffer.from(rawBase64, 'base64'));
+          const enhArgs = ['--input', inputImg, '--out-dir', prepDir, '--deskew', '--lines', '--columns', 'auto', '--ink-mode', safeInkMode];
+          if (safeInkMode === 'bled' || safeInkMode === 'faded') enhArgs.push('--pca');
+          await runPython(path.join(SCRIPTS_DIR, 'enhance_manuscript.py'), enhArgs, 30000);
+          const groupsDir = path.join(prepDir, 'line_groups');
+          const names = (await fs.readdir(groupsDir).catch(() => [])).filter((f) => f.endsWith('.png')).sort().slice(0, 6);
+          for (const f of names) {
+            const buf = await fs.readFile(path.join(groupsDir, f));
+            stripFiles.push({ name: f, data: buf.toString('base64') });
+          }
+          try {
+            const cwBuf = await fs.readFile(path.join(prepDir, 'catchword.png'));
+            stripFiles.push({ name: 'catchword.png', data: cwBuf.toString('base64') });
+            hasCatchword = true;
+          } catch {
+            // optional catchword
+          }
+          if (stripFiles.length > 0) {
+            if (ENHANCE_STRIP_CACHE.size >= MAX_STRIP_CACHE_ENTRIES) {
+              const oldestKey = ENHANCE_STRIP_CACHE.keys().next().value;
+              if (oldestKey) ENHANCE_STRIP_CACHE.delete(oldestKey);
+            }
+            ENHANCE_STRIP_CACHE.set(cacheKey, { stripFiles, hasCatchword });
+          }
         } catch {
-          // optional catchword
+          // Graceful fallback to full image if Pillow is unavailable
         }
-      } catch {
-        // Graceful fallback to full image if Pillow is unavailable
       }
 
       const fullPagePrompt = [
@@ -735,7 +773,7 @@ async function createServer() {
         .filter(Boolean)
         .join('\n');
 
-      // When multiple enhanced strips exist, read every strip IN PARALLEL (Promise.all) alongside metadata
+      // When multiple enhanced strips exist, read every strip IN PARALLEL (Promise.all) at HIGH thinking level
       if (stripFiles.length >= 2) {
         const stripSchema = {
           type: 'object',
@@ -803,30 +841,33 @@ async function createServer() {
               text: `זהה מסורת כתב, משלב, מאות, אותיות מבחן, אזורי דף ומודל HTR מומלץ (geniza לערבית-יהודית/מזרחי/קראי/תימני). ${traditionHint ? `רמז: ${String(traditionHint).slice(0, 60)}` : ''}`,
             },
           ],
-          generation_config: { thinking_level: 'low' },
+          generation_config: { thinking_level: 'medium' },
           response_format: { type: 'text', mime_type: 'application/json', schema: metaSchema },
         });
 
-        const stripCalls = stripFiles.map((sf, idx) =>
-          ai.interactions.create({
+        const stripCalls = stripFiles.map((sf, idx) => {
+          const stripInput: Array<{ type: 'image'; mime_type: string; data: string } | { type: 'text'; text: string }> = [];
+          if (anchorBase64) {
+            stripInput.push({ type: 'image', mime_type: anchorMime, data: anchorBase64 });
+          }
+          stripInput.push({ type: 'image', mime_type: 'image/png', data: sf.data });
+          stripInput.push({
+            type: 'text',
+            text:
+              sf.name === 'catchword.png'
+                ? 'זוהי מילת שמירה (שומר דף / Catchword). תעתק אותה בדיוק דיפלומטי תחת zone="Catchword".'
+                : `זוהי רצועת שורות מושבחת #${idx + 1} (${sf.name}). תעתק כל שורה ברצועה מלמעלה למטה בדיוק דיפלומטי בלי לדלג על אף שורה.`,
+          });
+          return ai.interactions.create({
             model: 'gemini-helium',
             store: false,
             system_instruction:
-              `You are an academic Hebrew and Judeo-Arabic paleographer. Transcribe EVERY line in this cropped strip diplomatically; never hallucinate blurred words; mark uncertain words with [?].${guideSuffix}`,
-            input: [
-              { type: 'image', mime_type: 'image/png', data: sf.data },
-              {
-                type: 'text',
-                text:
-                  sf.name === 'catchword.png'
-                    ? 'זוהי מילת שמירה (שומר דף / Catchword). תעתק אותה בדיוק דיפלומטי תחת zone="Catchword".'
-                    : `זוהי רצועת שורות מושבחת #${idx + 1} (${sf.name}). תעתק כל שורה ברצועה מלמעלה למטה בדיוק דיפלומטי בלי לדלג על אף שורה.`,
-              },
-            ],
-            generation_config: { thinking_level: 'medium' },
+              `You are an academic Hebrew and Judeo-Arabic paleographer. Transcribe EVERY line in this cropped strip diplomatically; never hallucinate blurred words; mark uncertain words with [?].${guideSuffix}${anchorNote}`,
+            input: stripInput,
+            generation_config: { thinking_level: 'high' },
             response_format: { type: 'text', mime_type: 'application/json', schema: stripSchema },
-          })
-        );
+          });
+        });
 
         const [metaRes, ...stripResults] = await Promise.all([metaCall, ...stripCalls]);
         const metaParsed = JSON.parse(metaRes.output_text?.trim() || '{}');
@@ -864,29 +905,29 @@ async function createServer() {
             inkMode: safeInkMode,
             traditionGuide: traditionGuide?.name ?? null,
             hasCatchword,
+            cacheHit,
+            scribeAnchorUsed: Boolean(anchorBase64),
+            thinkingLevel: 'high',
           },
         });
         return;
       }
 
+      const fallbackInput: Array<{ type: 'image'; mime_type: string; data: string } | { type: 'text'; text: string }> = [];
+      if (anchorBase64) {
+        fallbackInput.push({ type: 'image', mime_type: anchorMime, data: anchorBase64 });
+      }
+      fallbackInput.push({ type: 'image', mime_type: safeMime, data: rawBase64 });
+      fallbackInput.push({ type: 'text', text: fullPagePrompt });
+
       const interaction = await ai.interactions.create({
         model: 'gemini-helium',
         store: false,
         system_instruction:
-          `You are an academic Hebrew and Judeo-Arabic paleographer. Follow strict diplomatic transcription rules: never hallucinate blurred text from printed editions; mark every doubtful reading with [?]. Respond strictly in Hebrew JSON matching the schema.${guideSuffix}`,
-        input: [
-          {
-            type: 'image',
-            mime_type: safeMime,
-            data: rawBase64,
-          },
-          {
-            type: 'text',
-            text: fullPagePrompt,
-          },
-        ],
+          `You are an academic Hebrew and Judeo-Arabic paleographer. Follow strict diplomatic transcription rules: never hallucinate blurred text from printed editions; mark every doubtful reading with [?]. Respond strictly in Hebrew JSON matching the schema.${guideSuffix}${anchorNote}`,
+        input: fallbackInput,
         generation_config: {
-          thinking_level: 'medium',
+          thinking_level: 'high',
         },
         response_format: {
           type: 'text',
