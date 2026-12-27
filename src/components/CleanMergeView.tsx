@@ -62,17 +62,19 @@ export function CleanMergeView({ files }: Props) {
             עובר אל main (נקי ומאומת ב-CI)
           </div>
           <ul className="space-y-1.5 text-xs font-mono text-[#1C1917]" dir="ltr">
-            <li>.agents/skills/manuscripts-genizah/SKILL.md (v3.5)</li>
+            <li>.agents/skills/manuscripts-genizah/SKILL.md (v3.6)</li>
             <li>.agents/skills/manuscripts-genizah/scripts/enhance_manuscript.py</li>
             <li>.agents/skills/manuscripts-genizah/scripts/edition_witness.py</li>
             <li>.agents/skills/manuscripts-genizah/scripts/fetch_iiif.py</li>
-            <li>.agents/skills/manuscripts-genizah/scripts/run_htr.py</li>
+            <li>.agents/skills/manuscripts-genizah/scripts/run_htr.py + setup_htr_linux.sh</li>
             <li>.agents/skills/manuscripts-genizah/scripts/triage_manuscript.py</li>
             <li>.agents/skills/manuscripts-genizah/scripts/verify_htr_consensus.py</li>
             <li>.agents/skills/manuscripts-genizah/scripts/scribe_anchor.py</li>
             <li>.agents/skills/manuscripts-genizah/scripts/disambiguate_word.py</li>
             <li>.agents/skills/manuscripts-genizah/references/judeo_arabic_lexicon.json</li>
-            <li>ci_workflow_template.yml + tests/test_manuscripts_v3_3.py (15 tests)</li>
+            <li>.agents/skills/manuscripts-genizah/references/visual_charts/**</li>
+            <li>notebooks/hebrew_manuscript_gpu_htr.ipynb (Colab T4 GPU)</li>
+            <li>ci_workflow_template.yml + tests/test_manuscripts_v3_3.py (17 tests)</li>
           </ul>
         </div>
 

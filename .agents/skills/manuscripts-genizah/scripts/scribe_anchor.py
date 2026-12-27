@@ -217,10 +217,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Iterative Visual Scribe Anchor & Confusion-Pair Builder (v3.3).")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_add = sub.add_parser("add", help="Add a 100%-certain line specimen and refresh anchor.")
+    p_add = sub.add_parser("add", help="Add a 100%%-certain line specimen and refresh anchor.")
     p_add.add_argument("--dir", required=True, help="Anchor directory.")
     p_add.add_argument("--image", required=True, help="Path to cropped line PNG.")
-    p_add.add_argument("--text", required=True, help="100%-certain verified transcription (no [?] or [...]).")
+    p_add.add_argument("--text", required=True, help="100%%-certain verified transcription (no [?] or [...]).")
     p_add.add_argument("--folio", required=True)
     p_add.add_argument("--line", type=int, required=True)
     p_add.add_argument("--verified-pass", type=int, default=1)
@@ -228,7 +228,7 @@ def main() -> None:
     p_add.add_argument("--scribe-name", default="")
     p_add.add_argument("--max-lines", type=int, default=6)
 
-    p_gl = sub.add_parser("add-glyph", help="Add a 100%-certain cropped single-letter specimen for confusion-pair comparison.")
+    p_gl = sub.add_parser("add-glyph", help="Add a 100%%-certain cropped single-letter specimen for confusion-pair comparison.")
     p_gl.add_argument("--dir", required=True, help="Anchor directory.")
     p_gl.add_argument("--image", required=True, help="Path to cropped single-letter PNG.")
     p_gl.add_argument("--letter", required=True, help="Single Hebrew letter (e.g. ב, כ, ד, ר).")
@@ -242,7 +242,7 @@ def main() -> None:
     p_bp = sub.add_parser("build-pairs", help="Render confusion_pairs.png and confusion_pairs.md from saved glyph crops.")
     p_bp.add_argument("--dir", required=True)
 
-    p_ref = sub.add_parser("refine", help="Re-select optimal 100%-certain lines maximizing alphabet coverage.")
+    p_ref = sub.add_parser("refine", help="Re-select optimal 100%%-certain lines maximizing alphabet coverage.")
     p_ref.add_argument("--dir", required=True)
     p_ref.add_argument("--max-lines", type=int, default=6)
 

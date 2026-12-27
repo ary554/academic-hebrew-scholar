@@ -336,7 +336,7 @@ class TestManuscriptsV35(unittest.TestCase):
             self.assertTrue((out_dir / "margins" / "margin_right.png").exists())
             self.assertIn("pca=PC1/PC2/PC3", proc.stdout)
 
-            # v3.5 bled-ink paper mode: skips Sauvola, selects best non-binarized channel, preserves catchword
+            # v3.5/v3.6 bled-ink paper mode: skips Sauvola, trims paper-edge shadows, detects catchword
             out_bled = root / "out_bled"
             proc_bled = subprocess.run(
                 [
@@ -350,6 +350,7 @@ class TestManuscriptsV35(unittest.TestCase):
             )
             self.assertTrue((out_bled / "03_best_bled_channel.png").exists())
             self.assertFalse((out_bled / "06_binarized.png").exists(), "bled mode must NOT run Sauvola binarization")
+            self.assertTrue((out_bled / "catchword.png").exists(), "Bottom-left catchword must be detected and saved")
             self.assertIn("LOW-RES", proc_bled.stderr)
 
     def test_09_conservative_triage_and_quad_target_export(self) -> None:
@@ -442,10 +443,8 @@ class TestManuscriptsV35(unittest.TestCase):
         ja = ew.transliterate_arabic_to_judeo_arabic(nemoy_arabic, use_diacritics=False)
         self.assertIn("קאל אלקרקסאני פי כתאב אלאנואר ואלמראקב", ja)
         self.assertIn("עלי וגוב אלנטר ואלקיאס", ja)
-        # Embedded Hebrew words must remain untouched
         self.assertIn("בתורה ומצותיו", ja)
 
-        # Align an abridged/noisy Judeo-Arabic manuscript draft against the Arabic Nemoy edition
         draft = [
             (1, "קאל אלקרקסאני פי בתאב[?] אלאנואר"),
             (2, "פאן אללה תעאלי אמר באלעלם ואלברהאן"),
@@ -486,7 +485,6 @@ class TestManuscriptsV35(unittest.TestCase):
             "https://openn.library.upenn.edu/Data/0023/bl_or_2524/data/master/0001_0001.tif",
         )
 
-        # Pure-stdlib PNG dimension guard (< 2500px triggers LOW-RES warning)
         with tempfile.TemporaryDirectory() as td:
             small_png = Path(td) / "web_1358.png"
             small_png.write_bytes(_make_valid_png_bytes(1358, 16))
@@ -575,6 +573,66 @@ class TestManuscriptsV35(unittest.TestCase):
             )
             self.assertIn("ואלקיאס", proc2.stdout)
             self.assertIn("עד מהדורה מדעית", proc2.stdout)
+
+    def test_16_all_cli_help_flags_and_restored_assets(self) -> None:
+        # Guards permanently against argparse unescaped '%' crashes in --help
+        for script_name in (
+            "fetch_iiif.py",
+            "edition_witness.py",
+            "run_htr.py",
+            "verify_htr_consensus.py",
+            "triage_manuscript.py",
+            "scribe_anchor.py",
+            "disambiguate_word.py",
+        ):
+            subprocess.run(
+                [sys.executable, str(SCRIPTS / script_name), "--help"],
+                capture_output=True,
+                check=True,
+            )
+
+        # Restored setup_htr_linux.sh & references/visual_charts/ & Colab GPU notebook
+        setup_sh = SCRIPTS / "setup_htr_linux.sh"
+        self.assertTrue(setup_sh.exists(), "setup_htr_linux.sh must be restored")
+        subprocess.run(["bash", "-n", str(setup_sh)], check=True)
+
+        vc_png = SKILL_DIR / "references" / "visual_charts" / "provencal_sephardi_cursive_17c.png"
+        self.assertTrue(vc_png.exists(), "references/visual_charts/provencal_sephardi_cursive_17c.png must be restored")
+        self.assertGreater(vc_png.stat().st_size, 10000)
+
+        nb_path = ROOT / "notebooks" / "hebrew_manuscript_gpu_htr.ipynb"
+        self.assertTrue(nb_path.exists(), "Google Colab GPU notebook must exist")
+        nb_json = json.loads(nb_path.read_text(encoding="utf-8"))
+        self.assertEqual(nb_json.get("metadata", {}).get("accelerator"), "GPU")
+        self.assertGreaterEqual(len(nb_json.get("cells", [])), 6)
+
+    def test_17_fetch_iiif_retry_on_connection_reset(self) -> None:
+        from unittest import mock
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+            def read(self) -> bytes:
+                return b"OK-TIFF-DATA"
+
+        calls = {"n": 0}
+
+        def flaky_urlopen(req, timeout=120):
+            calls["n"] += 1
+            if calls["n"] < 3:
+                raise ConnectionResetError("OPenn connection reset by peer")
+            return _FakeResp()
+
+        with mock.patch("urllib.request.urlopen", side_effect=flaky_urlopen), mock.patch("time.sleep"):
+            data = fi._urlopen_with_retry(
+                "https://openn.library.upenn.edu/Data/0023/bl_or_2525/data/master/0001_0001.tif",
+                retries=3,
+                backoff_base=0.01,
+            )
+            self.assertEqual(data, b"OK-TIFF-DATA")
+            self.assertEqual(calls["n"], 3)
 
 
 if __name__ == "__main__":

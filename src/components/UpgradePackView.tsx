@@ -67,10 +67,10 @@ export function UpgradePackView({
             <span>ללא שבירת דגלי CLI קיימים</span>
           </div>
           <h1 className="text-3xl lg:text-4xl font-serif font-medium tracking-tight text-[#1C1917] [text-wrap:balance]">
-            חבילת השדרוג v3.5 — עברית, ערבית-יהודית וכתבי יד קשים במיוחד
+            חבילת השדרוג v3.6 — תיקוני Or 2525, CI ירוק ומחברת Colab GPU
           </h1>
           <p className="text-[15px] text-[#57534E] leading-relaxed">
-            כל 14 הקבצים מאוחסנים כקוד Python אמיתי ומאומת על השרת — כולל כל 7 השדרוגים לערבית-יהודית, כתב מזרחי/קראי ונייר עם דיו מרוחה: תעתוק ויישור מהדורה מדעית מערבית לעברית (<span className="font-mono text-[#1C1917]">edition_witness.py</span>), הורדת רזולוציה מלאה מ-OPenn והתרעת <span className="font-mono text-[#1C1917]">&lt;2500px</span> (<span className="font-mono text-[#1C1917]">fetch_iiif.py</span>), מצב <span className="font-mono text-[#1C1917]">--ink-mode bled</span> בלי Sauvola, הסרת פסי כיתוב ושמירת מילת שמירה (<span className="font-mono text-[#1C1917]">catchword.png</span>), ניתוב אוטומטי ל-<span className="font-mono text-[#1C1917]">geniza</span> ומילון ערבית-יהודית מובנה.
+            כולל את כל תיקוני הבדיקה על <span className="font-mono text-[#1C1917]">BL Or. 2525</span>: תיקון באג ה-<span className="font-mono text-[#1C1917]">%</span> ב-<span className="font-mono text-[#1C1917]">scribe_anchor.py</span> ו-<span className="font-mono text-[#1C1917]">verify_htr_consensus.py</span>, שחזור <span className="font-mono text-[#1C1917]">setup_htr_linux.sh</span> ותיקיית <span className="font-mono text-[#1C1917]">visual_charts/</span>, סינון שולי דף ריקים מדיו, תיקון גלאי מילת השמירה (<span className="font-mono text-[#1C1917]">catchword.png</span>) ב-4584×6076, ניסיונות חוזרים בהורדת OPenn ומחברת <span className="font-mono text-[#1C1917]">Google Colab T4 GPU</span> חינמית לאימון סופר מהיר.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export function UpgradePackView({
             className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-[#1E3A8A] text-white hover:bg-[#1E3A8A]/90 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" />
-            הורד חבילת v3.5 (ZIP)
+            הורד חבילת v3.6 (ZIP)
           </button>
         </div>
       </section>
@@ -103,7 +103,7 @@ export function UpgradePackView({
             <div className="flex items-center gap-2.5">
               <Terminal className="w-4 h-4 text-[#1E3A8A]" />
               <h2 className="text-lg font-serif font-medium text-[#1C1917]">
-                תוצאות הרצת CI חיה על קובצי v3.5 (15 בדיקות)
+                תוצאות הרצת CI חיה על קובצי v3.6 (17 בדיקות)
               </h2>
             </div>
             <div className="text-xs text-[#57534E] font-mono tabular-nums flex items-center gap-2">
@@ -143,7 +143,7 @@ export function UpgradePackView({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-4 space-y-1 border border-[#E2DBD0] bg-[#F3EFE8]/60">
           <div className="px-4 py-3 border-b border-[#E2DBD0] flex items-center justify-between text-xs text-[#57534E]">
-            <span className="font-medium text-[#1C1917]">קובצי השדרוג v3.5 ({files.length})</span>
+            <span className="font-medium text-[#1C1917]">קובצי השדרוג v3.6 ({files.length} + לוח PNG)</span>
             <span className="font-mono tabular-nums">
               {files.reduce((acc, f) => acc + f.lineCount, 0)} שורות
             </span>

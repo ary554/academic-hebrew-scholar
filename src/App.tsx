@@ -13,7 +13,7 @@ import type { CiRunResult, V33FileItem } from './types';
 type TabId = 'upgrade' | 'consensus' | 'manuscript' | 'merge';
 
 const NAV_TABS: Array<{ id: TabId; label: string }> = [
-  { id: 'upgrade', label: 'חבילת v3.5 ו-CI' },
+  { id: 'upgrade', label: 'חבילת v3.6, Colab ו-CI' },
   { id: 'consensus', label: 'הצלבה, עמימות ומהדורה' },
   { id: 'manuscript', label: 'בדיקת כתב יד ו-IIIF' },
   { id: 'merge', label: 'מיזוג נקי ל-main' },
@@ -66,11 +66,24 @@ export default function App() {
     for (const f of files) {
       zip.file(f.relPath, f.content);
     }
+    try {
+      const binRes = await fetch('/api/v33/binary-assets');
+      if (binRes.ok) {
+        const binData = await binRes.json();
+        if (Array.isArray(binData.assets)) {
+          for (const asset of binData.assets) {
+            zip.file(asset.relPath, asset.base64, { base64: true });
+          }
+        }
+      }
+    } catch {
+      // keep text bundle even if binary endpoint is unavailable
+    }
     const blob = await zip.generateAsync({ type: 'blob' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'academic-hebrew-scholar-manuscripts-v3.5.zip';
+    a.download = 'academic-hebrew-scholar-manuscripts-v3.6.zip';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -122,7 +135,7 @@ export default function App() {
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#1E3A8A] text-white hover:bg-[#1E3A8A]/90 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
-              הורדת חבילת v3.5
+              הורדת חבילת v3.6
             </button>
           </div>
 
@@ -178,7 +191,7 @@ export default function App() {
 
         <footer className="border-t border-[#E2DBD0] py-5 mt-12">
           <div className="max-w-[1360px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#57534E]">
-            <span>Academic Hebrew Scholar · חבילת שדרוג manuscripts-genizah v3.5</span>
+            <span>Academic Hebrew Scholar · חבילת שדרוג manuscripts-genizah v3.6 + מחברת Colab GPU</span>
             <span>מודל חינמי gemini-helium · עברית וערבית-יהודית · מקור אמת יחיד ב-Python</span>
           </div>
         </footer>

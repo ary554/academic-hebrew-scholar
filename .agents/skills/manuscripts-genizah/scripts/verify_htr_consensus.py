@@ -435,7 +435,7 @@ def main() -> None:
     p_cmp.add_argument("--format", choices=["md", "json"], default="md")
     p_cmp.add_argument("--output", default="", help="Optional output file path.")
 
-    p_gt = sub.add_parser("export-ketos-gt", help="Export 100%-verified lines + line PNGs as ketos ground-truth pairs.")
+    p_gt = sub.add_parser("export-ketos-gt", help="Export 100%%-verified lines + line PNGs as ketos ground-truth pairs.")
     p_gt.add_argument("--vision", required=True, help="Path to verified diplomatic transcription (.md/.txt).")
     p_gt.add_argument("--lines-dir", required=True, help="Directory with cropped line_XX.png images.")
     p_gt.add_argument("--out-dir", required=True, help="Destination directory for ketos .png + .gt.txt pairs.")

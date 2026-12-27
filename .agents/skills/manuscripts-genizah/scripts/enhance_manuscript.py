@@ -493,6 +493,18 @@ def detect_text_block_bounds(img: Image.Image) -> Tuple[int, int, int, int]:
     if (sx1 - sx0) < sw * 0.55 or (sy1 - sy0) < sh * 0.55:
         return (0, 0, w, h)
 
+    # Inset slightly past any trimmed dark border to strip the ragged paper-edge shadow
+    inset_y = max(4, int(round(sh * 0.012)))
+    inset_x = max(4, int(round(sw * 0.010)))
+    if sy0 > 0:
+        sy0 = min(sy1 - 20, sy0 + inset_y)
+    if sy1 < sh:
+        sy1 = max(sy0 + 20, sy1 - inset_y)
+    if sx0 > 0:
+        sx0 = min(sx1 - 20, sx0 + inset_x)
+    if sx1 < sw:
+        sx1 = max(sx0 + 20, sx1 - inset_x)
+
     inv = 1.0 / scale
     return (
         max(0, int(round(sx0 * inv))),
@@ -508,29 +520,40 @@ def detect_catchword_box(
     avg_line_h: float,
 ) -> Optional[Tuple[int, int, int, int]]:
     """
-    Scans below the last main text line for an isolated Hebrew catchword (`שומר דף`,
-    typically bottom-left in RTL manuscripts). Uses localized horizontal-window peak
-    darkness so a short 2-4 letter word like `עלי` is NOT averaged out by empty margin!
+    Scans below the last main text line for an isolated Hebrew/Judeo-Arabic catchword
+    (`שומר דף`, e.g. `עלי`, typically bottom-left in RTL manuscripts).
+    Downscales wide 4500px+ scans to a normalized working strip and uses a tight
+    word-width sliding window + stroke-transition check so short 2-4 letter words
+    are reliably detected at both web (~1358px) and master (~4584px) resolutions
+    without triggering on paper-edge shadows.
     """
     w, h = gray_col.size
-    y_start = min(h, last_line_bottom + max(4, int(avg_line_h * 0.15)))
-    y_end = min(h, last_line_bottom + int(avg_line_h * 3.2))
-    if y_end - y_start < 12 or w < 60:
+    y_start = min(h, last_line_bottom + max(3, int(avg_line_h * 0.12)))
+    # Leave 1.8% buffer from bottom edge so residual paper-edge shadows don't pollute search
+    y_limit = max(y_start, h - max(6, int(h * 0.018)))
+    y_end = min(y_limit, last_line_bottom + int(avg_line_h * 4.5))
+    if y_end - y_start < 10 or w < 60:
         return None
 
-    # Focus on left 55% of column (where Hebrew catchwords sit) with local 18%-width window
-    sub = gray_col.crop((0, y_start, int(w * 0.58), y_end))
-    sw, sh = sub.size
+    # Normalize working resolution so thresholds are resolution-invariant (1358px vs 4584px)
+    search_x_end = int(w * 0.65)
+    raw_sub = gray_col.crop((0, y_start, search_x_end, y_end))
+    rw, rh = raw_sub.size
+    scale = min(1.0, 520.0 / max(1, rw))
+    sw = max(32, int(round(rw * scale)))
+    sh = max(10, int(round(rh * scale)))
+    sub = raw_sub.resize((sw, sh), Image.Resampling.BILINEAR) if scale < 1.0 else raw_sub
+    scaled_line_h = max(8.0, avg_line_h * scale)
     data = sub.tobytes()
-    win = max(16, int(sw * 0.25))
-    # Estimate parchment background brightness from top/sides of sub-strip
-    bg_samples = sorted(data[:: max(1, len(data) // 400)])
-    bg_med = bg_samples[int(len(bg_samples) * 0.75)] if bg_samples else 230
 
-    row_peaks: List[Tuple[float, int]] = []
+    # Tight word-sized window (~10-12% of left-side strip, fits short 2-3 letter words like עלי)
+    win = max(12, min(48, int(sw * 0.11)))
+    bg_samples = sorted(data[:: max(1, len(data) // 500)])
+    bg_med = bg_samples[int(len(bg_samples) * 0.72)] if bg_samples else 225
+
+    row_peaks: List[Tuple[float, int, int]] = []
     for y in range(sh):
         off = y * sw
-        # Sliding window ink darkness (above background)
         cur = sum(max(0, bg_med - data[off + x]) for x in range(min(win, sw)))
         best_w = cur
         best_x = 0
@@ -539,37 +562,81 @@ def detect_catchword_box(
             if cur > best_w:
                 best_w = cur
                 best_x = x
-        row_peaks.append((best_w / max(1, win), best_x))
+        # Count real stroke transitions inside the peak window (ink letters fluctuate; shadows don't)
+        w_end = min(sw - 1, best_x + win)
+        win_trans = sum(1 for x in range(best_x, w_end) if abs(data[off + x] - data[off + x + 1]) > 14)
+        row_peaks.append((best_w / max(1, win), best_x, win_trans))
 
-    # Reject rows that are uniform dark borders (almost whole width dark)
-    active_rows = []
-    for y, (peak_dark, bx) in enumerate(row_peaks):
+    # Group contiguous active rows into vertical ink bands and pick the strongest compact cluster
+    active_flags: List[bool] = []
+    for y, (peak_dark, _bx, win_trans) in enumerate(row_peaks):
         row = data[y * sw : (y + 1) * sw]
-        dark_frac = sum(1 for v in row if v < bg_med - 28) / max(1, sw)
-        if peak_dark > 16.0 and dark_frac < 0.65:
-            active_rows.append((y, bx))
+        dark_frac = sum(1 for v in row if v < bg_med - 24) / max(1, sw)
+        is_hit = (peak_dark > 11.5) and (win_trans >= 2) and (dark_frac < 0.55)
+        active_flags.append(is_hit)
 
-    if len(active_rows) < 6:
+    # Bridge tiny 1-2px gaps inside letters
+    for y in range(1, sh - 1):
+        if not active_flags[y] and active_flags[y - 1] and active_flags[y + 1]:
+            active_flags[y] = True
+
+    clusters: List[Tuple[int, int]] = []
+    in_c = False
+    c0 = 0
+    for y, flag in enumerate(active_flags):
+        if flag and not in_c:
+            in_c = True
+            c0 = y
+        elif not flag and in_c:
+            in_c = False
+            if y - c0 >= max(4, int(scaled_line_h * 0.28)):
+                clusters.append((c0, y - 1))
+    if in_c and sh - c0 >= max(4, int(scaled_line_h * 0.28)):
+        clusters.append((c0, sh - 1))
+
+    if not clusters:
         return None
 
-    ry0 = active_rows[0][0]
-    ry1 = active_rows[-1][0]
-    if ry1 - ry0 > int(avg_line_h * 2.2):
+    # Pick best compact cluster (height <= 2.4 * scaled_line_h) with highest ink-contrast score
+    best_cluster: Optional[Tuple[int, int, int, int]] = None
+    best_score = -1.0
+    for ry0, ry1 in clusters:
+        ch = ry1 - ry0 + 1
+        if ch > int(scaled_line_h * 2.5):
+            continue
+        # Find tight horizontal extent of dark ink pixels in this vertical band
+        ink_xs: List[int] = []
+        peak_sum = 0.0
+        for y in range(ry0, ry1 + 1):
+            peak_sum += row_peaks[y][0]
+            off = y * sw
+            # Ignore outermost 3% left edge in case of binding shadow
+            x_min_scan = max(2, int(sw * 0.03))
+            for x in range(x_min_scan, sw):
+                if bg_med - data[off + x] > 20:
+                    ink_xs.append(x)
+        if len(ink_xs) < 10:
+            continue
+        ix0, ix1 = min(ink_xs), max(ink_xs)
+        cw = ix1 - ix0 + 1
+        # A catchword is typically 1-2 short words (<= 70% of left-side search width)
+        if cw > int(sw * 0.78):
+            continue
+        score = peak_sum / max(1, ch)
+        if score > best_score:
+            best_score = score
+            best_cluster = (ix0, ry0, ix1, ry1)
+
+    if best_cluster is None:
         return None
-    # Locate tight horizontal bounds of the ink cluster inside active_rows
-    ink_xs: List[int] = []
-    for y in range(ry0, ry1 + 1):
-        off = y * sw
-        for x in range(sw):
-            if bg_med - data[off + x] > 26:
-                ink_xs.append(x)
-    if len(ink_xs) < 15:
-        return None
-    pad = max(10, int(avg_line_h * 0.35))
-    cx0 = max(0, min(ink_xs) - pad)
-    cx1 = min(w, max(ink_xs) + pad)
-    cy0 = max(0, y_start + ry0 - pad)
-    cy1 = min(h, y_start + ry1 + pad)
+
+    ix0, ry0, ix1, ry1 = best_cluster
+    inv = 1.0 / scale
+    pad = max(12, int(avg_line_h * 0.42))
+    cx0 = max(0, int(round(ix0 * inv)) - pad)
+    cx1 = min(w, int(round(ix1 * inv)) + pad)
+    cy0 = max(0, y_start + int(round(ry0 * inv)) - pad)
+    cy1 = min(h, y_start + int(round(ry1 * inv)) + pad)
     return (cx0, cy0, cx1, cy1)
 
 
@@ -950,13 +1017,50 @@ def segment_lines(
     if not bands:
         return [(0, h)]
 
-    # Filter out residual ultra-dark solid strips (e.g. thick black header bars)
-    clean_bands: List[Tuple[int, int]] = []
+    # Filter out residual ultra-dark solid strips AND ink-empty page-edge shadow bands (v3.6)
+    # Real lines of handwriting have dense horizontal ink-to-paper stroke transitions;
+    # top/bottom paper edges and binding shadows have smooth luminance with very few transitions!
+    x_in0 = int(work_w * 0.06)
+    x_in1 = max(x_in0 + 8, int(work_w * 0.94))
+    band_stats: List[Tuple[int, int, float, float, float]] = []
     for y0, y1 in bands:
-        mid_y = (y0 + y1) // 2
-        row = w_bytes[mid_y * work_w : (mid_y + 1) * work_w]
-        dark_frac = sum(1 for v in row if v < 75) / max(1, work_w)
-        if dark_frac > 0.70:
+        bh = max(1, y1 - y0)
+        s0 = y0 + bh // 4
+        s1 = max(s0 + 1, y1 - bh // 4)
+        trans_vals: List[int] = []
+        dark_fracs: List[float] = []
+        contrast_vals: List[int] = []
+        for y in range(s0, min(h, s1)):
+            row = w_bytes[y * work_w + x_in0 : y * work_w + x_in1]
+            rlen = max(1, len(row))
+            dark_fracs.append(sum(1 for v in row if v < 75) / rlen)
+            trans_vals.append(sum(1 for x in range(rlen - 1) if abs(row[x] - row[x + 1]) > 18))
+            if rlen >= 8:
+                sr = sorted(row)
+                contrast_vals.append(sr[int(rlen * 0.92)] - sr[int(rlen * 0.08)])
+        mean_trans = sum(trans_vals) / max(1, len(trans_vals))
+        mean_dark = sum(dark_fracs) / max(1, len(dark_fracs))
+        mean_contrast = sum(contrast_vals) / max(1, len(contrast_vals)) if contrast_vals else 0.0
+        band_stats.append((y0, y1, mean_trans, mean_dark, mean_contrast))
+
+    interior_trans = sorted(
+        st[2] for st in band_stats if st[0] >= h * 0.06 and st[1] <= h * 0.94 and st[3] <= 0.65
+    )
+    all_trans = sorted(st[2] for st in band_stats if st[3] <= 0.65)
+    ref_list = interior_trans if len(interior_trans) >= 3 else all_trans
+    median_trans = ref_list[len(ref_list) // 2] if ref_list else 0.0
+
+    clean_bands: List[Tuple[int, int]] = []
+    for y0, y1, mean_trans, mean_dark, mean_contrast in band_stats:
+        # 1. Reject solid black header/border bars
+        if mean_dark > 0.68:
+            continue
+        # 2. Reject top/bottom paper-edge shadow bands lacking real handwriting stroke density
+        near_top_or_bot = (y0 <= max(8, int(h * 0.055))) or (y1 >= h - max(8, int(h * 0.055)))
+        if near_top_or_bot and median_trans >= 10.0 and mean_trans < max(7.0, median_trans * 0.42):
+            continue
+        # 3. Reject any ink-empty smooth margin shadow band anywhere on the page
+        if median_trans >= 12.0 and mean_trans < max(5.0, median_trans * 0.22) and mean_contrast < 55.0:
             continue
         clean_bands.append((y0, y1))
     if not clean_bands:

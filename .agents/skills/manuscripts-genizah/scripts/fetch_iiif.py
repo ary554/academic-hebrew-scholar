@@ -23,10 +23,13 @@ Usage:
 """
 
 import argparse
+import http.client
 import json
 import re
 import struct
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -299,15 +302,45 @@ def parse_page_range(spec: str, total: int) -> List[int]:
     return sorted(set(pages))
 
 
-def _fetch_text(url: str, timeout: int = 30) -> str:
+def _urlopen_with_retry(
+    url: str,
+    timeout: int = 120,
+    retries: int = 3,
+    backoff_base: float = 1.5,
+) -> bytes:
+    """Fetches a safe HTTPS URL with automatic retries & exponential backoff (handles OPenn resets)."""
     if not is_safe_https_url(url):
         raise ValueError(f"Blocked non-HTTPS or private URL: {url}")
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    last_err: Optional[Exception] = None
+    attempts = max(1, retries + 1)
+    for attempt in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Connection": "close"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            last_err = e
+            # Retry only on transient rate-limit / server errors (429, 5xx)
+            if e.code not in (429, 500, 502, 503, 504) or attempt == attempts:
+                raise
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, OSError) as e:
+            last_err = e
+            if attempt == attempts:
+                raise
+        delay = backoff_base * (2 ** (attempt - 1))
+        print(
+            f"NOTICE [RETRY {attempt}/{retries}]: transient network error fetching {url} ({last_err}); retrying in {delay:.1f}s...",
+            file=sys.stderr,
+        )
+        time.sleep(delay)
+    raise RuntimeError(f"Failed to fetch {url}: {last_err}")
 
 
-def inspect_source(url: str, width: str = "full", prefer_master: bool = True) -> Dict[str, Any]:
+def _fetch_text(url: str, timeout: int = 30, retries: int = 3) -> str:
+    return _urlopen_with_retry(url, timeout=timeout, retries=retries).decode("utf-8", errors="replace")
+
+
+def inspect_source(url: str, width: str = "full", prefer_master: bool = True, retries: int = 3) -> Dict[str, Any]:
     upgraded_url, was_web = upgrade_openn_web_url_to_master(url)
     if was_web:
         print(
@@ -323,37 +356,38 @@ def inspect_source(url: str, width: str = "full", prefer_master: bool = True) ->
 
     if is_openn_url(url):
         if url.lower().endswith(".xml"):
-            return parse_openn_tei_xml(_fetch_text(url), url, prefer_master=prefer_master)
+            return parse_openn_tei_xml(_fetch_text(url, retries=retries), url, prefer_master=prefer_master)
         # OPenn manuscript directory page -> locate *_TEI.xml automatically
-        html = _fetch_text(url)
+        html = _fetch_text(url, retries=retries)
         m = re.search(r'href="([^"]*_TEI\.xml)"', html, re.IGNORECASE)
         if m:
             tei_url = urllib.parse.urljoin(url if url.endswith("/") else url + "/", m.group(1))
-            return parse_openn_tei_xml(_fetch_text(tei_url), tei_url, prefer_master=prefer_master)
+            return parse_openn_tei_xml(_fetch_text(tei_url, retries=retries), tei_url, prefer_master=prefer_master)
         # Fallback: direct data/ subpage
         data_url = urllib.parse.urljoin(url if url.endswith("/") else url + "/", "data/")
-        html2 = _fetch_text(data_url)
+        html2 = _fetch_text(data_url, retries=retries)
         m2 = re.search(r'href="([^"]*_TEI\.xml)"', html2, re.IGNORECASE)
         if m2:
             tei_url = urllib.parse.urljoin(data_url, m2.group(1))
-            return parse_openn_tei_xml(_fetch_text(tei_url), tei_url, prefer_master=prefer_master)
+            return parse_openn_tei_xml(_fetch_text(tei_url, retries=retries), tei_url, prefer_master=prefer_master)
         raise RuntimeError(f"Could not locate OPenn *_TEI.xml manifest under {url}")
 
-    manifest = json.loads(_fetch_text(url))
+    manifest = json.loads(_fetch_text(url, retries=retries))
     return parse_iiif_manifest(manifest, width=width)
 
 
-def _download_one(item: Tuple[Dict[str, Any], Path]) -> str:
-    cv, out_dir = item
+def _download_one(item: Tuple[Dict[str, Any], Path, int]) -> str:
+    cv, out_dir, retries = item
     url = cv["image_url"]
     if not is_safe_https_url(url):
         raise ValueError(f"Blocked unsafe image URL: {url}")
     ext = ".tif" if url.lower().endswith((".tif", ".tiff")) else ".jpg"
     safe_lbl = re.sub(r"[^0-9A-Za-z_\-]+", "_", cv["label"]).strip("_") or f"p{cv['index']:03d}"
     dest = out_dir / f"{cv['index']:03d}_{safe_lbl}{ext}"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        dest.write_bytes(resp.read())
+    tmp_part = out_dir / f".{dest.name}.part"
+    raw = _urlopen_with_retry(url, timeout=120, retries=retries)
+    tmp_part.write_bytes(raw)
+    tmp_part.replace(dest)
     w, h = inspect_image_dimensions(dest)
     warn = check_resolution_warning(dest)
     if warn:
@@ -363,7 +397,7 @@ def _download_one(item: Tuple[Dict[str, Any], Path]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Full-Resolution IIIF v2/v3 & OPenn (BL/Penn/Genizah) Manuscript Fetcher (v3.5)."
+        description="Full-Resolution IIIF v2/v3 & OPenn (BL/Penn/Genizah) Manuscript Fetcher (v3.6)."
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -371,14 +405,16 @@ def main() -> None:
     p_ins.add_argument("--manifest", "--url", dest="manifest", required=True, help="HTTPS IIIF manifest URL or OPenn manuscript/TEI URL.")
     p_ins.add_argument("--width", default="full", help="IIIF width ('full' default for max accuracy, or integer px).")
     p_ins.add_argument("--web-preview", action="store_true", help="For OPenn, inspect web/ preview instead of master/ (NOT recommended).")
+    p_ins.add_argument("--retries", type=int, default=3, help="Retry attempts on transient connection resets (default 3).")
 
-    p_dl = sub.add_parser("download", help="Download full-resolution manuscript folios in parallel from IIIF or OPenn.")
+    p_dl = sub.add_parser("download", help="Download full-resolution manuscript folios with automatic retries from IIIF or OPenn.")
     p_dl.add_argument("--manifest", "--url", dest="manifest", required=True, help="HTTPS IIIF manifest URL or OPenn manuscript/TEI URL.")
     p_dl.add_argument("--out-dir", required=True, help="Output directory for downloaded folios.")
     p_dl.add_argument("--pages", default="1-5", help="Page range (e.g. '1-5', '1,3,12-15', or 'all').")
     p_dl.add_argument("--width", default="full", help="IIIF target width (default 'full' — never downscale unless requested).")
     p_dl.add_argument("--web-preview", action="store_true", help="For OPenn, download web/ instead of full-res master/ (NOT recommended).")
-    p_dl.add_argument("--jobs", type=int, default=4, help="Parallel download threads (default 4).")
+    p_dl.add_argument("--jobs", type=int, default=0, help="Parallel download threads (default: 1 for OPenn large master TIFFs, 3 for IIIF).")
+    p_dl.add_argument("--retries", type=int, default=3, help="Retry attempts with exponential backoff on connection reset (default 3).")
 
     p_chk = sub.add_parser("check-res", help="Check a local manuscript image against the 2500px minimum resolution guard.")
     p_chk.add_argument("--image", required=True, help="Path to local JPG/PNG/TIFF manuscript image.")
@@ -393,7 +429,7 @@ def main() -> None:
             print(warn, file=sys.stderr)
         return
 
-    info = inspect_source(args.manifest, width=args.width, prefer_master=not args.web_preview)
+    info = inspect_source(args.manifest, width=args.width, prefer_master=not args.web_preview, retries=args.retries)
     if args.cmd == "inspect":
         sys.stdout.buffer.write((json.dumps(info, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
         return
@@ -401,13 +437,21 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     selected_idx = set(parse_page_range(args.pages, info["total_pages"]))
-    targets = [(cv, out_dir) for cv in info["canvases"] if cv["index"] in selected_idx]
+    targets = [(cv, out_dir, args.retries) for cv in info["canvases"] if cv["index"] in selected_idx]
     if not targets:
         print("ERROR: No matching pages found for the requested --pages range.", file=sys.stderr)
         sys.exit(1)
-    with ThreadPoolExecutor(max_workers=max(1, min(8, args.jobs))) as ex:
-        for msg in ex.map(_download_one, targets):
-            print(msg)
+
+    # OPenn drops aggressive parallel connections on large 40-80MB master TIFFs -> default to 1 worker for OPenn, 3 for IIIF
+    default_jobs = 1 if is_openn_url(args.manifest) else 3
+    workers = max(1, min(6, args.jobs if args.jobs > 0 else default_jobs))
+    if workers == 1:
+        for item in targets:
+            print(_download_one(item))
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            for msg in ex.map(_download_one, targets):
+                print(msg)
 
 
 if __name__ == "__main__":
