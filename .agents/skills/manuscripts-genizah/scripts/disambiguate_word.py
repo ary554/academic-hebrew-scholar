@@ -12,16 +12,20 @@ and ranks candidates against:
   3. An optional scientific edition file (--edition-file, Arabic or Hebrew script — Arabic
      editions such as Nemoy's Kitab al-Anwar are auto-transliterated via edition_witness.py),
   4. The bundled rabbinic/paleographic abbreviations dictionary (references/abbreviations.json),
-  5. Optional Sefaria (Hebrew/Aramaic) or local Otzaria verification.
+  5. Optional MiDRASH-ERC/JABERT contextual language model (--use-jabert --context-line, CC-BY-4.0,
+     LT4HALA 2026) for scoring Judeo-Arabic candidates in full sentence context (with automatic
+     graceful fallback to the 272-entry lexicon when transformers/internet are unavailable),
+  6. Optional Sefaria (Hebrew/Aramaic) or local Otzaria verification.
 
 IMPORTANT SCHOLARLY RULE: Candidates returned by this tool are ONLY hypotheses to be
 visually verified stroke-by-stroke against the manuscript image — never accepted from memory.
 
-Pure Python 3 stdlib.
+Pure Python 3 stdlib (transformers + torch optional for --use-jabert).
 
 Usage:
     python disambiguate_word.py --pattern "ו[בכ]ת[דר]" --context-dir drafts/
     python disambiguate_word.py --word "ואלבתאב" --tradition oriental-karaite --language judeo-arabic
+    python disambiguate_word.py --word "ואלבתאב" --tradition oriental-karaite --language judeo-arabic --use-jabert --context-line "קאל אלקרקסאני פי ואלבתאב אלאול"
     python disambiguate_word.py --word "אלקיאץ" --tradition oriental-karaite --language judeo-arabic --edition-file nemoy_excerpt.txt
 """
 
@@ -40,6 +44,7 @@ from typing import Dict, List, Optional, Set, Tuple
 REFS_DIR = Path(__file__).resolve().parent.parent / "references"
 DICT_PATH = REFS_DIR / "abbreviations.json"
 JA_LEXICON_PATH = REFS_DIR / "judeo_arabic_lexicon.json"
+JABERT_MODEL_ID = "MiDRASH-ERC/JABERT"
 
 # Tradition-specific paleographic letter-confusion sets (graphically similar letters in that hand)
 CONFUSION_GROUPS: Dict[str, List[str]] = {
@@ -323,6 +328,82 @@ def lookup_otzaria_book(words: List[str], book_filter: str) -> Dict[str, int]:
             sys.path.remove(str(mcp_dir))
 
 
+def score_candidates_with_jabert(
+    context_line: str,
+    candidates: List[str],
+    target_word: str = "",
+    model_id: str = JABERT_MODEL_ID,
+    max_candidates: int = 25,
+) -> Tuple[Dict[str, float], Optional[str]]:
+    """
+    Scores paleographic candidate readings inside a full Judeo-Arabic sentence context
+    using MiDRASH-ERC/JABERT (CC-BY-4.0 Masked Language Model, LT4HALA 2026) via
+    Salazar-style subword pseudo-log-likelihood (PLL).
+    Gracefully falls back with an explanatory notice (returning empty dict) if
+    `transformers`/`torch` are not installed or Hugging Face cannot be reached.
+    """
+    if not candidates:
+        return {}, None
+    try:
+        import torch  # type: ignore
+        from transformers import AutoModelForMaskedLM, AutoTokenizer  # type: ignore
+    except ImportError:
+        return (
+            {},
+            f"JABERT (`{model_id}`) לא מותקן בסביבה זו (`pip install transformers torch`) — חוזר אוטומטית למילון הערבית-היהודית המובנה (272 ערכים).",
+        )
+
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(model_id)
+        model = AutoModelForMaskedLM.from_pretrained(model_id)
+        model.eval()
+        mask_id = tokenizer.mask_token_id
+        if mask_id is None:
+            return {}, f"JABERT (`{model_id}`) missing mask_token_id — falling back to lexicon."
+
+        line = (context_line or "").strip()
+        placeholder = "__CAND_SLOT__"
+        if "[MASK]" in line:
+            template = line.replace("[MASK]", placeholder, 1)
+        elif target_word and target_word in line:
+            template = line.replace(target_word, placeholder, 1)
+        elif line:
+            template = f"{line} {placeholder}"
+        else:
+            template = placeholder
+
+        prefix_txt, suffix_txt = template.split(placeholder, 1)
+        pref_ids = tokenizer.encode(prefix_txt, add_special_tokens=False) if prefix_txt.strip() else []
+        suff_ids = tokenizer.encode(suffix_txt, add_special_tokens=False) if suffix_txt.strip() else []
+        cls_ids = [tokenizer.cls_token_id] if tokenizer.cls_token_id is not None else []
+        sep_ids = [tokenizer.sep_token_id] if tokenizer.sep_token_id is not None else []
+
+        scores: Dict[str, float] = {}
+        with torch.no_grad():
+            for cand in candidates[:max_candidates]:
+                cand_ids = tokenizer.encode(cand, add_special_tokens=False)
+                if not cand_ids:
+                    continue
+                full_ids = cls_ids + pref_ids + cand_ids + suff_ids + sep_ids
+                start_idx = len(cls_ids) + len(pref_ids)
+                log_prob_sum = 0.0
+                for offset, tok_id in enumerate(cand_ids):
+                    masked = list(full_ids)
+                    masked[start_idx + offset] = mask_id
+                    inp = torch.tensor([masked], dtype=torch.long)
+                    logits = model(inp).logits[0, start_idx + offset]
+                    log_probs = torch.log_softmax(logits, dim=-1)
+                    log_prob_sum += float(log_probs[tok_id].item())
+                # Mean log-probability per subword token (length-normalized PLL)
+                scores[cand] = round(log_prob_sum / len(cand_ids), 4)
+        return scores, None
+    except Exception as exc:
+        return (
+            {},
+            f"JABERT (`{model_id}`) לא זמין כעת ({exc.__class__.__name__}) — חוזר אוטומטית למילון הערבית-היהודית המובנה.",
+        )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Paleographic confusion disambiguator for hard Hebrew & Judeo-Arabic scripts (v3.5).")
     g = ap.add_mutually_exclusive_group(required=True)
@@ -341,6 +422,17 @@ def main() -> None:
     ap.add_argument("--edition-file", action="append", default=[], help="Scientific edition file (Arabic or Hebrew script) used as comparative witness vocabulary.")
     ap.add_argument("--use-sefaria", action="store_true", help="Verify candidates against Sefaria lexicon (Hebrew/Aramaic only).")
     ap.add_argument("--otzaria-book", default="", help="Optional local Otzaria book title filter to verify candidates in rabbinic corpus.")
+    ap.add_argument(
+        "--use-jabert",
+        action="store_true",
+        help="Rerank Judeo-Arabic candidates in full sentence context using MiDRASH-ERC/JABERT (CC-BY-4.0); falls back cleanly to bundled lexicon if unavailable.",
+    )
+    ap.add_argument(
+        "--context-line",
+        default="",
+        help="Full Judeo-Arabic/Hebrew line containing the uncertain word (or '[MASK]') for JABERT contextual scoring.",
+    )
+    ap.add_argument("--jabert-model", default=JABERT_MODEL_ID, help="Hugging Face model ID or local path for JABERT (default: MiDRASH-ERC/JABERT).")
     ap.add_argument("--top", type=int, default=15, help="Max ranked candidates to show.")
     args = ap.parse_args()
 
@@ -374,6 +466,21 @@ def main() -> None:
         probe = [c for c, _ in cands[:25]]
         otz_hits = lookup_otzaria_book(probe, args.otzaria_book)
 
+    # Optional MiDRASH-ERC/JABERT contextual MLM reranking (graceful fallback to lexicon if offline)
+    jabert_scores: Dict[str, float] = {}
+    jabert_notice: Optional[str] = None
+    if args.use_jabert and cands:
+        probe = [c for c, _ in cands[:25]]
+        jabert_scores, jabert_notice = score_candidates_with_jabert(
+            context_line=args.context_line,
+            candidates=probe,
+            target_word=args.word or "",
+            model_id=args.jabert_model,
+        )
+    jb_min = min(jabert_scores.values()) if jabert_scores else 0.0
+    jb_max = max(jabert_scores.values()) if jabert_scores else 0.0
+    jb_span = max(1e-5, jb_max - jb_min)
+
     scored = []
     for cand, dist in cands:
         ms_freq = vocab.get(cand, 0)
@@ -384,13 +491,17 @@ def main() -> None:
             abbr_hit = abbr_table.get(cand[1:])
         sef_info = sef_hits.get(cand)
         otz_cnt = otz_hits.get(cand, 0)
+        jb_pll = jabert_scores.get(cand)
 
         ja_bonus = (22 if use_ja else 10) if ja_info else 0
         ed_bonus = min(ed_freq, 6) * 8
-        score = ms_freq * 10 + ja_bonus + ed_bonus + (15 if abbr_hit else 0) + (12 if sef_info else 0) + otz_cnt * 4 - dist * 2
+        jb_bonus = ((jb_pll - jb_min) / jb_span) * 28.0 if (jb_pll is not None and len(jabert_scores) > 1) else 0.0
+        score = ms_freq * 10 + ja_bonus + ed_bonus + jb_bonus + (15 if abbr_hit else 0) + (12 if sef_info else 0) + otz_cnt * 4 - dist * 2
 
-        if ms_freq > 0 or ed_freq > 0 or ja_info or abbr_hit or sef_info or otz_cnt > 0 or (not args.use_sefaria and len(cands) <= 25):
+        if ms_freq > 0 or ed_freq > 0 or ja_info or abbr_hit or sef_info or otz_cnt > 0 or jb_pll is not None or (not args.use_sefaria and len(cands) <= 25):
             notes = []
+            if jb_pll is not None:
+                notes.append(f"JABERT הקשר (PLL={jb_pll:.2f})")
             if ms_freq > 0:
                 notes.append(f"מופיע {ms_freq}× בדפי כתה\"י")
             if ed_freq > 0:
@@ -411,10 +522,18 @@ def main() -> None:
         f"# הצעות פתיחת עמימות פלאוגרפית (`{args.pattern or args.word}`, מסורת: `{args.tradition}`, שפה: `{lang_label}`)",
         "",
         "> **חובת אימות ויזואלי:** מועמדים אלה הם השערות לבדיקה בלבד — יש לאמת כל אות מול תקריב `--word-quad` בתמונה.",
-        "",
-        "| מועמד | מרחק חילוף | תיעוד / הקשר |",
-        "| :--- | :---: | :--- |",
     ]
+    if jabert_notice:
+        out.append(f"> **הערת JABERT:** {jabert_notice}")
+    elif jabert_scores:
+        out.append(f"> **דירוג הקשרי פעיל:** `MiDRASH-ERC/JABERT` (CC-BY-4.0) דירג `{len(jabert_scores)}` מועמדים לפי המשפט המלא.")
+    out.extend(
+        [
+            "",
+            "| מועמד | מרחק חילוף | תיעוד / הקשר |",
+            "| :--- | :---: | :--- |",
+        ]
+    )
     for _, _, cand, dist, note in scored[: args.top]:
         out.append(f"| `{cand}` | {dist} | {note} |")
     if not scored:

@@ -17,7 +17,9 @@ Key v3.5 upgrades:
 
 import argparse
 import difflib
+import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -643,14 +645,211 @@ def rover_merge_candidates(
     }
 
 
+def compute_file_sha256(file_path: Path) -> str:
+    """Computes SHA-256 hex digest of a model file for integrity verification across Drive/mirrors."""
+    h = hashlib.sha256()
+    with file_path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _bbox_to_xyxy(bbox: Any) -> Optional[Tuple[float, float, float, float]]:
+    """
+    Normalizes ALTO `[x, y, w, h]` or dict `{x,y,w,h}` / `{x0,y0,x1,y1}` into `(x0, y0, x1, y1)`.
+    """
+    if not bbox:
+        return None
+    if isinstance(bbox, dict):
+        if all(k in bbox for k in ("x0", "y0", "x1", "y1")):
+            return (float(bbox["x0"]), float(bbox["y0"]), float(bbox["x1"]), float(bbox["y1"]))
+        if all(k in bbox for k in ("x", "y", "w", "h")):
+            x, y, w, h = float(bbox["x"]), float(bbox["y"]), float(bbox["w"]), float(bbox["h"])
+            return (x, y, x + w, y + h)
+        return None
+    if isinstance(bbox, (list, tuple)) and len(bbox) == 4:
+        x, y, w, h = float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3])
+        if w <= 0 or h <= 0:
+            return None
+        return (x, y, x + w, y + h)
+    return None
+
+
+def _bbox_overlap_score(
+    a: Tuple[float, float, float, float],
+    b: Tuple[float, float, float, float],
+) -> Tuple[float, float, float]:
+    """
+    Returns (combined_score, y_iou, x_iou) between two line boxes `(x0, y0, x1, y1)`.
+    Heavy weight on vertical overlap (`y_iou`) guarantees Line 3 is NEVER shifted onto Line 4.
+    """
+    ax0, ay0, ax1, ay1 = a
+    bx0, by0, bx1, by1 = b
+    iy = max(0.0, min(ay1, by1) - max(ay0, by0))
+    uy = max(ay1, by1) - min(ay0, by0)
+    y_iou = iy / uy if uy > 0 else 0.0
+
+    ix = max(0.0, min(ax1, bx1) - max(ax0, bx0))
+    ux = max(ax1, bx1) - min(ax0, bx0)
+    x_iou = ix / ux if ux > 0 else 0.0
+
+    inter_area = ix * iy
+    union_area = max(1e-6, (ax1 - ax0) * (ay1 - ay0) + (bx1 - bx0) * (by1 - by0) - inter_area)
+    iou = inter_area / union_area
+    return (0.55 * y_iou + 0.25 * x_iou + 0.20 * iou), y_iou, x_iou
+
+
+def evaluate_segmentation_quality(
+    lines: List[Dict[str, Any]],
+    text_block_width: int = 0,
+    expected_strip_count: int = 0,
+    min_width_ratio: float = 0.70,
+    page_height: int = 0,
+) -> Dict[str, Any]:
+    """
+    Segmentation Quality Gate (v4.3): catches Kraken `blla`/`sofer_mahir` fragmentation on
+    feathered/bled ink (e.g. BL Or. 2525 f. 62v where blla split 18 lines into 26 narrow fragments
+    and dropped the bottom 5 lines).
+    Returns `{passed, reasons, recommended_fallback, ...}`.
+    """
+    reasons: List[str] = []
+    detected = len(lines)
+    if detected == 0:
+        reasons.append("Kraken detected 0 lines.")
+
+    widths: List[float] = []
+    max_y = 0.0
+    min_y = float("inf")
+    for ln in lines:
+        bb = _bbox_to_xyxy(ln.get("bbox"))
+        if bb:
+            widths.append(bb[2] - bb[0])
+            min_y = min(min_y, bb[1])
+            max_y = max(max_y, bb[3])
+
+    median_width_ratio: Optional[float] = None
+    narrow_fraction: Optional[float] = None
+    if widths and text_block_width > 0:
+        widths_sorted = sorted(widths)
+        med_w = widths_sorted[len(widths_sorted) // 2]
+        median_width_ratio = round(med_w / text_block_width, 4)
+        narrow_cnt = sum(1 for w in widths if (w / text_block_width) < min_width_ratio)
+        narrow_fraction = round(narrow_cnt / len(widths), 4)
+        if median_width_ratio < min_width_ratio:
+            reasons.append(
+                f"Median line width ratio {median_width_ratio:.2f} < {min_width_ratio:.2f} "
+                f"(lines are shattered into narrow fragments; {narrow_cnt}/{len(widths)} lines below threshold)."
+            )
+
+    if expected_strip_count > 0:
+        diff = abs(detected - expected_strip_count)
+        rel_diff = diff / max(1, expected_strip_count)
+        if diff >= 3 and rel_diff > 0.22:
+            reasons.append(
+                f"Line count mismatch: Kraken found {detected} segments vs {expected_strip_count} "
+                f"enhance_manuscript.py strips (delta={diff}, {rel_diff:.0%})."
+            )
+
+    if page_height > 0 and max_y > 0 and expected_strip_count >= 8:
+        bottom_gap_ratio = (page_height - max_y) / page_height
+        if bottom_gap_ratio > 0.28:
+            reasons.append(
+                f"Bottom {bottom_gap_ratio:.0%} of page has 0 Kraken baselines (likely dropped lower lines + catchword)."
+            )
+
+    passed = len(reasons) == 0
+    return {
+        "passed": passed,
+        "detected_lines": detected,
+        "expected_strip_count": expected_strip_count,
+        "median_width_ratio": median_width_ratio,
+        "narrow_fraction": narrow_fraction,
+        "min_width_ratio": min_width_ratio,
+        "reasons": reasons,
+        "recommended_fallback": "ok" if passed else "recognize-strips",
+    }
+
+
+def recognize_presegmented_strips(
+    lines_dir: Path,
+    model_path: Path,
+    out_dir: Path,
+    device: str = "cpu",
+    catchword_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Fallback HTR mode when Kraken's automatic segmenter fails the quality gate on bled ink:
+    transcribes each pre-segmented strip (`line_*.png` + optional `catchword.png`) from
+    `enhance_manuscript.py` individually using `kraken ocr --no-segmentation` (no re-segmentation!).
+    """
+    kraken_bin = _find_kraken_binary()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    strips = sorted(p for p in lines_dir.glob("*.png") if p.is_file())
+    if catchword_path and catchword_path.exists():
+        strips.append(catchword_path)
+    if not strips:
+        raise FileNotFoundError(f"No pre-segmented strip PNGs found in {lines_dir}")
+
+    results: List[Dict[str, Any]] = []
+    for idx, sp in enumerate(strips, start=1):
+        is_cw = sp.name.startswith("catchword")
+        txt_out = out_dir / f"{sp.stem}.txt"
+        cmd = [
+            kraken_bin,
+            "-d",
+            device,
+            "-i",
+            str(sp),
+            str(txt_out),
+            "ocr",
+            "--no-segmentation",
+            "-m",
+            str(model_path),
+        ]
+        subprocess.run(cmd, check=True)
+        text = txt_out.read_text(encoding="utf-8").strip() if txt_out.exists() else ""
+        results.append(
+            {
+                "line_no": idx,
+                "file": sp.name,
+                "zone": "Catchword" if is_cw else "Main",
+                "text": text,
+                "confidence": 0.75,
+                "mean_conf": 0.75,
+                "mode": "presegmented-strip",
+            }
+        )
+
+    payload = {
+        "source_dir": str(lines_dir),
+        "model": str(model_path),
+        "mode": "recognize-strips",
+        "total_lines": len(results),
+        "lines": results,
+    }
+    (out_dir / "htr_strips.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    md = [f"# Strip-Mode HTR (`--no-segmentation`) — `{lines_dir.name}`", ""]
+    for r in results:
+        prefix = "[CW] " if r["zone"] == "Catchword" else ""
+        md.append(f"{r['line_no']:02d}. {prefix}{r['text']}")
+    (out_dir / "htr_strips.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    return payload
+
+
 def merge_htr_views_rover(
     view_payloads: List[Dict[str, Any]],
     confidence_gate: float = 0.88,
+    min_y_iou: float = 0.45,
+    min_x_iou: float = 0.30,
 ) -> Dict[str, Any]:
     """
-    Confidence-gated ROVER merger across multiple HTR JSON payloads for the same folio.
-    Lines in primary view with confidence >= `confidence_gate` take the fast-path UNTOUCHED
-    (zero wasted compute / zero risk of degrading already-clean readings).
+    Confidence-gated ROVER merger across multiple HTR JSON payloads for the same folio (v4.3).
+    - Lines in primary view with confidence >= `confidence_gate` take the fast-path UNTOUCHED.
+    - Matches lines across views by SPATIAL BBOX OVERLAP (`y_iou >= 0.45`, `x_iou >= 0.30`)
+      whenever bounding boxes exist so an extra/missing fragment in view 2 NEVER shifts Line 3
+      onto Line 4!
+    - If bounding boxes are absent, falls back to index matching ONLY when view line counts match
+      exactly (otherwise skips the mismatched view safely instead of corrupting lines).
     """
     if not view_payloads:
         raise ValueError("At least one HTR view JSON is required.")
@@ -662,23 +861,47 @@ def merge_htr_views_rover(
     escalated_count = 0
     changed_count = 0
     skipped_fastpath = 0
+    spatial_matches = 0
+    mismatched_views_skipped = 0
 
     for idx, pl in enumerate(p_lines):
         p_text = str(pl.get("text", "")).strip()
-        p_conf = float(pl.get("confidence", 0.0))
+        p_conf = float(pl.get("confidence", pl.get("mean_conf", 0.0)))
         if p_conf >= confidence_gate or not other_lines_list:
             skipped_fastpath += 1
             merged_lines.append({**pl, "tta_escalated": False})
             continue
 
         escalated_count += 1
+        p_box = _bbox_to_xyxy(pl.get("bbox"))
         cands: List[Tuple[str, float]] = [(p_text, p_conf)]
         for ol in other_lines_list:
-            if idx < len(ol):
-                ot = str(ol[idx].get("text", "")).strip()
-                oc = float(ol[idx].get("confidence", p_conf * 0.9))
+            matched_line: Optional[Dict[str, Any]] = None
+            if p_box is not None and any(_bbox_to_xyxy(x.get("bbox")) is not None for x in ol):
+                best_score = -1.0
+                for cand_ln in ol:
+                    c_box = _bbox_to_xyxy(cand_ln.get("bbox"))
+                    if c_box is None:
+                        continue
+                    score, y_iou, x_iou = _bbox_overlap_score(p_box, c_box)
+                    if y_iou >= min_y_iou and x_iou >= min_x_iou and score > best_score:
+                        best_score = score
+                        matched_line = cand_ln
+                if matched_line is not None:
+                    spatial_matches += 1
+            else:
+                # Safe index fallback ONLY when line counts are identical (never shift lines!)
+                if len(ol) == len(p_lines) and idx < len(ol):
+                    matched_line = ol[idx]
+                else:
+                    mismatched_views_skipped += 1
+
+            if matched_line is not None:
+                ot = str(matched_line.get("text", "")).strip()
+                oc = float(matched_line.get("confidence", matched_line.get("mean_conf", p_conf * 0.9)))
                 if ot:
                     cands.append((ot, oc))
+
         new_text, new_conf, meta = rover_merge_candidates(cands)
         if meta["changed_from_primary"]:
             changed_count += 1
@@ -702,6 +925,8 @@ def merge_htr_views_rover(
             "fastpath_skipped": skipped_fastpath,
             "escalated_hard_lines": escalated_count,
             "lines_improved_or_changed": changed_count,
+            "spatial_bbox_matches": spatial_matches,
+            "mismatched_views_skipped": mismatched_views_skipped,
             "views_count": len(view_payloads),
         },
         "lines": merged_lines,
@@ -716,19 +941,20 @@ def run_adaptive_tta_rover(
     confidence_gate: float = 0.88,
     device: str = "cpu",
     seg_model_path: Optional[Path] = None,
+    shared_alto_xml: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """
-    Adaptive live TTA + ROVER escalation on a folio:
+    Adaptive live TTA + ROVER escalation on a folio (v4.3):
     1. Inspects `primary_htr_json`. If 0 lines fall below `confidence_gate`, skips TTA
        completely (0 extra HTR calls, <0.05s overhead!).
-    2. Otherwise generates 2 complementary enhanced views (bg-normalized + bled/PCA) ONLY
-       for the hard lines (or full folio if bboxes are absent), runs Kraken, and merges ONLY
-       lines below `confidence_gate` via character-level ROVER voting.
+    2. Generates 2 complementary enhanced views (bg-normalized + fast PCA/bled).
+    3. Reuses a SINGLE shared segmentation (the primary ALTO XML / `--lines` or spatial bbox
+       alignment) across all views so Line N is ALWAYS voted against Line N!
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     primary = json.loads(primary_htr_json.read_text(encoding="utf-8"))
     lines = primary.get("lines", [])
-    hard_lines = [ln for ln in lines if float(ln.get("confidence", 0.0)) < confidence_gate]
+    hard_lines = [ln for ln in lines if float(ln.get("confidence", ln.get("mean_conf", 0.0))) < confidence_gate]
 
     if not hard_lines:
         print(
@@ -741,7 +967,7 @@ def run_adaptive_tta_rover(
 
     print(
         f"ESCALATING [TTA-ROVER]: {len(hard_lines)}/{len(lines)} hard lines < {confidence_gate:.2f}; "
-        "generating complementary views (bg-normalized + PCA/bled)..."
+        "generating complementary views (bg-normalized + fast PCA/bled) with shared segmentation..."
     )
     enh_script = Path(__file__).resolve().parent / "enhance_manuscript.py"
     prep_dir = out_dir / "_tta_prep"
@@ -766,11 +992,49 @@ def run_adaptive_tta_rover(
         prep_dir / "02b_bg_normalized.png",
         prep_dir / "03_best_bled_channel.png",
     ]
+
+    # Locate shared primary ALTO segmentation XML if not explicitly passed
+    if shared_alto_xml is None:
+        stem = primary_htr_json.stem.replace("_htr_lines", "").replace("_draft", "")
+        for cand_xml in (
+            primary_htr_json.with_suffix(".xml"),
+            primary_htr_json.parent / f"{stem}_htr.xml",
+            primary_htr_json.parent / "htr_draft.xml",
+        ):
+            if cand_xml.exists():
+                shared_alto_xml = cand_xml
+                break
+
+    kraken_bin = _find_kraken_binary()
     view_payloads = [primary]
     for vi, vimg in enumerate(view_images, start=2):
         if not vimg.exists():
             continue
         vout = out_dir / f"_tta_view{vi}"
+        vout.mkdir(parents=True, exist_ok=True)
+        if shared_alto_xml and shared_alto_xml.exists():
+            # Reuse the EXACT SAME segmentation polygons/baselines (no re-segmentation drift!)
+            out_xml = vout / "htr_view.xml"
+            cmd = [
+                kraken_bin,
+                "-d",
+                device,
+                "-x",
+                "-i",
+                str(vimg),
+                str(out_xml),
+                "ocr",
+                "-m",
+                str(model_path),
+                "--lines",
+                str(shared_alto_xml),
+            ]
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            if proc.returncode == 0 and out_xml.exists():
+                parsed = parse_alto_xml(out_xml)
+                view_payloads.append({"folio": vimg.name, "lines": parsed})
+                continue
+        # Fallback: full transcribe + spatial IoU bbox matching in merge_htr_views_rover
         run_kraken_transcribe(vimg, model_path, vout, device=device, seg_model_path=seg_model_path)
         vj = vout / "htr_draft.json"
         if vj.exists():
@@ -782,12 +1046,13 @@ def run_adaptive_tta_rover(
         f"# TTA + ROVER Adaptive HTR — `{image_path.name}`",
         f"- Gate: `{confidence_gate:.2f}` | Fast-path skipped: `{merged['tta_rover_summary']['fastpath_skipped']}` | "
         f"Escalated: `{merged['tta_rover_summary']['escalated_hard_lines']}` | "
+        f"Spatial matches: `{merged['tta_rover_summary']['spatial_bbox_matches']}` | "
         f"Changed: `{merged['tta_rover_summary']['lines_improved_or_changed']}`",
         "",
     ]
     for i, ln in enumerate(merged.get("lines", []), start=1):
         tag = " [ROVER]" if ln.get("tta_escalated") else ""
-        md_lines.append(f"{i:02d}. {ln.get('text', '')}  <!-- conf={ln.get('confidence', 0):.2f}{tag} -->")
+        md_lines.append(f"{i:02d}. {ln.get('text', '')}  <!-- conf={ln.get('confidence', ln.get('mean_conf', 0)):.2f}{tag} -->")
     (out_dir / "htr_tta_rover.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     return merged
 
@@ -949,6 +1214,33 @@ def main() -> None:
     p_aug.add_argument("--variants", type=int, default=2, help="Augmented variants per line when triggered (1 or 2, default 2).")
     p_aug.add_argument("--force", action="store_true", help="Run augmentation even if base pairs >= --max-auto-lines.")
 
+    p_cg = sub.add_parser(
+        "check-seg",
+        help="Segmentation quality gate: checks Kraken line widths (>= 70%% text block) & line count vs enhance_manuscript strips.",
+    )
+    p_cg.add_argument("--htr", required=True, help="Path to Kraken HTR JSON or ALTO XML.")
+    p_cg.add_argument("--text-block-width", type=int, default=0, help="Text block width in pixels (for width-ratio check).")
+    p_cg.add_argument("--expected-strips", type=int, default=0, help="Expected strip count from enhance_manuscript.py/lines/.")
+    p_cg.add_argument("--min-width-ratio", type=float, default=0.70, help="Minimum median line-width ratio (default 0.70).")
+    p_cg.add_argument("--page-height", type=int, default=0, help="Optional page height in pixels to detect dropped bottom lines.")
+
+    p_rs = sub.add_parser(
+        "recognize-strips",
+        help="Fallback strip-mode HTR (--no-segmentation) on pre-segmented lines/ + catchword.png from enhance_manuscript.py.",
+    )
+    p_rs.add_argument("--lines-dir", required=True, help="Directory of pre-segmented line_*.png strips.")
+    p_rs.add_argument("--catchword", default="", help="Optional catchword.png path to include.")
+    p_rs.add_argument("--model", default="auto", help="Model key (auto|geniza|...) or local .mlmodel path.")
+    p_rs.add_argument("--tradition", default="", help="Script tradition for `--model auto`.")
+    p_rs.add_argument("--language", default="", help="Manuscript language for `--model auto`.")
+    p_rs.add_argument("--out-dir", required=True, help="Output directory for htr_strips.json & htr_strips.md.")
+    p_rs.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
+    p_rs.add_argument("--device", default="cpu", help="Kraken device (cpu, cuda:0, mps).")
+
+    p_vm = sub.add_parser("verify-model", help="Compute and verify SHA-256 checksum of a local .mlmodel file.")
+    p_vm.add_argument("--model-file", required=True, help="Path to local .mlmodel file.")
+    p_vm.add_argument("--expected-sha256", default="", help="Optional expected SHA-256 hex digest.")
+
     args = ap.parse_args()
     if args.cmd == "list-models":
         out = [
@@ -995,6 +1287,53 @@ def main() -> None:
             print(f"Wrote aligned reading order to {args.output}")
         else:
             sys.stdout.buffer.write(out_txt.encode("utf-8"))
+        return
+
+    if args.cmd == "verify-model":
+        mf = Path(args.model_file)
+        if not mf.exists():
+            print(f"ERROR: Model file not found: {mf}", file=sys.stderr)
+            sys.exit(1)
+        digest = compute_file_sha256(mf)
+        ok = True
+        if args.expected_sha256:
+            ok = digest.lower() == args.expected_sha256.strip().lower()
+        print(json.dumps({"file": str(mf), "size_bytes": mf.stat().st_size, "sha256": digest, "verified": ok}, indent=2))
+        if not ok:
+            sys.exit(1)
+        return
+
+    if args.cmd == "check-seg":
+        hp = Path(args.htr)
+        if hp.suffix.lower() == ".xml":
+            lines_data = parse_alto_xml(hp)
+        else:
+            raw_h = json.loads(hp.read_text(encoding="utf-8"))
+            lines_data = raw_h.get("lines", raw_h if isinstance(raw_h, list) else [])
+        gate = evaluate_segmentation_quality(
+            lines_data,
+            text_block_width=args.text_block_width,
+            expected_strip_count=args.expected_strips,
+            min_width_ratio=args.min_width_ratio,
+            page_height=args.page_height,
+        )
+        print(json.dumps(gate, ensure_ascii=False, indent=2))
+        if not gate["passed"]:
+            print(
+                "WARNING [SEG-GATE-FAILED]: Kraken segmentation failed quality gate — switch to `run_htr.py recognize-strips`!",
+                file=sys.stderr,
+            )
+        return
+
+    if args.cmd == "recognize-strips":
+        recommended = resolve_recommended_model(args.tradition, args.language)
+        model_spec = recommended if args.model == "auto" else args.model
+        mp = Path(model_spec)
+        if not mp.exists():
+            mp = fetch_model(model_spec, Path(args.models_dir))
+        cw = Path(args.catchword) if args.catchword else None
+        payload = recognize_presegmented_strips(Path(args.lines_dir), mp, Path(args.out_dir), device=args.device, catchword_path=cw)
+        print(json.dumps({"total_lines": payload["total_lines"], "out_dir": args.out_dir}, ensure_ascii=False))
         return
 
     if args.cmd == "augment-gt":

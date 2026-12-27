@@ -28,9 +28,11 @@ mkdir -p "$(dirname "$VENV_DIR")"
 "$PY_BIN" -m venv "$VENV_DIR"
 "$VENV_DIR/bin/pip" install --upgrade --quiet pip wheel
 
-echo "Installing lightweight CPU-only PyTorch + Kraken..."
-"$VENV_DIR/bin/pip" install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchvision
-"$VENV_DIR/bin/pip" install --quiet kraken
+echo "Installing lightweight CPU-only PyTorch (<=2.14) + Kraken 7.3..."
+"$VENV_DIR/bin/pip" install --quiet \
+  --index-url https://download.pytorch.org/whl/cpu \
+  --extra-index-url https://pypi.org/simple \
+  "torch<=2.14" torchvision kraken==7.3 pillow numpy
 
 "$VENV_DIR/bin/kraken" --version
 echo "Kraken HTR ready at: $VENV_DIR/bin/kraken"

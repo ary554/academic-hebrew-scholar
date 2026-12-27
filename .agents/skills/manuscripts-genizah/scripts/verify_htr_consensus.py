@@ -18,6 +18,7 @@ Why confidence-gated + paleography-aware?
 Subcommands:
     compare          Align HTR (`*_htr_lines.json` / `.alto.xml` / `.md`) against Vision draft & flag `[?]`.
     export-ketos-gt  Export 100%-verified lines paired with `line_XX.png` crops -> `ketos_gt/` for fine-tuning.
+    evaluate-cer     Measure exact held-out CER & WER (before vs after fine-tuning) on human-verified lines.
 """
 
 import argparse
@@ -391,6 +392,157 @@ def export_ketos_gt(
     return manifest
 
 
+def levenshtein_distance(seq_a: Any, seq_b: Any) -> int:
+    """Exact Wagner-Fischer Levenshtein edit distance for strings or token lists (pure stdlib)."""
+    la, lb = len(seq_a), len(seq_b)
+    if la == 0:
+        return lb
+    if lb == 0:
+        return la
+    if la < lb:
+        seq_a, seq_b = seq_b, seq_a
+        la, lb = lb, la
+    prev = list(range(lb + 1))
+    for i in range(1, la + 1):
+        ai = seq_a[i - 1]
+        cur = [i] + [0] * lb
+        for j in range(1, lb + 1):
+            cost = 0 if ai == seq_b[j - 1] else 1
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+        prev = cur
+    return prev[lb]
+
+
+def _normalize_eval_text(text: str, keep_nikud: bool = False) -> str:
+    s = text if keep_nikud else NIKUD_RE.sub("", text)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def load_heldout_gt(gt_source: Path) -> List[Tuple[str, str]]:
+    """
+    Loads held-out human-verified reference lines from either:
+      - a directory of `*.gt.txt` files (sorted naturally by line number / filename), or
+      - a numbered Markdown/text diplomatic transcription file (`1. ...`, `2. ...`).
+    Returns list of `(label, text)`.
+    """
+    if gt_source.is_dir():
+        def _nat_key(p: Path) -> Tuple[int, str]:
+            m = re.search(r"(\d+)", p.stem)
+            return (int(m.group(1)) if m else 999999, p.name)
+
+        pairs: List[Tuple[str, str]] = []
+        for p in sorted(gt_source.glob("*.gt.txt"), key=_nat_key):
+            txt = p.read_text(encoding="utf-8-sig").strip()
+            if txt:
+                pairs.append((p.stem.replace(".gt", ""), txt))
+        return pairs
+
+    vis = load_vision_lines(gt_source)
+    return [(f"L{num:02d}", txt) for num, txt in vis]
+
+
+def evaluate_cer_against_gt(
+    gt_lines: List[Tuple[str, str]],
+    htr_lines: List[Dict[str, Any]],
+    keep_nikud: bool = False,
+) -> Dict[str, Any]:
+    """
+    Computes micro-averaged Character Error Rate (CER) and Word Error Rate (WER)
+    on a fixed held-out set of verified reference lines vs HTR predictions.
+    """
+    total_char_edits = 0
+    total_ref_chars = 0
+    total_word_edits = 0
+    total_ref_words = 0
+    per_line: List[Dict[str, Any]] = []
+
+    for idx, (label, ref_raw) in enumerate(gt_lines):
+        ref = _normalize_eval_text(ref_raw, keep_nikud=keep_nikud)
+        hyp_raw = htr_lines[idx]["text"] if idx < len(htr_lines) else ""
+        hyp = _normalize_eval_text(hyp_raw, keep_nikud=keep_nikud)
+
+        c_dist = levenshtein_distance(ref, hyp)
+        ref_words = ref.split()
+        hyp_words = hyp.split()
+        w_dist = levenshtein_distance(ref_words, hyp_words)
+
+        total_char_edits += c_dist
+        total_ref_chars += len(ref)
+        total_word_edits += w_dist
+        total_ref_words += len(ref_words)
+
+        line_cer = c_dist / max(1, len(ref))
+        line_wer = w_dist / max(1, len(ref_words))
+        per_line.append(
+            {
+                "line": label,
+                "ref": ref,
+                "hyp": hyp,
+                "char_edits": c_dist,
+                "ref_chars": len(ref),
+                "cer": round(line_cer, 4),
+                "wer": round(line_wer, 4),
+            }
+        )
+
+    cer = total_char_edits / max(1, total_ref_chars)
+    wer = total_word_edits / max(1, total_ref_words)
+    return {
+        "evaluated_lines": len(gt_lines),
+        "htr_lines_available": len(htr_lines),
+        "line_count_mismatch": len(htr_lines) - len(gt_lines),
+        "total_ref_chars": total_ref_chars,
+        "total_char_edits": total_char_edits,
+        "cer": round(cer, 4),
+        "cer_pct": round(cer * 100.0, 2),
+        "wer": round(wer, 4),
+        "wer_pct": round(wer * 100.0, 2),
+        "lines": per_line,
+    }
+
+
+def render_cer_markdown(
+    after_report: Dict[str, Any],
+    before_report: Optional[Dict[str, Any]] = None,
+) -> str:
+    md = [
+        "# דוח מדידת CER / WER על סט מבחן קבוע (Held-Out Benchmark)",
+        "",
+        f"- **מספר שורות במבחן:** `{after_report['evaluated_lines']}` (שורות HTR זמינות: `{after_report['htr_lines_available']}`)",
+    ]
+    if before_report is not None:
+        delta_cer = after_report["cer_pct"] - before_report["cer_pct"]
+        rel_imp = (
+            ((before_report["cer"] - after_report["cer"]) / before_report["cer"]) * 100.0
+            if before_report["cer"] > 0
+            else 0.0
+        )
+        md.append(
+            f"- **לפני אימון (Baseline):** CER = `{before_report['cer_pct']:.2f}%` | WER = `{before_report['wer_pct']:.2f}%`"
+        )
+        md.append(
+            f"- **אחרי שינוי/אימון:** CER = `{after_report['cer_pct']:.2f}%` | WER = `{after_report['wer_pct']:.2f}%` "
+            f"(שינוי: `{delta_cer:+.2f} נקודות אחוז`, שיפור יחסי: `{rel_imp:+.1f}%`)"
+        )
+    else:
+        md.append(
+            f"- **תוצאה נמדדת:** CER = `{after_report['cer_pct']:.2f}%` "
+            f"(`{after_report['total_char_edits']}/{after_report['total_ref_chars']}` תווים) | "
+            f"WER = `{after_report['wer_pct']:.2f}%`"
+        )
+    md.extend(
+        [
+            "",
+            "| שורה | CER | תעתוק אמת (GT) | פלט HTR |",
+            "| :---: | :---: | :--- | :--- |",
+        ]
+    )
+    for ln in after_report["lines"]:
+        md.append(f"| {ln['line']} | {ln['cer'] * 100.0:.1f}% | {ln['ref']} | {ln['hyp']} |")
+    return "\n".join(md) + "\n"
+
+
 def render_markdown(report: Dict[str, Any]) -> str:
     md = [
         f"# דוח הצלבת HTR ↔ Vision ({report['stage']})",
@@ -417,7 +569,7 @@ def render_markdown(report: Dict[str, Any]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Confidence-Gated & Paleography-Aware HTR <-> Vision Consensus & Ketos GT Exporter (v3.4)."
+        description="Confidence-Gated & Paleography-Aware HTR <-> Vision Consensus, Ketos GT Exporter & Held-Out CER Evaluator (v4.3)."
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -442,6 +594,14 @@ def main() -> None:
     p_gt.add_argument("--folio", required=True, help="Folio label (e.g., 12r).")
     p_gt.add_argument("--allow-brackets", action="store_true", help="Also allow editorial markup (<...>, {...}, [...]) lines.")
 
+    p_cer = sub.add_parser("evaluate-cer", help="Measure exact Levenshtein CER & WER on a held-out human-verified GT test set (before vs after fine-tuning).")
+    p_cer.add_argument("--gt", required=True, help="Directory of held-out *.gt.txt files OR a numbered human transcription (.md/.txt).")
+    p_cer.add_argument("--htr", required=True, help="HTR output to evaluate (*_htr_lines.json, ALTO-XML, or numbered .md/.txt).")
+    p_cer.add_argument("--before-htr", default="", help="Optional baseline/pre-finetune HTR file to report exact CER delta.")
+    p_cer.add_argument("--keep-nikud", action="store_true", help="Include Hebrew diacritics/nikud in CER computation (default strips nikud).")
+    p_cer.add_argument("--format", choices=["md", "json"], default="md")
+    p_cer.add_argument("--output", default="", help="Optional output file path.")
+
     args = ap.parse_args()
     if args.cmd == "compare":
         htr_lines = load_htr_lines(Path(args.htr))
@@ -457,6 +617,36 @@ def main() -> None:
         if args.output:
             Path(args.output).write_text(out_txt, encoding="utf-8")
             print(f"Wrote consensus report to {args.output}")
+        else:
+            sys.stdout.buffer.write(out_txt.encode("utf-8"))
+        return
+
+    if args.cmd == "evaluate-cer":
+        gt_lines = load_heldout_gt(Path(args.gt))
+        after_htr = load_htr_lines(Path(args.htr))
+        after_rep = evaluate_cer_against_gt(gt_lines, after_htr, keep_nikud=args.keep_nikud)
+        before_rep = None
+        if args.before_htr:
+            before_htr = load_htr_lines(Path(args.before_htr))
+            before_rep = evaluate_cer_against_gt(gt_lines, before_htr, keep_nikud=args.keep_nikud)
+
+        if args.format == "json":
+            payload: Dict[str, Any] = dict(after_rep)
+            if before_rep is not None:
+                payload["before"] = {
+                    "cer": before_rep["cer"],
+                    "cer_pct": before_rep["cer_pct"],
+                    "wer": before_rep["wer"],
+                    "wer_pct": before_rep["wer_pct"],
+                }
+                payload["cer_delta_pct"] = round(after_rep["cer_pct"] - before_rep["cer_pct"], 2)
+            out_txt = json.dumps(payload, ensure_ascii=False, indent=2)
+        else:
+            out_txt = render_cer_markdown(after_rep, before_rep)
+
+        if args.output:
+            Path(args.output).write_text(out_txt, encoding="utf-8")
+            print(f"Wrote held-out CER report to {args.output}")
         else:
             sys.stdout.buffer.write(out_txt.encode("utf-8"))
         return

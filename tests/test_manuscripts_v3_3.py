@@ -705,6 +705,196 @@ class TestManuscriptsV35(unittest.TestCase):
             self.assertEqual(summary["augmented_added"], 0)
             self.assertEqual(summary["total_pairs"], 5)
 
+    def test_20_rover_spatial_bbox_matching_prevents_line_shift(self) -> None:
+        # View 2 has an extra spurious top paper-edge fragment at y=10..35; spatial bbox matching
+        # MUST pair Line 1 (y=100) with Line 1 (y=102) and Line 2 (y=200) with Line 2 (y=201)
+        # instead of shifting Line 2 onto Line 1!
+        v1 = {
+            "folio": "or2525_62v",
+            "lines": [
+                {"line_no": 1, "text": "פי ואלבתאב אלאול", "confidence": 0.72, "bbox": [300, 100, 2800, 90]},
+                {"line_no": 2, "text": "עלי וגוב אלנטד", "confidence": 0.70, "bbox": [300, 200, 2800, 90]},
+            ],
+        }
+        v2_shifted = {
+            "folio": "or2525_62v",
+            "lines": [
+                {"line_no": 1, "text": "רעש קצה דף עליון", "confidence": 0.99, "bbox": [50, 10, 3200, 28]},
+                {"line_no": 2, "text": "פי ואלכתאב אלאול", "confidence": 0.86, "bbox": [305, 102, 2790, 88]},
+                {"line_no": 3, "text": "עלי וגוב אלנטר", "confidence": 0.87, "bbox": [298, 201, 2805, 92]},
+            ],
+        }
+        v3 = {
+            "folio": "or2525_62v",
+            "lines": [
+                {"line_no": 1, "text": "פי ואלכתאב אלאול", "confidence": 0.89, "bbox": [302, 99, 2800, 90]},
+                {"line_no": 2, "text": "עלי וגוב אלנטר", "confidence": 0.88, "bbox": [300, 199, 2800, 90]},
+            ],
+        }
+        merged = run_htr.merge_htr_views_rover([v1, v2_shifted, v3], confidence_gate=0.88)
+        self.assertEqual(merged["lines"][0]["text"], "פי ואלכתאב אלאול")
+        self.assertEqual(merged["lines"][1]["text"], "עלי וגוב אלנטר")
+        self.assertNotIn("רעש", merged["lines"][0]["text"])
+
+        # Without bboxes AND mismatched line counts, ROVER must refuse unsafe index-shift voting
+        no_bbox_v1 = {"folio": "x", "lines": [{"line_no": 1, "text": "שורה אחת", "confidence": 0.65}]}
+        no_bbox_v2 = {
+            "folio": "x",
+            "lines": [
+                {"line_no": 1, "text": "קצה דף", "confidence": 0.95},
+                {"line_no": 2, "text": "שורה אחת מתוקנת", "confidence": 0.95},
+            ],
+        }
+        safe = run_htr.merge_htr_views_rover([no_bbox_v1, no_bbox_v2], confidence_gate=0.88)
+        self.assertEqual(safe["lines"][0]["text"], "שורה אחת")
+
+    def test_21_segmentation_quality_gate_catches_or2525_fragmentation(self) -> None:
+        # Simulate BL Or. 2525 f. 62v Kraken blla failure: 26 narrow fragments, bottom 5 lines missing
+        shattered = [
+            {"line_no": i + 1, "bbox": [500, 300 + (i // 2) * 260, 1200, 110]}
+            for i in range(26)
+        ]
+        bad = run_htr.evaluate_segmentation_quality(
+            shattered,
+            text_block_width=3200,
+            expected_strip_count=18,
+            min_width_ratio=0.70,
+            page_height=6076,
+        )
+        self.assertFalse(bad["passed"])
+        self.assertEqual(bad["recommended_fallback"], "recognize-strips")
+        self.assertGreaterEqual(len(bad["reasons"]), 2)
+
+        # Clean 18 full-width lines covering the folio must pass the gate
+        clean = [
+            {"line_no": i + 1, "bbox": [450, 350 + i * 260, 2900, 130]}
+            for i in range(18)
+        ]
+        good = run_htr.evaluate_segmentation_quality(
+            clean,
+            text_block_width=3200,
+            expected_strip_count=18,
+            min_width_ratio=0.70,
+            page_height=6076,
+        )
+        self.assertTrue(good["passed"])
+        self.assertEqual(good["recommended_fallback"], "ok")
+
+    def test_22_setup_htr_linux_pins_versions_and_colab_v43_fixes(self) -> None:
+        sh_txt = (SCRIPTS / "setup_htr_linux.sh").read_text(encoding="utf-8")
+        self.assertIn("--extra-index-url https://pypi.org/simple", sh_txt)
+        self.assertIn("torch<=2.14", sh_txt)
+        self.assertIn("kraken==7.3", sh_txt)
+
+        nb_txt = (ROOT / "notebooks" / "hebrew_manuscript_gpu_htr.ipynb").read_text(encoding="utf-8")
+        self.assertIn("Data/0047/or_2525/data/or_2525_TEI.xml", nb_txt)
+        self.assertNotIn("Data/0023/bl_or_2525", nb_txt)
+        self.assertIn("kraken==7.3", nb_txt)
+        self.assertIn("check-seg", nb_txt)
+        self.assertIn("recognize-strips", nb_txt)
+        self.assertIn("verify-model", nb_txt)
+        self.assertIn("ketos segtrain", nb_txt)
+        self.assertIn("evaluate-cer", nb_txt)
+        self.assertNotIn("עד פי ~10", nb_txt)
+        self.assertNotIn("לכ-~1%", nb_txt)
+
+    def test_23_heldout_cer_evaluator_exact_levenshtein(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gt_dir = root / "heldout_gt"
+            gt_dir.mkdir()
+            (gt_dir / "f62v_L001.gt.txt").write_text("קאל אלקרקסאני פי כתאב אלאנואר\n", encoding="utf-8")
+            (gt_dir / "f62v_L002.gt.txt").write_text("עלי וגוב אלנטר ואלקיאס\n", encoding="utf-8")
+
+            before_json = root / "before.json"
+            before_json.write_text(
+                json.dumps(
+                    {
+                        "lines": [
+                            "קאל אלקרקסאני פי בתאב אלאנואד",  # 2 char errors
+                            "עלי וגוב אלנטד ואלקיאץ",        # 2 char errors
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            after_json = root / "after.json"
+            after_json.write_text(
+                json.dumps(
+                    {
+                        "lines": [
+                            "קאל אלקרקסאני פי כתאב אלאנואר",  # 0 char errors
+                            "עלי וגוב אלנטר ואלקיאס",        # 0 char errors
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "verify_htr_consensus.py"),
+                    "evaluate-cer",
+                    "--gt",
+                    str(gt_dir),
+                    "--before-htr",
+                    str(before_json),
+                    "--htr",
+                    str(after_json),
+                    "--format",
+                    "json",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            rep = json.loads(proc.stdout)
+            self.assertEqual(rep["evaluated_lines"], 2)
+            self.assertEqual(rep["cer"], 0.0)
+            self.assertEqual(rep["wer"], 0.0)
+            self.assertGreater(rep["before"]["cer"], 0.05)
+            self.assertLess(rep["cer_delta_pct"], -5.0)
+
+    def test_24_jabert_graceful_fallback_and_v43_cli_help(self) -> None:
+        # All new v4.3 subcommands must print --help cleanly (zero argparse '%' crashes)
+        for script_name, subcmd in (
+            ("run_htr.py", "check-seg"),
+            ("run_htr.py", "recognize-strips"),
+            ("run_htr.py", "verify-model"),
+            ("verify_htr_consensus.py", "evaluate-cer"),
+        ):
+            subprocess.run(
+                [sys.executable, str(SCRIPTS / script_name), subcmd, "--help"],
+                capture_output=True,
+                check=True,
+            )
+
+        # --use-jabert must gracefully fall back to the 272-entry Judeo-Arabic lexicon when transformers is absent
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPTS / "disambiguate_word.py"),
+                "--word",
+                "ואלבתאב",
+                "--tradition",
+                "oriental-karaite",
+                "--language",
+                "judeo-arabic",
+                "--use-jabert",
+                "--context-line",
+                "קאל אלקרקסאני פי ואלבתאב אלאול",
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        self.assertIn("ואלכתאב", proc.stdout)
+        self.assertIn("JABERT", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
