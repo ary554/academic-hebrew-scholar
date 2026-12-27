@@ -1,0 +1,1247 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Cross-platform Manuscript Enhancement & Line Segmentation Lab (v3.5).
+Upgraded directly on top of `sefer-issur-ve-heter` (`4c7d9bc`) with zero flag regressions.
+
+Key v3.5 upgrades (from real-world Karaite/Judeo-Arabic bled-ink paper testing):
+  - Low-resolution guard: warns prominently if input image max dimension < 2500px
+    (e.g. OPenn/IIIF web preview vs full master scan).
+  - Text-block border & black-caption removal (`--trim-borders`, default ON when `--lines`
+    is active; disable with `--no-trim-borders`): strips black photography backgrounds,
+    library caption bars, and binding strips BEFORE line segmentation.
+  - Stroke-transition filtering in `segment_lines`: rejects solid dark/uniform bars so
+    headers/bindings are never miscounted as text lines.
+  - Generous ascender/descender line padding (`--line-pad-ratio 0.38`, min 12px) to prevent
+    clipping tall `ל` ascenders and `ך/ן/ף/ץ/ק` descenders.
+  - Dedicated catchword (`שומר דף`) detector below the last main line (`catchword.png` +
+    green `CW` box on `07_lines_overview.png`).
+  - Feathered / bled paper ink mode (`--ink-mode bled`): skips Sauvola binarization (which
+    turns soft ink halos into blobs), automatically scores RGB + PCA channels by local
+    stroke sharpness, exports `03_best_bled_channel.png`, and uses PCA/channel instead of
+    Sauvola inside `word_quad_3x.png`.
+
+Retains all v3.3/v3.4 features: `--pca`, `--crop-boxes`, `--channels`, `--margins`,
+`--clahe`, `--sauvola`, `--bleed-through`, `--seam-lines`, `--word-quad`, `--crop-pct`.
+"""
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+except ImportError:
+    print(
+        "ERROR: Pillow (PIL) is required. Install with:\n"
+        "  pip install pillow\n"
+        "or run: bash skills/manuscripts-genizah/scripts/setup_imaging_linux.sh",
+        file=sys.stderr,
+    )
+    sys.exit(2)
+
+
+def _row_darkness_profile(gray: Image.Image) -> List[float]:
+    w, h = gray.size
+    data = gray.tobytes()
+    prof = []
+    for y in range(h):
+        row = data[y * w : (y + 1) * w]
+        prof.append(255.0 - (sum(row) / w))
+    return prof
+
+
+def _col_darkness_profile(gray: Image.Image) -> List[float]:
+    w, h = gray.size
+    data = gray.tobytes()
+    prof = [0.0] * w
+    for y in range(h):
+        off = y * w
+        for x in range(w):
+            prof[x] += 255 - data[off + x]
+    return [v / h for v in prof]
+
+
+def auto_deskew(img: Image.Image, max_angle: float = 5.0, step: float = 0.5) -> Tuple[Image.Image, float]:
+    """Estimate small rotation skew by maximizing horizontal row-projection variance."""
+    gray = img.convert("L")
+    w, h = gray.size
+    scale = min(1.0, 900.0 / max(w, h))
+    small = gray.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.BILINEAR)
+
+    best_angle = 0.0
+    best_score = -1.0
+    steps = int(round((2 * max_angle) / step))
+    for i in range(steps + 1):
+        angle = -max_angle + i * step
+        rot = small.rotate(angle, resample=Image.Resampling.BILINEAR, fillcolor=255)
+        prof = _row_darkness_profile(rot)
+        mean = sum(prof) / max(len(prof), 1)
+        var = sum((v - mean) ** 2 for v in prof) / max(len(prof), 1)
+        if var > best_score:
+            best_score = var
+            best_angle = angle
+
+    if abs(best_angle) < 0.25:
+        return img, 0.0
+    bg = (245, 240, 230) if img.mode == "RGB" else 245
+    return img.rotate(best_angle, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=bg), best_angle
+
+
+def apply_clahe_gray(gray: Image.Image, grid_x: int = 8, grid_y: int = 8, clip_limit: float = 2.5) -> Image.Image:
+    """
+    Pure-Python + Pillow Tile-Based Contrast-Limited Adaptive Histogram Equalization (CLAHE).
+    Dramatically improves faded iron-gall ink across water-stained or unevenly illuminated folios.
+    """
+    w, h = gray.size
+    if w < 32 or h < 32:
+        return ImageOps.equalize(gray)
+    gx = max(2, min(grid_x, w // 16))
+    gy = max(2, min(grid_y, h // 16))
+    tile_w = w / gx
+    tile_h = h / gy
+    data = gray.tobytes()
+
+    # Build clipped CDF lookup table for each tile
+    cdfs: List[List[List[int]]] = []
+    for ty in range(gy):
+        row_cdfs: List[List[int]] = []
+        y0 = int(round(ty * tile_h))
+        y1 = int(round((ty + 1) * tile_h))
+        for tx in range(gx):
+            x0 = int(round(tx * tile_w))
+            x1 = int(round((tx + 1) * tile_w))
+            hist = [0] * 256
+            count = 0
+            for y in range(y0, y1):
+                off = y * w
+                for x in range(x0, x1):
+                    hist[data[off + x]] += 1
+                    count += 1
+            if count == 0:
+                row_cdfs.append(list(range(256)))
+                continue
+            limit = max(1, int(round(clip_limit * (count / 256.0))))
+            excess = 0
+            for b in range(256):
+                if hist[b] > limit:
+                    excess += hist[b] - limit
+                    hist[b] = limit
+            add_per_bin = excess // 256
+            rem = excess - add_per_bin * 256
+            for b in range(256):
+                hist[b] += add_per_bin + (1 if b < rem else 0)
+            lut = [0] * 256
+            acc = 0
+            for b in range(256):
+                acc += hist[b]
+                lut[b] = min(255, int(round((acc * 255.0) / count)))
+            row_cdfs.append(lut)
+        cdfs.append(row_cdfs)
+
+    # Bilinear interpolation across tile centers
+    out = bytearray(w * h)
+    for y in range(h):
+        fy = (y + 0.5) / tile_h - 0.5
+        ty0 = max(0, min(gy - 1, int(math.floor(fy))))
+        ty1 = min(gy - 1, ty0 + 1)
+        wy = max(0.0, min(1.0, fy - ty0)) if ty1 > ty0 else 0.0
+        wy0 = 1.0 - wy
+        off = y * w
+        for x in range(w):
+            fx = (x + 0.5) / tile_w - 0.5
+            tx0 = max(0, min(gx - 1, int(math.floor(fx))))
+            tx1 = min(gx - 1, tx0 + 1)
+            wx = max(0.0, min(1.0, fx - tx0)) if tx1 > tx0 else 0.0
+            v = data[off + x]
+            c00 = cdfs[ty0][tx0][v]
+            c10 = cdfs[ty0][tx1][v]
+            c01 = cdfs[ty1][tx0][v]
+            c11 = cdfs[ty1][tx1][v]
+            top = c00 * (1.0 - wx) + c10 * wx
+            bot = c01 * (1.0 - wx) + c11 * wx
+            out[off + x] = int(round(top * wy0 + bot * wy))
+    return Image.frombytes("L", (w, h), bytes(out))
+
+
+def enhance_image(img: Image.Image, ink_mode: str, use_clahe: bool = False) -> Tuple[Image.Image, Image.Image]:
+    rgb = img.convert("RGB")
+    enhanced = ImageOps.autocontrast(rgb, cutoff=1)
+    if ink_mode in ("faded", "brown"):
+        enhanced = ImageEnhance.Contrast(enhanced).enhance(1.55)
+        enhanced = ImageEnhance.Sharpness(enhanced).enhance(1.8)
+    else:
+        enhanced = ImageEnhance.Contrast(enhanced).enhance(1.3)
+        enhanced = ImageEnhance.Sharpness(enhanced).enhance(1.4)
+    gray = ImageOps.autocontrast(enhanced.convert("L"), cutoff=2)
+    if use_clahe or ink_mode == "faded":
+        gray = apply_clahe_gray(gray)
+    gray = gray.filter(ImageFilter.UnsharpMask(radius=1.5, percent=130, threshold=3))
+    return enhanced, gray
+
+
+def extract_red_ink(img: Image.Image) -> Image.Image:
+    """Highlight reddish rubrics by computing R - max(G, B)."""
+    rgb = img.convert("RGB")
+    r, g, b = rgb.split()
+    r_b, g_b, b_b = r.tobytes(), g.tobytes(), b.tobytes()
+    out = bytes(max(0, min(255, 255 - max(0, rv - max(gv, bv)) * 4)) for rv, gv, bv in zip(r_b, g_b, b_b))
+    res = Image.frombytes("L", rgb.size, out)
+    return ImageOps.autocontrast(res, cutoff=1)
+
+
+def extract_rgb_channels(img: Image.Image, out_dir: Path) -> List[Path]:
+    """
+    Export separated R, G, B grayscale channels plus a palimpsest difference map (B - R)
+    useful for separating faded iron-gall undertext or red rubrics from parchment stains.
+    """
+    ch_dir = out_dir / "channels"
+    ch_dir.mkdir(parents=True, exist_ok=True)
+    rgb = img.convert("RGB")
+    r, g, b = rgb.split()
+    saved: List[Path] = []
+    for name, ch in (("ch_R.png", r), ("ch_G.png", g), ("ch_B.png", b)):
+        p = ch_dir / name
+        ImageOps.autocontrast(ch, cutoff=1).save(p)
+        saved.append(p)
+    # Palimpsest / iron-gall vs warm-stain difference: emphasize where Blue drops relative to Red
+    r_b, b_b = r.tobytes(), b.tobytes()
+    diff = bytes(max(0, min(255, 128 + (bv - rv) * 2)) for rv, bv in zip(r_b, b_b))
+    p_diff = ch_dir / "ch_palimpsest_diff.png"
+    ImageOps.autocontrast(Image.frombytes("L", rgb.size, diff), cutoff=1).save(p_diff)
+    saved.append(p_diff)
+    return saved
+
+
+def _jacobi_eigen_3x3(cov: List[List[float]]) -> List[Tuple[float, List[float]]]:
+    """Exact Jacobi eigendecomposition for a symmetric 3x3 covariance matrix (pure stdlib)."""
+    a = [row[:] for row in cov]
+    v = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    for _ in range(30):
+        # Find largest off-diagonal entry
+        p, q = 0, 1
+        max_val = abs(a[0][1])
+        for i, j in ((0, 2), (1, 2)):
+            if abs(a[i][j]) > max_val:
+                max_val = abs(a[i][j])
+                p, q = i, j
+        if max_val < 1e-10:
+            break
+        diff = a[q][q] - a[p][p]
+        if abs(diff) < 1e-12:
+            theta = math.pi / 4.0
+        else:
+            theta = 0.5 * math.atan2(2.0 * a[p][q], diff)
+        c = math.cos(theta)
+        s = math.sin(theta)
+        app, aqq, apq = a[p][p], a[q][q], a[p][q]
+        a[p][p] = c * c * app - 2.0 * s * c * apq + s * s * aqq
+        a[q][q] = s * s * app + 2.0 * s * c * apq + c * c * aqq
+        a[p][q] = a[q][p] = 0.0
+        for k in range(3):
+            if k != p and k != q:
+                akp, akq = a[k][p], a[k][q]
+                a[k][p] = a[p][k] = c * akp - s * akq
+                a[k][q] = a[q][k] = s * akp + c * akq
+        for k in range(3):
+            vkp, vkq = v[k][p], v[k][q]
+            v[k][p] = c * vkp - s * vkq
+            v[k][q] = s * vkp + c * vkq
+    pairs = [(a[i][i], [v[0][i], v[1][i], v[2][i]]) for i in range(3)]
+    pairs.sort(key=lambda item: item[0], reverse=True)
+    return pairs
+
+
+def compute_rgb_pca_components(img: Image.Image) -> Tuple[Image.Image, Image.Image, Image.Image]:
+    """
+    Computes 3 orthogonal RGB Principal Component images (PC1, PC2, PC3):
+      - PC1: dominant luminance / parchment illumination axis
+      - PC2: chromatic ink-vs-stain separation (strong on faded iron-gall & rubrics)
+      - PC3: orthogonal residual axis (surfaces faint palimpsest undertext & censored strokes)
+    Works with pure Pillow + stdlib (uses NumPy automatically if installed).
+    """
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    # Sample covariance on a downscaled proxy (<= 400px) for speed, then project full image
+    scale = min(1.0, 400.0 / max(w, h, 1))
+    sw, sh = max(4, int(w * scale)), max(4, int(h * scale))
+    small = rgb.resize((sw, sh), Image.Resampling.BILINEAR)
+    s_bytes = small.tobytes()
+    n = sw * sh
+    sr = sg = sb = 0.0
+    for i in range(0, len(s_bytes), 3):
+        sr += s_bytes[i]
+        sg += s_bytes[i + 1]
+        sb += s_bytes[i + 2]
+    mr, mg, mb = sr / n, sg / n, sb / n
+    c00 = c01 = c02 = c11 = c12 = c22 = 0.0
+    for i in range(0, len(s_bytes), 3):
+        dr = s_bytes[i] - mr
+        dg = s_bytes[i + 1] - mg
+        db = s_bytes[i + 2] - mb
+        c00 += dr * dr
+        c01 += dr * dg
+        c02 += dr * db
+        c11 += dg * dg
+        c12 += dg * db
+        c22 += db * db
+    inv = 1.0 / max(1, n - 1)
+    cov = [
+        [c00 * inv, c01 * inv, c02 * inv],
+        [c01 * inv, c11 * inv, c12 * inv],
+        [c02 * inv, c12 * inv, c22 * inv],
+    ]
+    eig = _jacobi_eigen_3x3(cov)
+    vecs = [vec for _, vec in eig]
+
+    try:
+        import numpy as np  # type: ignore
+
+        arr = np.asarray(rgb, dtype=np.float32) - np.array([mr, mg, mb], dtype=np.float32)
+        comps: List[Image.Image] = []
+        for vec in vecs:
+            proj = arr @ np.array(vec, dtype=np.float32)
+            lo, hi = float(np.percentile(proj, 1.0)), float(np.percentile(proj, 99.0))
+            span = max(1e-5, hi - lo)
+            norm = np.clip((proj - lo) * (255.0 / span), 0, 255).astype(np.uint8)
+            comps.append(Image.fromarray(norm, mode="L"))
+        return comps[0], comps[1], comps[2]
+    except ImportError:
+        pass
+
+    # Pure-Python projection fallback
+    raw = rgb.tobytes()
+    total_px = w * h
+    projs: List[List[float]] = [[0.0] * total_px for _ in range(3)]
+    mins = [1e9, 1e9, 1e9]
+    maxs = [-1e9, -1e9, -1e9]
+    v0, v1, v2 = vecs
+    for idx in range(total_px):
+        off = idx * 3
+        dr = raw[off] - mr
+        dg = raw[off + 1] - mg
+        db = raw[off + 2] - mb
+        p0 = dr * v0[0] + dg * v0[1] + db * v0[2]
+        p1 = dr * v1[0] + dg * v1[1] + db * v1[2]
+        p2 = dr * v2[0] + dg * v2[1] + db * v2[2]
+        projs[0][idx], projs[1][idx], projs[2][idx] = p0, p1, p2
+        if p0 < mins[0]:
+            mins[0] = p0
+        if p0 > maxs[0]:
+            maxs[0] = p0
+        if p1 < mins[1]:
+            mins[1] = p1
+        if p1 > maxs[1]:
+            maxs[1] = p1
+        if p2 < mins[2]:
+            mins[2] = p2
+        if p2 > maxs[2]:
+            maxs[2] = p2
+
+    imgs: List[Image.Image] = []
+    for ci in range(3):
+        lo, hi = mins[ci], maxs[ci]
+        span = max(1e-5, hi - lo)
+        scale_f = 255.0 / span
+        buf = bytes(max(0, min(255, int(round((val - lo) * scale_f)))) for val in projs[ci])
+        imgs.append(ImageOps.autocontrast(Image.frombytes("L", (w, h), buf), cutoff=1))
+    return imgs[0], imgs[1], imgs[2]
+
+
+def extract_pca_channels(img: Image.Image, out_dir: Path) -> List[Path]:
+    """Saves PC1 (parchment), PC2 (primary chromatic ink), and PC3 (palimpsest/faded undertext)."""
+    ch_dir = out_dir / "channels"
+    ch_dir.mkdir(parents=True, exist_ok=True)
+    pc1, pc2, pc3 = compute_rgb_pca_components(img)
+    saved: List[Path] = []
+    for name, im in (
+        ("pca_pc1_parchment.png", pc1),
+        ("pca_pc2_primary_ink.png", pc2),
+        ("pca_pc3_undertext_faded.png", pc3),
+    ):
+        p = ch_dir / name
+        im.save(p)
+        saved.append(p)
+    return saved
+
+
+def select_best_bled_ink_channel(img: Image.Image) -> Tuple[str, Image.Image]:
+    """
+    For paper manuscripts with feathered/soaked ink (`--ink-mode bled`), Sauvola binarization
+    turns ink halos into solid blobs. Instead, evaluate R/G/B and RGB-PCA channels by
+    high-frequency horizontal stroke-edge sharpness relative to background noise and return
+    the single crispest non-binarized grayscale image.
+    """
+    rgb = img.convert("RGB")
+    r, g, b = rgb.split()
+    pc1, pc2, pc3 = compute_rgb_pca_components(rgb)
+    candidates = [
+        ("ch_R", ImageOps.autocontrast(r, cutoff=1)),
+        ("ch_G", ImageOps.autocontrast(g, cutoff=1)),
+        ("ch_B", ImageOps.autocontrast(b, cutoff=1)),
+        ("pca_pc1", pc1),
+        ("pca_pc2", pc2),
+        ("pca_pc3", pc3),
+    ]
+
+    best_name = "pca_pc2"
+    best_im = pc2
+    best_score = -1.0
+    for name, ch in candidates:
+        sw = min(ch.width, 480)
+        sh = max(8, int(ch.height * (sw / max(1, ch.width))))
+        sm = ch.resize((sw, sh), Image.Resampling.BILINEAR)
+        # Measure interior region (ignore 10% border) gradient sharpness vs variance
+        x0, x1 = int(sw * 0.1), max(int(sw * 0.9), int(sw * 0.1) + 2)
+        y0, y1 = int(sh * 0.1), max(int(sh * 0.9), int(sh * 0.1) + 2)
+        data = sm.tobytes()
+        edge_sum = 0.0
+        px_sum = 0.0
+        px_sq = 0.0
+        cnt = 0
+        for y in range(y0, y1):
+            off = y * sw
+            for x in range(x0, x1 - 1):
+                v = data[off + x]
+                edge_sum += abs(v - data[off + x + 1])
+                px_sum += v
+                px_sq += v * v
+                cnt += 1
+        if cnt == 0:
+            continue
+        mean = px_sum / cnt
+        std = math.sqrt(max(1.0, (px_sq / cnt) - mean * mean))
+        edge_mean = edge_sum / cnt
+        # Penalize inverted channels where background is mostly dark (< 110)
+        orient_im = ch
+        if mean < 110:
+            orient_im = ImageOps.invert(ch)
+        # Score rewards sharp stroke transitions combined with clean dynamic range
+        score = edge_mean * (std / 64.0)
+        if score > best_score:
+            best_score = score
+            best_name = name
+            best_im = orient_im
+    # Light gentle sharpening without thresholding halos
+    polished = best_im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=110, threshold=4))
+    return best_name, polished
+
+
+def detect_text_block_bounds(img: Image.Image) -> Tuple[int, int, int, int]:
+    """
+    Locates the parchment/paper folio interior by trimming solid black photography borders,
+    white-on-black library caption bars (e.g. BL/OPenn top strip), and dark binding edges.
+    Returns (x0, y0, x1, y1) in original image coordinates.
+    """
+    gray = img.convert("L")
+    w, h = gray.size
+    if w < 120 or h < 120:
+        return (0, 0, w, h)
+    scale = min(1.0, 600.0 / max(w, h))
+    sw, sh = max(20, int(w * scale)), max(20, int(h * scale))
+    sm = gray.resize((sw, sh), Image.Resampling.BILINEAR)
+    data = sm.tobytes()
+
+    def row_is_border(y: int) -> bool:
+        row = data[y * sw : (y + 1) * sw]
+        dark_frac = sum(1 for v in row if v < 72) / sw
+        mean_v = sum(row) / sw
+        # Solid black photography background or white-on-black caption bar
+        return dark_frac > 0.52 or mean_v < 82
+
+    def col_is_border(x: int, ry0: int, ry1: int) -> bool:
+        span = max(1, ry1 - ry0)
+        dark = 0
+        total = 0
+        for y in range(ry0, ry1):
+            v = data[y * sw + x]
+            total += v
+            if v < 72:
+                dark += 1
+        return (dark / span) > 0.52 or (total / span) < 82
+
+    max_trim_y = int(sh * 0.22)
+    max_trim_x = int(sw * 0.22)
+
+    sy0 = 0
+    while sy0 < max_trim_y and row_is_border(sy0):
+        sy0 += 1
+    # Also skip a small dark gap / caption strip separated by thin white frame in top 14%
+    for probe_y in range(sy0, int(sh * 0.14)):
+        if row_is_border(probe_y):
+            sy0 = probe_y + 1
+
+    sy1 = sh
+    while sy1 > sh - max_trim_y and row_is_border(sy1 - 1):
+        sy1 -= 1
+
+    sx0 = 0
+    while sx0 < max_trim_x and col_is_border(sx0, sy0, sy1):
+        sx0 += 1
+
+    sx1 = sw
+    while sx1 > sw - max_trim_x and col_is_border(sx1 - 1, sy0, sy1):
+        sx1 -= 1
+
+    # Safety: never over-crop below 55% of original image dimensions
+    if (sx1 - sx0) < sw * 0.55 or (sy1 - sy0) < sh * 0.55:
+        return (0, 0, w, h)
+
+    inv = 1.0 / scale
+    return (
+        max(0, int(round(sx0 * inv))),
+        max(0, int(round(sy0 * inv))),
+        min(w, int(round(sx1 * inv))),
+        min(h, int(round(sy1 * inv))),
+    )
+
+
+def detect_catchword_box(
+    gray_col: Image.Image,
+    last_line_bottom: int,
+    avg_line_h: float,
+) -> Optional[Tuple[int, int, int, int]]:
+    """
+    Scans below the last main text line for an isolated Hebrew catchword (`שומר דף`,
+    typically bottom-left in RTL manuscripts). Uses localized horizontal-window peak
+    darkness so a short 2-4 letter word like `עלי` is NOT averaged out by empty margin!
+    """
+    w, h = gray_col.size
+    y_start = min(h, last_line_bottom + max(4, int(avg_line_h * 0.15)))
+    y_end = min(h, last_line_bottom + int(avg_line_h * 3.2))
+    if y_end - y_start < 12 or w < 60:
+        return None
+
+    # Focus on left 55% of column (where Hebrew catchwords sit) with local 18%-width window
+    sub = gray_col.crop((0, y_start, int(w * 0.58), y_end))
+    sw, sh = sub.size
+    data = sub.tobytes()
+    win = max(16, int(sw * 0.25))
+    # Estimate parchment background brightness from top/sides of sub-strip
+    bg_samples = sorted(data[:: max(1, len(data) // 400)])
+    bg_med = bg_samples[int(len(bg_samples) * 0.75)] if bg_samples else 230
+
+    row_peaks: List[Tuple[float, int]] = []
+    for y in range(sh):
+        off = y * sw
+        # Sliding window ink darkness (above background)
+        cur = sum(max(0, bg_med - data[off + x]) for x in range(min(win, sw)))
+        best_w = cur
+        best_x = 0
+        for x in range(1, max(1, sw - win)):
+            cur += max(0, bg_med - data[off + x + win - 1]) - max(0, bg_med - data[off + x - 1])
+            if cur > best_w:
+                best_w = cur
+                best_x = x
+        row_peaks.append((best_w / max(1, win), best_x))
+
+    # Reject rows that are uniform dark borders (almost whole width dark)
+    active_rows = []
+    for y, (peak_dark, bx) in enumerate(row_peaks):
+        row = data[y * sw : (y + 1) * sw]
+        dark_frac = sum(1 for v in row if v < bg_med - 28) / max(1, sw)
+        if peak_dark > 16.0 and dark_frac < 0.65:
+            active_rows.append((y, bx))
+
+    if len(active_rows) < 6:
+        return None
+
+    ry0 = active_rows[0][0]
+    ry1 = active_rows[-1][0]
+    if ry1 - ry0 > int(avg_line_h * 2.2):
+        return None
+    # Locate tight horizontal bounds of the ink cluster inside active_rows
+    ink_xs: List[int] = []
+    for y in range(ry0, ry1 + 1):
+        off = y * sw
+        for x in range(sw):
+            if bg_med - data[off + x] > 26:
+                ink_xs.append(x)
+    if len(ink_xs) < 15:
+        return None
+    pad = max(10, int(avg_line_h * 0.35))
+    cx0 = max(0, min(ink_xs) - pad)
+    cx1 = min(w, max(ink_xs) + pad)
+    cy0 = max(0, y_start + ry0 - pad)
+    cy1 = min(h, y_start + ry1 + pad)
+    return (cx0, cy0, cx1, cy1)
+
+
+def extract_margins(img: Image.Image, out_dir: Path, margin_pct: float = 16.0) -> List[Path]:
+    """
+    Crop outer right, outer left, top header, and bottom catchword/footer margin strips
+    for marginal glosses, Masorah, rubric headings, and catchwords (שומרי דף).
+    """
+    m_dir = out_dir / "margins"
+    m_dir.mkdir(parents=True, exist_ok=True)
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    frac = max(0.05, min(0.35, margin_pct / 100.0))
+    mx = max(24, int(round(w * frac)))
+    my = max(24, int(round(h * frac)))
+
+    regions = [
+        ("margin_right.png", (w - mx, 0, w, h), (30, 80, 180)),
+        ("margin_left.png", (0, 0, mx, h), (30, 80, 180)),
+        ("margin_top.png", (0, 0, w, my), (165, 50, 25)),
+        ("margin_bottom.png", (0, h - my, w, h), (25, 120, 65)),
+    ]
+    overview = rgb.copy()
+    draw = ImageDraw.Draw(overview)
+    saved: List[Path] = []
+    for fname, box, color in regions:
+        crop = rgb.crop(box)
+        p = m_dir / fname
+        crop.save(p)
+        saved.append(p)
+        draw.rectangle(box, outline=color, width=3)
+    ov_path = out_dir / "08_margins_overview.png"
+    overview.save(ov_path)
+    saved.append(ov_path)
+    return saved
+
+
+def adaptive_binarize(gray: Image.Image, window: int = 25, offset: int = 12) -> Image.Image:
+    """Fast local-mean adaptive thresholding using box blur."""
+    bg = gray.filter(ImageFilter.BoxBlur(radius=max(1, window // 2)))
+    g_b, b_b = gray.tobytes(), bg.tobytes()
+    out = bytes(0 if g < (b - offset) else 255 for g, b in zip(g_b, b_b))
+    return Image.frombytes("L", gray.size, out)
+
+
+def sauvola_binarize(gray: Image.Image, window: int = 25, k: float = 0.20, r: float = 128.0) -> Image.Image:
+    """
+    True local Sauvola adaptive thresholding:
+        T(x, y) = m(x, y) * [1 + k * (s(x, y) / R - 1)]
+    Uses 2D integral images (summed-area tables) for O(1)-per-pixel local mean & std-dev
+    in pure Python (or NumPy if installed), handling stains and uneven lighting cleanly.
+    """
+    w, h = gray.size
+    half = max(3, window // 2)
+    try:
+        import numpy as np  # type: ignore
+
+        arr = np.asarray(gray, dtype=np.float64)
+        pad_arr = np.pad(arr, half, mode="edge")
+        ii = np.pad(pad_arr, ((1, 0), (1, 0)), mode="constant").cumsum(axis=0).cumsum(axis=1)
+        ii2 = np.pad(pad_arr * pad_arr, ((1, 0), (1, 0)), mode="constant").cumsum(axis=0).cumsum(axis=1)
+        side = 2 * half + 1
+        area = float(side * side)
+        s1 = ii[side:, side:] - ii[:-side, side:] - ii[side:, :-side] + ii[:-side, :-side]
+        s2 = ii2[side:, side:] - ii2[:-side, side:] - ii2[side:, :-side] + ii2[:-side, :-side]
+        mean = s1 / area
+        var = np.maximum(0.0, (s2 / area) - mean * mean)
+        std = np.sqrt(var)
+        thresh = mean * (1.0 + k * ((std / r) - 1.0))
+        bin_arr = np.where(arr < thresh, 0, 255).astype(np.uint8)
+        return Image.fromarray(bin_arr, mode="L")
+    except ImportError:
+        pass
+
+    # Pure-Python integral image fallback (works anywhere Pillow is installed)
+    data = gray.tobytes()
+    row_w = w + 1
+    integ = [0] * ((h + 1) * row_w)
+    integ2 = [0] * ((h + 1) * row_w)
+    for y in range(h):
+        rs1 = 0
+        rs2 = 0
+        src_off = y * w
+        cur_off = (y + 1) * row_w
+        prev_off = y * row_w
+        for x in range(w):
+            v = data[src_off + x]
+            rs1 += v
+            rs2 += v * v
+            integ[cur_off + x + 1] = integ[prev_off + x + 1] + rs1
+            integ2[cur_off + x + 1] = integ2[prev_off + x + 1] + rs2
+
+    out = bytearray(w * h)
+    inv_r = 1.0 / r
+    for y in range(h):
+        y0 = max(0, y - half)
+        y1 = min(h, y + half + 1)
+        r0 = y0 * row_w
+        r1 = y1 * row_w
+        dy = y1 - y0
+        src_off = y * w
+        for x in range(w):
+            x0 = max(0, x - half)
+            x1 = min(w, x + half + 1)
+            area = dy * (x1 - x0)
+            s1 = integ[r1 + x1] - integ[r0 + x1] - integ[r1 + x0] + integ[r0 + x0]
+            s2 = integ2[r1 + x1] - integ2[r0 + x1] - integ2[r1 + x0] + integ2[r0 + x0]
+            mean = s1 / area
+            var = (s2 / area) - mean * mean
+            std = math.sqrt(var) if var > 0.0 else 0.0
+            thresh = mean * (1.0 + k * (std * inv_r - 1.0))
+            out[src_off + x] = 0 if data[src_off + x] < thresh else 255
+    return Image.frombytes("L", (w, h), bytes(out))
+
+
+def remove_bleed_through(img: Image.Image, radius: int = 18, strength: float = 0.36) -> Image.Image:
+    """Suppress faint verso bleed-through while preserving primary recto dark ink strokes."""
+    gray = ImageOps.autocontrast(img.convert("L"), cutoff=1)
+    bg = gray.filter(ImageFilter.BoxBlur(radius=radius))
+    g_b, b_b = gray.tobytes(), bg.tobytes()
+    diffs = [max(0, b - g) for g, b in zip(g_b, b_b)]
+    nonzero = [d for d in diffs if d > 4]
+    if not nonzero:
+        return gray
+    nonzero.sort()
+    p85 = nonzero[int(len(nonzero) * 0.85)]
+    cut = max(10, int(p85 * strength))
+    span = max(12, p85 - cut)
+    out = bytearray(len(g_b))
+    for i, d in enumerate(diffs):
+        if d <= cut:
+            out[i] = 248
+        else:
+            darkness = min(1.0, (d - cut) / span)
+            out[i] = int(round(248 - darkness * 238))
+    res = Image.frombytes("L", gray.size, bytes(out))
+    return res.filter(ImageFilter.UnsharpMask(radius=1.2, percent=120, threshold=2))
+
+
+def _render_quad_from_crop(crop: Image.Image, ink_mode: str, out_path: Path, header_note: str = "") -> Path:
+    crop_rgb = crop.convert("RGB")
+    zw, zh = max(72, int(crop_rgb.width * 3)), max(44, int(crop_rgb.height * 3))
+    v1 = crop_rgb.resize((zw, zh), Image.Resampling.BICUBIC)
+    v2_rgb, v2_gray = enhance_image(v1, ink_mode, use_clahe=True)
+    # In faded/bled mode, PC2/best channel reveals feathered strokes without turning halos into blobs
+    if ink_mode in ("faded", "bled"):
+        _, pc2, pc3 = compute_rgb_pca_components(v1)
+        v3 = pc2.convert("RGB")
+        v3_title = "3. PCA Primary Ink (PC2) 3x"
+        if ink_mode == "bled":
+            best_ch_name, best_ch_im = select_best_bled_ink_channel(v1)
+            v4 = best_ch_im.convert("RGB")
+            v4_title = f"4. Best Channel ({best_ch_name}, No Binarize) 3x"
+        else:
+            v4 = sauvola_binarize(v2_gray, window=31, k=0.20).convert("RGB")
+            v4_title = "4. Sauvola Binarized 3x"
+    else:
+        v3 = remove_bleed_through(v1).convert("RGB")
+        v3_title = "3. Bleed-Cleaned 3x"
+        v4 = sauvola_binarize(v2_gray, window=31, k=0.20).convert("RGB")
+        v4_title = "4. Sauvola Binarized 3x"
+
+    hdr = 22
+    pad = 8
+    top_banner = 24 if header_note else 0
+    cw = zw * 2 + pad * 3
+    ch = top_banner + (zh + hdr) * 2 + pad * 3
+    quad = Image.new("RGB", (cw, ch), (242, 240, 236))
+    draw = ImageDraw.Draw(quad)
+    if header_note:
+        draw.rectangle([0, 0, cw, top_banner], fill=(24, 44, 96))
+        draw.text((pad, 5), header_note[:80], fill=(255, 255, 255))
+    panels = [
+        ("1. Original 3x", v1, pad, top_banner + pad),
+        ("2. Enhanced + CLAHE 3x", v2_rgb, pad * 2 + zw, top_banner + pad),
+        (v3_title, v3, pad, top_banner + pad * 2 + zh + hdr),
+        (v4_title, v4, pad * 2 + zw, top_banner + pad * 2 + zh + hdr),
+    ]
+    for title, im, px, py in panels:
+        draw.rectangle([px, py, px + zw, py + hdr], fill=(35, 38, 46))
+        draw.text((px + 6, py + 5), title, fill=(255, 255, 255))
+        quad.paste(im, (px, py + hdr))
+    quad.save(out_path)
+    return out_path
+
+
+def build_word_quad(img: Image.Image, crop_pct: str, ink_mode: str, out_path: Path) -> Path:
+    """
+    Build a 2x2 diagnostic 3x-magnified quad for an uncertain word `[?]`:
+      [1] Original RGB 3x    | [2] Enhanced + CLAHE 3x
+      [3] Bleed/PCA 3x       | [4] Sauvola Binarized 3x
+    """
+    parts = [float(p.strip()) for p in crop_pct.split(",")]
+    if len(parts) != 4:
+        raise ValueError("--word-quad requires 4 comma-separated percentages: X,Y,W,H")
+    x0 = int(img.width * parts[0] / 100.0)
+    y0 = int(img.height * parts[1] / 100.0)
+    x1 = int(img.width * min(100.0, parts[0] + parts[2]) / 100.0)
+    y1 = int(img.height * min(100.0, parts[1] + parts[3]) / 100.0)
+    crop = img.crop((x0, y0, max(x0 + 4, x1), max(y0 + 4, y1)))
+    return _render_quad_from_crop(crop, ink_mode, out_path)
+
+
+def batch_crop_word_quads(img: Image.Image, boxes_json: Path, ink_mode: str, out_dir: Path) -> List[Path]:
+    """
+    Batch-generates 3x diagnostic word quads from a JSON target list produced by
+    `triage_manuscript.py`. Each target has pixel `bbox: [x, y, w, h]` (or `crop_pct: [x,y,w,h]`),
+    `line_no`, `word_index`, and optional `text`/`conf`.
+    """
+    payload = json.loads(boxes_json.read_text(encoding="utf-8-sig"))
+    targets: List[Dict[str, Any]] = payload.get("targets", payload) if isinstance(payload, dict) else payload
+    q_dir = out_dir / "word_quads"
+    q_dir.mkdir(parents=True, exist_ok=True)
+    saved: List[Path] = []
+    w_img, h_img = img.size
+    for idx, t in enumerate(targets, start=1):
+        line_no = int(t.get("line_no", 0))
+        word_idx = int(t.get("word_index", idx))
+        pad_px = int(t.get("pad_px", 14))
+        if "bbox" in t and isinstance(t["bbox"], list) and len(t["bbox"]) == 4:
+            bx, by, bw, bh = [float(v) for v in t["bbox"]]
+            x0 = max(0, int(round(bx)) - pad_px)
+            y0 = max(0, int(round(by)) - pad_px)
+            x1 = min(w_img, int(round(bx + bw)) + pad_px)
+            y1 = min(h_img, int(round(by + bh)) + pad_px)
+        elif "crop_pct" in t and isinstance(t["crop_pct"], list) and len(t["crop_pct"]) == 4:
+            px, py, pw, ph = [float(v) for v in t["crop_pct"]]
+            x0 = max(0, int(w_img * px / 100.0))
+            y0 = max(0, int(h_img * py / 100.0))
+            x1 = min(w_img, int(w_img * min(100.0, px + pw) / 100.0))
+            y1 = min(h_img, int(h_img * min(100.0, py + ph) / 100.0))
+        else:
+            continue
+        if x1 <= x0 + 2 or y1 <= y0 + 2:
+            continue
+        crop = img.crop((x0, y0, x1, y1))
+        conf_str = f"conf={float(t['conf']):.2f}" if "conf" in t else ""
+        label_slug = re.sub(r"[^0-9A-Za-z_-]+", "", str(t.get("id", "")))
+        fname = f"L{line_no:02d}_W{word_idx:02d}" + (f"_{label_slug}" if label_slug else "") + "_quad_3x.png"
+        header = f"Line {line_no} Word {word_idx} {conf_str}".strip()
+        out_p = q_dir / fname
+        _render_quad_from_crop(crop, ink_mode, out_p, header_note=header)
+        saved.append(out_p)
+    return saved
+
+
+def _find_valley_seam(gray_strip: Image.Image) -> List[int]:
+    """Dynamic-programming lowest-darkness seam between two crowded cursive lines."""
+    w, h = gray_strip.size
+    if h <= 2 or w <= 2:
+        return [h // 2] * max(1, w)
+    data = gray_strip.tobytes()
+    mid = h / 2.0
+    dp = [0.0] * h
+    back = [[0] * h for _ in range(w)]
+    for y in range(h):
+        dp[y] = (255 - data[y * w]) + abs(y - mid) * 1.5
+    for x in range(1, w):
+        ndp = [0.0] * h
+        for y in range(h):
+            best_p = y
+            best_v = dp[y]
+            if y > 0 and dp[y - 1] + 2.5 < best_v:
+                best_v = dp[y - 1] + 2.5
+                best_p = y - 1
+            if y + 1 < h and dp[y + 1] + 2.5 < best_v:
+                best_v = dp[y + 1] + 2.5
+                best_p = y + 1
+            ndp[y] = best_v + (255 - data[y * w + x]) + abs(y - mid) * 0.6
+            back[x][y] = best_p
+        dp = ndp
+    cur = min(range(h), key=lambda y: dp[y])
+    seam = [0] * w
+    for x in range(w - 1, -1, -1):
+        seam[x] = cur
+        cur = back[x][cur]
+    return seam
+
+
+def _crop_line_with_seams(
+    enhanced: Image.Image, cx0: int, cx1: int, sy0: int, sy1: int, top_seam: List[int], bot_seam: List[int]
+) -> Image.Image:
+    crop = enhanced.crop((cx0, sy0, cx1, sy1)).convert("RGB")
+    w, h = crop.size
+    pix = crop.load()
+    bg = (248, 246, 240)
+    for x in range(w):
+        ty = top_seam[min(x, len(top_seam) - 1)] - sy0
+        by = bot_seam[min(x, len(bot_seam) - 1)] - sy0
+        for y in range(max(0, min(h, ty))):
+            pix[x, y] = bg
+        for y in range(max(0, min(h, by)), h):
+            pix[x, y] = bg
+    return crop
+
+
+def detect_columns_rtl(gray: Image.Image, mode: str) -> List[Tuple[int, int]]:
+    """Return list of (x0, x1) columns in RTL reading order (right column first)."""
+    w, _ = gray.size
+    if mode == "1":
+        return [(0, w)]
+    if mode == "2":
+        mid = w // 2
+        return [(mid, w), (0, mid)]
+    small = gray.resize((min(w, 800), min(gray.height, 800)), Image.Resampling.BILINEAR)
+    sw = small.width
+    prof = _col_darkness_profile(small)
+    mean_v = sum(prof) / max(len(prof), 1)
+    lo, hi = int(sw * 0.40), int(sw * 0.60)
+    if hi <= lo:
+        return [(0, w)]
+    center_slice = prof[lo:hi]
+    min_val = min(center_slice)
+    min_idx = lo + center_slice.index(min_val)
+    left_avg = sum(prof[int(sw * 0.15) : lo]) / max(lo - int(sw * 0.15), 1)
+    right_avg = sum(prof[hi : int(sw * 0.85)]) / max(int(sw * 0.85) - hi, 1)
+    if min_val < 0.45 * min(left_avg, right_avg) and min(left_avg, right_avg) > mean_v * 0.5:
+        split_x = int(round((min_idx / sw) * w))
+        return [(split_x, w), (0, split_x)]
+    return [(0, w)]
+
+
+def segment_lines(
+    gray_col: Image.Image,
+    min_line_height: int = 12,
+    pad_ratio: float = 0.38,
+) -> List[Tuple[int, int]]:
+    """
+    Segment horizontal text lines using smoothed row darkness projection + horizontal
+    stroke-transition filtering (rejects solid dark photography borders / caption bars)
+    and generous vertical padding (`pad_ratio=0.38`) so tall `ל` ascenders and `ך/ן/ף/ץ/ק`
+    descenders are never clipped.
+    """
+    w, h = gray_col.size
+    work_w = min(w, 600)
+    work = gray_col.resize((work_w, h), Image.Resampling.BILINEAR) if w > work_w else gray_col
+    w_bytes = work.tobytes()
+    prof = _row_darkness_profile(work)
+
+    # Compute per-row horizontal transition activity (real handwriting alternates ink/paper;
+    # solid black borders, bindings, and uniform bars have high darkness but low transitions!)
+    row_is_solid_bar = [False] * h
+    for y in range(h):
+        row = w_bytes[y * work_w : (y + 1) * work_w]
+        dark_frac = sum(1 for v in row if v < 85) / max(1, work_w)
+        transitions = sum(1 for x in range(work_w - 1) if abs(row[x] - row[x + 1]) > 22)
+        if dark_frac > 0.62 and transitions < max(6, int(work_w * 0.035)):
+            row_is_solid_bar[y] = True
+
+    smooth = []
+    for i in range(h):
+        if row_is_solid_bar[i]:
+            smooth.append(0.0)
+            continue
+        a, b = max(0, i - 2), min(h, i + 3)
+        vals = [prof[k] for k in range(a, b) if not row_is_solid_bar[k]]
+        smooth.append((sum(vals) / len(vals)) if vals else 0.0)
+
+    sorted_vals = sorted(smooth)
+    baseline = sorted_vals[int(len(sorted_vals) * 0.25)]
+    peak = sorted_vals[int(len(sorted_vals) * 0.95)]
+    if peak - baseline < 3.0:
+        return [(0, h)]
+    thresh = baseline + (peak - baseline) * 0.22
+    bands: List[Tuple[int, int]] = []
+    in_band = False
+    start = 0
+    for y, val in enumerate(smooth):
+        if val >= thresh and not in_band:
+            in_band = True
+            start = y
+        elif val < thresh and in_band:
+            in_band = False
+            if y - start >= min_line_height:
+                bands.append((start, y))
+    if in_band and h - start >= min_line_height:
+        bands.append((start, h))
+    if not bands:
+        return [(0, h)]
+
+    # Filter out residual ultra-dark solid strips (e.g. thick black header bars)
+    clean_bands: List[Tuple[int, int]] = []
+    for y0, y1 in bands:
+        mid_y = (y0 + y1) // 2
+        row = w_bytes[mid_y * work_w : (mid_y + 1) * work_w]
+        dark_frac = sum(1 for v in row if v < 75) / max(1, work_w)
+        if dark_frac > 0.70:
+            continue
+        clean_bands.append((y0, y1))
+    if not clean_bands:
+        clean_bands = bands
+
+    avg_h = sum(y1 - y0 for y0, y1 in clean_bands) / len(clean_bands)
+    pad = max(12, int(round(avg_h * pad_ratio)))
+    return [(max(0, y0 - pad), min(h, y1 + pad)) for y0, y1 in clean_bands]
+
+
+def _save_line_group(
+    enhanced: Image.Image,
+    cx0: int,
+    cx1: int,
+    bands: List[Tuple[int, int]],
+    start_idx: int,
+    end_idx: int,
+    out_path: Path,
+) -> None:
+    gy0 = bands[start_idx][0]
+    gy1 = bands[end_idx - 1][1]
+    crop = enhanced.crop((cx0, gy0, cx1, gy1)).convert("RGB")
+    gutter = 42
+    canvas = Image.new("RGB", (crop.width + gutter, crop.height), (250, 248, 242))
+    canvas.paste(crop, (0, 0))
+    draw = ImageDraw.Draw(canvas)
+    for idx in range(start_idx, end_idx):
+        by0, by1 = bands[idx]
+        mid_y = max(2, ((by0 + by1) // 2) - gy0 - 6)
+        draw.text((crop.width + 8, mid_y), f"{idx + 1}", fill=(200, 0, 0))
+    canvas.save(out_path)
+
+
+def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace) -> str:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    img = Image.open(in_path)
+    img = ImageOps.exif_transpose(img)
+
+    notes: List[str] = []
+    # v3.5 Low-Resolution Guard: warn prominently if image < 2500px (web preview vs full OPenn/IIIF master)
+    max_dim = max(img.width, img.height)
+    if max_dim < 2500:
+        print(
+            f"WARNING [LOW-RES]: {in_path.name} is {img.width}x{img.height}px (< 2500px). "
+            "Web-sized previews blur feathered/bled paper ink and small diacritics! "
+            "Download the full master scan via `fetch_iiif.py` (OPenn `data/master/` or IIIF `full/full`) for maximum accuracy.",
+            file=sys.stderr,
+        )
+        notes.append(f"LOW-RES-WARN={img.width}x{img.height}")
+
+    skew_angle = 0.0
+    if args.deskew:
+        img, skew_angle = auto_deskew(img)
+
+    # v3.3/v3.4/v3.5 BUG FIX: Run --crop-pct, --word-quad, and --crop-boxes WITHOUT silently aborting full-page steps!
+    has_crop_ops = bool(args.crop_pct or args.word_quad or args.crop_boxes)
+    has_full_page_flags = bool(
+        args.lines
+        or args.binarize
+        or args.sauvola
+        or args.bleed_through
+        or args.channels
+        or args.pca
+        or args.margins
+        or args.clahe
+        or args.ink_mode != "auto"
+    )
+
+    if args.crop_pct:
+        parts = [float(p.strip()) for p in args.crop_pct.split(",")]
+        if len(parts) != 4:
+            raise ValueError("--crop-pct requires 4 comma-separated percentages: X,Y,W,H")
+        x0 = int(img.width * parts[0] / 100.0)
+        y0 = int(img.height * parts[1] / 100.0)
+        x1 = int(img.width * min(100.0, parts[0] + parts[2]) / 100.0)
+        y1 = int(img.height * min(100.0, parts[1] + parts[3]) / 100.0)
+        crop = img.crop((x0, y0, max(x0 + 4, x1), max(y0 + 4, y1)))
+        zoom = crop.resize((int(crop.width * 2.5), int(crop.height * 2.5)), Image.Resampling.BICUBIC)
+        zoom_enh, _ = enhance_image(zoom, args.ink_mode, use_clahe=args.clahe)
+        zoom_path = out_dir / "crop_zoom_2.5x.png"
+        zoom_enh.save(zoom_path)
+        notes.append(f"crop={zoom_path.name}")
+
+    if args.word_quad:
+        qp = build_word_quad(img, args.word_quad, args.ink_mode, out_dir / "word_quad_3x.png")
+        notes.append(f"word_quad={qp.name}")
+
+    if args.crop_boxes:
+        cropped_quads = batch_crop_word_quads(img, Path(args.crop_boxes), args.ink_mode, out_dir)
+        notes.append(f"word_quads={len(cropped_quads)}")
+
+    if has_crop_ops and not has_full_page_flags and not args.deskew:
+        return (
+            f"Done ({in_path.name}): {', '.join(notes)} "
+            f"(standalone crop/quad mode; add --lines/--binarize/--channels/--pca/--margins to also process full page)"
+        )
+
+    # v3.5 Text-Block Border & Caption Bar Trimming (removes black camera borders / BL caption bars before segmentation)
+    work_img = img
+    if not args.no_trim_borders and (args.trim_borders or args.lines):
+        bx0, by0, bx1, by1 = detect_text_block_bounds(img)
+        if (bx0, by0, bx1, by1) != (0, 0, img.width, img.height):
+            work_img = img.crop((bx0, by0, bx1, by1))
+            notes.append(f"trimmed_borders={work_img.width}x{work_img.height}")
+
+    enhanced, gray = enhance_image(work_img, args.ink_mode, use_clahe=args.clahe)
+    enhanced.save(out_dir / "01_enhanced.png")
+    gray.save(out_dir / "02_grayscale_highcontrast.png")
+
+    if args.channels or args.ink_mode == "bled":
+        extract_rgb_channels(work_img, out_dir)
+        notes.append("channels=R/G/B/palimpsest")
+
+    if args.pca or args.channels or args.ink_mode in ("faded", "bled"):
+        extract_pca_channels(work_img, out_dir)
+        notes.append("pca=PC1/PC2/PC3")
+
+    if args.ink_mode == "bled":
+        best_ch_name, best_ch_im = select_best_bled_ink_channel(work_img)
+        best_ch_im.save(out_dir / "03_best_bled_channel.png")
+        # Use the sharpest non-binarized channel for line segmentation & reading!
+        gray = best_ch_im
+        notes.append(f"best_bled_channel={best_ch_name}")
+
+    if args.margins:
+        extract_margins(enhanced, out_dir, margin_pct=args.margin_pct)
+        notes.append(f"margins={args.margin_pct:.0f}%")
+
+    if args.bleed_through:
+        remove_bleed_through(work_img).save(out_dir / "05_bleed_cleaned.png")
+        notes.append("bleed_cleaned=yes")
+
+    if args.ink_mode == "red":
+        extract_red_ink(work_img).save(out_dir / "04_red_ink.png")
+        notes.append("red_ink=yes")
+
+    # v3.5 Bled-Ink Guard: NEVER binarize feathered paper ink unless explicitly forced!
+    if (args.binarize or args.sauvola) and not args.no_binarize:
+        if args.ink_mode == "bled":
+            print(
+                "NOTICE: Skipping Sauvola binarization in `--ink-mode bled` (binarization turns feathered ink halos into blobs). "
+                "Read from `03_best_bled_channel.png` and `channels/pca_pc2_primary_ink.png` instead.",
+                file=sys.stderr,
+            )
+            notes.append("binarize=skipped(bled-ink)")
+        else:
+            method = "sauvola" if args.sauvola else args.binarize_method
+            if method == "sauvola":
+                sauvola_binarize(gray).save(out_dir / "06_binarized.png")
+                notes.append("binarize=sauvola")
+            else:
+                adaptive_binarize(gray).save(out_dir / "06_binarized.png")
+                notes.append("binarize=box")
+
+    if args.lines:
+        cols = detect_columns_rtl(gray, args.columns)
+        line_src = gray.convert("RGB") if args.ink_mode == "bled" else enhanced
+        overview = line_src.copy()
+        draw = ImageDraw.Draw(overview)
+        total_lines = 0
+        total_groups = 0
+        catchwords_found = 0
+        group_size = max(0, int(args.group_size))
+        for ci, (cx0, cx1) in enumerate(cols, start=1):
+            col_gray = gray.crop((cx0, 0, cx1, gray.height))
+            bands = segment_lines(col_gray, pad_ratio=args.line_pad_ratio)
+            sub_dir = out_dir / "lines" / (f"col{ci}" if len(cols) > 1 else "")
+            if not args.skip_single_lines:
+                sub_dir.mkdir(parents=True, exist_ok=True)
+            seams: List[List[int]] = []
+            if args.seam_lines and len(bands) > 1:
+                col_w = cx1 - cx0
+                seams.append([bands[0][0]] * col_w)
+                for bi in range(len(bands) - 1):
+                    mid_top = max(0, (bands[bi][0] + bands[bi][1]) // 2)
+                    mid_bot = min(gray.height, (bands[bi + 1][0] + bands[bi + 1][1]) // 2)
+                    strip = col_gray.crop((0, mid_top, col_w, max(mid_top + 3, mid_bot)))
+                    local_seam = _find_valley_seam(strip)
+                    seams.append([mid_top + sy for sy in local_seam])
+                seams.append([bands[-1][1]] * col_w)
+            for li, (y0, y1) in enumerate(bands, start=1):
+                if not args.skip_single_lines:
+                    if seams:
+                        ts, bs = seams[li - 1], seams[li]
+                        sy0 = max(0, min(y0, min(ts)))
+                        sy1 = min(gray.height, max(y1, max(bs)))
+                        line_img = _crop_line_with_seams(line_src, cx0, cx1, sy0, sy1, ts, bs)
+                    else:
+                        line_img = line_src.crop((cx0, y0, cx1, y1))
+                    line_img.save(sub_dir / f"line_{li:02d}.png")
+                draw.rectangle([cx0 + 2, y0, cx1 - 2, y1], outline=(200, 30, 30), width=2)
+                draw.text((cx1 - 36, y0 + 2), f"{li}", fill=(200, 0, 0))
+                total_lines += 1
+
+            # v3.5 Catchword (שומר דף) preservation below the last main line
+            if bands:
+                avg_h = sum(y1 - y0 for y0, y1 in bands) / len(bands)
+                cw = detect_catchword_box(col_gray, bands[-1][1], avg_h)
+                if cw:
+                    cwx0, cwy0, cwx1, cwy1 = cw
+                    cw_crop = line_src.crop((cx0 + cwx0, cwy0, cx0 + cwx1, cwy1))
+                    cw_name = f"catchword_col{ci}.png" if len(cols) > 1 else "catchword.png"
+                    cw_crop.save(out_dir / cw_name)
+                    draw.rectangle([cx0 + cwx0, cwy0, cx0 + cwx1, cwy1], outline=(20, 128, 60), width=3)
+                    draw.text((cx0 + cwx0 + 4, max(0, cwy0 - 14)), "CW", fill=(20, 128, 60))
+                    catchwords_found += 1
+
+            if group_size > 0 and bands:
+                grp_dir = out_dir / "line_groups" / (f"col{ci}" if len(cols) > 1 else "")
+                grp_dir.mkdir(parents=True, exist_ok=True)
+                for gi, start_i in enumerate(range(0, len(bands), group_size), start=1):
+                    end_i = min(len(bands), start_i + group_size)
+                    gname = f"group_{gi:02d}_L{start_i + 1:02d}-{end_i:02d}.png"
+                    _save_line_group(line_src, cx0, cx1, bands, start_i, end_i, grp_dir / gname)
+                    total_groups += 1
+        overview.save(out_dir / "07_lines_overview.png")
+        notes.append(f"columns={len(cols)}, lines={total_lines}, groups={total_groups}, catchwords={catchwords_found}")
+
+    extra = (", " + ", ".join(notes)) if notes else ""
+    return f"Done ({in_path.name}): deskew={skew_angle:.1f}deg{extra}, out={out_dir}"
+
+
+def _worker_call(task: Tuple[Path, Path, argparse.Namespace]) -> str:
+    return process_single_image(*task)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Cross-platform Manuscript Enhancement & Line Segmentation Lab (v3.5).")
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--input", help="Path to a single manuscript image (PNG/JPG/TIFF/WEBP).")
+    src.add_argument("--input-dir", help="Directory of manuscript images to batch-process in parallel.")
+    ap.add_argument("--out-dir", required=True, help="Output directory for enhanced images and line crops.")
+    ap.add_argument("--deskew", action="store_true", help="Auto-correct small page rotation skew.")
+    ap.add_argument("--lines", action="store_true", help="Auto-segment lines (with border trimming & catchword detection).")
+    ap.add_argument("--trim-borders", action="store_true", help="Trim black camera borders/caption bars before processing (default ON with --lines).")
+    ap.add_argument("--no-trim-borders", action="store_true", help="Disable automatic dark border/caption bar trimming.")
+    ap.add_argument("--line-pad-ratio", type=float, default=0.38, help="Vertical ascender/descender padding ratio for line crops (default 0.38).")
+    ap.add_argument("--group-size", type=int, default=5, help="Lines per numbered reading strip in line_groups/ (default 5; 0 disables).")
+    ap.add_argument("--skip-single-lines", action="store_true", help="Skip saving individual lines/ PNGs (only save line_groups/ + overview).")
+    ap.add_argument("--columns", choices=["auto", "1", "2"], default="auto", help="Column layout (RTL order).")
+    ap.add_argument("--ink-mode", choices=["auto", "black", "brown", "red", "faded", "bled"], default="auto", help="Use `bled` for feathered paper ink (skips Sauvola, selects crispest PCA/RGB channel).")
+    ap.add_argument("--clahe", action="store_true", help="Apply tile-based CLAHE local contrast equalization (ideal for water stains / uneven parchment).")
+    ap.add_argument("--binarize", action="store_true", help="Generate adaptive binarized image (06_binarized.png; skipped in --ink-mode bled).")
+    ap.add_argument("--no-binarize", action="store_true", help="Explicitly disable binarization even if --binarize/--sauvola is passed.")
+    ap.add_argument("--sauvola", action="store_true", help="Shorthand for --binarize --binarize-method sauvola.")
+    ap.add_argument("--binarize-method", choices=["sauvola", "box"], default="sauvola", help="Local thresholding method (default: sauvola).")
+    ap.add_argument("--bleed-through", action="store_true", help="Generate verso bleed-through cleaned image (05_bleed_cleaned.png).")
+    ap.add_argument("--channels", action="store_true", help="Export separated R, G, B, palimpsest diff, and RGB PCA channels (channels/).")
+    ap.add_argument("--pca", action="store_true", help="Export RGB PCA PC1/PC2/PC3 orthogonal ink/undertext channels (ideal for Genizah/censored/bled ink).")
+    ap.add_argument("--margins", action="store_true", help="Export outer right/left/top/bottom margin strips for glosses/Masorah (margins/).")
+    ap.add_argument("--margin-pct", type=float, default=16.0, help="Margin strip width/height percentage for --margins (default 16).")
+    ap.add_argument("--seam-lines", action="store_true", help="Use wavy valley-path seams when slicing individual lines (for crowded cursive).")
+    ap.add_argument("--crop-pct", default="", help="Optional X,Y,W,H percentage crop magnified 2.5x (runs alongside any full-page flags).")
+    ap.add_argument("--word-quad", default="", help="Optional X,Y,W,H percentage crop -> 4-view 3x diagnostic quad (runs alongside any full-page flags).")
+    ap.add_argument("--crop-boxes", default="", help="Optional JSON file from triage_manuscript.py to batch-generate 3x diagnostic word quads.")
+    ap.add_argument("--jobs", type=int, default=max(1, min(4, os.cpu_count() or 2)), help="Parallel workers for --input-dir.")
+    args = ap.parse_args()
+
+    out_dir = Path(args.out_dir)
+    if args.input:
+        in_path = Path(args.input)
+        if not in_path.exists():
+            print(f"ERROR: Input image not found: {in_path}", file=sys.stderr)
+            sys.exit(1)
+        print(process_single_image(in_path, out_dir, args))
+        return
+
+    in_dir = Path(args.input_dir)
+    if not in_dir.is_dir():
+        print(f"ERROR: Input directory not found: {in_dir}", file=sys.stderr)
+        sys.exit(1)
+    exts = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp"}
+    images = sorted(p for p in in_dir.iterdir() if p.is_file() and p.suffix.lower() in exts)
+    if not images:
+        print(f"ERROR: No images found in {in_dir}", file=sys.stderr)
+        sys.exit(1)
+    tasks = [(p, out_dir / p.stem, args) for p in images]
+    if args.jobs <= 1 or len(tasks) == 1:
+        for t in tasks:
+            print(_worker_call(t))
+    else:
+        with ProcessPoolExecutor(max_workers=args.jobs) as ex:
+            for msg in ex.map(_worker_call, tasks):
+                print(msg)
+
+
+if __name__ == "__main__":
+    main()

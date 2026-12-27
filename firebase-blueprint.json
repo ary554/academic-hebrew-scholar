@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated scholar account profile and default paleographic preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "defaultTradition": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "defaultTradition", "createdAt", "updatedAt"]
+    },
+    "ManuscriptProject": {
+      "title": "ManuscriptProject",
+      "description": "A saved manuscript decoding workspace with image processing settings, semantic zones, line transcriptions, HTR draft, and 4-layer scholarly output.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "shelfmark": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["upload", "iiif", "sample"]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "manifestUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "folioLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "tradition": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "confidence": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "imageSettings": {
+          "type": "object"
+        },
+        "zones": {
+          "type": "array"
+        },
+        "lines": {
+          "type": "array"
+        },
+        "layers": {
+          "type": "object"
+        },
+        "htrDraftText": {
+          "type": "string",
+          "maxLength": 25000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "sourceType", "tradition", "createdAt", "updatedAt"]
+    },
+    "ScribeGlyph": {
+      "title": "ScribeGlyph",
+      "description": "A cropped verified letter specimen for the visual Scribe's Alphabet confusion-pair table.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "letter": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "confusionGroup": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "anchorWord": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "folioLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lineNumber": {
+          "type": "number"
+        },
+        "verifiedPass": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "cropDataUrl": {
+          "type": "string",
+          "maxLength": 45000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "letter", "confusionGroup", "anchorWord", "cropDataUrl", "createdAt"]
+    },
+    "TextualWitness": {
+      "title": "TextualWitness",
+      "description": "A textual witness transcription for multi-witness collation, apparatus generation, and TEI-XML export.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "siglum": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "isBase": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "siglum", "label", "isBase", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private scholar profile and default settings."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ManuscriptProject" },
+      "description": "Saved manuscript projects belonging to a scholar."
+    },
+    "/users/{userId}/projects/{projectId}/glyphs/{glyphId}": {
+      "schema": { "$ref": "#/entities/ScribeGlyph" },
+      "description": "Cropped visual Scribe's Alphabet letter specimens for a manuscript project."
+    },
+    "/users/{userId}/projects/{projectId}/witnesses/{witnessId}": {
+      "schema": { "$ref": "#/entities/TextualWitness" },
+      "description": "Textual witnesses stored for collation and apparatus generation within a project."
+    }
+  }
+}

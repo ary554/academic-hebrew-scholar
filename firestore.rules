@@ -1,0 +1,223 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function parentProjectExistsAndOwned(userId, projectId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/projects/$(projectId))
+        && get(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'defaultTradition', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'defaultTradition', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && data.defaultTradition is string && data.defaultTradition.size() >= 1 && data.defaultTradition.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'sourceType', 'tradition', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'shelfmark', 'sourceType', 'sourceUrl', 'manifestUrl',
+          'folioLabel', 'tradition', 'confidence', 'imageSettings', 'zones', 'lines',
+          'layers', 'htrDraftText', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId == userId && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && (!('shelfmark' in data) || (data.shelfmark is string && data.shelfmark.size() <= 160))
+        && data.sourceType is string && data.sourceType in ['upload', 'iiif', 'sample']
+        && (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 1000))
+        && (!('manifestUrl' in data) || (data.manifestUrl is string && data.manifestUrl.size() <= 1000))
+        && (!('folioLabel' in data) || (data.folioLabel is string && data.folioLabel.size() <= 120))
+        && data.tradition is string && data.tradition.size() >= 1 && data.tradition.size() <= 40
+        && (!('confidence' in data) || (data.confidence is string && data.confidence.size() <= 24))
+        && (!('imageSettings' in data) || (data.imageSettings is map && data.imageSettings.size() <= 25))
+        && (!('zones' in data) || (data.zones is list && data.zones.size() <= 40 && (data.zones.size() == 0 || data.zones[0] is map)))
+        && (!('lines' in data) || (data.lines is list && data.lines.size() <= 180 && (data.lines.size() == 0 || data.lines[0] is map)))
+        && (!('layers' in data) || (data.layers is map && data.layers.size() <= 12))
+        && (!('htrDraftText' in data) || (data.htrDraftText is string && data.htrDraftText.size() <= 25000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGlyph(data, userId, projectId) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'letter', 'confusionGroup', 'anchorWord', 'cropDataUrl', 'createdAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'projectId', 'letter', 'confusionGroup', 'anchorWord',
+          'folioLabel', 'lineNumber', 'verifiedPass', 'notes', 'cropDataUrl', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.letter is string && data.letter.size() >= 1 && data.letter.size() <= 8
+        && data.confusionGroup is string && data.confusionGroup.size() >= 1 && data.confusionGroup.size() <= 24
+        && data.anchorWord is string && data.anchorWord.size() >= 1 && data.anchorWord.size() <= 64
+        && (!('folioLabel' in data) || (data.folioLabel is string && data.folioLabel.size() <= 64))
+        && (!('lineNumber' in data) || (data.lineNumber is int && data.lineNumber >= 0 && data.lineNumber <= 500))
+        && (!('verifiedPass' in data) || (data.verifiedPass is int && data.verifiedPass >= 1 && data.verifiedPass <= 5))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 400))
+        && data.cropDataUrl is string && data.cropDataUrl.size() >= 10 && data.cropDataUrl.size() <= 45000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWitness(data, userId, projectId) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'siglum', 'label', 'isBase', 'text', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'projectId', 'siglum', 'label', 'isBase', 'text', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.siglum is string && data.siglum.size() >= 1 && data.siglum.size() <= 24
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 160
+        && data.isBase is bool
+        && data.text is string && data.text.size() <= 60000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. User Profile (PII isolated strictly to owner)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'defaultTradition', 'updatedAt']);
+      allow delete: if false;
+
+      // 2. Manuscript Projects
+      match /projects/{projectId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(projectId)
+          && existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId) && isValidId(projectId)
+          && isValidProject(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId) && isValidId(projectId)
+          && isValidProject(incoming(), userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action A: Update metadata & source
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'shelfmark', 'sourceType', 'sourceUrl', 'manifestUrl', 'folioLabel', 'tradition', 'confidence', 'updatedAt'
+            ]) ||
+            // Action B: Update workspace state (imaging, zones, lines, HTR, 4-layers)
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'shelfmark', 'folioLabel', 'tradition', 'confidence',
+              'imageSettings', 'zones', 'lines', 'layers', 'htrDraftText', 'updatedAt'
+            ])
+          );
+        allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(projectId)
+          && existing().ownerId == request.auth.uid;
+
+        // 3. Visual Scribe's Alphabet Glyphs (Subcollection with Master Gate)
+        match /glyphs/{glyphId} {
+          allow get: if isOwner(userId) && isValidId(userId) && isValidId(projectId) && isValidId(glyphId)
+            && existing().ownerId == request.auth.uid
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow list: if isOwner(userId) && existing().ownerId == request.auth.uid
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow create: if isVerifiedOwner(userId)
+            && isValidId(userId) && isValidId(projectId) && isValidId(glyphId)
+            && isValidGlyph(incoming(), userId, projectId)
+            && incoming().createdAt == request.time
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow update: if isVerifiedOwner(userId)
+            && isValidId(userId) && isValidId(projectId) && isValidId(glyphId)
+            && isValidGlyph(incoming(), userId, projectId)
+            && existing().ownerId == request.auth.uid
+            && incoming().ownerId == existing().ownerId
+            && incoming().projectId == existing().projectId
+            && incoming().createdAt == existing().createdAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['letter', 'confusionGroup', 'anchorWord', 'verifiedPass', 'notes'])
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(projectId) && isValidId(glyphId)
+            && existing().ownerId == request.auth.uid
+            && parentProjectExistsAndOwned(userId, projectId);
+        }
+
+        // 4. Textual Witnesses (Subcollection with Master Gate)
+        match /witnesses/{witnessId} {
+          allow get: if isOwner(userId) && isValidId(userId) && isValidId(projectId) && isValidId(witnessId)
+            && existing().ownerId == request.auth.uid
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow list: if isOwner(userId) && existing().ownerId == request.auth.uid
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow create: if isVerifiedOwner(userId)
+            && isValidId(userId) && isValidId(projectId) && isValidId(witnessId)
+            && isValidWitness(incoming(), userId, projectId)
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow update: if isVerifiedOwner(userId)
+            && isValidId(userId) && isValidId(projectId) && isValidId(witnessId)
+            && isValidWitness(incoming(), userId, projectId)
+            && existing().ownerId == request.auth.uid
+            && incoming().ownerId == existing().ownerId
+            && incoming().projectId == existing().projectId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['siglum', 'label', 'isBase', 'text', 'updatedAt'])
+            && parentProjectExistsAndOwned(userId, projectId);
+          allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(projectId) && isValidId(witnessId)
+            && existing().ownerId == request.auth.uid
+            && parentProjectExistsAndOwned(userId, projectId);
+        }
+      }
+    }
+  }
+}

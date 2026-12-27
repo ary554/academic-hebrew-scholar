@@ -1,0 +1,8 @@
+{
+  "name": "מעבדת פלאוגרפיה — Academic Hebrew Scholar v3.3",
+  "description": "מעבדת פענוח כתבי יד עבריים מכל המסורות, עיבוד תמונה מתקדם, לוח אלפבית חזותי של הסופר, הצלבת HTR, השוואת עדי נוסח וייצוא חבילת שדרוג v3.3 למאגר academic-hebrew-scholar-remote.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

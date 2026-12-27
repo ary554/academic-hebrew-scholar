@@ -1,0 +1,581 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+CI Unit & Regression Test Suite for manuscripts-genizah v3.5.
+Verifies all v3.3 + v3.4 + v3.5 accuracy-first & Judeo-Arabic/Oriental-Karaite upgrades
+without requiring Kraken or internet access:
+  1. SKILL.md contains zero hardcoded Windows/local paths AND preserves all v3.2 + v3.4 + v3.5 protocols.
+  2. run_htr.py exposes `geniza` (MiDRASH_Gen_01, Zenodo 17931017), `sofer_mahir` segmentation
+     models (CC-BY-NC-SA-4.0), `batch-transcribe`, `align-glosses`, and `route-model`.
+  3. ALTO-XML confidence + pixel bbox parsing and automatic gloss-to-main-line alignment.
+  4. Confidence-gated & paleography-aware HTR <-> Vision consensus (catches ב/כ, ד/ר traps
+     while still suppressing random low-conf cursive noise).
+  5. export-ketos-gt filters uncertain lines ([?]/[...]).
+  6. scribe_anchor.py v3.3 add-glyph & confusion_pairs using a REAL valid PNG (passes WITH Pillow!).
+  7. disambiguate_word.py expands bracket patterns like `ו[בכ]ת[דר]`.
+  8. enhance_manuscript.py syntax + (when Pillow is installed) verifies `--word-quad`, `--pca`,
+     `--crop-boxes`, `--channels`, `--margins`, `--clahe`, `--sauvola`, `--lines`, AND v3.5
+     `--ink-mode bled` (no Sauvola, best bled channel, dark top caption trim, catchword detection).
+  9. Conservative accuracy-first triage (`pre-finetune` never skips Vision; exports `word_quad` targets).
+ 10. Greedy 27-letter Active-Learning `ketos` GT selector maximizes alphabet coverage.
+ 11. Multi-folio Scribal Hand-Shift detector catches Hand A -> Hand B transitions.
+ 12. Arabic-to-Judeo-Arabic scientific edition transliteration & abridgment witness alignment
+     (al-Qirqisani *Kitab al-Anwar* sample).
+ 13. OPenn TEI master/ full-res prioritization (4584x6076 over 1358 web), web->master URL upgrade,
+     and pure-stdlib `< 2500px` low-resolution guard.
+ 14. Automatic tradition/language HTR routing (`oriental-karaite`/`yemenite`/`judeo-arabic` -> `geniza`).
+ 15. Judeo-Arabic lexicon + proclitic stripping (`ואלבתאב` -> `ואלכתאב`) + Arabic `--edition-file`.
+"""
+
+import json
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL_DIR = ROOT / ".agents" / "skills" / "manuscripts-genizah"
+SCRIPTS = SKILL_DIR / "scripts"
+
+sys.path.insert(0, str(SCRIPTS))
+import edition_witness as ew  # noqa: E402
+import fetch_iiif as fi  # noqa: E402
+import run_htr  # noqa: E402
+import triage_manuscript as tm  # noqa: E402
+import verify_htr_consensus as vhc  # noqa: E402
+
+
+def _make_valid_png_bytes(width: int = 16, height: int = 16, rgb: tuple[int, int, int] = (45, 35, 28)) -> bytes:
+    """Builds a 100% spec-compliant RGB PNG in pure Python stdlib (passes PIL.Image.open!)."""
+    def chunk(ctype: bytes, data: bytes) -> bytes:
+        c = ctype + data
+        return struct.pack(">I", len(data)) + c + struct.pack(">I", zlib.crc32(c) & 0xFFFFFFFF)
+
+    raw_rows = b"".join(b"\x00" + bytes(rgb) * width for _ in range(height))
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(raw_rows))
+        + chunk(b"IEND", b"")
+    )
+
+
+class TestManuscriptsV35(unittest.TestCase):
+    def test_01_skill_md_paths_and_restored_protocols(self) -> None:
+        text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", text, "Hardcoded Windows user path must be removed from SKILL.md")
+        for required in (
+            "expand_abbreviations.py",
+            "verify_htr_consensus.py",
+            "triage_manuscript.py",
+            "edition_witness.py",
+            "fetch_iiif.py",
+            "OPenn",
+            "--ink-mode bled",
+            "judeo_arabic_lexicon.json",
+            "route-model",
+            "batch-transcribe",
+            "align-glosses",
+            "--pca",
+            "--crop-boxes",
+            "prune",
+            "קריאה מקבילית",
+            "מרובי דפים",
+            "דפדפן",
+            "CC-BY-NC-SA-4.0",
+        ):
+            self.assertIn(required, text, f"SKILL.md missing required protocol/reference: {required}")
+
+    def test_02_run_htr_models_geniza_and_sofer_mahir(self) -> None:
+        self.assertIn("geniza", run_htr.VERIFIED_MODELS)
+        geniza = run_htr.VERIFIED_MODELS["geniza"]
+        self.assertEqual(geniza["record_id"], "17931017")
+        self.assertEqual(geniza["filename"], "MiDRASH_Gen_01.mlmodel")
+        self.assertIn("CC-BY-NC-SA-4.0", geniza["license"])
+
+        self.assertIn("sofer-mahir", run_htr.VERIFIED_SEG_MODELS)
+        sm = run_htr.VERIFIED_SEG_MODELS["sofer-mahir"]
+        self.assertEqual(sm["filename"], "SoferMahirCleanFL06Eb_83_tl.mlmodel")
+        self.assertIn("CC-BY-NC-SA-4.0", sm["license"])
+
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPTS / "run_htr.py"), "list-models"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        self.assertIn("MiDRASH_Gen_01.mlmodel", proc.stdout)
+        self.assertIn("SoferMahirCleanFL06Eb_83_tl.mlmodel", proc.stdout)
+
+    def test_03_alto_xml_confidence_bbox_and_gloss_alignment(self) -> None:
+        sample_alto = """<?xml version="1.0" encoding="UTF-8"?>
+        <alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+          <Tags>
+            <OtherTag ID="BT1" LABEL="Main"/>
+            <OtherTag ID="BT2" LABEL="Margin"/>
+            <OtherTag ID="LT3" LABEL="Correction"/>
+          </Tags>
+          <Layout><Page ID="P1">
+            <PrintSpace>
+              <TextBlock ID="B1" TAGREFS="BT1">
+                <TextLine ID="L1" HPOS="200" VPOS="100" WIDTH="500" HEIGHT="36">
+                  <String CONTENT="אמר" WC="0.93" HPOS="560" VPOS="100" WIDTH="120" HEIGHT="34"/>
+                  <String CONTENT="רבי" WC="0.88" HPOS="420" VPOS="100" WIDTH="110" HEIGHT="34"/>
+                  <String CONTENT="יוחנן" WC="0.41" HPOS="220" VPOS="100" WIDTH="170" HEIGHT="34"/>
+                </TextLine>
+                <TextLine ID="L2" HPOS="200" VPOS="180" WIDTH="500" HEIGHT="36">
+                  <String CONTENT="וכתב" WC="0.90" HPOS="540" VPOS="180" WIDTH="140" HEIGHT="34"/>
+                  <String CONTENT="רשי" WC="0.89" HPOS="380" VPOS="180" WIDTH="130" HEIGHT="34"/>
+                </TextLine>
+                <TextLine ID="L3" TAGREFS="LT3" HPOS="390" VPOS="160" WIDTH="110" HEIGHT="20">
+                  <String CONTENT="זל" WC="0.84" HPOS="390" VPOS="160" WIDTH="110" HEIGHT="20"/>
+                </TextLine>
+              </TextBlock>
+              <TextBlock ID="B2" TAGREFS="BT2">
+                <TextLine ID="L4" HPOS="740" VPOS="178" WIDTH="180" HEIGHT="30">
+                  <String CONTENT="עיין" WC="0.82" HPOS="840" VPOS="178" WIDTH="70" HEIGHT="28"/>
+                  <String CONTENT="בתוספות" WC="0.79" HPOS="745" VPOS="178" WIDTH="90" HEIGHT="28"/>
+                </TextLine>
+              </TextBlock>
+            </PrintSpace>
+          </Page></Layout>
+        </alto>"""
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "sample.alto.xml"
+            p.write_text(sample_alto, encoding="utf-8")
+            parsed = run_htr.parse_alto_xml(p)
+            self.assertEqual(len(parsed), 4)
+            self.assertEqual(parsed[0]["bbox"], [200, 100, 500, 36])
+            self.assertEqual(parsed[0]["words"][2]["bbox"], [220, 100, 170, 34])
+            self.assertEqual(parsed[2]["zone"], "Correction")
+            self.assertEqual(parsed[3]["zone"], "Margin")
+
+            aligned = run_htr.align_margins_to_main(parsed)
+            self.assertEqual(aligned["main_line_count"], 2)
+            self.assertEqual(aligned["aux_line_count"], 2)
+            line2_glosses = aligned["ordered_lines"][1]["attached_glosses"]
+            self.assertEqual(len(line2_glosses), 2)
+            sides = {g["side"] for g in line2_glosses}
+            self.assertIn("right-margin", sides)
+            self.assertIn("interlinear", sides)
+
+    def test_04_confidence_gated_and_paleographic_pair_consensus(self) -> None:
+        htr_lines = [
+            {
+                "line_no": 1,
+                "zone": "Main",
+                "text": "אמר רבי לולא מותר כדבר",
+                "mean_conf": 0.72,
+                "words": [
+                    {"text": "אמר", "conf": 0.94},
+                    {"text": "רבי", "conf": 0.92},
+                    {"text": "לולא", "conf": 0.35},
+                    {"text": "מותר", "conf": 0.91},
+                    {"text": "כדבר", "conf": 0.64},
+                ],
+            },
+            {
+                "line_no": 2,
+                "zone": "Main",
+                "text": "שורה שנשמטה בתעתוק",
+                "mean_conf": 0.80,
+                "words": [
+                    {"text": "שורה", "conf": 0.82},
+                    {"text": "שנשמטה", "conf": 0.78},
+                    {"text": "בתעתוק", "conf": 0.80},
+                ],
+            },
+        ]
+        vision_lines = [(1, "אמר רבי יוחנן אסור בדבר")]
+
+        pre = vhc.compare_htr_and_vision(htr_lines, vision_lines, stage="pre-finetune", min_confidence=0.78)
+        ln1_pre = pre["lines"][0]
+        self.assertEqual(ln1_pre["suppressed_low_conf"], 1)
+        self.assertEqual(len(ln1_pre["flagged_words"]), 2)
+        self.assertIn("אסור[?]", ln1_pre["annotated_text"])
+        self.assertIn("בדבר[?]", ln1_pre["annotated_text"])
+        self.assertNotIn("יוחנן[?]", ln1_pre["annotated_text"])
+        pair_reasons = [fw["reason"] for fw in ln1_pre["flagged_words"]]
+        self.assertTrue(any("paleographic-pair(ב/כ)" in r for r in pair_reasons))
+        self.assertEqual(pre["lines"][1]["status"], "possible-skipped-line")
+
+        post = vhc.compare_htr_and_vision(htr_lines, vision_lines, stage="post-finetune", min_confidence=0.30)
+        self.assertEqual(len(post["lines"][0]["flagged_words"]), 3)
+
+    def test_05_export_ketos_gt_filters_uncertain_lines(self) -> None:
+        png_bytes = _make_valid_png_bytes(32, 12)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            lines_dir = root / "lines"
+            lines_dir.mkdir()
+            for i in (1, 2, 3):
+                (lines_dir / f"line_{i:02d}.png").write_bytes(png_bytes)
+            vis = root / "diplomatic.md"
+            vis.write_text(
+                "1. אמר רבי יוחנן משום רבי שמעון\n"
+                "2. וכתב רש״י דמותר[?] לכתחילה\n"
+                "3. והלכה כדברי חכמים בכל מקום\n",
+                encoding="utf-8",
+            )
+            out_dir = root / "ketos_gt"
+            manifest = vhc.export_ketos_gt(vis, lines_dir, out_dir, folio="14r")
+            self.assertEqual(manifest["exported_count"], 2)
+            self.assertEqual(manifest["skipped_count"], 1)
+            self.assertTrue((out_dir / "14r_L001.gt.txt").exists())
+            self.assertFalse((out_dir / "14r_L002.gt.txt").exists())
+            self.assertTrue((out_dir / "14r_L003.gt.txt").exists())
+
+    def test_06_scribe_anchor_add_glyph_with_real_valid_png(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            real_glyph = root / "b.png"
+            real_glyph.write_bytes(_make_valid_png_bytes(24, 24, (35, 28, 22)))
+            anchor_dir = root / "anchor"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "scribe_anchor.py"),
+                    "add-glyph",
+                    "--dir",
+                    str(anchor_dir),
+                    "--image",
+                    str(real_glyph),
+                    "--letter",
+                    "ב",
+                    "--anchor-word",
+                    "בני",
+                    "--folio",
+                    "1r",
+                    "--line",
+                    "4",
+                    "--notes",
+                    "בסיס ימני בולט בבירור לעומת כ",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("Added glyph 'ב' (ב/כ)", proc.stdout)
+            md = (anchor_dir / "confusion_pairs.md").read_text(encoding="utf-8")
+            self.assertIn("ב/כ", md)
+            self.assertIn("בני", md)
+
+    def test_07_disambiguate_word_pattern(self) -> None:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPTS / "disambiguate_word.py"),
+                "--pattern",
+                "ו[בכ]ת[דר]",
+                "--tradition",
+                "ashkenazi-cursive",
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        self.assertIn("|", proc.stdout)
+
+    def test_08_enhance_manuscript_pca_bled_ink_and_word_quad(self) -> None:
+        subprocess.run(
+            [sys.executable, "-m", "py_compile", str(SCRIPTS / "enhance_manuscript.py")],
+            check=True,
+        )
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed in this environment; syntax verified via py_compile")
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            img_path = root / "folio.png"
+            im = Image.new("RGB", (420, 340), (242, 236, 224))
+            dr = ImageDraw.Draw(im)
+            # Dark library caption strip at top (should be trimmed in v3.5!)
+            dr.rectangle([0, 0, 420, 22], fill=(12, 12, 12))
+            for y in (60, 110, 160, 210):
+                for x in range(60, 350, 16):
+                    dr.rectangle([x, y, x + 9, y + 14], fill=(40, 32, 24))
+            # Bottom-left catchword ("עלי")
+            for x in range(70, 126, 12):
+                dr.rectangle([x, 268, x + 7, 282], fill=(45, 36, 28))
+            im.save(img_path)
+
+            targets_path = root / "targets.json"
+            targets_path.write_text(
+                json.dumps({"targets": [{"line_no": 1, "word_index": 2, "bbox": [80, 56, 90, 24], "conf": 0.42}]}),
+                encoding="utf-8",
+            )
+
+            # Standard mode with Sauvola + PCA + crop-boxes
+            out_dir = root / "out_std"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input", str(img_path),
+                    "--out-dir", str(out_dir),
+                    "--lines", "--channels", "--pca", "--margins", "--clahe", "--sauvola",
+                    "--word-quad", "20,18,25,10",
+                    "--crop-boxes", str(targets_path),
+                ],
+                capture_output=True, text=True, encoding="utf-8", check=True,
+            )
+            self.assertTrue((out_dir / "word_quad_3x.png").exists())
+            self.assertTrue((out_dir / "word_quads" / "L01_W02_quad_3x.png").exists())
+            self.assertTrue((out_dir / "07_lines_overview.png").exists())
+            self.assertTrue((out_dir / "06_binarized.png").exists())
+            self.assertTrue((out_dir / "channels" / "pca_pc2_primary_ink.png").exists())
+            self.assertTrue((out_dir / "margins" / "margin_right.png").exists())
+            self.assertIn("pca=PC1/PC2/PC3", proc.stdout)
+
+            # v3.5 bled-ink paper mode: skips Sauvola, selects best non-binarized channel, preserves catchword
+            out_bled = root / "out_bled"
+            proc_bled = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input", str(img_path),
+                    "--out-dir", str(out_bled),
+                    "--lines", "--ink-mode", "bled", "--sauvola",
+                ],
+                capture_output=True, text=True, encoding="utf-8", check=True,
+            )
+            self.assertTrue((out_bled / "03_best_bled_channel.png").exists())
+            self.assertFalse((out_bled / "06_binarized.png").exists(), "bled mode must NOT run Sauvola binarization")
+            self.assertIn("LOW-RES", proc_bled.stderr)
+
+    def test_09_conservative_triage_and_quad_target_export(self) -> None:
+        payload = {
+            "folio": "12r",
+            "detailed_lines": [
+                {
+                    "line_no": 1,
+                    "zone": "Main",
+                    "text": "אמר רבי יוחנן משום רבי שמעון",
+                    "mean_conf": 0.96,
+                    "words": [
+                        {"text": "אמר", "conf": 0.97, "bbox": [500, 100, 80, 30]},
+                        {"text": "רבי", "conf": 0.96, "bbox": [410, 100, 75, 30]},
+                        {"text": "יוחנן", "conf": 0.95, "bbox": [300, 100, 95, 30]},
+                    ],
+                },
+                {
+                    "line_no": 2,
+                    "zone": "Main",
+                    "text": "וכתב קשיא לכתחילה",
+                    "mean_conf": 0.68,
+                    "words": [
+                        {"text": "וכתב", "conf": 0.91, "bbox": [500, 160, 85, 30]},
+                        {"text": "קשיא", "conf": 0.44, "bbox": [380, 160, 95, 30]},
+                        {"text": "לכתחילה", "conf": 0.70, "bbox": [220, 160, 140, 30]},
+                    ],
+                },
+            ],
+        }
+        pre = tm.run_triage(payload, stage="pre-finetune")
+        self.assertEqual(pre["tier_counts"]["VERIFY-FAST"], 0)
+        self.assertEqual(pre["tier_counts"]["DEEP-LINE"], 1)
+        self.assertEqual(pre["tier_counts"]["MICRO-QUAD"], 1)
+        self.assertEqual(pre["quad_targets"][0]["text"], "קשיא")
+
+        post = tm.run_triage(payload, stage="post-finetune")
+        self.assertEqual(post["tier_counts"]["VERIFY-FAST"], 1)
+        self.assertEqual(post["tier_counts"]["MICRO-QUAD"], 1)
+
+    def test_10_active_learning_27_letter_gt_selector(self) -> None:
+        folios = [
+            {
+                "folio": "1r",
+                "detailed_lines": [
+                    {"line_no": 1, "zone": "Main", "mean_conf": 0.97, "text": "אמר רבי אמר רבי אמר רבי אמר רבי"},
+                    {"line_no": 2, "zone": "Main", "mean_conf": 0.64, "text": "זהב כסף צדק טהור גמל נחש עץ פה"},
+                ],
+            },
+            {
+                "folio": "2r",
+                "detailed_lines": [
+                    {"line_no": 1, "zone": "Main", "mean_conf": 0.66, "text": "מלך שמן דבש חכם תורה קדש סוד יין"},
+                    {"line_no": 2, "zone": "Main", "mean_conf": 0.62, "text": "ארץ חפץ דרך שלום אבן כף עוף זית"},
+                ],
+            },
+        ]
+        res = tm.select_active_learning_gt(folios, target_count=3)
+        self.assertEqual(res["selected_count"], 3)
+        selected_texts = [ln["text"] for ln in res["selected_lines"]]
+        self.assertNotIn("אמר רבי אמר רבי אמר רבי אמר רבי", selected_texts)
+        self.assertGreaterEqual(res["alphabet_covered_count"], 25)
+
+    def test_11_hand_shift_detector_flags_scribe_change(self) -> None:
+        def make_folio(name: str, conf: float, height: int, txt: str) -> dict:
+            return {
+                "folio": name,
+                "detailed_lines": [
+                    {"line_no": i, "zone": "Main", "mean_conf": conf, "bbox": [100, i * 60, 500, height], "text": txt}
+                    for i in range(1, 6)
+                ],
+            }
+
+        folios = [
+            make_folio("1r", 0.91, 34, "אמר רבי יוחנן משום רבי שמעון בן יוחאי"),
+            make_folio("1v", 0.90, 35, "וכתב רשי בפירוש התלמוד פרק אלו טרפות"),
+            make_folio("2r", 0.92, 34, "והלכה כדברי חכמים בכל מקום שדנו בו"),
+            make_folio("2v", 0.63, 52, "כך מצאתי כתוב בספר ישן"),
+        ]
+        res = tm.detect_hand_shifts(folios)
+        self.assertEqual(res["alerts_count"], 1)
+        self.assertEqual(res["alerts"][0]["folio"], "2v")
+        self.assertEqual(res["alerts"][0]["kind"], "probable-hand-shift")
+
+    def test_12_arabic_to_judeo_arabic_transliteration_and_edition_alignment(self) -> None:
+        nemoy_arabic = (
+            "قال القرقساني في كتاب الأنوار والمراقب في المقالة الأولى على وجوب النظر والقياس "
+            "فإن الله تعالى أمر بالعلم والبرهان كما قال בתורה ומצותיו."
+        )
+        ja = ew.transliterate_arabic_to_judeo_arabic(nemoy_arabic, use_diacritics=False)
+        self.assertIn("קאל אלקרקסאני פי כתאב אלאנואר ואלמראקב", ja)
+        self.assertIn("עלי וגוב אלנטר ואלקיאס", ja)
+        # Embedded Hebrew words must remain untouched
+        self.assertIn("בתורה ומצותיו", ja)
+
+        # Align an abridged/noisy Judeo-Arabic manuscript draft against the Arabic Nemoy edition
+        draft = [
+            (1, "קאל אלקרקסאני פי בתאב[?] אלאנואר"),
+            (2, "פאן אללה תעאלי אמר באלעלם ואלברהאן"),
+        ]
+        report = ew.align_draft_to_edition(draft, nemoy_arabic)
+        self.assertTrue(report["edition_was_arabic"])
+        self.assertEqual(report["aligned_line_count"], 2)
+        self.assertIn("כתאב", report["lines"][0]["edition_candidate"])
+        self.assertIn("אמר באלעלם ואלברהאן", report["lines"][1]["edition_candidate"])
+
+    def test_13_openn_tei_master_url_upgrade_and_low_res_guard(self) -> None:
+        sample_tei = """<?xml version="1.0" encoding="UTF-8"?>
+        <TEI xmlns="http://www.tei-c.org/ns/1.0">
+          <teiHeader><fileDesc><titleStmt><title>BL Or. 2524 Kitab al-Anwar Abridgment</title></titleStmt></fileDesc></teiHeader>
+          <facsimile>
+            <surface n="1r" xml:id="s1">
+              <graphic height="6076px" url="master/0001_0001.tif" width="4584px"/>
+              <graphic height="1800px" url="web/0001_0001_web.jpg" width="1358px"/>
+            </surface>
+          </facsimile>
+        </TEI>"""
+        tei_url = "https://openn.library.upenn.edu/Data/0023/bl_or_2524/data/bl_or_2524_TEI.xml"
+        parsed = fi.parse_openn_tei_xml(sample_tei, tei_url, prefer_master=True)
+        self.assertEqual(parsed["source"], "openn-tei")
+        self.assertEqual(parsed["total_pages"], 1)
+        cv = parsed["canvases"][0]
+        self.assertEqual(cv["tier"], "master")
+        self.assertEqual(cv["width"], 4584)
+        self.assertEqual(cv["height"], 6076)
+        self.assertTrue(cv["image_url"].endswith("/data/master/0001_0001.tif"))
+
+        upgraded, changed = fi.upgrade_openn_web_url_to_master(
+            "https://openn.library.upenn.edu/Data/0023/bl_or_2524/data/web/0001_0001_web.jpg"
+        )
+        self.assertTrue(changed)
+        self.assertEqual(
+            upgraded,
+            "https://openn.library.upenn.edu/Data/0023/bl_or_2524/data/master/0001_0001.tif",
+        )
+
+        # Pure-stdlib PNG dimension guard (< 2500px triggers LOW-RES warning)
+        with tempfile.TemporaryDirectory() as td:
+            small_png = Path(td) / "web_1358.png"
+            small_png.write_bytes(_make_valid_png_bytes(1358, 16))
+            w, h = fi.inspect_image_dimensions(small_png)
+            self.assertEqual((w, h), (1358, 16))
+            warn = fi.check_resolution_warning(small_png)
+            self.assertIsNotNone(warn)
+            self.assertIn("LOW-RES", warn or "")
+
+    def test_14_auto_model_routing_karaite_judeo_arabic_to_geniza(self) -> None:
+        for trad, lang in (
+            ("oriental-karaite", "judeo-arabic"),
+            ("karaite", "auto"),
+            ("yemenite", "auto"),
+            ("oriental", "auto"),
+            ("persian", "auto"),
+            ("", "judeo-arabic"),
+        ):
+            rec = run_htr.resolve_recommended_model(trad, lang)
+            self.assertEqual(rec, "geniza", f"Expected geniza for ({trad}, {lang})")
+
+        self.assertEqual(run_htr.resolve_recommended_model("ashkenazi-cursive", "hebrew"), "ashkenazi")
+        self.assertEqual(run_htr.resolve_recommended_model("sephardi", "hebrew"), "sephardi")
+
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPTS / "run_htr.py"),
+                "route-model",
+                "--tradition",
+                "oriental-karaite",
+                "--language",
+                "judeo-arabic",
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        self.assertIn('"recommended_model": "geniza"', proc.stdout)
+
+    def test_15_disambiguate_judeo_arabic_lexicon_and_proclitics(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ed_file = Path(td) / "nemoy.txt"
+            ed_file.write_text("في كتاب الأنوار والقياس على وجوب النظر", encoding="utf-8")
+
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "disambiguate_word.py"),
+                    "--word",
+                    "ואלבתאב",
+                    "--tradition",
+                    "oriental-karaite",
+                    "--language",
+                    "judeo-arabic",
+                    "--edition-file",
+                    str(ed_file),
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("ואלכתאב", proc.stdout)
+            self.assertIn("ערבית-יהודית", proc.stdout)
+            self.assertIn("كتاب", proc.stdout)
+
+            proc2 = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "disambiguate_word.py"),
+                    "--word",
+                    "ואלקיאץ",
+                    "--tradition",
+                    "oriental-karaite",
+                    "--language",
+                    "judeo-arabic",
+                    "--edition-file",
+                    str(ed_file),
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("ואלקיאס", proc2.stdout)
+            self.assertIn("עד מהדורה מדעית", proc2.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

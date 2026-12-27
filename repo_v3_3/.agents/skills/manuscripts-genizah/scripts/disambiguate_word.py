@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Paleographic Word Disambiguator (disambiguate_word.py — v3.5).
+Generates paleographically plausible candidate readings for an uncertain word in difficult
+Hebrew and Judeo-Arabic hands (Ashkenazi cursive, Italian cursive, Sephardi/Solitreo,
+Maghrebi, Oriental/Karaite, Yemenite) using tradition-specific letter-confusion tables,
+and ranks candidates against:
+  1. The manuscript's own already-transcribed pages (--context-file / --context-dir),
+  2. The bundled Medieval Judeo-Arabic lexicon (references/judeo_arabic_lexicon.json) with
+     proclitic + definite-article stripping (ו/ב/כ/ל/פ + אל),
+  3. An optional scientific edition file (--edition-file, Arabic or Hebrew script — Arabic
+     editions such as Nemoy's Kitab al-Anwar are auto-transliterated via edition_witness.py),
+  4. The bundled rabbinic/paleographic abbreviations dictionary (references/abbreviations.json),
+  5. Optional Sefaria (Hebrew/Aramaic) or local Otzaria verification.
+
+IMPORTANT SCHOLARLY RULE: Candidates returned by this tool are ONLY hypotheses to be
+visually verified stroke-by-stroke against the manuscript image — never accepted from memory.
+
+Pure Python 3 stdlib.
+
+Usage:
+    python disambiguate_word.py --pattern "ו[בכ]ת[דר]" --context-dir drafts/
+    python disambiguate_word.py --word "ואלבתאב" --tradition oriental-karaite --language judeo-arabic
+    python disambiguate_word.py --word "אלקיאץ" --tradition oriental-karaite --language judeo-arabic --edition-file nemoy_excerpt.txt
+"""
+
+import argparse
+import itertools
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Dict, List, Optional, Set, Tuple
+
+REFS_DIR = Path(__file__).resolve().parent.parent / "references"
+DICT_PATH = REFS_DIR / "abbreviations.json"
+JA_LEXICON_PATH = REFS_DIR / "judeo_arabic_lexicon.json"
+
+# Tradition-specific paleographic letter-confusion sets (graphically similar letters in that hand)
+CONFUSION_GROUPS: Dict[str, List[str]] = {
+    "ashkenazi":         ["בכ", "דר", "החת", "ויזן", "סם", "עצ", "גנ", "טמ", "פכ"],
+    "ashkenazi-cursive": ["בכ", "דר", "החת", "ויזן", "סם", "עצ", "גנ", "טמ", "פכ", "אע", "לכ", "שמ"],
+    "italian":           ["בכ", "דר", "החת", "ויזן", "סם", "גנ", "מע"],
+    "italian-cursive":   ["בכ", "דר", "החת", "ויזן", "סםמ", "אע", "גנ", "עצ", "תט"],
+    "sephardi":          ["בכ", "דר", "החת", "ויזן", "סם", "גז", "עצ"],
+    "solitreo":          ["בכ", "דר", "החת", "ויזן", "שמ", "גז", "עצ", "אע", "טפ"],
+    "maghrebi":          ["בכ", "דר", "החת", "ויזן", "גנ", "עצ", "טפ", "סם"],
+    "oriental":          ["בכ", "דר", "החת", "ויזן", "גנ", "עצ", "סם", "טפ", "כפ", "תט"],
+    "oriental-karaite":  ["בכ", "דר", "החת", "ויזן", "גנ", "עצ", "סם", "טפ", "אע", "כפ", "קפ", "דז", "תט", "ץס", "צס"],
+    "karaite":           ["בכ", "דר", "החת", "ויזן", "גנ", "עצ", "סם", "טפ", "אע", "כפ", "קפ", "דז", "תט", "ץס", "צס"],
+    "judeo-arabic":      ["בכ", "דר", "החת", "ויזן", "גנ", "עצ", "סם", "טפ", "אע", "כפ", "קפ", "דז", "תט", "ץס", "צס"],
+    "yemenite":          ["בכ", "דר", "החת", "ויזן", "גנ", "סם", "עצ", "תט"],
+    "yiddish-mashait":   ["בכ", "דר", "החת", "ויזן", "סם", "עצ", "טמ", "פכ"],
+}
+
+JA_TRADITIONS = {"oriental", "oriental-karaite", "karaite", "judeo-arabic", "maghrebi", "yemenite"}
+
+HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA\"״'׳]{2,}")
+ARABIC_CHAR_RE = re.compile(r"[\u0600-\u06FF]")
+NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+FINAL_TO_MEDIAL = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
+MEDIAL_TO_FINAL = {"כ": "ך", "מ": "ם", "נ": "ן", "פ": "ף", "צ": "ץ"}
+
+
+def _norm(w: str) -> str:
+    w = NIKUD_RE.sub("", w)
+    return w.replace("״", '"').replace("׳", "'")
+
+
+def _apply_final_letter(w: str) -> str:
+    if not w:
+        return w
+    body = w[:-1].translate(FINAL_TO_MEDIAL)
+    last = MEDIAL_TO_FINAL.get(w[-1], w[-1])
+    return body + last
+
+
+def _confusion_map(tradition: str) -> Dict[str, Set[str]]:
+    groups = CONFUSION_GROUPS.get(tradition.lower(), CONFUSION_GROUPS["ashkenazi"])
+    cmap: Dict[str, Set[str]] = {}
+    for grp in groups:
+        for ch in grp:
+            cmap.setdefault(ch, set()).update(grp)
+    # Mirror final-letter confusions (e.g., ך<->כ, ץ<->ס/צ) cleanly
+    for final_ch, med_ch in (("ך", "כ"), ("ם", "מ"), ("ן", "נ"), ("ף", "פ"), ("ץ", "צ")):
+        if med_ch in cmap:
+            cmap.setdefault(final_ch, set()).add(final_ch)
+            for alt in list(cmap[med_ch]):
+                cmap[final_ch].add(MEDIAL_TO_FINAL.get(alt, alt))
+    return cmap
+
+
+def expand_pattern(pattern: str, max_candidates: int = 400) -> List[str]:
+    """Expands bracketed paleographic patterns like 'ו[בכ]ת[דר]' or '?' wildcards."""
+    slots: List[List[str]] = []
+    i = 0
+    while i < len(pattern):
+        if pattern[i] == "[":
+            end = pattern.find("]", i + 1)
+            if end == -1:
+                raise ValueError(f"Unclosed '[' in pattern: {pattern}")
+            opts = list(dict.fromkeys(pattern[i + 1 : end]))
+            slots.append(opts)
+            i = end + 1
+        elif pattern[i] == "?":
+            slots.append(list("אבגדהוזחטיכלמנסעפצקרשתךםןףץ"))
+            i += 1
+        else:
+            slots.append([pattern[i]])
+            i += 1
+    out: List[str] = []
+    for tup in itertools.product(*slots):
+        out.append("".join(tup))
+        if len(out) >= max_candidates:
+            break
+    return out
+
+
+def generate_confusions(word: str, tradition: str, max_edits: int = 1, max_candidates: int = 400) -> List[Tuple[str, int]]:
+    """Generates (candidate, edit_distance) pairs using only tradition-valid letter confusions."""
+    cmap = _confusion_map(tradition)
+    w = _norm(word.strip())
+    results: Dict[str, int] = {w: 0}
+    positions = [i for i, ch in enumerate(w) if ch in cmap]
+
+    for k in range(1, max_edits + 1):
+        for combo in itertools.combinations(positions, k):
+            alt_lists = [[c for c in cmap[w[pos]] if c != w[pos]] for pos in combo]
+            for repls in itertools.product(*alt_lists):
+                chars = list(w)
+                for pos, r in zip(combo, repls):
+                    chars[pos] = r
+                cand = _apply_final_letter("".join(chars))
+                if cand not in results:
+                    results[cand] = k
+                    if len(results) >= max_candidates:
+                        return list(results.items())
+    return list(results.items())
+
+
+def load_judeo_arabic_lexicon() -> Tuple[Dict[str, Dict[str, str]], List[str], str]:
+    """Loads references/judeo_arabic_lexicon.json."""
+    if not JA_LEXICON_PATH.exists():
+        return {}, ["ו", "ב", "כ", "ל", "פ"], "אל"
+    data = json.loads(JA_LEXICON_PATH.read_text(encoding="utf-8-sig"))
+    meta = data.get("metadata") or {}
+    proclitics = meta.get("proclitics") or ["ו", "ב", "כ", "ל", "פ"]
+    article = meta.get("article") or "אל"
+    raw_entries = data.get("entries") or {}
+    entries: Dict[str, Dict[str, str]] = {}
+    for k, v in raw_entries.items():
+        nk = _norm(k)
+        entries[nk] = v
+        # Also index normalized final-letter form so lookups work regardless of final vs medial
+        entries.setdefault(_apply_final_letter(nk), v)
+    return entries, proclitics, article
+
+
+def lookup_judeo_arabic(
+    cand: str,
+    ja_entries: Dict[str, Dict[str, str]],
+    proclitics: List[str],
+    article: str = "אל",
+) -> Optional[str]:
+    """
+    Matches a candidate word against the Classical Judeo-Arabic lexicon, supporting:
+      - Exact match (e.g., פי, מן, עלי, קיאס, כתאב),
+      - Definite article stripping: אל + stem (e.g., אלכתאב -> כתאב),
+      - Proclitic stripping: ו/ב/כ/ל/פ + stem (e.g., ופי -> פי, בקיאס -> קיאס),
+      - Proclitic + article stripping: ו/ב/כ/ל/פ + אל + stem (e.g., ואלכתאב -> כתאב, באלקיאס -> קיאס),
+      - Optional pronominal suffix stripping (ה/הא/הם/נא/ך) on stems >= 3 letters.
+    """
+    if not ja_entries:
+        return None
+    w = _norm(cand)
+
+    def fmt(entry: Dict[str, str], prefix: str = "", stem: str = "", suffix: str = "") -> str:
+        ar = entry.get("ar", "")
+        he = entry.get("he", "")
+        morph = ""
+        if prefix or suffix:
+            parts = [p for p in (prefix, stem, suffix) if p]
+            morph = f" [{'+'.join(parts)}]"
+        return f"ערבית-יהודית: {ar} ({he}){morph}"
+
+    # 1. Exact match
+    if w in ja_entries:
+        return fmt(ja_entries[w])
+
+    # 2. Strip proclitics + definite article (אל)
+    prefix_splits: List[Tuple[str, str]] = []
+    if w.startswith(article) and len(w) > len(article) + 1:
+        prefix_splits.append((article, w[len(article):]))
+    if len(w) >= 3 and w[0] in proclitics:
+        rem = w[1:]
+        prefix_splits.append((w[0], rem))
+        if rem.startswith(article) and len(rem) > len(article) + 1:
+            prefix_splits.append((w[0] + "+" + article, rem[len(article):]))
+        # Double proclitic like וב / וכ / ול / פב
+        if len(rem) >= 3 and rem[0] in proclitics:
+            rem2 = rem[1:]
+            prefix_splits.append((w[0] + "+" + rem[0], rem2))
+            if rem2.startswith(article) and len(rem2) > len(article) + 1:
+                prefix_splits.append((w[0] + "+" + rem[0] + "+" + article, rem2[len(article):]))
+
+    for pref, stem in prefix_splits:
+        if stem in ja_entries:
+            return fmt(ja_entries[stem], prefix=pref, stem=stem)
+
+    # 3. Pronominal suffixes on bare or prefixed stems (>= 3 letters)
+    suffixes = ("המא", "הם", "הא", "נא", "ה", "ך")
+    check_list = [("", w)] + prefix_splits
+    for pref, base in check_list:
+        for suf in suffixes:
+            if base.endswith(suf) and len(base) - len(suf) >= 3:
+                stem_raw = base[: -len(suf)]
+                stem_fin = _apply_final_letter(stem_raw)
+                if stem_fin in ja_entries:
+                    return fmt(ja_entries[stem_fin], prefix=pref, stem=stem_fin, suffix=suf)
+                if stem_raw in ja_entries:
+                    return fmt(ja_entries[stem_raw], prefix=pref, stem=stem_raw, suffix=suf)
+
+    return None
+
+
+def build_context_vocab(paths: List[Path]) -> Counter:
+    vocab: Counter = Counter()
+    for p in paths:
+        if p.is_dir():
+            files = [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in (".md", ".txt", ".json")]
+        elif p.is_file():
+            files = [p]
+        else:
+            continue
+        for f in files:
+            try:
+                txt = f.read_text(encoding="utf-8-sig", errors="replace")
+            except OSError:
+                continue
+            for m in HEB_WORD_RE.finditer(txt):
+                vocab[_norm(m.group(0))] += 1
+    return vocab
+
+
+def build_edition_vocab(paths: List[Path]) -> Counter:
+    """
+    Loads one or more scientific edition files (Hebrew OR Arabic script).
+    If Arabic script is detected (e.g., Nemoy's Kitab al-Anwar), auto-transliterates
+    it to Judeo-Arabic Hebrew script via edition_witness.py.
+    """
+    vocab: Counter = Counter()
+    if not paths:
+        return vocab
+    scripts_dir = Path(__file__).resolve().parent
+    transliterator = None
+    for p in paths:
+        if not p.is_file():
+            continue
+        try:
+            txt = p.read_text(encoding="utf-8-sig", errors="replace")
+        except OSError:
+            continue
+        if ARABIC_CHAR_RE.search(txt):
+            if transliterator is None:
+                if str(scripts_dir) not in sys.path:
+                    sys.path.insert(0, str(scripts_dir))
+                try:
+                    import edition_witness as ew  # type: ignore
+                    transliterator = ew.transliterate_arabic_to_judeo_arabic
+                except Exception:
+                    transliterator = None
+            if transliterator is not None:
+                txt = transliterator(txt, use_diacritics=False)
+        for m in HEB_WORD_RE.finditer(txt):
+            w = _apply_final_letter(_norm(m.group(0)))
+            vocab[w] += 1
+    return vocab
+
+
+def lookup_sefaria_word(word: str, timeout: int = 8) -> Optional[str]:
+    """Checks Sefaria's lexicon API (Jastrow/Klein/BDB/Even-Shoshan) for a real attested word."""
+    url = "https://www.sefaria.org/api/words/" + urllib.parse.quote(word)
+    req = urllib.request.Request(url, headers={"User-Agent": "academic-hebrew-scholar/3.5"})
+    try:
+        data = json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8"))
+        if isinstance(data, list) and data:
+            heads = []
+            for item in data[:2]:
+                hw = (item.get("headword") or "").strip()
+                lex = (item.get("parent_lexicon") or "").strip()
+                if hw:
+                    heads.append(f"{hw} ({lex})" if lex else hw)
+            return ", ".join(heads) if heads else "מתועד בספריא"
+    except Exception:
+        return None
+    return None
+
+
+def lookup_otzaria_book(words: List[str], book_filter: str) -> Dict[str, int]:
+    """Counts occurrences of candidate words in local Otzaria books matching `book_filter`."""
+    mcp_dir = Path(__file__).resolve().parents[3] / "mcp"
+    if not (mcp_dir / "scholar_sources_mcp.py").exists():
+        return {}
+    sys.path.insert(0, str(mcp_dir))
+    try:
+        import scholar_sources_mcp as mcp  # type: ignore
+        counts: Dict[str, int] = {}
+        for w in words:
+            res = mcp.otzaria_search_text(query=w, book_title_contains=book_filter, max_results=5)
+            hits = res.get("results") or []
+            if hits:
+                counts[w] = len(hits)
+        return counts
+    except Exception:
+        return {}
+    finally:
+        if str(mcp_dir) in sys.path:
+            sys.path.remove(str(mcp_dir))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Paleographic confusion disambiguator for hard Hebrew & Judeo-Arabic scripts (v3.5).")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--pattern", help="Explicit paleographic pattern, e.g. 'ו[בכ]ת[דר]'.")
+    g.add_argument("--word", help="Tentative word reading to expand via tradition confusion table.")
+    ap.add_argument("--tradition", default="ashkenazi-cursive", choices=sorted(CONFUSION_GROUPS.keys()))
+    ap.add_argument(
+        "--language",
+        default="auto",
+        choices=["auto", "hebrew", "judeo-arabic"],
+        help="Language mode: 'judeo-arabic' prioritizes Judeo-Arabic lexicon & proclitics; 'auto' enables it for Oriental/Karaite/Yemenite/Maghrebi traditions.",
+    )
+    ap.add_argument("--max-edits", type=int, default=1, help="Max letter confusions for --word (default 1).")
+    ap.add_argument("--context-file", action="append", default=[], help="Already-transcribed file(s) from the same manuscript.")
+    ap.add_argument("--context-dir", action="append", default=[], help="Directory of already-transcribed pages.")
+    ap.add_argument("--edition-file", action="append", default=[], help="Scientific edition file (Arabic or Hebrew script) used as comparative witness vocabulary.")
+    ap.add_argument("--use-sefaria", action="store_true", help="Verify candidates against Sefaria lexicon (Hebrew/Aramaic only).")
+    ap.add_argument("--otzaria-book", default="", help="Optional local Otzaria book title filter to verify candidates in rabbinic corpus.")
+    ap.add_argument("--top", type=int, default=15, help="Max ranked candidates to show.")
+    args = ap.parse_args()
+
+    use_ja = (args.language == "judeo-arabic") or (
+        args.language == "auto" and args.tradition.lower() in JA_TRADITIONS
+    )
+    abbr_table = json.loads(DICT_PATH.read_text(encoding="utf-8-sig")) if DICT_PATH.exists() else {}
+    ja_entries, ja_proclitics, ja_article = load_judeo_arabic_lexicon() if (use_ja or args.language == "auto") else ({}, [], "אל")
+
+    ctx_paths = [Path(p) for p in (args.context_file + args.context_dir)]
+    vocab = build_context_vocab(ctx_paths)
+    edition_vocab = build_edition_vocab([Path(p) for p in args.edition_file])
+
+    if args.pattern:
+        cands = [(c, 0) for c in expand_pattern(args.pattern)]
+    else:
+        cands = generate_confusions(args.word, args.tradition, args.max_edits)
+
+    # Optional fast parallel Sefaria lexicon check (up to 40 candidates; skipped if strictly judeo-arabic unless explicitly requested)
+    sef_hits: Dict[str, str] = {}
+    if args.use_sefaria and cands:
+        probe = [c for c, _ in cands[:40]]
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for w, hit in zip(probe, pool.map(lookup_sefaria_word, probe)):
+                if hit:
+                    sef_hits[w] = hit
+
+    # Optional local Otzaria verification against a focused book/corpus
+    otz_hits: Dict[str, int] = {}
+    if args.otzaria_book and cands:
+        probe = [c for c, _ in cands[:25]]
+        otz_hits = lookup_otzaria_book(probe, args.otzaria_book)
+
+    scored = []
+    for cand, dist in cands:
+        ms_freq = vocab.get(cand, 0)
+        ed_freq = edition_vocab.get(_apply_final_letter(cand), 0)
+        ja_info = lookup_judeo_arabic(cand, ja_entries, ja_proclitics, ja_article) if ja_entries else None
+        abbr_hit = abbr_table.get(cand)
+        if not abbr_hit and len(cand) > 2 and cand[0] in "והבכלמשד":
+            abbr_hit = abbr_table.get(cand[1:])
+        sef_info = sef_hits.get(cand)
+        otz_cnt = otz_hits.get(cand, 0)
+
+        ja_bonus = (22 if use_ja else 10) if ja_info else 0
+        ed_bonus = min(ed_freq, 6) * 8
+        score = ms_freq * 10 + ja_bonus + ed_bonus + (15 if abbr_hit else 0) + (12 if sef_info else 0) + otz_cnt * 4 - dist * 2
+
+        if ms_freq > 0 or ed_freq > 0 or ja_info or abbr_hit or sef_info or otz_cnt > 0 or (not args.use_sefaria and len(cands) <= 25):
+            notes = []
+            if ms_freq > 0:
+                notes.append(f"מופיע {ms_freq}× בדפי כתה\"י")
+            if ed_freq > 0:
+                notes.append(f"עד מהדורה מדעית ({ed_freq}×)")
+            if ja_info:
+                notes.append(ja_info)
+            if abbr_hit:
+                notes.append("קיצור: " + " / ".join(abbr_hit.get("expansions", [])[:2]))
+            if sef_info:
+                notes.append(f"מילון ספריא: {sef_info}")
+            if otz_cnt > 0:
+                notes.append(f"אוצריא ({args.otzaria_book}): {otz_cnt}+ מופעים")
+            scored.append((score, -dist, cand, dist, " ; ".join(notes) or "מועמד פלאוגרפי"))
+
+    scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
+    lang_label = "ערבית-יהודית" if use_ja else ("עברית/ארמית" if args.language == "hebrew" else "אוטומטי")
+    out = [
+        f"# הצעות פתיחת עמימות פלאוגרפית (`{args.pattern or args.word}`, מסורת: `{args.tradition}`, שפה: `{lang_label}`)",
+        "",
+        "> **חובת אימות ויזואלי:** מועמדים אלה הם השערות לבדיקה בלבד — יש לאמת כל אות מול תקריב `--word-quad` בתמונה.",
+        "",
+        "| מועמד | מרחק חילוף | תיעוד / הקשר |",
+        "| :--- | :---: | :--- |",
+    ]
+    for _, _, cand, dist, note in scored[: args.top]:
+        out.append(f"| `{cand}` | {dist} | {note} |")
+    if not scored:
+        tip = "הוסף `--edition-file` למהדורה מדעית או `--max-edits 2`" if use_ja else "בדוק ב-`otzaria_search_text` או הוסף `--max-edits 2`"
+        out.append(f"| *(אין התאמה במילון/בהקשר המקומי)* | — | {tip} |")
+    sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()
