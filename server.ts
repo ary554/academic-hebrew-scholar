@@ -10,13 +10,46 @@ import { GoogleGenAI } from '@google/genai';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_V33_DIR = path.resolve(__dirname, 'repo_v3_3');
-const SCRIPTS_DIR = path.resolve(REPO_V33_DIR, '.agents/skills/manuscripts-genizah/scripts');
+const REPO_ROOT = path.resolve(__dirname);
+const SCRIPTS_DIR = path.resolve(REPO_ROOT, '.agents/skills/manuscripts-genizah/scripts');
+const REFS_DIR = path.resolve(REPO_ROOT, '.agents/skills/manuscripts-genizah/references');
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
   httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
 });
+
+const TRADITION_GUIDE_MAP: Record<string, string> = {
+  ashkenazi: 'scripts/ashkenazi.md',
+  'ashkenazi-cursive': 'scripts/ashkenazi.md',
+  italian: 'scripts/italian.md',
+  'italian-cursive': 'scripts/italian.md',
+  sephardi: 'scripts/sephardi-provencal.md',
+  solitreo: 'scripts/sephardi-provencal.md',
+  byzantine: 'scripts/byzantine-romaniote.md',
+  maghrebi: 'scripts/maghrebi.md',
+  yemenite: 'scripts/yemenite.md',
+  oriental: 'scripts/persian-and-karaite.md',
+  'oriental-karaite': 'scripts/persian-and-karaite.md',
+  karaite: 'scripts/persian-and-karaite.md',
+  'judeo-arabic': 'paleography-and-judeo-arabic.md',
+  'yiddish-mashait': 'scripts/yiddish-mashait.md',
+};
+
+async function loadTraditionGuide(traditionHint?: string): Promise<{ name: string; excerpt: string } | null> {
+  if (!traditionHint) return null;
+  const key = traditionHint.trim().toLowerCase();
+  const rel = TRADITION_GUIDE_MAP[key];
+  if (!rel) return null;
+  try {
+    const full = path.resolve(REFS_DIR, rel);
+    if (!full.startsWith(REFS_DIR + path.sep)) return null;
+    const text = await fs.readFile(full, 'utf-8');
+    return { name: rel, excerpt: text.slice(0, 3500) };
+  } catch {
+    return null;
+  }
+}
 
 const V33_FILE_CATALOG = [
   {
@@ -24,98 +57,112 @@ const V33_FILE_CATALOG = [
     title: 'enhance_manuscript.py (v3.5)',
     category: 'עיבוד תמונה, דיו מרוחה ו-PCA',
     summary: 'מצב --ink-mode bled (בלי Sauvola), חיתוך גוש טקסט והסרת פסי כיתוב/כריכה, שימור שומר דף (catchword.png), הרחבת ל׳/סופיות, התרעת <2500px ו-PCA',
-    baseBranchStatus: 'שודרג ב-v3.5 מעל sefer-issur-ve-heter',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/scripts/edition_witness.py',
-    title: 'edition_witness.py (חדש v3.5)',
+    title: 'edition_witness.py (v3.5)',
     category: 'עד השוואה ממהדורה מדעית',
     summary: 'תעתוק אוטומטי של מהדורה מדעית בערבית (כגון נמוי לכתאב אלאנואר) לערבית-יהודית בעברית + יישור שורות עמיד לקיצורים כעד השוואה בלבד',
-    baseBranchStatus: 'מודול חדש ב-v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/scripts/fetch_iiif.py',
     title: 'fetch_iiif.py (v3.5 — OPenn + IIIF)',
     category: 'הורדה ברזולוציה מלאה',
     summary: 'תמיכה מובנית ב-OPenn (כל כתה״י של הספרייה הבריטית — מעדיף master/ ~4584×6076 על web/ 1358), IIIF --width full והתרעת <2500px',
-    baseBranchStatus: 'שודרג ב-v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/scripts/run_htr.py',
     title: 'run_htr.py (v3.5)',
     category: 'HTR, ניתוב אוטומטי וגלוסות',
     summary: 'ניתוב אוטומטי (route-model / --model auto) ל-geniza בכתב מזרחי/קראי/תימני וערבית-יהודית, batch-transcribe, align-glosses ו-sofer_mahir',
-    baseBranchStatus: 'שודרג ב-v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/scripts/disambiguate_word.py',
     title: 'disambiguate_word.py (v3.5)',
     category: 'פתיחת עמימות וערבית-יהודית',
     summary: 'מילון ערבית-יהודית מובנה, פירוק תחיליות (ו/ב/כ/ל/פ+אל), טבלת בלבול oriental-karaite וחיבור ל-edition-file בערבית או בעברית',
-    baseBranchStatus: 'שודרג ב-v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/references/judeo_arabic_lexicon.json',
-    title: 'judeo_arabic_lexicon.json (חדש v3.5)',
+    title: 'judeo_arabic_lexicon.json (v3.5)',
     category: 'מילון ערבית-יהודית',
     summary: 'לקסיקון ערבית-יהודית קלאסית וקראית/פילוסופית/הלכתית (פי, מן, אל, עלי, כתאב, קיאס, שריעה, אלקרקסאני ועוד) לאימות מועמדים',
-    baseBranchStatus: 'משאב חדש ב-v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/scripts/triage_manuscript.py',
     title: 'triage_manuscript.py (v3.5)',
     category: 'טריאז׳, למידה פעילה וחילוף סופר',
     summary: 'טריאז׳ דיוק-תחילה וייצוא יעדי word_quad, בורר Active Learning ל-27 אותיות עבור ketos וגלאי חילופי ידיים בין דפים',
-    baseBranchStatus: 'מודול v3.4/v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/scripts/verify_htr_consensus.py',
     title: 'verify_htr_consensus.py (v3.5)',
     category: 'אימות כפול מודע-בלבול',
     summary: 'הצלבת HTR↔Vision לפי ביטחון + גלאי זוגות אותיות מבלבלות (ב/כ, ד/ר, ה/ח/ת, ע/צ, ס/ם) + ייצוא GT נקי ל-ketos',
-    baseBranchStatus: 'שודרג ב-v3.4/v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/scripts/scribe_anchor.py',
     title: 'scribe_anchor.py (v3.5)',
     category: 'עוגן סופר',
     summary: 'עוגן שורות (27 אותיות) + add-glyph ו-build-pairs ליצירת לוח זוגות אותיות מבלבלות (confusion_pairs.png) + refine ו-prune',
-    baseBranchStatus: 'שודרג מעל sefer-issur-ve-heter',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
+  },
+  {
+    relPath: '.agents/skills/manuscripts-genizah/scripts/collate_witnesses.py',
+    title: 'collate_witnesses.py (מאוחד)',
+    category: 'אפארט, עדי נוסח ו-TEI',
+    summary: 'השוואת עדי נוסח עם סינון כתיב מלא/חסר, אפארט חיובי/שלילי, טיוטת סטמה וייצוא TEI-XML P5 ו-book-json לעימוד ספר',
+    baseBranchStatus: 'מוזג מ-academic-hebrew-scholar-remote',
+  },
+  {
+    relPath: '.agents/skills/manuscripts-genizah/scripts/expand_abbreviations.py',
+    title: 'expand_abbreviations.py (מאוחד)',
+    category: 'פתיחת קיצורים וראשי תיבות',
+    summary: 'פתיחת קיצורים וראשי תיבות עבריים וארמיים לפי מסורת (אשכנזי, ספרדי, איטלקי, תימני, גניזה)',
+    baseBranchStatus: 'מוזג מ-academic-hebrew-scholar-remote',
   },
   {
     relPath: '.agents/skills/manuscripts-genizah/SKILL.md',
-    title: 'SKILL.md (v3.5)',
+    title: 'SKILL.md (v3.5 מאוחד)',
     category: 'מתודולוגיה וסוכן',
-    summary: 'נוהל v3.5 המלא: OPenn רזולוציה מלאה, דיו מרוחה בלי Sauvola, ניתוב geniza, עד מהדורה בערבית, מילון ערבית-יהודית ואימון ketos לקודקס',
-    baseBranchStatus: 'שודרג ב-v3.5',
+    summary: 'נוהל v3.5 המלא: OPenn רזולוציה מלאה, דיו מרוחה בלי Sauvola, ניתוב geniza, עד מהדורה בערבית, מילון ערבית-יהודית, 12 מדריכי מסורות ואימון ketos',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: 'ci_workflow_template.yml',
     title: 'ci_workflow_template.yml (v3.5)',
     category: 'CI ובדיקות',
     summary: 'מגן נגד נתיבים מקומיים, בדיקות fetch_iiif, edition_witness, route-model ל-geniza, דיסאמביגואציה בערבית-יהודית ו-15 בדיקות יחידה',
-    baseBranchStatus: 'שודרג ב-v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: 'tests/test_manuscripts_v3_3.py',
     title: 'tests/test_manuscripts_v3_3.py (v3.5)',
     category: 'CI ובדיקות',
     summary: '15 בדיקות יחידה ורגרסיה (כולל תעתוק ויישור כתאב אלאנואר, OPenn master/, התרעת <2500px, ניתוב geniza ודיסאמביגואציה בערבית-יהודית)',
-    baseBranchStatus: 'שודרג ב-v3.5',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: 'scripts/merge_skills_to_main.sh',
-    title: 'merge_skills_to_main.sh (v3.5)',
+    title: 'scripts/merge_skills_to_main.sh (v3.5)',
     category: 'מיזוג נקי ל-main',
-    summary: 'מתוקן לעותקים חדשים (מושך מ-origin/sefer-issur-ve-heter), חוסם PDF (~72MB) ומתריע על נתיבי Windows בשאר הכישורים',
-    baseBranchStatus: 'תוקן ב-v3.4/v3.5',
+    summary: 'מיזוג נקי של כישורים ובדיקות, חסימת PDF (~72MB) והתרעה על נתיבים מקומיים',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
   {
     relPath: 'scripts/merge_skills_to_main.ps1',
-    title: 'merge_skills_to_main.ps1 (v3.5)',
+    title: 'scripts/merge_skills_to_main.ps1 (v3.5)',
     category: 'מיזוג נקי ל-main',
-    summary: 'גרסת PowerShell מתוקנת לעותקים חדשים (origin/sefer-issur-ve-heter) עם חסימת PDF והתרעת נתיבים קשיחים',
-    baseBranchStatus: 'תוקן ב-v3.4/v3.5',
+    summary: 'גרסת PowerShell למיזוג נקי עם חסימת PDF והתרעת נתיבים קשיחים',
+    baseBranchStatus: 'מאוחד במקור האמת היחיד',
   },
 ];
 
@@ -144,15 +191,15 @@ function isSafeExternalHttpsUrl(rawUrl: string): URL | null {
   }
 }
 
-async function runPython(scriptPath: string, args: string[], timeoutMs = 15000) {
+async function runPython(scriptPath: string, args: string[], timeoutMs = 25000) {
   const resolved = path.resolve(scriptPath);
-  if (!resolved.startsWith(REPO_V33_DIR + path.sep)) {
-    throw new Error('Blocked path outside repo_v3_3');
+  if (!resolved.startsWith(REPO_ROOT + path.sep)) {
+    throw new Error('Blocked path outside repository root');
   }
   return execFileAsync('python3', [resolved, ...args], {
-    cwd: REPO_V33_DIR,
+    cwd: REPO_ROOT,
     timeout: timeoutMs,
-    maxBuffer: 2 * 1024 * 1024,
+    maxBuffer: 4 * 1024 * 1024,
     env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
   });
 }
@@ -161,13 +208,13 @@ async function createServer() {
   const app = express();
   app.use(express.json({ limit: '12mb' }));
 
-  // 1. Catalog of real tested v3.5 files on disk (single source of truth)
+  // 1. Catalog of real tested v3.5+ unified files on disk (single source of truth)
   app.get('/api/v33/files', async (_req, res) => {
     try {
       const files = await Promise.all(
         V33_FILE_CATALOG.map(async (entry) => {
-          const fullPath = path.resolve(REPO_V33_DIR, entry.relPath);
-          if (!fullPath.startsWith(REPO_V33_DIR + path.sep)) {
+          const fullPath = path.resolve(REPO_ROOT, entry.relPath);
+          if (!fullPath.startsWith(REPO_ROOT + path.sep)) {
             throw new Error('Invalid catalog path');
           }
           const content = await fs.readFile(fullPath, 'utf-8');
@@ -181,12 +228,12 @@ async function createServer() {
         })
       );
       res.json({
-        version: '3.5.0',
-        baseBranch: 'sefer-issur-ve-heter (4c7d9bc)',
+        version: '4.0.0-unified',
+        baseBranch: 'main (unified academic-hebrew-scholar + remote skills)',
         files,
       });
     } catch (err) {
-      res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to load v3.5 files' });
+      res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to load unified files' });
     }
   });
 
@@ -198,8 +245,8 @@ async function createServer() {
       const t0 = Date.now();
       try {
         const { stdout, stderr } = await execFileAsync(cmd, args, {
-          cwd: REPO_V33_DIR,
-          timeout: 20000,
+          cwd: REPO_ROOT,
+          timeout: 25000,
           maxBuffer: 2 * 1024 * 1024,
           env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
         });
@@ -229,6 +276,8 @@ async function createServer() {
       '.agents/skills/manuscripts-genizah/scripts/verify_htr_consensus.py',
       '.agents/skills/manuscripts-genizah/scripts/scribe_anchor.py',
       '.agents/skills/manuscripts-genizah/scripts/disambiguate_word.py',
+      '.agents/skills/manuscripts-genizah/scripts/collate_witnesses.py',
+      '.agents/skills/manuscripts-genizah/scripts/expand_abbreviations.py',
       'tests/test_manuscripts_v3_3.py',
     ];
 
@@ -536,9 +585,40 @@ async function createServer() {
     }
   });
 
-  // 6. Gemini Multimodal Paleographic Pre-Check (gemini-helium — free-tier compatible, store: false)
+  // 5b. Live runner for REAL expand_abbreviations.py (merged from academic-hebrew-scholar-remote)
+  app.post('/api/v33/expand-abbreviations', async (req, res) => {
+    const { text, tradition } = req.body ?? {};
+    if (typeof text !== 'string' || !text.trim()) {
+      res.status(400).json({ error: 'יש להזין טקסט לפתיחת קיצורים.' });
+      return;
+    }
+    if (text.length > 120000) {
+      res.status(400).json({ error: 'הקלט חורג ממגבלת הגודל המותרת.' });
+      return;
+    }
+    const allowed = new Set(['ashkenazi', 'sephardi', 'italian', 'yemenite', 'oriental', 'genizah', 'all']);
+    const safeTradition = typeof tradition === 'string' && allowed.has(tradition) ? tradition : 'all';
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ahs-v40-abbr-'));
+    try {
+      const inFile = path.join(tmpDir, 'input.txt');
+      await fs.writeFile(inFile, text, 'utf-8');
+      const { stdout } = await runPython(path.join(SCRIPTS_DIR, 'expand_abbreviations.py'), [
+        '--input',
+        inFile,
+        '--tradition',
+        safeTradition,
+      ]);
+      res.json({ tradition: safeTradition, output: stdout });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'שגיאה בהרצת expand_abbreviations.py' });
+    } finally {
+      await fs.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  // 6. Gemini Multimodal Paleographic Pipeline (enhanced strip-by-strip + tradition guide injection)
   app.post('/api/manuscript/analyze', async (req, res) => {
-    const { imageBase64, mimeType, traditionHint } = req.body ?? {};
+    const { imageBase64, mimeType, traditionHint, inkMode, useEnhancedStrips } = req.body ?? {};
     if (typeof imageBase64 !== 'string' || !imageBase64.trim()) {
       res.status(400).json({ error: 'חסרה תמונת כתב יד לניתוח.' });
       return;
@@ -551,40 +631,116 @@ async function createServer() {
       mimeType === 'image/png' || mimeType === 'image/webp' || mimeType === 'image/jpeg'
         ? mimeType
         : 'image/jpeg';
+    const allowedInk = new Set(['auto', 'bled', 'black', 'brown', 'red', 'faded']);
+    const safeInkMode = typeof inkMode === 'string' && allowedInk.has(inkMode) ? inkMode : 'auto';
+    const rawBase64 = imageBase64.replace(/^data:[^;]+;base64,/, '');
 
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ahs-v40-an-'));
     try {
+      const traditionGuide = await loadTraditionGuide(typeof traditionHint === 'string' ? traditionHint : undefined);
+
+      // Step 1: Run enhance_manuscript.py to deskew, trim borders, and cut high-res line_groups/ strips
+      const stripImages: Array<{ label: string; mime: string; data: string }> = [];
+      let hasCatchword = false;
+      let enhanced = false;
+
+      if (useEnhancedStrips !== false) {
+        try {
+          const ext = safeMime === 'image/png' ? '.png' : safeMime === 'image/webp' ? '.webp' : '.jpg';
+          const inputImg = path.join(tmpDir, `folio${ext}`);
+          const prepDir = path.join(tmpDir, 'prep');
+          await fs.writeFile(inputImg, Buffer.from(rawBase64, 'base64'));
+
+          const enhArgs = [
+            '--input',
+            inputImg,
+            '--out-dir',
+            prepDir,
+            '--deskew',
+            '--lines',
+            '--columns',
+            'auto',
+            '--ink-mode',
+            safeInkMode,
+          ];
+          if (safeInkMode === 'bled' || safeInkMode === 'faded') {
+            enhArgs.push('--pca');
+          }
+          await runPython(path.join(SCRIPTS_DIR, 'enhance_manuscript.py'), enhArgs, 30000);
+
+          const groupsDir = path.join(prepDir, 'line_groups');
+          const groupFiles = (await fs.readdir(groupsDir).catch(() => []))
+            .filter((f) => f.endsWith('.png'))
+            .sort()
+            .slice(0, 6);
+
+          for (const fname of groupFiles) {
+            const buf = await fs.readFile(path.join(groupsDir, fname));
+            stripImages.push({ label: fname, mime: 'image/png', data: buf.toString('base64') });
+          }
+
+          const cwPath = path.join(prepDir, 'catchword.png');
+          try {
+            const cwBuf = await fs.readFile(cwPath);
+            stripImages.push({ label: 'catchword.png', mime: 'image/png', data: cwBuf.toString('base64') });
+            hasCatchword = true;
+          } catch {
+            // no catchword detected
+          }
+          enhanced = stripImages.length > 0;
+        } catch {
+          // Graceful fallback to raw image if imaging deps are unavailable
+        }
+      }
+
       const prompt = [
-        'אתה פלאוגרף מומחה בכתבי יד עבריים וערבית-יהודית (במתודולוגיית academic-hebrew-scholar v3.5).',
-        'נתח את התמונה בקפדנות מחקרית: לעולם אל תשלים מילים מטושטשות מהזיכרון — סמן כל מילה לא ודאית ב-[?] ולקונה ב-[...].',
+        'אתה פלאוגרף מומחה בכתבי יד עבריים וערבית-יהודית (במתודולוגיית academic-hebrew-scholar v4.0 המאוחדת).',
+        'נתח את התמונות בקפדנות מחקרית: לעולם אל תשלים מילים מטושטשות מהזיכרון — סמן כל מילה לא ודאית ב-[?] ולקונה ב-[...].',
+        enhanced
+          ? `צורפו ${stripImages.length} רצועות שורות מושבחות ברזולוציה גבוהה (מתוך enhance_manuscript.py, מצב דיו ${safeInkMode}). קרא כל רצועה מלמעלה למטה ברצף בלי לדלג על אף שורה.`
+          : 'קרא את הדף שורה-אחר-שורה בקפדנות בלי לדלג על שורות.',
         'אם זוהה כתב מזרחי/קראי/תימני או שפה ערבית-יהודית, המלץ על מודל HTR בשם geniza (MiDRASH_Gen_01) ועל סגמנטציית sofer-mahir.',
         traditionHint ? `רמז מסורת מהחוקר: ${String(traditionHint).slice(0, 60)}` : '',
         'הפק JSON מדויק הכולל:',
         '1. זיהוי מסורת כתב, משלב, טווח מאות משוער, רמת ביטחון ומאפייני אותיות מבחן (א, ל, ש, ם).',
         '2. אזורים שזוהו בדף (למשל Main / Margin / Catchword / Rubric).',
-        '3. תעתוק דיפלומטי ממוספר שורה-אחר-שורה (עד 20 השורות הברורות הראשונות) עם מוסכמות מדעיות.',
+        '3. תעתוק דיפלומטי ממוספר שורה-אחר-שורה של כל השורות ברצועות עם מוסכמות מדעיות.',
         '4. רשימת מילים מסופקות [?] עם תבנית בלבול מוכנה ל-disambiguate_word.py (למשל ו[בכ]ת[דר]).',
       ]
         .filter(Boolean)
         .join('\n');
 
+      const systemInstruction = [
+        'You are an academic Hebrew and Judeo-Arabic paleographer. Follow strict diplomatic transcription rules: never hallucinate blurred text from printed editions; mark every doubtful reading with [?]. Respond strictly in Hebrew JSON matching the schema.',
+        traditionGuide
+          ? `\nReference paleography guide (${traditionGuide.name}):\n${traditionGuide.excerpt}`
+          : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const inputParts: Array<{ type: 'image'; mime_type: string; data: string } | { type: 'text'; text: string }> =
+        enhanced
+          ? [
+              ...stripImages.map((s) => ({
+                type: 'image' as const,
+                mime_type: s.mime,
+                data: s.data,
+              })),
+              { type: 'text' as const, text: prompt },
+            ]
+          : [
+              { type: 'image' as const, mime_type: safeMime, data: rawBase64 },
+              { type: 'text' as const, text: prompt },
+            ];
+
       const interaction = await ai.interactions.create({
         model: 'gemini-helium',
         store: false,
-        system_instruction:
-          'You are an academic Hebrew and Judeo-Arabic paleographer. Follow strict diplomatic transcription rules: never hallucinate blurred text from printed editions; mark every doubtful reading with [?]. Respond strictly in Hebrew JSON matching the schema.',
-        input: [
-          {
-            type: 'image',
-            mime_type: safeMime,
-            data: imageBase64.replace(/^data:[^;]+;base64,/, ''),
-          },
-          {
-            type: 'text',
-            text: prompt,
-          },
-        ],
+        system_instruction: systemInstruction,
+        input: inputParts,
         generation_config: {
-          thinking_level: 'medium',
+          thinking_level: 'high',
         },
         response_format: {
           type: 'text',
@@ -643,10 +799,21 @@ async function createServer() {
 
       const rawText = interaction.output_text?.trim() || '{}';
       const parsed = JSON.parse(rawText);
-      res.json(parsed);
+      res.json({
+        ...parsed,
+        pipelineMeta: {
+          enhanced,
+          stripsUsed: stripImages.length,
+          inkMode: safeInkMode,
+          traditionGuide: traditionGuide?.name ?? null,
+          hasCatchword,
+        },
+      });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'שגיאה בקריאה ל-Gemini API.';
       res.status(500).json({ error: msg });
+    } finally {
+      await fs.rm(tmpDir, { recursive: true, force: true });
     }
   });
 
