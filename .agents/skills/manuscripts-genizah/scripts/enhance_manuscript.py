@@ -946,15 +946,21 @@ def detect_columns_rtl(gray: Image.Image, mode: str) -> List[Tuple[int, int]]:
     prof = _col_darkness_profile(small)
     mean_v = sum(prof) / max(len(prof), 1)
     lo, hi = int(sw * 0.40), int(sw * 0.60)
-    if hi <= lo:
+    gutter_w = max(10, int(sw * 0.028))
+    if hi - lo <= gutter_w:
         return [(0, w)]
-    center_slice = prof[lo:hi]
-    min_val = min(center_slice)
-    min_idx = lo + center_slice.index(min_val)
+    # Require a sustained inter-column gutter (not a 1px inter-word gap)
+    best_gutter_val = float("inf")
+    best_gutter_center = (lo + hi) // 2
+    for gx in range(lo, hi - gutter_w + 1):
+        g_avg = sum(prof[gx : gx + gutter_w]) / gutter_w
+        if g_avg < best_gutter_val:
+            best_gutter_val = g_avg
+            best_gutter_center = gx + gutter_w // 2
     left_avg = sum(prof[int(sw * 0.15) : lo]) / max(lo - int(sw * 0.15), 1)
     right_avg = sum(prof[hi : int(sw * 0.85)]) / max(int(sw * 0.85) - hi, 1)
-    if min_val < 0.45 * min(left_avg, right_avg) and min(left_avg, right_avg) > mean_v * 0.5:
-        split_x = int(round((min_idx / sw) * w))
+    if best_gutter_val < 0.35 * min(left_avg, right_avg) and min(left_avg, right_avg) > mean_v * 0.5:
+        split_x = int(round((best_gutter_center / sw) * w))
         return [(split_x, w), (0, split_x)]
     return [(0, w)]
 

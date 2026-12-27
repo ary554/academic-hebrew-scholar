@@ -130,6 +130,20 @@ const V33_FILE_CATALOG = [
     baseBranchStatus: 'תוקן ב-v3.6',
   },
   {
+    relPath: '.agents/skills/manuscripts-genizah/scripts/collate_witnesses.py',
+    title: 'collate_witnesses.py (מאוחד)',
+    category: 'אפארט, עדי נוסח ו-TEI',
+    summary: 'השוואת עדי נוסח עם סינון כתיב מלא/חסר, אפארט חיובי/שלילי, טיוטת סטמה וייצוא TEI-XML P5 ו-book-json לעימוד ספר',
+    baseBranchStatus: 'מוזג מ-academic-hebrew-scholar-remote',
+  },
+  {
+    relPath: '.agents/skills/manuscripts-genizah/scripts/expand_abbreviations.py',
+    title: 'expand_abbreviations.py (מאוחד)',
+    category: 'פתיחת קיצורים וראשי תיבות',
+    summary: 'פתיחת קיצורים וראשי תיבות עבריים וארמיים לפי מסורת (אשכנזי, ספרדי, איטלקי, תימני, גניזה)',
+    baseBranchStatus: 'מוזג מ-academic-hebrew-scholar-remote',
+  },
+  {
     relPath: 'notebooks/hebrew_manuscript_gpu_htr.ipynb',
     title: 'hebrew_manuscript_gpu_htr.ipynb (חדש — Colab GPU)',
     category: 'מחברת GPU חינמית (דיוק פי ~10)',
@@ -617,6 +631,37 @@ async function createServer() {
       });
     } catch (err) {
       res.status(502).json({ error: err instanceof Error ? err.message : 'שגיאה בטעינת מניפסט IIIF.' });
+    }
+  });
+
+  // 5b. Live runner for REAL expand_abbreviations.py
+  app.post('/api/v33/expand-abbreviations', async (req, res) => {
+    const { text, tradition } = req.body ?? {};
+    if (typeof text !== 'string' || !text.trim()) {
+      res.status(400).json({ error: 'יש להזין טקסט לפתיחת קיצורים.' });
+      return;
+    }
+    if (text.length > 120000) {
+      res.status(400).json({ error: 'הקלט חורג ממגבלת הגודל המותרת.' });
+      return;
+    }
+    const allowed = new Set(['ashkenazi', 'sephardi', 'italian', 'yemenite', 'oriental', 'genizah', 'all']);
+    const safeTradition = typeof tradition === 'string' && allowed.has(tradition) ? tradition : 'all';
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ahs-v40-abbr-'));
+    try {
+      const inFile = path.join(tmpDir, 'input.txt');
+      await fs.writeFile(inFile, text, 'utf-8');
+      const { stdout } = await runPython(path.join(SCRIPTS_DIR, 'expand_abbreviations.py'), [
+        '--input',
+        inFile,
+        '--tradition',
+        safeTradition,
+      ]);
+      res.json({ tradition: safeTradition, output: stdout });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'שגיאה בהרצת expand_abbreviations.py' });
+    } finally {
+      await fs.rm(tmpDir, { recursive: true, force: true });
     }
   });
 
