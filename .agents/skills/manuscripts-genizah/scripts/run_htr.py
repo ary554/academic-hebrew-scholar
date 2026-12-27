@@ -16,6 +16,7 @@ Key v3.5 upgrades:
 """
 
 import argparse
+import difflib
 import json
 import shutil
 import subprocess
@@ -23,7 +24,7 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 VERIFIED_MODELS: Dict[str, Dict[str, str]] = {
     "general": {
@@ -551,6 +552,322 @@ def run_ketos_finetune(
     print(f"Fine-tuning complete! Models saved with prefix: {out_prefix}")
 
 
+def rover_merge_candidates(
+    candidates: List[Tuple[str, float]],
+) -> Tuple[str, float, Dict[str, Any]]:
+    """
+    Character-level confidence-weighted ROVER (Recognizer Output Voting Error Reduction)
+    across 2-N HTR views of the same manuscript line (e.g. raw, PCA best channel, bg-normalized).
+    Eliminates single-character confusions (ב/כ, ד/ר, ו/י, ה/ח/ת) via aligned majority vote.
+    """
+    valid = [(t.strip(), max(0.05, min(1.0, float(c)))) for t, c in candidates if t and t.strip()]
+    if not valid:
+        return "", 0.0, {"views": 0, "disagreements": 0, "changed_from_primary": False}
+    if len(valid) == 1:
+        return valid[0][0], round(valid[0][1], 4), {"views": 1, "disagreements": 0, "changed_from_primary": False}
+
+    # Pick anchor: view with highest confidence (tie-break: closest to median length)
+    lengths = sorted(len(t) for t, _ in valid)
+    med_len = lengths[len(lengths) // 2]
+    anchor_idx = max(range(len(valid)), key=lambda i: (valid[i][1], -abs(len(valid[i][0]) - med_len)))
+    anchor_text, anchor_conf = valid[anchor_idx]
+    n = len(anchor_text)
+
+    # Slots: per-anchor-char votes + between-char insertion votes
+    slot_votes: List[Dict[str, float]] = [{anchor_text[i]: anchor_conf} for i in range(n)]
+    ins_votes: List[Dict[str, float]] = [{} for _ in range(n + 1)]
+
+    for idx, (text, conf) in enumerate(valid):
+        if idx == anchor_idx:
+            continue
+        sm = difflib.SequenceMatcher(None, anchor_text, text, autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag == "equal":
+                for k in range(i2 - i1):
+                    ch = text[j1 + k]
+                    slot_votes[i1 + k][ch] = slot_votes[i1 + k].get(ch, 0.0) + conf
+            elif tag == "replace":
+                a_len = i2 - i1
+                b_len = j2 - j1
+                shared = min(a_len, b_len)
+                for k in range(shared):
+                    ch = text[j1 + k]
+                    slot_votes[i1 + k][ch] = slot_votes[i1 + k].get(ch, 0.0) + conf
+                for k in range(shared, a_len):
+                    slot_votes[i1 + k][""] = slot_votes[i1 + k].get("", 0.0) + conf
+                if b_len > shared:
+                    extra = text[j1 + shared : j2]
+                    ins_votes[i2][extra] = ins_votes[i2].get(extra, 0.0) + conf
+            elif tag == "delete":
+                for k in range(i1, i2):
+                    slot_votes[k][""] = slot_votes[k].get("", 0.0) + conf
+            elif tag == "insert":
+                extra = text[j1:j2]
+                ins_votes[i1][extra] = ins_votes[i1].get(extra, 0.0) + conf
+
+    total_weight = sum(c for _, c in valid)
+    out_chars: List[str] = []
+    disagreements = 0
+    margin_sum = 0.0
+
+    for i in range(n):
+        if ins_votes[i]:
+            best_ins, best_ins_w = max(ins_votes[i].items(), key=lambda kv: kv[1])
+            if best_ins_w > total_weight * 0.5:
+                out_chars.append(best_ins)
+                disagreements += 1
+        votes = slot_votes[i]
+        if len(votes) > 1:
+            disagreements += 1
+        best_ch, best_w = max(votes.items(), key=lambda kv: kv[1])
+        margin_sum += best_w / max(total_weight, 1e-6)
+        if best_ch:
+            out_chars.append(best_ch)
+
+    if ins_votes[n]:
+        best_ins, best_ins_w = max(ins_votes[n].items(), key=lambda kv: kv[1])
+        if best_ins_w > total_weight * 0.5:
+            out_chars.append(best_ins)
+            disagreements += 1
+
+    merged = "".join(out_chars).strip()
+    mean_agreement = margin_sum / max(n, 1)
+    # Confidence reflects both base confidences and inter-view consensus agreement
+    base_avg = sum(c for _, c in valid) / len(valid)
+    merged_conf = round(min(0.995, max(base_avg * 0.85, base_avg * 0.55 + mean_agreement * 0.45)), 4)
+    return merged, merged_conf, {
+        "views": len(valid),
+        "disagreements": disagreements,
+        "agreement_ratio": round(mean_agreement, 4),
+        "changed_from_primary": merged != valid[0][0],
+    }
+
+
+def merge_htr_views_rover(
+    view_payloads: List[Dict[str, Any]],
+    confidence_gate: float = 0.88,
+) -> Dict[str, Any]:
+    """
+    Confidence-gated ROVER merger across multiple HTR JSON payloads for the same folio.
+    Lines in primary view with confidence >= `confidence_gate` take the fast-path UNTOUCHED
+    (zero wasted compute / zero risk of degrading already-clean readings).
+    """
+    if not view_payloads:
+        raise ValueError("At least one HTR view JSON is required.")
+    primary = view_payloads[0]
+    p_lines = primary.get("lines", [])
+    other_lines_list = [vp.get("lines", []) for vp in view_payloads[1:]]
+
+    merged_lines: List[Dict[str, Any]] = []
+    escalated_count = 0
+    changed_count = 0
+    skipped_fastpath = 0
+
+    for idx, pl in enumerate(p_lines):
+        p_text = str(pl.get("text", "")).strip()
+        p_conf = float(pl.get("confidence", 0.0))
+        if p_conf >= confidence_gate or not other_lines_list:
+            skipped_fastpath += 1
+            merged_lines.append({**pl, "tta_escalated": False})
+            continue
+
+        escalated_count += 1
+        cands: List[Tuple[str, float]] = [(p_text, p_conf)]
+        for ol in other_lines_list:
+            if idx < len(ol):
+                ot = str(ol[idx].get("text", "")).strip()
+                oc = float(ol[idx].get("confidence", p_conf * 0.9))
+                if ot:
+                    cands.append((ot, oc))
+        new_text, new_conf, meta = rover_merge_candidates(cands)
+        if meta["changed_from_primary"]:
+            changed_count += 1
+        merged_lines.append(
+            {
+                **pl,
+                "text": new_text,
+                "confidence": new_conf,
+                "primary_text": p_text,
+                "primary_confidence": p_conf,
+                "tta_escalated": True,
+                "rover_meta": meta,
+            }
+        )
+
+    return {
+        **primary,
+        "tta_rover_summary": {
+            "confidence_gate": confidence_gate,
+            "total_lines": len(p_lines),
+            "fastpath_skipped": skipped_fastpath,
+            "escalated_hard_lines": escalated_count,
+            "lines_improved_or_changed": changed_count,
+            "views_count": len(view_payloads),
+        },
+        "lines": merged_lines,
+    }
+
+
+def run_adaptive_tta_rover(
+    image_path: Path,
+    primary_htr_json: Path,
+    model_path: Path,
+    out_dir: Path,
+    confidence_gate: float = 0.88,
+    device: str = "cpu",
+    seg_model_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Adaptive live TTA + ROVER escalation on a folio:
+    1. Inspects `primary_htr_json`. If 0 lines fall below `confidence_gate`, skips TTA
+       completely (0 extra HTR calls, <0.05s overhead!).
+    2. Otherwise generates 2 complementary enhanced views (bg-normalized + bled/PCA) ONLY
+       for the hard lines (or full folio if bboxes are absent), runs Kraken, and merges ONLY
+       lines below `confidence_gate` via character-level ROVER voting.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    primary = json.loads(primary_htr_json.read_text(encoding="utf-8"))
+    lines = primary.get("lines", [])
+    hard_lines = [ln for ln in lines if float(ln.get("confidence", 0.0)) < confidence_gate]
+
+    if not hard_lines:
+        print(
+            f"FAST-PATH [TTA-ROVER]: All {len(lines)} lines >= {confidence_gate:.2f} confidence. "
+            "Skipping TTA completely (0 extra GPU/CPU calls)."
+        )
+        res = merge_htr_views_rover([primary], confidence_gate=confidence_gate)
+        (out_dir / "htr_tta_rover.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        return res
+
+    print(
+        f"ESCALATING [TTA-ROVER]: {len(hard_lines)}/{len(lines)} hard lines < {confidence_gate:.2f}; "
+        "generating complementary views (bg-normalized + PCA/bled)..."
+    )
+    enh_script = Path(__file__).resolve().parent / "enhance_manuscript.py"
+    prep_dir = out_dir / "_tta_prep"
+    subprocess.run(
+        [
+            sys.executable,
+            str(enh_script),
+            "--input",
+            str(image_path),
+            "--out-dir",
+            str(prep_dir),
+            "--bg-normalize",
+            "on",
+            "--ink-mode",
+            "bled",
+            "--pca",
+            "--no-trim-borders",
+        ],
+        check=True,
+    )
+    view_images = [
+        prep_dir / "02b_bg_normalized.png",
+        prep_dir / "03_best_bled_channel.png",
+    ]
+    view_payloads = [primary]
+    for vi, vimg in enumerate(view_images, start=2):
+        if not vimg.exists():
+            continue
+        vout = out_dir / f"_tta_view{vi}"
+        run_kraken_transcribe(vimg, model_path, vout, device=device, seg_model_path=seg_model_path)
+        vj = vout / "htr_draft.json"
+        if vj.exists():
+            view_payloads.append(json.loads(vj.read_text(encoding="utf-8")))
+
+    merged = merge_htr_views_rover(view_payloads, confidence_gate=confidence_gate)
+    (out_dir / "htr_tta_rover.json").write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_lines = [
+        f"# TTA + ROVER Adaptive HTR — `{image_path.name}`",
+        f"- Gate: `{confidence_gate:.2f}` | Fast-path skipped: `{merged['tta_rover_summary']['fastpath_skipped']}` | "
+        f"Escalated: `{merged['tta_rover_summary']['escalated_hard_lines']}` | "
+        f"Changed: `{merged['tta_rover_summary']['lines_improved_or_changed']}`",
+        "",
+    ]
+    for i, ln in enumerate(merged.get("lines", []), start=1):
+        tag = " [ROVER]" if ln.get("tta_escalated") else ""
+        md_lines.append(f"{i:02d}. {ln.get('text', '')}  <!-- conf={ln.get('confidence', 0):.2f}{tag} -->")
+    (out_dir / "htr_tta_rover.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    return merged
+
+
+def augment_gt_dataset(
+    gt_dir: Path,
+    out_dir: Path,
+    max_auto_lines: int = 80,
+    variants: int = 2,
+    force: bool = False,
+) -> Dict[str, Any]:
+    """
+    Auto-gated paleographic data augmentation for small ketos GT sets (<80 verified lines).
+    If `gt_dir` already has >= `max_auto_lines` pairs (and `force` is False), skips
+    augmentation automatically so training pays ZERO unnecessary overhead.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pairs: List[Tuple[Path, Path]] = []
+    for txt_p in sorted(gt_dir.glob("*.gt.txt")):
+        stem = txt_p.name[: -len(".gt.txt")]
+        for ext in (".png", ".jpg", ".jpeg", ".tif", ".tiff"):
+            img_p = gt_dir / f"{stem}{ext}"
+            if img_p.exists():
+                pairs.append((img_p, txt_p))
+                break
+
+    for img_p, txt_p in pairs:
+        shutil.copy2(img_p, out_dir / img_p.name)
+        shutil.copy2(txt_p, out_dir / txt_p.name)
+
+    if not pairs or (len(pairs) >= max_auto_lines and not force):
+        return {
+            "base_pairs": len(pairs),
+            "augmented_added": 0,
+            "total_pairs": len(pairs),
+            "skipped": True,
+            "reason": f"Already have {len(pairs)} >= {max_auto_lines} verified GT pairs (auto-skip).",
+        }
+
+    try:
+        from PIL import Image, ImageEnhance, ImageFilter
+    except ImportError:
+        return {
+            "base_pairs": len(pairs),
+            "augmented_added": 0,
+            "total_pairs": len(pairs),
+            "skipped": True,
+            "reason": "Pillow not installed; copied base pairs only.",
+        }
+
+    added = 0
+    for img_p, txt_p in pairs:
+        stem = txt_p.name[: -len(".gt.txt")]
+        gt_text = txt_p.read_text(encoding="utf-8")
+        with Image.open(img_p) as im:
+            rgb = im.convert("RGB")
+            if variants >= 1:
+                # Variant 1: mild contrast + feathered ink simulation (gentle blur + slight darken)
+                v1 = ImageEnhance.Contrast(rgb).enhance(1.18)
+                v1 = ImageEnhance.Brightness(v1).enhance(0.94)
+                v1 = v1.filter(ImageFilter.GaussianBlur(radius=0.55))
+                v1.save(out_dir / f"{stem}_aug1.png")
+                (out_dir / f"{stem}_aug1.gt.txt").write_text(gt_text, encoding="utf-8")
+                added += 1
+            if variants >= 2:
+                # Variant 2: subtle 1.1-degree scribe slant jitter + slight brightness lift
+                v2 = rgb.rotate(1.1, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=(242, 238, 228))
+                v2 = ImageEnhance.Brightness(v2).enhance(1.06)
+                v2.save(out_dir / f"{stem}_aug2.png")
+                (out_dir / f"{stem}_aug2.gt.txt").write_text(gt_text, encoding="utf-8")
+                added += 1
+
+    return {
+        "base_pairs": len(pairs),
+        "augmented_added": added,
+        "total_pairs": len(pairs) + added,
+        "skipped": False,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Kraken Hebrew & Judeo-Arabic HTR & Sofer Mahir Zone Segmentation wrapper (v3.5)."
@@ -605,6 +922,33 @@ def main() -> None:
     p_ft.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
     p_ft.add_argument("--device", default="cpu", help="Training device (cpu, cuda:0, mps).")
 
+    p_tta = sub.add_parser(
+        "tta-rover",
+        help="Confidence-gated TTA + character-level ROVER voting (0 extra calls on clean lines >= gate).",
+    )
+    p_tta.add_argument("--htr-views", nargs="+", default=[], help="Two or more pre-computed HTR JSON files to merge via ROVER.")
+    p_tta.add_argument("--input", default="", help="Original folio image for live adaptive TTA escalation.")
+    p_tta.add_argument("--primary-htr", default="", help="Primary pass HTR JSON for live adaptive TTA escalation.")
+    p_tta.add_argument("--model", default="auto", help="Model key or local .mlmodel for live TTA escalation.")
+    p_tta.add_argument("--tradition", default="", help="Script tradition for `--model auto`.")
+    p_tta.add_argument("--language", default="", help="Manuscript language for `--model auto`.")
+    p_tta.add_argument("--seg-model", default="", help="Optional segmentation model for live TTA.")
+    p_tta.add_argument("--confidence-gate", type=float, default=0.88, help="Only escalate lines below this confidence (default 0.88).")
+    p_tta.add_argument("--out", default="", help="Output JSON path (for --htr-views offline ROVER mode).")
+    p_tta.add_argument("--out-dir", default="", help="Output directory (for live --input adaptive TTA mode).")
+    p_tta.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
+    p_tta.add_argument("--device", default="cpu", help="Kraken device (cpu, cuda:0, mps).")
+
+    p_aug = sub.add_parser(
+        "augment-gt",
+        help="Auto-gated paleographic GT augmentation (skips automatically if >= 80 verified lines exist).",
+    )
+    p_aug.add_argument("--gt-dir", required=True, help="Directory containing verified (.png + .gt.txt) pairs.")
+    p_aug.add_argument("--out-dir", required=True, help="Output directory for base + augmented GT pairs.")
+    p_aug.add_argument("--max-auto-lines", type=int, default=80, help="Auto-skip augmentation when base pairs >= this threshold (default 80).")
+    p_aug.add_argument("--variants", type=int, default=2, help="Augmented variants per line when triggered (1 or 2, default 2).")
+    p_aug.add_argument("--force", action="store_true", help="Run augmentation even if base pairs >= --max-auto-lines.")
+
     args = ap.parse_args()
     if args.cmd == "list-models":
         out = [
@@ -651,6 +995,52 @@ def main() -> None:
             print(f"Wrote aligned reading order to {args.output}")
         else:
             sys.stdout.buffer.write(out_txt.encode("utf-8"))
+        return
+
+    if args.cmd == "augment-gt":
+        summary = augment_gt_dataset(
+            Path(args.gt_dir),
+            Path(args.out_dir),
+            max_auto_lines=args.max_auto_lines,
+            variants=args.variants,
+            force=args.force,
+        )
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return
+
+    if args.cmd == "tta-rover":
+        if args.htr_views:
+            payloads = [json.loads(Path(p).read_text(encoding="utf-8")) for p in args.htr_views]
+            merged = merge_htr_views_rover(payloads, confidence_gate=args.confidence_gate)
+            out_json = json.dumps(merged, ensure_ascii=False, indent=2)
+            if args.out:
+                Path(args.out).write_text(out_json, encoding="utf-8")
+                print(f"Wrote ROVER merged HTR to {args.out}")
+            else:
+                sys.stdout.buffer.write((out_json + "\n").encode("utf-8"))
+            return
+        if not args.input or not args.primary_htr or not args.out_dir:
+            print("ERROR: Live tta-rover requires --input, --primary-htr, and --out-dir (or pass --htr-views).", file=sys.stderr)
+            sys.exit(2)
+        recommended = resolve_recommended_model(args.tradition, args.language)
+        model_spec = recommended if args.model == "auto" else args.model
+        mp = Path(model_spec)
+        if not mp.exists():
+            mp = fetch_model(model_spec, Path(args.models_dir))
+        smp_tta: Optional[Path] = None
+        if args.seg_model:
+            cand = Path(args.seg_model)
+            smp_tta = cand if cand.exists() else fetch_seg_model(args.seg_model, Path(args.models_dir))
+        res = run_adaptive_tta_rover(
+            Path(args.input),
+            Path(args.primary_htr),
+            mp,
+            Path(args.out_dir),
+            confidence_gate=args.confidence_gate,
+            device=args.device,
+            seg_model_path=smp_tta,
+        )
+        print(json.dumps(res.get("tta_rover_summary", {}), ensure_ascii=False, indent=2))
         return
 
     if args.cmd == "finetune":

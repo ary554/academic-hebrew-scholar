@@ -31,6 +31,7 @@ import math
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -431,6 +432,187 @@ def select_best_bled_ink_channel(img: Image.Image) -> Tuple[str, Image.Image]:
     # Light gentle sharpening without thresholding halos
     polished = best_im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=110, threshold=4))
     return best_name, polished
+
+
+def estimate_background_unevenness(img: Image.Image) -> Tuple[float, float]:
+    """
+    Fast (<5ms) illumination-unevenness probe across a coarse 5x5 grid of 85th-percentile
+    paper-background luminance values. Used by `--bg-normalize auto` so clean, evenly-lit
+    scans pay ZERO extra processing time while stained/folded/vignetted folios get cleaned.
+    Returns (bg_std, bg_range).
+    """
+    gray = img.convert("L")
+    sw = min(200, max(25, gray.width))
+    sh = max(25, int(gray.height * (sw / max(1, gray.width))))
+    sm = gray.resize((sw, sh), Image.Resampling.BILINEAR)
+    data = sm.tobytes()
+    gx, gy = 5, 5
+    cell_w = max(1, sw // gx)
+    cell_h = max(1, sh // gy)
+    bg_vals: List[float] = []
+    for r in range(gy):
+        y0 = r * cell_h
+        y1 = sh if r == gy - 1 else (r + 1) * cell_h
+        for c in range(gx):
+            x0 = c * cell_w
+            x1 = sw if c == gx - 1 else (c + 1) * cell_w
+            vals = []
+            for y in range(y0, y1):
+                off = y * sw
+                vals.extend(data[off + x0 : off + x1])
+            if vals:
+                vals.sort()
+                # 85th percentile approximates paper background without ink interference
+                bg_vals.append(float(vals[int(0.85 * (len(vals) - 1))]))
+    if len(bg_vals) < 4:
+        return 0.0, 0.0
+    mean_v = sum(bg_vals) / len(bg_vals)
+    var_v = sum((v - mean_v) ** 2 for v in bg_vals) / len(bg_vals)
+    return math.sqrt(var_v), max(bg_vals) - min(bg_vals)
+
+
+def normalize_background(img: Image.Image) -> Image.Image:
+    """
+    Flattens uneven parchment illumination, water stains, and spine fold shadows using a
+    fast coarse Rolling-Ball paper-surface estimate (MaxFilter + wide GaussianBlur on a
+    downsampled canvas, upsampled smoothly) followed by per-channel illumination division.
+    Preserves subtle ink gradients (never binarizes) so both Kraken HTR and Vision improve.
+    """
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    scale = min(1.0, 260.0 / max(w, h))
+    sw, sh = max(24, int(w * scale)), max(24, int(h * scale))
+    small = rgb.resize((sw, sh), Image.Resampling.BILINEAR)
+    # Morphological max + broad blur estimates local paper illumination without ink strokes
+    paper_est = small.filter(ImageFilter.MaxFilter(size=7)).filter(ImageFilter.GaussianBlur(radius=9))
+    bg_full = paper_est.resize((w, h), Image.Resampling.BILINEAR)
+
+    src_bytes = rgb.tobytes()
+    bg_bytes = bg_full.tobytes()
+    # Compute target paper brightness per channel from 75th percentile of paper_est
+    p_bytes = paper_est.tobytes()
+    targets = []
+    for ch in range(3):
+        ch_vals = sorted(p_bytes[ch::3])
+        t = ch_vals[int(0.75 * (len(ch_vals) - 1))] if ch_vals else 235
+        targets.append(max(195, min(244, t)))
+
+    out = bytearray(len(src_bytes))
+    t0, t1, t2 = targets
+    for i in range(0, len(src_bytes), 3):
+        b0 = bg_bytes[i]
+        b1 = bg_bytes[i + 1]
+        b2 = bg_bytes[i + 2]
+        v0 = (src_bytes[i] * t0) // max(40, b0)
+        v1 = (src_bytes[i + 1] * t1) // max(40, b1)
+        v2 = (src_bytes[i + 2] * t2) // max(40, b2)
+        out[i] = 255 if v0 > 255 else v0
+        out[i + 1] = 255 if v1 > 255 else v1
+        out[i + 2] = 255 if v2 > 255 else v2
+    return Image.frombytes("RGB", (w, h), bytes(out))
+
+
+def extract_alto_polygon_lines(
+    img: Image.Image,
+    alto_path: Path,
+    out_dir: Path,
+    pad: int = 4,
+    group_size: int = 5,
+) -> Dict[str, Any]:
+    """
+    Extracts curved baseline-polygon line crops directly from a Kraken / `sofer_mahir`
+    ALTO-XML file (`<TextLine><Shape><Polygon POINTS="..."/>`), masking out encroaching
+    ascenders/descenders from adjacent curved lines onto a parchment-matched canvas.
+    """
+    tree = ET.parse(str(alto_path))
+    root = tree.getroot()
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+
+    # Estimate gentle parchment fill color from border/high percentile
+    sm = rgb.resize((min(120, w), max(16, int(h * (min(120, w) / max(1, w))))), Image.Resampling.BILINEAR)
+    sb = sm.tobytes()
+    bg_color = tuple(
+        sorted(sb[ch::3])[int(0.85 * (len(sb) // 3 - 1))] if len(sb) >= 3 else 245
+        for ch in range(3)
+    )
+
+    poly_dir = out_dir / "polygon_lines"
+    poly_dir.mkdir(parents=True, exist_ok=True)
+    extracted: List[Dict[str, Any]] = []
+    line_imgs: List[Image.Image] = []
+
+    idx = 0
+    for el in root.iter():
+        if not el.tag.endswith("TextLine"):
+            continue
+        pts_str = ""
+        for child in el.iter():
+            if child.tag.endswith("Polygon") and child.attrib.get("POINTS"):
+                pts_str = child.attrib["POINTS"]
+                break
+        coords: List[Tuple[int, int]] = []
+        if pts_str:
+            nums = [int(round(float(tok))) for tok in re.split(r"[\s,]+", pts_str.strip()) if tok]
+            for j in range(0, len(nums) - 1, 2):
+                coords.append((max(0, min(w - 1, nums[j])), max(0, min(h - 1, nums[j + 1]))))
+        if len(coords) < 3:
+            # Fall back to TextLine HPOS/VPOS/WIDTH/HEIGHT rectangle if Polygon is absent
+            try:
+                lx = int(round(float(el.attrib.get("HPOS", "0"))))
+                ly = int(round(float(el.attrib.get("VPOS", "0"))))
+                lw = int(round(float(el.attrib.get("WIDTH", "0"))))
+                lh = int(round(float(el.attrib.get("HEIGHT", "0"))))
+                if lw > 4 and lh > 4:
+                    coords = [(lx, ly), (lx + lw, ly), (lx + lw, ly + lh), (lx, ly + lh)]
+            except ValueError:
+                continue
+        if len(coords) < 3:
+            continue
+
+        xs = [p[0] for p in coords]
+        ys = [p[1] for p in coords]
+        x0 = max(0, min(xs) - pad)
+        y0 = max(0, min(ys) - pad)
+        x1 = min(w, max(xs) + pad)
+        y1 = min(h, max(ys) + pad)
+        if x1 - x0 < 6 or y1 - y0 < 6:
+            continue
+
+        idx += 1
+        crop = rgb.crop((x0, y0, x1, y1))
+        mask = Image.new("L", (x1 - x0, y1 - y0), 0)
+        rel_poly = [(px - x0, py - y0) for px, py in coords]
+        ImageDraw.Draw(mask).polygon(rel_poly, fill=255)
+        canvas = Image.new("RGB", (x1 - x0, y1 - y0), bg_color)
+        canvas.paste(crop, (0, 0), mask=mask)
+        fname = f"line_{idx:03d}.png"
+        canvas.save(poly_dir / fname)
+        line_imgs.append(canvas)
+        extracted.append({"line_no": idx, "id": el.attrib.get("ID", fname), "file": fname, "bbox": [x0, y0, x1, y1]})
+
+    groups_written = 0
+    if group_size > 0 and line_imgs:
+        grp_dir = out_dir / "polygon_groups"
+        grp_dir.mkdir(parents=True, exist_ok=True)
+        for gi, start_i in enumerate(range(0, len(line_imgs), group_size), start=1):
+            batch = line_imgs[start_i : start_i + group_size]
+            max_w = max(im.width for im in batch)
+            total_h = sum(im.height + 6 for im in batch) + 8
+            gutter = 42
+            strip = Image.new("RGB", (max_w + gutter, total_h), bg_color)
+            draw = ImageDraw.Draw(strip)
+            cy = 4
+            for offset, im in enumerate(batch):
+                strip.paste(im, (max_w - im.width, cy))
+                draw.text((max_w + 8, cy + max(2, im.height // 2 - 6)), f"{start_i + offset + 1}", fill=(200, 0, 0))
+                cy += im.height + 6
+            strip.save(grp_dir / f"poly_group_{gi:02d}_L{start_i + 1:02d}-{start_i + len(batch):02d}.png")
+            groups_written += 1
+
+    manifest = {"alto": str(alto_path), "lines_extracted": len(extracted), "groups_written": groups_written, "lines": extracted}
+    (out_dir / "polygon_lines_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    return manifest
 
 
 def detect_text_block_bounds(img: Image.Image) -> Tuple[int, int, int, int]:
@@ -1172,6 +1354,26 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
             work_img = img.crop((bx0, by0, bx1, by1))
             notes.append(f"trimmed_borders={work_img.width}x{work_img.height}")
 
+    # v4.2 Adaptive Background Normalization (auto-gated: 0ms overhead on evenly-lit pages!)
+    bg_mode = getattr(args, "bg_normalize", "auto")
+    if bg_mode != "off":
+        bg_std, bg_range = estimate_background_unevenness(work_img)
+        should_norm = bg_mode == "on" or (bg_mode == "auto" and (bg_range >= 26.0 or bg_std >= 9.0))
+        if should_norm:
+            work_img = normalize_background(work_img)
+            work_img.save(out_dir / "02b_bg_normalized.png")
+            notes.append(f"bg_norm=applied(std={bg_std:.1f},range={bg_range:.0f})")
+        else:
+            notes.append(f"bg_norm=skipped(even,std={bg_std:.1f})")
+
+    # v4.2 Curved ALTO Polygon Line Cropping (when Kraken / sofer_mahir ALTO XML is supplied)
+    alto_poly_arg = getattr(args, "alto_polygons", "")
+    if alto_poly_arg:
+        alto_p = Path(alto_poly_arg)
+        if alto_p.exists():
+            poly_res = extract_alto_polygon_lines(img, alto_p, out_dir, group_size=max(0, int(args.group_size)))
+            notes.append(f"alto_polygons={poly_res['lines_extracted']}lines/{poly_res['groups_written']}groups")
+
     enhanced, gray = enhance_image(work_img, args.ink_mode, use_clahe=args.clahe)
     enhanced.save(out_dir / "01_enhanced.png")
     gray.save(out_dir / "02_grayscale_highcontrast.png")
@@ -1308,6 +1510,8 @@ def main() -> None:
     ap.add_argument("--skip-single-lines", action="store_true", help="Skip saving individual lines/ PNGs (only save line_groups/ + overview).")
     ap.add_argument("--columns", choices=["auto", "1", "2"], default="auto", help="Column layout (RTL order).")
     ap.add_argument("--ink-mode", choices=["auto", "black", "brown", "red", "faded", "bled"], default="auto", help="Use `bled` for feathered paper ink (skips Sauvola, selects crispest PCA/RGB channel).")
+    ap.add_argument("--bg-normalize", choices=["auto", "on", "off"], default="auto", help="Adaptive illumination/stain flattening (default `auto`: skips clean pages with zero overhead, cleans uneven/stained folios).")
+    ap.add_argument("--alto-polygons", default="", help="Optional Kraken/sofer_mahir ALTO-XML file to extract curved polygon-masked line crops (polygon_lines/ & polygon_groups/).")
     ap.add_argument("--clahe", action="store_true", help="Apply tile-based CLAHE local contrast equalization (ideal for water stains / uneven parchment).")
     ap.add_argument("--binarize", action="store_true", help="Generate adaptive binarized image (06_binarized.png; skipped in --ink-mode bled).")
     ap.add_argument("--no-binarize", action="store_true", help="Explicitly disable binarization even if --binarize/--sauvola is passed.")

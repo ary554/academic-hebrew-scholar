@@ -634,6 +634,77 @@ class TestManuscriptsV35(unittest.TestCase):
             self.assertEqual(data, b"OK-TIFF-DATA")
             self.assertEqual(calls["n"], 3)
 
+    def test_18_adaptive_tta_rover_voting_and_fastpath_gate(self) -> None:
+        # 1. Character-level ROVER voting corrects a single-letter ב/כ error when 2/3 views agree
+        merged_txt, merged_conf, meta = run_htr.rover_merge_candidates(
+            [
+                ("קאל אלקרקסאני פי ואלבתאב", 0.72),
+                ("קאל אלקרקסאני פי ואלכתאב", 0.85),
+                ("קאל אלקרקסאני פי ואלכתאב", 0.88),
+            ]
+        )
+        self.assertEqual(merged_txt, "קאל אלקרקסאני פי ואלכתאב")
+        self.assertGreater(merged_conf, 0.82)
+        self.assertTrue(meta["changed_from_primary"])
+
+        # 2. Confidence-gated merger leaves clean lines (>= 0.88) untouched (fast-path) and escalates ONLY hard lines
+        v1 = {
+            "folio": "f62v",
+            "lines": [
+                {"line_no": 1, "text": "שורה נקיה לגמרי", "confidence": 0.95},
+                {"line_no": 2, "text": "פי ואלבתאב אלמראקב", "confidence": 0.71},
+            ],
+        }
+        v2 = {
+            "folio": "f62v",
+            "lines": [
+                {"line_no": 1, "text": "שורה שונה שלא תיגע", "confidence": 0.99},
+                {"line_no": 2, "text": "פי ואלכתאב אלמראקב", "confidence": 0.84},
+            ],
+        }
+        v3 = {
+            "folio": "f62v",
+            "lines": [
+                {"line_no": 1, "text": "שורה אחרת שלא תיגע", "confidence": 0.99},
+                {"line_no": 2, "text": "פי ואלכתאב אלמראקב", "confidence": 0.87},
+            ],
+        }
+        res = run_htr.merge_htr_views_rover([v1, v2, v3], confidence_gate=0.88)
+        summary = res["tta_rover_summary"]
+        self.assertEqual(summary["fastpath_skipped"], 1)
+        self.assertEqual(summary["escalated_hard_lines"], 1)
+        self.assertEqual(summary["lines_improved_or_changed"], 1)
+        # Line 1 was clean (>=0.88) -> untouched fast-path!
+        self.assertFalse(res["lines"][0]["tta_escalated"])
+        self.assertEqual(res["lines"][0]["text"], "שורה נקיה לגמרי")
+        # Line 2 was hard (<0.88) -> ROVER fixed ב -> כ!
+        self.assertTrue(res["lines"][1]["tta_escalated"])
+        self.assertEqual(res["lines"][1]["text"], "פי ואלכתאב אלמראקב")
+
+    def test_19_augment_gt_auto_skip_and_new_subcommands(self) -> None:
+        # Verify --help works on new subcommands (guards against argparse '%' regressions)
+        for subcmd in ("tta-rover", "augment-gt"):
+            subprocess.run(
+                [sys.executable, str(SCRIPTS / "run_htr.py"), subcmd, "--help"],
+                capture_output=True,
+                check=True,
+            )
+
+        # Verify auto-skip gate when base_pairs >= max_auto_lines (0 wasted augmentation)
+        with tempfile.TemporaryDirectory() as td:
+            gt_dir = Path(td) / "gt"
+            out_dir = Path(td) / "gt_out"
+            gt_dir.mkdir()
+            sample_png = _make_valid_png_bytes(16, 16)
+            for i in range(5):
+                (gt_dir / f"line_{i:02d}.png").write_bytes(sample_png)
+                (gt_dir / f"line_{i:02d}.gt.txt").write_text(f"שורה {i}\n", encoding="utf-8")
+            summary = run_htr.augment_gt_dataset(gt_dir, out_dir, max_auto_lines=5, variants=2)
+            self.assertTrue(summary["skipped"])
+            self.assertEqual(summary["base_pairs"], 5)
+            self.assertEqual(summary["augmented_added"], 0)
+            self.assertEqual(summary["total_pairs"], 5)
+
 
 if __name__ == "__main__":
     unittest.main()

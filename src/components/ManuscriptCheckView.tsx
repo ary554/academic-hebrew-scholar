@@ -40,6 +40,10 @@ export function ManuscriptCheckView({ user, authReady, onSendToConsensus }: Prop
   const [shelfmark, setShelfmark] = useState(SAMPLES[0].shelfmark);
   const [sourceType, setSourceType] = useState<'sample' | 'upload' | 'iiif'>('sample');
   const [traditionHint, setTraditionHint] = useState('ashkenazi');
+  const [inkMode, setInkMode] = useState<'auto' | 'bled' | 'faded'>('auto');
+  const [adaptiveSecondPass, setAdaptiveSecondPass] = useState(true);
+  const [scribeAnchorDataUrl, setScribeAnchorDataUrl] = useState<string>('');
+  const [scribeAnchorName, setScribeAnchorName] = useState<string>('');
 
   const [iiifUrl, setIiifUrl] = useState('');
   const [iiifResult, setIiifResult] = useState<IiifInspectResult | null>(null);
@@ -126,10 +130,24 @@ export function ManuscriptCheckView({ user, authReady, onSendToConsensus }: Prop
     setAnalyzeError('');
     try {
       const { base64, mimeType } = await imageUrlToBase64(selectedImageUrl);
+      const payload: Record<string, unknown> = {
+        imageBase64: base64,
+        mimeType,
+        traditionHint,
+        inkMode,
+        adaptiveSecondPass,
+      };
+      if (scribeAnchorDataUrl) {
+        const m = scribeAnchorDataUrl.match(/^data:([^;]+);base64,(.*)$/);
+        if (m) {
+          payload.scribeAnchorMimeType = m[1];
+          payload.scribeAnchorBase64 = m[2];
+        }
+      }
       const res = await fetch('/api/manuscript/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ imageBase64: base64, mimeType, traditionHint }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'שגיאה בפענוח');
@@ -265,6 +283,70 @@ export function ManuscriptCheckView({ user, authReady, onSendToConsensus }: Prop
           <div className="flex items-center justify-between gap-3 text-xs text-[#57534E]">
             <span className="truncate">{imageTitle}</span>
             <span className="font-mono shrink-0">{shelfmark}</span>
+          </div>
+
+          {/* Adaptive Accuracy Controls: Ink Mode, Scribe Anchor Sheet & [?]-Only Second Pass */}
+          <div className="border border-[#E2DBD0] bg-[#F3EFE8]/60 p-3.5 space-y-2.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[#57534E]">מצב דיו:</span>
+                <select
+                  value={inkMode}
+                  onChange={(e) => setInkMode(e.target.value as 'auto' | 'bled' | 'faded')}
+                  className="px-2 py-1 border border-[#D6CEBE] bg-[#FBF9F5] text-[#1C1917] text-xs"
+                >
+                  <option value="auto">אוטומטי (רגיל)</option>
+                  <option value="bled">דיו מרוחה בנייר (PCA בלי Sauvola)</option>
+                  <option value="faded">דיו דוהה / כתמי מים</option>
+                </select>
+              </div>
+
+              <label className="inline-flex items-center gap-1.5 text-[#1C1917] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={adaptiveSecondPass}
+                  onChange={(e) => setAdaptiveSecondPass(e.target.checked)}
+                  className="accent-[#1E3A8A]"
+                />
+                <span>מעבר שני אוטומטי רק למילים [?]</span>
+              </label>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E2DBD0]/80">
+              <label className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#D6CEBE] bg-[#FBF9F5] text-[#1C1917] hover:bg-[#EBE6DF] cursor-pointer">
+                <Upload className="w-3 h-3" />
+                <span>{scribeAnchorName ? `עוגן סופר: ${scribeAnchorName}` : 'הוסף לוח עוגן סופר (אופציונלי)'}</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                      if (typeof reader.result === 'string') {
+                        setScribeAnchorDataUrl(reader.result);
+                        setScribeAnchorName(file.name);
+                      }
+                    };
+                    reader.readAsDataURL(file);
+                  }}
+                />
+              </label>
+              {scribeAnchorDataUrl && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setScribeAnchorDataUrl('');
+                    setScribeAnchorName('');
+                  }}
+                  className="text-[#9A3412] hover:underline"
+                >
+                  הסר עוגן
+                </button>
+              )}
+            </div>
           </div>
 
           {/* IIIF Inspector */}

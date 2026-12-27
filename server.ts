@@ -674,9 +674,45 @@ async function createServer() {
     }
   });
 
-  // 6. Gemini Multimodal Paleographic Pipeline — Accuracy-First (high thinking + scribe anchor + bit-exact strip cache)
+  // 5c. Live runner for REAL confidence-gated TTA + ROVER merger (run_htr.py tta-rover)
+  app.post('/api/v33/tta-rover', async (req, res) => {
+    const { views, confidenceGate } = req.body ?? {};
+    if (!Array.isArray(views) || views.length < 2 || views.length > 5) {
+      res.status(400).json({ error: 'יש להזין בין 2 ל-5 פלטי HTR JSON למיזוג ROVER.' });
+      return;
+    }
+    const gate = typeof confidenceGate === 'number' && confidenceGate >= 0 && confidenceGate <= 1 ? confidenceGate : 0.88;
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ahs-v42-rover-'));
+    try {
+      const paths: string[] = [];
+      for (let i = 0; i < views.length; i++) {
+        const p = path.join(tmpDir, `view_${i + 1}.json`);
+        const raw = typeof views[i] === 'string' ? views[i] : JSON.stringify(views[i]);
+        if (raw.length > 150000) {
+          res.status(400).json({ error: 'אחד מפלטי ה-HTR חורג ממגבלת הגודל.' });
+          return;
+        }
+        await fs.writeFile(p, raw, 'utf-8');
+        paths.push(p);
+      }
+      const { stdout } = await runPython(path.join(SCRIPTS_DIR, 'run_htr.py'), [
+        'tta-rover',
+        '--htr-views',
+        ...paths,
+        '--confidence-gate',
+        String(gate),
+      ]);
+      res.json(JSON.parse(stdout));
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'שגיאה בהרצת run_htr.py tta-rover' });
+    } finally {
+      await fs.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  // 6. Gemini Multimodal Paleographic Pipeline — Adaptive Accuracy-First (fast-path on clean pages, auto [?] second pass on hard words)
   app.post('/api/manuscript/analyze', async (req, res) => {
-    const { imageBase64, mimeType, traditionHint, inkMode, scribeAnchorBase64, scribeAnchorMimeType } = req.body ?? {};
+    const { imageBase64, mimeType, traditionHint, inkMode, scribeAnchorBase64, scribeAnchorMimeType, adaptiveSecondPass } = req.body ?? {};
     if (typeof imageBase64 !== 'string' || !imageBase64.trim()) {
       res.status(400).json({ error: 'חסרה תמונת כתב יד לניתוח.' });
       return;
@@ -731,7 +767,20 @@ async function createServer() {
           const inputImg = path.join(tmpDir, `folio${ext}`);
           const prepDir = path.join(tmpDir, 'prep');
           await fs.writeFile(inputImg, Buffer.from(rawBase64, 'base64'));
-          const enhArgs = ['--input', inputImg, '--out-dir', prepDir, '--deskew', '--lines', '--columns', 'auto', '--ink-mode', safeInkMode];
+          const enhArgs = [
+            '--input',
+            inputImg,
+            '--out-dir',
+            prepDir,
+            '--deskew',
+            '--lines',
+            '--columns',
+            'auto',
+            '--ink-mode',
+            safeInkMode,
+            '--bg-normalize',
+            'auto',
+          ];
           if (safeInkMode === 'bled' || safeInkMode === 'faded') enhArgs.push('--pca');
           await runPython(path.join(SCRIPTS_DIR, 'enhance_manuscript.py'), enhArgs, 30000);
           const groupsDir = path.join(prepDir, 'line_groups');
@@ -895,10 +944,118 @@ async function createServer() {
             }
           }
         }
+        const enableSecondPass = adaptiveSecondPass !== false;
+        const secondPassResolutions: Array<{ original: string; resolvedTo: string; note: string }> = [];
+        let secondPassTriggered = false;
+
+        if (enableSecondPass && mergedPatterns.length > 0) {
+          secondPassTriggered = true;
+          const targets = mergedPatterns.slice(0, 5);
+          const safeTrad =
+            typeof traditionHint === 'string' && /^[a-z-]+$/i.test(traditionHint.trim())
+              ? traditionHint.trim().toLowerCase()
+              : 'oriental-karaite';
+          const adjSchema = {
+            type: 'object',
+            properties: {
+              resolved: { type: 'boolean' },
+              confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+              bestReading: { type: 'string' },
+              note: { type: 'string' },
+            },
+            required: ['resolved', 'confidence', 'bestReading', 'note'],
+          };
+
+          const adjResults = await Promise.all(
+            targets.map(async (item) => {
+              let lexCandidates = '';
+              try {
+                const pat = (item.pattern || item.word || '').replace(/\[\?\]/g, '').trim();
+                if (pat && pat.length <= 40) {
+                  const { stdout } = await runPython(
+                    path.join(SCRIPTS_DIR, 'disambiguate_word.py'),
+                    ['--word', pat, '--tradition', safeTrad, '--language', 'auto', '--max-candidates', '8'],
+                    6000
+                  );
+                  lexCandidates = stdout.trim().slice(0, 900);
+                }
+              } catch {
+                // optional lexicon hint
+              }
+
+              // Find the strip containing this uncertain word (fallback to first strip)
+              const cleanNeedle = item.word.replace(/\[\?\]/g, '').trim();
+              const matchLineIdx = mergedLines.findIndex((l) => cleanNeedle && l.text.includes(cleanNeedle));
+              const stripIdx =
+                matchLineIdx >= 0
+                  ? Math.min(stripFiles.length - 1, Math.floor(matchLineIdx / 5))
+                  : 0;
+              const targetStrip = stripFiles[stripIdx];
+
+              const adjInput: Array<{ type: 'image'; mime_type: string; data: string } | { type: 'text'; text: string }> = [];
+              if (anchorBase64) {
+                adjInput.push({ type: 'image', mime_type: anchorMime, data: anchorBase64 });
+              }
+              adjInput.push({ type: 'image', mime_type: 'image/png', data: targetStrip.data });
+              adjInput.push({
+                type: 'text',
+                text: [
+                  `מעבר שני ממוקד למילה מסופקת אחת בלבד: "${item.word}" (תבנית בלבול: ${item.pattern || 'לא צוינה'}).`,
+                  matchLineIdx >= 0 ? `שורת ההקשר: "${mergedLines[matchLineIdx].text}"` : '',
+                  lexCandidates ? `מועמדים ממילון disambiguate_word.py:\n${lexCandidates}` : '',
+                  'בדוק את קווי הדיו בקפדנות. הכרע resolved=true עם confidence="high" רק אם האותיות בתמונה תואמות בוודאות; אם הדיו באמת עמום, החזר resolved=false ושמור [?].',
+                ]
+                  .filter(Boolean)
+                  .join('\n'),
+              });
+
+              try {
+                const r = await ai.interactions.create({
+                  model: 'gemini-helium',
+                  store: false,
+                  system_instruction: `You are a strict paleographer adjudicating ONE doubtful word. Never guess from context alone—only set resolved=true & confidence="high" if visual ink strokes confirm the reading.${guideSuffix}${anchorNote}`,
+                  input: adjInput,
+                  generation_config: { thinking_level: 'high' },
+                  response_format: { type: 'text', mime_type: 'application/json', schema: adjSchema },
+                });
+                const parsedAdj = JSON.parse(r.output_text?.trim() || '{}');
+                return { item, matchLineIdx, parsedAdj };
+              } catch {
+                return null;
+              }
+            })
+          );
+
+          for (const resItem of adjResults) {
+            if (!resItem || !resItem.parsedAdj) continue;
+            const { item, matchLineIdx, parsedAdj } = resItem;
+            if (parsedAdj.resolved === true && parsedAdj.confidence === 'high' && typeof parsedAdj.bestReading === 'string' && parsedAdj.bestReading.trim()) {
+              const cleaned = parsedAdj.bestReading.trim();
+              if (matchLineIdx >= 0) {
+                const targetToken = item.word.includes('[?]') ? item.word : `${item.word}[?]`;
+                if (mergedLines[matchLineIdx].text.includes(targetToken)) {
+                  mergedLines[matchLineIdx].text = mergedLines[matchLineIdx].text.replace(targetToken, cleaned);
+                } else if (mergedLines[matchLineIdx].text.includes(item.word)) {
+                  mergedLines[matchLineIdx].text = mergedLines[matchLineIdx].text.replace(item.word, cleaned);
+                }
+              }
+              secondPassResolutions.push({
+                original: item.word,
+                resolvedTo: cleaned,
+                note: String(parsedAdj.note || 'אומת במעבר שני ממוקד'),
+              });
+            }
+          }
+        }
+
+        const resolvedSet = new Set(secondPassResolutions.map((r) => r.original));
+        const remainingPatterns = mergedPatterns.filter((p) => !resolvedSet.has(p.word)).slice(0, 20);
+
         res.json({
           ...metaParsed,
           diplomaticLines: mergedLines,
-          uncertainPatterns: mergedPatterns.slice(0, 20),
+          uncertainPatterns: remainingPatterns,
+          secondPassResolutions,
           pipelineMeta: {
             enhanced: true,
             parallelStrips: stripFiles.length,
@@ -908,6 +1065,8 @@ async function createServer() {
             cacheHit,
             scribeAnchorUsed: Boolean(anchorBase64),
             thinkingLevel: 'high',
+            secondPassTriggered,
+            secondPassResolved: secondPassResolutions.length,
           },
         });
         return;
@@ -986,7 +1145,21 @@ async function createServer() {
 
       const rawText = interaction.output_text?.trim() || '{}';
       const parsed = JSON.parse(rawText);
-      res.json(parsed);
+      res.json({
+        ...parsed,
+        pipelineMeta: {
+          enhanced: false,
+          parallelStrips: 0,
+          inkMode: safeInkMode,
+          traditionGuide: traditionGuide?.name ?? null,
+          hasCatchword: false,
+          cacheHit: false,
+          scribeAnchorUsed: Boolean(anchorBase64),
+          thinkingLevel: 'high',
+          secondPassTriggered: false,
+          secondPassResolved: 0,
+        },
+      });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'שגיאה בקריאה ל-Gemini API.';
       res.status(500).json({ error: msg });
