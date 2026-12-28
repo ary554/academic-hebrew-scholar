@@ -435,13 +435,67 @@ def _write_htr_outputs(
     return payload
 
 
+def resolve_htr_inputs(
+    input_path: Optional[Path] = None,
+    prep_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Pure-logic HTR input resolver (v4.5):
+    Automatically selects the cleanest image(s) produced by `enhance_manuscript.py`:
+      1. If `columns/col1.png` and `columns/col2.png` exist -> per-column RTL order (`col1` right, `col2` left),
+         preventing Kraken from merging lines across a 2-column Genizah spread (`T-S H 5.153`).
+      2. Else if `00_masked_deskewed.png` exists -> feeds the masked & deskewed parchment directly
+         (free of blue museum mounts, yellow labels, rulers & black microfilm borders).
+      3. Else -> falls back to `input_path`.
+    """
+    eff_prep: Optional[Path] = None
+    if prep_dir is not None and prep_dir.is_dir():
+        eff_prep = prep_dir
+    elif input_path is not None and input_path.is_dir():
+        if (
+            (input_path / "prep_metadata.json").exists()
+            or (input_path / "00_masked_deskewed.png").exists()
+            or (input_path / "columns").is_dir()
+        ):
+            eff_prep = input_path
+
+    if eff_prep is not None:
+        col1 = eff_prep / "columns" / "col1.png"
+        col2 = eff_prep / "columns" / "col2.png"
+        if col1.exists() and col2.exists():
+            return {
+                "mode": "columns",
+                "prep_dir": str(eff_prep),
+                "inputs": [
+                    {"column": 1, "side": "right", "path": col1},
+                    {"column": 2, "side": "left", "path": col2},
+                ],
+            }
+        masked = eff_prep / "00_masked_deskewed.png"
+        if masked.exists():
+            return {
+                "mode": "masked",
+                "prep_dir": str(eff_prep),
+                "inputs": [{"column": None, "side": "single", "path": masked}],
+            }
+
+    if input_path is None or not input_path.exists() or input_path.is_dir():
+        raise FileNotFoundError(f"Could not resolve a valid HTR input image (input={input_path}, prep_dir={prep_dir})")
+    return {
+        "mode": "raw",
+        "prep_dir": str(eff_prep) if eff_prep is not None else None,
+        "inputs": [{"column": None, "side": "single", "path": input_path}],
+    }
+
+
 def run_kraken_transcribe(
-    image_path: Path,
+    image_path: Optional[Path],
     model_path: Path,
     out_dir: Path,
     device: str,
     seg_model_path: Optional[Path] = None,
-) -> None:
+    prep_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
     kraken_bin = _find_tool("kraken")
     if not kraken_bin:
         print(
@@ -451,9 +505,81 @@ def run_kraken_transcribe(
             file=sys.stderr,
         )
         sys.exit(2)
+    resolved = resolve_htr_inputs(input_path=image_path, prep_dir=prep_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    alto_path = out_dir / f"{image_path.stem}_htr.alto.xml"
-    cmd = [kraken_bin, "-d", device, "-i", str(image_path), str(alto_path), "-a", "segment", "-bl"]
+    targets = resolved["inputs"]
+
+    if resolved["mode"] == "columns":
+        # Run Kraken ONCE across col1 (right) and col2 (left) in RTL order, then merge cleanly!
+        cmd = [kraken_bin, "-d", device]
+        col_pairs: List[Tuple[Dict[str, Any], Path, Path]] = []
+        for item in targets:
+            ci = item["column"]
+            c_dir = out_dir / f"col{ci}"
+            c_dir.mkdir(parents=True, exist_ok=True)
+            alto_p = c_dir / f"{item['path'].stem}_htr.alto.xml"
+            cmd.extend(["-i", str(item["path"]), str(alto_p)])
+            col_pairs.append((item, c_dir, alto_p))
+        cmd.extend(["-a", "segment", "-bl"])
+        if seg_model_path:
+            cmd.extend(["-i", str(seg_model_path)])
+        cmd.extend(["ocr", "-m", str(model_path)])
+
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode != 0:
+            raise RuntimeError(f"Kraken per-column HTR failed (exit {res.returncode}):\n{res.stderr[-800:]}")
+
+        merged_lines: List[Dict[str, Any]] = []
+        merged_detailed: List[Dict[str, Any]] = []
+        zones_all: List[str] = []
+        stem = (image_path.stem if image_path and image_path.is_file() else Path(resolved["prep_dir"]).name)
+        md_parts = [f"# HTR Per-Column Draft (RTL) — `{stem}`", f"- **Model:** `{model_path.name}`", ""]
+
+        line_counter = 0
+        for item, c_dir, alto_p in col_pairs:
+            if not alto_p.exists():
+                continue
+            ci = item["column"]
+            side = item["side"]
+            col_payload = _write_htr_outputs(item["path"], alto_p, model_path, c_dir, seg_model_path)
+            md_parts.append(f"## Column {ci} ({side})")
+            for z in col_payload.get("zones", []):
+                if z not in zones_all:
+                    zones_all.append(z)
+            for ln in col_payload.get("lines", []):
+                line_counter += 1
+                ln_copy = dict(ln)
+                ln_copy["column"] = ci
+                ln_copy["column_side"] = side
+                ln_copy["global_line_no"] = line_counter
+                merged_lines.append(ln_copy)
+                md_parts.append(f"{line_counter:02d}. [C{ci}] {ln_copy.get('text', '')}")
+            for dl in col_payload.get("detailed_lines", []):
+                dl_copy = dict(dl)
+                dl_copy["column"] = ci
+                dl_copy["column_side"] = side
+                merged_detailed.append(dl_copy)
+            md_parts.append("")
+
+        combined = {
+            "image": str(image_path) if image_path else str(resolved["prep_dir"]),
+            "prep_dir": resolved["prep_dir"],
+            "input_resolution_mode": "columns",
+            "model": model_path.name,
+            "seg_model": seg_model_path.name if seg_model_path else "default",
+            "columns_processed": [item["column"] for item in targets],
+            "zones": zones_all,
+            "lines": merged_lines,
+            "detailed_lines": merged_detailed,
+        }
+        (out_dir / f"{stem}_htr_lines.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2), encoding="utf-8")
+        (out_dir / f"{stem}_htr_draft.md").write_text("\n".join(md_parts), encoding="utf-8")
+        print(f"HTR per-column complete ({stem}): {len(merged_lines)} total RTL lines across {len(targets)} columns")
+        return combined
+
+    chosen_img: Path = targets[0]["path"]
+    alto_path = out_dir / f"{chosen_img.stem}_htr.alto.xml"
+    cmd = [kraken_bin, "-d", device, "-i", str(chosen_img), str(alto_path), "-a", "segment", "-bl"]
     if seg_model_path:
         cmd.extend(["-i", str(seg_model_path)])
     cmd.extend(["ocr", "-m", str(model_path)])
@@ -461,7 +587,10 @@ def run_kraken_transcribe(
     res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if res.returncode != 0 or not alto_path.exists():
         raise RuntimeError(f"Kraken failed (exit {res.returncode}):\n{res.stderr[-800:]}")
-    _write_htr_outputs(image_path, alto_path, model_path, out_dir, seg_model_path)
+    payload = _write_htr_outputs(chosen_img, alto_path, model_path, out_dir, seg_model_path)
+    payload["input_resolution_mode"] = resolved["mode"]
+    payload["prep_dir"] = resolved["prep_dir"]
+    return payload
 
 
 def run_kraken_batch_transcribe(
@@ -989,30 +1118,99 @@ def render_segmentation_comparison(
     return True
 
 
+def collect_strip_targets(
+    lines_dir: Path,
+    catchword_path: Optional[Path] = None,
+    include_uncovered: bool = False,
+    uncovered_manifest: Optional[Path] = None,
+) -> List[Dict[str, Any]]:
+    """
+    Pure-logic strip collector for `recognize-strips` (v4.5):
+    - Supports both flat `lines/line_*.png` and 2-column RTL `lines/col1/`, `lines/col2/`.
+    - Appends optional `catchword.png` (or `catchword_col*.png`).
+    - When `include_uncovered=True`, auto-discovers `uncovered_regions/uncovered_manifest.json`
+      (or uses explicit `uncovered_manifest`) and appends auto-oriented marginalia crops
+      tagged with `zone: "Uncovered-<position>"`, `position`, `rotation_deg`, and `bbox`.
+    """
+    targets: List[Dict[str, Any]] = []
+    col_dirs = sorted(
+        (d for d in lines_dir.iterdir() if d.is_dir() and re.match(r"^col\d+$", d.name)),
+        key=lambda d: int(d.name[3:]),
+    )
+    if col_dirs:
+        for cd in col_dirs:
+            col_num = int(cd.name[3:])
+            for sp in sorted(p for p in cd.glob("*.png") if p.is_file()):
+                targets.append({"path": sp, "zone": f"Main-Col{col_num}", "column": col_num})
+    else:
+        for sp in sorted(p for p in lines_dir.glob("*.png") if p.is_file()):
+            targets.append({"path": sp, "zone": "Main", "column": None})
+
+    if catchword_path and catchword_path.exists():
+        targets.append({"path": catchword_path, "zone": "Catchword", "column": None})
+
+    if include_uncovered:
+        m_path: Optional[Path] = uncovered_manifest
+        if m_path is None:
+            for cand in (
+                lines_dir.parent / "uncovered_regions" / "uncovered_manifest.json",
+                lines_dir.parent.parent / "uncovered_regions" / "uncovered_manifest.json",
+            ):
+                if cand.exists():
+                    m_path = cand
+                    break
+        if m_path is not None and m_path.exists():
+            data = json.loads(m_path.read_text(encoding="utf-8"))
+            for reg in data.get("regions", []):
+                fname = reg.get("file", "")
+                fp = m_path.parent / fname if fname else None
+                if fp is not None and fp.exists():
+                    pos = str(reg.get("position", "margin"))
+                    targets.append(
+                        {
+                            "path": fp,
+                            "zone": f"Uncovered-{pos}",
+                            "position": pos,
+                            "rotation_deg": float(reg.get("rotation_deg", 0.0)),
+                            "bbox": reg.get("bbox"),
+                            "column": None,
+                        }
+                    )
+    return targets
+
+
 def recognize_presegmented_strips(
     lines_dir: Path,
     model_path: Path,
     out_dir: Path,
     device: str = "cpu",
     catchword_path: Optional[Path] = None,
+    include_uncovered: bool = False,
+    uncovered_manifest: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """
     Fallback HTR mode when Kraken's automatic segmenter fails the quality gate on bled ink:
-    transcribes each pre-segmented strip (`line_*.png` + optional `catchword.png`) from
-    `enhance_manuscript.py` individually using `kraken ocr --no-segmentation` (no re-segmentation!).
+    transcribes each pre-segmented strip (`line_*.png` + optional `catchword.png` +
+    optional auto-oriented `uncovered_regions/*.png` when `include_uncovered=True`)
+    individually using `kraken ocr --no-segmentation` (no re-segmentation!).
     """
     kraken_bin = _find_kraken_binary()
     out_dir.mkdir(parents=True, exist_ok=True)
-    strips = sorted(p for p in lines_dir.glob("*.png") if p.is_file())
-    if catchword_path and catchword_path.exists():
-        strips.append(catchword_path)
-    if not strips:
+    targets = collect_strip_targets(
+        lines_dir,
+        catchword_path=catchword_path,
+        include_uncovered=include_uncovered,
+        uncovered_manifest=uncovered_manifest,
+    )
+    if not targets:
         raise FileNotFoundError(f"No pre-segmented strip PNGs found in {lines_dir}")
 
     results: List[Dict[str, Any]] = []
-    for idx, sp in enumerate(strips, start=1):
-        is_cw = sp.name.startswith("catchword")
-        txt_out = out_dir / f"{sp.stem}.txt"
+    uncovered_count = 0
+    for idx, tgt in enumerate(targets, start=1):
+        sp: Path = tgt["path"]
+        zone: str = tgt["zone"]
+        txt_out = out_dir / f"{idx:03d}_{sp.stem}.txt"
         cmd = [
             kraken_bin,
             "-d",
@@ -1027,32 +1225,186 @@ def recognize_presegmented_strips(
         ]
         subprocess.run(cmd, check=True)
         text = txt_out.read_text(encoding="utf-8").strip() if txt_out.exists() else ""
-        results.append(
-            {
-                "line_no": idx,
-                "file": sp.name,
-                "zone": "Catchword" if is_cw else "Main",
-                "text": text,
-                "confidence": 0.75,
-                "mean_conf": 0.75,
-                "mode": "presegmented-strip",
-            }
-        )
+        rec: Dict[str, Any] = {
+            "line_no": idx,
+            "file": sp.name,
+            "zone": zone,
+            "text": text,
+            "confidence": 0.75,
+            "mean_conf": 0.75,
+            "mode": "presegmented-strip",
+        }
+        if tgt.get("column") is not None:
+            rec["column"] = tgt["column"]
+        if zone.startswith("Uncovered-"):
+            uncovered_count += 1
+            rec["position"] = tgt.get("position")
+            rec["rotation_deg"] = tgt.get("rotation_deg", 0.0)
+            rec["bbox"] = tgt.get("bbox")
+        results.append(rec)
 
     payload = {
         "source_dir": str(lines_dir),
         "model": str(model_path),
         "mode": "recognize-strips",
+        "include_uncovered": include_uncovered,
+        "uncovered_lines": uncovered_count,
         "total_lines": len(results),
         "lines": results,
     }
     (out_dir / "htr_strips.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     md = [f"# Strip-Mode HTR (`--no-segmentation`) — `{lines_dir.name}`", ""]
     for r in results:
-        prefix = "[CW] " if r["zone"] == "Catchword" else ""
+        if r["zone"] == "Catchword":
+            prefix = "[CW] "
+        elif r["zone"].startswith("Uncovered-"):
+            prefix = f"[{r['zone'].upper()}] "
+        elif r.get("column") is not None:
+            prefix = f"[C{r['column']}] "
+        else:
+            prefix = ""
         md.append(f"{r['line_no']:02d}. {prefix}{r['text']}")
     (out_dir / "htr_strips.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     return payload
+
+
+def export_focused_polygon_groups(
+    image_path: Path,
+    alto_path: Path,
+    out_dir: Path,
+    group_size: int = 3,
+) -> Dict[str, Any]:
+    """
+    Focused 2-4 Line Polygon Vision Group Exporter (v4.5):
+    When `check-seg` crowns `winner == "kraken"` (e.g. dense cursive Terni folio), crops curved
+    ALTO polygons into focused 2-4 line reading groups (`polygon_groups/`) so Vision reading
+    never suffers line-skipping or multi-line bleed.
+    """
+    import importlib.util
+    from PIL import Image, ImageOps
+
+    clamped_gs = max(2, min(4, int(group_size)))
+    em_path = Path(__file__).resolve().parent / "enhance_manuscript.py"
+    spec = importlib.util.spec_from_file_location("_enhance_ms_poly_helper", em_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load enhance_manuscript.py from {em_path}")
+    em_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(em_mod)
+
+    with Image.open(image_path) as src:
+        img = ImageOps.exif_transpose(src).convert("RGB")
+    res = em_mod.extract_alto_polygon_lines(img, alto_path, out_dir, group_size=clamped_gs)
+    res["group_size"] = clamped_gs
+    return res
+
+
+def export_isolated_word_crops(
+    image_path: Path,
+    targets: List[Dict[str, Any]],
+    out_dir: Path,
+    pad_px: int = 4,
+    scale_factor: float = 3.0,
+    render_confusion_sheet: bool = True,
+) -> Dict[str, Any]:
+    """
+    Context-Stripped Isolated Word-Only Cropper & Confusion Pairs Sheet (v4.5):
+    Given HTR-vs-Vision disagreement targets with pixel bounding boxes, crops EACH disputed
+    word tightly with ZERO surrounding sentence context (preventing contextual LLM hallucination!)
+    into `isolated_words/`, writes `isolated_words_manifest.json`, and renders a neutral
+    `confusion_pairs.png` sheet for visual paleographic verification.
+    """
+    from PIL import Image, ImageDraw, ImageOps
+
+    iso_dir = out_dir / "isolated_words"
+    iso_dir.mkdir(parents=True, exist_ok=True)
+    with Image.open(image_path) as src:
+        img = ImageOps.exif_transpose(src).convert("RGB")
+    w_img, h_img = img.size
+
+    exported: List[Dict[str, Any]] = []
+    cropped_imgs: List[Tuple[str, Any]] = []
+    safe_pad = max(0, min(12, int(pad_px)))
+
+    for idx, tgt in enumerate(targets, start=1):
+        bb = _bbox_to_xyxy(tgt.get("bbox") or tgt.get("box"))
+        if bb is None:
+            continue
+        x0 = max(0, int(round(bb[0])) - safe_pad)
+        y0 = max(0, int(round(bb[1])) - safe_pad)
+        x1 = min(w_img, int(round(bb[2])) + safe_pad)
+        y1 = min(h_img, int(round(bb[3])) + safe_pad)
+        if x1 <= x0 + 2 or y1 <= y0 + 2:
+            continue
+
+        crop = img.crop((x0, y0, x1, y1))
+        zw = max(24, int(round(crop.width * scale_factor)))
+        zh = max(18, int(round(crop.height * scale_factor)))
+        zoomed = crop.resize((zw, zh), Image.Resampling.BICUBIC)
+        line_no = int(tgt.get("line_no", 0))
+        word_idx = int(tgt.get("word_index", idx))
+        fname = f"word_{idx:02d}_L{line_no:02d}_W{word_idx:02d}.png"
+        out_p = iso_dir / fname
+        zoomed.save(out_p)
+        label = f"#{idx:02d} L{line_no:02d} W{word_idx:02d}"
+        cropped_imgs.append((label, zoomed))
+        exported.append(
+            {
+                "index": idx,
+                "file": fname,
+                "line_no": line_no,
+                "word_index": word_idx,
+                "bbox_xyxy": [x0, y0, x1, y1],
+                "crop_size": [zoomed.width, zoomed.height],
+                "context_stripped": True,
+                "htr_word": tgt.get("htr_word", tgt.get("text", "")),
+                "vision_word": tgt.get("vision_word", ""),
+            }
+        )
+
+    sheet_path: Optional[Path] = None
+    if render_confusion_sheet and cropped_imgs:
+        cols_n = min(3, len(cropped_imgs))
+        rows_n = (len(cropped_imgs) + cols_n - 1) // cols_n
+        cell_w = max(140, min(420, max(im.width for _, im in cropped_imgs) + 16))
+        cell_h = max(60, min(220, max(im.height for _, im in cropped_imgs) + 28))
+        pad = 10
+        canvas_w = cols_n * cell_w + (cols_n + 1) * pad
+        canvas_h = rows_n * cell_h + (rows_n + 1) * pad + 26
+        sheet = Image.new("RGB", (canvas_w, canvas_h), (244, 242, 238))
+        dr = ImageDraw.Draw(sheet)
+        dr.rectangle([0, 0, canvas_w, 24], fill=(32, 38, 48))
+        dr.text((10, 6), f"Isolated Word-Only Disagreement Crops ({len(cropped_imgs)} items, zero sentence context)", fill=(255, 255, 255))
+        for i, (lbl, im) in enumerate(cropped_imgs):
+            r = i // cols_n
+            c = i % cols_n
+            px = pad + c * (cell_w + pad)
+            py = 26 + pad + r * (cell_h + pad)
+            dr.rectangle([px, py, px + cell_w, py + cell_h], fill=(255, 255, 255), outline=(170, 165, 155), width=1)
+            dr.rectangle([px, py, px + cell_w, py + 20], fill=(48, 54, 66))
+            dr.text((px + 6, py + 4), lbl, fill=(255, 255, 255))
+            fit_w = cell_w - 12
+            fit_h = cell_h - 26
+            if im.width > fit_w or im.height > fit_h:
+                ratio = min(fit_w / float(im.width), fit_h / float(im.height))
+                im_show = im.resize((max(8, int(im.width * ratio)), max(8, int(im.height * ratio))), Image.Resampling.BICUBIC)
+            else:
+                im_show = im
+            ox = px + (cell_w - im_show.width) // 2
+            oy = py + 22 + (fit_h - im_show.height) // 2
+            sheet.paste(im_show, (ox, oy))
+        sheet_path = iso_dir / "confusion_pairs.png"
+        sheet.save(sheet_path)
+
+    manifest_p = iso_dir / "isolated_words_manifest.json"
+    summary = {
+        "image": str(image_path),
+        "context_stripped": True,
+        "total_words": len(exported),
+        "confusion_sheet": str(sheet_path) if sheet_path else None,
+        "words": exported,
+    }
+    manifest_p.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    return summary
 
 
 def merge_htr_views_rover(
@@ -1372,7 +1724,8 @@ def main() -> None:
     p_fs.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
 
     p_t = sub.add_parser("transcribe", help="Run zone/baseline segmentation + HTR with per-word confidence & bbox output.")
-    p_t.add_argument("--input", required=True, help="Path to manuscript image.")
+    p_t.add_argument("--input", default="", help="Path to manuscript image (optional if --prep-dir is provided).")
+    p_t.add_argument("--prep-dir", default="", help="Optional enhance_manuscript.py output directory (auto-prefers columns/col1+col2 RTL, else 00_masked_deskewed.png).")
     p_t.add_argument("--model", default="auto", help="Model key (auto|general|ashkenazi|italian|sephardi|geniza), DOI, or local .mlmodel.")
     p_t.add_argument("--tradition", default="", help="Script tradition for `--model auto` routing (e.g. karaite, oriental, yemenite, ashkenazi).")
     p_t.add_argument("--language", default="", help="Manuscript language for `--model auto` routing (e.g. judeo-arabic, hebrew, aramaic).")
@@ -1447,16 +1800,29 @@ def main() -> None:
 
     p_rs = sub.add_parser(
         "recognize-strips",
-        help="Fallback strip-mode HTR (--no-segmentation) on pre-segmented lines/ + catchword.png from enhance_manuscript.py.",
+        help="Fallback strip-mode HTR (--no-segmentation) on pre-segmented lines/ + catchword.png + optional uncovered_regions/.",
     )
-    p_rs.add_argument("--lines-dir", required=True, help="Directory of pre-segmented line_*.png strips.")
+    p_rs.add_argument("--lines-dir", required=True, help="Directory of pre-segmented line_*.png strips (supports col1/col2 subdirs).")
     p_rs.add_argument("--catchword", default="", help="Optional catchword.png path to include.")
+    p_rs.add_argument("--include-uncovered", action="store_true", help="Also transcribe auto-oriented marginalia crops from uncovered_regions/uncovered_manifest.json.")
+    p_rs.add_argument("--uncovered-manifest", default="", help="Optional explicit path to uncovered_manifest.json (auto-discovered relative to --lines-dir when omitted).")
     p_rs.add_argument("--model", default="auto", help="Model key (auto|geniza|...) or local .mlmodel path.")
     p_rs.add_argument("--tradition", default="", help="Script tradition for `--model auto`.")
     p_rs.add_argument("--language", default="", help="Manuscript language for `--model auto`.")
     p_rs.add_argument("--out-dir", required=True, help="Output directory for htr_strips.json & htr_strips.md.")
     p_rs.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
     p_rs.add_argument("--device", default="cpu", help="Kraken device (cpu, cuda:0, mps).")
+
+    p_vc = sub.add_parser(
+        "export-vision-crops",
+        help="Export focused 2-4 line ALTO polygon reading groups and/or context-stripped isolated word-only crops + confusion_pairs.png.",
+    )
+    p_vc.add_argument("--image", required=True, help="Path to folio image (e.g. 00_masked_deskewed.png).")
+    p_vc.add_argument("--out-dir", required=True, help="Output directory for polygon_groups/ and/or isolated_words/.")
+    p_vc.add_argument("--alto", default="", help="Optional Kraken ALTO-XML file to export focused 2-4 line polygon groups.")
+    p_vc.add_argument("--vision-group-size", type=int, default=3, help="Lines per focused polygon Vision group (clamped to 2..4, default 3).")
+    p_vc.add_argument("--word-targets", default="", help="Optional JSON file of disagreement word targets with pixel bbox for isolated word-only crops.")
+    p_vc.add_argument("--pad-px", type=int, default=4, help="Tight padding in pixels around isolated word crops (default 4, zero neighbor context).")
 
     p_vm = sub.add_parser("verify-model", help="Compute and verify SHA-256 checksum of a local .mlmodel file.")
     p_vm.add_argument("--model-file", required=True, help="Path to local .mlmodel file.")
@@ -1576,8 +1942,55 @@ def main() -> None:
         if not mp.exists():
             mp = fetch_model(model_spec, Path(args.models_dir))
         cw = Path(args.catchword) if args.catchword else None
-        payload = recognize_presegmented_strips(Path(args.lines_dir), mp, Path(args.out_dir), device=args.device, catchword_path=cw)
-        print(json.dumps({"total_lines": payload["total_lines"], "out_dir": args.out_dir}, ensure_ascii=False))
+        um = Path(args.uncovered_manifest) if args.uncovered_manifest else None
+        payload = recognize_presegmented_strips(
+            Path(args.lines_dir),
+            mp,
+            Path(args.out_dir),
+            device=args.device,
+            catchword_path=cw,
+            include_uncovered=bool(args.include_uncovered),
+            uncovered_manifest=um,
+        )
+        print(
+            json.dumps(
+                {
+                    "total_lines": payload["total_lines"],
+                    "uncovered_lines": payload.get("uncovered_lines", 0),
+                    "out_dir": args.out_dir,
+                },
+                ensure_ascii=False,
+            )
+        )
+        return
+
+    if args.cmd == "export-vision-crops":
+        img_p = Path(args.image)
+        if not img_p.exists():
+            print(f"ERROR: Image not found: {img_p}", file=sys.stderr)
+            sys.exit(1)
+        out_p = Path(args.out_dir)
+        out_p.mkdir(parents=True, exist_ok=True)
+        report: Dict[str, Any] = {"image": str(img_p), "out_dir": str(out_p)}
+        if args.alto:
+            alto_p = Path(args.alto)
+            if not alto_p.exists():
+                print(f"ERROR: ALTO-XML not found: {alto_p}", file=sys.stderr)
+                sys.exit(1)
+            report["polygon_groups"] = export_focused_polygon_groups(
+                img_p, alto_p, out_p, group_size=args.vision_group_size
+            )
+        if args.word_targets:
+            wt_p = Path(args.word_targets)
+            if not wt_p.exists():
+                print(f"ERROR: Word targets JSON not found: {wt_p}", file=sys.stderr)
+                sys.exit(1)
+            raw_wt = json.loads(wt_p.read_text(encoding="utf-8-sig"))
+            w_list = raw_wt.get("targets", raw_wt) if isinstance(raw_wt, dict) else raw_wt
+            report["isolated_words"] = export_isolated_word_crops(
+                img_p, w_list, out_p, pad_px=args.pad_px, render_confusion_sheet=True
+            )
+        print(json.dumps(report, ensure_ascii=False, indent=2))
         return
 
     if args.cmd == "augment-gt":
@@ -1658,11 +2071,15 @@ def main() -> None:
         run_kraken_batch_transcribe(in_dir, mp, Path(args.out_dir), args.device, seg_model_path=smp)
         return
 
-    img = Path(args.input)
-    if not img.exists():
+    img = Path(args.input) if args.input else None
+    pdir = Path(args.prep_dir) if getattr(args, "prep_dir", "") else None
+    if img is None and pdir is None:
+        print("ERROR: transcribe requires --input and/or --prep-dir.", file=sys.stderr)
+        sys.exit(2)
+    if img is not None and not img.exists() and pdir is None:
         print(f"ERROR: Image not found: {img}", file=sys.stderr)
         sys.exit(1)
-    run_kraken_transcribe(img, mp, Path(args.out_dir), args.device, seg_model_path=smp)
+    run_kraken_transcribe(img, mp, Path(args.out_dir), args.device, seg_model_path=smp, prep_dir=pdir)
 
 
 if __name__ == "__main__":

@@ -2103,35 +2103,296 @@ def _crop_line_with_seams(
 
 
 def detect_columns_rtl(gray: Image.Image, mode: str) -> List[Tuple[int, int]]:
-    """Return list of (x0, x1) columns in RTL reading order (right column first)."""
-    w, _ = gray.size
-    if mode == "1":
+    """
+    Return list of (x0, x1) columns in RTL reading order (right column first).
+    v4.5: Uses a 2D BoxBlur local-background-subtracted ink map across an asymmetric
+    [28%..72%] split zone so aged/stained 2-column Genizah fragments (e.g. T-S H 5.153)
+    are reliably split without false-splitting single-column pages.
+    """
+    w, h = gray.size
+    if mode == "1" or w < 120 or h < 60:
         return [(0, w)]
-    if mode == "2":
-        mid = w // 2
-        return [(mid, w), (0, mid)]
-    small = gray.resize((min(w, 800), min(gray.height, 800)), Image.Resampling.BILINEAR)
-    sw = small.width
-    prof = _col_darkness_profile(small)
-    mean_v = sum(prof) / max(len(prof), 1)
-    lo, hi = int(sw * 0.40), int(sw * 0.60)
-    gutter_w = max(10, int(sw * 0.028))
+
+    sw = min(w, 640)
+    scale = sw / float(w)
+    sh = max(32, int(round(h * scale)))
+    small = gray.resize((sw, sh), Image.Resampling.BILINEAR) if scale < 1.0 else gray
+    bg = small.filter(ImageFilter.BoxBlur(radius=max(10, sw // 26)))
+    s_b = small.tobytes()
+    b_b = bg.tobytes()
+
+    y0 = int(sh * 0.06)
+    y1 = max(y0 + 12, int(sh * 0.94))
+    y_span = float(max(1, y1 - y0))
+
+    # Estimate background noise floor from interior positive diffs
+    pos_diffs: List[int] = []
+    step_y = max(1, (y1 - y0) // 90)
+    for y in range(y0, y1, step_y):
+        off = y * sw
+        for x in range(int(sw * 0.06), int(sw * 0.94), 2):
+            d = b_b[off + x] - s_b[off + x]
+            if d > 0:
+                pos_diffs.append(d)
+    if not pos_diffs:
+        if mode == "2":
+            mid = w // 2
+            return [(mid, w), (0, mid)]
+        return [(0, w)]
+    pos_diffs.sort()
+    p75 = float(pos_diffs[int(0.75 * (len(pos_diffs) - 1))])
+    p95 = float(pos_diffs[int(0.95 * (len(pos_diffs) - 1))])
+    if p95 < 10.0:
+        if mode == "2":
+            mid = w // 2
+            return [(mid, w), (0, mid)]
+        return [(0, w)]
+    ink_floor = max(7.0, min(26.0, max(p75 * 1.5, p95 * 0.30)))
+
+    col_ink = [0.0] * sw
+    col_rows = [0] * sw
+    for y in range(y0, y1):
+        off = y * sw
+        for x in range(sw):
+            d = b_b[off + x] - s_b[off + x]
+            if d >= ink_floor:
+                col_ink[x] += float(d)
+                col_rows[x] += 1
+    col_prof = [v / y_span for v in col_ink]
+    col_row_frac = [r / y_span for r in col_rows]
+
+    # 3px smoothing to bridge tiny inter-stroke gaps without washing out the column gutter
+    smooth_p = [
+        sum(col_prof[max(0, x - 1) : min(sw, x + 2)]) / float(min(sw, x + 2) - max(0, x - 1))
+        for x in range(sw)
+    ]
+
+    lo = int(sw * (0.34 if mode == "2" else 0.28))
+    hi = int(sw * (0.66 if mode == "2" else 0.72))
+    gutter_w = max(8, int(round(sw * 0.025)))
     if hi - lo <= gutter_w:
+        if mode == "2":
+            mid = w // 2
+            return [(mid, w), (0, mid)]
         return [(0, w)]
-    # Require a sustained inter-column gutter (not a 1px inter-word gap)
+
+    # Find sustained lowest-ink vertical gutter (gentle tie-break toward page center)
     best_gutter_val = float("inf")
-    best_gutter_center = (lo + hi) // 2
+    best_gutter_rows = 1.0
+    best_gx = (lo + hi - gutter_w) // 2
+    center_x = sw * 0.5
     for gx in range(lo, hi - gutter_w + 1):
-        g_avg = sum(prof[gx : gx + gutter_w]) / gutter_w
-        if g_avg < best_gutter_val:
-            best_gutter_val = g_avg
-            best_gutter_center = gx + gutter_w // 2
-    left_avg = sum(prof[int(sw * 0.15) : lo]) / max(lo - int(sw * 0.15), 1)
-    right_avg = sum(prof[hi : int(sw * 0.85)]) / max(int(sw * 0.85) - hi, 1)
-    if best_gutter_val < 0.35 * min(left_avg, right_avg) and min(left_avg, right_avg) > mean_v * 0.5:
-        split_x = int(round((best_gutter_center / sw) * w))
+        g_avg = sum(smooth_p[gx : gx + gutter_w]) / float(gutter_w)
+        g_rows = sum(col_row_frac[gx : gx + gutter_w]) / float(gutter_w)
+        # Tiny tie-breaker (< 0.02) prefers the center of a wide blank gutter
+        cx = gx + gutter_w * 0.5
+        score = g_avg + (abs(cx - center_x) / sw) * 0.04
+        if score < best_gutter_val:
+            best_gutter_val = score
+            best_gutter_rows = g_rows
+            best_gx = gx
+
+    raw_gutter_avg = sum(smooth_p[best_gx : best_gx + gutter_w]) / float(gutter_w)
+    best_gutter_center = best_gx + gutter_w // 2
+
+    if mode == "2":
+        split_x = int(round((best_gutter_center / float(sw)) * w))
+        return [(split_x, w), (0, split_x)]
+
+    # Evaluate ink mass on left and right sides (excluding outer 5% border)
+    l_start = int(sw * 0.05)
+    l_end = max(l_start + 8, best_gx)
+    r_start = min(sw - 8, best_gx + gutter_w)
+    r_end = max(r_start + 8, int(sw * 0.95))
+
+    left_vals = sorted(smooth_p[l_start:l_end])
+    right_vals = sorted(smooth_p[r_start:r_end])
+    left_rows = sorted(col_row_frac[l_start:l_end])
+    right_rows = sorted(col_row_frac[r_start:r_end])
+    if not left_vals or not right_vals:
+        return [(0, w)]
+
+    # 75th percentile inside each side captures the true text body even if outer margin is wide
+    left_p75 = left_vals[int(0.75 * (len(left_vals) - 1))]
+    right_p75 = right_vals[int(0.75 * (len(right_vals) - 1))]
+    left_r75 = left_rows[int(0.75 * (len(left_rows) - 1))]
+    right_r75 = right_rows[int(0.75 * (len(right_rows) - 1))]
+
+    # Count active text columns on each side (sustained width >= 12% of page)
+    min_col_activity = max(0.03, min(left_r75, right_r75) * 0.25)
+    left_active = sum(1 for v in col_row_frac[l_start:l_end] if v >= min_col_activity)
+    right_active = sum(1 for v in col_row_frac[r_start:r_end] if v >= min_col_activity)
+    min_side_cols = max(12, int(round(sw * 0.12)))
+
+    min_side_p75 = min(left_p75, right_p75)
+    min_side_r75 = min(left_r75, right_r75)
+    overall_mean = sum(smooth_p[l_start:r_end]) / max(1, r_end - l_start)
+
+    if (
+        left_active >= min_side_cols
+        and right_active >= min_side_cols
+        and min_side_p75 >= max(0.8, overall_mean * 0.40)
+        and min_side_r75 >= 0.04
+        and raw_gutter_avg < 0.28 * min_side_p75
+        and best_gutter_rows < 0.28 * min_side_r75
+    ):
+        split_x = int(round((best_gutter_center / float(sw)) * w))
         return [(split_x, w), (0, split_x)]
     return [(0, w)]
+
+
+def _band_horizontal_transitions(
+    y0: int,
+    y1: int,
+    w_bytes: bytes,
+    work_w: int,
+    x0: int,
+    x1: int,
+) -> Tuple[float, float]:
+    """
+    Returns `(mean_transitions, mean_contrast)` inside the core 60% vertical rows of `[y0, y1)`
+    within horizontal range `[x0, x1)`. Used to distinguish real handwriting lines from
+    smooth stains, tall lamed ascenders, or solid border bars.
+    """
+    bh = max(1, y1 - y0)
+    s0 = y0 + bh // 5
+    s1 = max(s0 + 1, y1 - bh // 5)
+    h_total = len(w_bytes) // max(1, work_w)
+    s0 = max(0, min(h_total - 1, s0))
+    s1 = max(s0 + 1, min(h_total, s1))
+    rlen = max(1, x1 - x0)
+    trans_vals: List[int] = []
+    contrast_vals: List[int] = []
+    for y in range(s0, s1):
+        row = w_bytes[y * work_w + x0 : y * work_w + x1]
+        if len(row) < 2:
+            continue
+        trans_vals.append(sum(1 for i in range(len(row) - 1) if abs(row[i] - row[i + 1]) > 18))
+        if len(row) >= 6:
+            sr = sorted(row)
+            contrast_vals.append(sr[int(len(sr) * 0.92)] - sr[int(len(sr) * 0.08)])
+    mean_t = sum(trans_vals) / max(1, len(trans_vals))
+    mean_c = sum(contrast_vals) / max(1, len(contrast_vals)) if contrast_vals else 0.0
+    return mean_t, mean_c
+
+
+def split_tall_bands(
+    bands: List[Tuple[int, int]],
+    smooth_prof: List[float],
+    w_bytes: bytes,
+    work_w: int,
+    min_line_height: int = 12,
+    valley_ratio: float = 0.45,
+    _depth: int = 0,
+    _ref_med_h: Optional[float] = None,
+    _ref_trans: Optional[float] = None,
+) -> List[Tuple[int, int]]:
+    """
+    Bimodal Valley Line Splitter (v4.5):
+    Splits merged multi-line bands ONLY when:
+      1. The band is oversized (`>= 1.65 * med_h`) OR exhibits a very deep bimodal valley
+         (`< 0.32 * min(peak_top, peak_bot)` — handles fragments where *every* band swallowed
+         a pair of lines like T-S AS 103.157, making `med_h` itself a 2-line height!).
+      2. Two distinct local ink peaks exist in the upper and lower halves separated by an
+         interior valley strictly below `valley_ratio` (`< 45%`) of the lower peak.
+      3. BOTH resulting halves carry genuine horizontal handwriting stroke transitions
+         (rejecting tall `ל` ascenders, single decorative titles/headings, and dense niqqud!).
+    """
+    if not bands or _depth >= 3:
+        return list(bands)
+
+    px0 = int(work_w * 0.08)
+    px1 = max(px0 + 8, int(work_w * 0.92))
+    heights = sorted(max(1, y1 - y0) for y0, y1 in bands)
+    med_h = _ref_med_h if _ref_med_h is not None else float(heights[len(heights) // 2])
+
+    if _ref_trans is None:
+        all_t = [_band_horizontal_transitions(y0, y1, w_bytes, work_w, px0, px1)[0] for y0, y1 in bands]
+        all_t.sort()
+        ref_trans = all_t[len(all_t) // 2] if all_t else 0.0
+    else:
+        ref_trans = _ref_trans
+
+    out: List[Tuple[int, int]] = []
+    min_half_h = max(min_line_height, 10)
+    for y0, y1 in bands:
+        bh = y1 - y0
+        is_oversized = bh >= max(min_half_h * 2 + 2, int(round(med_h * 1.65)))
+        # Allow deep-valley pair rescue when all bands merged (e.g. 4 pairs out of 8-9 lines)
+        can_pair_rescue = (not is_oversized) and (bh >= max(min_half_h * 2 + 6, 30))
+        if not is_oversized and not can_pair_rescue:
+            out.append((y0, y1))
+            continue
+
+        # Search interior [22%..78%] of band for the lowest valley that separates two genuine peaks
+        lo_y = max(y0 + min_half_h, y0 + int(round(bh * 0.22)))
+        hi_y = min(y1 - min_half_h, y0 + int(round(bh * 0.78)))
+        if hi_y <= lo_y:
+            out.append((y0, y1))
+            continue
+
+        eff_valley_ratio = valley_ratio if is_oversized else min(valley_ratio, 0.32)
+        best_vy = -1
+        best_score = float("inf")
+        for vy in range(lo_y, hi_y + 1):
+            p_top = max(smooth_prof[y0:vy]) if vy > y0 else 0.0
+            p_bot = max(smooth_prof[vy:y1]) if y1 > vy else 0.0
+            min_pk = min(p_top, p_bot)
+            if min_pk <= 2.0:
+                continue
+            v_ratio = smooth_prof[vy] / min_pk
+            if v_ratio < eff_valley_ratio:
+                # Prefer deepest valley; slight tie-break toward balanced halves
+                balance_pen = abs((vy - y0) / float(bh) - 0.5) * 0.08
+                sc = v_ratio + balance_pen
+                if sc < best_score:
+                    best_score = sc
+                    best_vy = vy
+
+        if best_vy < 0:
+            out.append((y0, y1))
+            continue
+
+        # Stroke-transition guard on BOTH halves: rejects tall lamed ascenders & single headings
+        t_top, c_top = _band_horizontal_transitions(y0, best_vy, w_bytes, work_w, px0, px1)
+        t_bot, c_bot = _band_horizontal_transitions(best_vy, y1, w_bytes, work_w, px0, px1)
+        min_pair_t = max(5.0, max(t_top, t_bot) * 0.42)
+        min_global_t = max(5.0, ref_trans * 0.38) if ref_trans >= 8.0 else 4.0
+        min_t_req = min(min_pair_t, max(min_global_t, 5.0))
+        if (
+            t_top < min_t_req
+            or t_bot < min_t_req
+            or min(t_top, t_bot) < max(4.0, max(t_top, t_bot) * 0.35)
+            or c_top < 24.0
+            or c_bot < 24.0
+        ):
+            out.append((y0, y1))
+            continue
+
+        # Tighten each split half around its active ink core so inter-line whitespace is clean
+        val_floor = smooth_prof[best_vy] * 1.05
+        top_end = best_vy
+        while top_end > y0 + min_half_h and smooth_prof[top_end - 1] <= val_floor:
+            top_end -= 1
+        bot_start = best_vy
+        while bot_start < y1 - min_half_h and smooth_prof[bot_start] <= val_floor:
+            bot_start += 1
+
+        sub_split = split_tall_bands(
+            [(y0, top_end), (bot_start, y1)],
+            smooth_prof,
+            w_bytes,
+            work_w,
+            min_line_height=min_line_height,
+            valley_ratio=valley_ratio,
+            _depth=_depth + 1,
+            _ref_med_h=min(med_h, (top_end - y0 + y1 - bot_start) * 0.5),
+            _ref_trans=ref_trans,
+        )
+        out.extend(sub_split)
+
+    out.sort(key=lambda b: b[0])
+    return out
 
 
 def segment_lines(
@@ -2141,22 +2402,28 @@ def segment_lines(
 ) -> List[Tuple[int, int]]:
     """
     Segment horizontal text lines using smoothed row darkness projection + horizontal
-    stroke-transition filtering (rejects solid dark photography borders / caption bars)
-    and generous vertical padding (`pad_ratio=0.38`) so tall `ל` ascenders and `ך/ן/ף/ץ/ק`
-    descenders are never clipped.
+    stroke-transition filtering (rejects solid dark photography borders / caption bars),
+    bimodal valley splitting (`split_tall_bands`), 18% local horizontal sliding-window
+    short opening-line rescue, and generous vertical padding (`pad_ratio=0.38`, `>= 35%` top)
+    so tall `ל` ascenders and `ך/ן/ף/ץ/ק` descenders are never clipped.
     """
     w, h = gray_col.size
     work_w = min(w, 600)
     work = gray_col.resize((work_w, h), Image.Resampling.BILINEAR) if w > work_w else gray_col
     w_bytes = work.tobytes()
 
-    # v4.4 Root-cause fix: measure row ink projection strictly inside the interior 84% width
-    # (excluding outer 8% left facing-page text / spine gutter and outer 8% right folio edge / clips)
+    # v4.4/v4.5 Root-cause fix: measure row ink projection strictly inside the interior 84% width
     # AND subtract each row's local 85th-percentile paper brightness so water stains & uneven
-    # lighting cannot create phantom bands or drown out faint lines!
+    # lighting cannot create phantom bands or drown out faint lines.
+    # Also compute an 18% local horizontal sliding-window peak per row to rescue short 1-3 word
+    # opening lines / rubric headings (e.g. `טומנין`, `כי רם ייי ושפל יראה`).
     px0 = int(work_w * 0.08)
     px1 = max(px0 + 16, int(work_w * 0.92))
+    inner_len = max(1, px1 - px0)
+    win_w = max(16, min(inner_len, int(round(inner_len * 0.18))))
     prof: List[float] = []
+    local_win_prof: List[float] = []
+    local_win_x: List[int] = []
     row_is_solid_bar = [False] * h
     for y in range(h):
         full_row = w_bytes[y * work_w : (y + 1) * work_w]
@@ -2165,22 +2432,38 @@ def segment_lines(
         if dark_frac > 0.62 and transitions < max(6, int(work_w * 0.035)):
             row_is_solid_bar[y] = True
             prof.append(0.0)
+            local_win_prof.append(0.0)
+            local_win_x.append(px0)
             continue
         inner = full_row[px0:px1]
         s_in = sorted(inner)
         row_bg = s_in[int(0.85 * (len(s_in) - 1))] if s_in else 235
-        # Background-relative ink darkness ignores gradual parchment stains & spine shadows
-        ink_sum = sum(max(0, row_bg - v) for v in inner)
-        prof.append(ink_sum / max(1, len(inner)))
+        diffs_row = [max(0, row_bg - v) for v in inner]
+        prof.append(sum(diffs_row) / float(inner_len))
+        # O(inner_len) 18% horizontal sliding window for short opening-line rescue
+        cur_w = sum(diffs_row[:win_w])
+        best_w = cur_w
+        best_lx = 0
+        for lx in range(1, inner_len - win_w + 1):
+            cur_w += diffs_row[lx + win_w - 1] - diffs_row[lx - 1]
+            if cur_w > best_w:
+                best_w = cur_w
+                best_lx = lx
+        local_win_prof.append(best_w / float(win_w))
+        local_win_x.append(px0 + best_lx)
 
     smooth = []
+    smooth_local = []
     for i in range(h):
         if row_is_solid_bar[i]:
             smooth.append(0.0)
+            smooth_local.append(0.0)
             continue
         a, b = max(0, i - 2), min(h, i + 3)
         vals = [prof[k] for k in range(a, b) if not row_is_solid_bar[k]]
+        lvals = [local_win_prof[k] for k in range(a, b) if not row_is_solid_bar[k]]
         smooth.append((sum(vals) / len(vals)) if vals else 0.0)
+        smooth_local.append((sum(lvals) / len(lvals)) if lvals else 0.0)
 
     sorted_vals = sorted(smooth)
     baseline = sorted_vals[int(len(sorted_vals) * 0.25)]
@@ -2205,8 +2488,6 @@ def segment_lines(
         return [(0, h)]
 
     # Filter out residual ultra-dark solid strips AND top/bottom paper-edge lip bands (v3.6/v4.3)
-    # Real lines of handwriting have dense horizontal ink-to-paper stroke transitions AND sit inside
-    # the folio margins; top/bottom paper edges run edge-to-edge across the outer 4% left/right borders!
     x_in0 = int(work_w * 0.06)
     x_in1 = max(x_in0 + 8, int(work_w * 0.94))
     x_edge_w = max(4, int(work_w * 0.04))
@@ -2239,7 +2520,6 @@ def segment_lines(
         avg_int_d = sum(interior_dark_vals) / max(1, len(interior_dark_vals))
         avg_left_d = sum(left_edge_dark_vals) / max(1, len(left_edge_dark_vals))
         avg_right_d = sum(right_edge_dark_vals) / max(1, len(right_edge_dark_vals))
-        # A paper-edge lip spans continuously into BOTH outer 4% margins at high relative darkness
         runs_edge_to_edge = (
             avg_int_d > 10.0
             and avg_left_d >= avg_int_d * 0.62
@@ -2261,34 +2541,101 @@ def segment_lines(
     clean_bands: List[Tuple[int, int]] = []
     for y0, y1, mean_trans, mean_dark, mean_contrast, runs_edge_to_edge in band_stats:
         bh = y1 - y0
-        # 1. Reject solid black header/border bars
         if mean_dark > 0.68:
             continue
         near_top_or_bot = (y0 <= max(10, int(h * 0.055))) or (y1 >= h - max(10, int(h * 0.055)))
-        # 2. Reject top/bottom paper-edge lip bands (even grainy frayed edges with transitions!)
-        #    if they run continuously edge-to-edge into BOTH outer 4% margins OR are a thin lip at the extreme 3% boundary
         touching_extreme = (y0 <= max(6, int(h * 0.025))) or (y1 >= h - max(6, int(h * 0.025)))
         if near_top_or_bot and runs_edge_to_edge and len(band_stats) >= 4:
             continue
         if touching_extreme and bh < med_h * 0.60 and len(band_stats) >= 4:
             continue
-        # 3. Reject top/bottom paper-edge shadow bands lacking real handwriting stroke density
         if near_top_or_bot and median_trans >= 10.0 and mean_trans < max(7.0, median_trans * 0.42):
             continue
-        # 4. Reject any ink-empty smooth margin shadow band anywhere on the page
         if median_trans >= 12.0 and mean_trans < max(5.0, median_trans * 0.22) and mean_contrast < 55.0:
             continue
         clean_bands.append((y0, y1))
     if not clean_bands:
         clean_bands = bands
 
+    # v4.5 Step A: Split bimodal merged multi-line bands BEFORE thin-sliver merging
+    clean_bands = split_tall_bands(
+        clean_bands,
+        smooth,
+        w_bytes,
+        work_w,
+        min_line_height=min_line_height,
+        valley_ratio=0.45,
+    )
+
     # v4.4 Absorb narrow inter-line ascender/descender slivers (< 55% of median line height)
-    # into their nearest neighboring text line so stray lamed/qof tips never become spurious strips
-    # that corrupt line numbering across check-seg and CER benchmarks!
     clean_bands = merge_thin_bands(clean_bands, min_height_ratio=0.55)
 
+    # v4.5 Step B: 18% Local Horizontal Sliding-Window Short Opening-Line / Heading Rescue
+    # Rescues short 1-3 word opening lines above the main text block (e.g. `טומנין`, `כי רם ייי ושפל יראה`)
+    # or isolated short section headings in large inter-paragraph gaps (> 1.35 * med_h),
+    # while leaving bottom margins untouched so `detect_catchword_box` owns catchwords (`שומר דף`).
+    if clean_bands:
+        post_heights = sorted(max(1, y1 - y0) for y0, y1 in clean_bands)
+        post_med_h = float(post_heights[len(post_heights) // 2])
+        band_local_peaks = sorted(
+            max(smooth_local[y0:y1]) for y0, y1 in clean_bands if y1 > y0
+        )
+        ref_local_peak = band_local_peaks[len(band_local_peaks) // 2] if band_local_peaks else 0.0
+        sl_sorted = sorted(smooth_local)
+        local_base = sl_sorted[int(len(sl_sorted) * 0.25)] if sl_sorted else 0.0
+        local_thresh = max(10.0, local_base + (ref_local_peak - local_base) * 0.44)
+
+        if ref_local_peak >= max(14.0, local_base + 10.0):
+            search_zones: List[Tuple[int, int]] = []
+            top_safe = max(4, int(round(h * 0.025)))
+            first_y0 = clean_bands[0][0]
+            if first_y0 - top_safe >= max(min_line_height, int(post_med_h * 0.55)):
+                search_zones.append((top_safe, max(top_safe, first_y0 - 4)))
+            for bi in range(len(clean_bands) - 1):
+                gap_y0 = clean_bands[bi][1] + 4
+                gap_y1 = clean_bands[bi + 1][0] - 4
+                if (gap_y1 - gap_y0) >= max(min_line_height + 4, int(round(post_med_h * 1.35))):
+                    search_zones.append((gap_y0, gap_y1))
+
+            rescued: List[Tuple[int, int]] = []
+            min_short_h = max(min_line_height, int(round(post_med_h * 0.45)))
+            max_short_h = max(min_short_h + 6, int(round(post_med_h * 2.2)))
+            expected_win_trans = max(
+                4.0,
+                (win_w / float(max(1, x_in1 - x_in0))) * median_trans * 0.40,
+            )
+            for zy0, zy1 in search_zones:
+                in_s = False
+                s_start = zy0
+                for y in range(zy0, zy1):
+                    if smooth_local[y] >= local_thresh and not in_s:
+                        in_s = True
+                        s_start = y
+                    elif smooth_local[y] < local_thresh and in_s:
+                        in_s = False
+                        sh_b = y - s_start
+                        if min_short_h <= sh_b <= max_short_h:
+                            mid_y = (s_start + y) // 2
+                            wx0 = max(px0, local_win_x[mid_y] - 6)
+                            wx1 = min(px1, local_win_x[mid_y] + win_w + 6)
+                            lt, lc = _band_horizontal_transitions(s_start, y, w_bytes, work_w, wx0, wx1)
+                            if lt >= expected_win_trans and lc >= 30.0:
+                                rescued.append((s_start, y))
+                if in_s:
+                    sh_b = zy1 - s_start
+                    if min_short_h <= sh_b <= max_short_h:
+                        mid_y = (s_start + zy1) // 2
+                        wx0 = max(px0, local_win_x[mid_y] - 6)
+                        wx1 = min(px1, local_win_x[mid_y] + win_w + 6)
+                        lt, lc = _band_horizontal_transitions(s_start, zy1, w_bytes, work_w, wx0, wx1)
+                        if lt >= expected_win_trans and lc >= 30.0:
+                            rescued.append((s_start, zy1))
+
+            if rescued:
+                clean_bands = sorted(clean_bands + rescued, key=lambda b: b[0])
+
     avg_h = sum(y1 - y0 for y0, y1 in clean_bands) / len(clean_bands)
-    # Preserve generous overlapping vertical padding (~38% top, ~34% bottom) so tall Karaite
+    # Preserve generous overlapping vertical padding (~38% top, >= 35% floor; ~34% bottom) so tall
     # lamed ascenders (ל) and qof/final-letter descenders (ק/ך/ן/ף/ץ) are never clipped
     pad_top = max(14, int(round(avg_h * max(pad_ratio, 0.35))))
     pad_bot = max(12, int(round(avg_h * max(0.32, pad_ratio * 0.90))))
@@ -2352,6 +2699,348 @@ def _save_line_group(
         mid_y = max(2, ((by0 + by1) // 2) - gy0 - 6)
         draw.text((crop.width + 8, mid_y), f"{idx + 1}", fill=(200, 0, 0))
     canvas.save(out_path)
+
+
+def _auto_orient_marginal_crop(crop_rgb: Image.Image) -> Tuple[Image.Image, float]:
+    """
+    Auto-orients vertical (±90deg) or diagonal (±15..75deg) marginalia crops so text lines
+    run horizontally for HTR/Vision reading. Uses squared horizontal row-energy concentration
+    (`sum(row_ink^2)`) on a zero-padded local-BG ink map across -90..+90deg (coarse-to-fine).
+    """
+    w, h = crop_rgb.size
+    if w < 16 or h < 16:
+        return crop_rgb, 0.0
+
+    gray = crop_rgb.convert("L")
+    scale = min(1.0, 200.0 / float(max(w, h)))
+    sw = max(16, int(round(w * scale)))
+    sh = max(16, int(round(h * scale)))
+    sm = gray.resize((sw, sh), Image.Resampling.BILINEAR) if scale < 1.0 else gray
+    bg = sm.filter(ImageFilter.BoxBlur(radius=max(4, min(14, min(sw, sh) // 6))))
+    s_b = sm.tobytes()
+    b_b = bg.tobytes()
+    diffs = [max(0, bv - sv) for sv, bv in zip(s_b, b_b)]
+    all_sorted = sorted(diffs)
+    if not all_sorted:
+        return crop_rgb, 0.0
+    bg_p75 = all_sorted[int(0.75 * (len(all_sorted) - 1))]
+    ink_p98 = all_sorted[int(0.98 * (len(all_sorted) - 1))]
+    if ink_p98 < 12:
+        return crop_rgb, 0.0
+    thr = max(10, int(round(bg_p75 * 2.2 + 8)))
+    thr = min(thr, max(10, int(round(ink_p98 * 0.50))))
+    ink_bytes = bytes(min(255, (d - thr) * 3) if d > thr else 0 for d in diffs)
+    if sum(1 for v in ink_bytes if v > 0) < 12:
+        return crop_rgb, 0.0
+    ink_sm = Image.frombytes("L", (sw, sh), ink_bytes)
+
+    # Zero-pad into a square diagonal canvas so no rotated ink clips out of bounds
+    diag = int(math.ceil(math.hypot(sw, sh))) + 4
+    pad_im = Image.new("L", (diag, diag), 0)
+    pad_im.paste(ink_sm, ((diag - sw) // 2, (diag - sh) // 2))
+
+    def _row_energy(angle: float) -> float:
+        rot = pad_im if abs(angle) < 1e-6 else pad_im.rotate(angle, resample=Image.Resampling.BILINEAR, expand=False, fillcolor=0)
+        rb = rot.tobytes()
+        energy = 0.0
+        for y in range(diag):
+            rs = float(sum(rb[y * diag : (y + 1) * diag]))
+            energy += rs * rs
+        return energy
+
+    score_0 = _row_energy(0.0)
+    if score_0 <= 1e-6:
+        return crop_rgb, 0.0
+
+    best_angle = 0.0
+    best_score = score_0
+    for deg in range(-90, 91, 10):
+        sc = _row_energy(float(deg))
+        if sc > best_score:
+            best_score = sc
+            best_angle = float(deg)
+
+    # Fine ±10deg sweep in 2deg steps around coarse winner
+    fine_lo = max(-90, int(best_angle) - 10)
+    fine_hi = min(90, int(best_angle) + 10)
+    for deg in range(fine_lo, fine_hi + 1, 2):
+        sc = _row_energy(float(deg))
+        if sc > best_score:
+            best_score = sc
+            best_angle = float(deg)
+
+    # Snap near-vertical angles cleanly to ±90deg
+    if abs(best_angle - 90.0) <= 4.0:
+        best_angle = 90.0
+    elif abs(best_angle + 90.0) <= 4.0:
+        best_angle = -90.0
+
+    # Only rotate if clearly tilted (>= 6deg) and row-energy gain >= 18% over 0deg
+    if abs(best_angle) < 6.0 or best_score < score_0 * 1.18:
+        return crop_rgb, 0.0
+
+    # Estimate warm paper fill from crop 75th percentile
+    rgb_sm = crop_rgb.resize((sw, sh), Image.Resampling.BILINEAR).tobytes()
+    rs = sorted(rgb_sm[0::3])
+    gs = sorted(rgb_sm[1::3])
+    bs = sorted(rgb_sm[2::3])
+    idx75 = int(0.75 * (len(rs) - 1)) if rs else 0
+    fill_rgb = (rs[idx75], gs[idx75], bs[idx75]) if rs else (238, 232, 218)
+
+    oriented = crop_rgb.rotate(best_angle, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=fill_rgb)
+    return oriented, round(best_angle, 1)
+
+
+def detect_and_export_uncovered_regions(
+    work_img: Image.Image,
+    gray: Image.Image,
+    covered_boxes: List[Tuple[int, int, int, int]],
+    out_dir: Path,
+    active_mask_small: Optional[Image.Image] = None,
+    avg_line_h: float = 30.0,
+) -> Dict[str, Any]:
+    """
+    2%-Eroded Uncovered-Ink & Auto-Oriented Marginalia Detector (v4.5):
+    - Computes a local 2D BoxBlur background-subtracted ink map inside the parchment mask
+      eroded inward by 2% of `min(w, h)` (excluding tear edges, binding shadows, and
+      outer-edge pencil shelfmarks like `T-S AS 105.140`).
+    - Subtracts all covered line-strip and catchword boxes.
+    - Extracts connected ink clusters and rejects smooth water stains & dust specks via
+      bidirectional stroke-transition density + ink fill ratio checks.
+    - Tags each surviving uncovered text region by page position (`left`/`right`/`top`/`bottom`/`interior`),
+      auto-rotates vertical/diagonal marginalia upright, exports `uncovered_regions/uncovered_XX_<pos>.png`
+      + `uncovered_manifest.json`, and emits `WARNING [UNCOVERED-INK]` to stderr.
+    """
+    w, h = work_img.size
+    if w < 120 or h < 120 or not covered_boxes:
+        return {"total_regions": 0, "regions": [], "manifest_path": None}
+
+    sw = min(w, 560)
+    scale = sw / float(w)
+    sh = max(32, int(round(h * scale)))
+    sm = gray.resize((sw, sh), Image.Resampling.BILINEAR) if scale < 1.0 else gray
+    bg = sm.filter(ImageFilter.BoxBlur(radius=max(8, min(28, sw // 26))))
+    s_b = sm.tobytes()
+    b_b = bg.tobytes()
+    diffs = [max(0, bv - sv) for sv, bv in zip(s_b, b_b)]
+
+    # Build 2%-inward-eroded valid interior mask
+    erode_px = max(3, int(round(min(sw, sh) * 0.02)))
+    if active_mask_small is not None:
+        m_sm = active_mask_small.convert("L").resize((sw, sh), Image.Resampling.NEAREST)
+        m_bytes = bytearray(255 if v >= 128 else 0 for v in m_sm.tobytes())
+    else:
+        m_bytes = bytearray([255] * (sw * sh))
+
+    # Zero outer 2% frame border so full-page bypass also erodes 2% inward from edges
+    for y in range(sh):
+        off = y * sw
+        if y < erode_px or y >= sh - erode_px:
+            for x in range(sw):
+                m_bytes[off + x] = 0
+        else:
+            for x in range(erode_px):
+                m_bytes[off + x] = 0
+                m_bytes[off + sw - 1 - x] = 0
+
+    mask_im = Image.frombytes("L", (sw, sh), bytes(m_bytes))
+    # Apply Pillow MinFilter(s) to erode irregular parchment tear boundaries inward by ~erode_px
+    rem = erode_px
+    while rem > 0:
+        step_r = min(rem, 6)
+        mask_im = mask_im.filter(ImageFilter.MinFilter(size=step_r * 2 + 1))
+        rem -= step_r
+    eroded_m = mask_im.tobytes()
+
+    # Build covered mask + estimate covered text-block bounding box & reference ink darkness
+    cov_flags = bytearray(sw * sh)
+    cov_pad = max(3, int(round(avg_line_h * scale * 0.15)))
+    tb_x0, tb_y0, tb_x1, tb_y1 = w, h, 0, 0
+    for bx0, by0, bx1, by1 in covered_boxes:
+        tb_x0 = min(tb_x0, bx0)
+        tb_y0 = min(tb_y0, by0)
+        tb_x1 = max(tb_x1, bx1)
+        tb_y1 = max(tb_y1, by1)
+        sx0 = max(0, int(math.floor(bx0 * scale)) - cov_pad)
+        sy0 = max(0, int(math.floor(by0 * scale)) - cov_pad)
+        sx1 = min(sw, int(math.ceil(bx1 * scale)) + cov_pad)
+        sy1 = min(sh, int(math.ceil(by1 * scale)) + cov_pad)
+        for y in range(sy0, sy1):
+            off = y * sw
+            for x in range(sx0, sx1):
+                cov_flags[off + x] = 1
+
+    # Estimate dynamic ink threshold from covered text ink & eroded parchment background
+    cov_diffs: List[int] = []
+    bg_diffs: List[int] = []
+    step_s = max(1, (sw * sh) // 8000)
+    for idx in range(0, sw * sh, step_s):
+        if eroded_m[idx] < 128:
+            continue
+        d = diffs[idx]
+        if cov_flags[idx]:
+            if d > 0:
+                cov_diffs.append(d)
+        else:
+            bg_diffs.append(d)
+    bg_diffs.sort()
+    cov_diffs.sort()
+    bg_p85 = float(bg_diffs[int(0.85 * (len(bg_diffs) - 1))]) if bg_diffs else 3.0
+    cov_p95 = float(cov_diffs[int(0.95 * (len(cov_diffs) - 1))]) if cov_diffs else 35.0
+    ink_thr = max(14.0, bg_p85 * 2.5 + 7.0, cov_p95 * 0.34)
+    if cov_p95 > 16.0:
+        ink_thr = min(ink_thr, max(18.0, cov_p95 * 0.68))
+
+    ink_bin = bytearray(sw * sh)
+    uncovered_ink_total = 0
+    for idx in range(sw * sh):
+        if eroded_m[idx] >= 128 and not cov_flags[idx] and diffs[idx] >= ink_thr:
+            ink_bin[idx] = 255
+            uncovered_ink_total += 1
+
+    scaled_lh = max(6.0, avg_line_h * scale)
+    if uncovered_ink_total < max(20, int(round(scaled_lh * 1.4))):
+        return {"total_regions": 0, "regions": [], "manifest_path": None}
+
+    # Dilate uncovered ink slightly to group neighboring letters & adjacent marginal lines
+    dil_r = max(3, min(8, int(round(scaled_lh * 0.42))))
+    dil_im = Image.frombytes("L", (sw, sh), bytes(ink_bin)).filter(ImageFilter.MaxFilter(size=dil_r * 2 + 1))
+    dil_b = dil_im.tobytes()
+
+    visited = bytearray(sw * sh)
+    raw_clusters: List[Tuple[int, int, int, int, int]] = []
+    for y in range(sh):
+        off = y * sw
+        for x in range(sw):
+            idx = off + x
+            if dil_b[idx] < 128 or visited[idx]:
+                continue
+            q = deque([(x, y)])
+            visited[idx] = 1
+            x0_c, y0_c, x1_c, y1_c = x, y, x, y
+            ink_cnt = 0
+            while q:
+                cx, cy = q.popleft()
+                cidx = cy * sw + cx
+                if ink_bin[cidx] >= 128:
+                    ink_cnt += 1
+                    if cx < x0_c:
+                        x0_c = cx
+                    if cx > x1_c:
+                        x1_c = cx
+                    if cy < y0_c:
+                        y0_c = cy
+                    if cy > y1_c:
+                        y1_c = cy
+                for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+                    if 0 <= nx < sw and 0 <= ny < sh:
+                        nidx = ny * sw + nx
+                        if dil_b[nidx] >= 128 and not visited[nidx]:
+                            visited[nidx] = 1
+                            q.append((nx, ny))
+            if ink_cnt > 0:
+                raw_clusters.append((x0_c, y0_c, x1_c, y1_c, ink_cnt))
+
+    # Filter out water stains, solid blobs & tiny dust specks via bidirectional stroke-transition check
+    valid_clusters: List[Tuple[int, int, int, int, int]] = []
+    edge_step_thr = max(8.0, ink_thr * 0.48)
+    min_ink_px = max(20, int(round(scaled_lh * 1.4)))
+    min_major_dim = max(12, int(round(scaled_lh * 0.85)))
+    for cx0, cy0, cx1, cy1, ink_cnt in raw_clusters:
+        bw = cx1 - cx0 + 1
+        bh = cy1 - cy0 + 1
+        if ink_cnt < min_ink_px or max(bw, bh) < min_major_dim or min(bw, bh) < 4:
+            continue
+        fill_ratio = ink_cnt / float(max(1, bw * bh))
+        if fill_ratio > 0.78:
+            # Solid dark smudge/tape/border bar, not handwriting strokes
+            continue
+        # Count bidirectional sharp ink-to-paper transitions inside cluster bbox
+        trans_cnt = 0
+        for yy in range(cy0, cy1 + 1):
+            roff = yy * sw
+            for xx in range(cx0, cx1 + 1):
+                v = diffs[roff + xx]
+                if xx + 1 <= cx1 and abs(v - diffs[roff + xx + 1]) >= edge_step_thr:
+                    trans_cnt += 1
+                if yy + 1 <= cy1 and abs(v - diffs[(yy + 1) * sw + xx]) >= edge_step_thr:
+                    trans_cnt += 1
+        if trans_cnt < max(16, int(round(ink_cnt * 0.22))):
+            # Smooth water stain / diffuse shadow blob lacking crisp pen strokes
+            continue
+        valid_clusters.append((cx0, cy0, cx1, cy1, ink_cnt))
+
+    if not valid_clusters:
+        return {"total_regions": 0, "regions": [], "manifest_path": None}
+
+    # Sort top-to-bottom, right-to-left (RTL priority)
+    valid_clusters.sort(key=lambda c: (c[1], -c[0]))
+
+    u_dir = out_dir / "uncovered_regions"
+    u_dir.mkdir(parents=True, exist_ok=True)
+    inv = 1.0 / scale
+    pad_px = max(12, int(round(avg_line_h * 0.40)))
+    work_rgb = work_img.convert("RGB")
+    regions_meta: List[Dict[str, Any]] = []
+
+    for idx, (cx0, cy0, cx1, cy1, ink_cnt) in enumerate(valid_clusters, start=1):
+        fx0 = max(0, int(round(cx0 * inv)) - pad_px)
+        fy0 = max(0, int(round(cy0 * inv)) - pad_px)
+        fx1 = min(w, int(round((cx1 + 1) * inv)) + pad_px)
+        fy1 = min(h, int(round((cy1 + 1) * inv)) + pad_px)
+        if fx1 <= fx0 + 4 or fy1 <= fy0 + 4:
+            continue
+
+        rcx = (fx0 + fx1) * 0.5
+        rcy = (fy0 + fy1) * 0.5
+        if rcx < tb_x0 or rcx < w * 0.20:
+            pos = "left"
+        elif rcx > tb_x1 or rcx > w * 0.80:
+            pos = "right"
+        elif rcy < tb_y0 or rcy < h * 0.18:
+            pos = "top"
+        elif rcy > tb_y1 or rcy > h * 0.82:
+            pos = "bottom"
+        else:
+            pos = "interior"
+
+        raw_crop = work_rgb.crop((fx0, fy0, fx1, fy1))
+        oriented_crop, rot_deg = _auto_orient_marginal_crop(raw_crop)
+        fname = f"uncovered_{idx:02d}_{pos}.png"
+        oriented_crop.save(u_dir / fname)
+        regions_meta.append(
+            {
+                "id": f"uncovered_{idx:02d}_{pos}",
+                "index": idx,
+                "file": fname,
+                "position": pos,
+                "bbox": [fx0, fy0, fx1, fy1],
+                "rotation_deg": rot_deg,
+                "ink_pixels_small": ink_cnt,
+                "area_px": (fx1 - fx0) * (fy1 - fy0),
+            }
+        )
+
+    if not regions_meta:
+        return {"total_regions": 0, "regions": [], "manifest_path": None}
+
+    manifest_path = u_dir / "uncovered_manifest.json"
+    manifest_payload = {
+        "total_regions": len(regions_meta),
+        "regions": regions_meta,
+    }
+    manifest_path.write_text(json.dumps(manifest_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    pos_summary = ", ".join(f"{r['position']}({r['rotation_deg']:+.0f}deg)" for r in regions_meta[:6])
+    print(
+        f"WARNING [UNCOVERED-INK]: Detected {len(regions_meta)} uncovered text region(s) outside line strips "
+        f"[{pos_summary}] -> exported to {u_dir.name}/uncovered_manifest.json",
+        file=sys.stderr,
+    )
+    return {
+        "total_regions": len(regions_meta),
+        "regions": regions_meta,
+        "manifest_path": str(manifest_path.relative_to(out_dir)),
+    }
 
 
 def process_single_image(
@@ -2448,6 +3137,10 @@ def process_single_image(
             min_gain_pct=deskew_min_gain,
             mask_small=active_mask_small,
         )
+        if active_mask_small is not None and abs(skew_angle) >= 0.01:
+            active_mask_small = active_mask_small.rotate(
+                skew_angle, resample=Image.Resampling.NEAREST, expand=False, fillcolor=0
+            )
         notes.append(f"deskew_gain={deskew_gain_pct:+.1f}%")
         if deskew_boundary_rejected:
             notes.append("deskew_boundary_rejected=true")
@@ -2506,6 +3199,9 @@ def process_single_image(
         cropped_quads = batch_crop_word_quads(img, Path(args.crop_boxes), args.ink_mode, out_dir)
         notes.append(f"word_quads={len(cropped_quads)}")
 
+    columns_meta: List[Dict[str, Any]] = []
+    uncovered_res: Dict[str, Any] = {"total_regions": 0, "regions": [], "manifest_path": None}
+
     def _write_prep_metadata(border_trim_bbox: List[int], work_size: List[int]) -> None:
         meta = {
             "input": str(in_path),
@@ -2523,6 +3219,9 @@ def process_single_image(
             "kraken_slope_deg": kraken_slope_deg,
             "work_size": work_size,
             "masked_deskewed_image": masked_deskewed_name,
+            "columns": columns_meta,
+            "uncovered_regions_count": int(uncovered_res.get("total_regions", 0)),
+            "uncovered_manifest": uncovered_res.get("manifest_path"),
             "fragments": fragments_meta,
             "elapsed_ms": int(round((time.perf_counter() - t_start) * 1000.0)),
         }
@@ -2539,12 +3238,20 @@ def process_single_image(
 
     # v3.5 Text-Block Border & Caption Bar Trimming (removes black camera borders / BL caption bars before segmentation)
     work_img = img
+    work_mask_small = active_mask_small
     border_trim_bbox = [0, 0, img.width, img.height]
     if not args.no_trim_borders and (args.trim_borders or args.lines):
         bx0, by0, bx1, by1 = detect_text_block_bounds(img)
         if (bx0, by0, bx1, by1) != (0, 0, img.width, img.height):
             work_img = img.crop((bx0, by0, bx1, by1))
             border_trim_bbox = [bx0, by0, bx1, by1]
+            if work_mask_small is not None and img.width > 0 and img.height > 0:
+                mw, mh = work_mask_small.size
+                mx0 = max(0, int(round(bx0 * mw / float(img.width))))
+                my0 = max(0, int(round(by0 * mh / float(img.height))))
+                mx1 = min(mw, max(mx0 + 2, int(round(bx1 * mw / float(img.width)))))
+                my1 = min(mh, max(my0 + 2, int(round(by1 * mh / float(img.height)))))
+                work_mask_small = work_mask_small.crop((mx0, my0, mx1, my1))
             notes.append(f"trimmed_borders={work_img.width}x{work_img.height}")
 
     # v4.2/v4.3 Adaptive Background Normalization (auto-gated: 0ms overhead on evenly-lit pages,
@@ -2623,6 +3330,30 @@ def process_single_image(
 
     if args.lines:
         cols = detect_columns_rtl(gray, args.columns)
+        if len(cols) > 1:
+            col_dir = out_dir / "columns"
+            col_dir.mkdir(parents=True, exist_ok=True)
+            for ci, (cx0, cx1) in enumerate(cols, start=1):
+                col_file = col_dir / f"col{ci}.png"
+                work_img.crop((cx0, 0, cx1, work_img.height)).save(col_file)
+                columns_meta.append(
+                    {
+                        "index": ci,
+                        "side": "right" if ci == 1 else "left",
+                        "bbox": [cx0, 0, cx1, work_img.height],
+                        "file": f"columns/col{ci}.png",
+                    }
+                )
+        else:
+            columns_meta.append(
+                {
+                    "index": 1,
+                    "side": "single",
+                    "bbox": [0, 0, work_img.width, work_img.height],
+                    "file": masked_deskewed_name,
+                }
+            )
+
         line_src = gray.convert("RGB") if args.ink_mode == "bled" else enhanced
         blue_full = ImageOps.autocontrast(work_img.convert("RGB").split()[2], cutoff=1)
         overview = line_src.copy()
@@ -2630,6 +3361,8 @@ def process_single_image(
         total_lines = 0
         total_groups = 0
         catchwords_found = 0
+        covered_boxes: List[Tuple[int, int, int, int]] = []
+        all_band_heights: List[int] = []
         group_size = max(0, int(args.group_size))
         for ci, (cx0, cx1) in enumerate(cols, start=1):
             col_gray = gray.crop((cx0, 0, cx1, gray.height))
@@ -2665,6 +3398,8 @@ def process_single_image(
                     line_img.save(sub_dir / f"line_{li:02d}.png")
                 draw.rectangle([sx0 + 2, y0, sx1 - 2, y1], outline=(200, 30, 30), width=2)
                 draw.text((max(sx0 + 4, sx1 - 36), y0 + 2), f"{li}", fill=(200, 0, 0))
+                covered_boxes.append((sx0, y0, sx1, y1))
+                all_band_heights.append(max(1, y1 - y0))
                 total_lines += 1
 
             # v3.5/v4.4 Catchword (שומר דף) preservation below the last main line's unpadded ink
@@ -2699,6 +3434,7 @@ def process_single_image(
                     cw_crop.save(out_dir / cw_name)
                     draw.rectangle([cx0 + cwx0, cwy0, cx0 + cwx1, cwy1], outline=(20, 128, 60), width=3)
                     draw.text((cx0 + cwx0 + 4, max(0, cwy0 - 14)), "CW", fill=(20, 128, 60))
+                    covered_boxes.append((cx0 + cwx0, cwy0, cx0 + cwx1, cwy1))
                     catchwords_found += 1
 
             if group_size > 0 and bands:
@@ -2709,8 +3445,30 @@ def process_single_image(
                     gname = f"group_{gi:02d}_L{start_i + 1:02d}-{end_i:02d}.png"
                     _save_line_group(line_src, sx0, sx1, bands, start_i, end_i, grp_dir / gname)
                     total_groups += 1
+
+        # v4.5 2%-Eroded Uncovered-Ink & Auto-Oriented Marginalia Detection
+        uncovered_mode = getattr(args, "uncovered_ink", "auto")
+        if uncovered_mode != "off" and covered_boxes:
+            est_avg_h = (sum(all_band_heights) / float(len(all_band_heights))) if all_band_heights else 30.0
+            uncovered_res = detect_and_export_uncovered_regions(
+                work_img,
+                gray,
+                covered_boxes,
+                out_dir,
+                active_mask_small=work_mask_small,
+                avg_line_h=max(14.0, est_avg_h * 0.60),
+            )
+            for reg in uncovered_res.get("regions", []):
+                ux0, uy0, ux1, uy1 = reg["bbox"]
+                draw.rectangle([ux0, uy0, ux1, uy1], outline=(150, 40, 190), width=3)
+                draw.text((ux0 + 4, max(0, uy0 - 14)), f"U{reg['index']}({reg['position']})", fill=(150, 40, 190))
+
         overview.save(out_dir / "07_lines_overview.png")
-        notes.append(f"columns={len(cols)}, lines={total_lines}, groups={total_groups}, catchwords={catchwords_found}")
+        u_cnt = int(uncovered_res.get("total_regions", 0))
+        notes.append(
+            f"columns={len(cols)}, lines={total_lines}, groups={total_groups}, catchwords={catchwords_found}"
+            + (f", uncovered={u_cnt}" if u_cnt > 0 else "")
+        )
 
     _write_prep_metadata(border_trim_bbox, [work_img.width, work_img.height])
     extra = (", " + ", ".join(notes)) if notes else ""
@@ -2738,6 +3496,12 @@ def main() -> None:
     ap.add_argument("--deskew-min-gain", type=float, default=2.0, help="Min relative projection-variance gain (%%) over 0deg required to apply deskew (default 2.0).")
     ap.add_argument("--kraken-json", default="", help="Optional Kraken HTR JSON or ALTO-XML file to cross-check auto-deskew against median baseline slope.")
     ap.add_argument("--lines", action="store_true", help="Auto-segment lines (with border trimming & catchword detection).")
+    ap.add_argument(
+        "--uncovered-ink",
+        choices=["auto", "on", "off"],
+        default="auto",
+        help="Detect uncovered text ink outside strips inside 2%%-eroded parchment mask and export auto-oriented marginalia crops (default `auto`).",
+    )
     ap.add_argument("--trim-borders", action="store_true", help="Trim black camera borders/caption bars before processing (default ON with --lines).")
     ap.add_argument("--no-trim-borders", action="store_true", help="Disable automatic dark border/caption bar trimming.")
     ap.add_argument("--line-pad-ratio", type=float, default=0.38, help="Vertical ascender/descender padding ratio for line crops (default 0.38).")

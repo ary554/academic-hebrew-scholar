@@ -339,6 +339,8 @@ def run_single_benchmark(
             "image": str(img_path),
             "detected_lines": detected_lines,
             "catchwords": catchwords,
+            "columns_count": len(meta.get("columns") or []) or 1,
+            "uncovered_regions_count": meta.get("uncovered_regions_count", 0),
             "fragment_mask_applied": meta.get("fragment_mask_applied"),
             "fragments_count": meta.get("fragments_count"),
             "rejected_labels_count": meta.get("rejected_labels_count"),
@@ -351,9 +353,6 @@ def run_single_benchmark(
     )
 
     if run_htr:
-        htr_in = out_dir / "00_masked_deskewed.png"
-        if not htr_in.exists():
-            htr_in = img_path
         htr_dir = work_dir / "htr" / tid
         htr_proc = subprocess.run(
             [
@@ -361,7 +360,9 @@ def run_single_benchmark(
                 str(SCRIPTS_DIR / "run_htr.py"),
                 "transcribe",
                 "--input",
-                str(htr_in),
+                str(img_path),
+                "--prep-dir",
+                str(out_dir),
                 "--model",
                 model,
                 "--out-dir",

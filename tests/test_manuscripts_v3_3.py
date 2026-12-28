@@ -1605,6 +1605,426 @@ class TestManuscriptsV35(unittest.TestCase):
         self.assertEqual(by_id["benzvi-4051-132"]["nli_docid"], "21171073120005171")
         self.assertEqual(by_id["benzvi-4051-132"]["expected_check_seg_winner"], "kraken")
 
+    def test_37_local_bg_two_column_detection_and_export(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        # 1. Aged/stained 2-column Genizah fragment (T-S H 5.153-style) with asymmetric split (~38%)
+        #    and strong left-to-right lighting gradient + brownish stain across the gutter
+        w, h = 840, 820
+        img = Image.new("RGB", (w, h), (222, 206, 178))
+        px = img.load()
+        for y in range(h):
+            for x in range(w):
+                grad = int(-28.0 * (x / float(w)))
+                stain = -26 if (260 <= x <= 420 and 180 <= y <= 620) else 0
+                r = max(80, min(245, 224 + grad + stain))
+                g = max(70, min(235, 208 + grad + stain))
+                b = max(60, min(215, 178 + grad + stain))
+                px[x, y] = (r, g, b)
+        draw = ImageDraw.Draw(img)
+
+        # Left column: x in [50..280] (width 230), Gutter: [280..360] (center ~320 = 38.1% < old 40%!),
+        # Right column: x in [360..790] (width 430)
+        for li in range(12):
+            yy = 70 + li * 56
+            # Left column crisp Hebrew-like vertical & horizontal strokes
+            for gx in range(60, 272, 12):
+                draw.rectangle([gx, yy, gx + 6, yy + 18], fill=(38, 28, 20))
+                draw.rectangle([gx + 2, yy + 3, gx + 4, yy + 14], fill=(205, 188, 160))
+            # Right column crisp Hebrew-like strokes
+            for gx in range(372, 780, 12):
+                draw.rectangle([gx, yy, gx + 6, yy + 18], fill=(38, 28, 20))
+                draw.rectangle([gx + 2, yy + 3, gx + 4, yy + 14], fill=(196, 180, 152))
+
+        cols = em.detect_columns_rtl(img.convert("L"), "auto")
+        self.assertEqual(len(cols), 2, f"Expected 2 columns on asymmetric stained spread, got {cols}")
+        # RTL order: col1 is right (larger x0), col2 is left (x0 == 0)
+        self.assertGreater(cols[0][0], cols[1][0])
+        self.assertEqual(cols[1][0], 0)
+        split_frac = cols[0][0] / float(w)
+        self.assertGreaterEqual(split_frac, 0.32)
+        self.assertLessEqual(split_frac, 0.44)
+
+        # Run full CLI and verify columns/col1.png, columns/col2.png, prep_metadata.json, and lines/col{1,2}
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            inp = root / "two_col_stained.png"
+            out = root / "out_2col"
+            img.save(inp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--fragment-mask",
+                    "off",
+                    "--lines",
+                    "--columns",
+                    "auto",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("columns=2", proc.stdout)
+            self.assertTrue((out / "columns" / "col1.png").exists())
+            self.assertTrue((out / "columns" / "col2.png").exists())
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(meta["columns"]), 2)
+            self.assertEqual(meta["columns"][0]["side"], "right")
+            self.assertEqual(meta["columns"][1]["side"], "left")
+            c1_lines = list((out / "lines" / "col1").glob("line_*.png"))
+            c2_lines = list((out / "lines" / "col2").glob("line_*.png"))
+            self.assertGreaterEqual(len(c1_lines), 11, f"Expected ~12 right-column lines, got {len(c1_lines)}")
+            self.assertGreaterEqual(len(c2_lines), 11, f"Expected ~12 left-column lines, got {len(c2_lines)}")
+
+        # 2. Single-column stained folio must NOT false-split
+        single = Image.new("RGB", (w, h), (225, 212, 188))
+        sd = ImageDraw.Draw(single)
+        for li in range(12):
+            yy = 70 + li * 56
+            for gx in range(70, 770, 14):
+                sd.rectangle([gx, yy, gx + 7, yy + 18], fill=(35, 25, 18))
+        cols_single = em.detect_columns_rtl(single.convert("L"), "auto")
+        self.assertEqual(len(cols_single), 1, f"Single-column page must not false-split: {cols_single}")
+
+    def test_38_bimodal_split_tall_bands_and_non_split_guards(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        w, h = 600, 760
+        # Case A: 6 normal lines + 1 closely-bridged 2-line merged band (total 8 true lines)
+        img = Image.new("L", (w, h), 238)
+        d = ImageDraw.Draw(img)
+
+        def _draw_text_row(draw_obj, y_top: int, height: int = 20, x0: int = 70, x1: int = 530) -> None:
+            for gx in range(x0, x1, 13):
+                draw_obj.rectangle([gx, y_top, gx + 6, y_top + height], fill=32)
+
+        ys = [60, 125, 190, 260, 286, 365, 435, 505]
+        for y in ys:
+            _draw_text_row(d, y, height=20)
+        # Draw a few light descender bridges connecting lines at y=260 and y=286 so projection stays > thresh
+        for bx in (150, 290, 420):
+            d.rectangle([bx, 279, bx + 4, 287], fill=115)
+
+        bands = em.segment_lines(img, min_line_height=12, pad_ratio=0.38)
+        self.assertEqual(len(bands), 8, f"Expected merged pair to split into 8 total lines, got {len(bands)}: {bands}")
+        # Verify generous >= 35% top padding on the split halves (line 4 at y=260, line 5 at y=286)
+        self.assertLessEqual(bands[3][0], 254, f"Top padding clipped on upper split line: {bands[3]}")
+        self.assertLessEqual(bands[4][0], 280, f"Top padding clipped on lower split line: {bands[4]}")
+
+        # Case B: Non-split guards — (1) tall solid decorative heading (height 44px, continuous stems),
+        # and (2) normal line with 2 tall lamed ascenders extending 28px upward
+        img_guard = Image.new("L", (w, h), 238)
+        dg = ImageDraw.Draw(img_guard)
+        # Tall decorative heading at y=60..104 (solid vertical strokes throughout, NO deep valley)
+        _draw_text_row(dg, 60, height=44)
+        # 5 normal lines (height 20px)
+        for y in (160, 225, 290, 355, 420):
+            _draw_text_row(dg, y, height=20)
+        # Add 2 tall lamed ascenders above line at y=290 (only 2 strokes -> fails top-half transition guard!)
+        for lx in (180, 390):
+            dg.rectangle([lx, 260, lx + 4, 291], fill=32)
+
+        bands_guard = em.segment_lines(img_guard, min_line_height=12, pad_ratio=0.38)
+        self.assertEqual(
+            len(bands_guard),
+            6,
+            f"Tall heading + tall lamed ascenders must NOT be falsely split (expected 6 lines, got {len(bands_guard)}): {bands_guard}",
+        )
+
+        # Case C: All-pairs-merged folio (T-S AS 103.157-style: 4 pairs with light inter-line bridges -> 8 lines!)
+        img_pairs = Image.new("L", (w, h), 238)
+        dp = ImageDraw.Draw(img_pairs)
+        pair_starts = [70, 210, 350, 490]
+        for py in pair_starts:
+            _draw_text_row(dp, py, height=20)
+            _draw_text_row(dp, py + 26, height=20)
+            for bx in (160, 310, 440):
+                dp.rectangle([bx, py + 19, bx + 4, py + 27], fill=115)
+        bands_pairs = em.segment_lines(img_pairs, min_line_height=12, pad_ratio=0.38)
+        self.assertEqual(
+            len(bands_pairs),
+            8,
+            f"Expected 4 merged pairs to split into 8 lines (T-S AS 103.157 guard), got {len(bands_pairs)}: {bands_pairs}",
+        )
+
+    def test_39_short_opening_line_rescue_without_catchword_regression(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+
+        w, h = 760, 920
+        img = Image.new("RGB", (w, h), (236, 226, 206))
+        d = ImageDraw.Draw(img)
+
+        # Short 1-2 word opening heading (~16% width, right-aligned like "טומנין" / "כי רם ייי") at y=72..94
+        for gx in range(525, 645, 11):
+            d.rectangle([gx, 72, gx + 5, 92], fill=(35, 25, 18))
+
+        # 10 full-width main text lines starting at y=145
+        for li in range(10):
+            yy = 145 + li * 58
+            for gx in range(90, 670, 12):
+                d.rectangle([gx, yy, gx + 6, yy + 20], fill=(35, 25, 18))
+
+        # Bottom-left catchword below the last line (y=755..775) — must remain catchword, NOT main line!
+        for gx in range(110, 185, 11):
+            d.rectangle([gx, 755, gx + 5, 775], fill=(42, 30, 22))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            inp = root / "short_opening.png"
+            out = root / "prep_out"
+            img.save(inp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--fragment-mask",
+                    "off",
+                    "--lines",
+                    "--columns",
+                    "1",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("lines=11", proc.stdout, f"Expected 11 lines (10 main + 1 rescued short opening), got: {proc.stdout}")
+            self.assertIn("catchwords=1", proc.stdout, f"Catchword must still be preserved separately: {proc.stdout}")
+            self.assertTrue((out / "catchword.png").exists())
+
+    def test_40_uncovered_ink_eroded_mask_and_auto_oriented_marginalia(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import run_htr
+
+        # Blue Genizah mount around parchment with:
+        #   - 10 main horizontal lines in the right/center body
+        #   - 45-deg diagonal marginal note in the left margin (T-S 13J13.3-style)
+        #   - Smooth low-transition water stain at top (must be IGNORED)
+        #   - Outer-edge pencil mark inside the 1% boundary (must be IGNORED by 2% inward erosion)
+        w, h = 920, 960
+        img = Image.new("RGB", (w, h), (38, 72, 128))  # museum blue backing
+        d = ImageDraw.Draw(img)
+        px0, py0, px1, py1 = 90, 80, 830, 880
+        d.rectangle([px0, py0, px1, py1], fill=(230, 218, 194))
+
+        # Smooth water stain blob in top margin (no sharp stroke transitions -> must be rejected!)
+        d.ellipse([360, 110, 560, 175], fill=(195, 180, 152))
+
+        # Outer-edge mark sitting within 1% of the right parchment edge (must be eroded away!)
+        for ey in range(180, 240, 8):
+            d.rectangle([px1 - 6, ey, px1 - 2, ey + 4], fill=(45, 35, 25))
+
+        # 10 main horizontal lines in right-center body x in [310..770]
+        for li in range(10):
+            yy = 215 + li * 58
+            for gx in range(315, 765, 13):
+                d.rectangle([gx, yy, gx + 6, yy + 20], fill=(34, 24, 18))
+
+        # Diagonal (~45deg) marginal note inside left parchment margin (x ~135..265, y ~290..440)
+        diag_note = Image.new("RGBA", (170, 64), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(diag_note)
+        for gx in range(8, 160, 11):
+            dd.rectangle([gx, 10, gx + 5, 26], fill=(32, 22, 16, 255))
+            dd.rectangle([gx, 36, gx + 5, 52], fill=(32, 22, 16, 255))
+        diag_rot = diag_note.rotate(42, expand=True, resample=Image.Resampling.BICUBIC)
+        img.paste(diag_rot, (125, 275), diag_rot)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            inp = root / "genizah_diag_margin.png"
+            out = root / "prep_out"
+            img.save(inp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--fragment-mask",
+                    "auto",
+                    "--lines",
+                    "--columns",
+                    "1",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("WARNING [UNCOVERED-INK]", proc.stderr, f"Expected UNCOVERED-INK warning in stderr: {proc.stderr}")
+            manifest_p = out / "uncovered_regions" / "uncovered_manifest.json"
+            self.assertTrue(manifest_p.exists(), "Expected uncovered_manifest.json to be written")
+            manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
+            regions = manifest.get("regions", [])
+            self.assertGreaterEqual(len(regions), 1)
+            # Only the diagonal left marginalia should be flagged (water stain & edge mark rejected)
+            left_regs = [r for r in regions if r["position"] == "left"]
+            self.assertEqual(len(left_regs), 1, f"Expected 1 left marginal region, got {regions}")
+            self.assertGreaterEqual(
+                abs(left_regs[0]["rotation_deg"]),
+                20.0,
+                f"Expected diagonal marginalia to auto-rotate upright, got {left_regs[0]}",
+            )
+            self.assertTrue((out / "uncovered_regions" / left_regs[0]["file"]).exists())
+            top_regs = [r for r in regions if r["position"] == "top"]
+            self.assertEqual(len(top_regs), 0, f"Smooth water stain must not trigger uncovered region: {regions}")
+
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta["uncovered_regions_count"], len(regions))
+            self.assertEqual(meta["uncovered_manifest"], "uncovered_regions/uncovered_manifest.json")
+
+            # Verify run_htr.collect_strip_targets(--include-uncovered) auto-discovers & tags marginalia
+            targets = run_htr.collect_strip_targets(out / "lines", include_uncovered=True)
+            uncov_targets = [t for t in targets if t["zone"].startswith("Uncovered-")]
+            self.assertEqual(len(uncov_targets), len(regions))
+            self.assertEqual(uncov_targets[0]["zone"], "Uncovered-left")
+            self.assertGreaterEqual(abs(uncov_targets[0]["rotation_deg"]), 20.0)
+
+    def test_41_htr_handoff_resolve_inputs_and_vision_crops(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import run_htr
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            raw_img = root / "raw.png"
+            im = Image.new("RGB", (600, 420), (242, 236, 222))
+            dr = ImageDraw.Draw(im)
+            for li in range(6):
+                yy = 40 + li * 55
+                for gx in range(40, 540, 14):
+                    dr.rectangle([gx, yy, gx + 7, yy + 20], fill=(30, 22, 16))
+            im.save(raw_img)
+
+            # 1. resolve_htr_inputs priority: columns (RTL col1, col2) > 00_masked_deskewed.png > raw
+            prep = root / "prep"
+            prep.mkdir()
+            res_raw = run_htr.resolve_htr_inputs(input_path=raw_img, prep_dir=prep)
+            self.assertEqual(res_raw["mode"], "raw")
+            self.assertEqual(res_raw["inputs"][0]["path"], raw_img)
+
+            masked = prep / "00_masked_deskewed.png"
+            im.save(masked)
+            res_masked = run_htr.resolve_htr_inputs(input_path=raw_img, prep_dir=prep)
+            self.assertEqual(res_masked["mode"], "masked")
+            self.assertEqual(res_masked["inputs"][0]["path"], masked)
+
+            col_dir = prep / "columns"
+            col_dir.mkdir()
+            col1 = col_dir / "col1.png"
+            col2 = col_dir / "col2.png"
+            im.crop((300, 0, 600, 420)).save(col1)
+            im.crop((0, 0, 300, 420)).save(col2)
+            res_cols = run_htr.resolve_htr_inputs(input_path=raw_img, prep_dir=prep)
+            self.assertEqual(res_cols["mode"], "columns")
+            self.assertEqual([x["column"] for x in res_cols["inputs"]], [1, 2])
+            self.assertEqual([x["side"] for x in res_cols["inputs"]], ["right", "left"])
+            self.assertEqual(res_cols["inputs"][0]["path"], col1)
+            self.assertEqual(res_cols["inputs"][1]["path"], col2)
+
+            # 2. Focused 2-4 line polygon groups (clamped to 2..4) + isolated word-only crops + confusion_pairs.png
+            alto_p = root / "sample.alto.xml"
+            alto_lines = []
+            for li in range(6):
+                y0 = 36 + li * 55
+                y1 = y0 + 28
+                alto_lines.append(
+                    f'<TextLine ID="L{li + 1}" HPOS="36" VPOS="{y0}" WIDTH="520" HEIGHT="28">'
+                    f'<Shape><Polygon POINTS="36 {y0} 556 {y0} 556 {y1} 36 {y1}"/></Shape>'
+                    f'<String CONTENT="שלום" WC="0.90" HPOS="40" VPOS="{y0}" WIDTH="80" HEIGHT="24"/>'
+                    f"</TextLine>"
+                )
+            alto_p.write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"><Layout><Page WIDTH="600" HEIGHT="420">'
+                '<PrintSpace><TextBlock ID="TB1">' + "".join(alto_lines) + "</TextBlock></PrintSpace>"
+                "</Page></Layout></alto>\n",
+                encoding="utf-8",
+            )
+
+            wt_p = root / "word_targets.json"
+            wt_p.write_text(
+                json.dumps(
+                    {
+                        "targets": [
+                            {"line_no": 2, "word_index": 1, "bbox": [40, 95, 70, 22], "htr_word": "דבר", "vision_word": "רבר"},
+                            {"line_no": 4, "word_index": 3, "bbox": [220, 205, 65, 22], "htr_word": "בני", "vision_word": "כני"},
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            vc_out = root / "vision_crops"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "run_htr.py"),
+                    "export-vision-crops",
+                    "--image",
+                    str(raw_img),
+                    "--alto",
+                    str(alto_p),
+                    "--vision-group-size",
+                    "3",
+                    "--word-targets",
+                    str(wt_p),
+                    "--pad-px",
+                    "4",
+                    "--out-dir",
+                    str(vc_out),
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            rep = json.loads(proc.stdout)
+            self.assertEqual(rep["polygon_groups"]["group_size"], 3)
+            self.assertEqual(rep["polygon_groups"]["lines_extracted"], 6)
+            self.assertEqual(rep["polygon_groups"]["groups_written"], 2)
+            self.assertEqual(rep["isolated_words"]["total_words"], 2)
+            self.assertTrue(rep["isolated_words"]["context_stripped"])
+            # Tight word crop width (~78px * 3 = 234px) is strictly smaller than full line width (520px * 3)!
+            self.assertLess(rep["isolated_words"]["words"][0]["crop_size"][0], 320)
+            self.assertTrue((vc_out / "isolated_words" / "confusion_pairs.png").exists())
+            self.assertTrue((vc_out / "isolated_words" / "isolated_words_manifest.json").exists())
+
+            # Verify clamping to [2..4] when out-of-range group_size is passed
+            clamped_hi = run_htr.export_focused_polygon_groups(raw_img, alto_p, root / "vc_hi", group_size=9)
+            self.assertEqual(clamped_hi["group_size"], 4)
+            clamped_lo = run_htr.export_focused_polygon_groups(raw_img, alto_p, root / "vc_lo", group_size=1)
+            self.assertEqual(clamped_lo["group_size"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
