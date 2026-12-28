@@ -675,6 +675,55 @@ def _bbox_to_xyxy(bbox: Any) -> Optional[Tuple[float, float, float, float]]:
     return None
 
 
+def _points_to_xyxy(pts: Any) -> Optional[Tuple[float, float, float, float]]:
+    """
+    Converts a Kraken polygon (`boundary` or `baseline`, i.e. `[[x, y], ...]`) into `(x0, y0, x1, y1)`.
+    For flat horizontal baselines (`y1 == y0`), guarantees non-zero height (`>= 1.0`) so width
+    and geometry checks always succeed on raw Kraken JSON output.
+    """
+    if not isinstance(pts, (list, tuple)) or len(pts) < 2:
+        return None
+    xs: List[float] = []
+    ys: List[float] = []
+    for pt in pts:
+        if isinstance(pt, (list, tuple)) and len(pt) >= 2:
+            try:
+                xs.append(float(pt[0]))
+                ys.append(float(pt[1]))
+            except (TypeError, ValueError):
+                continue
+    if len(xs) < 2:
+        return None
+    x0, x1 = min(xs), max(xs)
+    y0, y1 = min(ys), max(ys)
+    if x1 <= x0:
+        return None
+    return (x0, y0, x1, max(y1, y0 + 1.0))
+
+
+def _extract_line_xyxy(ln: Any) -> Optional[Tuple[float, float, float, float]]:
+    """
+    Extracts `(x0, y0, x1, y1)` from any Kraken/ALTO/run_htr line record:
+    supports `bbox`, Kraken `boundary` polygon, Kraken `baseline` polyline, `box`,
+    or raw legacy 4-tuple `[x0, y0, x1, y1]`.
+    """
+    if isinstance(ln, dict):
+        for key in ("bbox", "box"):
+            bb = _bbox_to_xyxy(ln.get(key))
+            if bb is not None:
+                return bb
+        for key in ("boundary", "polygon", "baseline"):
+            bb = _points_to_xyxy(ln.get(key))
+            if bb is not None:
+                return bb
+        return None
+    if isinstance(ln, (list, tuple)) and len(ln) == 4 and all(isinstance(v, (int, float)) for v in ln):
+        x0, y0, x1, y1 = float(ln[0]), float(ln[1]), float(ln[2]), float(ln[3])
+        if x1 > x0 and y1 > y0:
+            return (x0, y0, x1, y1)
+    return None
+
+
 def _bbox_overlap_score(
     a: Tuple[float, float, float, float],
     b: Tuple[float, float, float, float],
@@ -682,9 +731,14 @@ def _bbox_overlap_score(
     """
     Returns (combined_score, y_iou, x_iou) between two line boxes `(x0, y0, x1, y1)`.
     Heavy weight on vertical overlap (`y_iou`) guarantees Line 3 is NEVER shifted onto Line 4.
+    If both inputs are baseline-only polylines (vertical span <= 6px), applies a gentle +/-15px
+    vertical band around each baseline so identical baselines across views match reliably.
     """
     ax0, ay0, ax1, ay1 = a
     bx0, by0, bx1, by1 = b
+    if (ay1 - ay0) <= 6.0 and (by1 - by0) <= 6.0:
+        ay0, ay1 = ay0 - 15.0, ay1 + 15.0
+        by0, by1 = by0 - 15.0, by1 + 15.0
     iy = max(0.0, min(ay1, by1) - max(ay0, by0))
     uy = max(ay1, by1) - min(ay0, by0)
     y_iou = iy / uy if uy > 0 else 0.0
@@ -707,9 +761,13 @@ def evaluate_segmentation_quality(
     page_height: int = 0,
 ) -> Dict[str, Any]:
     """
-    Segmentation Quality Gate (v4.3): catches Kraken `blla`/`sofer_mahir` fragmentation on
+    Segmentation Quality Gate (v4.4): catches Kraken `blla`/`sofer_mahir` fragmentation on
     feathered/bled ink (e.g. BL Or. 2525 f. 62v where blla split 18 lines into 26 narrow fragments
     and dropped the bottom 5 lines).
+    - Reads geometry from `bbox`, Kraken `boundary` polygons, OR `baseline` polylines.
+    - When `text_block_width <= 0`, automatically infers the text-block width from the horizontal
+      envelope (`max(x1) - min(x0)`) of detected lines so `median_width_ratio` is never `null`
+      on raw Kraken JSON — catching shattered 18-fragment outputs even when line count matches!
     Returns `{passed, reasons, recommended_fallback, ...}`.
     """
     reasons: List[str] = []
@@ -718,22 +776,37 @@ def evaluate_segmentation_quality(
         reasons.append("Kraken detected 0 lines.")
 
     widths: List[float] = []
+    x0s: List[float] = []
+    x1s: List[float] = []
     max_y = 0.0
     min_y = float("inf")
     for ln in lines:
-        bb = _bbox_to_xyxy(ln.get("bbox"))
+        bb = _extract_line_xyxy(ln)
         if bb:
+            x0s.append(bb[0])
+            x1s.append(bb[2])
             widths.append(bb[2] - bb[0])
             min_y = min(min_y, bb[1])
             max_y = max(max_y, bb[3])
 
+    effective_tb_w = float(text_block_width) if text_block_width > 0 else 0.0
+    width_source = "explicit" if text_block_width > 0 else "none"
+    if effective_tb_w <= 0.0 and x0s and x1s:
+        sx0 = sorted(x0s)
+        sx1 = sorted(x1s)
+        lo = sx0[int(0.02 * len(sx0))] if len(sx0) >= 20 else sx0[0]
+        hi = sx1[min(len(sx1) - 1, int(0.98 * len(sx1)))] if len(sx1) >= 20 else sx1[-1]
+        if hi > lo:
+            effective_tb_w = hi - lo
+            width_source = "inferred_from_lines"
+
     median_width_ratio: Optional[float] = None
     narrow_fraction: Optional[float] = None
-    if widths and text_block_width > 0:
+    if widths and effective_tb_w > 0.0:
         widths_sorted = sorted(widths)
         med_w = widths_sorted[len(widths_sorted) // 2]
-        median_width_ratio = round(med_w / text_block_width, 4)
-        narrow_cnt = sum(1 for w in widths if (w / text_block_width) < min_width_ratio)
+        median_width_ratio = round(med_w / effective_tb_w, 4)
+        narrow_cnt = sum(1 for w in widths if (w / effective_tb_w) < min_width_ratio)
         narrow_fraction = round(narrow_cnt / len(widths), 4)
         if median_width_ratio < min_width_ratio:
             reasons.append(
@@ -761,7 +834,10 @@ def evaluate_segmentation_quality(
     return {
         "passed": passed,
         "detected_lines": detected,
+        "lines_with_geometry": len(widths),
         "expected_strip_count": expected_strip_count,
+        "effective_text_block_width": round(effective_tb_w, 1) if effective_tb_w > 0 else None,
+        "width_source": width_source,
         "median_width_ratio": median_width_ratio,
         "narrow_fraction": narrow_fraction,
         "min_width_ratio": min_width_ratio,
@@ -873,14 +949,14 @@ def merge_htr_views_rover(
             continue
 
         escalated_count += 1
-        p_box = _bbox_to_xyxy(pl.get("bbox"))
+        p_box = _extract_line_xyxy(pl)
         cands: List[Tuple[str, float]] = [(p_text, p_conf)]
         for ol in other_lines_list:
             matched_line: Optional[Dict[str, Any]] = None
-            if p_box is not None and any(_bbox_to_xyxy(x.get("bbox")) is not None for x in ol):
+            if p_box is not None and any(_extract_line_xyxy(x) is not None for x in ol):
                 best_score = -1.0
                 for cand_ln in ol:
-                    c_box = _bbox_to_xyxy(cand_ln.get("bbox"))
+                    c_box = _extract_line_xyxy(cand_ln)
                     if c_box is None:
                         continue
                     score, y_iou, x_iou = _bbox_overlap_score(p_box, c_box)
@@ -1305,17 +1381,30 @@ def main() -> None:
 
     if args.cmd == "check-seg":
         hp = Path(args.htr)
+        page_h = args.page_height
         if hp.suffix.lower() == ".xml":
             lines_data = parse_alto_xml(hp)
         else:
             raw_h = json.loads(hp.read_text(encoding="utf-8"))
-            lines_data = raw_h.get("lines", raw_h if isinstance(raw_h, list) else [])
+            if isinstance(raw_h, dict):
+                lines_data = raw_h.get("detailed_lines") or raw_h.get("lines") or raw_h.get("boxes") or []
+                if page_h <= 0:
+                    img_sz = raw_h.get("image_size") or raw_h.get("page_size")
+                    if isinstance(img_sz, (list, tuple)) and len(img_sz) >= 2:
+                        try:
+                            page_h = int(img_sz[1])
+                        except (TypeError, ValueError):
+                            pass
+            elif isinstance(raw_h, list):
+                lines_data = raw_h
+            else:
+                lines_data = []
         gate = evaluate_segmentation_quality(
             lines_data,
             text_block_width=args.text_block_width,
             expected_strip_count=args.expected_strips,
             min_width_ratio=args.min_width_ratio,
-            page_height=args.page_height,
+            page_height=page_h,
         )
         print(json.dumps(gate, ensure_ascii=False, indent=2))
         if not gate["passed"]:

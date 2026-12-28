@@ -895,6 +895,227 @@ class TestManuscriptsV35(unittest.TestCase):
         self.assertIn("ואלכתאב", proc.stdout)
         self.assertIn("JABERT", proc.stdout)
 
+    def test_25_or2525_thin_band_absorption_horizontal_crop_and_catchword(self) -> None:
+        # 1. Pure-Python verification of merge_thin_bands (works even without Pillow)
+        src = (SCRIPTS / "enhance_manuscript.py").read_text(encoding="utf-8")
+        self.assertIn("def merge_thin_bands(", src)
+        self.assertIn("def detect_horizontal_text_bounds(", src)
+        self.assertIn("blue_full", src)
+
+        import ast
+        tree = ast.parse(src)
+        fn_node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "merge_thin_bands")
+        ns: dict = {"List": list, "Tuple": tuple}
+        exec(compile(ast.Module(body=[fn_node], type_ignores=[]), "<merge_thin_bands>", "exec"), ns)
+        merge_thin_bands = ns["merge_thin_bands"]
+
+        # Simulate BL Or. 2525 f. 62v: 18 real ~250px lines + 1 spurious 134px sliver between Line 2 and Line 3
+        real_18 = [(300 + i * 320, 300 + i * 320 + 235) for i in range(18)]
+        real_18_tall = [(300 + i * 400, 300 + i * 400 + 250) for i in range(18)]
+        sliver = (real_18_tall[1][1] + 4, real_18_tall[1][1] + 4 + 134)  # 134 / 250 = 53.6% < 55%, 4px below L2, 12px above L3
+        with_sliver = real_18_tall[:2] + [sliver] + real_18_tall[2:]
+        self.assertEqual(len(with_sliver), 19)
+        merged = merge_thin_bands(with_sliver, min_height_ratio=0.55)
+        self.assertEqual(len(merged), 18, "Spurious 134px ascender/descender sliver must be absorbed into its neighbor")
+        # Neighbor (Line 2) expanded to absorb the sliver so tall ascenders are preserved, never lost
+        self.assertGreaterEqual(merged[1][1], sliver[1])
+        self.assertEqual(len(merge_thin_bands(real_18, min_height_ratio=0.55)), 18)
+
+        # 2. Full end-to-end imaging test when Pillow is installed (runs in GitHub CI & local machines)
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            return
+
+        import enhance_manuscript as em
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            img_path = root / "or2525_62v_synth.png"
+            out_dir = root / "out"
+            W, H = 1200, 1600
+            # Aged parchment with subtle water-stain gradient across bottom
+            im = Image.new("RGB", (W, H), (218, 205, 172))
+            dr = ImageDraw.Draw(im)
+            # Dark studio borders on all sides
+            dr.rectangle((0, 0, W, 18), fill=(25, 25, 25))
+            dr.rectangle((0, H - 18, W, H), fill=(25, 25, 25))
+            # Left facing-page text (0..5% width) that MUST be cropped out horizontally
+            for y in range(110, 1460, 40):
+                dr.rectangle((16, y, 52, y + 18), fill=(72, 58, 42))
+            # Right book clip (96..100% width) that MUST be cropped out horizontally
+            dr.rectangle((1158, 620, 1198, 700), fill=(55, 55, 55))
+            # 18 main Hebrew/Judeo-Arabic text lines inside [140..1020]
+            for i in range(18):
+                y0 = 120 + i * 72
+                for x in range(150, 1010, 26):
+                    dr.rectangle((x, y0, x + 16, y0 + 36), fill=(78, 60, 40))
+            # Thin inter-line ascender/descender sliver between Line 2 and Line 3
+            for x in range(260, 900, 70):
+                dr.rectangle((x, 120 + 72 + 44, x + 8, 120 + 72 + 60), fill=(95, 76, 54))
+            # Faint brown iron-gall catchword ("עלי") at bottom-left below Line 18 (y ~ 1430..1468)
+            for x in (175, 215, 255):
+                dr.rectangle((x, 1435, x + 24, 1468), fill=(115, 86, 56))
+            im.save(img_path)
+
+            res = em.process_single_image(
+                img_path,
+                out_dir,
+                deskew=False,
+                crop_pct=None,
+                clahe=False,
+                sauvola=False,
+                sauvola_k=0.22,
+                bleed_through=False,
+                lines=True,
+                seam_lines=False,
+                word_quad=None,
+                channels=False,
+                margins=False,
+                pca=False,
+                crop_boxes_path=None,
+                alto_polygons_path=None,
+                trim_borders=True,
+                line_pad_ratio=0.38,
+                ink_mode="bled",
+                bg_normalize="auto",
+            )
+            self.assertEqual(res["lines"], 18, f"Expected exactly 18 main lines on synthetic Or. 2525 f. 62v, got {res['lines']}")
+            self.assertEqual(res["catchwords"], 1, "Faint brown bottom-left catchword ('עלי') must be detected")
+            self.assertTrue((out_dir / "catchword.png").exists(), "catchword.png must be written")
+
+            # Verify horizontal strip cropping removed left facing-page text & right clip
+            strip1 = Image.open(out_dir / "lines" / "line_01.png")
+            self.assertLess(
+                strip1.width,
+                int(W * 0.88),
+                f"Strip width {strip1.width}px is too wide for page {W}px (facing-page margin was not cropped!)",
+            )
+
+    def test_26_check_seg_reads_kraken_baseline_and_boundary_json(self) -> None:
+        # Raw Kraken segmentation JSON has ONLY `baseline` / `boundary` (no `bbox`) and 18 shattered fragments!
+        # Previously check-seg returned median_width_ratio=None and falsely passed when count == 18.
+        shattered_18 = []
+        for i in range(18):
+            y = 200 + i * 240
+            x0 = 400 if (i % 2 == 0) else 2200
+            x1 = x0 + 1100  # Each fragment covers only ~38% of full 2900px text block
+            shattered_18.append(
+                {
+                    "baseline": [[x0, y], [x1, y]],
+                    "boundary": [[x0, y - 60], [x1, y - 60], [x1, y + 30], [x0, y + 30]],
+                }
+            )
+        with tempfile.TemporaryDirectory() as td:
+            seg_json = Path(td) / "kraken_seg.json"
+            seg_json.write_text(json.dumps({"lines": shattered_18}), encoding="utf-8")
+
+            # Run CLI WITHOUT --text-block-width -> must auto-infer text block width and catch shattered 18 fragments!
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "run_htr.py"),
+                    "check-seg",
+                    "--htr",
+                    str(seg_json),
+                    "--expected-strips",
+                    "18",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            gate = json.loads(proc.stdout)
+            self.assertFalse(gate["passed"], "18 narrow shattered fragments must FAIL check-seg even when count matches 18!")
+            self.assertIsNotNone(gate["median_width_ratio"], "median_width_ratio must NEVER be null on Kraken baseline/boundary JSON")
+            self.assertLess(gate["median_width_ratio"], 0.50)
+            self.assertEqual(gate["width_source"], "inferred_from_lines")
+            self.assertEqual(gate["recommended_fallback"], "recognize-strips")
+
+        # Also verify baseline-only JSON (no boundary, no bbox) works in BOTH check-seg AND ROVER spatial alignment
+        full_18_baselines = [{"baseline": [[300, 200 + i * 220], [3200, 200 + i * 220]]} for i in range(18)]
+        good_gate = run_htr.evaluate_segmentation_quality(full_18_baselines, expected_strip_count=18)
+        self.assertTrue(good_gate["passed"])
+        self.assertAlmostEqual(good_gate["median_width_ratio"], 1.0, places=2)
+
+        v1 = {"lines": [{"text": "ואלבתאב", "confidence": 0.70, "baseline": [[300, 500], [3200, 500]]}]}
+        v2 = {
+            "lines": [
+                {"text": "קצה דף", "confidence": 0.90, "baseline": [[300, 40], [3200, 40]]},
+                {"text": "ואלכתאב", "confidence": 0.86, "baseline": [[305, 502], [3195, 502]]},
+            ]
+        }
+        v3 = {"lines": [{"text": "ואלכתאב", "confidence": 0.88, "baseline": [[298, 499], [3202, 499]]}]}
+        merged = run_htr.merge_htr_views_rover([v1, v2, v3], confidence_gate=0.88)
+        self.assertEqual(merged["lines"][0]["text"], "ואלכתאב")
+        self.assertEqual(merged["tta_rover_summary"]["spatial_bbox_matches"], 2)
+
+    def test_27_jabert_joint_pll_margin_doubt_flag_and_sort_order(self) -> None:
+        import disambiguate_word as dw
+        # Guard against regression back to mean PLL (which rewarded gibberish subword shattering)
+        dw_src = (SCRIPTS / "disambiguate_word.py").read_text(encoding="utf-8")
+        self.assertNotIn("log_prob_sum / len(cand_ids)", dw_src)
+
+        ja_entries, ja_proclitics, ja_article = dw.load_judeo_arabic_lexicon()
+        cands = [
+            ("ואלבתאב", 0),  # Input HTR reading, lower PLL (-20.96)
+            ("ואלכתאב", 1),  # Correct word, in JA lexicon, highest PLL (-17.54)
+            ("זאלבתאב", 1),  # Gibberish, close PLL (-17.84 -> Δ = 0.30 < 1.0 -> doubtful!)
+            ("יאלבתאב", 1),  # Unattested, higher PLL (-20.85) than ואלבתאב (-20.96)
+        ]
+        jabert_scores = {
+            "ואלכתאב": -17.54,
+            "זאלבתאב": -17.84,
+            "יאלבתאב": -20.85,
+            "ואלבתאב": -20.96,
+        }
+        res = dw.rank_candidates(
+            cands,
+            ja_entries=ja_entries,
+            ja_proclitics=ja_proclitics,
+            ja_article=ja_article,
+            jabert_scores=jabert_scores,
+            use_ja=True,
+        )
+        ordered = [r["candidate"] for r in res["ranked"]]
+        self.assertEqual(ordered[0], "ואלכתאב", "Correct attested word must rank #1")
+        # Fix QA sorting bug: יאלבתאב (-20.85) MUST sort strictly ABOVE ואלבתאב (-20.96)
+        self.assertLess(
+            ordered.index("יאלבתאב"),
+            ordered.index("ואלבתאב"),
+            f"יאלבתאב (-20.85) must sort above ואלבתאב (-20.96); got {ordered}",
+        )
+        # Fix QA margin warning: Δ = 0.30 < 1.0 must flag is_doubtful=True
+        self.assertAlmostEqual(res["jabert_margin"], 0.30, places=2)
+        self.assertTrue(res["is_doubtful"], "JABERT margin < 1.0 must mark candidate as doubtful")
+
+        # When JABERT margin is wide (>= 1.0), is_doubtful must be False
+        wide = dw.rank_candidates(
+            cands,
+            ja_entries=ja_entries,
+            ja_proclitics=ja_proclitics,
+            ja_article=ja_article,
+            jabert_scores={"ואלכתאב": -14.0, "זאלבתאב": -19.5, "יאלבתאב": -20.85, "ואלבתאב": -20.96},
+            use_ja=True,
+        )
+        self.assertFalse(wide["is_doubtful"])
+        self.assertGreaterEqual(wide["jabert_margin"], 5.0)
+
+    def test_28_dependency_pins_and_isolated_jabert_venv(self) -> None:
+        setup_sh = (SCRIPTS / "setup_htr_linux.sh").read_text(encoding="utf-8")
+        self.assertIn("click<8.3", setup_sh)
+        self.assertIn("safetensors~=0.7.0", setup_sh)
+        self.assertIn("jabert_venv", setup_sh)
+        self.assertIn("--with-jabert", setup_sh)
+        subprocess.run(["bash", "-n", str(SCRIPTS / "setup_htr_linux.sh")], check=True)
+
+        nb_text = (ROOT / "notebooks" / "hebrew_manuscript_gpu_htr.ipynb").read_text(encoding="utf-8")
+        nb_json = json.loads(nb_text)
+        self.assertGreaterEqual(len(nb_json.get("cells", [])), 6)
+        self.assertIn("click<8.3", nb_text)
+        self.assertIn("safetensors~=0.7.0", nb_text)
+        self.assertIn("/content/jabert_venv", nb_text)
+
 
 if __name__ == "__main__":
     unittest.main()

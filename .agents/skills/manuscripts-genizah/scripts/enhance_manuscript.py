@@ -725,78 +725,203 @@ def detect_text_block_bounds(img: Image.Image) -> Tuple[int, int, int, int]:
     )
 
 
+def detect_horizontal_text_bounds(
+    gray_col: Image.Image,
+    bands: List[Tuple[int, int]],
+) -> Tuple[int, int]:
+    """
+    Finds the clean horizontal text-block bounds `(tx0, tx1)` across detected line bands,
+    stopping at the empty outer left/right parchment margins so facing-page letters (left)
+    and book-holder clips / folio edges (right) are NOT baked into `line_XX.png` strips.
+    """
+    w, h = gray_col.size
+    if not bands or w < 120:
+        return (0, w)
+
+    sw = min(w, 600)
+    scale = sw / float(w)
+    sh = max(24, int(round(h * scale)))
+    sm = gray_col.resize((sw, sh), Image.Resampling.BILINEAR) if scale < 1.0 else gray_col
+    # Local 2D paper-background estimate eliminates spine gradients & water stains
+    bg = sm.filter(ImageFilter.BoxBlur(radius=max(10, sw // 28)))
+    s_b = sm.tobytes()
+    b_b = bg.tobytes()
+
+    # Collect row indices belonging to the core of detected text bands
+    active_rows: List[int] = []
+    for y0, y1 in bands:
+        sy0 = max(0, min(sh - 1, int(round(y0 * scale))))
+        sy1 = max(sy0 + 1, min(sh, int(round(y1 * scale))))
+        # Use middle 60% of each padded band so we measure real line ink
+        bh = sy1 - sy0
+        r0 = sy0 + bh // 5
+        r1 = max(r0 + 1, sy1 - bh // 5)
+        active_rows.extend(range(r0, min(sh, r1)))
+    if not active_rows:
+        return (0, w)
+
+    # Estimate dynamic ink darkness threshold above paper noise
+    sample_diffs: List[int] = []
+    step_r = max(1, len(active_rows) // 80)
+    for y in active_rows[::step_r]:
+        off = y * sw
+        for x in range(int(sw * 0.10), int(sw * 0.90), 2):
+            d = b_b[off + x] - s_b[off + x]
+            if d > 0:
+                sample_diffs.append(d)
+    if not sample_diffs:
+        return (0, w)
+    sample_diffs.sort()
+    p92 = sample_diffs[int(0.92 * (len(sample_diffs) - 1))]
+    ink_thr = max(11.0, min(28.0, p92 * 0.55))
+
+    # Per-column fraction of band-rows containing real ink
+    nrows = float(len(active_rows))
+    col_ink = [0.0] * sw
+    for y in active_rows:
+        off = y * sw
+        for x in range(sw):
+            if (b_b[off + x] - s_b[off + x]) >= ink_thr:
+                col_ink[x] += 1.0
+    col_ink = [c / nrows for c in col_ink]
+
+    # Smooth 5px window to bridge tiny inter-letter spaces while preserving true page margins
+    smooth_c = [
+        sum(col_ink[max(0, x - 2) : min(sw, x + 3)]) / float(min(sw, x + 3) - max(0, x - 2))
+        for x in range(sw)
+    ]
+
+    # Start from the actual horizontal center of text mass (not hardcoded 20%/80%!)
+    # and walk outward until hitting a sustained empty outer margin valley (>= 1.8% width).
+    core_l, core_r = int(sw * 0.15), int(sw * 0.85)
+    peak_c = max(smooth_c[core_l:core_r]) if core_r > core_l else max(smooth_c)
+    if peak_c < 0.04:
+        return (0, w)
+    col_thr = max(0.025, peak_c * 0.14)
+
+    mass_w = sum(smooth_c[x] for x in range(core_l, core_r))
+    if mass_w > 1e-6:
+        center_x = int(round(sum(x * smooth_c[x] for x in range(core_l, core_r)) / mass_w))
+        center_x = max(int(sw * 0.22), min(int(sw * 0.78), center_x))
+    else:
+        center_x = sw // 2
+
+    min_valley = max(7, int(round(sw * 0.018)))
+
+    left_edge = center_x
+    zero_run = 0
+    for x in range(center_x, -1, -1):
+        if smooth_c[x] >= col_thr:
+            left_edge = x
+            zero_run = 0
+        else:
+            zero_run += 1
+            if zero_run >= min_valley:
+                break
+
+    right_edge = center_x
+    zero_run = 0
+    for x in range(center_x, sw):
+        if smooth_c[x] >= col_thr:
+            right_edge = x
+            zero_run = 0
+        else:
+            zero_run += 1
+            if zero_run >= min_valley:
+                break
+
+    # Safety: never over-crop below 42% of column width (e.g., sparse title/colophon folios)
+    if (right_edge - left_edge) < sw * 0.42:
+        return (0, w)
+
+    # Add modest horizontal margin padding (~2.2% of text width), capped to stay inside the valley
+    pad_x = max(6, min(min_valley - 2, int(round((right_edge - left_edge) * 0.024))))
+    sx0 = max(0, left_edge - pad_x)
+    sx1 = min(sw, right_edge + pad_x)
+
+    inv = 1.0 / scale
+    return (max(0, int(round(sx0 * inv))), min(w, int(round(sx1 * inv))))
+
+
 def detect_catchword_box(
     gray_col: Image.Image,
     last_line_bottom: int,
     avg_line_h: float,
+    text_bounds: Optional[Tuple[int, int]] = None,
 ) -> Optional[Tuple[int, int, int, int]]:
     """
     Scans below the last main text line for an isolated Hebrew/Judeo-Arabic catchword
     (`שומר דף`, e.g. `עלי`, typically bottom-left in RTL manuscripts).
-    Downscales wide 4500px+ scans to a normalized working strip and uses a tight
-    word-width sliding window + stroke-transition check so short 2-4 letter words
-    are reliably detected at both web (~1358px) and master (~4584px) resolutions
-    without triggering on paper-edge shadows.
+    Uses local 2D box-blur background subtraction inside the clean horizontal text-block
+    bounds (`text_bounds`) so binding shadows, facing-page text, and water stains cannot
+    hide faint feathered brown catchwords at 4584x6076 master resolution.
     """
     w, h = gray_col.size
-    y_start = min(h, last_line_bottom + max(2, int(avg_line_h * 0.08)))
-    # Leave 2.0% buffer from bottom edge so residual paper-edge shadows don't pollute search
-    y_limit = max(y_start, h - max(6, int(h * 0.020)))
-    y_end = min(y_limit, last_line_bottom + int(avg_line_h * 4.5))
-    if y_end - y_start < 10 or w < 60:
+    bx0, bx1 = text_bounds if text_bounds is not None else (0, w)
+    bx0 = max(0, min(w - 1, bx0))
+    bx1 = max(bx0 + 1, min(w, bx1))
+    bw = bx1 - bx0
+
+    y_start = min(h, last_line_bottom + max(4, int(avg_line_h * 0.14)))
+    # Leave 1.8% buffer from bottom edge so residual paper-edge shadows don't pollute search
+    y_limit = max(y_start, h - max(6, int(h * 0.018)))
+    y_end = min(y_limit, last_line_bottom + int(avg_line_h * 4.8))
+    if y_end - y_start < 10 or bw < 60:
         return None
 
-    # Normalize working resolution so thresholds are resolution-invariant (1358px vs 4584px)
-    search_x_end = int(w * 0.65)
-    raw_sub = gray_col.crop((0, y_start, search_x_end, y_end))
+    # Search the left 68% of the clean text block (where RTL catchwords appear, free of spine gutter)
+    search_x0 = bx0
+    search_x1 = min(bx1, bx0 + int(bw * 0.68))
+    raw_sub = gray_col.crop((search_x0, y_start, search_x1, y_end))
     rw, rh = raw_sub.size
-    scale = min(1.0, 520.0 / max(1, rw))
+    if rw < 30 or rh < 10:
+        return None
+
+    scale = min(1.0, 640.0 / max(1, rw))
     sw = max(32, int(round(rw * scale)))
     sh = max(10, int(round(rh * scale)))
     sub = raw_sub.resize((sw, sh), Image.Resampling.BILINEAR) if scale < 1.0 else raw_sub
     scaled_line_h = max(8.0, avg_line_h * scale)
-    data = sub.tobytes()
 
-    # Tight 2-3 letter word window (~8.5% of left-side strip, catches short faint catchwords like עלי)
-    win = max(10, min(38, int(sw * 0.085)))
-    bg_samples = sorted(data[:: max(1, len(data) // 600)])
-    bg_med = bg_samples[int(len(bg_samples) * 0.72)] if bg_samples else 225
-    bg_p15 = bg_samples[int(len(bg_samples) * 0.15)] if bg_samples else 190
-    bg_p85 = bg_samples[int(len(bg_samples) * 0.85)] if bg_samples else 240
-    bg_spread = max(12.0, float(bg_p85 - bg_p15))
-    peak_thresh = max(6.5, min(11.5, bg_spread * 0.22))
-    ink_px_thresh = max(12.0, min(20.0, bg_spread * 0.30))
+    # Local 2D paper-background subtraction flattens water stains & uneven lighting to ~0
+    blur_r = max(10, min(45, int(round(scaled_line_h * 0.85))))
+    sub_bg = sub.filter(ImageFilter.BoxBlur(radius=blur_r))
+    s_b = sub.tobytes()
+    b_b = sub_bg.tobytes()
+    diffs = [max(0, bv - sv) for sv, bv in zip(s_b, b_b)]
 
-    # Ignore outermost 3% left edge in case of spine/binding shadow
-    x_min_scan = max(2, int(sw * 0.03))
-    row_peaks: List[Tuple[float, int, int, float]] = []
+    # Noise floor from 90th percentile of positive background fluctuations (paper grain)
+    sample_d = sorted(diffs[:: max(1, len(diffs) // 1000)])
+    d_p90 = float(sample_d[int(0.90 * (len(sample_d) - 1))]) if sample_d else 4.0
+    d_p98 = float(sample_d[int(0.98 * (len(sample_d) - 1))]) if sample_d else 10.0
+    # Catchword ink must exceed paper grain cleanly
+    px_thr = max(9.5, min(24.0, max(d_p90 * 2.2, d_p98 * 0.65)))
+    peak_thr = max(4.2, min(11.0, d_p90 * 1.45 + 1.8))
+
+    # Tight 2-3 letter word window (~9% of left-side text block, fits short words like עלי)
+    win = max(10, min(48, int(sw * 0.095)))
+    x_min_scan = max(2, int(sw * 0.02))
+    row_peaks: List[Tuple[float, int, float]] = []
     for y in range(sh):
         off = y * sw
-        row_vals = data[off + x_min_scan : off + sw]
-        srow = sorted(row_vals)
-        # Per-row local background baseline handles bottom-margin water stains cleanly
-        row_bg = float(srow[int(len(srow) * 0.75)]) if srow else float(bg_med)
-        local_bg = max(float(bg_med) - 12.0, row_bg)
-
-        cur = sum(max(0.0, local_bg - data[off + x]) for x in range(x_min_scan, min(x_min_scan + win, sw)))
+        cur = sum(diffs[off + x] for x in range(x_min_scan, min(x_min_scan + win, sw)))
         best_w = cur
         best_x = x_min_scan
         for x in range(x_min_scan + 1, max(x_min_scan + 1, sw - win)):
-            cur += max(0.0, local_bg - data[off + x + win - 1]) - max(0.0, local_bg - data[off + x - 1])
+            cur += diffs[off + x + win - 1] - diffs[off + x - 1]
             if cur > best_w:
                 best_w = cur
                 best_x = x
-        # Gentle transition threshold (>8) catches feathered brown bled ink while still rejecting smooth shadows
-        w_end = min(sw - 1, best_x + win)
-        win_trans = sum(1 for x in range(best_x, w_end) if abs(data[off + x] - data[off + x + 1]) > 8)
-        row_peaks.append((best_w / max(1, win), best_x, win_trans, local_bg))
+        w_end = min(sw, best_x + win)
+        win_max = float(max(diffs[off + best_x : off + w_end])) if w_end > best_x else 0.0
+        row_peaks.append((best_w / max(1, win), best_x, win_max))
 
-    # Group contiguous active rows into vertical ink bands and pick the strongest compact cluster
     active_flags: List[bool] = []
-    for y, (peak_dark, _bx, win_trans, local_bg) in enumerate(row_peaks):
-        row = data[y * sw + x_min_scan : (y + 1) * sw]
-        dark_frac = sum(1 for v in row if v < local_bg - max(16.0, ink_px_thresh)) / max(1, len(row))
-        is_hit = (peak_dark > peak_thresh) and (win_trans >= 2) and (dark_frac < 0.55)
+    for y, (peak_mean, _bx, win_max) in enumerate(row_peaks):
+        off = y * sw
+        ink_cnt = sum(1 for x in range(x_min_scan, sw) if diffs[off + x] >= px_thr)
+        dark_frac = ink_cnt / max(1, sw - x_min_scan)
+        is_hit = (peak_mean >= peak_thr) and (win_max >= px_thr) and (dark_frac < 0.50)
         active_flags.append(is_hit)
 
     # Bridge tiny 1-2px gaps inside letters
@@ -804,6 +929,7 @@ def detect_catchword_box(
         if not active_flags[y] and active_flags[y - 1] and active_flags[y + 1]:
             active_flags[y] = True
 
+    min_cluster_h = max(4, int(round(scaled_line_h * 0.22)))
     clusters: List[Tuple[int, int]] = []
     in_c = False
     c0 = 0
@@ -813,37 +939,53 @@ def detect_catchword_box(
             c0 = y
         elif not flag and in_c:
             in_c = False
-            if y - c0 >= max(4, int(scaled_line_h * 0.24)):
+            if y - c0 >= min_cluster_h:
                 clusters.append((c0, y - 1))
-    if in_c and sh - c0 >= max(4, int(scaled_line_h * 0.24)):
+    if in_c and sh - c0 >= min_cluster_h:
         clusters.append((c0, sh - 1))
 
     if not clusters:
         return None
 
-    # Pick best compact cluster (height <= 2.5 * scaled_line_h) with highest ink-contrast score
+    # Pick strongest compact catchword cluster (height <= 2.6 * scaled_line_h, width <= 72% of search strip)
     best_cluster: Optional[Tuple[int, int, int, int]] = None
     best_score = -1.0
     for ry0, ry1 in clusters:
         ch = ry1 - ry0 + 1
-        if ch > int(scaled_line_h * 2.5):
+        if ch > int(scaled_line_h * 2.6):
             continue
-        # Find tight horizontal extent of dark ink pixels in this vertical band
+        # Reject clipped descender tips hanging off the last main line (touching ry0 == 0)
+        if ry0 == 0 and ch < int(scaled_line_h * 0.45):
+            continue
+        # Reject full-bottom-edge artifacts sitting flush against the bottom border
+        if ry1 >= sh - 2 and ch < min_cluster_h + 2:
+            continue
         ink_xs: List[int] = []
         peak_sum = 0.0
+        box_min_v = 255
+        box_max_v = 0
         for y in range(ry0, ry1 + 1):
             peak_sum += row_peaks[y][0]
-            local_bg = row_peaks[y][3]
             off = y * sw
             for x in range(x_min_scan, sw):
-                if local_bg - data[off + x] > ink_px_thresh:
+                if diffs[off + x] >= px_thr:
                     ink_xs.append(x)
-        if len(ink_xs) < 6:
+                v = s_b[off + x]
+                if v < box_min_v:
+                    box_min_v = v
+                if v > box_max_v:
+                    box_max_v = v
+        if len(ink_xs) < 6 or (box_max_v - box_min_v) < 16:
             continue
-        ix0, ix1 = min(ink_xs), max(ink_xs)
+        # Trim isolated outlier specks using 3rd..97th percentile horizontal bounds when enough ink pixels exist
+        ink_xs.sort()
+        if len(ink_xs) >= 24:
+            ix0 = ink_xs[int(0.02 * (len(ink_xs) - 1))]
+            ix1 = ink_xs[int(0.98 * (len(ink_xs) - 1))]
+        else:
+            ix0, ix1 = ink_xs[0], ink_xs[-1]
         cw = ix1 - ix0 + 1
-        # A catchword is typically 1-2 short words (<= 75% of left-side search width)
-        if cw > int(sw * 0.75):
+        if cw > int(sw * 0.72) or cw < 6:
             continue
         score = peak_sum / max(1, ch)
         if score > best_score:
@@ -855,9 +997,9 @@ def detect_catchword_box(
 
     ix0, ry0, ix1, ry1 = best_cluster
     inv = 1.0 / scale
-    pad = max(12, int(avg_line_h * 0.42))
-    cx0 = max(0, int(round(ix0 * inv)) - pad)
-    cx1 = min(w, int(round(ix1 * inv)) + pad)
+    pad = max(12, int(round(avg_line_h * 0.42)))
+    cx0 = max(bx0, search_x0 + int(round(ix0 * inv)) - pad)
+    cx1 = min(bx1, search_x0 + int(round(ix1 * inv)) + pad)
     cy0 = max(0, y_start + int(round(ry0 * inv)) - pad)
     cy1 = min(h, y_start + int(round(ry1 * inv)) + pad)
     return (cx0, cy0, cx1, cy1)
@@ -1203,17 +1345,29 @@ def segment_lines(
     work_w = min(w, 600)
     work = gray_col.resize((work_w, h), Image.Resampling.BILINEAR) if w > work_w else gray_col
     w_bytes = work.tobytes()
-    prof = _row_darkness_profile(work)
 
-    # Compute per-row horizontal transition activity (real handwriting alternates ink/paper;
-    # solid black borders, bindings, and uniform bars have high darkness but low transitions!)
+    # v4.4 Root-cause fix: measure row ink projection strictly inside the interior 84% width
+    # (excluding outer 8% left facing-page text / spine gutter and outer 8% right folio edge / clips)
+    # AND subtract each row's local 85th-percentile paper brightness so water stains & uneven
+    # lighting cannot create phantom bands or drown out faint lines!
+    px0 = int(work_w * 0.08)
+    px1 = max(px0 + 16, int(work_w * 0.92))
+    prof: List[float] = []
     row_is_solid_bar = [False] * h
     for y in range(h):
-        row = w_bytes[y * work_w : (y + 1) * work_w]
-        dark_frac = sum(1 for v in row if v < 85) / max(1, work_w)
-        transitions = sum(1 for x in range(work_w - 1) if abs(row[x] - row[x + 1]) > 22)
+        full_row = w_bytes[y * work_w : (y + 1) * work_w]
+        dark_frac = sum(1 for v in full_row if v < 85) / max(1, work_w)
+        transitions = sum(1 for x in range(work_w - 1) if abs(full_row[x] - full_row[x + 1]) > 22)
         if dark_frac > 0.62 and transitions < max(6, int(work_w * 0.035)):
             row_is_solid_bar[y] = True
+            prof.append(0.0)
+            continue
+        inner = full_row[px0:px1]
+        s_in = sorted(inner)
+        row_bg = s_in[int(0.85 * (len(s_in) - 1))] if s_in else 235
+        # Background-relative ink darkness ignores gradual parchment stains & spine shadows
+        ink_sum = sum(max(0, row_bg - v) for v in inner)
+        prof.append(ink_sum / max(1, len(inner)))
 
     smooth = []
     for i in range(h):
@@ -1324,12 +1478,53 @@ def segment_lines(
     if not clean_bands:
         clean_bands = bands
 
+    # v4.4 Absorb narrow inter-line ascender/descender slivers (< 55% of median line height)
+    # into their nearest neighboring text line so stray lamed/qof tips never become spurious strips
+    # that corrupt line numbering across check-seg and CER benchmarks!
+    clean_bands = merge_thin_bands(clean_bands, min_height_ratio=0.55)
+
     avg_h = sum(y1 - y0 for y0, y1 in clean_bands) / len(clean_bands)
     # Preserve generous overlapping vertical padding (~38% top, ~34% bottom) so tall Karaite
     # lamed ascenders (ל) and qof/final-letter descenders (ק/ך/ן/ף/ץ) are never clipped
     pad_top = max(14, int(round(avg_h * max(pad_ratio, 0.35))))
     pad_bot = max(12, int(round(avg_h * max(0.32, pad_ratio * 0.90))))
     return [(max(0, y0 - pad_top), min(h, y1 + pad_bot)) for y0, y1 in clean_bands]
+
+
+def merge_thin_bands(
+    bands: List[Tuple[int, int]],
+    min_height_ratio: float = 0.55,
+) -> List[Tuple[int, int]]:
+    """
+    Pure-logic filter: any band whose height is < `min_height_ratio` (default 55%) of the
+    median band height (e.g., a 134px sliver of lamed ascenders + qof tails between lines 2 & 3)
+    is absorbed into its closest adjacent line instead of being counted as a spurious extra line.
+    """
+    if len(bands) < 4:
+        return list(bands)
+    heights = sorted(max(1, y1 - y0) for y0, y1 in bands)
+    med_h = float(heights[len(heights) // 2])
+    min_h = med_h * min_height_ratio
+
+    major: List[List[int]] = [[y0, y1] for y0, y1 in bands if (y1 - y0) >= min_h]
+    thin: List[Tuple[int, int]] = [(y0, y1) for y0, y1 in bands if (y1 - y0) < min_h]
+    if not major or not thin:
+        return list(bands)
+
+    for ty0, ty1 in thin:
+        best_idx = -1
+        best_gap = float("inf")
+        for idx, (my0, my1) in enumerate(major):
+            gap = max(0, ty0 - my1) if ty0 >= my1 else (max(0, my0 - ty1) if my0 >= ty1 else 0)
+            if gap < best_gap:
+                best_gap = gap
+                best_idx = idx
+        if best_idx >= 0 and best_gap <= med_h * 1.25:
+            major[best_idx][0] = min(major[best_idx][0], ty0)
+            major[best_idx][1] = max(major[best_idx][1], ty1)
+
+    major.sort(key=lambda b: b[0])
+    return [(b[0], b[1]) for b in major]
 
 
 def _save_line_group(
@@ -1449,6 +1644,7 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
             notes.append(f"alto_polygons={poly_res['lines_extracted']}lines/{poly_res['groups_written']}groups")
 
     enhanced, gray = enhance_image(work_img, args.ink_mode, use_clahe=args.clahe)
+    base_gray = gray
     enhanced.save(out_dir / "01_enhanced.png")
     gray.save(out_dir / "02_grayscale_highcontrast.png")
 
@@ -1503,6 +1699,7 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
     if args.lines:
         cols = detect_columns_rtl(gray, args.columns)
         line_src = gray.convert("RGB") if args.ink_mode == "bled" else enhanced
+        blue_full = ImageOps.autocontrast(work_img.convert("RGB").split()[2], cutoff=1)
         overview = line_src.copy()
         draw = ImageDraw.Draw(overview)
         total_lines = 0
@@ -1512,17 +1709,22 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
         for ci, (cx0, cx1) in enumerate(cols, start=1):
             col_gray = gray.crop((cx0, 0, cx1, gray.height))
             bands = segment_lines(col_gray, pad_ratio=args.line_pad_ratio)
+            # v4.4 Trim horizontal strip width to the clean text block (+ small margin) so
+            # facing-page letters on the left edge or paper clips on the right never pollute HTR!
+            tx0, tx1 = detect_horizontal_text_bounds(col_gray, bands)
+            sx0, sx1 = cx0 + tx0, cx0 + tx1
             sub_dir = out_dir / "lines" / (f"col{ci}" if len(cols) > 1 else "")
             if not args.skip_single_lines:
                 sub_dir.mkdir(parents=True, exist_ok=True)
             seams: List[List[int]] = []
             if args.seam_lines and len(bands) > 1:
-                col_w = cx1 - cx0
+                crop_col_gray = col_gray.crop((tx0, 0, tx1, col_gray.height))
+                col_w = sx1 - sx0
                 seams.append([bands[0][0]] * col_w)
                 for bi in range(len(bands) - 1):
                     mid_top = max(0, (bands[bi][0] + bands[bi][1]) // 2)
                     mid_bot = min(gray.height, (bands[bi + 1][0] + bands[bi + 1][1]) // 2)
-                    strip = col_gray.crop((0, mid_top, col_w, max(mid_top + 3, mid_bot)))
+                    strip = crop_col_gray.crop((0, mid_top, col_w, max(mid_top + 3, mid_bot)))
                     local_seam = _find_valley_seam(strip)
                     seams.append([mid_top + sy for sy in local_seam])
                 seams.append([bands[-1][1]] * col_w)
@@ -1532,18 +1734,39 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
                         ts, bs = seams[li - 1], seams[li]
                         sy0 = max(0, min(y0, min(ts)))
                         sy1 = min(gray.height, max(y1, max(bs)))
-                        line_img = _crop_line_with_seams(line_src, cx0, cx1, sy0, sy1, ts, bs)
+                        line_img = _crop_line_with_seams(line_src, sx0, sx1, sy0, sy1, ts, bs)
                     else:
-                        line_img = line_src.crop((cx0, y0, cx1, y1))
+                        line_img = line_src.crop((sx0, y0, sx1, y1))
                     line_img.save(sub_dir / f"line_{li:02d}.png")
-                draw.rectangle([cx0 + 2, y0, cx1 - 2, y1], outline=(200, 30, 30), width=2)
-                draw.text((cx1 - 36, y0 + 2), f"{li}", fill=(200, 0, 0))
+                draw.rectangle([sx0 + 2, y0, sx1 - 2, y1], outline=(200, 30, 30), width=2)
+                draw.text((max(sx0 + 4, sx1 - 36), y0 + 2), f"{li}", fill=(200, 0, 0))
                 total_lines += 1
 
-            # v3.5 Catchword (שומר דף) preservation below the last main line
+            # v3.5/v4.4 Catchword (שומר דף) preservation below the last main line's unpadded ink
+            # bottom, searched inside the clean horizontal text block `(tx0, tx1)` across the
+            # primary channel AND Blue/base grayscale fallbacks (iron-gall brown ink can fade in ch_R!)
             if bands:
-                avg_h = sum(y1 - y0 for y0, y1 in bands) / len(bands)
-                cw = detect_catchword_box(col_gray, bands[-1][1], avg_h)
+                padded_avg_h = sum(y1 - y0 for y0, y1 in bands) / len(bands)
+                p_top_r = max(args.line_pad_ratio, 0.35)
+                p_bot_r = max(0.32, args.line_pad_ratio * 0.90)
+                est_core_h = max(12.0, padded_avg_h / (1.0 + p_top_r + p_bot_r))
+                est_pad_bot = int(round(est_core_h * p_bot_r))
+                last_core_bottom = max(bands[-1][0] + int(est_core_h * 0.5), bands[-1][1] - est_pad_bot)
+                cw = detect_catchword_box(col_gray, last_core_bottom, est_core_h, text_bounds=(tx0, tx1))
+                if cw is None and base_gray is not gray:
+                    cw = detect_catchword_box(
+                        base_gray.crop((cx0, 0, cx1, base_gray.height)),
+                        last_core_bottom,
+                        est_core_h,
+                        text_bounds=(tx0, tx1),
+                    )
+                if cw is None:
+                    cw = detect_catchword_box(
+                        blue_full.crop((cx0, 0, cx1, blue_full.height)),
+                        last_core_bottom,
+                        est_core_h,
+                        text_bounds=(tx0, tx1),
+                    )
                 if cw:
                     cwx0, cwy0, cwx1, cwy1 = cw
                     cw_crop = line_src.crop((cx0 + cwx0, cwy0, cx0 + cwx1, cwy1))
@@ -1559,7 +1782,7 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
                 for gi, start_i in enumerate(range(0, len(bands), group_size), start=1):
                     end_i = min(len(bands), start_i + group_size)
                     gname = f"group_{gi:02d}_L{start_i + 1:02d}-{end_i:02d}.png"
-                    _save_line_group(line_src, cx0, cx1, bands, start_i, end_i, grp_dir / gname)
+                    _save_line_group(line_src, sx0, sx1, bands, start_i, end_i, grp_dir / gname)
                     total_groups += 1
         overview.save(out_dir / "07_lines_overview.png")
         notes.append(f"columns={len(cols)}, lines={total_lines}, groups={total_groups}, catchwords={catchwords_found}")

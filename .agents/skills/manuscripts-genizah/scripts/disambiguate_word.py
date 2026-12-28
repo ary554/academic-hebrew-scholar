@@ -39,7 +39,7 @@ import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 REFS_DIR = Path(__file__).resolve().parent.parent / "references"
 DICT_PATH = REFS_DIR / "abbreviations.json"
@@ -394,8 +394,10 @@ def score_candidates_with_jabert(
                     logits = model(inp).logits[0, start_idx + offset]
                     log_probs = torch.log_softmax(logits, dim=-1)
                     log_prob_sum += float(log_probs[tok_id].item())
-                # Mean log-probability per subword token (length-normalized PLL)
-                scores[cand] = round(log_prob_sum / len(cand_ids), 4)
+                # Exact Salazar joint pseudo-log-likelihood (PLL) sum across candidate subwords.
+                # Unlike mean PLL, summing penalizes gibberish mutations that shatter into 4-5
+                # tiny subwords instead of 1-2 valid Judeo-Arabic morphemes.
+                scores[cand] = round(log_prob_sum, 4)
         return scores, None
     except Exception as exc:
         return (
@@ -404,8 +406,144 @@ def score_candidates_with_jabert(
         )
 
 
+def rank_candidates(
+    cands: List[Tuple[str, int]],
+    *,
+    vocab: Optional[Dict[str, int]] = None,
+    edition_vocab: Optional[Dict[str, int]] = None,
+    ja_entries: Optional[Dict[str, Any]] = None,
+    ja_proclitics: Optional[List[str]] = None,
+    ja_article: str = "אל",
+    abbr_table: Optional[Dict[str, Any]] = None,
+    sef_hits: Optional[Dict[str, str]] = None,
+    otz_hits: Optional[Dict[str, int]] = None,
+    otzaria_book: str = "",
+    jabert_scores: Optional[Dict[str, float]] = None,
+    use_ja: bool = False,
+    use_sefaria: bool = False,
+    htr_conf: Optional[float] = None,
+    doubt_margin_threshold: float = 1.0,
+) -> Dict[str, Any]:
+    """
+    Combines paleographic distance, optional HTR character confidence (`htr_conf` in 0..1),
+    manuscript/edition attestation, Judeo-Arabic/Hebrew lexicon lookup, and JABERT contextual PLL.
+    - Uses exact log-likelihood delta `(jb_pll - jb_max) * 3.0` (no min-max distortion) so a higher-PLL
+      unattested candidate NEVER sorts below a lower-PLL candidate when JABERT is active.
+    - Computes exact top-1 vs top-2 JABERT margin (`jabert_margin`) and flags `is_doubtful=True`
+      whenever `jabert_margin < doubt_margin_threshold` (default 1.0).
+    """
+    vocab = vocab or {}
+    edition_vocab = edition_vocab or {}
+    ja_entries = ja_entries or {}
+    ja_proclitics = ja_proclitics or []
+    abbr_table = abbr_table or {}
+    sef_hits = sef_hits or {}
+    otz_hits = otz_hits or {}
+    jabert_scores = jabert_scores or {}
+
+    jb_max = max(jabert_scores.values()) if jabert_scores else 0.0
+    sorted_plls = sorted(jabert_scores.values(), reverse=True)
+    jabert_margin: Optional[float] = round(sorted_plls[0] - sorted_plls[1], 3) if len(sorted_plls) >= 2 else None
+    is_doubtful = jabert_margin is not None and jabert_margin < doubt_margin_threshold
+
+    # Principled edit-distance prior:
+    # - When HTR character confidence is provided (0..1), weight staying on the HTR reading proportionally
+    #   only above 0.50 (uncertain glyphs <=0.50 defer to JABERT + lexicon).
+    # - When JABERT is active without explicit HTR confidence, use a tiny tie-breaker (0.05/edit) so
+    #   higher-PLL candidates are NEVER inverted below lower-PLL ones.
+    # - Without JABERT or HTR confidence, keep the classic 2.0/edit paleographic tie-breaker.
+    if htr_conf is not None:
+        clamped_conf = max(0.0, min(1.0, float(htr_conf)))
+        edit_weight = max(0.05, (clamped_conf - 0.50) * 6.0)
+    elif jabert_scores:
+        edit_weight = 0.05
+    else:
+        edit_weight = 2.0
+
+    rows: List[Dict[str, Any]] = []
+    for cand, dist in cands:
+        ms_freq = vocab.get(cand, 0)
+        ed_freq = edition_vocab.get(_apply_final_letter(cand), 0)
+        ja_info = lookup_judeo_arabic(cand, ja_entries, ja_proclitics, ja_article) if ja_entries else None
+        abbr_hit = abbr_table.get(cand)
+        if not abbr_hit and len(cand) > 2 and cand[0] in "והבכלמשד":
+            abbr_hit = abbr_table.get(cand[1:])
+        sef_info = sef_hits.get(cand)
+        otz_cnt = otz_hits.get(cand, 0)
+        jb_pll = jabert_scores.get(cand)
+
+        ja_bonus = (18.0 if use_ja else 9.0) if ja_info else 0.0
+        ed_bonus = min(ed_freq, 6) * 8.0
+        jb_delta = (jb_pll - jb_max) if jb_pll is not None else None
+        jb_component = (jb_delta * 3.0) if jb_delta is not None else 0.0
+        lex_score = (
+            ms_freq * 10.0
+            + ja_bonus
+            + ed_bonus
+            + (12.0 if abbr_hit else 0.0)
+            + (10.0 if sef_info else 0.0)
+            + otz_cnt * 4.0
+        )
+        combined_score = round(lex_score + jb_component - dist * edit_weight, 3)
+
+        if (
+            ms_freq > 0
+            or ed_freq > 0
+            or ja_info
+            or abbr_hit
+            or sef_info
+            or otz_cnt > 0
+            or jb_pll is not None
+            or (not use_sefaria and len(cands) <= 25)
+        ):
+            notes = []
+            if ms_freq > 0:
+                notes.append(f"מופיע {ms_freq}× בדפי כתה\"י")
+            if ed_freq > 0:
+                notes.append(f"עד מהדורה מדעית ({ed_freq}×)")
+            if ja_info:
+                notes.append(ja_info)
+            if abbr_hit:
+                notes.append("קיצור: " + " / ".join(abbr_hit.get("expansions", [])[:2]))
+            if sef_info:
+                notes.append(f"מילון ספריא: {sef_info}")
+            if otz_cnt > 0:
+                notes.append(f"אוצריא ({otzaria_book}): {otz_cnt}+ מופעים")
+            rows.append(
+                {
+                    "candidate": cand,
+                    "score": combined_score,
+                    "dist": dist,
+                    "jabert_pll": jb_pll,
+                    "jabert_delta": round(jb_delta, 3) if jb_delta is not None else None,
+                    "has_lexical_support": bool(ms_freq > 0 or ed_freq > 0 or ja_info or abbr_hit or sef_info or otz_cnt > 0),
+                    "note": " ; ".join(notes) or "מועמד פלאוגרפי",
+                }
+            )
+
+    rows.sort(
+        key=lambda r: (
+            -r["score"],
+            -(r["jabert_pll"] if r["jabert_pll"] is not None else -1e9),
+            r["dist"],
+            r["candidate"],
+        )
+    )
+    combined_margin: Optional[float] = (
+        round(rows[0]["score"] - rows[1]["score"], 3) if len(rows) >= 2 else None
+    )
+    return {
+        "ranked": rows,
+        "jabert_margin": jabert_margin,
+        "combined_margin": combined_margin,
+        "is_doubtful": is_doubtful,
+        "doubt_margin_threshold": doubt_margin_threshold,
+        "edit_weight": round(edit_weight, 3),
+    }
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Paleographic confusion disambiguator for hard Hebrew & Judeo-Arabic scripts (v3.5).")
+    ap = argparse.ArgumentParser(description="Paleographic confusion disambiguator for hard Hebrew & Judeo-Arabic scripts (v4.4).")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--pattern", help="Explicit paleographic pattern, e.g. 'ו[בכ]ת[דר]'.")
     g.add_argument("--word", help="Tentative word reading to expand via tradition confusion table.")
@@ -417,6 +555,12 @@ def main() -> None:
         help="Language mode: 'judeo-arabic' prioritizes Judeo-Arabic lexicon & proclitics; 'auto' enables it for Oriental/Karaite/Yemenite/Maghrebi traditions.",
     )
     ap.add_argument("--max-edits", type=int, default=1, help="Max letter confusions for --word (default 1).")
+    ap.add_argument(
+        "--htr-conf",
+        type=float,
+        default=None,
+        help="Optional HTR character/word confidence (0.0-1.0) to balance original HTR reading against JABERT + lexicon.",
+    )
     ap.add_argument("--context-file", action="append", default=[], help="Already-transcribed file(s) from the same manuscript.")
     ap.add_argument("--context-dir", action="append", default=[], help="Directory of already-transcribed pages.")
     ap.add_argument("--edition-file", action="append", default=[], help="Scientific edition file (Arabic or Hebrew script) used as comparative witness vocabulary.")
@@ -477,68 +621,61 @@ def main() -> None:
             target_word=args.word or "",
             model_id=args.jabert_model,
         )
-    jb_min = min(jabert_scores.values()) if jabert_scores else 0.0
-    jb_max = max(jabert_scores.values()) if jabert_scores else 0.0
-    jb_span = max(1e-5, jb_max - jb_min)
 
-    scored = []
-    for cand, dist in cands:
-        ms_freq = vocab.get(cand, 0)
-        ed_freq = edition_vocab.get(_apply_final_letter(cand), 0)
-        ja_info = lookup_judeo_arabic(cand, ja_entries, ja_proclitics, ja_article) if ja_entries else None
-        abbr_hit = abbr_table.get(cand)
-        if not abbr_hit and len(cand) > 2 and cand[0] in "והבכלמשד":
-            abbr_hit = abbr_table.get(cand[1:])
-        sef_info = sef_hits.get(cand)
-        otz_cnt = otz_hits.get(cand, 0)
-        jb_pll = jabert_scores.get(cand)
+    ranking = rank_candidates(
+        cands,
+        vocab=vocab,
+        edition_vocab=edition_vocab,
+        ja_entries=ja_entries,
+        ja_proclitics=ja_proclitics,
+        ja_article=ja_article,
+        abbr_table=abbr_table,
+        sef_hits=sef_hits,
+        otz_hits=otz_hits,
+        otzaria_book=args.otzaria_book,
+        jabert_scores=jabert_scores,
+        use_ja=use_ja,
+        use_sefaria=args.use_sefaria,
+        htr_conf=args.htr_conf,
+    )
+    scored = ranking["ranked"]
+    jb_margin = ranking["jabert_margin"]
+    is_doubtful = ranking["is_doubtful"]
 
-        ja_bonus = (22 if use_ja else 10) if ja_info else 0
-        ed_bonus = min(ed_freq, 6) * 8
-        jb_bonus = ((jb_pll - jb_min) / jb_span) * 28.0 if (jb_pll is not None and len(jabert_scores) > 1) else 0.0
-        score = ms_freq * 10 + ja_bonus + ed_bonus + jb_bonus + (15 if abbr_hit else 0) + (12 if sef_info else 0) + otz_cnt * 4 - dist * 2
-
-        if ms_freq > 0 or ed_freq > 0 or ja_info or abbr_hit or sef_info or otz_cnt > 0 or jb_pll is not None or (not args.use_sefaria and len(cands) <= 25):
-            notes = []
-            if jb_pll is not None:
-                notes.append(f"JABERT הקשר (PLL={jb_pll:.2f})")
-            if ms_freq > 0:
-                notes.append(f"מופיע {ms_freq}× בדפי כתה\"י")
-            if ed_freq > 0:
-                notes.append(f"עד מהדורה מדעית ({ed_freq}×)")
-            if ja_info:
-                notes.append(ja_info)
-            if abbr_hit:
-                notes.append("קיצור: " + " / ".join(abbr_hit.get("expansions", [])[:2]))
-            if sef_info:
-                notes.append(f"מילון ספריא: {sef_info}")
-            if otz_cnt > 0:
-                notes.append(f"אוצריא ({args.otzaria_book}): {otz_cnt}+ מופעים")
-            scored.append((score, -dist, cand, dist, " ; ".join(notes) or "מועמד פלאוגרפי"))
-
-    scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
     lang_label = "ערבית-יהודית" if use_ja else ("עברית/ארמית" if args.language == "hebrew" else "אוטומטי")
     out = [
         f"# הצעות פתיחת עמימות פלאוגרפית (`{args.pattern or args.word}`, מסורת: `{args.tradition}`, שפה: `{lang_label}`)",
         "",
         "> **חובת אימות ויזואלי:** מועמדים אלה הם השערות לבדיקה בלבד — יש לאמת כל אות מול תקריב `--word-quad` בתמונה.",
     ]
+    if args.htr_conf is not None:
+        out.append(f"> **ביטחון HTR משוקלל:** `{args.htr_conf:.2f}` (קנס חילוף: `{ranking['edit_weight']:.2f}` לאות).")
     if jabert_notice:
         out.append(f"> **הערת JABERT:** {jabert_notice}")
     elif jabert_scores:
-        out.append(f"> **דירוג הקשרי פעיל:** `MiDRASH-ERC/JABERT` (CC-BY-4.0) דירג `{len(jabert_scores)}` מועמדים לפי המשפט המלא.")
+        margin_str = f" | הפרש בין #1 ל-#2: `Δ = {jb_margin:.2f}`" if jb_margin is not None else ""
+        out.append(f"> **דירוג הקשרי פעיל:** `MiDRASH-ERC/JABERT` (CC-BY-4.0, joint PLL) דירג `{len(jabert_scores)}` מועמדים{margin_str}.")
+        if is_doubtful:
+            out.append(
+                f"> **⚠️ סטטוס: מפוקפק [?]** — הפרש JABERT בין המועמד הראשון לשני קטן מ-1.0 (`Δ = {jb_margin:.2f}`); יש להסתמך על תקריב האותיות (`--word-quad`) ועל המילון/מהדורה."
+            )
     out.extend(
         [
             "",
-            "| מועמד | מרחק חילוף | תיעוד / הקשר |",
-            "| :--- | :---: | :--- |",
+            "| מועמד | ציון משולב | JABERT PLL (Δ) | מרחק חילוף | תיעוד / הקשר |",
+            "| :--- | :---: | :---: | :---: | :--- |",
         ]
     )
-    for _, _, cand, dist, note in scored[: args.top]:
-        out.append(f"| `{cand}` | {dist} | {note} |")
+    for idx, row in enumerate(scored[: args.top]):
+        cand_label = f"`{row['candidate']}`" + (" [?]" if (idx == 0 and is_doubtful and not row["has_lexical_support"]) else "")
+        if row["jabert_pll"] is not None:
+            pll_str = f"{row['jabert_pll']:.2f} ({row['jabert_delta']:+.2f})"
+        else:
+            pll_str = "—"
+        out.append(f"| {cand_label} | {row['score']:.2f} | {pll_str} | {row['dist']} | {row['note']} |")
     if not scored:
         tip = "הוסף `--edition-file` למהדורה מדעית או `--max-edits 2`" if use_ja else "בדוק ב-`otzaria_search_text` או הוסף `--max-edits 2`"
-        out.append(f"| *(אין התאמה במילון/בהקשר המקומי)* | — | {tip} |")
+        out.append(f"| *(אין התאמה במילון/בהקשר המקומי)* | — | — | — | {tip} |")
     sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8"))
 
 
