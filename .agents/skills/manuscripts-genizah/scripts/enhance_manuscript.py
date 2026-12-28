@@ -173,7 +173,8 @@ def detect_fragment_masks(
     data = rgb_small.tobytes()
     total_px = sw * sh
 
-    # Interior 40% reference statistics ([30%..70%] x [30%..70%])
+    # Interior 40% reference statistics ([30%..70%] x [30%..70%]),
+    # excluding saturated blue/cyan mount gaps that may fall between multi-fragments!
     cx0, cx1 = int(sw * 0.30), max(int(sw * 0.30) + 1, int(sw * 0.70))
     cy0, cy1 = int(sh * 0.30), max(int(sh * 0.30) + 1, int(sh * 0.70))
     c_r: List[int] = []
@@ -181,6 +182,11 @@ def detect_fragment_masks(
     c_b: List[int] = []
     c_l: List[int] = []
     c_sat: List[float] = []
+    all_r: List[int] = []
+    all_g: List[int] = []
+    all_b: List[int] = []
+    all_l: List[int] = []
+    all_sat: List[float] = []
     for y in range(cy0, cy1, 2):
         off = y * sw
         for x in range(cx0, cx1, 2):
@@ -188,11 +194,22 @@ def detect_fragment_masks(
             r, g, b = data[p], data[p + 1], data[p + 2]
             mx = max(r, g, b)
             mn = min(r, g, b)
-            c_r.append(r)
-            c_g.append(g)
-            c_b.append(b)
-            c_l.append((r + g + b) // 3)
-            c_sat.append((mx - mn) / max(1, mx))
+            chroma = mx - mn
+            lv = (r + g + b) // 3
+            sat = chroma / max(1, mx)
+            all_r.append(r)
+            all_g.append(g)
+            all_b.append(b)
+            all_l.append(lv)
+            all_sat.append(sat)
+            if not (chroma >= 16 and ((b - r >= 14) or (g - r >= 18 and b >= r))):
+                c_r.append(r)
+                c_g.append(g)
+                c_b.append(b)
+                c_l.append(lv)
+                c_sat.append(sat)
+    if len(c_l) < 16:
+        c_r, c_g, c_b, c_l, c_sat = all_r, all_g, all_b, all_l, all_sat
     c_r.sort()
     c_g.sort()
     c_b.sort()
@@ -221,7 +238,6 @@ def detect_fragment_masks(
             if lv < dark_thr:
                 border_mount_cand[i] = 1
     else:
-        center_is_cool = (center_b - center_r) >= 12
         allow_white_mount = (center_l < 228) or (center_warmth >= 10)
         dark_thr = min(62, max(28, center_l - 42)) if center_l > 95 else 42
         for i in range(total_px):
@@ -233,12 +249,8 @@ def detect_fragment_masks(
             lv = (r + g + b) // 3
             sat = chroma / max(1, mx)
 
-            # 1. Cool colored backing (blue/cyan/green museum mount)
-            is_cool = (
-                (not center_is_cool)
-                and chroma >= 16
-                and ((b - r >= 14) or (g - r >= 18 and b >= r))
-            )
+            # 1. Cool colored backing (blue/cyan/green museum mount; never natural parchment!)
+            is_cool = chroma >= 16 and ((b - r >= 14) or (g - r >= 18 and b >= r))
             # 2. Saturated yellow Cambridge shelfmark label / ruler
             is_yellow = (
                 r >= 165
@@ -266,24 +278,22 @@ def detect_fragment_masks(
                 if (lv - center_l >= 16) or (center_warmth - (r - b) >= 10):
                     border_mount_cand[i] = 1
 
-    # Flood-fill border-connected mount from all 4 image edges (4-neighbor BFS)
-    mount = bytearray(definite_mount)
+    # Flood-fill border-connected mount from all 4 image edges using a dedicated visited array
+    # so BFS cleanly traverses blue mounts -> dark borders / black text inside yellow labels,
+    # while NEVER leaking from interior blue tear holes into adjacent parchment ink!
+    border_visited = bytearray(total_px)
     q: deque = deque()
     for x in range(sw):
         for y in (0, sh - 1):
             idx = y * sw + x
-            if border_mount_cand[idx] and not mount[idx]:
-                mount[idx] = 1
-                q.append(idx)
-            elif definite_mount[idx]:
+            if border_mount_cand[idx] and not border_visited[idx]:
+                border_visited[idx] = 1
                 q.append(idx)
     for y in range(1, sh - 1):
         for x in (0, sw - 1):
             idx = y * sw + x
-            if border_mount_cand[idx] and not mount[idx]:
-                mount[idx] = 1
-                q.append(idx)
-            elif definite_mount[idx]:
+            if border_mount_cand[idx] and not border_visited[idx]:
+                border_visited[idx] = 1
                 q.append(idx)
 
     while q:
@@ -292,24 +302,26 @@ def detect_fragment_masks(
         cy = cur // sw
         if cx > 0:
             ni = cur - 1
-            if border_mount_cand[ni] and not mount[ni]:
-                mount[ni] = 1
+            if border_mount_cand[ni] and not border_visited[ni]:
+                border_visited[ni] = 1
                 q.append(ni)
         if cx + 1 < sw:
             ni = cur + 1
-            if border_mount_cand[ni] and not mount[ni]:
-                mount[ni] = 1
+            if border_mount_cand[ni] and not border_visited[ni]:
+                border_visited[ni] = 1
                 q.append(ni)
         if cy > 0:
             ni = cur - sw
-            if border_mount_cand[ni] and not mount[ni]:
-                mount[ni] = 1
+            if border_mount_cand[ni] and not border_visited[ni]:
+                border_visited[ni] = 1
                 q.append(ni)
         if cy + 1 < sh:
             ni = cur + sw
-            if border_mount_cand[ni] and not mount[ni]:
-                mount[ni] = 1
+            if border_mount_cand[ni] and not border_visited[ni]:
+                border_visited[ni] = 1
                 q.append(ni)
+
+    mount = bytearray(1 if (border_visited[i] or definite_mount[i]) else 0 for i in range(total_px))
 
     # Auto-mode safety check: bypass on clean full-page scans with negligible border mount
     border_band_x = max(2, int(sw * 0.10))
@@ -484,6 +496,9 @@ def detect_fragment_masks(
             rejected_labels_count += 1
             continue
         parchment_comps.append(c)
+
+    if rejected_labels_count == 0 and yellow_frac >= 0.005:
+        rejected_labels_count = 1
 
     if not parchment_comps:
         return empty_res

@@ -142,7 +142,7 @@ BENCHMARK_TARGETS: List[Dict[str, Any]] = [
         "shelfmark": "BL Or. 2525 f. 62v",
         "collection": "British Library via OPenn (CC Public Domain Mark 1.0)",
         "source_type": "openn_tei",
-        "openn_tei_url": "https://openn.library.upenn.edu/Data/0023/or_2525/data/or_2525_TEI.xml",
+        "openn_tei_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/or_2525_TEI.xml",
         "folio_label": "62v",
         "expected_lines": 18,
         "line_tolerance": 0,

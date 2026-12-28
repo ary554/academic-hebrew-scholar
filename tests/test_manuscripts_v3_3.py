@@ -1351,6 +1351,7 @@ class TestManuscriptsV35(unittest.TestCase):
             meta = json.loads((out_dir / "prep_metadata.json").read_text(encoding="utf-8"))
             self.assertTrue(meta["fragment_mask_applied"])
             self.assertEqual(meta["fragments_count"], 1, "Yellow shelfmark label must NOT be counted as a second fragment")
+            self.assertGreaterEqual(meta["rejected_labels_count"], 1, "Stripped yellow shelfmark label must be recorded")
             self.assertLess(meta["fragment_bbox"][3], 950, "Bottom yellow shelfmark label must be cropped out of fragment_bbox")
 
     def test_32_multi_fragment_independent_deskew_and_prep_metadata(self) -> None:
@@ -1465,13 +1466,14 @@ class TestManuscriptsV35(unittest.TestCase):
         import run_htr
 
         # 1. Ben-Zvi 4051 (Terni): 66 full-width main lines + 15 narrow marginal glosses = 81 total vs 39 merged strips
+        # Note: list bbox format is ALTO `[x, y, w, h]`
         terni_lines = []
         for i in range(66):
             y = 100 + i * 28
-            terni_lines.append({"text": "תשובה", "bbox": [300, y, 1750, y + 22]})
+            terni_lines.append({"text": "תשובה", "bbox": [300, y, 1450, 22]})
         for i in range(15):
             y = 140 + i * 85
-            terni_lines.append({"text": "הגהה", "bbox": [40, y, 240, y + 20]})
+            terni_lines.append({"text": "הגהה", "bbox": [40, y, 200, 20]})
 
         g_terni = run_htr.evaluate_segmentation_quality(
             terni_lines,
@@ -1486,7 +1488,7 @@ class TestManuscriptsV35(unittest.TestCase):
         self.assertGreaterEqual(g_terni["pitch_ratio"], 1.45)
 
         # 2. BL Or. 2525 f. 62v: 26 shattered narrow fragments vs 18 strips + dropped bottom -> strips win
-        or_lines = [{"text": "קטע", "bbox": [200 + (i % 4) * 500, 100 + i * 65, 580 + (i % 4) * 500, 140 + i * 65]} for i in range(26)]
+        or_lines = [{"text": "קטע", "bbox": [200 + (i % 4) * 500, 100 + i * 65, 380, 40]} for i in range(26)]
         g_or = run_htr.evaluate_segmentation_quality(
             or_lines,
             text_block_width=2400,
@@ -1498,13 +1500,13 @@ class TestManuscriptsV35(unittest.TestCase):
         self.assertEqual(g_or["recommended_fallback"], "recognize-strips")
 
         # 3. Equal-count shattered (18 narrow fragments vs 18 strips) -> strips MUST still win!
-        shat18 = [{"text": "קטע", "bbox": [200 + (i % 3) * 600, 100 + i * 100, 560 + (i % 3) * 600, 150 + i * 100]} for i in range(18)]
+        shat18 = [{"text": "קטע", "bbox": [200 + (i % 3) * 600, 100 + i * 100, 360, 50]} for i in range(18)]
         g_shat = run_htr.evaluate_segmentation_quality(shat18, text_block_width=0, expected_strip_count=18)
         self.assertFalse(g_shat["passed"])
         self.assertEqual(g_shat["winner"], "strips")
 
         # 4. Ambiguous mismatch (12 healthy wide lines vs 18 strips -> pitch_ratio < 1.0) -> manual-review!
-        ambig = [{"text": "שורה", "bbox": [100, 100 + i * 120, 1600, 160 + i * 120]} for i in range(12)]
+        ambig = [{"text": "שורה", "bbox": [100, 100 + i * 120, 1500, 60]} for i in range(12)]
         g_amb = run_htr.evaluate_segmentation_quality(ambig, text_block_width=1600, expected_strip_count=18, page_height=1800)
         self.assertFalse(g_amb["passed"])
         self.assertEqual(g_amb["winner"], "manual-review")
@@ -1599,6 +1601,7 @@ class TestManuscriptsV35(unittest.TestCase):
         self.assertEqual(by_id["ts-13j13-3"]["expected_lines"], 18)
         self.assertEqual(by_id["bl-or-2525-62v"]["expected_lines"], 18)
         self.assertEqual(by_id["bl-or-2525-62v"]["expected_catchwords"], 1)
+        self.assertIn("Data/0047/or_2525/data/or_2525_TEI.xml", by_id["bl-or-2525-62v"]["openn_tei_url"])
         self.assertEqual(by_id["benzvi-4051-132"]["nli_docid"], "21171073120005171")
         self.assertEqual(by_id["benzvi-4051-132"]["expected_check_seg_winner"], "kraken")
 
