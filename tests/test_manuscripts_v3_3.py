@@ -927,7 +927,6 @@ class TestManuscriptsV35(unittest.TestCase):
         except ImportError:
             return
 
-        import enhance_manuscript as em
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             img_path = root / "or2525_62v_synth.png"
@@ -944,47 +943,49 @@ class TestManuscriptsV35(unittest.TestCase):
                 dr.rectangle((16, y, 52, y + 18), fill=(72, 58, 42))
             # Right book clip (96..100% width) that MUST be cropped out horizontally
             dr.rectangle((1158, 620, 1198, 700), fill=(55, 55, 55))
-            # 18 main Hebrew/Judeo-Arabic text lines inside [140..1020]
+            # 18 main Hebrew/Judeo-Arabic text lines inside [150..1010]
             for i in range(18):
                 y0 = 120 + i * 72
                 for x in range(150, 1010, 26):
                     dr.rectangle((x, y0, x + 16, y0 + 36), fill=(78, 60, 40))
-            # Thin inter-line ascender/descender sliver between Line 2 and Line 3
-            for x in range(260, 900, 70):
-                dr.rectangle((x, 120 + 72 + 44, x + 8, 120 + 72 + 60), fill=(95, 76, 54))
-            # Faint brown iron-gall catchword ("עלי") at bottom-left below Line 18 (y ~ 1430..1468)
+            # Thin inter-line ascender/descender sliver between Line 2 and Line 3 (absorbed by merge_thin_bands!)
+            for x in range(220, 940, 28):
+                dr.rectangle((x, 120 + 72 + 46, x + 10, 120 + 72 + 60), fill=(92, 74, 52))
+            # Faint brown iron-gall catchword ("עלי") at bottom-left below Line 18 (y ~ 1435..1468)
             for x in (175, 215, 255):
                 dr.rectangle((x, 1435, x + 24, 1468), fill=(115, 86, 56))
             im.save(img_path)
 
-            res = em.process_single_image(
-                img_path,
-                out_dir,
-                deskew=False,
-                crop_pct=None,
-                clahe=False,
-                sauvola=False,
-                sauvola_k=0.22,
-                bleed_through=False,
-                lines=True,
-                seam_lines=False,
-                word_quad=None,
-                channels=False,
-                margins=False,
-                pca=False,
-                crop_boxes_path=None,
-                alto_polygons_path=None,
-                trim_borders=True,
-                line_pad_ratio=0.38,
-                ink_mode="bled",
-                bg_normalize="auto",
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(img_path),
+                    "--out-dir",
+                    str(out_dir),
+                    "--lines",
+                    "--ink-mode",
+                    "bled",
+                    "--bg-normalize",
+                    "auto",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
             )
-            self.assertEqual(res["lines"], 18, f"Expected exactly 18 main lines on synthetic Or. 2525 f. 62v, got {res['lines']}")
-            self.assertEqual(res["catchwords"], 1, "Faint brown bottom-left catchword ('עלי') must be detected")
+            line_files = sorted((out_dir / "lines").glob("line_*.png"))
+            self.assertEqual(
+                len(line_files),
+                18,
+                f"Expected exactly 18 main lines on synthetic Or. 2525 f. 62v, got {len(line_files)} ({proc.stdout})",
+            )
+            self.assertIn("catchwords=1", proc.stdout, f"Faint brown bottom-left catchword ('עלי') must be detected ({proc.stdout})")
             self.assertTrue((out_dir / "catchword.png").exists(), "catchword.png must be written")
 
             # Verify horizontal strip cropping removed left facing-page text & right clip
-            strip1 = Image.open(out_dir / "lines" / "line_01.png")
+            strip1 = Image.open(line_files[0])
             self.assertLess(
                 strip1.width,
                 int(W * 0.88),
