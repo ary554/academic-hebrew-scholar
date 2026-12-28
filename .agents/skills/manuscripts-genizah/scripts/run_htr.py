@@ -761,34 +761,36 @@ def evaluate_segmentation_quality(
     page_height: int = 0,
 ) -> Dict[str, Any]:
     """
-    Segmentation Quality Gate (v4.4): catches Kraken `blla`/`sofer_mahir` fragmentation on
-    feathered/bled ink (e.g. BL Or. 2525 f. 62v where blla split 18 lines into 26 narrow fragments
-    and dropped the bottom 5 lines).
-    - Reads geometry from `bbox`, Kraken `boundary` polygons, OR `baseline` polylines.
-    - When `text_block_width <= 0`, automatically infers the text-block width from the horizontal
-      envelope (`max(x1) - min(x0)`) of detected lines so `median_width_ratio` is never `null`
-      on raw Kraken JSON — catching shattered 18-fragment outputs even when line count matches!
-    Returns `{passed, reasons, recommended_fallback, ...}`.
+    Two-Sided Segmentation Quality Judge (v4.5):
+    Decides `winner` in {"kraken", "strips", "manual-review"} instead of blindly assuming
+    horizontal strips are always ground truth!
+    - Partitions short marginal gloss lines (`width < 0.50 * effective_tb_w`) ONLY when a
+      coherent main text body exists (`>= max(4, 55% of lines)`), so Ben-Zvi 4051 (Terni:
+      66 main lines + 15 marginalia vs 39 merged strips) is judged fairly while shattered
+      outputs (Or. 2525 26 fragments or 18 shattered fragments) ALWAYS fail.
+    - Compares `implied_strip_height = text_span_y / expected_strip_count` against Kraken's
+      `kraken_median_pitch`: when Kraken main-body lines are wide, well-covered, and
+      `implied_strip_height / kraken_median_pitch >= 1.45` (strips merged ~2 lines each),
+      Kraken wins (`passed=True, winner="kraken"`).
+    - When Kraken shatters lines (`median_width_ratio < min_width_ratio`), drops the bottom
+      `> 28%`, or detects 0 lines -> `passed=False, winner="strips"`.
+    - When counts diverge ambiguously without clear shattering or strip-merging ->
+      `passed=False, winner="manual-review"`.
     """
     reasons: List[str] = []
+    judge_notes: List[str] = []
     detected = len(lines)
     if detected == 0:
         reasons.append("Kraken detected 0 lines.")
 
-    widths: List[float] = []
-    x0s: List[float] = []
-    x1s: List[float] = []
-    max_y = 0.0
-    min_y = float("inf")
+    all_boxes: List[Tuple[float, float, float, float]] = []
     for ln in lines:
         bb = _extract_line_xyxy(ln)
-        if bb:
-            x0s.append(bb[0])
-            x1s.append(bb[2])
-            widths.append(bb[2] - bb[0])
-            min_y = min(min_y, bb[1])
-            max_y = max(max_y, bb[3])
+        if bb and (bb[2] - bb[0]) > 0.0:
+            all_boxes.append(bb)
 
+    x0s = [b[0] for b in all_boxes]
+    x1s = [b[2] for b in all_boxes]
     effective_tb_w = float(text_block_width) if text_block_width > 0 else 0.0
     width_source = "explicit" if text_block_width > 0 else "none"
     if effective_tb_w <= 0.0 and x0s and x1s:
@@ -800,8 +802,28 @@ def evaluate_segmentation_quality(
             effective_tb_w = hi - lo
             width_source = "inferred_from_lines"
 
+    # Separate marginal lines (< 50% width) ONLY when a coherent main text body exists
+    main_boxes = all_boxes
+    marginal_boxes: List[Tuple[float, float, float, float]] = []
+    if all_boxes and effective_tb_w > 0.0:
+        cand_main = [b for b in all_boxes if (b[2] - b[0]) >= 0.50 * effective_tb_w]
+        cand_marg = [b for b in all_boxes if (b[2] - b[0]) < 0.50 * effective_tb_w]
+        if len(cand_main) >= max(4, int(len(all_boxes) * 0.55)):
+            main_boxes = cand_main
+            marginal_boxes = cand_marg
+            if marginal_boxes:
+                judge_notes.append(
+                    f"Separated {len(marginal_boxes)} narrow marginal/gloss lines (< 50% width) from "
+                    f"{len(main_boxes)} main-body lines."
+                )
+
+    widths = [b[2] - b[0] for b in main_boxes]
+    max_y = max((b[3] for b in main_boxes), default=0.0)
+    min_y = min((b[1] for b in main_boxes), default=0.0)
+
     median_width_ratio: Optional[float] = None
     narrow_fraction: Optional[float] = None
+    bad_width = False
     if widths and effective_tb_w > 0.0:
         widths_sorted = sorted(widths)
         med_w = widths_sorted[len(widths_sorted) // 2]
@@ -809,41 +831,162 @@ def evaluate_segmentation_quality(
         narrow_cnt = sum(1 for w in widths if (w / effective_tb_w) < min_width_ratio)
         narrow_fraction = round(narrow_cnt / len(widths), 4)
         if median_width_ratio < min_width_ratio:
+            bad_width = True
             reasons.append(
                 f"Median line width ratio {median_width_ratio:.2f} < {min_width_ratio:.2f} "
                 f"(lines are shattered into narrow fragments; {narrow_cnt}/{len(widths)} lines below threshold)."
             )
 
-    if expected_strip_count > 0:
-        diff = abs(detected - expected_strip_count)
-        rel_diff = diff / max(1, expected_strip_count)
-        if diff >= 3 and rel_diff > 0.22:
-            reasons.append(
-                f"Line count mismatch: Kraken found {detected} segments vs {expected_strip_count} "
-                f"enhance_manuscript.py strips (delta={diff}, {rel_diff:.0%})."
-            )
-
+    bad_bottom = False
     if page_height > 0 and max_y > 0 and expected_strip_count >= 8:
         bottom_gap_ratio = (page_height - max_y) / page_height
         if bottom_gap_ratio > 0.28:
+            bad_bottom = True
             reasons.append(
                 f"Bottom {bottom_gap_ratio:.0%} of page has 0 Kraken baselines (likely dropped lower lines + catchword)."
             )
 
-    passed = len(reasons) == 0
+    # Vertical pitch vs implied strip height
+    kraken_median_pitch: Optional[float] = None
+    implied_strip_height: Optional[float] = None
+    pitch_ratio: Optional[float] = None
+    if len(main_boxes) >= 4:
+        ys_mid = sorted((b[1] + b[3]) * 0.5 for b in main_boxes)
+        gaps = [ys_mid[i + 1] - ys_mid[i] for i in range(len(ys_mid) - 1) if (ys_mid[i + 1] - ys_mid[i]) > 3.0]
+        if len(gaps) >= 3:
+            gaps.sort()
+            kraken_median_pitch = round(gaps[len(gaps) // 2], 2)
+        text_span_y = max(1.0, max_y - min_y)
+        if expected_strip_count > 0:
+            implied_strip_height = round(text_span_y / float(expected_strip_count), 2)
+            if kraken_median_pitch and kraken_median_pitch > 0:
+                pitch_ratio = round(implied_strip_height / kraken_median_pitch, 3)
+
+    main_count = len(main_boxes) if main_boxes else detected
+    kraken_structurally_healthy = (
+        detected > 0
+        and not bad_width
+        and not bad_bottom
+        and (narrow_fraction is None or narrow_fraction <= 0.35)
+    )
+
+    winner = "kraken"
+    if detected == 0 or bad_width or bad_bottom:
+        winner = "strips"
+        if expected_strip_count > 0:
+            diff = abs(detected - expected_strip_count)
+            rel_diff = diff / max(1, expected_strip_count)
+            if diff >= 3 and rel_diff > 0.22:
+                reasons.append(
+                    f"Line count mismatch: Kraken found {detected} segments vs {expected_strip_count} "
+                    f"enhance_manuscript.py strips (delta={diff}, {rel_diff:.0%})."
+                )
+    elif expected_strip_count > 0:
+        diff = abs(main_count - expected_strip_count)
+        rel_diff = diff / max(1, expected_strip_count)
+        if diff >= 3 and rel_diff > 0.22:
+            # Dense cursive / merged strips check: Kraken main body is structurally clean and
+            # horizontal strips imply >= 1.45x Kraken's median line spacing (merged multi-line strips!)
+            if (
+                kraken_structurally_healthy
+                and main_count > expected_strip_count * 1.22
+                and pitch_ratio is not None
+                and pitch_ratio >= 1.45
+            ):
+                winner = "kraken"
+                judge_notes.append(
+                    f"Kraken won over horizontal strips: {main_count} full-width main lines "
+                    f"(+{len(marginal_boxes)} marginal) vs {expected_strip_count} strips, with "
+                    f"implied_strip_height/kraken_pitch={pitch_ratio:.2f}x (>= 1.45x -> strips merged crowded lines)."
+                )
+            else:
+                winner = "manual-review"
+                reasons.append(
+                    f"Ambiguous line count mismatch: Kraken found {main_count} main lines "
+                    f"(+{len(marginal_boxes)} marginal, {detected} total) vs {expected_strip_count} "
+                    f"enhance_manuscript.py strips (delta={diff}, {rel_diff:.0%}). Inspect seg_comparison.png."
+                )
+
+    passed = winner == "kraken"
+    recommended_fallback = (
+        "ok"
+        if winner == "kraken"
+        else ("recognize-strips" if winner == "strips" else "manual-review")
+    )
     return {
         "passed": passed,
+        "winner": winner,
         "detected_lines": detected,
-        "lines_with_geometry": len(widths),
+        "main_lines_count": main_count,
+        "marginal_lines_count": len(marginal_boxes),
+        "lines_with_geometry": len(all_boxes),
         "expected_strip_count": expected_strip_count,
         "effective_text_block_width": round(effective_tb_w, 1) if effective_tb_w > 0 else None,
         "width_source": width_source,
         "median_width_ratio": median_width_ratio,
         "narrow_fraction": narrow_fraction,
         "min_width_ratio": min_width_ratio,
+        "kraken_median_pitch": kraken_median_pitch,
+        "implied_strip_height": implied_strip_height,
+        "pitch_ratio": pitch_ratio,
         "reasons": reasons,
-        "recommended_fallback": "ok" if passed else "recognize-strips",
+        "judge_notes": judge_notes,
+        "recommended_fallback": recommended_fallback,
     }
+
+
+def render_segmentation_comparison(
+    image_path: Path,
+    lines: List[Dict[str, Any]],
+    gate: Dict[str, Any],
+    out_path: Path,
+) -> bool:
+    """
+    Renders a side-by-side diagnostic PNG (`seg_comparison.png`) comparing Kraken detected
+    lines (left: blue=main, orange=marginal) against implied strip rows (right) for manual-review.
+    Returns True if rendered, False if Pillow is unavailable.
+    """
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return False
+
+    with Image.open(image_path) as src:
+        rgb = src.convert("RGB")
+        scale = min(1.0, 1200.0 / max(rgb.width, rgb.height))
+        w = max(16, int(round(rgb.width * scale)))
+        h = max(16, int(round(rgb.height * scale)))
+        panel = rgb.resize((w, h), Image.Resampling.BILINEAR)
+
+    left = panel.copy()
+    right = panel.copy()
+    dl = ImageDraw.Draw(left)
+    dr = ImageDraw.Draw(right)
+    tb_w = float(gate.get("effective_text_block_width") or 0.0)
+    for ln in lines:
+        bb = _extract_line_xyxy(ln)
+        if not bb:
+            continue
+        is_marg = tb_w > 0.0 and (bb[2] - bb[0]) < 0.50 * tb_w and gate.get("marginal_lines_count", 0) > 0
+        col = (230, 130, 20) if is_marg else (30, 90, 220)
+        dl.rectangle([bb[0] * scale, bb[1] * scale, bb[2] * scale, bb[3] * scale], outline=col, width=2)
+
+    exp = int(gate.get("expected_strip_count") or 0)
+    if exp > 0:
+        step = h / float(exp)
+        for i in range(1, exp):
+            y = int(round(i * step))
+            dr.line([(0, y), (w, y)], fill=(200, 30, 30), width=2)
+
+    canvas = Image.new("RGB", (w * 2 + 12, h + 32), (245, 245, 245))
+    canvas.paste(left, (0, 32))
+    canvas.paste(right, (w + 12, 32))
+    dc = ImageDraw.Draw(canvas)
+    dc.text((8, 8), f"Kraken ({gate.get('main_lines_count', 0)} main + {gate.get('marginal_lines_count', 0)} marg) | winner={gate.get('winner')}", fill=(20, 20, 20))
+    dc.text((w + 20, 8), f"Strips expected={exp} | pitch_ratio={gate.get('pitch_ratio')}", fill=(20, 20, 20))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path)
+    return True
 
 
 def recognize_presegmented_strips(
@@ -1292,13 +1435,15 @@ def main() -> None:
 
     p_cg = sub.add_parser(
         "check-seg",
-        help="Segmentation quality gate: checks Kraken line widths (>= 70%% text block) & line count vs enhance_manuscript strips.",
+        help="Two-sided segmentation judge: decides kraken vs strips vs manual-review using main-body line width (>= 70%%), marginalia filtering & pitch ratio.",
     )
     p_cg.add_argument("--htr", required=True, help="Path to Kraken HTR JSON or ALTO XML.")
     p_cg.add_argument("--text-block-width", type=int, default=0, help="Text block width in pixels (for width-ratio check).")
     p_cg.add_argument("--expected-strips", type=int, default=0, help="Expected strip count from enhance_manuscript.py/lines/.")
     p_cg.add_argument("--min-width-ratio", type=float, default=0.70, help="Minimum median line-width ratio (default 0.70).")
     p_cg.add_argument("--page-height", type=int, default=0, help="Optional page height in pixels to detect dropped bottom lines.")
+    p_cg.add_argument("--image", default="", help="Optional manuscript image path to render side-by-side comparison PNG.")
+    p_cg.add_argument("--out-comparison", default="", help="Optional output PNG path (e.g. seg_comparison.png) for manual-review inspection.")
 
     p_rs = sub.add_parser(
         "recognize-strips",
@@ -1406,10 +1551,20 @@ def main() -> None:
             min_width_ratio=args.min_width_ratio,
             page_height=page_h,
         )
+        if args.image and args.out_comparison:
+            img_p = Path(args.image)
+            if img_p.exists():
+                rendered = render_segmentation_comparison(img_p, lines_data, gate, Path(args.out_comparison))
+                gate["comparison_image"] = args.out_comparison if rendered else None
         print(json.dumps(gate, ensure_ascii=False, indent=2))
-        if not gate["passed"]:
+        if gate["winner"] == "strips":
             print(
                 "WARNING [SEG-GATE-FAILED]: Kraken segmentation failed quality gate — switch to `run_htr.py recognize-strips`!",
+                file=sys.stderr,
+            )
+        elif gate["winner"] == "manual-review":
+            print(
+                "WARNING [SEG-GATE-REVIEW]: Ambiguous mismatch between Kraken and horizontal strips — inspect comparison image!",
                 file=sys.stderr,
             )
         return

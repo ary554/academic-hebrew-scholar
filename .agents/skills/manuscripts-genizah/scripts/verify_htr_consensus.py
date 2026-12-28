@@ -413,6 +413,104 @@ def levenshtein_distance(seq_a: Any, seq_b: Any) -> int:
     return prev[lb]
 
 
+HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
+FGP_BRACKET_RE = re.compile(r"\[[^\]]*\]")
+FGP_BRACE_RE = re.compile(r"\{[^}]*\}")
+FGP_FILLER_RE = re.compile(r"(?:\.{2,}|…+|·+|//|[&#|])")
+
+
+def normalize_fgp_text(text: str, keep_nikud: bool = False) -> Tuple[str, Dict[str, Any]]:
+    """
+    Partial-word-safe FGP / PGP diplomatic transcription normalizer (v4.5):
+    - Strips editorial reconstructions `[...]`, erasures `{...}`, lacuna filler dots
+      (`...`, `..`, `…`), and Genizah editorial markers (`&`, `#`, `//`, `|`).
+    - Detects partial-word bracket completions (e.g. `[וי]אמר`, `אמ[ר]`, `ו[אל]כתאב`) where
+      a bracketed reconstruction touches surviving Hebrew letters inside the same token,
+      recording their post-normalization word indices so `evaluate-cer` can report both
+      exact WER and `wer_excluding_partial_brackets`.
+    Returns `(cleaned_text, info_dict)`.
+    """
+    raw = text if keep_nikud else NIKUD_RE.sub("", text)
+    raw_tokens = raw.strip().split()
+    cleaned_tokens: List[str] = []
+    partial_word_indices: List[int] = []
+    partial_raw_tokens: List[str] = []
+
+    for tok in raw_tokens:
+        has_bracket = "[" in tok and "]" in tok
+        tok_no_br = FGP_BRACKET_RE.sub("", tok)
+        tok_no_br = FGP_BRACE_RE.sub("", tok_no_br)
+        tok_clean = FGP_FILLER_RE.sub("", tok_no_br)
+        # Strip stray unmatched editorial brackets/braces or lone lacuna dots
+        tok_clean = re.sub(r"[\[\]{}]", "", tok_clean).strip(".,;:")
+
+        is_partial = (
+            has_bracket
+            and bool(HEB_CHAR_RE.search(tok_clean))
+            and bool(FGP_BRACKET_RE.search(tok))
+        )
+        if tok_clean:
+            if is_partial:
+                partial_word_indices.append(len(cleaned_tokens))
+                partial_raw_tokens.append(tok)
+            cleaned_tokens.append(tok_clean)
+
+    cleaned = " ".join(cleaned_tokens)
+    return cleaned, {
+        "partial_word_bracket_tokens": len(partial_word_indices),
+        "partial_word_indices": partial_word_indices,
+        "partial_raw_tokens": partial_raw_tokens,
+    }
+
+
+def _word_edits_excluding_indices(
+    ref_words: List[str],
+    hyp_words: List[str],
+    excluded_ref_indices: set,
+) -> Tuple[int, int]:
+    """
+    Computes Levenshtein word edit count & reference word count excluding aligned reference
+    positions in `excluded_ref_indices` (e.g. partial-word FGP bracket completions like `[וי]אמר`).
+    """
+    if not excluded_ref_indices:
+        return levenshtein_distance(ref_words, hyp_words), len(ref_words)
+    la, lb = len(ref_words), len(hyp_words)
+    dp = [[0] * (lb + 1) for _ in range(la + 1)]
+    for i in range(la + 1):
+        dp[i][0] = i
+    for j in range(lb + 1):
+        dp[0][j] = j
+    for i in range(1, la + 1):
+        for j in range(1, lb + 1):
+            cost = 0 if ref_words[i - 1] == hyp_words[j - 1] else 1
+            dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost)
+
+    # Backtrace optimal alignment
+    edits = 0
+    kept_ref = 0
+    i, j = la, lb
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            cost = 0 if ref_words[i - 1] == hyp_words[j - 1] else 1
+            if dp[i][j] == dp[i - 1][j - 1] + cost:
+                if (i - 1) not in excluded_ref_indices:
+                    kept_ref += 1
+                    edits += cost
+                i -= 1
+                j -= 1
+                continue
+        if i > 0 and dp[i][j] == dp[i - 1][j] + 1:
+            if (i - 1) not in excluded_ref_indices:
+                kept_ref += 1
+                edits += 1
+            i -= 1
+        else:
+            # Insertion in hyp
+            edits += 1
+            j -= 1
+    return edits, kept_ref
+
+
 def _normalize_eval_text(text: str, keep_nikud: bool = False) -> str:
     s = text if keep_nikud else NIKUD_RE.sub("", text)
     s = re.sub(r"\s+", " ", s).strip()
@@ -446,31 +544,49 @@ def evaluate_cer_against_gt(
     gt_lines: List[Tuple[str, str]],
     htr_lines: List[Dict[str, Any]],
     keep_nikud: bool = False,
+    normalize_fgp: bool = False,
 ) -> Dict[str, Any]:
     """
     Computes micro-averaged Character Error Rate (CER) and Word Error Rate (WER)
     on a fixed held-out set of verified reference lines vs HTR predictions.
+    When `normalize_fgp=True`, strips FGP/PGP editorial markup (`[...]`, `{...}`, `...`,
+    `&`, `#`) and also reports `partial_word_bracket_tokens` and `wer_excluding_partial_brackets`.
     """
     total_char_edits = 0
     total_ref_chars = 0
     total_word_edits = 0
     total_ref_words = 0
+    total_word_edits_excl_partial = 0
+    total_ref_words_excl_partial = 0
+    total_partial_tokens = 0
     per_line: List[Dict[str, Any]] = []
 
     for idx, (label, ref_raw) in enumerate(gt_lines):
-        ref = _normalize_eval_text(ref_raw, keep_nikud=keep_nikud)
         hyp_raw = htr_lines[idx]["text"] if idx < len(htr_lines) else ""
-        hyp = _normalize_eval_text(hyp_raw, keep_nikud=keep_nikud)
+        partial_indices: set = set()
+        partial_cnt = 0
+        if normalize_fgp:
+            ref, fgp_info = normalize_fgp_text(ref_raw, keep_nikud=keep_nikud)
+            hyp, _ = normalize_fgp_text(hyp_raw, keep_nikud=keep_nikud)
+            partial_indices = set(fgp_info["partial_word_indices"])
+            partial_cnt = int(fgp_info["partial_word_bracket_tokens"])
+            total_partial_tokens += partial_cnt
+        else:
+            ref = _normalize_eval_text(ref_raw, keep_nikud=keep_nikud)
+            hyp = _normalize_eval_text(hyp_raw, keep_nikud=keep_nikud)
 
         c_dist = levenshtein_distance(ref, hyp)
         ref_words = ref.split()
         hyp_words = hyp.split()
         w_dist = levenshtein_distance(ref_words, hyp_words)
+        w_dist_excl, w_ref_excl = _word_edits_excluding_indices(ref_words, hyp_words, partial_indices)
 
         total_char_edits += c_dist
         total_ref_chars += len(ref)
         total_word_edits += w_dist
         total_ref_words += len(ref_words)
+        total_word_edits_excl_partial += w_dist_excl
+        total_ref_words_excl_partial += w_ref_excl
 
         line_cer = c_dist / max(1, len(ref))
         line_wer = w_dist / max(1, len(ref_words))
@@ -483,21 +599,27 @@ def evaluate_cer_against_gt(
                 "ref_chars": len(ref),
                 "cer": round(line_cer, 4),
                 "wer": round(line_wer, 4),
+                "partial_word_bracket_tokens": partial_cnt,
             }
         )
 
     cer = total_char_edits / max(1, total_ref_chars)
     wer = total_word_edits / max(1, total_ref_words)
+    wer_excl = total_word_edits_excl_partial / max(1, total_ref_words_excl_partial)
     return {
         "evaluated_lines": len(gt_lines),
         "htr_lines_available": len(htr_lines),
         "line_count_mismatch": len(htr_lines) - len(gt_lines),
+        "normalize_fgp": normalize_fgp,
         "total_ref_chars": total_ref_chars,
         "total_char_edits": total_char_edits,
         "cer": round(cer, 4),
         "cer_pct": round(cer * 100.0, 2),
         "wer": round(wer, 4),
         "wer_pct": round(wer * 100.0, 2),
+        "partial_word_bracket_tokens": total_partial_tokens,
+        "wer_excluding_partial_brackets": round(wer_excl, 4),
+        "wer_excluding_partial_brackets_pct": round(wer_excl * 100.0, 2),
         "lines": per_line,
     }
 
@@ -511,6 +633,12 @@ def render_cer_markdown(
         "",
         f"- **מספר שורות במבחן:** `{after_report['evaluated_lines']}` (שורות HTR זמינות: `{after_report['htr_lines_available']}`)",
     ]
+    if after_report.get("normalize_fgp"):
+        md.append(
+            f"- **נרמול דיפלומטי FGP/PGP (`--normalize-fgp`):** פעיל | "
+            f"מילים עם השלמת סוגריים חלקית: `{after_report.get('partial_word_bracket_tokens', 0)}` | "
+            f"WER ללא השלמות חלקיות: `{after_report.get('wer_excluding_partial_brackets_pct', 0.0):.2f}%`"
+        )
     if before_report is not None:
         delta_cer = after_report["cer_pct"] - before_report["cer_pct"]
         rel_imp = (
@@ -599,6 +727,7 @@ def main() -> None:
     p_cer.add_argument("--htr", required=True, help="HTR output to evaluate (*_htr_lines.json, ALTO-XML, or numbered .md/.txt).")
     p_cer.add_argument("--before-htr", default="", help="Optional baseline/pre-finetune HTR file to report exact CER delta.")
     p_cer.add_argument("--keep-nikud", action="store_true", help="Include Hebrew diacritics/nikud in CER computation (default strips nikud).")
+    p_cer.add_argument("--normalize-fgp", action="store_true", help="Strip FGP/PGP diplomatic editorial markup ([...], {...}, ..., &, #) and report partial-word-safe WER.")
     p_cer.add_argument("--format", choices=["md", "json"], default="md")
     p_cer.add_argument("--output", default="", help="Optional output file path.")
 
@@ -624,11 +753,15 @@ def main() -> None:
     if args.cmd == "evaluate-cer":
         gt_lines = load_heldout_gt(Path(args.gt))
         after_htr = load_htr_lines(Path(args.htr))
-        after_rep = evaluate_cer_against_gt(gt_lines, after_htr, keep_nikud=args.keep_nikud)
+        after_rep = evaluate_cer_against_gt(
+            gt_lines, after_htr, keep_nikud=args.keep_nikud, normalize_fgp=args.normalize_fgp
+        )
         before_rep = None
         if args.before_htr:
             before_htr = load_htr_lines(Path(args.before_htr))
-            before_rep = evaluate_cer_against_gt(gt_lines, before_htr, keep_nikud=args.keep_nikud)
+            before_rep = evaluate_cer_against_gt(
+                gt_lines, before_htr, keep_nikud=args.keep_nikud, normalize_fgp=args.normalize_fgp
+            )
 
         if args.format == "json":
             payload: Dict[str, Any] = dict(after_rep)

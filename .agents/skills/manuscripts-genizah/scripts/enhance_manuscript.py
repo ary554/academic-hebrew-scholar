@@ -26,11 +26,13 @@ Retains all v3.3/v3.4 features: `--pca`, `--crop-boxes`, `--channels`, `--margin
 """
 
 import argparse
+from collections import deque
 import json
 import math
 import os
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -69,30 +71,762 @@ def _col_darkness_profile(gray: Image.Image) -> List[float]:
     return [v / h for v in prof]
 
 
-def auto_deskew(img: Image.Image, max_angle: float = 5.0, step: float = 0.5) -> Tuple[Image.Image, float]:
-    """Estimate small rotation skew by maximizing horizontal row-projection variance."""
+def _is_effectively_grayscale(rgb_small: Image.Image) -> bool:
+    """Detect monochrome/B&W microfilm scans even when saved as 3-channel RGB."""
+    data = rgb_small.tobytes()
+    n = len(data) // 3
+    if n == 0:
+        return True
+    step = max(1, n // 4000)
+    chromas: List[int] = []
+    for idx in range(0, n, step):
+        off = idx * 3
+        r, g, b = data[off], data[off + 1], data[off + 2]
+        chromas.append(max(r, g, b) - min(r, g, b))
+    chromas.sort()
+    p95 = chromas[min(len(chromas) - 1, int(0.95 * len(chromas)))]
+    mean_c = sum(chromas) / len(chromas)
+    return p95 <= 12 and mean_c <= 5.0
+
+
+def _fill_color_from_mask(rgb_small: Image.Image, mask_bytes: bytes) -> Tuple[int, int, int]:
+    """Estimate warm parchment/paper tone (75th percentile of kept pixels) for seamless fill."""
+    data = rgb_small.tobytes()
+    rs: List[int] = []
+    gs: List[int] = []
+    bs: List[int] = []
+    n = len(mask_bytes)
+    step = max(1, n // 6000)
+    for i in range(0, n, step):
+        if mask_bytes[i]:
+            off = i * 3
+            rs.append(data[off])
+            gs.append(data[off + 1])
+            bs.append(data[off + 2])
+    if not rs:
+        return (238, 232, 218)
+    rs.sort()
+    gs.sort()
+    bs.sort()
+    p = min(len(rs) - 1, int(0.75 * len(rs)))
+    return (rs[p], gs[p], bs[p])
+
+
+def _mask_bbox(mask_bytes: bytes, sw: int, sh: int) -> Optional[Tuple[int, int, int, int]]:
+    x0, y0, x1, y1 = sw, sh, -1, -1
+    for y in range(sh):
+        off = y * sw
+        for x in range(sw):
+            if mask_bytes[off + x]:
+                if x < x0:
+                    x0 = x
+                if x > x1:
+                    x1 = x
+                if y < y0:
+                    y0 = y
+                if y > y1:
+                    y1 = y
+    if x1 < x0 or y1 < y0:
+        return None
+    return (x0, y0, x1 + 1, y1 + 1)
+
+
+def detect_fragment_masks(
+    img: Image.Image,
+    mode: str = "auto",
+    max_work_dim: int = 560,
+) -> Dict[str, Any]:
+    """
+    Center-relative, multi-fragment parchment/mount separator (v4.5, zero scipy).
+    - Compares outer border ring against the interior 40% dominant tone so white
+      B&W microfilm pages (e.g. Ben-Zvi 4051) are NEVER masked as cardboard mounts.
+    - Grayscale/microfilm scans strip ONLY border-connected black frames (`L < 72`),
+      retaining >= 85% (typically > 98%) of page ink.
+    - Color scans strip blue/cyan/green Genizah backing, bright white cardboard mounts
+      (when distinct from warm parchment), dark studio borders, and saturated-yellow /
+      high-rectangularity Cambridge shelfmark labels & rulers (even if > 4.5% of frame).
+    - Retains ALL valid parchment fragments >= 4.5% of frame area (or >= 5% of largest
+      fragment) so detached bifolium halves or multi-piece mounts are never dropped.
+    - Applies gentle closing (`MaxFilter(5)->MinFilter(5)`) without eroding ink adjacent
+      to tear holes; interior blue tear holes stay `0` so `Image.composite` fills them
+      with the estimated parchment tone.
+    """
+    w, h = img.size
+    empty_res: Dict[str, Any] = {
+        "applied": False,
+        "mode": mode,
+        "is_grayscale": img.mode in ("L", "1"),
+        "fill_color": (240, 236, 224),
+        "fragments": [],
+        "combined_mask_small": None,
+        "combined_bbox": (0, 0, w, h),
+        "rejected_labels_count": 0,
+    }
+    if mode == "off" or w < 80 or h < 80:
+        return empty_res
+
+    scale = min(1.0, float(max_work_dim) / max(w, h))
+    sw = max(32, int(round(w * scale)))
+    sh = max(32, int(round(h * scale)))
+    rgb_small = img.convert("RGB").resize((sw, sh), Image.Resampling.BILINEAR)
+    is_gray = _is_effectively_grayscale(rgb_small)
+    data = rgb_small.tobytes()
+    total_px = sw * sh
+
+    # Interior 40% reference statistics ([30%..70%] x [30%..70%])
+    cx0, cx1 = int(sw * 0.30), max(int(sw * 0.30) + 1, int(sw * 0.70))
+    cy0, cy1 = int(sh * 0.30), max(int(sh * 0.30) + 1, int(sh * 0.70))
+    c_r: List[int] = []
+    c_g: List[int] = []
+    c_b: List[int] = []
+    c_l: List[int] = []
+    c_sat: List[float] = []
+    for y in range(cy0, cy1, 2):
+        off = y * sw
+        for x in range(cx0, cx1, 2):
+            p = (off + x) * 3
+            r, g, b = data[p], data[p + 1], data[p + 2]
+            mx = max(r, g, b)
+            mn = min(r, g, b)
+            c_r.append(r)
+            c_g.append(g)
+            c_b.append(b)
+            c_l.append((r + g + b) // 3)
+            c_sat.append((mx - mn) / max(1, mx))
+    c_r.sort()
+    c_g.sort()
+    c_b.sort()
+    c_l.sort()
+    c_sat.sort()
+    mid = len(c_l) // 2
+    center_r = c_r[mid]
+    center_g = c_g[mid]
+    center_b = c_b[mid]
+    center_l = c_l[mid]
+    center_warmth = center_r - center_b
+    center_gb = center_g - center_b
+    center_sat = c_sat[mid]
+
+    # Classify mount/label candidates per pixel
+    definite_mount = bytearray(total_px)
+    border_mount_cand = bytearray(total_px)
+    yellow_px = bytearray(total_px)
+
+    if is_gray:
+        # Grayscale / B&W microfilm: ONLY dark border-connected black pixels are mount!
+        dark_thr = min(72, max(28, center_l - 35)) if center_l > 90 else 45
+        for i in range(total_px):
+            p = i * 3
+            lv = (data[p] + data[p + 1] + data[p + 2]) // 3
+            if lv < dark_thr:
+                border_mount_cand[i] = 1
+    else:
+        center_is_cool = (center_b - center_r) >= 12
+        allow_white_mount = (center_l < 228) or (center_warmth >= 10)
+        dark_thr = min(62, max(28, center_l - 42)) if center_l > 95 else 42
+        for i in range(total_px):
+            p = i * 3
+            r, g, b = data[p], data[p + 1], data[p + 2]
+            mx = max(r, g, b)
+            mn = min(r, g, b)
+            chroma = mx - mn
+            lv = (r + g + b) // 3
+            sat = chroma / max(1, mx)
+
+            # 1. Cool colored backing (blue/cyan/green museum mount)
+            is_cool = (
+                (not center_is_cool)
+                and chroma >= 16
+                and ((b - r >= 14) or (g - r >= 18 and b >= r))
+            )
+            # 2. Saturated yellow Cambridge shelfmark label / ruler
+            is_yellow = (
+                r >= 165
+                and g >= 130
+                and b <= 135
+                and (r - b) >= 58
+                and (g - b) >= 40
+                and sat >= 0.30
+                and ((sat - center_sat >= 0.12) or ((g - b) - center_gb >= 28))
+            )
+            if is_yellow:
+                yellow_px[i] = 1
+            if is_cool or is_yellow:
+                definite_mount[i] = 1
+                border_mount_cand[i] = 1
+                continue
+
+            # 3. Dark studio / black photography border
+            if lv < dark_thr:
+                border_mount_cand[i] = 1
+                continue
+
+            # 4. Bright pure-white / cool-white cardboard mount (ONLY when interior is warmer/darker parchment)
+            if allow_white_mount and r >= 228 and g >= 228 and b >= 228 and chroma <= 14:
+                if (lv - center_l >= 16) or (center_warmth - (r - b) >= 10):
+                    border_mount_cand[i] = 1
+
+    # Flood-fill border-connected mount from all 4 image edges (4-neighbor BFS)
+    mount = bytearray(definite_mount)
+    q: deque = deque()
+    for x in range(sw):
+        for y in (0, sh - 1):
+            idx = y * sw + x
+            if border_mount_cand[idx] and not mount[idx]:
+                mount[idx] = 1
+                q.append(idx)
+            elif definite_mount[idx]:
+                q.append(idx)
+    for y in range(1, sh - 1):
+        for x in (0, sw - 1):
+            idx = y * sw + x
+            if border_mount_cand[idx] and not mount[idx]:
+                mount[idx] = 1
+                q.append(idx)
+            elif definite_mount[idx]:
+                q.append(idx)
+
+    while q:
+        cur = q.popleft()
+        cx = cur % sw
+        cy = cur // sw
+        if cx > 0:
+            ni = cur - 1
+            if border_mount_cand[ni] and not mount[ni]:
+                mount[ni] = 1
+                q.append(ni)
+        if cx + 1 < sw:
+            ni = cur + 1
+            if border_mount_cand[ni] and not mount[ni]:
+                mount[ni] = 1
+                q.append(ni)
+        if cy > 0:
+            ni = cur - sw
+            if border_mount_cand[ni] and not mount[ni]:
+                mount[ni] = 1
+                q.append(ni)
+        if cy + 1 < sh:
+            ni = cur + sw
+            if border_mount_cand[ni] and not mount[ni]:
+                mount[ni] = 1
+                q.append(ni)
+
+    # Auto-mode safety check: bypass on clean full-page scans with negligible border mount
+    border_band_x = max(2, int(sw * 0.10))
+    border_band_y = max(2, int(sh * 0.10))
+    border_total = 0
+    border_mount_cnt = 0
+    total_mount_cnt = sum(mount)
+    total_yellow_cnt = sum(yellow_px)
+    for y in range(sh):
+        off = y * sw
+        is_tb = y < border_band_y or y >= sh - border_band_y
+        for x in range(sw):
+            if is_tb or x < border_band_x or x >= sw - border_band_x:
+                border_total += 1
+                if mount[off + x]:
+                    border_mount_cnt += 1
+    border_mount_frac = border_mount_cnt / max(1, border_total)
+    total_mount_frac = total_mount_cnt / max(1, total_px)
+    yellow_frac = total_yellow_cnt / max(1, total_px)
+
+    if mode == "auto":
+        if is_gray:
+            if border_mount_frac < 0.08 or total_mount_frac < 0.03:
+                return empty_res
+        else:
+            if border_mount_frac < 0.14 and total_mount_frac < 0.06 and yellow_frac < 0.008:
+                return empty_res
+
+    # Build foreground connected components (`not mount`)
+    fg = bytearray(1 - m for m in mount)
+    visited = bytearray(total_px)
+    raw_comps: List[Dict[str, Any]] = []
+
+    for start in range(total_px):
+        if not fg[start] or visited[start]:
+            continue
+        comp_pts: List[int] = []
+        visited[start] = 1
+        cq: deque = deque([start])
+        min_x = max_x = start % sw
+        min_y = max_y = start // sw
+        while cq:
+            cur = cq.popleft()
+            comp_pts.append(cur)
+            cx = cur % sw
+            cy = cur // sw
+            if cx < min_x:
+                min_x = cx
+            if cx > max_x:
+                max_x = cx
+            if cy < min_y:
+                min_y = cy
+            if cy > max_y:
+                max_y = cy
+            if cx > 0:
+                ni = cur - 1
+                if fg[ni] and not visited[ni]:
+                    visited[ni] = 1
+                    cq.append(ni)
+            if cx + 1 < sw:
+                ni = cur + 1
+                if fg[ni] and not visited[ni]:
+                    visited[ni] = 1
+                    cq.append(ni)
+            if cy > 0:
+                ni = cur - sw
+                if fg[ni] and not visited[ni]:
+                    visited[ni] = 1
+                    cq.append(ni)
+            if cy + 1 < sh:
+                ni = cur + sw
+                if fg[ni] and not visited[ni]:
+                    visited[ni] = 1
+                    cq.append(ni)
+
+        area = len(comp_pts)
+        area_frac = area / max(1, total_px)
+        if area_frac < 0.004:
+            continue
+        bw = max_x - min_x + 1
+        bh = max_y - min_y + 1
+        fill_ratio = area / max(1, bw * bh)
+        aspect = max(bw, bh) / max(1, min(bw, bh))
+
+        # Component color & label-likeness statistics
+        sr = sg = sb = y_like = 0
+        step_c = max(1, area // 2000)
+        sampled = 0
+        for idx_i in range(0, area, step_c):
+            pi = comp_pts[idx_i] * 3
+            r, g, b = data[pi], data[pi + 1], data[pi + 2]
+            sr += r
+            sg += g
+            sb += b
+            mx = max(r, g, b)
+            mn = min(r, g, b)
+            if r >= 155 and g >= 120 and b <= 140 and (r - b) >= 48 and (g - b) >= 32 and (mx - mn) / max(1, mx) >= 0.25:
+                y_like += 1
+            sampled += 1
+        mean_r = sr / max(1, sampled)
+        mean_g = sg / max(1, sampled)
+        mean_b = sb / max(1, sampled)
+        mean_l = (mean_r + mean_g + mean_b) / 3.0
+        warmth = mean_r - mean_b
+        y_like_frac = y_like / max(1, sampled)
+
+        # Also check immediate halo around bbox for yellow mount pixels (shelfmark text inside yellow box)
+        hy0 = max(0, min_y - 3)
+        hy1 = min(sh, max_y + 4)
+        hx0 = max(0, min_x - 3)
+        hx1 = min(sw, max_x + 4)
+        halo_yellow = 0
+        halo_total = max(1, (hx1 - hx0) * (hy1 - hy0))
+        for y in range(hy0, hy1, 2):
+            off = y * sw
+            for x in range(hx0, hx1, 2):
+                if yellow_px[off + x]:
+                    halo_yellow += 1
+        halo_yellow_frac = (halo_yellow * 4) / halo_total
+
+        near_edge = (
+            min_y <= int(sh * 0.14)
+            or max_y >= int(sh * 0.86)
+            or min_x <= int(sw * 0.14)
+            or max_x >= int(sw * 0.86)
+        )
+        raw_comps.append(
+            {
+                "pts": comp_pts,
+                "area": area,
+                "area_frac": area_frac,
+                "bbox_small": (min_x, min_y, max_x + 1, max_y + 1),
+                "fill_ratio": fill_ratio,
+                "aspect": aspect,
+                "mean_l": mean_l,
+                "warmth": warmth,
+                "y_like_frac": y_like_frac,
+                "halo_yellow_frac": halo_yellow_frac,
+                "near_edge": near_edge,
+            }
+        )
+
+    if not raw_comps:
+        return empty_res
+
+    # Reject yellow shelfmark labels & crisp rectangular rulers/labels EVEN IF > 4.5% of frame!
+    max_raw_area = max(c["area"] for c in raw_comps)
+    parchment_comps: List[Dict[str, Any]] = []
+    rejected_labels_count = 0
+    for c in raw_comps:
+        is_yellow_label = (
+            (not is_gray)
+            and c["area_frac"] <= 0.25
+            and (c["y_like_frac"] >= 0.22 or c["halo_yellow_frac"] >= 0.18)
+        )
+        # Rectangular calibration ruler or printed white/gray shelfmark card near edge
+        is_rect_ruler_or_label = (
+            c["area_frac"] <= 0.22
+            and c["area"] < max_raw_area * 0.85
+            and c["fill_ratio"] >= 0.87
+            and (
+                c["aspect"] >= 3.0
+                or (
+                    c["near_edge"]
+                    and (not is_gray)
+                    and abs(c["warmth"]) <= 12.0
+                    and (c["mean_l"] >= 175.0 or c["mean_l"] <= 80.0)
+                )
+            )
+        )
+        if is_yellow_label or is_rect_ruler_or_label:
+            rejected_labels_count += 1
+            continue
+        parchment_comps.append(c)
+
+    if not parchment_comps:
+        return empty_res
+
+    max_p_area = max(c["area"] for c in parchment_comps)
+    kept = [
+        c
+        for c in parchment_comps
+        if c["area_frac"] >= 0.045 or (c["area"] >= 0.05 * max_p_area and c["area_frac"] >= 0.02)
+    ]
+    if not kept:
+        kept = [max(parchment_comps, key=lambda c: c["area"])]
+
+    # Sort multiple fragments: if arranged horizontally side-by-side -> RTL (right-to-left); else top-to-bottom
+    if len(kept) > 1:
+        xs = [(c["bbox_small"][0] + c["bbox_small"][2]) * 0.5 for c in kept]
+        ys = [(c["bbox_small"][1] + c["bbox_small"][3]) * 0.5 for c in kept]
+        if (max(xs) - min(xs)) > (max(ys) - min(ys)) * 1.15:
+            kept.sort(key=lambda c: -(c["bbox_small"][0] + c["bbox_small"][2]))
+        else:
+            kept.sort(key=lambda c: (c["bbox_small"][1] + c["bbox_small"][3]))
+
+    # Build per-fragment gentle-closed masks (preserving interior blue tear holes as 0 so they get filled with parchment tone!)
+    combined_bytes = bytearray(total_px)
+    fragments_out: List[Dict[str, Any]] = []
+    inv_sx = w / float(sw)
+    inv_sy = h / float(sh)
+    pad_full = max(8, int(round(0.008 * max(w, h))))
+
+    for fi, c in enumerate(kept, start=1):
+        f_raw = bytearray(total_px)
+        for pi in c["pts"]:
+            f_raw[pi] = 255
+        f_im = Image.frombytes("L", (sw, sh), bytes(f_raw))
+        # Small closing (5px on ~560px mask) smooths jagged contours without eroding strokes near tears
+        f_closed = f_im.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+        fb = bytearray(f_closed.tobytes())
+        # Keep interior definite_mount (blue tear holes / yellow labels) as 0 so Image.composite fills them with parchment tone!
+        for i in range(total_px):
+            if definite_mount[i]:
+                fb[i] = 0
+            elif fb[i]:
+                combined_bytes[i] = 255
+
+        f_mask_im = Image.frombytes("L", (sw, sh), bytes(fb))
+        sbb = _mask_bbox(fb, sw, sh) or c["bbox_small"]
+        fx0 = max(0, int(math.floor(sbb[0] * inv_sx)) - pad_full)
+        fy0 = max(0, int(math.floor(sbb[1] * inv_sy)) - pad_full)
+        fx1 = min(w, int(math.ceil(sbb[2] * inv_sx)) + pad_full)
+        fy1 = min(h, int(math.ceil(sbb[3] * inv_sy)) + pad_full)
+        fragments_out.append(
+            {
+                "index": fi,
+                "bbox": (fx0, fy0, fx1, fy1),
+                "bbox_small": sbb,
+                "area_frac": round(c["area_frac"], 4),
+                "mask_small": f_mask_im,
+            }
+        )
+
+    fill_color = _fill_color_from_mask(rgb_small, bytes(combined_bytes))
+    if is_gray:
+        gl = (fill_color[0] + fill_color[1] + fill_color[2]) // 3
+        fill_color = (gl, gl, gl)
+
+    cbb_s = _mask_bbox(combined_bytes, sw, sh)
+    if cbb_s:
+        cx0_f = max(0, int(math.floor(cbb_s[0] * inv_sx)) - pad_full)
+        cy0_f = max(0, int(math.floor(cbb_s[1] * inv_sy)) - pad_full)
+        cx1_f = min(w, int(math.ceil(cbb_s[2] * inv_sx)) + pad_full)
+        cy1_f = min(h, int(math.ceil(cbb_s[3] * inv_sy)) + pad_full)
+        combined_bbox = (cx0_f, cy0_f, cx1_f, cy1_f)
+    else:
+        combined_bbox = (0, 0, w, h)
+
+    return {
+        "applied": True,
+        "mode": mode,
+        "is_grayscale": is_gray,
+        "fill_color": fill_color,
+        "fragments": fragments_out,
+        "combined_mask_small": Image.frombytes("L", (sw, sh), bytes(combined_bytes)),
+        "combined_bbox": combined_bbox,
+        "rejected_labels_count": rejected_labels_count,
+    }
+
+
+def apply_fragment_mask(
+    img: Image.Image,
+    mask_small: Image.Image,
+    fill_color: Tuple[int, int, int],
+    crop_bbox: Optional[Tuple[int, int, int, int]] = None,
+) -> Tuple[Image.Image, Image.Image]:
+    """
+    C-level `Image.composite` application of a downscaled parchment mask onto the full-res
+    image (replacing mount/label/blue-tear pixels with parchment-matched `fill_color`),
+    returning `(masked_cropped_img, cropped_mask_small)` with minimal memory footprint.
+    """
+    w, h = img.size
+    sw, sh = mask_small.size
+    if crop_bbox is not None:
+        x0, y0, x1, y1 = crop_bbox
+        x0, y0 = max(0, x0), max(0, y0)
+        x1, y1 = min(w, max(x0 + 4, x1)), min(h, max(y0 + 4, y1))
+        src = img.crop((x0, y0, x1, y1))
+        sx0 = max(0, int(math.floor(x0 * sw / float(w))))
+        sy0 = max(0, int(math.floor(y0 * sh / float(h))))
+        sx1 = min(sw, max(sx0 + 2, int(math.ceil(x1 * sw / float(w)))))
+        sy1 = min(sh, max(sy0 + 2, int(math.ceil(y1 * sh / float(h)))))
+        sub_mask_small = mask_small.crop((sx0, sy0, sx1, sy1))
+    else:
+        src = img
+        sub_mask_small = mask_small
+
+    cw, ch = src.size
+    full_mask = sub_mask_small.resize((cw, ch), Image.Resampling.BILINEAR)
+    # Crisp soft-threshold to avoid fuzzy double-edges while keeping C-speed LUT
+    full_mask = full_mask.point(lambda v: 255 if v >= 128 else 0)
+    if src.mode == "L":
+        gl = (fill_color[0] + fill_color[1] + fill_color[2]) // 3
+        bg = Image.new("L", (cw, ch), gl)
+        out = Image.composite(src, bg, full_mask)
+    else:
+        rgb = src.convert("RGB")
+        bg = Image.new("RGB", (cw, ch), fill_color)
+        out = Image.composite(rgb, bg, full_mask)
+    return out, sub_mask_small
+
+
+def estimate_kraken_baseline_slope_deg(path: Path) -> Optional[float]:
+    """
+    Estimate median text baseline tilt angle (degrees, CCW-positive to match PIL rotate)
+    from a Kraken HTR JSON or ALTO-XML file for cross-checking auto-deskew.
+    """
+    if not path.exists():
+        return None
+    slopes: List[float] = []
+    if path.suffix.lower() == ".xml":
+        try:
+            root = ET.parse(str(path)).getroot()
+        except Exception:
+            return None
+        for el in root.iter():
+            if not el.tag.endswith("TextLine"):
+                continue
+            b_str = el.attrib.get("BASELINE", "").strip()
+            if not b_str:
+                continue
+            nums = [float(t) for t in re.split(r"[\s,]+", b_str) if t]
+            if len(nums) >= 4:
+                x0, y0 = nums[0], nums[1]
+                x1, y1 = nums[-2], nums[-1]
+                if x1 < x0:
+                    x0, y0, x1, y1 = x1, y1, x0, y0
+                if (x1 - x0) >= 40.0:
+                    slopes.append(math.degrees(math.atan2(y1 - y0, x1 - x0)))
+    else:
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+        lines = raw.get("detailed_lines") or raw.get("lines") or raw.get("boxes") or [] if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+        for ln in lines:
+            if not isinstance(ln, dict):
+                continue
+            bl = ln.get("baseline")
+            if isinstance(bl, list) and len(bl) >= 2:
+                try:
+                    x0, y0 = float(bl[0][0]), float(bl[0][1])
+                    x1, y1 = float(bl[-1][0]), float(bl[-1][1])
+                except (TypeError, ValueError, IndexError):
+                    continue
+                if x1 < x0:
+                    x0, y0, x1, y1 = x1, y1, x0, y0
+                if (x1 - x0) >= 40.0:
+                    slopes.append(math.degrees(math.atan2(y1 - y0, x1 - x0)))
+    if len(slopes) < 3:
+        return None
+    slopes.sort()
+    return round(slopes[len(slopes) // 2], 2)
+
+
+def _median_image_bg_color(img: Image.Image, mask_small: Optional[Image.Image] = None) -> Any:
+    """Compute a safe median/75th-percentile background color for rotation fill (NEVER hardcoded 255!)."""
+    w, h = img.size
+    sw = min(160, max(16, w))
+    sh = min(160, max(16, int(round(h * (sw / max(1, w))))))
+    if img.mode == "L":
+        sm = img.resize((sw, sh), Image.Resampling.BILINEAR)
+        mb = mask_small.resize((sw, sh), Image.Resampling.NEAREST).tobytes() if mask_small is not None else None
+        vals = [v for i, v in enumerate(sm.tobytes()) if mb is None or mb[i] >= 128]
+        if not vals:
+            vals = list(sm.tobytes())
+        vals.sort()
+        return vals[min(len(vals) - 1, int(0.65 * len(vals)))]
+    sm = img.convert("RGB").resize((sw, sh), Image.Resampling.BILINEAR)
+    mb = mask_small.resize((sw, sh), Image.Resampling.NEAREST).tobytes() if mask_small is not None else None
+    raw = sm.tobytes()
+    rs: List[int] = []
+    gs: List[int] = []
+    bs: List[int] = []
+    for i in range(sw * sh):
+        if mb is None or mb[i] >= 128:
+            off = i * 3
+            rs.append(raw[off])
+            gs.append(raw[off + 1])
+            bs.append(raw[off + 2])
+    if not rs:
+        rs = list(raw[0::3])
+        gs = list(raw[1::3])
+        bs = list(raw[2::3])
+    rs.sort()
+    gs.sort()
+    bs.sort()
+    p = min(len(rs) - 1, int(0.65 * len(rs)))
+    return (rs[p], gs[p], bs[p])
+
+
+def auto_deskew_detailed(
+    img: Image.Image,
+    max_angle: float = 10.0,
+    coarse_step: float = 1.0,
+    fine_step: float = 0.25,
+    min_gain_pct: float = 2.0,
+    mask_small: Optional[Image.Image] = None,
+) -> Tuple[Image.Image, float, float, bool]:
+    """
+    Coarse-to-fine (±10° default) ink-map deskew (v4.5):
+    - Scores ONLY the local-background-subtracted ink map inside the parchment mask and
+      central 72% interior window, with zero-filled rotation corners (`fillcolor=0`).
+      Eliminates the dark-background white-triangle bug that pinned skew to ±max_angle!
+    - Rejects boundary-clamped solutions (`abs(angle) >= max_angle - 0.15`) back to 0.0°
+      with a clear warning.
+    - Applies calibrated relative variance-gain significance floor (`min_gain_pct`, default
+      2.0%) so genuine 0.5°–2° tilts on faded fragments are corrected while straight pages
+      stay untouched.
+    - Rotates the full image using its median background tone (never hardcoded 255).
+    Returns `(image, angle_deg, gain_pct, boundary_rejected)`.
+    """
     gray = img.convert("L")
     w, h = gray.size
-    scale = min(1.0, 900.0 / max(w, h))
-    small = gray.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.BILINEAR)
+    if w < 64 or h < 64:
+        return img, 0.0, 0.0, False
 
+    scale = min(1.0, 720.0 / max(w, h))
+    sw = max(32, int(round(w * scale)))
+    sh = max(32, int(round(h * scale)))
+    small = gray.resize((sw, sh), Image.Resampling.BILINEAR)
+
+    # Local-background-subtracted ink map (C-level BoxBlur, zero scipy)
+    blur_r = max(6, min(22, min(sw, sh) // 22))
+    local_bg = small.filter(ImageFilter.BoxBlur(radius=blur_r))
+    sb = small.tobytes()
+    bb = local_bg.tobytes()
+    mb = mask_small.resize((sw, sh), Image.Resampling.NEAREST).tobytes() if mask_small is not None else None
+
+    # Interior 72% scoring box (keeps rotated corners strictly out of projection)
+    mx = max(2, int(sw * 0.14))
+    my = max(2, int(sh * 0.14))
+    ix0, ix1 = mx, max(mx + 8, sw - mx)
+    iy0, iy1 = my, max(my + 8, sh - my)
+
+    ink = bytearray(sw * sh)
+    for i in range(sw * sh):
+        if mb is not None and mb[i] < 128:
+            continue
+        diff = bb[i] - sb[i]
+        if diff > 6:
+            ink[i] = 255 if diff > 255 else diff
+    ink_im = Image.frombytes("L", (sw, sh), bytes(ink))
+
+    def _score_angle(ang: float) -> float:
+        rot = ink_im if abs(ang) < 1e-6 else ink_im.rotate(ang, resample=Image.Resampling.BILINEAR, fillcolor=0)
+        crop = rot.crop((ix0, iy0, ix1, iy1))
+        cw, ch = crop.size
+        cd = crop.tobytes()
+        prof = [sum(cd[y * cw : (y + 1) * cw]) / float(cw) for y in range(ch)]
+        mean = sum(prof) / max(1, ch)
+        return sum((v - mean) ** 2 for v in prof) / max(1, ch)
+
+    base_score = _score_angle(0.0)
+    if base_score <= 1e-6:
+        return img, 0.0, 0.0, False
+
+    # Stage 1: coarse sweep across ±max_angle
     best_angle = 0.0
-    best_score = -1.0
-    steps = int(round((2 * max_angle) / step))
-    for i in range(steps + 1):
-        angle = -max_angle + i * step
-        rot = small.rotate(angle, resample=Image.Resampling.BILINEAR, fillcolor=255)
-        prof = _row_darkness_profile(rot)
-        mean = sum(prof) / max(len(prof), 1)
-        var = sum((v - mean) ** 2 for v in prof) / max(len(prof), 1)
-        if var > best_score:
-            best_score = var
-            best_angle = angle
+    best_score = base_score
+    coarse_steps = max(2, int(round((2.0 * max_angle) / max(0.25, coarse_step))))
+    for i in range(coarse_steps + 1):
+        ang = -max_angle + i * (2.0 * max_angle / coarse_steps)
+        sc = _score_angle(ang)
+        if sc > best_score:
+            best_score = sc
+            best_angle = ang
 
-    if abs(best_angle) < 0.25:
-        return img, 0.0
-    bg = (245, 240, 230) if img.mode == "RGB" else 245
-    return img.rotate(best_angle, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=bg), best_angle
+    # Stage 2: fine sweep around coarse optimum
+    f_lo = max(-max_angle, best_angle - max(coarse_step * 1.25, 1.0))
+    f_hi = min(max_angle, best_angle + max(coarse_step * 1.25, 1.0))
+    f_step = max(0.1, fine_step)
+    n_fine = max(2, int(round((f_hi - f_lo) / f_step)))
+    for i in range(n_fine + 1):
+        ang = f_lo + i * ((f_hi - f_lo) / n_fine)
+        sc = _score_angle(ang)
+        if sc > best_score:
+            best_score = sc
+            best_angle = ang
+
+    gain_pct = ((best_score - base_score) / max(base_score, 1e-9)) * 100.0
+
+    # Reject boundary-clamped result (landing on ±max_angle cliff indicates failure, not true tilt)
+    if abs(best_angle) >= (max_angle - 0.15):
+        print(
+            f"WARNING [DESKEW-BOUNDARY]: Deskew optimum hit search limit ({best_angle:+.2f}deg vs ±{max_angle:.1f}deg, "
+            f"gain={gain_pct:+.1f}%). Rejecting boundary clamp and leaving image at 0.0deg.",
+            file=sys.stderr,
+        )
+        return img, 0.0, round(gain_pct, 2), True
+
+    if abs(best_angle) < 0.25 or gain_pct < min_gain_pct:
+        return img, 0.0, round(gain_pct, 2), False
+
+    bg = _median_image_bg_color(img, mask_small=mask_small)
+    rot_full = img.rotate(best_angle, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=bg)
+    return rot_full, round(best_angle, 2), round(gain_pct, 2), False
+
+
+def auto_deskew(
+    img: Image.Image,
+    max_angle: float = 10.0,
+    step: float = 0.5,
+    min_gain_pct: float = 2.0,
+    mask_small: Optional[Image.Image] = None,
+) -> Tuple[Image.Image, float]:
+    """Backward-compatible wrapper around `auto_deskew_detailed`."""
+    rot, ang, _gain, _rej = auto_deskew_detailed(
+        img,
+        max_angle=max_angle,
+        coarse_step=max(0.5, step * 2.0),
+        fine_step=min(0.25, step),
+        min_gain_pct=min_gain_pct,
+        mask_small=mask_small,
+    )
+    return rot, ang
 
 
 def apply_clahe_gray(gray: Image.Image, grid_x: int = 8, grid_y: int = 8, clip_limit: float = 2.5) -> Image.Image:
@@ -1605,15 +2339,27 @@ def _save_line_group(
     canvas.save(out_path)
 
 
-def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace) -> str:
+def process_single_image(
+    in_path: Path,
+    out_dir: Path,
+    args: argparse.Namespace,
+    _preloaded_img: Optional[Image.Image] = None,
+    _preloaded_mask_small: Optional[Image.Image] = None,
+    _is_subfragment: bool = False,
+) -> str:
+    t_start = time.perf_counter()
     out_dir.mkdir(parents=True, exist_ok=True)
-    img = Image.open(in_path)
-    img = ImageOps.exif_transpose(img)
+    if _preloaded_img is not None:
+        img = _preloaded_img
+    else:
+        img = Image.open(in_path)
+        img = ImageOps.exif_transpose(img)
+    orig_size = [img.width, img.height]
 
     notes: List[str] = []
     # v3.5 Low-Resolution Guard: warn prominently if image < 2500px (web preview vs full OPenn/IIIF master)
     max_dim = max(img.width, img.height)
-    if max_dim < 2500:
+    if not _is_subfragment and max_dim < 2500:
         print(
             f"WARNING [LOW-RES]: {in_path.name} is {img.width}x{img.height}px (< 2500px). "
             "Web-sized previews blur feathered/bled paper ink and small diacritics! "
@@ -1622,9 +2368,91 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
         )
         notes.append(f"LOW-RES-WARN={img.width}x{img.height}")
 
+    # v4.5 Step 1: Center-Relative Multi-Fragment Parchment Mask (BEFORE deskew!)
+    fmask_mode = "off" if _is_subfragment else getattr(args, "fragment_mask", "auto")
+    mask_info = detect_fragment_masks(img, mode=fmask_mode)
+    active_mask_small: Optional[Image.Image] = _preloaded_mask_small
+    fragment_mask_applied = bool(mask_info["applied"])
+    fragments_meta: List[Dict[str, Any]] = []
+    fragment_bbox: List[int] = [0, 0, img.width, img.height]
+
+    if fragment_mask_applied:
+        frags = mask_info["fragments"]
+        fill_color = mask_info["fill_color"]
+        if len(frags) >= 2:
+            # Multi-fragment mount: isolate & independently deskew/process each parchment piece!
+            for f_item in frags:
+                fi = f_item["index"]
+                f_dir = out_dir / "fragments" / f"frag_{fi:02d}"
+                f_img, f_sub_mask = apply_fragment_mask(
+                    img, f_item["mask_small"], fill_color, crop_bbox=f_item["bbox"]
+                )
+                process_single_image(
+                    in_path,
+                    f_dir,
+                    args,
+                    _preloaded_img=f_img,
+                    _preloaded_mask_small=f_sub_mask,
+                    _is_subfragment=True,
+                )
+                sub_meta_p = f_dir / "prep_metadata.json"
+                sub_meta = json.loads(sub_meta_p.read_text(encoding="utf-8")) if sub_meta_p.exists() else {}
+                fragments_meta.append(
+                    {
+                        "index": fi,
+                        "bbox": list(f_item["bbox"]),
+                        "area_frac": f_item["area_frac"],
+                        "out_dir": str(f_dir.relative_to(out_dir)),
+                        "deskew_angle": sub_meta.get("deskew_angle", 0.0),
+                        "deskew_gain_pct": sub_meta.get("deskew_gain_pct", 0.0),
+                    }
+                )
+            notes.append(f"fragments={len(frags)}(independent-deskew)")
+        if mask_info["combined_mask_small"] is not None:
+            fragment_bbox = list(mask_info["combined_bbox"])
+            img, active_mask_small = apply_fragment_mask(
+                img, mask_info["combined_mask_small"], fill_color, crop_bbox=mask_info["combined_bbox"]
+            )
+            notes.append(
+                f"fragment_mask=applied(frags={len(frags)},labels_rejected={mask_info['rejected_labels_count']})"
+            )
+
+    # v4.5 Step 2: Coarse-to-Fine ±10° Ink-Map Deskew (strictly inside parchment mask + interior 72%)
     skew_angle = 0.0
+    deskew_gain_pct = 0.0
+    deskew_boundary_rejected = False
+    kraken_slope_deg: Optional[float] = None
     if args.deskew:
-        img, skew_angle = auto_deskew(img)
+        deskew_max = float(getattr(args, "deskew_max_angle", 10.0))
+        deskew_min_gain = float(getattr(args, "deskew_min_gain", 2.0))
+        img, skew_angle, deskew_gain_pct, deskew_boundary_rejected = auto_deskew_detailed(
+            img,
+            max_angle=deskew_max,
+            coarse_step=1.0,
+            fine_step=0.25,
+            min_gain_pct=deskew_min_gain,
+            mask_small=active_mask_small,
+        )
+        notes.append(f"deskew_gain={deskew_gain_pct:+.1f}%")
+        if deskew_boundary_rejected:
+            notes.append("deskew_boundary_rejected=true")
+
+        k_ref = getattr(args, "kraken_json", "") or getattr(args, "alto_polygons", "")
+        if k_ref:
+            kraken_slope_deg = estimate_kraken_baseline_slope_deg(Path(k_ref))
+            if kraken_slope_deg is not None:
+                notes.append(f"kraken_slope={kraken_slope_deg:+.2f}deg")
+                if abs(skew_angle - kraken_slope_deg) > 2.5:
+                    print(
+                        f"WARNING [DESKEW-KRAKEN-DIVERGENCE]: Auto-deskew ({skew_angle:+.2f}deg) diverges "
+                        f"from Kraken median baseline slope ({kraken_slope_deg:+.2f}deg) by > 2.5deg!",
+                        file=sys.stderr,
+                    )
+
+    masked_deskewed_name: Optional[str] = None
+    if fragment_mask_applied or _is_subfragment or args.deskew:
+        masked_deskewed_name = "00_masked_deskewed.png"
+        img.save(out_dir / masked_deskewed_name)
 
     # v3.3/v3.4/v3.5 BUG FIX: Run --crop-pct, --word-quad, and --crop-boxes WITHOUT silently aborting full-page steps!
     has_crop_ops = bool(args.crop_pct or args.word_quad or args.crop_boxes)
@@ -1663,7 +2491,32 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
         cropped_quads = batch_crop_word_quads(img, Path(args.crop_boxes), args.ink_mode, out_dir)
         notes.append(f"word_quads={len(cropped_quads)}")
 
+    def _write_prep_metadata(border_trim_bbox: List[int], work_size: List[int]) -> None:
+        meta = {
+            "input": str(in_path),
+            "orig_size": orig_size,
+            "fragment_mask_mode": fmask_mode,
+            "fragment_mask_applied": fragment_mask_applied or _is_subfragment,
+            "is_grayscale": bool(mask_info["is_grayscale"]),
+            "fragments_count": len(mask_info["fragments"]) if fragment_mask_applied else 1,
+            "rejected_labels_count": int(mask_info["rejected_labels_count"]),
+            "fragment_bbox": fragment_bbox,
+            "border_trim_bbox": border_trim_bbox,
+            "deskew_angle": skew_angle,
+            "deskew_gain_pct": deskew_gain_pct,
+            "deskew_boundary_rejected": deskew_boundary_rejected,
+            "kraken_slope_deg": kraken_slope_deg,
+            "work_size": work_size,
+            "masked_deskewed_image": masked_deskewed_name,
+            "fragments": fragments_meta,
+            "elapsed_ms": int(round((time.perf_counter() - t_start) * 1000.0)),
+        }
+        (out_dir / "prep_metadata.json").write_text(
+            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
     if has_crop_ops and not has_full_page_flags and not args.deskew:
+        _write_prep_metadata([0, 0, img.width, img.height], [img.width, img.height])
         return (
             f"Done ({in_path.name}): {', '.join(notes)} "
             f"(standalone crop/quad mode; add --lines/--binarize/--channels/--pca/--margins to also process full page)"
@@ -1671,10 +2524,12 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
 
     # v3.5 Text-Block Border & Caption Bar Trimming (removes black camera borders / BL caption bars before segmentation)
     work_img = img
+    border_trim_bbox = [0, 0, img.width, img.height]
     if not args.no_trim_borders and (args.trim_borders or args.lines):
         bx0, by0, bx1, by1 = detect_text_block_bounds(img)
         if (bx0, by0, bx1, by1) != (0, 0, img.width, img.height):
             work_img = img.crop((bx0, by0, bx1, by1))
+            border_trim_bbox = [bx0, by0, bx1, by1]
             notes.append(f"trimmed_borders={work_img.width}x{work_img.height}")
 
     # v4.2/v4.3 Adaptive Background Normalization (auto-gated: 0ms overhead on evenly-lit pages,
@@ -1842,8 +2697,9 @@ def process_single_image(in_path: Path, out_dir: Path, args: argparse.Namespace)
         overview.save(out_dir / "07_lines_overview.png")
         notes.append(f"columns={len(cols)}, lines={total_lines}, groups={total_groups}, catchwords={catchwords_found}")
 
+    _write_prep_metadata(border_trim_bbox, [work_img.width, work_img.height])
     extra = (", " + ", ".join(notes)) if notes else ""
-    return f"Done ({in_path.name}): deskew={skew_angle:.1f}deg{extra}, out={out_dir}"
+    return f"Done ({in_path.name}): deskew={skew_angle:.2f}deg{extra}, out={out_dir}"
 
 
 def _worker_call(task: Tuple[Path, Path, argparse.Namespace]) -> str:
@@ -1851,12 +2707,21 @@ def _worker_call(task: Tuple[Path, Path, argparse.Namespace]) -> str:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Cross-platform Manuscript Enhancement & Line Segmentation Lab (v3.5).")
+    ap = argparse.ArgumentParser(description="Cross-platform Manuscript Enhancement & Line Segmentation Lab (v4.5).")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--input", help="Path to a single manuscript image (PNG/JPG/TIFF/WEBP).")
     src.add_argument("--input-dir", help="Directory of manuscript images to batch-process in parallel.")
     ap.add_argument("--out-dir", required=True, help="Output directory for enhanced images and line crops.")
-    ap.add_argument("--deskew", action="store_true", help="Auto-correct small page rotation skew.")
+    ap.add_argument(
+        "--fragment-mask",
+        choices=["auto", "on", "off"],
+        default="auto",
+        help="Center-relative parchment/mount masking (default `auto`: strips Genizah mounts, yellow labels & microfilm black frames with safe full-page bypass).",
+    )
+    ap.add_argument("--deskew", action="store_true", help="Auto-correct page rotation skew using coarse-to-fine masked ink-map projection.")
+    ap.add_argument("--deskew-max-angle", type=float, default=10.0, help="Max ±angle in degrees for coarse-to-fine deskew search (default 10.0).")
+    ap.add_argument("--deskew-min-gain", type=float, default=2.0, help="Min relative projection-variance gain (%%) over 0deg required to apply deskew (default 2.0).")
+    ap.add_argument("--kraken-json", default="", help="Optional Kraken HTR JSON or ALTO-XML file to cross-check auto-deskew against median baseline slope.")
     ap.add_argument("--lines", action="store_true", help="Auto-segment lines (with border trimming & catchword detection).")
     ap.add_argument("--trim-borders", action="store_true", help="Trim black camera borders/caption bars before processing (default ON with --lines).")
     ap.add_argument("--no-trim-borders", action="store_true", help="Disable automatic dark border/caption bar trimming.")

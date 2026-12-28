@@ -1270,6 +1270,338 @@ class TestManuscriptsV35(unittest.TestCase):
                 self.assertIn("--use-jabert", payload["args"])
                 self.assertIn("ואלבתאב", payload["args"])
 
+    def test_31_microfilm_ink_retention_and_yellow_shelfmark_label_rejection(self) -> None:
+        # Static verification: zero scipy dependency, center-relative mask + yellow label rejection exist
+        src = (SCRIPTS / "enhance_manuscript.py").read_text(encoding="utf-8")
+        self.assertNotIn("import scipy", src)
+        self.assertNotIn("from scipy", src)
+        self.assertIn("def detect_fragment_masks(", src)
+        self.assertIn("def _is_effectively_grayscale(", src)
+        self.assertIn("is_yellow_label", src)
+        self.assertIn("is_rect_ruler_or_label", src)
+
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            return
+
+        import enhance_manuscript as em
+
+        # 1. Grayscale B&W microfilm (white page with dark ink inside black microfilm frame)
+        W, H = 900, 1200
+        mf = Image.new("L", (W, H), 12)  # black microfilm frame
+        dr = ImageDraw.Draw(mf)
+        dr.rectangle((90, 90, 810, 1110), fill=236)  # bright white page!
+        ink_boxes = []
+        for i in range(18):
+            y0 = 140 + i * 50
+            for x in range(140, 760, 26):
+                dr.rectangle((x, y0, x + 14, y0 + 20), fill=28)
+                ink_boxes.append((x, y0, x + 14, y0 + 20))
+
+        m_info = em.detect_fragment_masks(mf, mode="auto")
+        self.assertTrue(m_info["applied"], "Microfilm black border must trigger mask")
+        self.assertTrue(m_info["is_grayscale"], "Microfilm must be detected as grayscale")
+        masked_mf, _ = em.apply_fragment_mask(
+            mf, m_info["combined_mask_small"], m_info["fill_color"], crop_bbox=None
+        )
+        # Measure ink retention on page interior: must be >= 85%
+        orig_ink = sum(1 for v in mf.crop((95, 95, 805, 1105)).tobytes() if v < 100)
+        kept_ink = sum(1 for v in masked_mf.crop((95, 95, 805, 1105)).tobytes() if v < 100)
+        self.assertGreater(orig_ink, 1000)
+        self.assertGreaterEqual(kept_ink / orig_ink, 0.85, "Microfilm mask must retain >= 85% of page ink")
+
+        # 2. Genizah blue mount + parchment + large (> 5% area!) saturated-yellow Cambridge shelfmark label
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gen_p = root / "genizah_yellow_label.png"
+            out_dir = root / "out"
+            g = Image.new("RGB", (1000, 1200), (42, 74, 138))  # blue museum mount
+            gd = ImageDraw.Draw(g)
+            # Parchment fragment (42% of frame)
+            gd.polygon([(140, 130), (850, 145), (840, 830), (160, 815)], fill=(214, 198, 166))
+            for i in range(12):
+                y0 = 180 + i * 50
+                for x in range(210, 780, 24):
+                    gd.rectangle((x, y0, x + 14, y0 + 22), fill=(52, 38, 24))
+            # Large Cambridge yellow shelfmark label (> 5.5% of frame: 460x150 = 69,000 / 1,200,000 = 5.75%!)
+            gd.rectangle((260, 960, 720, 1110), fill=(235, 206, 54))
+            for x in range(300, 680, 32):
+                gd.rectangle((x, 1010, x + 18, 1055), fill=(25, 25, 25))
+            g.save(gen_p)
+
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(gen_p),
+                    "--out-dir",
+                    str(out_dir),
+                    "--fragment-mask",
+                    "auto",
+                    "--lines",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("catchwords=0", proc.stdout, f"Label text must NOT produce a fake catchword ({proc.stdout})")
+            meta = json.loads((out_dir / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertTrue(meta["fragment_mask_applied"])
+            self.assertEqual(meta["fragments_count"], 1, "Yellow shelfmark label must NOT be counted as a second fragment")
+            self.assertLess(meta["fragment_bbox"][3], 950, "Bottom yellow shelfmark label must be cropped out of fragment_bbox")
+
+    def test_32_multi_fragment_independent_deskew_and_prep_metadata(self) -> None:
+        src = (SCRIPTS / "enhance_manuscript.py").read_text(encoding="utf-8")
+        self.assertIn("prep_metadata.json", src)
+        self.assertIn("00_masked_deskewed.png", src)
+        self.assertIn("fragments_count", src)
+
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            return
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            img_p = root / "two_fragments.png"
+            out_dir = root / "out"
+            canvas = Image.new("RGB", (1100, 1300), (36, 68, 132))  # blue backing
+
+            # Fragment 1 (top, tilted +3deg)
+            f1 = Image.new("RGB", (760, 420), (216, 200, 168))
+            d1 = ImageDraw.Draw(f1)
+            for i in range(7):
+                y0 = 40 + i * 52
+                for x in range(60, 700, 22):
+                    d1.rectangle((x, y0, x + 13, y0 + 20), fill=(48, 34, 22))
+            f1_rot = f1.rotate(-3.0, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=(36, 68, 132))
+            canvas.paste(f1_rot, (150, 70))
+
+            # Fragment 2 (bottom, tilted -4deg)
+            f2 = Image.new("RGB", (760, 420), (212, 196, 164))
+            d2 = ImageDraw.Draw(f2)
+            for i in range(7):
+                y0 = 40 + i * 52
+                for x in range(60, 700, 22):
+                    d2.rectangle((x, y0, x + 13, y0 + 20), fill=(48, 34, 22))
+            f2_rot = f2.rotate(4.0, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=(36, 68, 132))
+            canvas.paste(f2_rot, (150, 700))
+            canvas.save(img_p)
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(img_p),
+                    "--out-dir",
+                    str(out_dir),
+                    "--fragment-mask",
+                    "auto",
+                    "--deskew",
+                    "--lines",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            meta = json.loads((out_dir / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertTrue(meta["fragment_mask_applied"])
+            self.assertEqual(meta["fragments_count"], 2, f"Expected 2 fragments, got {meta}")
+            self.assertEqual(len(meta["fragments"]), 2)
+            self.assertTrue((out_dir / "00_masked_deskewed.png").exists())
+            self.assertTrue((out_dir / "fragments" / "frag_01" / "prep_metadata.json").exists())
+            self.assertTrue((out_dir / "fragments" / "frag_02" / "prep_metadata.json").exists())
+            # Independent deskew angles must point in opposite signs
+            a1 = meta["fragments"][0]["deskew_angle"]
+            a2 = meta["fragments"][1]["deskew_angle"]
+            self.assertGreater(a1, 1.0, f"Fragment 1 should recover positive tilt, got {a1}")
+            self.assertLess(a2, -1.0, f"Fragment 2 should recover negative tilt, got {a2}")
+
+    def test_33_coarse_to_fine_deskew_blue_mount_and_boundary_rejection(self) -> None:
+        src = (SCRIPTS / "enhance_manuscript.py").read_text(encoding="utf-8")
+        self.assertIn("def auto_deskew_detailed(", src)
+        self.assertIn("DESKEW-BOUNDARY", src)
+        self.assertIn("estimate_kraken_baseline_slope_deg", src)
+        self.assertIn("--deskew-min-gain", src)
+
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            return
+
+        import enhance_manuscript as em
+
+        # 1. Straight text on dark blue mount MUST stay ~0 deg (fixes old ±5° white-triangle bug!)
+        straight = Image.new("RGB", (900, 1100), (34, 62, 128))
+        ds = ImageDraw.Draw(straight)
+        ds.rectangle((140, 140, 760, 960), fill=(214, 200, 170))
+        for i in range(14):
+            y0 = 185 + i * 52
+            for x in range(180, 720, 22):
+                ds.rectangle((x, y0, x + 13, y0 + 20), fill=(52, 38, 24))
+        _, ang0, _gain0, rej0 = em.auto_deskew_detailed(straight, max_angle=10.0, min_gain_pct=2.0)
+        self.assertFalse(rej0)
+        self.assertLessEqual(abs(ang0), 0.75, f"Straight blue-mount text must NOT skew to extreme angle (got {ang0})")
+
+        # 2. 3.0-degree tilted fragment -> recovered accurately with positive gain_pct
+        tilted = straight.rotate(-3.0, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=(34, 62, 128))
+        _, ang3, gain3, rej3 = em.auto_deskew_detailed(tilted, max_angle=10.0, min_gain_pct=2.0)
+        self.assertFalse(rej3)
+        self.assertAlmostEqual(ang3, 3.0, delta=0.8, msg=f"Expected ~+3.0 deg recovery, got {ang3}")
+        self.assertGreaterEqual(gain3, 2.0, f"Expected positive deskew gain_pct, got {gain3}")
+
+        # 3. Extreme 12-degree tilt with max_angle=10.0 -> optimum hits ±10° boundary -> rejected back to 0.0°!
+        extreme = straight.rotate(-12.0, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=(34, 62, 128))
+        _, ang_ext, _gain_ext, rej_ext = em.auto_deskew_detailed(extreme, max_angle=10.0, min_gain_pct=2.0)
+        self.assertTrue(rej_ext, "Boundary-clamped optimum at ±10deg must set boundary_rejected=True")
+        self.assertEqual(ang_ext, 0.0, "Boundary-clamped optimum must leave image at 0.0deg")
+
+    def test_34_two_sided_check_seg_judge_terni_or2525_and_manual_review(self) -> None:
+        import run_htr
+
+        # 1. Ben-Zvi 4051 (Terni): 66 full-width main lines + 15 narrow marginal glosses = 81 total vs 39 merged strips
+        terni_lines = []
+        for i in range(66):
+            y = 100 + i * 28
+            terni_lines.append({"text": "תשובה", "bbox": [300, y, 1750, y + 22]})
+        for i in range(15):
+            y = 140 + i * 85
+            terni_lines.append({"text": "הגהה", "bbox": [40, y, 240, y + 20]})
+
+        g_terni = run_htr.evaluate_segmentation_quality(
+            terni_lines,
+            text_block_width=1500,
+            expected_strip_count=39,
+            page_height=2100,
+        )
+        self.assertTrue(g_terni["passed"], f"Terni dense cursive must pass when Kraken outperforms merged strips: {g_terni}")
+        self.assertEqual(g_terni["winner"], "kraken")
+        self.assertEqual(g_terni["main_lines_count"], 66)
+        self.assertEqual(g_terni["marginal_lines_count"], 15)
+        self.assertGreaterEqual(g_terni["pitch_ratio"], 1.45)
+
+        # 2. BL Or. 2525 f. 62v: 26 shattered narrow fragments vs 18 strips + dropped bottom -> strips win
+        or_lines = [{"text": "קטע", "bbox": [200 + (i % 4) * 500, 100 + i * 65, 580 + (i % 4) * 500, 140 + i * 65]} for i in range(26)]
+        g_or = run_htr.evaluate_segmentation_quality(
+            or_lines,
+            text_block_width=2400,
+            expected_strip_count=18,
+            page_height=3600,
+        )
+        self.assertFalse(g_or["passed"])
+        self.assertEqual(g_or["winner"], "strips")
+        self.assertEqual(g_or["recommended_fallback"], "recognize-strips")
+
+        # 3. Equal-count shattered (18 narrow fragments vs 18 strips) -> strips MUST still win!
+        shat18 = [{"text": "קטע", "bbox": [200 + (i % 3) * 600, 100 + i * 100, 560 + (i % 3) * 600, 150 + i * 100]} for i in range(18)]
+        g_shat = run_htr.evaluate_segmentation_quality(shat18, text_block_width=0, expected_strip_count=18)
+        self.assertFalse(g_shat["passed"])
+        self.assertEqual(g_shat["winner"], "strips")
+
+        # 4. Ambiguous mismatch (12 healthy wide lines vs 18 strips -> pitch_ratio < 1.0) -> manual-review!
+        ambig = [{"text": "שורה", "bbox": [100, 100 + i * 120, 1600, 160 + i * 120]} for i in range(12)]
+        g_amb = run_htr.evaluate_segmentation_quality(ambig, text_block_width=1600, expected_strip_count=18, page_height=1800)
+        self.assertFalse(g_amb["passed"])
+        self.assertEqual(g_amb["winner"], "manual-review")
+        self.assertEqual(g_amb["recommended_fallback"], "manual-review")
+
+    def test_35_fgp_diplomatic_normalization_and_partial_word_brackets(self) -> None:
+        import verify_htr_consensus as vhc
+
+        cleaned, info = vhc.normalize_fgp_text("שלום [השלמה] [וי]אמר {מחיקה} ... & # רבנו אמ[ר]")
+        self.assertEqual(cleaned, "שלום אמר רבנו אמ")
+        self.assertEqual(info["partial_word_bracket_tokens"], 2)
+        self.assertEqual(info["partial_word_indices"], [1, 3])
+
+        # Verify evaluate_cer_against_gt with normalize_fgp=True reports partial-word-safe WER
+        gt = [("L01", "שלום [השלמה] [וי]אמר {מחיקה} ... רבנו")]
+        htr = [{"line_no": 1, "text": "שלום ויאמר רבנו"}]
+        rep = vhc.evaluate_cer_against_gt(gt, htr, normalize_fgp=True)
+        self.assertTrue(rep["normalize_fgp"])
+        self.assertEqual(rep["partial_word_bracket_tokens"], 1)
+        # Standard WER counts "אמר" vs "ויאמר" (1/3 = 33.33%), while partial-bracket-safe WER is 0.0%!
+        self.assertAlmostEqual(rep["wer_pct"], 33.33, places=1)
+        self.assertEqual(rep["wer_excluding_partial_brackets_pct"], 0.0)
+
+        # CLI check with --normalize-fgp
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gt_f = root / "gt.md"
+            htr_f = root / "htr.md"
+            gt_f.write_text("1. שלום [וי]אמר & ... רבנו\n", encoding="utf-8")
+            htr_f.write_text("1. שלום ויאמר רבנו\n", encoding="utf-8")
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "verify_htr_consensus.py"),
+                    "evaluate-cer",
+                    "--gt",
+                    str(gt_f),
+                    "--htr",
+                    str(htr_f),
+                    "--normalize-fgp",
+                    "--format",
+                    "json",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["partial_word_bracket_tokens"], 1)
+            self.assertEqual(payload["wer_excluding_partial_brackets_pct"], 0.0)
+
+    def test_36_nli_referer_and_benchmark_manifest(self) -> None:
+        import fetch_iiif
+
+        nli_url = "https://iiif.nli.org.il/IIIFv21/DOCID/21171073120005171/manifest"
+        self.assertEqual(fetch_iiif.default_referer_for_url(nli_url), "https://www.nli.org.il/")
+        hdrs = fetch_iiif.build_request_headers(nli_url)
+        self.assertEqual(hdrs.get("Referer"), "https://www.nli.org.il/")
+
+        # Non-NLI URL should not attach an NLI Referer unless explicitly requested
+        cudl_url = "https://cudl.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003"
+        self.assertIsNone(fetch_iiif.default_referer_for_url(cudl_url))
+        self.assertNotIn("Referer", fetch_iiif.build_request_headers(cudl_url))
+        self.assertEqual(
+            fetch_iiif.build_request_headers(cudl_url, referer="https://example.org/").get("Referer"),
+            "https://example.org/",
+        )
+
+        # Verify --help & --list on benchmark_manuscripts.py
+        subprocess.run(
+            [sys.executable, str(SCRIPTS / "benchmark_manuscripts.py"), "--help"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPTS / "benchmark_manuscripts.py"), "--list"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        targets = json.loads(proc.stdout)
+        self.assertEqual(len(targets), 9, f"Expected 9 benchmark targets, got {len(targets)}")
+        by_id = {t["id"]: t for t in targets}
+        self.assertEqual(by_id["ts-as-105-140"]["expected_lines"], 12)
+        self.assertEqual(by_id["ts-ns-329-156"]["expected_lines"], 15)
+        self.assertEqual(by_id["ts-as-103-157"]["expected_lines"], 9)
+        self.assertEqual(by_id["ts-as-110-281"]["expected_lines"], 12)
+        self.assertEqual(by_id["ts-h-5-153"]["expected_lines"], 36)
+        self.assertEqual(by_id["ts-13j13-3"]["expected_lines"], 18)
+        self.assertEqual(by_id["bl-or-2525-62v"]["expected_lines"], 18)
+        self.assertEqual(by_id["bl-or-2525-62v"]["expected_catchwords"], 1)
+        self.assertEqual(by_id["benzvi-4051-132"]["nli_docid"], "21171073120005171")
+        self.assertEqual(by_id["benzvi-4051-132"]["expected_check_seg_winner"], "kraken")
+
 
 if __name__ == "__main__":
     unittest.main()

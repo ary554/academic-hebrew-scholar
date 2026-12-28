@@ -58,6 +58,25 @@ def is_openn_url(url: str) -> bool:
     return host == "openn.library.upenn.edu" or host.endswith(".openn.library.upenn.edu")
 
 
+def default_referer_for_url(url: str) -> Optional[str]:
+    """
+    Returns required institutional HTTP Referer header for hosts that enforce it
+    (notably National Library of Israel / Ktiv `nli.org.il` IIIF endpoints).
+    """
+    host = (urllib.parse.urlparse(url.strip()).hostname or "").lower()
+    if host == "nli.org.il" or host.endswith(".nli.org.il"):
+        return "https://www.nli.org.il/"
+    return None
+
+
+def build_request_headers(url: str, referer: str = "") -> Dict[str, str]:
+    headers: Dict[str, str] = {"User-Agent": USER_AGENT, "Connection": "close"}
+    eff_ref = referer.strip() if referer and referer.strip() else (default_referer_for_url(url) or "")
+    if eff_ref:
+        headers["Referer"] = eff_ref
+    return headers
+
+
 def upgrade_openn_web_url_to_master(url: str) -> Tuple[str, bool]:
     """
     Upgrades an OPenn downscaled web preview URL (e.g. `.../data/web/0001_0001_web.jpg`)
@@ -307,15 +326,17 @@ def _urlopen_with_retry(
     timeout: int = 120,
     retries: int = 3,
     backoff_base: float = 1.5,
+    referer: str = "",
 ) -> bytes:
-    """Fetches a safe HTTPS URL with automatic retries & exponential backoff (handles OPenn resets)."""
+    """Fetches a safe HTTPS URL with automatic retries, exponential backoff & institutional Referer."""
     if not is_safe_https_url(url):
         raise ValueError(f"Blocked non-HTTPS or private URL: {url}")
     last_err: Optional[Exception] = None
     attempts = max(1, retries + 1)
+    headers = build_request_headers(url, referer=referer)
     for attempt in range(1, attempts + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Connection": "close"})
+            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:
@@ -336,11 +357,17 @@ def _urlopen_with_retry(
     raise RuntimeError(f"Failed to fetch {url}: {last_err}")
 
 
-def _fetch_text(url: str, timeout: int = 30, retries: int = 3) -> str:
-    return _urlopen_with_retry(url, timeout=timeout, retries=retries).decode("utf-8", errors="replace")
+def _fetch_text(url: str, timeout: int = 30, retries: int = 3, referer: str = "") -> str:
+    return _urlopen_with_retry(url, timeout=timeout, retries=retries, referer=referer).decode("utf-8", errors="replace")
 
 
-def inspect_source(url: str, width: str = "full", prefer_master: bool = True, retries: int = 3) -> Dict[str, Any]:
+def inspect_source(
+    url: str,
+    width: str = "full",
+    prefer_master: bool = True,
+    retries: int = 3,
+    referer: str = "",
+) -> Dict[str, Any]:
     upgraded_url, was_web = upgrade_openn_web_url_to_master(url)
     if was_web:
         print(
@@ -356,28 +383,28 @@ def inspect_source(url: str, width: str = "full", prefer_master: bool = True, re
 
     if is_openn_url(url):
         if url.lower().endswith(".xml"):
-            return parse_openn_tei_xml(_fetch_text(url, retries=retries), url, prefer_master=prefer_master)
+            return parse_openn_tei_xml(_fetch_text(url, retries=retries, referer=referer), url, prefer_master=prefer_master)
         # OPenn manuscript directory page -> locate *_TEI.xml automatically
-        html = _fetch_text(url, retries=retries)
+        html = _fetch_text(url, retries=retries, referer=referer)
         m = re.search(r'href="([^"]*_TEI\.xml)"', html, re.IGNORECASE)
         if m:
             tei_url = urllib.parse.urljoin(url if url.endswith("/") else url + "/", m.group(1))
-            return parse_openn_tei_xml(_fetch_text(tei_url, retries=retries), tei_url, prefer_master=prefer_master)
+            return parse_openn_tei_xml(_fetch_text(tei_url, retries=retries, referer=referer), tei_url, prefer_master=prefer_master)
         # Fallback: direct data/ subpage
         data_url = urllib.parse.urljoin(url if url.endswith("/") else url + "/", "data/")
-        html2 = _fetch_text(data_url, retries=retries)
+        html2 = _fetch_text(data_url, retries=retries, referer=referer)
         m2 = re.search(r'href="([^"]*_TEI\.xml)"', html2, re.IGNORECASE)
         if m2:
             tei_url = urllib.parse.urljoin(data_url, m2.group(1))
-            return parse_openn_tei_xml(_fetch_text(tei_url, retries=retries), tei_url, prefer_master=prefer_master)
+            return parse_openn_tei_xml(_fetch_text(tei_url, retries=retries, referer=referer), tei_url, prefer_master=prefer_master)
         raise RuntimeError(f"Could not locate OPenn *_TEI.xml manifest under {url}")
 
-    manifest = json.loads(_fetch_text(url, retries=retries))
+    manifest = json.loads(_fetch_text(url, retries=retries, referer=referer))
     return parse_iiif_manifest(manifest, width=width)
 
 
-def _download_one(item: Tuple[Dict[str, Any], Path, int]) -> str:
-    cv, out_dir, retries = item
+def _download_one(item: Tuple[Dict[str, Any], Path, int, str]) -> str:
+    cv, out_dir, retries, referer = item
     url = cv["image_url"]
     if not is_safe_https_url(url):
         raise ValueError(f"Blocked unsafe image URL: {url}")
@@ -385,7 +412,7 @@ def _download_one(item: Tuple[Dict[str, Any], Path, int]) -> str:
     safe_lbl = re.sub(r"[^0-9A-Za-z_\-]+", "_", cv["label"]).strip("_") or f"p{cv['index']:03d}"
     dest = out_dir / f"{cv['index']:03d}_{safe_lbl}{ext}"
     tmp_part = out_dir / f".{dest.name}.part"
-    raw = _urlopen_with_retry(url, timeout=120, retries=retries)
+    raw = _urlopen_with_retry(url, timeout=120, retries=retries, referer=referer)
     tmp_part.write_bytes(raw)
     tmp_part.replace(dest)
     w, h = inspect_image_dimensions(dest)
@@ -397,7 +424,7 @@ def _download_one(item: Tuple[Dict[str, Any], Path, int]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Full-Resolution IIIF v2/v3 & OPenn (BL/Penn/Genizah) Manuscript Fetcher (v3.6)."
+        description="Full-Resolution IIIF v2/v3 & OPenn (BL/Penn/Genizah/NLI) Manuscript Fetcher (v4.5)."
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -406,6 +433,7 @@ def main() -> None:
     p_ins.add_argument("--width", default="full", help="IIIF width ('full' default for max accuracy, or integer px).")
     p_ins.add_argument("--web-preview", action="store_true", help="For OPenn, inspect web/ preview instead of master/ (NOT recommended).")
     p_ins.add_argument("--retries", type=int, default=3, help="Retry attempts on transient connection resets (default 3).")
+    p_ins.add_argument("--referer", default="", help="Optional HTTP Referer header (auto-set to https://www.nli.org.il/ for nli.org.il URLs).")
 
     p_dl = sub.add_parser("download", help="Download full-resolution manuscript folios with automatic retries from IIIF or OPenn.")
     p_dl.add_argument("--manifest", "--url", dest="manifest", required=True, help="HTTPS IIIF manifest URL or OPenn manuscript/TEI URL.")
@@ -415,6 +443,7 @@ def main() -> None:
     p_dl.add_argument("--web-preview", action="store_true", help="For OPenn, download web/ instead of full-res master/ (NOT recommended).")
     p_dl.add_argument("--jobs", type=int, default=0, help="Parallel download threads (default: 1 for OPenn large master TIFFs, 3 for IIIF).")
     p_dl.add_argument("--retries", type=int, default=3, help="Retry attempts with exponential backoff on connection reset (default 3).")
+    p_dl.add_argument("--referer", default="", help="Optional HTTP Referer header (auto-set to https://www.nli.org.il/ for nli.org.il URLs).")
 
     p_chk = sub.add_parser("check-res", help="Check a local manuscript image against the 2500px minimum resolution guard.")
     p_chk.add_argument("--image", required=True, help="Path to local JPG/PNG/TIFF manuscript image.")
@@ -429,7 +458,13 @@ def main() -> None:
             print(warn, file=sys.stderr)
         return
 
-    info = inspect_source(args.manifest, width=args.width, prefer_master=not args.web_preview, retries=args.retries)
+    info = inspect_source(
+        args.manifest,
+        width=args.width,
+        prefer_master=not args.web_preview,
+        retries=args.retries,
+        referer=getattr(args, "referer", ""),
+    )
     if args.cmd == "inspect":
         sys.stdout.buffer.write((json.dumps(info, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
         return
@@ -437,7 +472,8 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     selected_idx = set(parse_page_range(args.pages, info["total_pages"]))
-    targets = [(cv, out_dir, args.retries) for cv in info["canvases"] if cv["index"] in selected_idx]
+    referer = getattr(args, "referer", "")
+    targets = [(cv, out_dir, args.retries, referer) for cv in info["canvases"] if cv["index"] in selected_idx]
     if not targets:
         print("ERROR: No matching pages found for the requested --pages range.", file=sys.stderr)
         sys.exit(1)
