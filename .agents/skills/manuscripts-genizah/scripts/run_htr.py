@@ -888,11 +888,16 @@ def evaluate_segmentation_quality(
     expected_strip_count: int = 0,
     min_width_ratio: float = 0.70,
     page_height: int = 0,
+    strip_boxes_orig: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """
-    Two-Sided Segmentation Quality Judge (v4.5):
+    Two-Sided Segmentation Quality Judge (v4.6):
     Decides `winner` in {"kraken", "strips", "manual-review"} instead of blindly assuming
     horizontal strips are always ground truth!
+    - When `strip_boxes_orig` (from `prep_metadata.json -> original_image_line_boxes`) is
+      supplied, compares Kraken baselines and deskewed/column-split strips in the unified
+      original-image coordinate space and reports `coord_space="original_image"` +
+      `orig_coord_y_match_ratio`.
     - Partitions short marginal gloss lines (`width < 0.50 * effective_tb_w`) ONLY when a
       coherent main text body exists (`>= max(4, 55% of lines)`), so Ben-Zvi 4051 (Terni:
       66 main lines + 15 marginalia vs 39 merged strips) is judged fairly while shattered
@@ -908,6 +913,9 @@ def evaluate_segmentation_quality(
     """
     reasons: List[str] = []
     judge_notes: List[str] = []
+    coord_space = "original_image" if strip_boxes_orig else "uncalibrated"
+    if strip_boxes_orig and expected_strip_count <= 0:
+        expected_strip_count = len(strip_boxes_orig)
     detected = len(lines)
     if detected == 0:
         reasons.append("Kraken detected 0 lines.")
@@ -1036,6 +1044,31 @@ def evaluate_segmentation_quality(
                     f"enhance_manuscript.py strips (delta={diff}, {rel_diff:.0%}). Inspect seg_comparison.png."
                 )
 
+    orig_coord_y_match_ratio: Optional[float] = None
+    if strip_boxes_orig and main_boxes:
+        strip_xyxy: List[Tuple[float, float, float, float]] = []
+        for sb in strip_boxes_orig:
+            bb_raw = sb.get("bbox") if isinstance(sb, dict) else sb
+            if isinstance(bb_raw, (list, tuple)) and len(bb_raw) == 4:
+                sx0, sy0, sx1, sy1 = [float(v) for v in bb_raw]
+                if sx1 > sx0 and sy1 > sy0:
+                    strip_xyxy.append((sx0, sy0, sx1, sy1))
+        if strip_xyxy:
+            matched_strips = 0
+            for sb in strip_xyxy:
+                best_yiou = 0.0
+                for kb in main_boxes:
+                    _, y_iou, x_iou = _bbox_overlap_score(sb, kb)
+                    if x_iou > 0.15 and y_iou > best_yiou:
+                        best_yiou = y_iou
+                if best_yiou >= 0.30:
+                    matched_strips += 1
+            orig_coord_y_match_ratio = round(matched_strips / float(len(strip_xyxy)), 4)
+            judge_notes.append(
+                f"Unified original-image coord comparison: {matched_strips}/{len(strip_xyxy)} strips aligned "
+                f"with Kraken baselines (match_ratio={orig_coord_y_match_ratio:.2f})."
+            )
+
     passed = winner == "kraken"
     recommended_fallback = (
         "ok"
@@ -1045,6 +1078,8 @@ def evaluate_segmentation_quality(
     return {
         "passed": passed,
         "winner": winner,
+        "coord_space": coord_space,
+        "orig_coord_y_match_ratio": orig_coord_y_match_ratio,
         "detected_lines": detected,
         "main_lines_count": main_count,
         "marginal_lines_count": len(marginal_boxes),
@@ -1797,6 +1832,7 @@ def main() -> None:
     p_cg.add_argument("--page-height", type=int, default=0, help="Optional page height in pixels to detect dropped bottom lines.")
     p_cg.add_argument("--image", default="", help="Optional manuscript image path to render side-by-side comparison PNG.")
     p_cg.add_argument("--out-comparison", default="", help="Optional output PNG path (e.g. seg_comparison.png) for manual-review inspection.")
+    p_cg.add_argument("--prep-meta", default="", help="Optional path to enhance_manuscript.py prep_metadata.json to compare deskewed/column-split strips in original image coordinates.")
 
     p_rs = sub.add_parser(
         "recognize-strips",
@@ -1910,12 +1946,33 @@ def main() -> None:
                 lines_data = raw_h
             else:
                 lines_data = []
+        strip_boxes_orig: Optional[List[Dict[str, Any]]] = None
+        exp_strips = args.expected_strips
+        if getattr(args, "prep_meta", ""):
+            pm_p = Path(args.prep_meta)
+            if pm_p.is_dir():
+                pm_p = pm_p / "prep_metadata.json"
+            if pm_p.exists():
+                pm_data = json.loads(pm_p.read_text(encoding="utf-8"))
+                sboxes = pm_data.get("original_image_line_boxes")
+                if isinstance(sboxes, list) and sboxes:
+                    strip_boxes_orig = sboxes
+                    if exp_strips <= 0:
+                        exp_strips = len(sboxes)
+                if page_h <= 0:
+                    osz = pm_data.get("orig_size")
+                    if isinstance(osz, (list, tuple)) and len(osz) >= 2:
+                        try:
+                            page_h = int(osz[1])
+                        except (TypeError, ValueError):
+                            pass
         gate = evaluate_segmentation_quality(
             lines_data,
             text_block_width=args.text_block_width,
-            expected_strip_count=args.expected_strips,
+            expected_strip_count=exp_strips,
             min_width_ratio=args.min_width_ratio,
             page_height=page_h,
+            strip_boxes_orig=strip_boxes_orig,
         )
         if args.image and args.out_comparison:
             img_p = Path(args.image)

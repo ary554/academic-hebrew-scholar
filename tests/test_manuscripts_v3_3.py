@@ -2025,6 +2025,576 @@ class TestManuscriptsV35(unittest.TestCase):
             clamped_lo = run_htr.export_focused_polygon_groups(raw_img, alto_p, root / "vc_lo", group_size=1)
             self.assertEqual(clamped_lo["group_size"], 2)
 
+    def test_42_irregular_torn_parchment_polygon_and_blue_fringe_mask_projection(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        # Irregular torn parchment polygon occupying <= 58% of the canvas width on blue museum backing,
+        # with an interior lacuna hole showing blue backing and blue tear fringes (B - R > 25)
+        w, h = 900, 1000
+        img = Image.new("RGB", (w, h), (36, 68, 128))
+        d = ImageDraw.Draw(img)
+
+        poly = [
+            (220, 75),
+            (695, 95),
+            (720, 320),
+            (665, 580),
+            (710, 880),
+            (250, 910),
+            (195, 610),
+            (235, 310),
+        ]
+        d.polygon(poly, fill=(228, 214, 188))
+
+        # Draw 10 crisp text lines across the torn parchment (y = 140..815, pitch ~75px)
+        line_ys = [140 + i * 74 for i in range(10)]
+        for idx, yy in enumerate(line_ys):
+            x0 = 265 if idx % 2 == 0 else 255
+            x1 = 640 if idx < 7 else 620
+            for gx in range(x0, x1, 14):
+                # Skip over an interior tear hole around x in [415..510], y in [390..515]
+                if 405 <= gx <= 520 and 385 <= yy <= 515:
+                    continue
+                d.rectangle([gx, yy, gx + 6, yy + 22], fill=(38, 28, 20))
+
+        # Punch an interior irregular blue tear hole with pale-blue anti-aliased fringe (B - R > 25)
+        d.ellipse([412, 392, 512, 502], fill=(95, 120, 162))
+        d.ellipse([420, 400, 504, 494], fill=(36, 68, 128))
+
+        # Run detect_fragment_masks + mask-aware segment_lines
+        mask_info = em.detect_fragment_masks(img, mode="auto")
+        self.assertTrue(mask_info["applied"], f"Expected fragment mask to activate on blue backing: {mask_info}")
+        self.assertGreaterEqual(len(mask_info["fragments"]), 1)
+        frag0 = mask_info["fragments"][0]
+        bbox = frag0["bbox"]
+        cropped_rgb = img.crop(bbox)
+        cropped_mask = frag0["mask_small"]
+        diag: Dict[str, Any] = {}
+        bands = em.segment_lines(
+            cropped_rgb.convert("L"),
+            min_line_height=12,
+            pad_ratio=0.38,
+            mask_small=cropped_mask,
+            rgb_col=cropped_rgb,
+            diagnostics=diag,
+        )
+        self.assertGreaterEqual(len(bands), 9, f"Torn parchment must NOT collapse into 1-2 bands (got {len(bands)}): {diag}")
+        self.assertLessEqual(len(bands), 11, f"Expected ~10 lines on torn parchment, got {len(bands)}: {diag}")
+        self.assertFalse(diag.get("stripe_disagreement", True), f"Interior tear hole must not trigger stripe_disagreement: {diag}")
+        self.assertIsNotNone(diag.get("pitch_px"), f"Expected anchored pitch_px to be estimated: {diag}")
+
+    def test_43_anchored_pitch_harmonic_snap_fallback_and_tear_aware_stripes(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import math
+        import enhance_manuscript as em
+
+        # 1. Harmonic snap: periodic profile with strong 2*P (140px, within lag_max=156) and weaker P (70px) peak
+        #    When h_char = 30px, valid Hebrew pitch window is [1.6*30, 3.5*30] = [48, 105].
+        #    Autocorrelation peak at lag 140px must snap cleanly to P/2 = 70px!
+        prof_2p = [
+            10.0 + 4.5 * max(0.0, math.cos(2.0 * math.pi * y / 140.0)) ** 6
+            + 7.5 * max(0.0, math.cos(2.0 * math.pi * y / 70.0)) ** 6
+            for y in range(960)
+        ]
+        res_snap = em.estimate_anchored_line_pitch(prof_2p, h_char=30.0)
+        self.assertFalse(res_snap["fallback"], f"Strong periodic signal should not fall back: {res_snap}")
+        self.assertTrue(res_snap["harmonic_snapped"], f"Expected harmonic snap from 2*P=140px to P=70px: {res_snap}")
+        self.assertIsNotNone(res_snap["pitch"])
+        self.assertGreaterEqual(res_snap["pitch"], 48.0)
+        self.assertLessEqual(res_snap["pitch"], 105.0)
+        self.assertAlmostEqual(res_snap["pitch"], 70.0, delta=6.0)
+
+        # 2. Weak autocorrelation peak (< 0.25) -> automatic fallback (pitch=None, fallback=True)
+        prof_weak = [5.0 for _ in range(600)]
+        for sp in (42, 131, 289, 341, 517):
+            for dy in range(-5, 6):
+                prof_weak[sp + dy] = 18.0 - abs(dy) * 2.0
+        res_weak = em.estimate_anchored_line_pitch(prof_weak, h_char=26.0, min_autocorr_peak=0.25)
+        self.assertTrue(res_weak["fallback"], f"Aperiodic weak-peak profile must trigger fallback: {res_weak}")
+        self.assertIsNone(res_weak["pitch"])
+
+        # 3. Tear-aware vertical stripes: a line visible ONLY in the right stripe because the left side is torn away
+        #    must be retained WITHOUT falsely marking stripe_disagreement!
+        w, h = 840, 860
+        img_tear = Image.new("RGB", (w, h), (36, 68, 128))
+        dt = ImageDraw.Draw(img_tear)
+        # L-shaped torn parchment: top 3 lines only exist on the right half (x=460..790);
+        # bottom 7 lines span full width (x=70..790)
+        dt.polygon([(450, 50), (800, 50), (800, 810), (60, 810), (60, 275), (450, 275)], fill=(230, 218, 194))
+        for li in range(10):
+            yy = 90 + li * 70
+            x0 = 475 if li < 3 else 90
+            for gx in range(x0, 775, 13):
+                dt.rectangle([gx, yy, gx + 6, yy + 20], fill=(35, 25, 18))
+
+        mi = em.detect_fragment_masks(img_tear, mode="auto")
+        self.assertTrue(mi["applied"])
+        f_tear = mi["fragments"][0]
+        crop_tear = img_tear.crop(f_tear["bbox"])
+        diag_tear: Dict[str, Any] = {}
+        bands_tear = em.segment_lines(
+            crop_tear.convert("L"),
+            min_line_height=12,
+            mask_small=f_tear["mask_small"],
+            rgb_col=crop_tear,
+            diagnostics=diag_tear,
+        )
+        self.assertGreaterEqual(len(bands_tear), 9, f"Expected torn-corner lines to be preserved (got {len(bands_tear)}): {diag_tear}")
+        self.assertLessEqual(len(bands_tear), 11, f"Expected ~10 lines on L-shaped tear, got {len(bands_tear)}: {diag_tear}")
+        self.assertFalse(
+            diag_tear.get("stripe_disagreement", False),
+            f"Lines missing only due to torn parchment must NOT trigger stripe_disagreement: {diag_tear}",
+        )
+
+    def test_44_opposing_tilt_bifolium_per_column_deskew_and_orig_coord_check_seg(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+        import run_htr
+
+        # Build a 2-column bifolium with opposing page tilts (+3.0 deg on right page, -2.5 deg on left page)
+        col_w, col_h = 560, 780
+        bg = (228, 216, 192)
+
+        def _make_page(tilt_deg: float) -> Image.Image:
+            p = Image.new("RGB", (col_w, col_h), bg)
+            dp = ImageDraw.Draw(p)
+            for li in range(10):
+                yy = 85 + li * 62
+                for gx in range(55, col_w - 55, 14):
+                    dp.rectangle([gx, yy, gx + 6, yy + 20], fill=(34, 24, 18))
+            return p.rotate(tilt_deg, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=bg)
+
+        left_col = _make_page(-2.5)
+        right_col = _make_page(3.0)
+        gutter = 110
+        spread = Image.new("RGB", (col_w * 2 + gutter, col_h), bg)
+        spread.paste(left_col, (0, 0))
+        spread.paste(right_col, (col_w + gutter, 0))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            inp = root / "bifolium_opposing.png"
+            out = root / "prep_bifolium"
+            spread.save(inp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--fragment-mask",
+                    "off",
+                    "--deskew",
+                    "--lines",
+                    "--columns",
+                    "auto",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("columns=2", proc.stdout, f"Expected auto 2-column split on bifolium: {proc.stdout}")
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(meta["columns"]), 2)
+            # Gutter cut should sit near the center of the empty gutter (~col_w + gutter/2 = 615)
+            right_x0 = meta["columns"][0]["bbox"][0]
+            self.assertGreaterEqual(right_x0, col_w - 25)
+            self.assertLessEqual(right_x0, col_w + gutter + 25)
+            # Independent per-column deskew should recover ~10 lines on EACH column (~20 total)
+            orig_boxes = meta.get("original_image_line_boxes") or []
+            self.assertGreaterEqual(len(orig_boxes), 18, f"Expected >= 18 total lines across opposing-tilt columns, got {len(orig_boxes)}")
+            self.assertLessEqual(len(orig_boxes), 22, f"Expected <= 22 total lines across opposing-tilt columns, got {len(orig_boxes)}")
+
+            # Verify invert_point_through_chain round-trip accuracy on crop + rotate chain
+            chain = [
+                {"op": "crop", "dx": 40, "dy": 30},
+                {"op": "rotate", "angle_deg": 3.5, "in_size": [500, 600], "out_size": [536, 630]},
+            ]
+            ox, oy = em.invert_point_through_chain(268.0, 315.0, chain)
+            self.assertAlmostEqual(ox, 290.0, delta=1.5)
+            self.assertAlmostEqual(oy, 330.0, delta=1.5)
+
+            # Verify run_htr.py check-seg --prep-meta compares ALTO lines in original_image coordinate space
+            alto_lines = []
+            for idx, ob in enumerate(orig_boxes):
+                x0, y0, x1, y1 = ob["bbox"]
+                alto_lines.append(
+                    f'<TextLine ID="L{idx + 1}" HPOS="{x0}" VPOS="{y0}" WIDTH="{max(10, x1 - x0)}" HEIGHT="{max(8, y1 - y0)}">'
+                    f'<String CONTENT="שורה" WC="0.92" HPOS="{x0}" VPOS="{y0}" WIDTH="{max(10, x1 - x0)}" HEIGHT="{max(8, y1 - y0)}"/>'
+                    f"</TextLine>"
+                )
+            alto_p = root / "bifolium.alto.xml"
+            alto_p.write_text(
+                f'<?xml version="1.0" encoding="UTF-8"?><alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">'
+                f'<Layout><Page WIDTH="{spread.width}" HEIGHT="{spread.height}"><PrintSpace><TextBlock ID="TB1">'
+                + "".join(alto_lines)
+                + "</TextBlock></PrintSpace></Page></Layout></alto>\n",
+                encoding="utf-8",
+            )
+            cs_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "run_htr.py"),
+                    "check-seg",
+                    "--htr",
+                    str(alto_p),
+                    "--prep-meta",
+                    str(out / "prep_metadata.json"),
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            cs_rep = json.loads(cs_proc.stdout)
+            self.assertEqual(cs_rep["coord_space"], "original_image")
+            self.assertGreaterEqual(cs_rep["orig_coord_y_match_ratio"], 0.85, f"Expected original-coord Y-match >= 0.85: {cs_rep}")
+
+    def test_45_cardboard_mat_white_ruler_rejection_and_diagonal_marginalia_guard(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        # 1. Border-connected pale-gray cardboard mat + white shelfmark/ruler card must be stripped by detect_fragment_masks
+        w, h = 920, 1080
+        img = Image.new("RGB", (w, h), (208, 206, 202))  # pale-gray cardboard mat border
+        d = ImageDraw.Draw(img)
+        # Inner dark/blue cutout well
+        d.rectangle([70, 75, 850, 995], fill=(42, 66, 114))
+        # White rectangular ruler/shelfmark card at bottom of cutout
+        d.rectangle([160, 885, 740, 965], fill=(246, 246, 244))
+        for rx in range(190, 710, 20):
+            d.rectangle([rx, 900, rx + 3, 940], fill=(35, 35, 35))
+        # Warm parchment fragment inside cutout
+        d.rectangle([170, 130, 760, 825], fill=(224, 206, 174))
+        for li in range(9):
+            yy = 175 + li * 66
+            for gx in range(215, 720, 14):
+                d.rectangle([gx, yy, gx + 6, yy + 20], fill=(40, 28, 20))
+
+        m = em.detect_fragment_masks(img, mode="auto")
+        self.assertTrue(m["applied"], f"Cardboard mat + white ruler must be masked out: {m}")
+        self.assertGreaterEqual(len(m["fragments"]), 1)
+        bx0, by0, bx1, by1 = m["fragments"][0]["bbox"]
+        self.assertGreaterEqual(bx0, 120, f"Left cardboard frame was not stripped: bbox={(bx0, by0, bx1, by1)}")
+        self.assertLessEqual(bx1, 800, f"Right cardboard frame was not stripped: bbox={(bx0, by0, bx1, by1)}")
+        self.assertLessEqual(by1, 865, f"Bottom white ruler/cardboard was not stripped: bbox={(bx0, by0, bx1, by1)}")
+
+        # 2. Diagonal marginalia guard: horizontal body lines grazed at one edge are preserved,
+        #    while a pure >60% diagonal (>=18deg) note in the margin is rejected from main body lines
+        #    and captured in uncovered_regions with non-zero rotation!
+        w2, h2 = 900, 940
+        img2 = Image.new("RGB", (w2, h2), (38, 70, 124))
+        d2 = ImageDraw.Draw(img2)
+        d2.rectangle([80, 70, 820, 870], fill=(230, 218, 194))
+        # 10 horizontal body lines in the main body [290..760]
+        for li in range(10):
+            yy = 165 + li * 62
+            for gx in range(295, 755, 13):
+                d2.rectangle([gx, yy, gx + 6, yy + 20], fill=(34, 24, 18))
+        # Diagonal ~40deg marginal block in left margin grazing lines 3..5 at the left edge
+        diag_note = Image.new("RGBA", (175, 62), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(diag_note)
+        for gx in range(8, 165, 11):
+            dd.rectangle([gx, 10, gx + 5, 25], fill=(32, 22, 16, 255))
+            dd.rectangle([gx, 36, gx + 5, 51], fill=(32, 22, 16, 255))
+        diag_rot = diag_note.rotate(40, expand=True, resample=Image.Resampling.BICUBIC)
+        img2.paste(diag_rot, (115, 270), diag_rot)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            inp2 = root / "diag_guard.png"
+            out2 = root / "prep_diag"
+            img2.save(inp2)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp2),
+                    "--out-dir",
+                    str(out2),
+                    "--fragment-mask",
+                    "auto",
+                    "--lines",
+                    "--columns",
+                    "1",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            meta2 = json.loads((out2 / "prep_metadata.json").read_text(encoding="utf-8"))
+            orig_lines_2 = meta2.get("original_image_line_boxes") or []
+            self.assertEqual(len(orig_lines_2), 10, f"All 10 horizontal body lines must be preserved: {len(orig_lines_2)}")
+            um = json.loads((out2 / "uncovered_regions" / "uncovered_manifest.json").read_text(encoding="utf-8"))
+            rot_regs = [r for r in (um.get("regions") or []) if abs(float(r.get("rotation_deg", 0.0))) >= 15.0]
+            self.assertGreaterEqual(len(rot_regs), 1, f"Diagonal marginalia must be exported with non-zero rotation: {um}")
+
+    def test_46_split_spread_microfilm_ink_retention_no_check_and_nli_fl_id(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import benchmark_manuscripts as bm
+
+        # 1. Wide B&W 2-page microfilm spread with dark central spine gutter -> --split-spread splits into 2 RTL pages
+        #    and retains >= 85% grayscale ink!
+        w, h = 1520, 920
+        spread = Image.new("L", (w, h), 226)
+        ds = ImageDraw.Draw(spread)
+        # Outer dark microfilm borders + dark central spine band at x in [725..795]
+        ds.rectangle([0, 0, 45, h], fill=18)
+        ds.rectangle([w - 45, 0, w, h], fill=18)
+        ds.rectangle([0, 0, w, 35], fill=18)
+        ds.rectangle([0, h - 35, w, h], fill=18)
+        ds.rectangle([725, 0, 795, h], fill=28)
+
+        # Left page (folio verso): 9 lines; Right page (folio recto): 9 lines
+        for li in range(9):
+            yy = 100 + li * 82
+            for gx in range(95, 685, 14):
+                ds.rectangle([gx, yy, gx + 6, yy + 20], fill=32)
+            for gx in range(835, 1425, 14):
+                ds.rectangle([gx, yy, gx + 6, yy + 20], fill=32)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            inp = root / "microfilm_spread.png"
+            out = root / "prep_spread"
+            spread.save(inp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--fragment-mask",
+                    "auto",
+                    "--split-spread",
+                    "--lines",
+                    "--columns",
+                    "1",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn("split_spread=2pages", proc.stdout.lower(), f"Expected split_spread in CLI output: {proc.stdout}")
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertTrue(meta["split_spread"])
+            self.assertIsNotNone(meta.get("split_x"))
+            self.assertGreaterEqual(meta["split_x"], 680)
+            self.assertLessEqual(meta["split_x"], 840)
+            self.assertGreaterEqual(float(meta.get("grayscale_ink_retention_pct") or 0.0), 85.0)
+            self.assertEqual(len(meta.get("spread_pages") or []), 2)
+            self.assertTrue((out / "07_lines_overview.png").exists())
+            self.assertGreaterEqual(len(meta.get("original_image_line_boxes") or []), 16)
+
+        # 2. Honest "no-check" status in benchmark_manuscripts when zero assertions are configured
+        status_nc, _checks_nc = bm.evaluate_target_assertions(
+            {"id": "unverified-sample"}, detected_lines=25, catchwords=0, meta={}
+        )
+        self.assertEqual(status_nc, "no-check")
+
+        # 3. _select_nli_canvas matches explicit nli_fl_id (FL21914919) regardless of canvas label/index
+        fake_canvases = [
+            {"id": "https://iiif.nli.org.il/canvas/c1", "label": "Page 131", "image_url": "https://iiif.nli.org.il/IIIFv21/FL00000001/full/max/0/default.jpg"},
+            {"id": "https://iiif.nli.org.il/canvas/c2", "label": "Page 999", "image_url": "https://iiif.nli.org.il/IIIFv21/FL21914919/full/max/0/default.jpg"},
+        ]
+        chosen = bm._select_nli_canvas(fake_canvases, {"id": "benzvi-4051-132", "nli_fl_id": "FL21914919", "page_index": 1})
+        self.assertIn("FL21914919", chosen["image_url"])
+
+        # 4. --list --split holdout returns the 3 frozen held-out Genizah targets
+        proc_h = subprocess.run(
+            [sys.executable, str(SCRIPTS / "benchmark_manuscripts.py"), "--list", "--split", "holdout"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        holdouts = json.loads(proc_h.stdout)
+        self.assertEqual(len(holdouts), 3)
+        self.assertEqual({t["id"] for t in holdouts}, {"ts-e1-1", "ts-g1-1", "ts-13j13-1"})
+
+    def test_47_interior_short_square_script_paragraph_ending_rescue(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        # Simulate a classical square-script Hebrew Mishnah/Genizah folio (like T-S AS 105.140)
+        # where letters are hollow rectangles (heavy top roof + bottom base + thin vertical stems),
+        # and line 4 is a short 1-word paragraph-ending line (~11% width, e.g. "בלבד") sitting at
+        # grid position 1*P below line 3 and 1*P above line 5!
+        w, h = 920, 1020
+        img = Image.new("RGB", (w, h), (36, 68, 128))
+        d = ImageDraw.Draw(img)
+        d.rectangle([50, 45, 870, 975], fill=(230, 218, 192))
+
+        def _draw_hollow_square_word(x_start: int, y_top: int, n_letters: int, lh: int = 30) -> None:
+            for k in range(n_letters):
+                lx = x_start + k * 24
+                # Top horizontal roof bar (5px)
+                d.rectangle([lx, y_top, lx + 17, y_top + 5], fill=(32, 22, 16))
+                # Bottom horizontal base bar (5px)
+                d.rectangle([lx, y_top + lh - 5, lx + 17, y_top + lh], fill=(32, 22, 16))
+                # Thin vertical walls leaving a hollow white interior (~18px tall)
+                d.rectangle([lx + 14, y_top, lx + 17, y_top + lh], fill=(32, 22, 16))
+                d.rectangle([lx, y_top + 10, lx + 3, y_top + lh], fill=(32, 22, 16))
+
+        pitch = 88
+        for li in range(10):
+            yy = 85 + li * pitch
+            if li == 3:
+                # Short 1-word paragraph ending (~96px = 11.7% of text width)
+                _draw_hollow_square_word(235, yy, n_letters=4, lh=30)
+            else:
+                # Full-width text line (25 square letters)
+                for gx in range(110, 810, 110):
+                    _draw_hollow_square_word(gx, yy, n_letters=4, lh=30)
+
+        mi = em.detect_fragment_masks(img, mode="auto")
+        self.assertTrue(mi["applied"])
+        f0 = mi["fragments"][0]
+        crop = img.crop(f0["bbox"])
+        diag: Dict[str, Any] = {}
+        bands = em.segment_lines(
+            crop.convert("L"),
+            min_line_height=12,
+            mask_small=f0["mask_small"],
+            rgb_col=crop,
+            diagnostics=diag,
+        )
+        self.assertEqual(
+            len(bands),
+            10,
+            f"Short 1-word hollow square-script paragraph ending must be rescued cleanly into 10 lines (got {len(bands)}): {diag}",
+        )
+
+    def test_48_benchmark_evaluate_cer_multiline_concat_and_raw_ab_delta(self) -> None:
+        import benchmark_manuscripts as bm
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gt_dir = root / "gt"
+            htr_dir = root / "htr"
+            raw_dir = root / "htr_raw"
+            gt_dir.mkdir()
+            (htr_dir / "ts-h-5-153").mkdir(parents=True)
+            (raw_dir / "ts-h-5-153").mkdir(parents=True)
+
+            # Ground truth with FGP diplomatic brackets
+            (gt_dir / "ts-h-5-153.txt").write_text(
+                "1. שלום [השלמה] [וי]אמר רבנו\n"
+                "2. כל היוצא מן העץ אין מדליקין בו\n",
+                encoding="utf-8",
+            )
+            # Multi-column RTL HTR outputs (col1 + col2 -> must concatenate in order!)
+            (htr_dir / "ts-h-5-153" / "col1_htr_lines.json").write_text(
+                json.dumps({"lines": [{"line_no": 1, "text": "שלום ויאמר רבנו"}]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            (htr_dir / "ts-h-5-153" / "col2_htr_lines.json").write_text(
+                json.dumps({"lines": [{"line_no": 1, "text": "כל היוצא מן העץ אין מדליקין בו"}]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            # Noisier raw-scan HTR baseline (higher CER/WER)
+            (raw_dir / "ts-h-5-153" / "raw_htr_lines.json").write_text(
+                json.dumps(
+                    {
+                        "lines": [
+                            {"line_no": 1, "text": "שלוס יאמר רבו"},
+                            {"line_no": 2, "text": "כל היצא מן העץ אן מדלקין בי"},
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            # Verify CLI evaluate-cer JSON output + raw-vs-v4.6 A/B ΔCER
+            proc_json = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "benchmark_manuscripts.py"),
+                    "evaluate-cer",
+                    "--htr-dir",
+                    str(htr_dir),
+                    "--gt-dir",
+                    str(gt_dir),
+                    "--raw-htr-dir",
+                    str(raw_dir),
+                    "--format",
+                    "json",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            rep = json.loads(proc_json.stdout)
+            self.assertEqual(rep["evaluated_count"], 1)
+            row = rep["rows"][0]
+            self.assertEqual(row["id"], "ts-h-5-153")
+            self.assertEqual(row["htr_lines"], 2, "Multi-column HTR JSONs must be concatenated into 2 lines")
+            self.assertEqual(row["wer_excl_partial_pct"], 0.0)
+            self.assertLess(row["cer_pct"], row["raw_cer_pct"])
+            self.assertLess(row["cer_delta_pct"], 0.0, f"Expected negative ΔCER improvement vs raw: {row}")
+
+            # Verify Markdown rendering includes CER/WER and ΔCER columns
+            md = bm.render_cer_summary_md(rep)
+            self.assertIn("Raw CER", md)
+            self.assertIn("ΔCER", md)
+            self.assertIn("ts-h-5-153", md)
+
+            # Verify render_summary_md displays CER / WER column when present on benchmark rows
+            sum_md = bm.render_summary_md(
+                [
+                    {
+                        "id": "ts-h-5-153",
+                        "split": "dev",
+                        "shelfmark": "T-S H 5.153",
+                        "status": "pass",
+                        "detected_lines": 36,
+                        "expected_lines": 36,
+                        "line_tolerance": 2,
+                        "deskew_angle": -2.0,
+                        "deskew_gain_pct": 33.2,
+                        "download_source": "CUDL-IIIF",
+                        "image_dimensions": "2000x1077",
+                        "elapsed_s": 14.5,
+                        "checks": ["lines=36 (ok vs 36±2)"],
+                        "cer_pct": 4.2,
+                        "wer_pct": 11.5,
+                        "cer_delta_pct": -9.8,
+                    }
+                ]
+            )
+            self.assertIn("CER / WER", sum_md)
+            self.assertIn("4.20% / 11.50%", sum_md)
+            self.assertIn("Δ-9.80pp", sum_md)
+
 
 if __name__ == "__main__":
     unittest.main()

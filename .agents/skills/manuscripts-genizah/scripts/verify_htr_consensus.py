@@ -99,13 +99,24 @@ def load_htr_lines(htr_path: Path) -> List[Dict[str, Any]]:
             return payload["detailed_lines"]
         raw_lines = payload.get("lines", []) if isinstance(payload, dict) else payload
         out: List[Dict[str, Any]] = []
-        for idx, txt in enumerate(raw_lines, start=1):
-            toks = [t for t in str(txt).split() if t]
+        for idx, item in enumerate(raw_lines, start=1):
+            if isinstance(item, dict):
+                row = dict(item)
+                row.setdefault("line_no", idx)
+                row.setdefault("zone", "Main")
+                txt_s = str(row.get("text", "")).strip()
+                row["text"] = txt_s
+                row.setdefault("mean_conf", 0.65)
+                row.setdefault("words", [{"text": t, "conf": 0.65} for t in txt_s.split() if t])
+                out.append(row)
+                continue
+            txt_s = str(item).strip()
+            toks = [t for t in txt_s.split() if t]
             out.append(
                 {
                     "line_no": idx,
                     "zone": "Main",
-                    "text": str(txt).strip(),
+                    "text": txt_s,
                     "mean_conf": 0.65,
                     "words": [{"text": t, "conf": 0.65} for t in toks],
                 }
