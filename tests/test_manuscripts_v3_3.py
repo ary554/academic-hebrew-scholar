@@ -1117,6 +1117,159 @@ class TestManuscriptsV35(unittest.TestCase):
         self.assertIn("safetensors~=0.7.0", nb_text)
         self.assertIn("/content/jabert_venv", nb_text)
 
+    def test_29_catchword_detected_on_water_stained_background_and_tight_crop(self) -> None:
+        # 1. Static guard: scale-free distribution thresholds (no hardcoded 24.0/11.0 or 60.0/30.0 caps!)
+        #    + speckle-resistant connected horizontal ink-run crop
+        src = (SCRIPTS / "enhance_manuscript.py").read_text(encoding="utf-8")
+        self.assertNotIn("min(24.0,", src)
+        self.assertNotIn("min(11.0,", src)
+        self.assertIn("d_p998", src)
+        self.assertIn("rp_p70", src)
+        self.assertIn("valid_runs", src)
+
+        # 2. Full end-to-end imaging regression test with blotchy water stains across bottom margin
+        #    (runs on GitHub CI & local machines where Pillow is installed)
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            return
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            img_path = root / "stained_catchword_folio.png"
+            blank_path = root / "stained_blank_bottom_folio.png"
+            out_dir = root / "out"
+            out_blank = root / "out_blank"
+            W, H = 1200, 1600
+            im = Image.new("RGB", (W, H), (222, 208, 174))
+            dr = ImageDraw.Draw(im)
+
+            # Heavy mottled water-stain blotches across the bottom margin (delta ~45 gray levels,
+            # breaking any naive fixed cap!)
+            for by in range(1340, 1545, 18):
+                for bx in range(140, 1020, 28):
+                    if ((bx // 28) + (by // 18)) % 2 == 0:
+                        dr.rectangle((bx, by, bx + 16, by + 11), fill=(176, 161, 128))
+
+            # 18 main text lines inside [150..1010]
+            for i in range(18):
+                y0 = 110 + i * 68
+                for x in range(150, 1010, 26):
+                    dr.rectangle((x, y0, x + 16, y0 + 34), fill=(62, 46, 30))
+
+            # Save a control copy with heavy water stains ONLY (NO catchword -> must yield catchwords=0!)
+            im.save(blank_path)
+
+            # Now add a distant dark stain spot left of catchword + compact catchword ("עלי")
+            dr.rectangle((165, 1442, 192, 1464), fill=(138, 122, 94))
+            for x in (310, 348, 386):
+                dr.rectangle((x, 1428, x + 24, 1464), fill=(48, 34, 20))
+            im.save(img_path)
+
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(img_path),
+                    "--out-dir",
+                    str(out_dir),
+                    "--lines",
+                    "--ink-mode",
+                    "bled",
+                    "--bg-normalize",
+                    "on",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn(
+                "catchwords=1",
+                proc.stdout,
+                f"Catchword must be detected even on water-stained normalized background ({proc.stdout})",
+            )
+            cw_path = out_dir / "catchword.png"
+            self.assertTrue(cw_path.exists(), "catchword.png must be written on stained folio")
+            cw_im = Image.open(cw_path)
+            self.assertLess(
+                cw_im.width,
+                300,
+                f"Catchword crop ({cw_im.width}px) stretched into distant left water stain instead of tight ink run",
+            )
+
+            proc_blank = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(blank_path),
+                    "--out-dir",
+                    str(out_blank),
+                    "--lines",
+                    "--ink-mode",
+                    "bled",
+                    "--bg-normalize",
+                    "on",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertIn(
+                "catchwords=0",
+                proc_blank.stdout,
+                f"Blank water-stained bottom margin must NOT trigger false catchword ({proc_blank.stdout})",
+            )
+
+    def test_30_disambiguate_word_auto_reexecs_isolated_jabert_venv(self) -> None:
+        import os
+
+        with tempfile.TemporaryDirectory() as td:
+            venv_dir = Path(td) / "jabert_venv"
+            bin_dir = venv_dir / "bin"
+            bin_dir.mkdir(parents=True)
+            fake_py = bin_dir / "python3"
+            fake_py.write_text(
+                f"#!{sys.executable}\n"
+                "import json, os, sys\n"
+                "print('REEXEC_OK:' + json.dumps({'reexec': os.environ.get('_JABERT_VENV_REEXEC'), 'args': sys.argv[1:]}))\n",
+                encoding="utf-8",
+            )
+            os.chmod(fake_py, 0o755)
+
+            env = dict(os.environ)
+            env["JABERT_VENV_DIR"] = str(venv_dir)
+            env.pop("_JABERT_VENV_REEXEC", None)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "disambiguate_word.py"),
+                    "--word",
+                    "ואלבתאב",
+                    "--tradition",
+                    "oriental-karaite",
+                    "--use-jabert",
+                    "--context-line",
+                    "קאל אלקרקסאני פי ואלבתאב אלאול",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                env=env,
+                check=True,
+            )
+            # Only expect re-exec when active Python lacks transformers/torch (the standard case)
+            import importlib.util
+            if importlib.util.find_spec("transformers") is None or importlib.util.find_spec("torch") is None:
+                self.assertIn("REEXEC_OK:", proc.stdout)
+                payload = json.loads(proc.stdout.split("REEXEC_OK:", 1)[1].strip())
+                self.assertEqual(payload["reexec"], "1")
+                self.assertIn("--use-jabert", payload["args"])
+                self.assertIn("ואלבתאב", payload["args"])
+
 
 if __name__ == "__main__":
     unittest.main()

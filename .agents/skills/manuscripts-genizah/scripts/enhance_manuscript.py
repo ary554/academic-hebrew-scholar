@@ -890,13 +890,26 @@ def detect_catchword_box(
     b_b = sub_bg.tobytes()
     diffs = [max(0, bv - sv) for sv, bv in zip(s_b, b_b)]
 
-    # Noise floor from 90th percentile of positive background fluctuations (paper grain)
-    sample_d = sorted(diffs[:: max(1, len(diffs) // 1000)])
-    d_p90 = float(sample_d[int(0.90 * (len(sample_d) - 1))]) if sample_d else 4.0
-    d_p98 = float(sample_d[int(0.98 * (len(sample_d) - 1))]) if sample_d else 10.0
-    # Catchword ink must exceed paper grain cleanly
-    px_thr = max(9.5, min(24.0, max(d_p90 * 2.2, d_p98 * 0.65)))
-    peak_thr = max(4.2, min(11.0, d_p90 * 1.45 + 1.8))
+    # Scale-free noise-vs-ink statistics (zero magic upper caps!):
+    # Since `diffs = max(0, blur - pixel)`, ~50% of background pixels are 0 and the positive
+    # half-normal tail follows stain/grain sigma. Even on a tight bottom margin, a compact
+    # catchword covers <15% of pixels, so d_p75 / d_p85 strictly measure background/stain noise
+    # while d_p998 measures the real ink peak darkness.
+    sample_d = sorted(diffs[:: max(1, len(diffs) // 2000)])
+    n_sd = len(sample_d)
+    d_p75 = float(sample_d[int(0.75 * (n_sd - 1))]) if n_sd else 2.0
+    d_p85 = float(sample_d[int(0.85 * (n_sd - 1))]) if n_sd else 4.0
+    d_p998 = float(sample_d[min(n_sd - 1, int(0.998 * (n_sd - 1)))]) if n_sd else 0.0
+
+    # If the darkest 0.2% pixels don't rise cleanly above background stain texture, no catchword exists
+    noise_sigma_est = max(d_p85, d_p75 * 1.5)
+    if d_p998 < max(12.0, noise_sigma_est * 2.2 + 8.0):
+        return None
+
+    # Place pixel threshold strictly between 3-sigma stain ceiling and ink peak (no hardcoded 24/60 cap!)
+    stain_ceil = max(9.5, noise_sigma_est * 2.6 + 4.0)
+    px_thr = min(d_p998 * 0.72, max(stain_ceil, d_p998 * 0.35))
+    px_thr = max(9.5, px_thr)
 
     # Tight 2-3 letter word window (~9% of left-side text block, fits short words like עלי)
     win = max(10, min(48, int(sw * 0.095)))
@@ -915,6 +928,15 @@ def detect_catchword_box(
         w_end = min(sw, best_x + win)
         win_max = float(max(diffs[off + best_x : off + w_end])) if w_end > best_x else 0.0
         row_peaks.append((best_w / max(1, win), best_x, win_max))
+
+    # Empirical background baseline of row_peaks: >=70% of bottom-margin rows have no catchword,
+    # so rp_p70 adapts automatically to post-normalization water stains without any magic cap!
+    rp_sorted = sorted(rp[0] for rp in row_peaks)
+    rp_p70 = rp_sorted[int(0.70 * (len(rp_sorted) - 1))] if rp_sorted else 0.0
+    rp_max = rp_sorted[-1] if rp_sorted else 0.0
+    if rp_max < max(4.2, rp_p70 + 3.5):
+        return None
+    peak_thr = max(4.2, noise_sigma_est * 1.45 + 1.8, rp_p70 + max(3.5, (rp_max - rp_p70) * 0.32))
 
     active_flags: List[bool] = []
     for y, (peak_mean, _bx, win_max) in enumerate(row_peaks):
@@ -948,6 +970,9 @@ def detect_catchword_box(
         return None
 
     # Pick strongest compact catchword cluster (height <= 2.6 * scaled_line_h, width <= 72% of search strip)
+    # and crop tightly around the strongest connected horizontal ink run so distant left-margin stains
+    # do not stretch the catchword box outward.
+    bridge_gap = max(5, int(round(scaled_line_h * 0.70)))
     best_cluster: Optional[Tuple[int, int, int, int]] = None
     best_score = -1.0
     for ry0, ry1 in clusters:
@@ -960,7 +985,9 @@ def detect_catchword_box(
         # Reject full-bottom-edge artifacts sitting flush against the bottom border
         if ry1 >= sh - 2 and ch < min_cluster_h + 2:
             continue
-        ink_xs: List[int] = []
+        col_mass = [0.0] * sw
+        col_ink_rows = [0] * sw
+        total_ink_px = 0
         peak_sum = 0.0
         box_min_v = 255
         box_max_v = 0
@@ -968,26 +995,54 @@ def detect_catchword_box(
             peak_sum += row_peaks[y][0]
             off = y * sw
             for x in range(x_min_scan, sw):
-                if diffs[off + x] >= px_thr:
-                    ink_xs.append(x)
+                d = diffs[off + x]
+                if d >= px_thr:
+                    col_ink_rows[x] += 1
+                    col_mass[x] += float(d)
+                    total_ink_px += 1
                 v = s_b[off + x]
                 if v < box_min_v:
                     box_min_v = v
                 if v > box_max_v:
                     box_max_v = v
-        if len(ink_xs) < 6 or (box_max_v - box_min_v) < 16:
+        if total_ink_px < 6 or (box_max_v - box_min_v) < 16:
             continue
-        # Trim isolated outlier specks using 3rd..97th percentile horizontal bounds when enough ink pixels exist
-        ink_xs.sort()
-        if len(ink_xs) >= 24:
-            ix0 = ink_xs[int(0.02 * (len(ink_xs) - 1))]
-            ix1 = ink_xs[int(0.98 * (len(ink_xs) - 1))]
-        else:
-            ix0, ix1 = ink_xs[0], ink_xs[-1]
-        cw = ix1 - ix0 + 1
-        if cw > int(sw * 0.72) or cw < 6:
+
+        # Require >=2 vertical ink pixels per column (or >=12% of cluster height) so isolated 1px
+        # noise specks cannot bridge the catchword into a distant left-margin water stain.
+        min_col_rows = max(2, int(round(ch * 0.12)))
+        if max(col_ink_rows) < min_col_rows:
+            min_col_rows = 1
+
+        # Build connected horizontal ink runs (bridging normal inter-letter spaces up to `bridge_gap`)
+        # and keep the strongest run (highest ink mass), isolating the catchword from margin stains.
+        runs: List[Tuple[int, int, float]] = []
+        r_start: Optional[int] = None
+        r_end = -1
+        r_mass = 0.0
+        for x in range(x_min_scan, sw):
+            if col_ink_rows[x] >= min_col_rows:
+                if r_start is None:
+                    r_start = x
+                    r_end = x
+                    r_mass = col_mass[x]
+                elif x - r_end <= bridge_gap:
+                    r_end = x
+                    r_mass += col_mass[x]
+                else:
+                    runs.append((r_start, r_end, r_mass))
+                    r_start = x
+                    r_end = x
+                    r_mass = col_mass[x]
+        if r_start is not None:
+            runs.append((r_start, r_end, r_mass))
+
+        # Prefer the highest-mass horizontal run that fits catchword proportions (6px <= cw <= 72% sw)
+        valid_runs = [r for r in runs if 6 <= (r[1] - r[0] + 1) <= int(sw * 0.72)]
+        if not valid_runs:
             continue
-        score = peak_sum / max(1, ch)
+        ix0, ix1, best_run_mass = max(valid_runs, key=lambda r: (r[2], r[1] - r[0]))
+        score = (peak_sum / max(1, ch)) + (best_run_mass / max(1.0, ch * 100.0))
         if score > best_score:
             best_score = score
             best_cluster = (ix0, ry0, ix1, ry1)

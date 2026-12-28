@@ -30,9 +30,12 @@ Usage:
 """
 
 import argparse
+import importlib.util
 import itertools
 import json
+import os
 import re
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -328,6 +331,59 @@ def lookup_otzaria_book(words: List[str], book_filter: str) -> Dict[str, int]:
             sys.path.remove(str(mcp_dir))
 
 
+def _find_jabert_python() -> Optional[Path]:
+    """
+    Locates the isolated JABERT venv Python created by `setup_htr_linux.sh --with-jabert`
+    or Google Colab Cell 1 (`/content/jabert_venv`), so regular `python3 disambiguate_word.py
+    --use-jabert` works seamlessly without requiring users or agents to specify the venv path.
+    """
+    candidates: List[Path] = []
+    env_dir = os.environ.get("JABERT_VENV_DIR", "").strip()
+    if env_dir:
+        candidates.append(Path(env_dir) / "bin" / "python3")
+        candidates.append(Path(env_dir) / "bin" / "python")
+        candidates.append(Path(env_dir) / "Scripts" / "python.exe")
+    home_venv = Path.home() / ".cache" / "academic-hebrew-scholar" / "jabert_venv"
+    candidates.extend(
+        [
+            home_venv / "bin" / "python3",
+            home_venv / "bin" / "python",
+            home_venv / "Scripts" / "python.exe",
+            Path("/content/jabert_venv/bin/python3"),
+            Path("/content/jabert_venv/bin/python"),
+        ]
+    )
+    for cand in candidates:
+        if cand.exists() and os.access(cand, os.X_OK):
+            return cand
+    return None
+
+
+def _maybe_reexec_in_jabert_venv() -> None:
+    """
+    If `--use-jabert` was requested under a Python interpreter that lacks `transformers`/`torch`,
+    transparently re-run this script inside the isolated `jabert_venv` when present.
+    """
+    if os.environ.get("_JABERT_VENV_REEXEC") == "1":
+        return
+    has_tf = importlib.util.find_spec("transformers") is not None
+    has_torch = importlib.util.find_spec("torch") is not None
+    if has_tf and has_torch:
+        return
+    venv_py = _find_jabert_python()
+    if venv_py is None:
+        return
+    try:
+        if venv_py.resolve() == Path(sys.executable).resolve():
+            return
+    except OSError:
+        pass
+    env = dict(os.environ)
+    env["_JABERT_VENV_REEXEC"] = "1"
+    proc = subprocess.run([str(venv_py), str(Path(__file__).resolve()), *sys.argv[1:]], env=env)
+    sys.exit(proc.returncode)
+
+
 def score_candidates_with_jabert(
     context_line: str,
     candidates: List[str],
@@ -579,6 +635,9 @@ def main() -> None:
     ap.add_argument("--jabert-model", default=JABERT_MODEL_ID, help="Hugging Face model ID or local path for JABERT (default: MiDRASH-ERC/JABERT).")
     ap.add_argument("--top", type=int, default=15, help="Max ranked candidates to show.")
     args = ap.parse_args()
+
+    if args.use_jabert:
+        _maybe_reexec_in_jabert_venv()
 
     use_ja = (args.language == "judeo-arabic") or (
         args.language == "auto" and args.tradition.lower() in JA_TRADITIONS
