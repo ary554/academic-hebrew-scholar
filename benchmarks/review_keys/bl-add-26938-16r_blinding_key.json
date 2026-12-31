@@ -33,6 +33,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויהיי בני גח הינאים מן התבה נום ירם ויפת",
         "MiDRASH_Gen_01": "ויהיו בני נח היינאים מן התבה שם וחם ויפת",
@@ -73,6 +74,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וים הוא אב ˙ כנען שלשוה אלה בני נח",
         "MiDRASH_Gen_01": "ולם הוא אבי כנען שלשה אלה בני נח",
@@ -113,6 +115,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ומאלה נפעה כל הארץ : ויחל נח איש האדנוה",
         "MiDRASH_Gen_01": "ומאלה נפצה כל הארץ ייחל נח איש האדנוה",
@@ -149,6 +152,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וינע כרף וישת מין היין וישכר ייתגל בתיך",
         "MiDRASH_Gen_01": "ויטע כרם וישת מן היין וישכר ויתגל בתוך",
@@ -185,6 +189,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אהלה : יירא הם אבי כנען את ערית אביו",
         "MiDRASH_Gen_01": "אהלה וירא הם אבי כגען את ערות אביו",
@@ -225,6 +230,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וצד לשני אחיו בחיץ : ויקף שם ויפת את",
         "MiDRASH_Gen_01": "ויגר לשני אחיו בחוץ וויקה שם ויפת את",
@@ -265,6 +271,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "השמלה וישיצוי על שכם שניהם וילכו אחרנית",
         "MiDRASH_Gen_01": "השמלה וישימו על שכם שניהם וילכל אחרנית",
@@ -305,6 +312,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויכסו את ערית אניהם ופניהם אחרנית",
         "MiDRASH_Gen_01": "ויכסו את ערות אוניהם ופניהם אחרנית",
@@ -341,6 +349,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וערות אביהם לא ראו וייקץ נח מצו וידע",
         "MiDRASH_Gen_01": "וערות אביהם לא ראו וייקין נח נוינו וידע",
@@ -381,6 +390,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את כל אשר עשה לי בני הקנון : ויאמר ארור",
         "MiDRASH_Gen_01": "את כל אשר עשה לו בגי הקטן : ויאמר ארור",
@@ -421,6 +431,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בגען עבד עברים יהיה לאחיו : ויאמר ברוך",
         "MiDRASH_Gen_01": "בגען עבד עברים יהיה לאחיו וויאמר ברוך",
@@ -449,6 +460,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אלהים ליפת וישכן באהלי שם ויהי כנען",
         "MiDRASH_Gen_01": "אלהים ליפת וישכן באהלי שם ויהי כנען",
@@ -489,6 +501,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עבד לביו : ויחי גח אחר הנבול שלש מאת",
         "MiDRASH_Gen_01": "עבד למו : ויחצח אחר המביל שלש מאות",

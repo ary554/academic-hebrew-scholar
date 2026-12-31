@@ -207,6 +207,44 @@
     font-size: 0.86rem;
     padding: 16px;
   }
+  .next-line-preview {
+    background: #f5efe4;
+    border: 1px solid #dfd6c7;
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-bottom: 14px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.84rem;
+    color: #463f35;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .next-line-preview .next-hebrew {
+    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .flag-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .flag-btn {
+    border: 1.5px solid var(--border);
+    background: #faf8f4;
+    font-weight: 600;
+    padding: 6px 12px;
+  }
+  .flag-btn.flagged-on {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    color: var(--warn);
+  }
   .option-list {
     display: grid;
     gap: 10px;
@@ -647,8 +685,9 @@
             const ry = Math.max(0, Math.round(region.y * sy));
             const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
             const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
-            const outW = Math.min(1200, Math.max(rw, 720));
-            const outH = Math.max(60, Math.round((rh / Math.max(1, rw)) * outW));
+            // 2x-3x master magnification (up to 2800px) so fine strokes like ד/ר and ב/כ remain crisp
+            const outW = Math.min(2800, Math.max(Math.round(rw * 2), 1600));
+            const outH = Math.max(90, Math.round((rh / Math.max(1, rw)) * outW));
 
             const wrap = document.createElement("div");
             wrap.className = "crop-stage-wrap";
@@ -660,6 +699,8 @@
             canvas.height = outH;
             canvas.style.filter = filterCss;
             const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
             ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
             wrap.appendChild(canvas);
 
@@ -758,6 +799,13 @@
       })
       .join("");
 
+    const curFlags = (dec && Array.isArray(dec.diplomatic_flags)) ? dec.diplomatic_flags : [];
+    const nextLineHtml = item.next_line_start
+      ? '<div class="next-line-preview"><span>תחילת השורה הבאה (לזיהוי ראשית מילה בסוף שורה):</span><span class="next-hebrew">«' +
+        escapeHtml(item.next_line_start) +
+        "»</span></div>"
+      : "";
+
     elStage.innerHTML =
       '<div class="' +
       bannerClass +
@@ -773,6 +821,9 @@
       '<div class="crop-controls">' +
       '<button type="button" id="btnZoomIn">הגדל +</button>' +
       '<button type="button" id="btnZoomOut">הקטן −</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 1.0 ? ' active-toggle' : '') + '" data-zoom="1">1×</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 2.0 ? ' active-toggle' : '') + '" data-zoom="2">2×</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 3.0 ? ' active-toggle' : '') + '" data-zoom="3">3×</button>' +
       '<button type="button" id="btnInvert"' +
       (state.invert ? ' class="active-toggle"' : "") +
       '>הפוך צבעים</button>' +
@@ -782,25 +833,34 @@
       '<button type="button" id="btnGuide"' +
       (state.showTargetGuide ? ' class="active-toggle"' : "") +
       '>מסגרת שורה</button>' +
-      '<span class="crop-caption">חיתוך הקשר: שורה מעל + שורת מטרה + שורה מתחת</span>' +
+      '<span class="crop-caption">חיתוך הקשר בהגדלה (שורה מעל + שורת מטרה + שורה מתחת · זום ' + state.zoom.toFixed(1) + '×)</span>' +
       "</div>" +
       '<div id="cropFrame" class="crop-frame"></div>' +
+      nextLineHtml +
       '<div class="option-list">' +
       optionsHtml +
       "</div>" +
       '<div class="editor-box">' +
-      '<label for="customReading">תעתיק דיפלומטי סופי לאישור (שכבה דיפלומטית בלבד — ללא פתיחת ראשי תיבות):</label>' +
+      '<label for="customReading">תעתיק דיפלומטי סופי לאישור (שכבה דיפלומטית בלבד — ללא נרמול וללא פתיחת ראשי תיבות):</label>' +
       '<input id="customReading" class="editor-input" type="text" value="' +
       escapeHtml(editorVal) +
       '" />' +
+      '<div class="flag-bar">' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("anticipation") ? ' flagged-on' : '') + '" data-flag="anticipation" data-ins=" ⟦⟧">ראשית מילה (⟦⟧)</button>' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("linefiller") ? ' flagged-on' : '') + '" data-flag="linefiller" data-ins=" ~">מילוי (~)</button>' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("uncertain") ? ' flagged-on' : '') + '" data-flag="uncertain" data-ins="[?]">לא ודאי ([?])</button>' +
+      "</div>" +
       '<div class="quick-marks">' +
+      '<button type="button" data-ins="[שם:יי]">[שם:יי] סימן השם</button>' +
+      '<button type="button" data-ins="[שם:משולש]">[שם:משולש] משולש</button>' +
+      '<button type="button" data-ins="‿">‿ מילים מחוברות</button>' +
+      '<button type="button" data-ins="<>">&lt;&gt; תוספת בין השיטים</button>' +
+      '<button type="button" data-ins="⟨⟩">⟨⟩ תיקון מעל השורה</button>' +
+      '<button type="button" data-ins="̅">̅ קיצור בקו</button>' +
       '<button type="button" data-ins="׳">׳ גרש</button>' +
       '<button type="button" data-ins="״">״ גרשיים</button>' +
-      '<button type="button" data-ins="[...]">[...] נזק</button>' +
-      '<button type="button" data-ins="[?]">[?] מסופק</button>' +
-      '<button type="button" data-ins="<>">&lt;&gt; תוספת</button>' +
       '<button type="button" data-ins="{}">{} מחיקה</button>' +
-      '<button type="button" data-ins="~">~ מילוי שורה</button>' +
+      '<button type="button" data-ins="[...]">[...] נזק</button>' +
       "</div></div>" +
       '<div class="nav-footer">' +
       '<div><button type="button" id="btnPrev"' +
@@ -815,13 +875,19 @@
     mountCropView(item, filterCss);
 
     document.getElementById("btnZoomIn").onclick = () => {
-      state.zoom = Math.min(2.6, +(state.zoom + 0.2).toFixed(2));
+      state.zoom = Math.min(4.0, +(state.zoom + 0.25).toFixed(2));
       renderCurrent();
     };
     document.getElementById("btnZoomOut").onclick = () => {
-      state.zoom = Math.max(0.6, +(state.zoom - 0.2).toFixed(2));
+      state.zoom = Math.max(0.75, +(state.zoom - 0.25).toFixed(2));
       renderCurrent();
     };
+    elStage.querySelectorAll(".zoom-preset").forEach((btn) => {
+      btn.onclick = () => {
+        state.zoom = Number(btn.getAttribute("data-zoom") || 1);
+        renderCurrent();
+      };
+    });
     document.getElementById("btnInvert").onclick = () => {
       state.invert = !state.invert;
       renderCurrent();
@@ -841,13 +907,48 @@
         const idx = Number(btn.getAttribute("data-opt-idx"));
         const opt = item.options[idx];
         elInput.value = opt.text || "";
+        const prevFlags = (state.decisions[item.review_id] && state.decisions[item.review_id].diplomatic_flags) || [];
         state.decisions[item.review_id] = {
           chosen_option_id: opt.option_id,
           final_text: opt.text || "",
           edited: false,
+          diplomatic_flags: prevFlags,
           review_mode: item.review_mode,
           resolved_at_sec: elapsedSeconds(),
         };
+        renderCurrent();
+      };
+    });
+
+    elStage.querySelectorAll(".flag-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const flagName = btn.getAttribute("data-flag") || "";
+        const tok = btn.getAttribute("data-ins") || "";
+        const cur = state.decisions[item.review_id] || {
+          chosen_option_id: "custom_edit",
+          final_text: elInput.value,
+          edited: true,
+          diplomatic_flags: [],
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        const flags = new Set(Array.isArray(cur.diplomatic_flags) ? cur.diplomatic_flags : []);
+        if (flags.has(flagName)) {
+          flags.delete(flagName);
+        } else {
+          flags.add(flagName);
+          const pos = elInput.selectionStart ?? elInput.value.length;
+          const end = elInput.selectionEnd ?? pos;
+          if (flagName === "anticipation" && end > pos) {
+            elInput.value = elInput.value.slice(0, pos) + "⟦" + elInput.value.slice(pos, end) + "⟧" + elInput.value.slice(end);
+          } else if (tok && !elInput.value.includes(tok.trim())) {
+            elInput.value = elInput.value.slice(0, pos) + tok + elInput.value.slice(end);
+          }
+        }
+        cur.final_text = elInput.value;
+        cur.diplomatic_flags = Array.from(flags);
+        cur.edited = true;
+        state.decisions[item.review_id] = cur;
         renderCurrent();
       };
     });
@@ -883,10 +984,12 @@
     const trimmed = String(textValue || "").trim();
     if (!trimmed) return;
     const matchedOpt = (item.options || []).find((o) => (o.text || "").trim() === trimmed);
+    const prevFlags = (state.decisions[item.review_id] && state.decisions[item.review_id].diplomatic_flags) || [];
     state.decisions[item.review_id] = {
       chosen_option_id: matchedOpt ? matchedOpt.option_id : "custom_edit",
       final_text: trimmed,
       edited: !matchedOpt,
+      diplomatic_flags: prevFlags,
       review_mode: item.review_mode,
       resolved_at_sec: elapsedSeconds(),
     };
@@ -981,6 +1084,7 @@
           resolved: Boolean(d),
           chosen_option_id: d ? d.chosen_option_id : null,
           edited: d ? d.edited : false,
+          diplomatic_flags: d && Array.isArray(d.diplomatic_flags) ? d.diplomatic_flags : [],
           diplomatic_gt_text: d ? d.final_text : null,
         };
       }),

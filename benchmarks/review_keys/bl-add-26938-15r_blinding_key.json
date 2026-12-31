@@ -33,6 +33,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תרמש האדמה ובכל רגי הים בירכם נתנו : כל",
         "MiDRASH_Gen_01": "תדמש האדמה ובכל דגי הים בידכם נתנו כל",
@@ -69,6 +70,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "למש אשר הוא ר לכח יהיה לאכלה כי רק",
         "MiDRASH_Gen_01": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
@@ -105,6 +107,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עשב נתת : לכנז את כל אד בשר בנתשו דנו",
         "MiDRASH_Gen_01": "עשב נתת. לכם את כל אך בשר בנפשו דמו",
@@ -137,6 +140,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לא תאכלו : ואר את דמכם לנפשתיכם אדרש",
         "MiDRASH_Gen_01": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש",
@@ -177,6 +181,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מיד כל חיה אררשנו ונייד הארם מיל איש",
         "MiDRASH_Gen_01": "מיד כל חיה אררשנו וגייד האדם מיל איש",
@@ -217,6 +222,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אחיו אד רש את נפנן האדם : שפך ים הארם",
         "MiDRASH_Gen_01": "אחיו אדרש את נפש האדם : שכך דם האדם",
@@ -257,6 +263,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בארם רניו ישפך כי בצלם עשה את הארם :",
         "MiDRASH_Gen_01": "באדם דניו ישפך כי בצלם עשה את האדם :",
@@ -297,6 +304,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואתם פרו ורבו שרעו בארין ורבו בה : [ס׳]",
         "MiDRASH_Gen_01": "ואתם פרו ורבו שריגו בארץ ורברבה : ⟦ס׳⟧",
@@ -337,6 +345,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ייאמר אלהים אל נרן ואל בניו אתו לאמר :",
         "MiDRASH_Gen_01": "לאמר אלהים אל נח ואל בניו אתו לאמר :",
@@ -377,6 +386,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואנ׳ הנו ˙ מקים את בייתי אתכם ואת ורעכנםה",
         "MiDRASH_Gen_01": "ואני הנני מקים את כריתי אתכם ואת ורעכם",
@@ -413,6 +423,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אחריכם : ואת כל נפנן החיה אשר אתכם",
         "MiDRASH_Gen_01": "אחריכם : ואת כל נפש החיה אשר אתכם",
@@ -449,6 +460,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בעיף בבהמה ובכל חית הארץ אתכם מכל",
         "MiDRASH_Gen_01": "בעוף בבהנה ובכל חית הארץ אתכם מכל",
@@ -489,6 +501,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יעאי ההכה לכל חית הארץ : והקמת : את",
         "MiDRASH_Gen_01": "יצא . התכה לכל חית הארץ והקנית . את",
@@ -525,6 +538,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
         "MiDRASH_Gen_01": "בריתי אתכם ולא יכרת כל כשר עוד ממ.",

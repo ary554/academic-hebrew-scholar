@@ -819,6 +819,12 @@
           "Fluent cursive correspondence, responsa, and Genizah letters"
         ]
       }
+    },
+    "open_coverage_gaps": {
+      "non_biblical_shortfall": "Currently 608/760 (80.0%) biblical vs 152/760 (20.0%) non-biblical; need >=150 lines each in Genizah diverse, Judeo-Arabic, fluent cursive, plus additional rabbinic non-biblical (Cod.hebr.95 Talmud).",
+      "genizah_and_judeo_arabic_policy": "Must follow two-track clean_genizah_policy_before_step3 (non-Genizah Oriental/Judeo-Arabic like BL Or 2525 for MiDRASH_Gen_01 clean measurement; CUDL/PGP fragments tagged seen_for_midrash_only unless cleared by ERC MiDRASH train list).",
+      "frozen_holdout_gt_lines": 0,
+      "frozen_holdout_status": "All 4 frozen clean_holdout folios currently have 0 transcribed diplomatic GT lines; human-verified diplomatic GT for at least 1 folio per tradition is required before Stage 6 final gating."
     }
   }
 }

@@ -315,11 +315,27 @@ def align_draft_to_edition(
         ed_slice = ed_tokens[s0:s1]
         ed_slice_skels = ed_skels[s0:s1]
 
-        # Word-level witness comparison
+        # Word-level witness comparison (NEVER normalize plene/defective spelling to the edition!)
         matcher = difflib.SequenceMatcher(None, ms_skels, ed_slice_skels, autojunk=False)
-        suggestions: List[Dict[str, str]] = []
+        suggestions: List[Dict[str, Any]] = []
         for tag, i1, i2, j1, j2 in matcher.get_opcodes():
             if tag == "equal":
+                # Even when consonant skeletons match, EVERY plene/defective (כתיב מלא/חסר)
+                # difference (e.g. אחתם vs אחותם, שלחה vs שלוחה, דיוי vs דיי) MUST become a review item!
+                for ms_tok, ed_tok in zip(ms_tokens[i1:i2], ed_slice[j1:j2]):
+                    ms_base = "".join(re.findall(r"[\u05D0-\u05EA]", ms_tok))
+                    ed_base = "".join(re.findall(r"[\u05D0-\u05EA]", ed_tok))
+                    if ms_base and ed_base and ms_base != ed_base:
+                        suggestions.append(
+                            {
+                                "draft": ms_tok,
+                                "edition_witness": ed_tok,
+                                "kind": "plene_defective_orthography",
+                                "requires_review_item": True,
+                                "forbid_copy_from_edition": True,
+                                "action": "הבדל כתיב מלא/חסר — אסור להעתיק אות מהנוסח המוכר כשהמנועים קוראים אחרת; יש להפוך לפריט ביקורת חזותי",
+                            }
+                        )
                 continue
             ms_seg = " ".join(ms_tokens[i1:i2])
             ed_seg = " ".join(ed_slice[j1:j2])
@@ -327,7 +343,10 @@ def align_draft_to_edition(
                 {
                     "draft": ms_seg,
                     "edition_witness": ed_seg,
-                    "action": "אמת כל אות בתמונה (אין להעתיק מהמהדורה ללא אימות עין!)",
+                    "kind": "consonant_or_lexical_variant",
+                    "requires_review_item": True,
+                    "forbid_copy_from_edition": True,
+                    "action": "אמת כל אות בתמונה — אסור להעתיק אות מהמהדורה כשהמנועים קוראים אחרת; פריט ביקורת חובה",
                 }
             )
 
@@ -348,7 +367,8 @@ def align_draft_to_edition(
         "edition_total_tokens": len(ed_tokens),
         "draft_line_count": len(draft_lines),
         "aligned_line_count": matched_count,
-        "scholarly_rule": "עד השוואה בלבד — כל אות חייבת אימות חזותי מול צילום כתב היד (במיוחד בקיצור חיבור שבו ייתכנו חילופי נוסח ודילוגים).",
+        "anti_normalization_guard": True,
+        "scholarly_rule": "עד השוואה בלבד — אסור להעתיק אות מהנוסח המוכר כשהמנועים קוראים אחרת, וכל הבדל כתיב מלא/חסר (כגון אחותם/אחתם, שלוחה/שלחה, דיי/דיוי) הופך אוטומטית לפריט ביקורת חזותי.",
         "lines": aligned_lines,
     }
 

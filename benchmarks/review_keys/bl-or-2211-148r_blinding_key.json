@@ -29,6 +29,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מתרא למקדשא : וביום השני תקרב",
         "MiDRASH_Gen_01": "מברא למקדשא . וביום השני תקריב",
@@ -61,6 +62,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תננא תקריב צפיר בר עזין שלים",
         "MiDRASH_Gen_01": "⟦תנינא תקריב צפיר בר עזין שלים",
@@ -93,6 +95,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לחטאתא ותדכי ית מדבחא כמא",
         "MiDRASH_Gen_01": "לחטאתא ותרכי ית מדבחא כמא",
@@ -133,6 +136,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דדכאו בתורא : ככלותך מחטא",
         "MiDRASH_Gen_01": "דרכי או בתורא בכלותך מחטא",
@@ -169,6 +173,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תקריב פרבן בקר תמים ואיל מן",
         "MiDRASH_Gen_01": "תקריב פרכן בקר תמים ואיל מן",
@@ -205,6 +210,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הצאן תמים : בשיציותך מלך כאה",
         "MiDRASH_Gen_01": "הצאן תמים בשיציותך מלדכאה",
@@ -241,6 +247,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תקריב תור בר תורי שלים ודכר",
         "MiDRASH_Gen_01": "תקריב תור בר תורי שלים ודבר",
@@ -269,6 +276,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "והשליכו הכהנים עליהם מלח והעלו",
         "MiDRASH_Gen_01": "והשליכו הכהנים עליהם מלח והעלו",
@@ -301,6 +309,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אותם עלה ליהוה : ותקריבנון קדם ש",
         "MiDRASH_Gen_01": "אותם עלה ליהוה : ותקריבנון קדם ⟦ש׳⟧",
@@ -337,6 +346,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יתהון עלתא קדם ש : שבעת ימים",
         "MiDRASH_Gen_01": "יתהון עלתא קדם או שבעת ימים",
@@ -369,6 +379,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תעשה שעיר חטאת ליום זפר בן",
         "MiDRASH_Gen_01": "תעשה שעיר חטאת ליום ופר בן",
@@ -409,6 +420,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שבעה יומין תעביר צפירא דחטתא",
         "MiDRASH_Gen_01": "שכעה יומין תעביר צפירא דחטתא",
@@ -445,6 +457,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ליומא : תור ברתורי ודכרמן ענא",
         "MiDRASH_Gen_01": "ליומא ותור בר תורי ודכר מן ענא",
@@ -477,6 +490,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את המזבח וטהרו אתי ומלאו ידון :",
         "MiDRASH_Gen_01": "את המזבח וטהרו אתו ומלאו ידו :",
@@ -513,6 +527,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שבעה יומין יכפרו ן על מדבחא",
         "MiDRASH_Gen_01": "שבעה יומין יכפרון על מדבחא",
@@ -541,6 +556,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וידכון יתיה ויקרבון קורבניה : ויכלו",
         "MiDRASH_Gen_01": "וידכון יתיה ויקרבון קורבניה ויכלו",
@@ -573,6 +589,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יעשו הכחנים על המזבח את",
         "MiDRASH_Gen_01": "יעשו הכהנים על המזבח את",
@@ -605,6 +622,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עולותיכם ואת שלמיכם ורצאתי",
         "MiDRASH_Gen_01": "עולותיכם ואת שלמיכס ורצאתי",
@@ -641,6 +659,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יומא ויהי ביומא תמינאה ולהלאה",
         "MiDRASH_Gen_01": "יומיא ויהי כיומא תמינאה ולהלאה",
@@ -673,6 +692,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יעבדון כהניא על מדבחא ית עלותכון",
         "MiDRASH_Gen_01": "יעבדון כהניא על מרבחאית עלו תכון",
@@ -713,6 +733,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וית נכסת קודשיכון ויתקבל קורבנכו",
         "MiDRASH_Gen_01": "זית נכסת קודש יכון ויתקבל קורבנכו",
@@ -753,6 +774,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ברעוא קדמי אמר שאהים : וישב",
         "MiDRASH_Gen_01": "ברעואקדמי אמר יוי אלהים : וישב",
@@ -785,6 +807,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אתי דוך שער המקדש החיצון",
         "MiDRASH_Gen_01": "אתי דרך שער המקדש החיצון",
@@ -817,6 +840,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הפנה קדים והוא סבור : ואתיב יתי",
         "MiDRASH_Gen_01": "הפנה קדים והוא סבור : ואתיב יתי",
@@ -849,6 +873,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "באורח תרע מקדשא בראה דפתיה",
         "MiDRASH_Gen_01": "באורח תרע מקדשא בראה דפתיח",
@@ -885,6 +910,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "למדנחא והוא אחיד : ויאמר אלי יהוה",
         "MiDRASH_Gen_01": "למרנחא והוא אחיד . ויאמר אלי יהוה",
@@ -925,6 +951,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "השער הזה סגור יהיה לא יפתר ואיש",
         "MiDRASH_Gen_01": "השער ה זה סגור יהיה לא יפתח ואיש",
@@ -965,6 +992,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בו והיה סגור : ואמר לי ש תרעא הדין",
         "MiDRASH_Gen_01": "בו והיה סגור : ואמר לי שיתרעא הדין",
@@ -1001,6 +1029,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ביה ארי עי אהא דישרא אתגלי עלוהי",
         "MiDRASH_Gen_01": "ביה ארי ש אלהא דיש׳ ראלאתגלי עלוהי",
@@ -1033,6 +1062,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויהי אחיד את הנשא נשיא הוא",
         "MiDRASH_Gen_01": "ויהי אחיד : את הנשיא נשיא הוא",
@@ -1069,6 +1099,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אולם השעל יבוא זמדרכו יצא : לרבא",
         "MiDRASH_Gen_01": "אולם השעל יבוא ומדרכו יצא לרבא",
@@ -1109,6 +1140,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדם ש מאורח אולמא דתרעא יעול",
         "MiDRASH_Gen_01": "קדם צי מאורח אולמא דתרעא ייעול",
@@ -1141,6 +1173,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ומאורחיה יפוק : ויביאני דרך שעל",
         "MiDRASH_Gen_01": "ומאורחיה יפוק ויביאני דרך שער",
@@ -1177,6 +1210,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כבוד יהוה את בית יהוה ואפל אלפני :",
         "MiDRASH_Gen_01": "כבוד יהוה את בית יהוה ואפל אל פני ו",
@@ -1213,6 +1247,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואעלני באורחתרע צפונא דקדם",
         "MiDRASH_Gen_01": "ואעלני באורח תלע צפונא דקדם",

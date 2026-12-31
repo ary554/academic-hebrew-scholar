@@ -33,6 +33,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בארין שנער : מן תארץ ההיא ייצא אשור ויבן",
         "MiDRASH_Gen_01": "בארין שנער : כן הארץ ההוא ייצא אשור ויכן",
@@ -73,6 +74,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את ננוה ואת רחבת עיר ואת כלף : ואת רסן",
         "MiDRASH_Gen_01": "את גגוה ואת רחבת עיר ואת כלח : ואת רסן",
@@ -113,6 +115,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בין ניצוה ובו כלח היא העיר הגדלד : ס",
         "MiDRASH_Gen_01": "בין בנוה ובין כלח היא העיר הגדלה : ⟦ס׳⟧",
@@ -153,6 +156,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ומצרים ילד את לידים ואת ענמים ואת להנם",
         "MiDRASH_Gen_01": "ומצרים ילד את לידים ואת ענניים ואת להכם",
@@ -193,6 +197,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואת נפתחים : ואת בתרסים ואת כסלחים",
         "MiDRASH_Gen_01": "ואת נפתחים וואת בתרסים ואת כסלחים",
@@ -233,6 +238,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אשר ינאו משם פלשתים ואת כפתריבן :",
         "MiDRASH_Gen_01": "אשר יצאו משם פלשתים ואת כפת ריבו .",
@@ -269,6 +275,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ובנען ילד את צידן בכרו ואת חת : ואת",
         "MiDRASH_Gen_01": "וכנען . לד את צידן בכלו ואת חת : ואת",
@@ -305,6 +312,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "היבוסי ואת האמרי ואת הגרגשי : ואת החוי",
         "MiDRASH_Gen_01": "היכוסי ואת האמרי ואת הגרגשי : ואת החוי",
@@ -345,6 +353,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואת הערם : ואת הסיני : ואת הארור : ואת",
         "MiDRASH_Gen_01": "ואת הערקי ואת הסיני : ואת הארורי ואת",
@@ -385,6 +394,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הצמר ˙ ואת החמתי ואחר נפינו משפחת",
         "MiDRASH_Gen_01": "הצמר . ואת החמתי ואחר נפינו משפחה",
@@ -425,6 +435,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הכעני : ויהי גבול הכנעני מצידן באכה זדיה",
         "MiDRASH_Gen_01": "הכנענו : ויהי גבול הכנעני מצידן באכה גררה",
@@ -461,6 +472,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עד עזר באכה קדמה ועמרה וארמר",
         "MiDRASH_Gen_01": "עד עזר באבה סדמה ועמרה וארמר",
@@ -497,6 +509,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וצבים עד לשע : אלה בני חם למשפחתם",
         "MiDRASH_Gen_01": "וצבים עד לשע ואלה בני חם למשפחתם",
@@ -533,6 +546,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ללשנתם בארנתם בגויהם : ולשם ילד גם",
         "MiDRASH_Gen_01": "ללשנתם בארצתם בגויהם : ולשם . לדגם",

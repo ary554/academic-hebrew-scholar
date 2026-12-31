@@ -25,6 +25,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שער החצר : את יתדת המשבן",
         "MiDRASH_Gen_01": "שער החצר : את יתדת המשכן",
@@ -61,6 +62,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בגרי הקדש לאהרן הכהן ואת כנדי",
         "MiDRASH_Gen_01": "בגדי הקדש לאהרן הכהן ואת בגדי",
@@ -93,6 +95,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הביאו את תרומת יהוה למלאבת",
         "MiDRASH_Gen_01": "הביאו את תרומת יהוה למלאכת",
@@ -133,6 +136,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אהל מועד וכל עבדתו ולבגדי הכדש :",
         "MiDRASH_Gen_01": "אהל מועד ובל עבדתו ולבגחי הקדש :",
@@ -165,6 +169,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויבאו האנשים על הנשים כל נדיב",
         "MiDRASH_Gen_01": "ויבאו האנשים על הנשים כל נדיב",
@@ -193,6 +198,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לב הביאו חח ונזם וטבעת וכומז כל",
         "MiDRASH_Gen_01": "לב הביאו חח ונזם וטבעת וכומז כל",
@@ -229,6 +235,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בלי זהב : וכל איש אשר הנית תנופת",
         "MiDRASH_Gen_01": "כלי זהב יוכל איש אשר הניף תנופת",
@@ -269,6 +276,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אתו תבלת וארגמן ותולעת שני ושש",
         "MiDRASH_Gen_01": "אתו תבלת וארגמין ותולעת שני ושש",
@@ -305,6 +313,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תחשים הביאו : בלמדים תרומת",
         "MiDRASH_Gen_01": "תחשים הביאו : כלמדים תרומת",
@@ -337,6 +346,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כסף ונהשת הביאו את תרומת יהוה",
         "MiDRASH_Gen_01": "כסף ונחשת הביאו את תרומת יהוה",
@@ -365,6 +375,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אשה חכמת לב בידיה טוו ויביאו",
         "MiDRASH_Gen_01": "אשה חכמת לב בידיה טוו ויביאו",
@@ -401,6 +412,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "המטוה את התבלת ואת הארנמן",
         "MiDRASH_Gen_01": "המטוה את התבלת ואת הארגמן",
@@ -433,6 +445,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את תולעת השני ואת השש : ובל",
         "MiDRASH_Gen_01": "את תולעת השני ואת השש : וכל",
@@ -465,6 +478,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הנשים אשר נשא לבן אתנה בחכמה",
         "MiDRASH_Gen_01": "הנשים אשר נשא לבן אתנה בחבמה",
@@ -497,6 +511,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לאפוד ולחשן : ואת הבשם ואת",
         "MiDRASH_Gen_01": "לאפוד ולחשן : ואת הכשם ואת",
@@ -537,6 +552,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אשר נרב לכם אתם להביא לכל",
         "MiDRASH_Gen_01": "אשר נרב לבם אתם להביא לכל",
@@ -569,6 +585,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קרא יהוה בשם פצלאל בן אורי",
         "MiDRASH_Gen_01": "קרא יהוה בשם בצלאל בן אורי",
@@ -609,6 +626,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בןחוד למטה יהודה : וימלא אתו",
         "MiDRASH_Gen_01": "כן חור למטה יהודה : וימלא אתו",
@@ -645,6 +663,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "רוח אלהים בחכמה בתבזנה ובדעת",
         "MiDRASH_Gen_01": "רוח אלהים בחבמה בתבונה ובדעת",
@@ -685,6 +704,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ובכל מלאבה : ולחשב מחשכת לע׳]",
         "MiDRASH_Gen_01": "ובכל מלאכה : ולחשב מחשבת ⟦לש׳⟧",
@@ -717,6 +737,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לעשת בזהב ובכסף ובנחשת : ובחרשת",
         "MiDRASH_Gen_01": "לעשת כזהב ובכסף ובנחשת . ובחרשת",
@@ -753,6 +774,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בלבו הוא ואהליאב בן אחיסמך",
         "MiDRASH_Gen_01": "בלבו הוא ואחליאב כן אחיסמך",
@@ -793,6 +815,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "למטהדן : מלא אתם הבמת˙ ˙לם",
         "MiDRASH_Gen_01": "למטה חן : מלא אתם חכמתה ולם",
@@ -825,6 +848,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לעשות כל מלאכת חדש וחשב ורקם",
         "MiDRASH_Gen_01": "לעשות כל מלאכת חרש וחשב ורקם",
@@ -865,6 +889,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בתבלת וכאר גמן זבתולעת השני ובשש :",
         "MiDRASH_Gen_01": "בתבלת ובארגמן ובתולעת השני ובשש :",
@@ -901,6 +926,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וארג עשי כל מלאכה וחשכי מחשכת :",
         "MiDRASH_Gen_01": "וארג עשי כל מלאכה וחשבי מחשבת :",
@@ -933,6 +959,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חכם לב אשר נתן יהוה חבמה ותבונה",
         "MiDRASH_Gen_01": "חכם לב אשר נתן יהוה חבמה ותבונה",
@@ -973,6 +1000,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויקרא משה אל כצלאל ואל אהליאב",
         "MiDRASH_Gen_01": "ויקרא משה אל בצלאל ואל אהל י אב׳",
@@ -1005,6 +1033,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חבמה בלבו כל אשר נשאו לבו",
         "MiDRASH_Gen_01": "חכמה בלבו כל אשר נשאו לבו",
@@ -1033,6 +1062,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויקחו מלפני משה את כל התרומה",
         "MiDRASH_Gen_01": "ויקחו מלפני משה את כל התרומה",
@@ -1065,6 +1095,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אליו עוד נדבה בבקר בבקר : ויבאו כל",
         "MiDRASH_Gen_01": "אליו עזד נדבה בבקר בבקר . ויבא ובל",
@@ -1097,6 +1128,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "החכמים העשים את כל מלאבת",
         "MiDRASH_Gen_01": "החכמים העשים את כל מלאכת",
@@ -1133,6 +1165,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הקדש איש איש ממלא בתו אשר",
         "MiDRASH_Gen_01": "הקדש איש איש ממלאכתו אשר",

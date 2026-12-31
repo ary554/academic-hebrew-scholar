@@ -36,6 +36,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import shutil
@@ -44,6 +45,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -66,16 +68,21 @@ TARGETS = {
 # Unicode character sets
 BIDI_CONTROL_RE = re.compile(r"[\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]")
 HEBREW_BASE_RE = re.compile(r"[\u05D0-\u05EA]")
-ABBREV_MARKS = frozenset({"\u05F3", "\u05F4", "\u02D9", "\u0307", "\u05BF"})
+OVERLINE_MARKS = frozenset({"\u0305", "\u0304"})
+ABBREV_MARKS = frozenset({"\u05F3", "\u05F4", "\u02D9", "\u0307", "\u05BF", "\u0305", "\u0304"})
 # Vocalization & cantillation (excluding rafe U+05BF which is tracked in abbreviations)
 NIQQUD_CANTILLATION_SET = frozenset(
     chr(cp) for cp in range(0x0591, 0x05C8) if cp != 0x05BF
 )
 
-# Regexes for diplomatic bracketed tokens
+# Regexes for diplomatic bracketed tokens (v5.1.1 expanded diplomatic layer)
 LACUNA_RE = re.compile(r"\[\.\.\.(?:\d+\.\.\.)?\]")
 UNCERTAIN_RE = re.compile(r"\[\?\]")
-EDITORIAL_RESTORATION_RE = re.compile(r"\[([^\[\]\.\?]+)\]")
+ANTICIPATION_RE = re.compile(r"⟦[^⟦⟧]*⟧|\[ראשית:[^\[\]]*\]")
+DIVINE_NAME_TAG_RE = re.compile(r"\[שם:([^\[\]]+)\]")
+SUPRALINEAR_CORR_TAG_RE = re.compile(r"\[תיקון:([^\[\]]+)\]")
+OVERLINE_TAG_RE = re.compile(r"\[קו\]")
+EDITORIAL_RESTORATION_RE = re.compile(r"\[([^\[\]\.\?:]+)\]")
 
 # Dialect conversion helpers
 MIDRASH_DEL_RE = re.compile(r"\[\[([^\[\]]*)\]\]")
@@ -141,17 +148,21 @@ def extract_channels(
     fold_ligatures: bool = True,
 ) -> Dict[str, Any]:
     """
-    Decompose a canonical v5.1 diplomatic line into its three independent
+    Decompose a canonical v5.1.1 diplomatic line into its three independent
     evaluation channels (see TRANSCRIPTION_CONVENTIONS.md §4):
 
     - `letters`: str of visible base Hebrew letters (+ niqqud if `vocalized=True`)
-      and single spaces. Editorial restorations `[אבג]`, lacunae `[...]`,
-      uncertain `[?]`, and linefillers `~` are excluded; inner visible letters of
-      additions `<אבג>` and deletions `{אבג}` are retained.
+      and single spaces. Next-line anticipation `⟦אב⟧`/`[ראשית:אב]`, linefillers `~`,
+      Divine Name tags `[שם:...]`/`⸫`/`⟁`, fused-word joiner `‿`, overline marks `̅`/`̄`/`[קו]`,
+      editorial restorations `[אבג]`, lacunae `[...]`, and uncertain `[?]` are excluded
+      from `letters` CER; inner visible letters of interlinear additions `<אבג>`,
+      supralinear corrections `⟨אבג⟩`/`[תיקון:אבג]`, and deletions `{אבג}` are retained.
     - `abbreviations`: list[str] of host-anchored marks (`"<host>:<mark>"`) for
-      `׳`, `״`, `U+02D9`, `U+0307`, `U+05BF`.
+      `׳`, `״`, `U+0305` (overline), `U+0304` (macron), `U+02D9`, `U+0307`, `U+05BF`.
     - `diplomatic_marks`: list[str] of canonical structural markup tokens:
-      `LACUNA`, `ADD_OPEN`, `ADD_CLOSE`, `DEL_OPEN`, `DEL_CLOSE`, `UNCERTAIN`, `LINEFILLER`.
+      `ANTICIPATION`, `LINEFILLER`, `DIVINE_NAME:*`, `FUSED_WORD`, `ADD_OPEN`,
+      `ADD_CLOSE`, `SUPRALINEAR_CORR_OPEN`, `SUPRALINEAR_CORR_CLOSE`, `ABBREV_OVERLINE`,
+      `DEL_OPEN`, `DEL_CLOSE`, `LACUNA`, `UNCERTAIN`.
     - `uncertain_letter_indices`: set[int] of 0-based indices in `letters` that were
       immediately followed by `[?]` (auto-flagged per §3).
     """
@@ -162,6 +173,27 @@ def extract_channels(
     i = 0
     n = len(s)
     while i < n:
+        m_ant = ANTICIPATION_RE.match(s, i)
+        if m_ant:
+            diplomatic_marks.append("ANTICIPATION")
+            i = m_ant.end()
+            continue
+        m_div = DIVINE_NAME_TAG_RE.match(s, i)
+        if m_div:
+            kind = m_div.group(1).strip()
+            diplomatic_marks.append(f"DIVINE_NAME:{kind}" if kind else "DIVINE_NAME")
+            i = m_div.end()
+            continue
+        m_sup = SUPRALINEAR_CORR_TAG_RE.match(s, i)
+        if m_sup:
+            diplomatic_marks.append("SUPRALINEAR_CORR_OPEN")
+            diplomatic_marks.append("SUPRALINEAR_CORR_CLOSE")
+            i = m_sup.end()
+            continue
+        if s.startswith("[קו]", i):
+            diplomatic_marks.append("ABBREV_OVERLINE")
+            i += 4
+            continue
         m_lac = LACUNA_RE.match(s, i)
         if m_lac:
             diplomatic_marks.append("LACUNA")
@@ -176,20 +208,37 @@ def extract_channels(
             diplomatic_marks.append("ADD_OPEN")
         elif ch == ">":
             diplomatic_marks.append("ADD_CLOSE")
+        elif ch == "⟨":
+            diplomatic_marks.append("SUPRALINEAR_CORR_OPEN")
+        elif ch == "⟩":
+            diplomatic_marks.append("SUPRALINEAR_CORR_CLOSE")
         elif ch == "{":
             diplomatic_marks.append("DEL_OPEN")
         elif ch == "}":
             diplomatic_marks.append("DEL_CLOSE")
         elif ch == "~":
             diplomatic_marks.append("LINEFILLER")
+        elif ch == "‿":
+            diplomatic_marks.append("FUSED_WORD")
+        elif ch in ("⸫", "⟁"):
+            diplomatic_marks.append("DIVINE_NAME:משולש")
+        elif ch in OVERLINE_MARKS:
+            diplomatic_marks.append("ABBREV_OVERLINE")
         i += 1
 
-    # 2) Build visible stream (strip lacunae and editorial restorations; keep a sentinel for [?])
+    # 2) Build visible base-letter stream (exclude anticipation, divine-name tags, linefillers,
+    #    lacunae, editorial restorations; unwrap supralinear corrections; keep sentinel for [?])
     UNCERTAIN_SENTINEL = "\uE000"
-    visible = LACUNA_RE.sub(" ", s)
+    visible = ANTICIPATION_RE.sub(" ", s)
+    visible = DIVINE_NAME_TAG_RE.sub(" ", visible)
+    visible = SUPRALINEAR_CORR_TAG_RE.sub(r"\1", visible)
+    visible = OVERLINE_TAG_RE.sub("\u0305", visible)
+    visible = LACUNA_RE.sub(" ", visible)
     visible = visible.replace("[?]", UNCERTAIN_SENTINEL)
     visible = EDITORIAL_RESTORATION_RE.sub(" ", visible)
-    visible = visible.replace("~", " ")
+    visible = visible.replace("~", " ").replace("⸫", " ").replace("⟁", " ")
+    # Fused-word joiner ‿ is measured in diplomatic_marks and stripped without adding space
+    visible = re.sub(r"\s*‿\s*", "", visible)
 
     # Optional ligature folding for cross-model comparison
     if fold_ligatures:
@@ -216,7 +265,7 @@ def extract_channels(
             abbreviations.append(f"{last_host_letter}:{ch}")
             continue
 
-        if ch in ("<", ">", "{", "}", "[", "]"):
+        if ch in ("<", ">", "⟨", "⟩", "{", "}", "[", "]"):
             continue
 
         if "\u05D0" <= ch <= "\u05EA":
@@ -1348,13 +1397,16 @@ def compute_residual_error_rate(
 
 _FINAL_LETTERS_MAP = str.maketrans("ךםןףץ", "כמנפצ")
 _HEBREW_BASE_LETTERS_RE = re.compile(r"[א-ת]+")
-_BLIND_BRACKETED_PLACEHOLDER_RE = re.compile(r"\[\.\.\.(?:\d+\.\.\.)?\]|\[…\]|\[\?\]")
+_BLIND_BRACKETED_PLACEHOLDER_RE = re.compile(
+    r"\[\.\.\.(?:\d+\.\.\.)?\]|\[…\]|\[\?\]|\[קו\]|\[שם:([^\[\]]+)\]|\[ראשית:([^\[\]]+)\]|\[תיקון:([^\[\]]+)\]"
+)
 # Delimiters/marks that may wrap or attach inside a word without splitting it
 _BLIND_INLINE_STRIP_CHARS = frozenset(
-    "⟦⟧<>{}[]()׳״'\"’ʼʹ”″˙\u0307\u05BF"
+    "⟦⟧⟨⟩<>{}[]()׳״'\"’ʼʹ”″˙\u0307\u0305\u0304\u05BF‿"
 )
 # Characters permitted in source-agnostic blind display (Hebrew base letters, ASCII alnum, space)
 _BLIND_ALLOWED_RE = re.compile(r"[^\u05D0-\u05EA0-9A-Za-z\s]")
+_MATRES_RE = re.compile(r"[וי]")
 
 
 def normalize_for_disagreement(text: str) -> str:
@@ -1362,14 +1414,28 @@ def normalize_for_disagreement(text: str) -> str:
     Normalize a reading for letter-level disagreement detection per v5.1 review spec:
       1. NFKD decomposition + strip Hebrew niqqud & cantillation (U+0591-U+05C7).
       2. Fold final Hebrew letters (ך->כ, ם->מ, ן->נ, ף->פ, ץ->צ).
-      3. Keep only Hebrew base letters ([א-ת]) so ANY letter difference between
-         any engine and the draft triggers a disagreement, while pure punctuation/
-         linefiller/niqqud/sofit-only variations do not cause false positives.
+      3. Keep ALL Hebrew base letters ([א-ת]) — including matres lectionis (ו/י) —
+         so EVERY plene/defective (כתיב מלא/חסר) or consonant difference between
+         any engine and the draft triggers a mandatory review item.
     """
     norm = unicodedata.normalize("NFKD", str(text or ""))
     norm = "".join(ch for ch in norm if not ("\u0591" <= ch <= "\u05C7"))
     norm = norm.translate(_FINAL_LETTERS_MAP)
     return "".join(_HEBREW_BASE_LETTERS_RE.findall(norm))
+
+
+def is_plene_defective_diff(text_a: str, text_b: str) -> bool:
+    """
+    Return True when two readings differ in base Hebrew letters (e.g. אחותם vs אחתם,
+    שלוחה vs שלחה, דיי vs דיוי) ONLY by matres lectionis (ו/י).
+    Used to audit anti-normalization compliance: every such difference MUST become a
+    review item and must NEVER be silently harmonized to a known printed text.
+    """
+    na = normalize_for_disagreement(text_a)
+    nb = normalize_for_disagreement(text_b)
+    if not na or not nb or na == nb:
+        return False
+    return _MATRES_RE.sub("", na) == _MATRES_RE.sub("", nb)
 
 
 def normalize_for_blind_display(text: str) -> str:
@@ -1378,24 +1444,32 @@ def normalize_for_blind_display(text: str) -> str:
     rediscover_codex_biblia_ft, etc.) into a uniform, source-agnostic display
     string with ZERO diplomatic or engine-specific markup so the scholar cannot
     infer which option came from the draft or from a specific HTR model:
-      - Strips diplomatic layer markers (`⟦⟧`, `~`, `<>`, `{}`, `[...]`, `[?]`, `[]`, `()`).
-      - Strips engine-specific punctuation/diacritics (`:`, `.`, `/`, `˙`, `↑`, `׳`, `״`, niqqud).
+      - Strips diplomatic layer markers (`⟦⟧`, `~`, `<>`, `⟨⟩`, `{}`, `[...]`, `[?]`,
+        `[שם:...]`, `[ראשית:...]`, `[תיקון:...]`, `[קו]`, `‿`, `⸫`, `⟁`, `[]`, `()`).
+      - Strips engine-specific punctuation/diacritics (`:`, `.`, `/`, `˙`, `↑`, `׳`, `״`, `̅`, `̄`, niqqud).
       - Preserves inner visible letters (e.g. `ו<ל>כל` -> `ולכל`, `⟦בז⟧` -> `בז`)
         and keeps standard word spacing so competing options are clean, natural
         Hebrew lines in identical typographic dress.
       - Original diplomatic markup is retained privately inside `blinding_key`.
     """
     s = normalize_diplomatic_dialect(str(text or ""), dialect="canonical")
-    s = _BLIND_BRACKETED_PLACEHOLDER_RE.sub(" ", s)
+    # Unwrap tagged content ([שם:יי] -> יי, [ראשית:בז] -> בז, [תיקון:אב] -> אב) and drop [...] / [?] / [קו]
+    s = _BLIND_BRACKETED_PLACEHOLDER_RE.sub(
+        lambda m: " " + (m.group(1) or m.group(2) or m.group(3) or "") + " ",
+        s,
+    )
     # Fold Hebrew ligatures uniformly
     s = s.replace("\uFB4F", "אל").replace("\u05F2", "יי")
     # Strip vocalization, cantillation, and combining marks
     s = unicodedata.normalize("NFKD", s)
-    s = "".join(ch for ch in s if not ("\u0591" <= ch <= "\u05C7") and ch != "\u0307")
+    s = "".join(
+        ch for ch in s
+        if not ("\u0591" <= ch <= "\u05C7") and ch not in ("\u0307", "\u0305", "\u0304")
+    )
     s = unicodedata.normalize("NFC", s)
     # Remove inline diplomatic/abbreviation brackets without splitting host words
     s = "".join("" if ch in _BLIND_INLINE_STRIP_CHARS else ch for ch in s)
-    # Replace remaining separators (~, :, ., /, ↑, etc.) with spaces
+    # Replace remaining separators (~, :, ., /, ↑, ⸫, ⟁, etc.) with spaces
     s = _BLIND_ALLOWED_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -1519,6 +1593,20 @@ def build_blind_review_pack(
             item_obj["crop_region"] = line["crop_region"]
         if line.get("target_rel"):
             item_obj["target_rel"] = line["target_rel"]
+        if line.get("next_line_start"):
+            item_obj["next_line_start"] = line["next_line_start"]
+        if line.get("next_line_id"):
+            item_obj["next_line_id"] = line["next_line_id"]
+
+        plene_defective_disagreement = False
+        if has_letter_disagreement and len(distinct_readings) >= 2:
+            for r_i in range(len(distinct_readings)):
+                for r_j in range(r_i + 1, len(distinct_readings)):
+                    if is_plene_defective_diff(distinct_readings[r_i], distinct_readings[r_j]):
+                        plene_defective_disagreement = True
+                        break
+                if plene_defective_disagreement:
+                    break
 
         review_items.append(item_obj)
         blinding_key["items"][item_id] = {
@@ -1526,6 +1614,7 @@ def build_blind_review_pack(
             "line_id": line.get("line_id", ""),
             "review_mode": review_mode,
             "has_letter_disagreement": has_letter_disagreement,
+            "plene_defective_disagreement": plene_defective_disagreement,
             "option_sources": opt_map,
             "option_diplomatic_readings": opt_diplomatic_map,
             "raw_diplomatic_by_source": diplomatic_by_source,
@@ -1557,40 +1646,115 @@ def build_blind_review_pack(
     return public_pack, blinding_key
 
 
+_AGENT_REVIEWER_RE = re.compile(
+    r"\b(?:hark|agent|claude|gemini|gpt|openai|anthropic|llm|bot|auto|ai)\b|סוכן",
+    re.IGNORECASE,
+)
+_HIGH_CONFIDENCE_STRINGS = frozenset({
+    "high", "certain", "very_high", "sure", "confident", "ודאי", "גבוה", "גבוהה",
+})
+
+
+def classify_reviewer_role(verified_by: Optional[str], reviewer_type: Optional[str] = None) -> str:
+    """
+    Distinguish a human scholar from an automated AI agent based on explicit
+    `reviewer_type` or `verified_by` identity. Only human scholars can promote
+    `gt_status` to `verified_diplomatic_gt` or be credited with `scholar_custom_edits`.
+    """
+    rt = str(reviewer_type or "").strip().lower()
+    if rt in ("agent", "ai", "ai_agent", "automated", "bot", "double_read_agent"):
+        return "agent"
+    if rt in ("scholar", "human", "human_scholar"):
+        return "scholar" if str(verified_by or "").strip() else "agent"
+    vb = str(verified_by or "").strip()
+    if not vb:
+        return "agent"
+    if _AGENT_REVIEWER_RE.search(vb):
+        return "agent"
+    return "scholar"
+
+
+def _is_high_confidence(conf: Any, min_numeric: float = 0.90) -> bool:
+    if isinstance(conf, bool):
+        return conf
+    if isinstance(conf, (int, float)):
+        return float(conf) >= min_numeric
+    s = str(conf or "").strip().lower()
+    if s in _HIGH_CONFIDENCE_STRINGS:
+        return True
+    try:
+        return float(s) >= min_numeric
+    except ValueError:
+        return False
+
+
+def _extract_decision_text(dec: Dict[str, Any]) -> str:
+    for k in ("diplomatic_gt_text", "final_text", "chosen_text", "text", "reading"):
+        val = dec.get(k)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    return ""
+
+
 def merge_review_decisions(
     gt_doc: Dict[str, Any],
     decisions_doc: Dict[str, Any],
     blinding_key: Dict[str, Any],
+    *,
+    mode: str = "standard",
+    second_decisions_doc: Optional[Dict[str, Any]] = None,
+    min_numeric_confidence: float = 0.90,
 ) -> Dict[str, Any]:
     """
-    Merge exported `verified_diplomatic_decisions.json` with its private
-    `<folio_id>_blinding_key.json` from `benchmarks/review_keys/` to update a
-    folio's GT JSON and record unblinded source-agreement telemetry.
-    When an unedited blind option matches `draft_agent_gt`, restores the draft's
-    canonical diplomatic markup stored privately in `option_diplomatic_readings`.
+    Merge exported review decisions JSON with its private `<folio_id>_blinding_key.json`
+    from `benchmarks/review_keys/`:
+      - Attributes custom edits strictly by `verified_by` / reviewer role
+        (`scholar_custom_edits` ONLY for human scholars; `agent_custom_edits` +
+        `custom_edits_by_reviewer` for AI agents — never mislabeled as scholar).
+      - Supports `mode="agent_double_read"`: accepts a line update ONLY when TWO
+        independent blind reads agree with high confidence; escalates all remaining
+        lines to the human scholar and ALWAYS keeps `gt_status = "draft_agent_gt"`.
+      - Promotes `gt_status` to `"verified_diplomatic_gt"` ONLY on human scholar
+        sign-off (`reviewer_role == "scholar"` and `approved == True`).
     """
+    if mode == "agent_double_read":
+        return merge_agent_double_read(
+            gt_doc,
+            decisions_doc,
+            second_decisions_doc=second_decisions_doc,
+            blinding_key=blinding_key,
+            min_numeric_confidence=min_numeric_confidence,
+        )
+
     updated = json.loads(json.dumps(gt_doc))
-    key_items = blinding_key.get("items") or {}
+    key_items = (blinding_key or {}).get("items") or {}
     lines_by_id: Dict[str, Dict[str, Any]] = {}
     for idx, ln in enumerate(updated.get("lines") or [], start=1):
         lid = f"L{int(ln.get('reading_order', idx)):03d}"
         lines_by_id[lid] = ln
 
+    verified_by = decisions_doc.get("verified_by")
+    verified_date = decisions_doc.get("verified_date")
+    reviewer_role = classify_reviewer_role(verified_by, decisions_doc.get("reviewer_type"))
+    reviewer_label = str(verified_by or ("unknown_agent" if reviewer_role == "agent" else "unknown_scholar")).strip()
+
     source_selection_counts: Counter[str] = Counter()
-    edited_count = 0
+    custom_edits_by_reviewer: Counter[str] = Counter()
+    scholar_edited_count = 0
+    agent_edited_count = 0
     resolved_count = 0
     audit_checked = 0
     audit_changed = 0
 
     for dec in decisions_doc.get("decisions") or []:
-        if not dec.get("resolved"):
+        if not dec.get("resolved", True):
             continue
-        resolved_count += 1
         lid = str(dec.get("line_id") or "")
         rid = str(dec.get("review_id") or "")
-        new_txt = str(dec.get("diplomatic_gt_text") or "").strip()
+        new_txt = _extract_decision_text(dec)
         if not new_txt or lid not in lines_by_id:
             continue
+        resolved_count += 1
 
         old_txt = str(lines_by_id[lid].get("gt_text") or "")
         is_audit = "full_line_audit" in str(dec.get("review_mode") or "")
@@ -1600,40 +1764,262 @@ def merge_review_decisions(
                 audit_changed += 1
 
         final_gt_txt = unicodedata.normalize("NFC", new_txt)
+        dec_reviewer = str(dec.get("verified_by") or reviewer_label).strip()
+        dec_role = classify_reviewer_role(dec_reviewer, dec.get("reviewer_type") or decisions_doc.get("reviewer_type"))
+
         if dec.get("edited"):
-            edited_count += 1
-            source_selection_counts["scholar_custom_edit"] += 1
+            custom_edits_by_reviewer[dec_reviewer] += 1
+            if dec_role == "scholar":
+                scholar_edited_count += 1
+                source_selection_counts["scholar_custom_edit"] += 1
+            else:
+                agent_edited_count += 1
+                source_selection_counts[f"agent_custom_edit:{dec_reviewer}"] += 1
         else:
             opt_id = str(dec.get("chosen_option_id") or "")
             kinfo = key_items.get(rid) or {}
             srcs = (kinfo.get("option_sources") or {}).get(opt_id) or []
             for s in srcs:
                 source_selection_counts[str(s)] += 1
-            # Restore canonical diplomatic markup if scholar confirmed draft_agent_gt unedited
+            # Restore canonical diplomatic markup if reviewer confirmed draft_agent_gt unedited
             opt_diplo = (kinfo.get("option_diplomatic_readings") or {}).get(opt_id) or {}
             if "draft_agent_gt" in opt_diplo and str(opt_diplo["draft_agent_gt"]).strip():
                 final_gt_txt = unicodedata.normalize("NFC", str(opt_diplo["draft_agent_gt"]).strip())
 
         lines_by_id[lid]["gt_text"] = final_gt_txt
+        if dec.get("diplomatic_flags"):
+            lines_by_id[lid]["diplomatic_flags"] = list(dec["diplomatic_flags"])
 
-    verified_by = decisions_doc.get("verified_by")
-    verified_date = decisions_doc.get("verified_date")
-    approved = bool(decisions_doc.get("approved")) and bool(verified_by)
-    updated["gt_status"] = "verified_diplomatic_gt" if approved else updated.get("gt_status", "draft_agent_gt")
-    if verified_by:
+    # Only a human scholar can promote gt_status to verified_diplomatic_gt!
+    human_approved = bool(decisions_doc.get("approved")) and reviewer_role == "scholar" and bool(verified_by)
+    if human_approved:
+        updated["gt_status"] = "verified_diplomatic_gt"
         updated["verified_by"] = verified_by
-    if verified_date:
-        updated["verified_date"] = verified_date
-    if decisions_doc.get("review_minutes_per_page") is not None:
+        if verified_date:
+            updated["verified_date"] = verified_date
+    else:
+        updated["gt_status"] = "draft_agent_gt"
+        if reviewer_role == "scholar" and verified_by:
+            updated["verified_by"] = verified_by
+            if verified_date:
+                updated["verified_date"] = verified_date
+
+    if decisions_doc.get("review_minutes_per_page") is not None and reviewer_role == "scholar":
         updated["review_minutes"] = decisions_doc["review_minutes_per_page"]
 
-    updated["scholar_merge_summary"] = {
+    summary_payload = {
+        "mode": "standard",
+        "reviewer_role": reviewer_role,
+        "reviewer_id": reviewer_label,
         "resolved_items": resolved_count,
         "total_review_items": int(decisions_doc.get("total_items") or len(decisions_doc.get("decisions") or [])),
-        "scholar_custom_edits": edited_count,
+        "scholar_custom_edits": scholar_edited_count,
+        "agent_custom_edits": agent_edited_count,
+        "custom_edits_by_reviewer": dict(custom_edits_by_reviewer),
         "full_line_audit_checked": audit_checked,
         "full_line_audit_changed": audit_changed,
         "unblinded_source_selections": dict(source_selection_counts),
+        "gt_status_after": updated["gt_status"],
+    }
+    if reviewer_role == "scholar":
+        updated["scholar_merge_summary"] = summary_payload
+    else:
+        updated["agent_merge_summary"] = summary_payload
+    return updated
+
+
+def merge_agent_double_read(
+    gt_doc: Dict[str, Any],
+    decisions_a: Dict[str, Any],
+    *,
+    second_decisions_doc: Optional[Dict[str, Any]] = None,
+    blinding_key: Optional[Dict[str, Any]] = None,
+    min_numeric_confidence: float = 0.90,
+) -> Dict[str, Any]:
+    """
+    `agent_double_read` merge gate (v5.1.1):
+    - Accepts a line revision ONLY when TWO independent blind agent reads agree
+      (identical normalized reading) AND BOTH carry high confidence.
+    - All other items (single read, read disagreement, or medium/low/uncertain
+      confidence) are NOT mutated and are routed into `escalated_to_scholar`.
+    - `gt_status` ALWAYS remains `"draft_agent_gt"` until human scholar sign-off!
+    - Custom edits are attributed strictly to the agent `verified_by` labels
+      (`agent_custom_edits` + `custom_edits_by_reviewer`, `scholar_custom_edits = 0`).
+    """
+    updated = json.loads(json.dumps(gt_doc))
+    key_items = (blinding_key or {}).get("items") or {}
+    lines_by_id: Dict[str, Dict[str, Any]] = {}
+    for idx, ln in enumerate(updated.get("lines") or [], start=1):
+        lid = f"L{int(ln.get('reading_order', idx)):03d}"
+        lines_by_id[lid] = ln
+
+    rev_a = str(decisions_a.get("verified_by") or decisions_a.get("agent_id") or "agent_reader_a").strip()
+    rev_b = (
+        str(second_decisions_doc.get("verified_by") or second_decisions_doc.get("agent_id") or "agent_reader_b").strip()
+        if second_decisions_doc
+        else str(decisions_a.get("second_verified_by") or "agent_reader_b").strip()
+    )
+
+    # Index second file by (review_id, line_id) if provided
+    dec_b_by_rid: Dict[str, Dict[str, Any]] = {}
+    dec_b_by_lid: Dict[str, Dict[str, Any]] = {}
+    if second_decisions_doc:
+        for d in second_decisions_doc.get("decisions") or []:
+            rid_b = str(d.get("review_id") or "")
+            lid_b = str(d.get("line_id") or "")
+            if rid_b:
+                dec_b_by_rid[rid_b] = d
+            if lid_b:
+                dec_b_by_lid[lid_b] = d
+
+    accepted_count = 0
+    changed_lines = 0
+    changed_chars = 0
+    agent_custom_edits = 0
+    custom_edits_by_reviewer: Counter[str] = Counter()
+    source_selection_counts: Counter[str] = Counter()
+    escalated_to_scholar: List[Dict[str, Any]] = []
+    seen_keys: set[str] = set()
+
+    for dec in decisions_a.get("decisions") or []:
+        rid = str(dec.get("review_id") or "")
+        lid = str(dec.get("line_id") or "")
+        key_id = rid or lid
+        if not key_id or lid not in lines_by_id:
+            continue
+        seen_keys.add(key_id)
+
+        # Resolve the two independent blind reads (either two files or embedded `reads` list)
+        embedded_reads = dec.get("reads") or dec.get("independent_reads")
+        if isinstance(embedded_reads, list) and len(embedded_reads) >= 2:
+            r1 = embedded_reads[0] if isinstance(embedded_reads[0], dict) else {}
+            r2 = embedded_reads[1] if isinstance(embedded_reads[1], dict) else {}
+            txt1 = _extract_decision_text(r1)
+            txt2 = _extract_decision_text(r2)
+            conf1 = r1.get("confidence", dec.get("confidence"))
+            conf2 = r2.get("confidence", dec.get("confidence"))
+            agent1 = str(r1.get("verified_by") or r1.get("agent") or rev_a)
+            agent2 = str(r2.get("verified_by") or r2.get("agent") or rev_b)
+        elif second_decisions_doc is not None:
+            d2 = dec_b_by_rid.get(rid) or dec_b_by_lid.get(lid)
+            txt1 = _extract_decision_text(dec)
+            txt2 = _extract_decision_text(d2) if d2 else ""
+            conf1 = dec.get("confidence")
+            conf2 = d2.get("confidence") if d2 else None
+            agent1 = str(dec.get("verified_by") or rev_a)
+            agent2 = str((d2 or {}).get("verified_by") or rev_b)
+        elif dec.get("double_read_agreement") is True:
+            # Consolidated Hark decision item explicitly carrying double-read agreement metadata
+            txt1 = _extract_decision_text(dec)
+            txt2 = txt1
+            conf1 = dec.get("confidence")
+            conf2 = dec.get("second_confidence", conf1)
+            agent1 = str(dec.get("verified_by") or rev_a)
+            agent2 = str(dec.get("second_verified_by") or rev_b)
+        else:
+            # Single read only -> NEVER auto-accept; escalate to human scholar
+            escalated_to_scholar.append({
+                "review_id": rid,
+                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "line_id": lid,
+                "reason": "single_read_only",
+                "read_a": _extract_decision_text(dec),
+                "read_b": None,
+                "confidence_a": dec.get("confidence"),
+                "confidence_b": None,
+            })
+            continue
+
+        norm1 = normalize_for_blind_display(txt1)
+        norm2 = normalize_for_blind_display(txt2)
+        hi1 = _is_high_confidence(conf1, min_numeric=min_numeric_confidence)
+        hi2 = _is_high_confidence(conf2, min_numeric=min_numeric_confidence)
+
+        if not txt1 or not txt2:
+            escalated_to_scholar.append({
+                "review_id": rid,
+                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "line_id": lid,
+                "reason": "missing_second_read",
+                "read_a": txt1,
+                "read_b": txt2,
+                "confidence_a": conf1,
+                "confidence_b": conf2,
+            })
+            continue
+
+        if norm1 != norm2:
+            escalated_to_scholar.append({
+                "review_id": rid,
+                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "line_id": lid,
+                "reason": "double_read_disagreement",
+                "read_a": txt1,
+                "read_b": txt2,
+                "confidence_a": conf1,
+                "confidence_b": conf2,
+            })
+            continue
+
+        if not (hi1 and hi2):
+            escalated_to_scholar.append({
+                "review_id": rid,
+                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "line_id": lid,
+                "reason": "low_or_uncertain_confidence",
+                "read_a": txt1,
+                "read_b": txt2,
+                "confidence_a": conf1,
+                "confidence_b": conf2,
+            })
+            continue
+
+        # Accepted: both independent blind reads agree with high confidence!
+        accepted_count += 1
+        old_txt = str(lines_by_id[lid].get("gt_text") or "")
+        final_gt_txt = unicodedata.normalize("NFC", txt1)
+
+        opt_id = str(dec.get("chosen_option_id") or "")
+        kinfo = key_items.get(rid) or {}
+        if dec.get("edited") or opt_id == "custom_edit":
+            agent_custom_edits += 1
+            pair_label = f"{agent1}+{agent2}" if agent1 != agent2 else agent1
+            custom_edits_by_reviewer[pair_label] += 1
+            source_selection_counts[f"agent_double_read_edit:{pair_label}"] += 1
+        else:
+            srcs = (kinfo.get("option_sources") or {}).get(opt_id) or []
+            for s in srcs:
+                source_selection_counts[str(s)] += 1
+            opt_diplo = (kinfo.get("option_diplomatic_readings") or {}).get(opt_id) or {}
+            if "draft_agent_gt" in opt_diplo and str(opt_diplo["draft_agent_gt"]).strip():
+                final_gt_txt = unicodedata.normalize("NFC", str(opt_diplo["draft_agent_gt"]).strip())
+
+        old_letters = extract_channels(old_txt)["letters"]
+        new_letters = extract_channels(final_gt_txt)["letters"]
+        if old_letters != new_letters:
+            ed_dist, _ = align_sequences(list(old_letters), list(new_letters))
+            changed_lines += 1
+            changed_chars += ed_dist
+
+        lines_by_id[lid]["gt_text"] = final_gt_txt
+        if dec.get("diplomatic_flags"):
+            lines_by_id[lid]["diplomatic_flags"] = list(dec["diplomatic_flags"])
+
+    # Iron governance rule: agent_double_read NEVER promotes gt_status to verified_diplomatic_gt
+    updated["gt_status"] = "draft_agent_gt"
+    updated["agent_double_read_summary"] = {
+        "mode": "agent_double_read",
+        "reviewers": sorted({rev_a, rev_b}),
+        "accepted_high_confidence_agreements": accepted_count,
+        "escalated_to_scholar_count": len(escalated_to_scholar),
+        "escalated_to_scholar": escalated_to_scholar,
+        "changed_lines_count": changed_lines,
+        "changed_chars_count": changed_chars,
+        "scholar_custom_edits": 0,
+        "agent_custom_edits": agent_custom_edits,
+        "custom_edits_by_reviewer": dict(custom_edits_by_reviewer),
+        "unblinded_source_selections": dict(source_selection_counts),
+        "gt_status_after": "draft_agent_gt",
     }
     return updated
 
@@ -2153,9 +2539,10 @@ def generate_folio_review_html_packs(
                     lid = str(ln.get("line_id") or f"L{int(ln.get('reading_order', ln.get('line_no', 0))):03d}")
                     eng_by_line[lid] = ln
 
+        gt_lines_list = gt_doc.get("lines") or []
         cand_lines: List[Dict[str, Any]] = []
         crops_ready = 0
-        for idx, gln in enumerate(gt_doc.get("lines") or [], start=1):
+        for idx, gln in enumerate(gt_lines_list, start=1):
             lid = f"L{int(gln.get('reading_order', idx)):03d}"
             gt_txt = str(gln.get("gt_text") or "")
             cands: Dict[str, str] = {"draft_agent_gt": gt_txt}
@@ -2167,6 +2554,9 @@ def generate_folio_review_html_packs(
                         cands[str(k)] = str(v)
 
             crop_url = str(ep_line.get("crop_url") or "")
+            # Upgrade legacy 1200px IIIF region downscale to native full resolution for crisp ד/ר & ב/כ
+            if crop_url.startswith("https://") and "/1200,/0/" in crop_url:
+                crop_url = crop_url.replace("/1200,/0/", "/full/0/")
             ctx_box = ep_line.get("context_bbox")
             target_rel = ep_line.get("target_rel")
             crop_region: Optional[Dict[str, Any]] = None
@@ -2190,6 +2580,18 @@ def generate_folio_review_html_packs(
             if crop_url:
                 crops_ready += 1
 
+            # Extract blind-normalized start of next line in the same column (for anticipation detection)
+            next_line_start = ""
+            next_line_id = ""
+            if idx < len(gt_lines_list):
+                nxt = gt_lines_list[idx]
+                if nxt.get("column") == gln.get("column"):
+                    nxt_clean = normalize_for_blind_display(str(nxt.get("gt_text") or ""))
+                    nxt_words = nxt_clean.split()[:3]
+                    if nxt_words:
+                        next_line_start = " ".join(nxt_words)
+                        next_line_id = f"L{int(nxt.get('reading_order', idx + 1)):03d}"
+
             marks = gln.get("diplomatic_marks") or []
             flagged_spans = ["diplomatic_mark"] if any(
                 m in ("UNCERTAIN", "LACUNA", "DEL_OPEN", "ADD_OPEN") for m in marks
@@ -2205,6 +2607,8 @@ def generate_folio_review_html_packs(
                 "master_image_url": master_url,
                 "crop_region": crop_region,
                 "target_rel": target_rel,
+                "next_line_start": next_line_start,
+                "next_line_id": next_line_id,
                 "candidates": cands,
                 "flagged_spans": flagged_spans,
             })
@@ -2412,16 +2816,19 @@ def _crop_master_items_to_jpegs(
     crops_dir: Path,
     *,
     jpeg_quality: int = 90,
-    max_width: int = 1200,
+    max_width: int = 2800,
+    upscale_factor: float = 2.0,
 ) -> Dict[str, str]:
     """
     Crop every item with a valid `crop_region` from `master_path` into
-    `<crops_dir>/<review_id>.jpg`. Uses Pillow when installed (fastest, single
-    decode in memory), with automatic fallback to ImageMagick `convert` or `ffmpeg`.
+    `<crops_dir>/<review_id>.jpg` at 2x–3x magnification (default 2.0x, capped
+    at `max_width=2800`) so fine strokes like ד/ר and ב/כ are clearly legible.
+    Uses Pillow when installed, with automatic fallback to ImageMagick `convert` or `ffmpeg`.
     Returns `{review_id: "crops/<review_id>.jpg"}`.
     """
     crops_dir.mkdir(parents=True, exist_ok=True)
     exported: Dict[str, str] = {}
+    scale_mult = max(1.0, min(3.0, float(upscale_factor)))
 
     # Fast path: Pillow
     try:
@@ -2444,9 +2851,12 @@ def _crop_master_items_to_jpegs(
                 rw = max(1, min(nat_w - rx, int(round(float(region["w"]) * sx))))
                 rh = max(1, min(nat_h - ry, int(round(float(region["h"]) * sy))))
                 crop_im = im.crop((rx, ry, rx + rw, ry + rh))
-                if max_width > 0 and crop_im.width > max_width:
-                    new_h = max(1, int(round(crop_im.height * (max_width / float(crop_im.width)))))
-                    crop_im = crop_im.resize((max_width, new_h), Image.Resampling.LANCZOS)
+                target_w = int(round(crop_im.width * scale_mult))
+                if max_width > 0:
+                    target_w = min(max_width, target_w)
+                if target_w != crop_im.width and target_w > 0:
+                    new_h = max(1, int(round(crop_im.height * (target_w / float(crop_im.width)))))
+                    crop_im = crop_im.resize((target_w, new_h), Image.Resampling.LANCZOS)
                 out_name = f"{rid}.jpg"
                 crop_im.save(crops_dir / out_name, format="JPEG", quality=jpeg_quality, optimize=True)
                 exported[rid] = f"crops/{out_name}"
@@ -2476,11 +2886,14 @@ def _crop_master_items_to_jpegs(
             ry = max(0, min(nat_h - 1, int(round(float(region["y"]) * sy))))
             rw = max(1, min(nat_w - rx, int(round(float(region["w"]) * sx))))
             rh = max(1, min(nat_h - ry, int(round(float(region["h"]) * sy))))
+            target_w = int(round(rw * scale_mult))
+            if max_width > 0:
+                target_w = min(max_width, target_w)
             out_name = f"{rid}.jpg"
             out_path = crops_dir / out_name
             cmd.extend(["(", "+clone", "-crop", f"{rw}x{rh}+{rx}+{ry}", "+repage"])
-            if max_width > 0 and rw > max_width:
-                cmd.extend(["-resize", f"{max_width}x>"])
+            if target_w != rw and target_w > 0:
+                cmd.extend(["-filter", "Lanczos", "-resize", f"{target_w}x"])
             cmd.extend(["-quality", str(jpeg_quality), "-write", str(out_path), ")", "+delete"])
             exported[rid] = f"crops/{out_name}"
         if exported:
@@ -2502,10 +2915,13 @@ def _crop_master_items_to_jpegs(
         ry = max(0, min(nat_h - 1, int(round(float(region["y"]) * sy))))
         rw = max(1, min(nat_w - rx, int(round(float(region["w"]) * sx))))
         rh = max(1, min(nat_h - ry, int(round(float(region["h"]) * sy))))
+        target_w = int(round(rw * scale_mult))
+        if max_width > 0:
+            target_w = min(max_width, target_w)
         out_name = f"{rid}.jpg"
         vf = f"crop={rw}:{rh}:{rx}:{ry}"
-        if max_width > 0 and rw > max_width:
-            vf += f",scale={max_width}:-2"
+        if target_w != rw and target_w > 0:
+            vf += f",scale={target_w}:-2:flags=lanczos"
         subprocess.run(
             [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(master_path), "-vf", vf, "-q:v", "3", str(crops_dir / out_name)],
             check=True,
@@ -2523,7 +2939,8 @@ def export_review_bundle(
     include_iiif_local: bool = True,
     master_cache_dir: Optional[Path] = None,
     jpeg_quality: int = 90,
-    max_width: int = 1200,
+    max_width: int = 2800,
+    upscale_factor: float = 2.0,
 ) -> Dict[str, Any]:
     """
     Export a 100% standalone, double-click-ready scholar review bundle (default
@@ -2602,6 +3019,7 @@ def export_review_bundle(
                         crops_dir,
                         jpeg_quality=jpeg_quality,
                         max_width=max_width,
+                        upscale_factor=upscale_factor,
                     )
                 )
             elif master_url.startswith("https://"):
@@ -2615,6 +3033,7 @@ def export_review_bundle(
                             crops_dir,
                             jpeg_quality=jpeg_quality,
                             max_width=max_width,
+                            upscale_factor=upscale_factor,
                         )
                     )
 
@@ -2705,6 +3124,8 @@ def export_review_bundle(
         "schema_version": SCHEMA_VERSION,
         "offline_bundle": True,
         "blinding_keys_included": False,
+        "upscale_factor": upscale_factor,
+        "max_width": max_width,
         "folios_exported": len(exported_folios),
         "total_review_items": total_items,
         "total_local_jpegs": total_local_jpegs,
@@ -2712,6 +3133,317 @@ def export_review_bundle(
     }
     (out_dir / "bundle_manifest.json").write_text(_dump_deterministic_json(manifest_summary), encoding="utf-8")
     return manifest_summary
+
+
+def _compute_consensus_flagged_indices(primary_txt: str, other_texts: Sequence[str]) -> List[int]:
+    """
+    Compute character-level disagreement indices in `primary_txt` (letters channel)
+    against secondary/sentinel engine outputs (mirrors Stage 3 Top-2 + sentinel flagging).
+    """
+    p_letters = extract_channels(primary_txt)["letters"]
+    if not p_letters:
+        return []
+    flagged: set[int] = set()
+    p_seq = list(p_letters)
+    for other in other_texts:
+        o_letters = extract_channels(other)["letters"]
+        if not o_letters:
+            flagged.update(range(len(p_seq)))
+            continue
+        _, ops = align_sequences(p_seq, list(o_letters))
+        for op, pi, _ in ops:
+            if op != "eq":
+                if pi is not None and 0 <= pi < len(p_seq):
+                    flagged.add(pi)
+                elif pi is None:
+                    # Flag neighboring position on insertion in other engine
+                    if flagged:
+                        pass
+    return sorted(flagged)
+
+
+def _score_engine_suite_against_gt(
+    manifest: Dict[str, Any],
+    gt_by_folio: Dict[str, Dict[str, Any]],
+    engine_preds_dir: Path,
+    *,
+    models: Sequence[str] = ("MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"),
+) -> Dict[str, Any]:
+    """Compute Stage 2 per-engine Letters CER + Stage 3 consensus Silent Error & Flag Recall."""
+    per_model_totals: Dict[str, Dict[str, Any]] = {
+        m: {
+            "errors": 0,
+            "ref_len": 0,
+            "by_tradition": defaultdict(lambda: {"errors": 0, "ref_len": 0}),
+            "by_genre": defaultdict(lambda: {"errors": 0, "ref_len": 0}),
+        }
+        for m in models
+    }
+    consensus_totals = {
+        "silent_errors": 0,
+        "verified_chars": 0,
+        "flagged_errors": 0,
+        "total_errors": 0,
+        "flagged_chars": 0,
+        "total_pred_chars": 0,
+        "by_tradition": defaultdict(lambda: {"silent_errors": 0, "verified_chars": 0, "flagged_errors": 0, "total_errors": 0}),
+    }
+
+    for entry in manifest.get("entries") or []:
+        fid = str(entry.get("id") or "")
+        if fid not in gt_by_folio:
+            continue
+        ep_path = engine_preds_dir / f"{fid}.json"
+        if not ep_path.is_file():
+            continue
+        ep_data = _load_json(ep_path)
+        ep_by_lid = {
+            str(ln.get("line_id") or f"L{int(ln.get('reading_order', idx)):03d}"): ln
+            for idx, ln in enumerate(ep_data.get("lines") or [], start=1)
+        }
+        trad = str(entry.get("tradition") or "unknown")
+        genre = str(entry.get("genre") or "unknown")
+
+        for idx, gln in enumerate(gt_by_folio[fid].get("lines") or [], start=1):
+            lid = f"L{int(gln.get('reading_order', idx)):03d}"
+            gt_txt = str(gln.get("gt_text") or "")
+            ep_ln = ep_by_lid.get(lid) or {}
+            cands = ep_ln.get("candidates") or {}
+
+            for m in models:
+                hyp_txt = str(cands.get(m) or "")
+                sc = score_line(gt_txt, {"text": hyp_txt})
+                errs = int(sc["letters"]["errors"])
+                rlen = int(sc["letters"]["ref_len"])
+                per_model_totals[m]["errors"] += errs
+                per_model_totals[m]["ref_len"] += rlen
+                per_model_totals[m]["by_tradition"][trad]["errors"] += errs
+                per_model_totals[m]["by_tradition"][trad]["ref_len"] += rlen
+                per_model_totals[m]["by_genre"][genre]["errors"] += errs
+                per_model_totals[m]["by_genre"][genre]["ref_len"] += rlen
+
+            # Stage 3 consensus silent error & flag recall (primary MiDRASH_Gen_01 + other engines as witnesses)
+            prim_txt = str(cands.get(models[0]) or "")
+            witness_txts = [str(cands.get(m) or "") for m in models[1:] if cands.get(m)]
+            flagged_idx = _compute_consensus_flagged_indices(prim_txt, witness_txts)
+            sc_cons = score_line(gt_txt, {"text": prim_txt, "flagged_indices": flagged_idx})
+            v = sc_cons["verification"]
+            consensus_totals["silent_errors"] += int(v["silent_errors"])
+            consensus_totals["verified_chars"] += int(v["verified_chars"])
+            consensus_totals["flagged_errors"] += int(v["flagged_errors"])
+            consensus_totals["total_errors"] += int(v["total_errors"])
+            consensus_totals["flagged_chars"] += int(v["flagged_chars"])
+            consensus_totals["total_pred_chars"] += int(v["total_pred_chars"])
+            tb = consensus_totals["by_tradition"][trad]
+            tb["silent_errors"] += int(v["silent_errors"])
+            tb["verified_chars"] += int(v["verified_chars"])
+            tb["flagged_errors"] += int(v["flagged_errors"])
+            tb["total_errors"] += int(v["total_errors"])
+
+    def _rate(num: int, den: int) -> float:
+        return round(num / float(den), 6) if den > 0 else 0.0
+
+    models_out: Dict[str, Any] = {}
+    for m, d in per_model_totals.items():
+        models_out[m] = {
+            "letters_cer": _rate(d["errors"], d["ref_len"]),
+            "errors": d["errors"],
+            "ref_chars": d["ref_len"],
+            "by_tradition": {
+                t: {"letters_cer": _rate(v["errors"], v["ref_len"]), "errors": v["errors"], "ref_chars": v["ref_len"]}
+                for t, v in sorted(d["by_tradition"].items())
+            },
+            "by_genre": {
+                g: {"letters_cer": _rate(v["errors"], v["ref_len"]), "errors": v["errors"], "ref_chars": v["ref_len"]}
+                for g, v in sorted(d["by_genre"].items())
+            },
+        }
+
+    cons_out = {
+        "silent_error_rate": _rate(consensus_totals["silent_errors"], consensus_totals["verified_chars"]),
+        "flag_recall": _rate(consensus_totals["flagged_errors"], consensus_totals["total_errors"]) if consensus_totals["total_errors"] > 0 else 1.0,
+        "review_burden_pct": _rate(consensus_totals["flagged_chars"], consensus_totals["total_pred_chars"]),
+        "silent_errors": consensus_totals["silent_errors"],
+        "verified_chars": consensus_totals["verified_chars"],
+        "flagged_errors": consensus_totals["flagged_errors"],
+        "total_errors": consensus_totals["total_errors"],
+        "by_tradition": {
+            t: {
+                "silent_error_rate": _rate(v["silent_errors"], v["verified_chars"]),
+                "flag_recall": _rate(v["flagged_errors"], v["total_errors"]) if v["total_errors"] > 0 else 1.0,
+                "silent_errors": v["silent_errors"],
+                "verified_chars": v["verified_chars"],
+            }
+            for t, v in sorted(consensus_totals["by_tradition"].items())
+        },
+    }
+    return {"models": models_out, "stage3_consensus": cons_out}
+
+
+def import_and_recompute_agent_reviews(
+    manifest: Dict[str, Any],
+    *,
+    references_dir: Path,
+    keys_dir: Path,
+    engine_preds_dir: Path,
+    agent_reviews_dir: Path,
+    zip_path: Optional[Path] = None,
+    decisions_dir: Optional[Path] = None,
+    out_json: Optional[Path] = None,
+    out_md: Optional[Path] = None,
+    apply_to_drafts: bool = False,
+) -> Dict[str, Any]:
+    """
+    Import blind agent review decision JSONs (e.g., `for_antigravity/` inside
+    `hark_agent_review.zip` or a local directory) into `benchmarks/agent_reviews/`,
+    apply `agent_double_read` gating (keeping `gt_status = "draft_agent_gt"`),
+    and recompute Stage 2 CER & Stage 3 silent error side-by-side against BOTH
+    the original draft GT and the revised double-read draft GT.
+    """
+    agent_reviews_dir.mkdir(parents=True, exist_ok=True)
+    imported_files: List[Path] = []
+
+    if zip_path is not None and zip_path.is_file():
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            for member in zf.infolist():
+                if member.is_dir() or not member.filename.lower().endswith(".json"):
+                    continue
+                # Guard against zip-slip path traversal
+                rel = Path(member.filename)
+                if rel.is_absolute() or ".." in rel.parts:
+                    continue
+                safe_name = rel.name
+                if not re.match(r"^[A-Za-z0-9._-]+\.json$", safe_name):
+                    continue
+                dest = (agent_reviews_dir / safe_name).resolve()
+                if not str(dest).startswith(str(agent_reviews_dir.resolve()) + os.sep):
+                    continue
+                dest.write_bytes(zf.read(member))
+                imported_files.append(dest)
+
+    if decisions_dir is not None and decisions_dir.is_dir():
+        for p in sorted(decisions_dir.rglob("*.json")):
+            dest = agent_reviews_dir / p.name
+            if p.resolve() != dest.resolve():
+                shutil.copy2(p, dest)
+            imported_files.append(dest)
+
+    if not imported_files:
+        imported_files = sorted(agent_reviews_dir.glob("*.json"))
+
+    # Group decision files by folio_id
+    decisions_by_folio: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for pf in imported_files:
+        try:
+            doc = _load_json(pf)
+        except Exception:
+            continue
+        if not isinstance(doc, dict) or not isinstance(doc.get("decisions"), list):
+            continue
+        fid = str(doc.get("folio_id") or "")
+        if not fid and doc["decisions"]:
+            fid = str(doc["decisions"][0].get("folio_id") or "")
+        if fid:
+            decisions_by_folio[fid].append(doc)
+
+    # Load original draft GT for all manifest folios with GT
+    orig_gt_by_folio: Dict[str, Dict[str, Any]] = {}
+    revised_gt_by_folio: Dict[str, Dict[str, Any]] = {}
+    gt_paths_by_folio: Dict[str, Path] = {}
+    total_accepted = 0
+    total_escalated = 0
+    total_changed_lines = 0
+    total_changed_chars = 0
+    total_draft_chars = 0
+
+    for entry in manifest.get("entries") or []:
+        gt_rel = entry.get("gt_path")
+        if not gt_rel:
+            continue
+        gt_file = references_dir / gt_rel
+        if not gt_file.is_file():
+            continue
+        fid = str(entry["id"])
+        gt_doc = _load_json(gt_file)
+        orig_gt_by_folio[fid] = gt_doc
+        gt_paths_by_folio[fid] = gt_file
+        for ln in gt_doc.get("lines") or []:
+            total_draft_chars += len(extract_channels(str(ln.get("gt_text") or ""))["letters"])
+
+        f_decs = decisions_by_folio.get(fid) or []
+        if f_decs:
+            key_path = keys_dir / f"{fid}_blinding_key.json"
+            key_doc = _load_json(key_path) if key_path.is_file() else {}
+            merged = merge_agent_double_read(
+                gt_doc,
+                f_decs[0],
+                second_decisions_doc=f_decs[1] if len(f_decs) >= 2 else None,
+                blinding_key=key_doc,
+            )
+            revised_gt_by_folio[fid] = merged
+            s = merged["agent_double_read_summary"]
+            total_accepted += int(s["accepted_high_confidence_agreements"])
+            total_escalated += int(s["escalated_to_scholar_count"])
+            total_changed_lines += int(s["changed_lines_count"])
+            total_changed_chars += int(s["changed_chars_count"])
+            if apply_to_drafts:
+                gt_file.write_text(_dump_deterministic_json(merged), encoding="utf-8")
+        else:
+            revised_gt_by_folio[fid] = gt_doc
+
+    orig_metrics = _score_engine_suite_against_gt(manifest, orig_gt_by_folio, engine_preds_dir)
+    rev_metrics = _score_engine_suite_against_gt(manifest, revised_gt_by_folio, engine_preds_dir)
+
+    report = {
+        "schema_version": SCHEMA_VERSION,
+        "evaluation_basis_label": "השוואה זו-לצד-זו: טיוטה מקורית מול טיוטה מתוקנת (agent_double_read — עדיין draft_agent_gt עד חתימת חוקר)",
+        "gt_status": "draft_agent_gt",
+        "agent_reviews_dir": str(agent_reviews_dir),
+        "imported_decision_files": len(imported_files),
+        "folios_with_agent_reviews": sorted(decisions_by_folio.keys()),
+        "double_read_gate_summary": {
+            "accepted_high_confidence_agreements": total_accepted,
+            "escalated_to_scholar_count": total_escalated,
+            "changed_lines_count": total_changed_lines,
+            "changed_chars_count": total_changed_chars,
+            "total_draft_chars": total_draft_chars,
+            "draft_char_change_rate": round(total_changed_chars / float(total_draft_chars), 6) if total_draft_chars else 0.0,
+        },
+        "side_by_side": {
+            "original_draft_gt": orig_metrics,
+            "revised_draft_gt_after_double_read": rev_metrics,
+        },
+    }
+
+    if out_json is not None:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(_dump_deterministic_json(report), encoding="utf-8")
+
+    if out_md is not None:
+        lines_md = [
+            "# השוואת מדדים: טיוטה מקורית מול טיוטה מתוקנת (`agent_double_read` — `draft_agent_gt`)",
+            "",
+            f"- **קבצי החלטות שנטענו (`benchmarks/agent_reviews/`):** `{len(imported_files)}`",
+            f"- **הסכמות דו-קריאה בודאות גבוהה שהתקבלו:** `{total_accepted}` | **הועברו לחוקר:** `{total_escalated}`",
+            f"- **שורות שתוקנו:** `{total_changed_lines}` | **אותיות שתוקנו:** `{total_changed_chars}` / `{total_draft_chars}` ({report['double_read_gate_summary']['draft_char_change_rate']*100:.2f}%)",
+            "",
+            "| מנוע / מדד | מול טיוטה מקורית | מול טיוטה מתוקנת (`agent_double_read`) | הפרש |",
+            "| :--- | :---: | :---: | :---: |",
+        ]
+        for m in ("MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"):
+            c0 = orig_metrics["models"][m]["letters_cer"] * 100.0
+            c1 = rev_metrics["models"][m]["letters_cer"] * 100.0
+            lines_md.append(f"| `{m}` Letters CER | {c0:.2f}% | {c1:.2f}% | {c1 - c0:+.2f}pp |")
+        s0 = orig_metrics["stage3_consensus"]["silent_error_rate"] * 100.0
+        s1 = rev_metrics["stage3_consensus"]["silent_error_rate"] * 100.0
+        f0 = orig_metrics["stage3_consensus"]["flag_recall"] * 100.0
+        f1 = rev_metrics["stage3_consensus"]["flag_recall"] * 100.0
+        lines_md.append(f"| Stage 3 Consensus Silent Error | {s0:.2f}% | {s1:.2f}% | {s1 - s0:+.2f}pp |")
+        lines_md.append(f"| Stage 3 Consensus Flag Recall | {f0:.2f}% | {f1:.2f}% | {f1 - f0:+.2f}pp |")
+        out_md.parent.mkdir(parents=True, exist_ok=True)
+        out_md.write_text("\n".join(lines_md) + "\n", encoding="utf-8")
+
+    return report
 
 
 # ---------------------------------------------------------------------------
@@ -2904,17 +3636,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # 6b) merge-review-decisions
     p_mr = sub.add_parser(
         "merge-review-decisions",
-        help="Merge scholar verified_diplomatic_decisions.json with private blinding key from benchmarks/review_keys/",
+        help="Merge review decisions with private blinding key (supports standard & agent_double_read modes)",
     )
     p_mr.add_argument("--gt-json", type=Path, required=True)
     p_mr.add_argument("--decisions", type=Path, required=True)
+    p_mr.add_argument("--second-decisions", type=Path, default=None, help="Second independent blind decisions file for agent_double_read mode")
     p_mr.add_argument("--blinding-key", type=Path, required=True)
+    p_mr.add_argument("--mode", choices=["standard", "agent_double_read"], default="standard")
     p_mr.add_argument("--out-gt", type=Path, default=None)
 
     # 6c) export-review-bundle
     p_eb = sub.add_parser(
         "export-review-bundle",
-        help="Export a standalone zero-server review bundle (local JPG crops + double-click index.html) outside git",
+        help="Export a standalone zero-server review bundle (local 2x-3x JPG crops + double-click index.html) outside git",
     )
     p_eb.add_argument("--packs-dir", type=Path, default=Path("benchmarks/review_packs"))
     p_eb.add_argument("--out-dir", type=Path, default=Path("review_bundle"))
@@ -2931,7 +3665,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Optional local folder with pre-downloaded <folio_id>.jpg masters",
     )
     p_eb.add_argument("--jpeg-quality", type=int, default=90)
-    p_eb.add_argument("--max-width", type=int, default=1200)
+    p_eb.add_argument("--max-width", type=int, default=2800)
+    p_eb.add_argument("--upscale", type=float, default=2.0, help="Master crop upscale factor (2.0-3.0 recommended for ד/ר and ב/כ)")
+
+    # 6d) import-agent-reviews
+    p_ar = sub.add_parser(
+        "import-agent-reviews",
+        help="Import blind agent decisions (ZIP or folder) into benchmarks/agent_reviews/ and recompute CER & silent error side-by-side",
+    )
+    p_ar.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_ar.add_argument("--keys-dir", type=Path, default=Path("benchmarks/review_keys"))
+    p_ar.add_argument("--engine-preds-dir", type=Path, default=Path("benchmarks/engine_predictions"))
+    p_ar.add_argument("--agent-reviews-dir", type=Path, default=Path("benchmarks/agent_reviews"))
+    p_ar.add_argument("--zip", dest="zip_path", type=Path, default=None, help="Path to hark_agent_review.zip")
+    p_ar.add_argument("--decisions-dir", type=Path, default=None, help="Optional folder containing decision JSON files")
+    p_ar.add_argument("--out-json", type=Path, default=Path("benchmarks/results/agent_review_recomputed_comparison.json"))
+    p_ar.add_argument("--out-md", type=Path, default=Path("benchmarks/results/agent_review_recomputed_comparison.md"))
+    p_ar.add_argument("--apply-to-drafts", action="store_true", help="Apply high-confidence double-read fixes to draft GT files (keeps gt_status=draft_agent_gt)")
 
     # 7) smoke-matrix
     p_sm = sub.add_parser("smoke-matrix", help="Verify deterministic 2-run reproducibility on synthetic fixture")
@@ -3025,8 +3775,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.cmd == "merge-review-decisions":
         gt_doc = _load_json(args.gt_json)
         dec_doc = _load_json(args.decisions)
+        dec_doc_2 = _load_json(args.second_decisions) if args.second_decisions else None
         key_doc = _load_json(args.blinding_key)
-        merged = merge_review_decisions(gt_doc, dec_doc, key_doc)
+        merged = merge_review_decisions(
+            gt_doc,
+            dec_doc,
+            key_doc,
+            mode=args.mode,
+            second_decisions_doc=dec_doc_2,
+        )
         payload = _dump_deterministic_json(merged)
         if args.out_gt:
             args.out_gt.write_text(payload, encoding="utf-8")
@@ -3043,6 +3800,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             master_cache_dir=args.master_cache_dir,
             jpeg_quality=args.jpeg_quality,
             max_width=args.max_width,
+            upscale_factor=args.upscale,
+        )
+        sys.stdout.write(_dump_deterministic_json(res))
+        return 0
+
+    if args.cmd == "import-agent-reviews":
+        manifest = _load_json(args.manifest)
+        res = import_and_recompute_agent_reviews(
+            manifest,
+            references_dir=args.manifest.parent,
+            keys_dir=args.keys_dir,
+            engine_preds_dir=args.engine_preds_dir,
+            agent_reviews_dir=args.agent_reviews_dir,
+            zip_path=args.zip_path,
+            decisions_dir=args.decisions_dir,
+            out_json=args.out_json,
+            out_md=args.out_md,
+            apply_to_drafts=args.apply_to_drafts,
         )
         sys.stdout.write(_dump_deterministic_json(res))
         return 0

@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { GoogleGenAI } from '@google/genai';
+import type { GoogleGenAI } from '@google/genai';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -24,9 +24,10 @@ const ENHANCE_STRIP_CACHE = new Map<string, EnhancedStripCacheEntry>();
 const MAX_STRIP_CACHE_ENTRIES = 16;
 
 let _aiClient: GoogleGenAI | null = null;
-function getAiClient(): GoogleGenAI {
+async function getAiClient(): Promise<GoogleGenAI> {
   if (!_aiClient) {
-    _aiClient = new GoogleGenAI({
+    const { GoogleGenAI: GoogleGenAICtor } = await import('@google/genai');
+    _aiClient = new GoogleGenAICtor({
       apiKey: process.env.GEMINI_API_KEY,
       httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
     });
@@ -865,7 +866,7 @@ async function createServer() {
       res.status(500).json({ error: 'מפתח GEMINI_API_KEY אינו מוגדר בסביבת השרת (Settings > Secrets).' });
       return;
     }
-    const ai = getAiClient();
+    const ai = await getAiClient();
     const safeMime =
       mimeType === 'image/png' || mimeType === 'image/webp' || mimeType === 'image/jpeg'
         ? mimeType
@@ -1411,26 +1412,55 @@ async function createServer() {
   app.use('/benchmarks/review_packs', guardBlindingKey, express.static(reviewPacksDir, { index: 'index.html' }));
   app.use('/review-packs', guardBlindingKey, express.static(reviewPacksDir, { index: 'index.html' }));
 
-  // Mount Vite in dev (bind port immediately while Vite warms up so startup probes never time out)
+  app.get('/health', (_req, res) => {
+    res.status(200).json({ ok: true });
+  });
+
+  // Mount Vite in dev (bind port 3000 FIRST, then warm up Vite so startup probes never time out)
   const isProd = process.env.NODE_ENV === 'production';
   let viteServer: { close: () => Promise<void> } | null = null;
+  let viteReady: Promise<{ middlewares: express.RequestHandler; close: () => Promise<void> }> | null = null;
+  const ensureVite = () => {
+    if (!viteReady) {
+      const hmrDisabled = process.env.DISABLE_HMR === 'true';
+      viteReady = import('vite')
+        .then(({ createServer: createViteServer }) =>
+          createViteServer({
+            optimizeDeps: {
+              entries: ['index.html'],
+            },
+            server: {
+              middlewareMode: true,
+              hmr: !hmrDisabled,
+              watch: hmrDisabled
+                ? null
+                : {
+                    ignored: [
+                      '**/benchmarks/**',
+                      '**/.agents/**',
+                      '**/tests/**',
+                      '**/notebooks/**',
+                      '**/review_bundle/**',
+                    ],
+                  },
+            },
+            appType: 'spa',
+          }).then((vite) => {
+            viteServer = vite;
+            return vite;
+          })
+        )
+        .catch((err) => {
+          viteReady = null;
+          throw err;
+        });
+    }
+    return viteReady;
+  };
+
   if (!isProd) {
-    const hmrDisabled = process.env.DISABLE_HMR === 'true';
-    const viteReady = import('vite').then(({ createServer: createViteServer }) =>
-      createViteServer({
-        server: {
-          middlewareMode: true,
-          hmr: !hmrDisabled,
-          watch: hmrDisabled ? null : undefined,
-        },
-        appType: 'spa',
-      }).then((vite) => {
-        viteServer = vite;
-        return vite;
-      })
-    );
     app.use((req, res, next) => {
-      viteReady
+      ensureVite()
         .then((vite) => vite.middlewares(req, res, next))
         .catch(next);
     });
@@ -1453,6 +1483,13 @@ async function createServer() {
 
   const server = app.listen(port, '0.0.0.0', () => {
     console.log(`Academic Hebrew Scholar v5.1 Studio listening on http://0.0.0.0:${port}`);
+    if (!isProd) {
+      setImmediate(() => {
+        void ensureVite().catch((err) => {
+          console.error('Vite warmup failed:', err);
+        });
+      });
+    }
   });
 
   const shutdown = () => {

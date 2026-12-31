@@ -325,15 +325,15 @@ def interpolate_missing_bboxes(col_gt_entries: List[Dict[str, Any]], img_w: int,
         item["bbox_interpolated"] = True
 
 
-def build_iiif_region_url(master_url: str, cx: int, cy: int, cw: int, ch: int, target_width: int = 1200) -> str:
+def build_iiif_region_url(master_url: str, cx: int, cy: int, cw: int, ch: int, target_width: int = 2800) -> str:
     if "/full/full/0/" in master_url:
         prefix, suffix = master_url.split("/full/full/0/", 1)
-        out_w = min(cw, target_width) if cw > target_width else cw
-        return f"{prefix}/{cx},{cy},{cw},{ch}/{out_w},/0/{suffix}"
+        size_seg = f"{target_width}," if cw > target_width else "full"
+        return f"{prefix}/{cx},{cy},{cw},{ch}/{size_seg}/0/{suffix}"
     if "/full/max/0/" in master_url:
         prefix, suffix = master_url.split("/full/max/0/", 1)
-        out_w = min(cw, target_width) if cw > target_width else cw
-        return f"{prefix}/{cx},{cy},{cw},{ch}/{out_w},/0/{suffix}"
+        size_seg = f"{target_width}," if cw > target_width else "max"
+        return f"{prefix}/{cx},{cy},{cw},{ch}/{size_seg}/0/{suffix}"
     return ""
 
 

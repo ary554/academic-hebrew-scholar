@@ -689,8 +689,313 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             self.assertIn("crops/rev_", b_html)
             self.assertNotIn("http://", b_html)
 
+    def test_20_hark_audit_diplomatic_tags_double_read_and_recompute(self) -> None:
+        """
+        End-to-end verification of all 7 Hark blind-audit requirements:
+        1. Anti-normalization & plene/defective (כתיב מלא/חסר) surfacing in edition_witness & review packs.
+        2. Expanded diplomatic layer tags excluded from base `letters` CER and scored separately.
+        3. Review packs: next_line_start context, native full-res IIIF (no /1200,/0/), 2x bundle upscale,
+           zoom presets (1x/2x/3x), and diplomatic flag buttons (ראשית מילה, מילוי, לא ודאי).
+        4. merge_review_decisions attribution by verified_by + agent_double_read gate (gt_status stays draft).
+        5. import_and_recompute_agent_reviews from ZIP (with zip-slip protection) -> benchmarks/agent_reviews + side-by-side CER & silent error.
+        6. Stage 6 fine-tuning corpus error targets (א->יו, צ->יכ, סימן השם->ש) locked behind scholar approval outside eval/holdout.
+        7. Open coverage gaps documented in clean_eval_manifest.json (80% biblical, Genizah two-track, 0-line holdout).
+        """
+        import importlib.util
+        import shutil
+        import subprocess
+        import tempfile
+        import zipfile
+
+        # 1. Anti-normalization & plene/defective (כתיב מלא/חסר)
+        ew_spec = importlib.util.spec_from_file_location(
+            "edition_witness",
+            ROOT / ".agents" / "skills" / "manuscripts-genizah" / "scripts" / "edition_witness.py",
+        )
+        assert ew_spec and ew_spec.loader
+        ew = importlib.util.module_from_spec(ew_spec)
+        ew_spec.loader.exec_module(ew)
+
+        aligned = ew.align_draft_to_edition(
+            [(1, "אחתם שלחה דיוי")],
+            "אחותם שלוחה דיי",
+            min_similarity=0.35,
+        )
+        self.assertTrue(aligned["anti_normalization_guard"])
+        sugs = aligned["lines"][0]["word_suggestions"]
+        plene_sugs = [s for s in sugs if s["kind"] == "plene_defective_orthography"]
+        self.assertEqual(len(plene_sugs), 3, msg=f"Expected all 3 plene/defective diffs flagged, got {sugs}")
+        for s in plene_sugs:
+            self.assertTrue(s["requires_review_item"])
+            self.assertTrue(s["forbid_copy_from_edition"])
+
+        self.assertTrue(ep.is_plene_defective_diff("אחתם", "אחותם"))
+        self.assertTrue(ep.is_plene_defective_diff("שלחה", "שלוחה"))
+        self.assertTrue(ep.is_plene_defective_diff("דיוי", "דיי"))
+        self.assertFalse(ep.is_plene_defective_diff("בראשית", "בראשית"))
+
+        plene_pack, plene_key = ep.build_blind_review_pack(
+            [
+                {
+                    "folio_id": "plene-test",
+                    "line_id": "L001",
+                    "reading_order": 1,
+                    "candidates": {
+                        "draft_agent_gt": "אחותם שלוחה דיי",
+                        "MiDRASH_Gen_01": "אחתם שלחה דיוי",
+                    },
+                }
+            ],
+            audit_rate=0.0,
+            seed=42,
+        )
+        self.assertEqual(plene_pack["total_review_items"], 1)
+        plene_rid = plene_pack["items"][0]["review_id"]
+        self.assertTrue(plene_key["items"][plene_rid]["plene_defective_disagreement"])
+
+        # 2. Expanded diplomatic layer tags: excluded from `letters` CER, tracked separately, stripped in blind display
+        raw_diplo = "ויאמר [שם:משולש] <אל> ⟨משה⟩ ישר\u0305 אל‿הר ⟦בז⟧ ~"
+        ch = ep.extract_channels(raw_diplo)
+        self.assertEqual(ch["letters"], "ויאמר אל משה ישר אלהר")
+        self.assertIn("DIVINE_NAME:משולש", ch["diplomatic_marks"])
+        self.assertIn("ADD_OPEN", ch["diplomatic_marks"])
+        self.assertIn("SUPRALINEAR_CORR_OPEN", ch["diplomatic_marks"])
+        self.assertIn("FUSED_WORD", ch["diplomatic_marks"])
+        self.assertIn("ANTICIPATION", ch["diplomatic_marks"])
+        self.assertIn("LINEFILLER", ch["diplomatic_marks"])
+        self.assertIn("ABBREV_OVERLINE", ch["diplomatic_marks"])
+        self.assertIn("ר:\u0305", ch["abbreviations"])
+
+        # Letters CER is 0.0 when only diplomatic tags differ, while diplomatic_marks F1 captures the tag gap
+        sc = ep.score_line(raw_diplo, {"text": "ויאמר אל משה ישר אלהר"})
+        self.assertEqual(sc["letters"]["cer"], 0.0)
+        self.assertGreater(sc["diplomatic_marks"]["ref_len"], 0)
+        self.assertEqual(sc["diplomatic_marks"]["tp"], 0)
+
+        # Blind display strips all new diplomatic tags cleanly
+        blind_txt = ep.normalize_for_blind_display(raw_diplo)
+        for bad_tok in ("⟦", "⟧", "~", "<", ">", "⟨", "⟩", "‿", "[", "]", "\u0305"):
+            self.assertNotIn(bad_tok, blind_txt)
+
+        # 3. Review packs & UI: next_line_start, native full-res IIIF (no /1200,/0/), zoom presets & flag buttons
+        packs_dir = ROOT / "benchmarks" / "review_packs"
+        bsb_pack = json.loads((packs_dir / "bsb-cod-hebr-5-1-72r" / "review_pack.json").read_text(encoding="utf-8"))
+        with_next = [it for it in bsb_pack["items"] if str(it.get("next_line_start") or "").strip()]
+        self.assertGreater(len(with_next), 50)
+        for it in bsb_pack["items"]:
+            self.assertNotIn("/1200,/0/", str(it.get("crop_url") or ""))
+            self.assertNotIn("⟦", str(it.get("next_line_start") or ""))
+
+        ui_html = (ROOT / ".agents" / "skills" / "manuscripts-genizah" / "scripts" / "review_disagreements.html").read_text(encoding="utf-8")
+        for needle in ("ראשית מילה", "מילוי", "לא ודאי", "data-zoom=\"2\"", "data-zoom=\"3\"", "next-line-preview"):
+            self.assertIn(needle, ui_html)
+
+        # Verify export_review_bundle defaults to 2x magnification
+        with tempfile.TemporaryDirectory(prefix="test_upscale_") as td:
+            td_path = Path(td)
+            cache_dir = td_path / "masters"
+            cache_dir.mkdir()
+            sample_fid = "bl-add-26973-20r"
+            sample_master = cache_dir / f"{sample_fid}.jpg"
+            try:
+                from PIL import Image  # type: ignore
+
+                Image.new("RGB", (600, 800), color=(240, 232, 214)).save(sample_master, format="JPEG")
+            except ImportError:
+                convert_bin = shutil.which("convert")
+                self.assertIsNotNone(convert_bin)
+                subprocess.run([convert_bin, "-size", "600x800", "xc:#f0e8d6", str(sample_master)], check=True)
+
+            b_out = td_path / "bundle_2x"
+            b_sum = ep.export_review_bundle(
+                packs_dir=packs_dir,
+                out_dir=b_out,
+                folio_ids=[sample_fid],
+                include_iiif_local=False,
+                master_cache_dir=cache_dir,
+            )
+            self.assertEqual(b_sum["upscale_factor"], 2.0)
+            self.assertEqual(b_sum["max_width"], 2800)
+            first_crop = b_out / sample_fid / "crops" / "rev_00001.jpg"
+            w_out, _ = ep._get_image_dimensions(first_crop)
+            self.assertGreater(w_out, 600)
+
+        # 4. merge_review_decisions attribution by verified_by & agent_double_read gate
+        bsb_gt = json.loads((REFS_DIR / "eval_gt" / "bsb-cod-hebr-5-1-72r.json").read_text(encoding="utf-8"))
+        bsb_key = json.loads((ROOT / "benchmarks" / "review_keys" / "bsb-cod-hebr-5-1-72r_blinding_key.json").read_text(encoding="utf-8"))
+        first_item = bsb_pack["items"][0]
+        second_item = bsb_pack["items"][1]
+        third_item = bsb_pack["items"][2]
+        fourth_item = bsb_pack["items"][3]
+
+        # Standard merge by an AI agent MUST NOT credit scholar_custom_edits and MUST keep gt_status = draft_agent_gt
+        agent_std = ep.merge_review_decisions(
+            bsb_gt,
+            {
+                "approved": True,
+                "verified_by": "Hark Agent v1",
+                "total_items": 1,
+                "decisions": [{
+                    "review_id": first_item["review_id"],
+                    "line_id": first_item["line_id"],
+                    "review_mode": first_item["review_mode"],
+                    "resolved": True,
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "diplomatic_gt_text": first_item["options"][0]["text"],
+                }],
+            },
+            bsb_key,
+        )
+        self.assertEqual(agent_std["gt_status"], "draft_agent_gt")
+        self.assertNotIn("scholar_merge_summary", agent_std)
+        self.assertEqual(agent_std["agent_merge_summary"]["scholar_custom_edits"], 0)
+        self.assertEqual(agent_std["agent_merge_summary"]["agent_custom_edits"], 1)
+        self.assertEqual(agent_std["agent_merge_summary"]["custom_edits_by_reviewer"]["Hark Agent v1"], 1)
+
+        # agent_double_read: accept ONLY when 2 independent blind reads agree at high confidence
+        dec_a = {
+            "folio_id": "bsb-cod-hebr-5-1-72r",
+            "verified_by": "Hark-Reader-A",
+            "decisions": [
+                {
+                    "review_id": first_item["review_id"],
+                    "line_id": first_item["line_id"],
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "confidence": "high",
+                    "diplomatic_gt_text": "אחתם שלחה דיוי",
+                },
+                {
+                    "review_id": second_item["review_id"],
+                    "line_id": second_item["line_id"],
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "confidence": "high",
+                    "diplomatic_gt_text": "קריאה א",
+                },
+                {
+                    "review_id": third_item["review_id"],
+                    "line_id": third_item["line_id"],
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "confidence": "medium",
+                    "diplomatic_gt_text": "קריאה בספק",
+                },
+                {
+                    "review_id": fourth_item["review_id"],
+                    "line_id": fourth_item["line_id"],
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "confidence": "high",
+                    "diplomatic_gt_text": "קריאה יחידה",
+                },
+            ],
+        }
+        dec_b = {
+            "folio_id": "bsb-cod-hebr-5-1-72r",
+            "verified_by": "Hark-Reader-B",
+            "decisions": [
+                {
+                    "review_id": first_item["review_id"],
+                    "line_id": first_item["line_id"],
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "confidence": 0.96,
+                    "diplomatic_gt_text": "אחתם שלחה דיוי",
+                },
+                {
+                    "review_id": second_item["review_id"],
+                    "line_id": second_item["line_id"],
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "confidence": "high",
+                    "diplomatic_gt_text": "קריאה ב שונה",
+                },
+                {
+                    "review_id": third_item["review_id"],
+                    "line_id": third_item["line_id"],
+                    "chosen_option_id": "custom_edit",
+                    "edited": True,
+                    "confidence": "high",
+                    "diplomatic_gt_text": "קריאה בספק",
+                },
+            ],
+        }
+        dbl = ep.merge_agent_double_read(bsb_gt, dec_a, second_decisions_doc=dec_b, blinding_key=bsb_key)
+        self.assertEqual(dbl["gt_status"], "draft_agent_gt")
+        dsum = dbl["agent_double_read_summary"]
+        self.assertEqual(dsum["accepted_high_confidence_agreements"], 1)
+        self.assertEqual(dsum["escalated_to_scholar_count"], 3)
+        self.assertEqual(dsum["scholar_custom_edits"], 0)
+        self.assertEqual(dsum["agent_custom_edits"], 1)
+        esc_reasons = {e["line_id"]: e["reason"] for e in dsum["escalated_to_scholar"]}
+        self.assertEqual(esc_reasons[second_item["line_id"]], "double_read_disagreement")
+        self.assertEqual(esc_reasons[third_item["line_id"]], "low_or_uncertain_confidence")
+        self.assertEqual(esc_reasons[fourth_item["line_id"]], "missing_second_read")
+        l1_after = next(ln for ln in dbl["lines"] if f"L{ln['reading_order']:03d}" == first_item["line_id"])
+        self.assertEqual(l1_after["gt_text"], "אחתם שלחה דיוי")
+
+        # 5. import_and_recompute_agent_reviews from ZIP with zip-slip protection + side-by-side CER & silent error
+        with tempfile.TemporaryDirectory(prefix="test_hark_zip_") as td:
+            td_path = Path(td)
+            zpath = td_path / "hark_agent_review.zip"
+            with zipfile.ZipFile(zpath, "w") as zf:
+                zf.writestr("for_antigravity/bsb_reader_a.json", json.dumps(dec_a, ensure_ascii=False))
+                zf.writestr("for_antigravity/bsb_reader_b.json", json.dumps(dec_b, ensure_ascii=False))
+                # Malicious zip-slip entry MUST be ignored
+                zf.writestr("../evil_escape.json", json.dumps({"bad": True}))
+
+            ar_dir = td_path / "agent_reviews"
+            out_json = td_path / "recomputed.json"
+            out_md = td_path / "recomputed.md"
+            rep = ep.import_and_recompute_agent_reviews(
+                self.manifest,
+                references_dir=REFS_DIR,
+                keys_dir=ROOT / "benchmarks" / "review_keys",
+                engine_preds_dir=ROOT / "benchmarks" / "engine_predictions",
+                agent_reviews_dir=ar_dir,
+                zip_path=zpath,
+                out_json=out_json,
+                out_md=out_md,
+                apply_to_drafts=False,
+            )
+            self.assertEqual(rep["gt_status"], "draft_agent_gt")
+            self.assertEqual(rep["imported_decision_files"], 2)
+            self.assertFalse((td_path / "evil_escape.json").exists())
+            self.assertEqual(rep["double_read_gate_summary"]["accepted_high_confidence_agreements"], 1)
+            self.assertIn("original_draft_gt", rep["side_by_side"])
+            self.assertIn("revised_draft_gt_after_double_read", rep["side_by_side"])
+            self.assertIn("MiDRASH_Gen_01", rep["side_by_side"]["original_draft_gt"]["models"])
+            self.assertIn("silent_error_rate", rep["side_by_side"]["revised_draft_gt_after_double_read"]["stage3_consensus"])
+            self.assertTrue(out_json.is_file())
+            self.assertTrue(out_md.is_file())
+            md_txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("מול טיוטה מקורית", md_txt)
+            self.assertIn("agent_double_read", md_txt)
+
+        # 6. Stage 6 fine-tuning error targets recorded in ashkenazi_semicursive_training_plan.json
+        tplan = json.loads((REFS_DIR / "ashkenazi_semicursive_training_plan.json").read_text(encoding="utf-8"))
+        ft_targets = tplan.get("hark_audit_stage6_finetune_targets") or {}
+        preconds_txt = " ".join(ft_targets.get("strict_preconditions") or [])
+        self.assertIn("human-scholar approved", preconds_txt)
+        self.assertIn("strictly outside clean_eval and clean_holdout", preconds_txt)
+        patterns_dump = json.dumps(ft_targets.get("systematic_engine_error_patterns") or [], ensure_ascii=False)
+        for token in ("יו", "יכ", "ש"):
+            self.assertIn(token, patterns_dump)
+
+        # 7. Open coverage gaps documented in clean_eval_manifest.json + benchmarks/agent_reviews/README.md exists
+        nb_exp = self.manifest.get("non_biblical_expansion_targets") or {}
+        self.assertEqual((nb_exp.get("current_draft_gt_split") or {}).get("biblical_share_pct"), 80.0)
+        gaps = nb_exp.get("open_coverage_gaps") or {}
+        self.assertEqual(gaps.get("frozen_holdout_gt_lines"), 0)
+        self.assertIn("80.0%", gaps.get("non_biblical_shortfall", ""))
+        self.assertIn("clean_genizah_policy_before_step3", gaps.get("genizah_and_judeo_arabic_policy", ""))
+        self.assertTrue((ROOT / "benchmarks" / "agent_reviews" / "README.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
+
 
 

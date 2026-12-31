@@ -33,6 +33,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ייי חזם ויאומתו לבר והזה אל ייי",
         "MiDRASH_Gen_01": "יי חום ויאמצ לגר והוה אל ייי",
@@ -73,6 +74,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לדור אלר ייי אהרא אזר :",
         "MiDRASH_Gen_01": "לרור אליך ייי אקרא צורי",
@@ -113,6 +115,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אל תחרש ממנ פן תחשה ממני זנמשל",
         "MiDRASH_Gen_01": "אל תחרש ממני פן תחשה ממני וגמשל",
@@ -153,6 +156,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ונמשלתי עם יוורי בור :ו שמע קול תחנו",
         "MiDRASH_Gen_01": "ונמשלתי עם אורי בורו שמע קול תחנו",
@@ -193,6 +197,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תחנוני בשועי אליך בנשאי י אל דבזר",
         "MiDRASH_Gen_01": "תחגוני בשועי אליך בנשאי ידי אל דביר",
@@ -229,6 +234,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדשך : אל תמשכני עם רשעים זעם [פ׳]",
         "MiDRASH_Gen_01": "קדשך : אל תמשכני עם רשעים ועם ⟦ב׳⟧",
@@ -265,6 +271,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פועל: און דברי שלום עם רצהפ ורעה",
         "MiDRASH_Gen_01": "פועלי און דברי שלום עם רעיהם ורעה",
@@ -305,6 +312,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "נלבכם ו תן להם נפעולפ וברוע [מש׳]",
         "MiDRASH_Gen_01": "בלבכם ותן להם בפעולם וברוע מש",
@@ -345,6 +353,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מעלליהם נמעשה ריהם תן לתם הש׳]",
         "MiDRASH_Gen_01": "מעלליהם במעשה ידיהם תן להם הש⟧",
@@ -385,6 +394,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "השב׳ גמולם להם : כי לא בצו אל [פ׳]",
         "MiDRASH_Gen_01": "השב גמולם להם וכי לא ציו אל ⟦כ⟧",
@@ -425,6 +435,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פעלת ליי ואל מעשה דיו ארמם ולא [/]",
         "MiDRASH_Gen_01": "פעלת ליי ואל מעשה דדיו יהרסם ולא ⟦/⟧",
@@ -465,6 +476,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "זבינם : ברור ייי כי שמע קול תחנוני :",
         "MiDRASH_Gen_01": "יגינם וברוך ייי כי שמע קול תחנוני",
@@ -505,6 +517,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ינ עקי ומנמ׳ בו בטח ללבז ונעזרתי ויעל",
         "MiDRASH_Gen_01": "ני עזי ומגמי בו נטח לבי ונעזרתי ויעל",

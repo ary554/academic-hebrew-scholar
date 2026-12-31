@@ -44,6 +44,30 @@
     ],
     "registry_hook": "Register final release URL + SHA-256 in VERIFIED_MODELS['ashkenazi-semicursive'] inside .agents/skills/manuscripts-genizah/scripts/run_htr.py."
   },
+  "hark_audit_stage6_finetune_targets": {
+    "source_audit": "581-item blind Hark agent review (413 high-confidence items)",
+    "systematic_engine_error_patterns": [
+      {
+        "tradition": "ashkenazi_semicursive",
+        "pattern": "Compound Ashkenazi Alef (א) misread as 'יו'",
+        "priority": "high"
+      },
+      {
+        "tradition": "ashkenazi_semicursive",
+        "pattern": "Ashkenazi Tsadi (צ) misread as 'יכ'",
+        "priority": "high"
+      },
+      {
+        "tradition": "yemenite_oriental",
+        "pattern": "Triangular/graphic Divine Name sign (סימן השם / [שם:משולש]) misread as 'ש'",
+        "priority": "high"
+      }
+    ],
+    "strict_preconditions": [
+      "Training lines MUST be human-scholar approved before Stage 6 fine-tuning.",
+      "Training manuscripts MUST remain strictly outside clean_eval and clean_holdout (enforced by check_training_contamination())."
+    ]
+  },
   "cli_workflow": [
     "python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py prepare-ketos-dataset --folio-json <NON_MANIFEST_FOLIO.json> --image <FOLIO_IMG> --out-dir <DATASET_DIR> --augment-copies 2",
     "python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py train-ashkenazi-model --dataset-dir <DATASET_DIR> --device cuda:0 --epochs 25 --batch-size 4"

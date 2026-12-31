@@ -33,6 +33,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לותא ומשמשין ית ביתא אמן יכסו",
         "MiDRASH_Gen_01": "ביתא ומשמשין ית ביתא אנון יכסו",
@@ -69,6 +70,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ותעלתא ויתנכסת קודשיא דלעמא",
         "MiDRASH_Gen_01": "ותעלתא ויתנכסת קודשיא דלעמא",
@@ -109,6 +111,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואמון יקומון קדמיהון לשמשותהון :",
         "MiDRASH_Gen_01": "ואנון יקומון קדמיחון לשמשותהון :",
@@ -141,6 +144,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "והיו לכית ישראל למכשול עון על",
         "MiDRASH_Gen_01": "והיו לבית ישראל למכשול עון על",
@@ -173,6 +177,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כל נשאתי ידי עליהם נאם אדני יהוה",
         "MiDRASH_Gen_01": "כן נשאתי ידי עליהם נאם אדני יהוה",
@@ -213,6 +218,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ונשאו עונם : חלף דהוו משמשין יתהו",
         "MiDRASH_Gen_01": "ונשאו עזנם . חלף דהוו משמשין יתהון",
@@ -249,6 +255,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדם טעותהון והוו לבית ישראל",
         "MiDRASH_Gen_01": "קדם טעותהון והזו לבית ישראל",
@@ -289,6 +296,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לתקלת הובין על כין קיימית במימרי",
         "MiDRASH_Gen_01": "לתקלת חוכין על כין קיימית במימרי",
@@ -329,6 +337,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עליהון אמר שלהים ויקבלון חוביהו :",
         "MiDRASH_Gen_01": "עליהון אמר א אלהים ויקבלון חוביהו :",
@@ -361,6 +370,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולא גשו אלי לכהן לי ולגשת על",
         "MiDRASH_Gen_01": "ולא יגשו אלי לכהן לי ולגשת על",
@@ -393,6 +403,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כל קדשי אל קדשי הקדשים ונשאו",
         "MiDRASH_Gen_01": "כל קדשי אל קדשי הקדשים ונשאו",
@@ -429,6 +440,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולכל דיתעכיד ביה :",
         "MiDRASH_Gen_01": "ולכל דיתעביד ביה :",
@@ -457,6 +469,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "והכהנים הלוים בני צדוק אשר",
         "MiDRASH_Gen_01": "והכהנים הלוים בני צדוק אשר",
@@ -485,6 +498,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בני ישראל מעלי המה יקרבו אלי",
         "MiDRASH_Gen_01": "בני ישראל מעלי המה יקרבו אלי",
@@ -517,6 +531,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לשרתני ועמדו לפני להקריב לי",
         "MiDRASH_Gen_01": "לשרתני ועמדו לפני להקריב לי",
@@ -553,6 +568,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חלכודם נאם אדני יהוה : וכהנא ליואי",
         "MiDRASH_Gen_01": "חלב ודם נאס אדני יהוה : וכהניא ליואי",
@@ -585,6 +601,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אמן יתקרבון לפלחני לשמשא",
         "MiDRASH_Gen_01": "אנון יתקרבון לפלחני לשמשא",
@@ -617,6 +634,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדמי ו ישמשון על מדבחי לקרבא",
         "MiDRASH_Gen_01": "קדמי וישמשון על מדבחי לקרבא",
@@ -653,6 +671,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדמי תלב ודם נכסת קודשין אמר",
         "MiDRASH_Gen_01": "קדמי תרב ורם נכסת קודשין אמר",
@@ -693,6 +712,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שאהים המה יבאו אל מקדשי והמה",
         "MiDRASH_Gen_01": "יזאלהים המה יבאו אל מקדשי והמה",
@@ -725,6 +745,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לשמשא קדמי : יטרון ית מטרת",
         "MiDRASH_Gen_01": "לשמשא קדמי ויטרון ית מטרת",
@@ -757,6 +778,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מימרי : והיה בבואם אל שעלי החצר",
         "MiDRASH_Gen_01": "מימרי והיה בבואם אל שעלי החצר",
@@ -789,6 +811,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הפנימית בגדי פשתים ילכשו ולא",
         "MiDRASH_Gen_01": "הפנימית בגדי פשתים ילבשו ולא",
@@ -821,6 +844,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יעלה עליהם צמר בשרתם בשעלי",
         "MiDRASH_Gen_01": "יעלה עליהם צמר בשרתם בשערי",
@@ -857,6 +881,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לתרעי דדתא גויתא לבושי בוצא",
         "MiDRASH_Gen_01": "לתרעי דרתאגזיתא לבושי כוצא",
@@ -889,6 +914,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולבשון ולא תהי עליהון כסות עמר",
         "MiDRASH_Gen_01": "ילבשון ולא תהי עליהון כסות עמר",
@@ -925,6 +951,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולגיו : פארי פשתים יהיו על האשם",
         "MiDRASH_Gen_01": "ולגיו פארי פשתים יהיו על ראשם",
@@ -957,6 +984,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ומכנסי פשתים יהין על מתניהם",
         "MiDRASH_Gen_01": "ומכנסי פשתים יהיו על מתניהם",
@@ -993,6 +1021,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לא יחגרו ביזע קובעין דבועץ יהון",
         "MiDRASH_Gen_01": "לא יחגרו ביזע קובעין דכוץ יהון",
@@ -1025,6 +1054,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "על רישיהון ומכנסין דבוט יהון על",
         "MiDRASH_Gen_01": "על רישיהון ומכנסין דבוץ יהון על",
@@ -1057,6 +1087,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חרציהון ולא ייסרון על הרציהון",
         "MiDRASH_Gen_01": "חרציהון ולא ייסרון על הרציהון",

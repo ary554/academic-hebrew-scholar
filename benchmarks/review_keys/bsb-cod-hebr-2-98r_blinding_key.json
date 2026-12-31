@@ -29,6 +29,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וסמכיהון תלתא : [ול/]",
         "MiDRASH_Gen_01": "וסמכיהון תלתא : ⟦ולא⟧",
@@ -61,6 +62,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולשער החצר מסך :",
         "MiDRASH_Gen_01": "ולשער החצר מסד .",
@@ -93,6 +95,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וארגמן ותולעת שני [/]",
         "MiDRASH_Gen_01": "וארגמן ותולעת שנית",
@@ -129,6 +132,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דרתא פרסא עסרץ",
         "MiDRASH_Gen_01": "דרתא פרסא עסרו",
@@ -161,6 +165,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וצבע זהורי ובוץ שזיר",
         "MiDRASH_Gen_01": "וצבע זהורי וכוץ שזיר",
@@ -197,6 +202,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עבד ציור עמדיהון [/]",
         "MiDRASH_Gen_01": "עבד ציור עמריהון ⟦/⟧",
@@ -229,6 +235,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ארבעה וסמכיהון ארב :]",
         "MiDRASH_Gen_01": "ארבעה וסמכיהון ארב׳",
@@ -261,6 +268,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כל עמדי החצר סביב",
         "MiDRASH_Gen_01": "כל עמדי החצר סביב",
@@ -297,6 +305,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מתשקים כסף וויהם",
         "MiDRASH_Gen_01": "מחשקים כסף וויהם",
@@ -329,6 +338,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כסף וארניהם נחשת :",
         "MiDRASH_Gen_01": "כסף וארניהם נחשת",
@@ -369,6 +379,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כל עמודי דלתא סחכח",
         "MiDRASH_Gen_01": "כל עמודי דרתא סחסה",
@@ -409,6 +420,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מכבשין כשף וריהון",
         "MiDRASH_Gen_01": "מכבשין כסף וריהון",
@@ -449,6 +461,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דככף וכמכיהון דנחש :",
         "MiDRASH_Gen_01": "דכסף וסמכיהון דנחשו",
@@ -481,6 +494,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ארך החצר מאה",
         "MiDRASH_Gen_01": "ארד החצר מאה",
@@ -517,6 +531,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "באמה ורחב חמשים",
         "MiDRASH_Gen_01": "באמה ורחם חמשים",
@@ -553,6 +568,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואדניהם נחשת : ארכ",
         "MiDRASH_Gen_01": "ואדניהם נחשת : ארכ׳",
@@ -585,6 +601,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ורומא חמש אמין [/]",
         "MiDRASH_Gen_01": "ורומא חמש אמין ⟦/⟧",
@@ -625,6 +642,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דבין שזיר וסמכיהון",
         "MiDRASH_Gen_01": "דברן שזיר וסמכיהון",
@@ -661,6 +679,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "רנחשא : לכל כלי [המ/]",
         "MiDRASH_Gen_01": "דנחשא : לכל כלי ⟦המז⟧",
@@ -701,6 +720,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וכל יתדתו וכל יתוה :",
         "MiDRASH_Gen_01": "וכל יתדתיו וכל יתרת",
@@ -737,6 +757,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הדצר נחשת : לכל מני",
         "MiDRASH_Gen_01": "החצר נחשת : לכל ⟦מנ׳⟧",
@@ -777,6 +798,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "משכנא בכל פלחמה",
         "MiDRASH_Gen_01": "משכנא בכל פלחכה",
@@ -809,6 +831,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וכל סכוהי וכל סכי דרת",
         "MiDRASH_Gen_01": "וכל סכוהי וכל סכי דרה",
@@ -841,6 +864,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תחשא : פ׳ ˙",
         "MiDRASH_Gen_01": "דנחשא : פ׳",
@@ -881,6 +905,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואף תצוהאה",
         "MiDRASH_Gen_01": "אותך . תצוחאת",
@@ -913,6 +938,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ישראל ויקחו אליך",
         "MiDRASH_Gen_01": "ישראל דקחו אליך",
@@ -953,6 +979,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שמן זית זד בתית למאור",
         "MiDRASH_Gen_01": "שמן זית זד כתית למאור",
@@ -993,6 +1020,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "להעל: צר תמיד : ואת",
         "MiDRASH_Gen_01": "להעלות נר תמיד : ואת",
@@ -1029,6 +1057,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תפקד ית פני ישר ויסבון",
         "MiDRASH_Gen_01": "תפקריית פני ישר׳ ויסכון",
@@ -1069,6 +1098,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לך משח זיתא דביא",
         "MiDRASH_Gen_01": "לך משה זירא דביא",
@@ -1109,6 +1139,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פתישא לאנהרוא [לאו/]",
         "MiDRASH_Gen_01": "כתישא לאנהרא לאח",
@@ -1141,6 +1172,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לאדלקא ביצינהא",
         "MiDRASH_Gen_01": "לאדלקא ביצינהא",
@@ -1173,6 +1205,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תדירא : באהל מועד",
         "MiDRASH_Gen_01": "תרירא : באהל מועד",
@@ -1205,6 +1238,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מחוץ לפרכת אשר",
         "MiDRASH_Gen_01": "מחרץ לפרכת אשר",
@@ -1241,6 +1275,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "על הפדת יערך אתו",
         "MiDRASH_Gen_01": "על העדת יערד אתו",
@@ -1273,6 +1308,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ישראל : במשכן זמנא",
         "MiDRASH_Gen_01": "ישראל במשכן ומנא",
@@ -1305,6 +1341,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מברא לפרכתא דעל",
         "MiDRASH_Gen_01": "מכרא לפרכתא דעל",
@@ -1345,6 +1382,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ההדותא יסהי יתיה",
         "MiDRASH_Gen_01": "בהדותא . סדר יתיה",
@@ -1381,6 +1419,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אהרן ובנוהי מרמשא",
         "MiDRASH_Gen_01": "אהרן ובוהי מרמשא",
@@ -1417,6 +1456,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ועד צפרא ק׳ קים",
         "MiDRASH_Gen_01": "ועד צפרא קת קים",
@@ -1449,6 +1489,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עלם לדריהון מן בני [/]",
         "MiDRASH_Gen_01": "עלם לדריחון מן בני ⟦/⟧",
@@ -1481,6 +1522,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אחין ואת נניו אתו :",
         "MiDRASH_Gen_01": "אחיך ואת בניו אתו",
@@ -1521,6 +1563,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מתוך בי ישראל לכהו",
         "MiDRASH_Gen_01": "מתוך כני ישראל לכהן",
@@ -1553,6 +1596,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אלעזר ואיתמר בני אהון :",
         "MiDRASH_Gen_01": "אלעזר ואיתמר בני אהרן :",
@@ -1585,6 +1629,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואת קת לותך ית אהרן",
         "MiDRASH_Gen_01": "ואת קרב לותך ית אהרן",
@@ -1625,6 +1670,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אחוד וית בניהי עמיח",
         "MiDRASH_Gen_01": "אחוד וית בנוהי עמיה",
@@ -1653,6 +1699,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אלעזר ואיתמר בני אהר :",
         "MiDRASH_Gen_01": "אלעזר ואיתמר בני אהר׳:",
@@ -1685,6 +1732,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ועשית בגדי קדש לאהרן",
         "MiDRASH_Gen_01": "ועשית בגרי קדש לאהרן",
@@ -1717,6 +1765,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אחיך לכבוד ולתפאות :",
         "MiDRASH_Gen_01": "אחיך לכבוד ולתפארת",
@@ -1753,6 +1802,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ותעבד לבושי הרשא",
         "MiDRASH_Gen_01": "ותעבד לבושי קרשא",
@@ -1785,6 +1835,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לאהרן אחוך ליקר",
         "MiDRASH_Gen_01": "לאהרן אחוד ליקר",
@@ -1821,6 +1872,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולהשכחן : ואתה תדבר",
         "MiDRASH_Gen_01": "ולתשבחו : ואתה תדבר",
@@ -1853,6 +1905,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אל כל חכמי לב אשר",
         "MiDRASH_Gen_01": "אל כל חכמי לכ אשר",
@@ -1893,6 +1946,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מלאתיו ווח חכמה ועש",
         "MiDRASH_Gen_01": "מלאתיו רוח חכמה ועשו",
@@ -1933,6 +1987,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את כגדי אהרן לקדשו",
         "MiDRASH_Gen_01": "את כגד אהרן לקדשו",
@@ -1965,6 +2020,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לכהני לי: ואת המליל",
         "MiDRASH_Gen_01": "לכהני לי ואת המליל",
@@ -2001,6 +2057,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עם כל חכמי לבא [דא/]",
         "MiDRASH_Gen_01": "עם כל חכימי לכא דאף",
@@ -2041,6 +2098,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ראשלמית עמיה רוח",
         "MiDRASH_Gen_01": "ראש למית עמיה רוח",
@@ -2077,6 +2135,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הכמה ויעברון ית לכושי",
         "MiDRASH_Gen_01": "חכמה ויעבדון ית לבושי",
@@ -2113,6 +2172,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אהרן לקרשותיה לשמש",
         "MiDRASH_Gen_01": "אהרן לקדשוהיה לשמש׳",
@@ -2153,6 +2213,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדמי : ואלה הבגרים",
         "MiDRASH_Gen_01": "קרמי : ואלה הכגדים",
@@ -2193,6 +2254,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אשר יעשו חשן ואפיר",
         "MiDRASH_Gen_01": "אשר יעשו חשן ואפור",
@@ -2233,6 +2295,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ומעל וכתנת תשבין",
         "MiDRASH_Gen_01": "ומעיל וכתנה תשבין",
@@ -2269,6 +2332,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מצנפת ואבנט ועשו [/]",
         "MiDRASH_Gen_01": "מצנפת ואבנט ועשר ⟦/⟧",
@@ -2309,6 +2373,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לכושיא דיעבדון חשנא",
         "MiDRASH_Gen_01": "לבושיא דיעבדון השנא",
@@ -2345,6 +2410,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואפורא ומעילא וכתונן",
         "MiDRASH_Gen_01": "ואפורא ומשלא וכתונין",
@@ -2385,6 +2451,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מרמנן מצנפן והמיצין",
         "MiDRASH_Gen_01": "מרמצו מצנפן והמצין",
@@ -2421,6 +2488,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויעברון לבושי קדשא",
         "MiDRASH_Gen_01": "ויעבלון לבושי קרשא",

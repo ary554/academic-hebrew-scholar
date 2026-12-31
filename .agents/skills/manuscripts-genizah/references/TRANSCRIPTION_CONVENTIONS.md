@@ -24,6 +24,10 @@
    - **Vocalization & Cantillation (`U+0591`–`U+05C7`):**
      - Unvocalized / partially vocalized manuscripts: strip `niqqud` and `te'amim` in the base `letters` channel unless the folio is explicitly tagged `vocalized: true` (e.g., Masoretic Bibles when evaluating vocalized models).
 
+3. **Anti-Normalization Rule (Zero Copying from Known Texts):**
+   - When aligning a manuscript draft against a known printed/Masoretic/Targum/Rashi/Midrash/Nemoy text, **it is strictly forbidden to copy any letter from the known text when HTR engines read differently** (e.g., normalizing manuscript `אחתם` → `אחותם`, `שלחה` → `שלוחה`, or `דיוי` → `דיי`).
+   - **Every plene/defective (`כתיב מלא/חסר`) difference** between the draft, an edition witness, or any HTR engine MUST become a blind visual review item — never silently harmonized.
+
 ---
 
 ## 2. Abbreviations, Acronyms & Sacred Names
@@ -34,23 +38,29 @@ Abbreviations are **NEVER silently expanded** in the diplomatic layer. They are 
 | :--- | :--- | :--- |
 | Single-letter / word-end abbreviation mark (geresh, apostrophe, overdot) | `׳` (`U+05F3`) | `וגו׳`, `אמ׳`, `ר׳` |
 | Multi-letter acronym / gematria mark (gershayim, double stroke) | `״` (`U+05F4`) | `רש״י`, `שנא״`, `הקב״ה` |
+| Overline / macron abbreviation bar above letters (`קיצור בקו`) | Combining overline `U+0305` (`̅`) or macron `U+0304` (`̄`) (or `[קו]`) | `ישר̅`, `הק̅ב̅ה̅` |
 | Ascii `'` / `"` / curly `’` / `”` from raw HTR output | Normalized to `׳` (`U+05F3`) / `״` (`U+05F4`) ONLY in the evaluation normalizer (raw model output kept verbatim) | `אמ'` → `אמ׳` |
-| Tetragrammaton abbreviations (`יי`, `ייי`, `י״י`, `ה׳`, `ד׳`, `ײ`) | Preserved exactly as written (`ײ` `U+05F2` normalized to `יי` in `letters` channel if model lacks `U+05F2`) | `ייי`, `ה׳` |
+| Tetragrammaton / Divine Name signs (`סימן השם`: `יי`, `ייי`, triangular 3-yods) | Explicit tag `[שם:יי]`, `[שם:ייי]`, `[שם:משולש]` (or graphic trigram `⸫`/`⟁`); un-tagged `ײ` (`U+05F2`) normalized to `יי` in `letters` if model lacks `U+05F2` | `[שם:משולש]`, `[שם:ייי]` |
 
 ---
 
 ## 3. Diplomatic Editorial Marks (`diplomatic_marks` Channel)
 
-To enable apples-to-apples evaluation across **BiblIA** (`Zenodo 5167263`), **MiDRASH** (`Zenodo 17931017`), **FGP**, and **PGP** transcriptions, the pipeline defines a single canonical diplomatic markup set and lossless dialect mappers:
+To enable apples-to-apples evaluation across **BiblIA** (`Zenodo 5167263`), **MiDRASH** (`Zenodo 17931017`), **FGP**, and **PGP** transcriptions, the pipeline defines a single canonical diplomatic markup set and lossless dialect mappers. **Base `letters` CER is always measured WITHOUT these marks, and every mark is scored separately in `diplomatic_marks` (or `abbreviations`):**
 
-| Phenomenon | Canonical Markup (`v5.1`) | BiblIA / Sofer Mahir Equivalent | MiDRASH Geniza Equivalent | Scoring Rule |
+| Phenomenon | Canonical Markup (`v5.1.1`) | BiblIA / Sofer Mahir Equivalent | MiDRASH Geniza Equivalent | Scoring Rule |
 | :--- | :--- | :--- | :--- | :--- |
-| **Lacuna / Physical Damage / Illegible** | `[...]` (or `[...3...]` for estimated width) | `[...]` | `[...]` | Scored in `diplomatic_marks`; spans inside `[...]` are excluded from `letters` CER if marked damaged |
+| **Next-line word anticipation (`ראשית מילה הבאה בסוף שורה`)** | `⟦אב⟧` (or `[ראשית:אב]`) | `[אב/]` / custos | `⟦אב⟧` | Scored as `ANTICIPATION` in `diplomatic_marks`; **excluded** from `letters` CER |
+| **Line-filler (`מילוי שורה`)** | `~` (canonical) | `x` / `///` / `[filler]` | `[]` / linefiller tag | Scored as `LINEFILLER` in `diplomatic_marks`; **excluded** from `letters` CER |
+| **Divine Name sign (`סימן השם`: `יי`, `ייי`, triangular)** | `[שם:יי]` / `[שם:ייי]` / `[שם:משולש]` (or `⸫`/`⟁`) | `יי` / `ייי` / trigram | `יי` / `ייי` / trigram | Scored as `DIVINE_NAME:*` in `diplomatic_marks`; **excluded** from `letters` CER |
+| **Fused words (`מילים מחוברות` without space)** | `‿` (`U+203F`, e.g., `בני‿ישראל`) | continuous token | continuous token | Scored as `FUSED_WORD` in `diplomatic_marks`; `‿` **excluded** from `letters` CER |
+| **Interlinear addition (`תוספת בין השיטים`)** | `<אבג>` | `^אבג^` / `(אבג)` | `(אבג)` | Delimiters scored as `ADD_OPEN`/`ADD_CLOSE` in `diplomatic_marks`; inner visible letters scored in `letters` |
+| **Supralinear correction (`תיקון מעל השורה`)** | `⟨אבג⟩` (`U+27E8`/`U+27E9`) or `[תיקון:אבג]` | supralinear correction | supralinear correction | Delimiters scored as `SUPRALINEAR_CORR_OPEN`/`SUPRALINEAR_CORR_CLOSE` in `diplomatic_marks`; inner visible letters scored in `letters` |
+| **Overline abbreviation (`קיצור בקו`)** | `U+0305` (`̅`) / `U+0304` (`̄`) / `[קו]` | overbar | overbar | Scored in `abbreviations` (`<host>:̅`) + `ABBREV_OVERLINE` in `diplomatic_marks`; **excluded** from `letters` CER |
+| **Scribal Deletion (strikethrough / erasure / cancellation dots)** | `{אבג}` | `{אבג}` / `[[אבג]]` | `[[אבג]]` | Delimiters scored as `DEL_OPEN`/`DEL_CLOSE` in `diplomatic_marks`; inner visible letters scored in `letters` |
+| **Lacuna / Physical Damage / Illegible** | `[...]` (or `[...3...]` for estimated width) | `[...]` | `[...]` | Scored as `LACUNA` in `diplomatic_marks`; excluded from `letters` CER |
 | **Editorial Restoration (not visible on page)** | `[אבג]` (text inside single brackets) | `[אבג]` | `[אבג]` | Excluded from visual `letters` CER (model cannot see missing ink!); preserved in edition export |
-| **Uncertain / Doubtful Reading** | `[?]` immediately after disputed glyph/word | `?` | `?` | Scored in `diplomatic_marks`; triggers automatic `flagged` state |
-| **Scribal Addition (supralinear / interlinear / marginal)** | `<אבג>` | `^אבג^` / `(אבג)` | `(אבג)` | Delimiters scored in `diplomatic_marks`; inner letters scored in `letters` |
-| **Scribal Deletion (strikethrough / erasure / cancellation dots)** | `{אבג}` | `{אבג}` / `[[אבג]]` | `[[אבג]]` | Delimiters scored in `diplomatic_marks`; inner letters scored in `letters` |
-| **Line-filler (graphic filler at left margin)** | `~` (canonical) | `x` / `///` / `[filler]` | `[]` / linefiller tag | Scored in `diplomatic_marks`; excluded from `letters` CER |
+| **Uncertain / Doubtful Reading (`לא ודאי`)** | `[?]` immediately after disputed glyph/word | `?` | `?` | Scored as `UNCERTAIN` in `diplomatic_marks`; triggers automatic `flagged` state |
 | **Line / Column / Section Boundary** | Newline (`\n`) per physical line; column metadata in JSON | ALTO `<TextLine>` | ALTO / line-per-row | Evaluated line-by-line (reading order verified separately) |
 
 ### 3.1 Masorah Parva, Marginal Qere & Circellus (`marginal_qere` Layer)
@@ -67,11 +77,11 @@ Masoretic Bibles (e.g., `BL Add MS 15250 f. 198r`) contain Masorah Parva circell
 
 1. **`letters` channel (`letters_cer`, `letters_wer`):**
    - Base Hebrew letters (`U+05D0`–`U+05EA`) and single spaces between words.
-   - Editorial restorations `[אבג]` and lacunae `[...]` are stripped so the engine is evaluated strictly on visible ink; inner visible text of additions `<אבג>` and deletions `{אבג}` is retained.
+   - Next-line anticipation `⟦אב⟧`, line-fillers `~`, Divine Name tags `[שם:...]`, fused-word joiner `‿`, overline marks `̅`/`̄`, editorial restorations `[אבג]`, and lacunae `[...]` are stripped so the engine is evaluated strictly on base text letters; inner visible text of additions `<אבג>`, supralinear corrections `⟨אבג⟩`, and deletions `{אבג}` is retained.
 2. **`abbreviations` channel (`abbrev_cer`, `abbrev_f1`):**
-   - Extracts all abbreviation marks (`׳`, `״`, overdot `U+02D9`, Judeo-Arabic combining dots `U+0307`, rafe `U+05BF`) anchored to their host character/word.
+   - Extracts all abbreviation marks (`׳`, `״`, overline `U+0305`/`U+0304`, overdot `U+02D9`, Judeo-Arabic combining dots `U+0307`, rafe `U+05BF`) anchored to their host character/word.
 3. **`diplomatic_marks` channel (`diplomatic_cer`, `diplomatic_f1`):**
-   - Extracts structural diplomatic tokens (`LACUNA`, `ADD_OPEN`, `ADD_CLOSE`, `DEL_OPEN`, `DEL_CLOSE`, `UNCERTAIN`, `LINEFILLER`).
+   - Extracts structural diplomatic tokens (`ANTICIPATION`, `LINEFILLER`, `DIVINE_NAME:*`, `FUSED_WORD`, `ADD_OPEN`/`ADD_CLOSE`, `SUPRALINEAR_CORR_OPEN`/`SUPRALINEAR_CORR_CLOSE`, `ABBREV_OVERLINE`, `DEL_OPEN`/`DEL_CLOSE`, `LACUNA`, `UNCERTAIN`).
 
 ### 4.1 Current Stage 6d Status & Genre Stratification
 - **Stage 6d (Diplomatic & Abbreviation Emission — OPEN):** Current off-the-shelf Kraken models (`MiDRASH_Gen_01`, `BiblIA_01`, `rediscover_*`) do not yet emit canonical `v5.1` diplomatic delimiters or consistent Hebrew geresh/gershayim marks; accordingly `abbreviations_f1` and `diplomatic_marks_f1` currently report `0.0%` until Stage 6d post-detection/fine-tuning is implemented.

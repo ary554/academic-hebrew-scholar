@@ -33,6 +33,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תאסוף עם חנואים גבשי ועם אנשי [דח׳]",
         "MiDRASH_Gen_01": "תאסוף עם חטאים נבשי ועם אנשי רמ",
@@ -69,6 +70,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "רמים חייו אשר ביריהם זמה וימינם מלא",
         "MiDRASH_Gen_01": "רמים חייו אשר בידיהם זמה וימינה מלא",
@@ -109,6 +111,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מלאה שוחד : ואני בתמי אלך פרני וחנני",
         "MiDRASH_Gen_01": "מלאה שוחרוזאגי בתמי אלך פרגי וחנני",
@@ -149,6 +152,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": ":רגלי עמרה במישור במקהלים אברך ייי",
         "MiDRASH_Gen_01": "ורגלי עמרה במישור במקהלים אברך ייו",
@@ -189,6 +193,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לדוך יו אורי וישצעי ממיא",
         "MiDRASH_Gen_01": "לדור יי אורי וישעי ממי ⟦א",
@@ -229,6 +234,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אירא י מעון חיי ממי אפחר : בקרוב עלי",
         "MiDRASH_Gen_01": "אירא ייי מעח חיי ממי אפחר ובקרוב עלי",
@@ -269,6 +275,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מרעים לאבול את בשר יפרי ואויבי לי",
         "MiDRASH_Gen_01": "מרעים לאכול את בשרי צרי ואזיבי לי",
@@ -309,6 +316,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "המה בשלו ונפלו : אם תחנה עלי מחנה",
         "MiDRASH_Gen_01": "המה בשלו ונתלו ו אם תחנה עלי מחנה",
@@ -349,6 +357,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לא יירא לכי אם תהום עלי מלחמה בוא",
         "MiDRASH_Gen_01": "לא יירא לבי אם תקום עלי מלחמה בוא",
@@ -389,6 +398,7 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בזאת אני בונוח : אחת שאלת מאף [ש׳]",
         "MiDRASH_Gen_01": "גזאת אני בוטחן אחת שאלת מאת י",
@@ -429,6 +439,7 @@
           "draft_agent_gt"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אזתה אבקשי שבתי בבית ש׳ כל ימי חיי",
         "MiDRASH_Gen_01": "אותה אברש שבתי בבית יו כל ימי חיי",
@@ -469,6 +480,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לחזות בנועם ש׳ ולבקר בהכלו : כי [יאפ׳]",
         "MiDRASH_Gen_01": "לחזות בנועם יי ולנקר בהכלו וכי יצפ",
@@ -509,6 +521,7 @@
           "BiblIA_01"
         ]
       },
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יאפנני בסנה ביום רעה יפתיריני בפתר",
         "MiDRASH_Gen_01": "יכהנני בבנה ביום רעה יסתיריני בסתר",

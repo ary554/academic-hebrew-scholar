@@ -30,7 +30,10 @@ export default defineConfig(() => {
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
+    // Restrict entry scanning strictly to index.html so Vite never crawls the
+    // standalone HTML review packs under benchmarks/review_packs/ or .agents/.
     optimizeDeps: {
+      entries: ['index.html'],
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
     resolve: {
@@ -44,7 +47,18 @@ export default defineConfig(() => {
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : {
+              ignored: [
+                '**/benchmarks/**',
+                '**/.agents/**',
+                '**/tests/**',
+                '**/notebooks/**',
+                '**/review_bundle/**',
+              ],
+            },
     },
   };
 });
