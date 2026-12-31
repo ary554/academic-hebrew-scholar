@@ -1,0 +1,256 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15423-21r",
+  "manuscript_id": "BL_Add_MS_15423",
+  "folio": "21r",
+  "tradition": "italian",
+  "script_style": "italian_semi_cursive",
+  "passage": "Genesis 31:36-32:5",
+  "columns": 1,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+  "source_master_sha256": "1af3b51cad55c50702b80d5c921ee1ac3df5b835b53fa8120598552c8337d574",
+  "image_dimensions": [
+    4736,
+    6911
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 26,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "שים כה נגד אחי ואחיך ויוכיחו בין שנינו זה עשרים שנה אנכי עמך",
+      "letters_len": 60,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "רחליך ועזיך לא שכלו ואילי צאנך לא אכלתי טרפה לא הבאתי אליך",
+      "letters_len": 58,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה הייתי ביום אכלני",
+      "letters_len": 61,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "חרב וקרח בלילה ותדד שנתי מעיני זה לי עשרים שנה בביתך עבדתיך",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "ארבע עשרה שנה בשתי בנתיך ושש שנים בצאנך ותחלף את",
+      "letters_len": 48,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "משכרתי עשרת מנים לולי אלהי אבי אלהי אברהם ופחד יצחק היה",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ויוכח",
+      "letters_len": 58,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "אמש ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן צאני",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "ויקח יעקב אבן וירימה מצבה ויאמר יעקב לאחיו לקטו אבנים ויקחו",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "אבנים ויעשו גל ויאכלו שם על הגל ויקרא לו לבן יגר שהדותא ויעקב",
+      "letters_len": 61,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "קרא לו גלעד ויאמר לבן הגל הזה עד ביני ובינך היום על כן קרא שמו",
+      "letters_len": 62,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "גלעד והמצפה אשר אמר יצף יהוה ביני ובינך כי נסתר איש מרעהו",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "יריתי ביני ובינך עד הגל הזה ועדה המצבה אם אני לא אעבר אליך",
+      "letters_len": 58,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "את הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "לרעה אלהי אברהם ואלהי נחור ישפטו בינינו אלהי אביהם וישבע",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "יעקב בפחד אביו יצחק ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "ויאכלו לחם וילינו בהר וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך",
+      "letters_len": 63,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "אתהם וילך וישב לבן למקמו ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים",
+      "letters_len": 62,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "וישלח יעקב מלאכים לפניו אל עשו אחיו ארצה שעיר",
+      "letters_len": 45,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "שדה אדום ויצו אתם לאמר כה תאמרון לאדני",
+      "letters_len": 38,
+      "diplomatic_marks": []
+    }
+  ]
+}

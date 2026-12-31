@@ -1,0 +1,1890 @@
+#!/usr/bin/env python3
+"""
+evaluate_pipeline.py — v5.1 Diplomatic Transcription & Layout Evaluation Suite
+for `manuscripts-genizah`.
+
+Implements the normative specification in `references/TRANSCRIPTION_CONVENTIONS.md`:
+1. Lossless diplomatic dialect normalization (canonical, BiblIA, MiDRASH, plain)
+   with Unicode NFC enforcement.
+2. Three-channel automatic scoring (before scholar review):
+   - `letters`: visible Hebrew/Judeo-Arabic base letters (CER, WER)
+   - `abbreviations`: geresh/gershayim/overdot/Judeo-Arabic dots/rafe (CER, F1)
+   - `diplomatic_marks`: lacuna, addition, deletion, uncertain, linefiller (CER, F1)
+3. Character-level verification state metrics (with 95% bootstrap CI per tradition):
+   - `silent_error_rate` (target <= 0.3%)
+   - `flag_recall` (target >= 95.0%)
+   - `review_burden_pct` (target < 10.0%) & `minutes_per_page` (< 10 min/page)
+   - `residual_error_rate` from 10% full-line post-review audit (target <= 0.2%)
+   - Page approval gate (`approved` iff 0 unresolved flags)
+4. Layout & geometric metrics:
+   - `line_f1` (1-to-1 matching at IoU >= 0.5)
+   - `reading_order` (pairwise concordance & Kendall's tau)
+   - `region_type` (accuracy & macro-F1 across Main/Margin/Paratext/Correction/etc.)
+   - `seconds_per_page` (mean, median, p95)
+5. Anti-contamination guard (`model_provenance.json`) & manuscript-split isolation
+   validator (`clean_eval_manifest.json`).
+6. Blind disagreement review pack generator for `review_disagreements.html`
+   (disagreements only + deterministic 10% full-line audit, randomized without source labels).
+
+Zero external dependencies (Python 3.11+ standard library only).
+Deterministic output: identical inputs + seed produce byte-identical JSON & Markdown.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+import re
+import statistics
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+
+SCHEMA_VERSION = "5.1"
+
+# Target thresholds from v5.1 specification
+TARGETS = {
+    "silent_error_rate_max": 0.003,      # <= 0.3%
+    "flag_recall_min": 0.95,             # >= 95.0%
+    "review_burden_max": 0.10,           # < 10.0%
+    "minutes_per_page_max": 10.0,        # < 10 min/page (clear square script)
+    "residual_error_rate_max": 0.002,    # <= 0.2%
+}
+
+# Unicode character sets
+BIDI_CONTROL_RE = re.compile(r"[\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]")
+HEBREW_BASE_RE = re.compile(r"[\u05D0-\u05EA]")
+ABBREV_MARKS = frozenset({"\u05F3", "\u05F4", "\u02D9", "\u0307", "\u05BF"})
+# Vocalization & cantillation (excluding rafe U+05BF which is tracked in abbreviations)
+NIQQUD_CANTILLATION_SET = frozenset(
+    chr(cp) for cp in range(0x0591, 0x05C8) if cp != 0x05BF
+)
+
+# Regexes for diplomatic bracketed tokens
+LACUNA_RE = re.compile(r"\[\.\.\.(?:\d+\.\.\.)?\]")
+UNCERTAIN_RE = re.compile(r"\[\?\]")
+EDITORIAL_RESTORATION_RE = re.compile(r"\[([^\[\]\.\?]+)\]")
+
+# Dialect conversion helpers
+MIDRASH_DEL_RE = re.compile(r"\[\[([^\[\]]*)\]\]")
+BIBLIA_SUPRA_RE = re.compile(r"\^([^\^]+)\^")
+PAREN_ADD_RE = re.compile(r"\(([^\(\)]+)\)")
+ASCII_GERESH_RE = re.compile(r"(?<=[\u05D0-\u05EA])['’ʼʹ]")
+ASCII_GERSHAYIM_RE = re.compile(r'(?<=[\u05D0-\u05EA])["”″](?=[\u05D0-\u05EA\s\.,;:\]\}\>]|$)')
+TRAILING_QMARK_RE = re.compile(r"(?<=[\u05D0-\u05EA\u05F3\u05F4])\?(?!\])")
+
+
+# ---------------------------------------------------------------------------
+# 1. Diplomatic Normalization & Three-Channel Extraction
+# ---------------------------------------------------------------------------
+
+def normalize_diplomatic_dialect(text: str, dialect: str = "canonical") -> str:
+    """
+    Normalize a transcription line from a source dialect into canonical v5.1
+    diplomatic markup (NFC, bidi controls stripped, lossless structural tags).
+
+    Supported dialects: `canonical`, `biblia`, `midrash`, `plain`.
+    """
+    if not text:
+        return ""
+    s = BIDI_CONTROL_RE.sub("", text)
+    s = unicodedata.normalize("NFC", s)
+    d = (dialect or "canonical").strip().lower()
+
+    if d == "midrash":
+        # MiDRASH conventions (Zenodo 17931017):
+        # [[...]] -> deletion {...}, (...) -> addition <...>, [] -> linefiller ~
+        s = MIDRASH_DEL_RE.sub(r"{\1}", s)
+        s = s.replace("[]", "~")
+        s = PAREN_ADD_RE.sub(r"<\1>", s)
+        s = TRAILING_QMARK_RE.sub("[?]", s)
+    elif d == "biblia":
+        # BiblIA / Sofer Mahir conventions (Zenodo 5167263):
+        # [[...]] -> {...}, ^...^ or (...) -> <...>, /// or [filler] -> ~
+        s = MIDRASH_DEL_RE.sub(r"{\1}", s)
+        s = BIBLIA_SUPRA_RE.sub(r"<\1>", s)
+        s = PAREN_ADD_RE.sub(r"<\1>", s)
+        s = s.replace("///", "~").replace("[filler]", "~")
+        s = re.sub(r"(?:^|\s)x(?=\s*$)", " ~", s)
+        s = TRAILING_QMARK_RE.sub("[?]", s)
+    elif d == "plain":
+        # Plain text: only quote normalization + whitespace collapse
+        pass
+    elif d != "canonical":
+        raise ValueError(f"Unsupported diplomatic dialect: {dialect!r}")
+
+    # Normalize ASCII/curly abbreviation marks adjacent to Hebrew letters
+    s = ASCII_GERSHAYIM_RE.sub("\u05F4", s)
+    s = ASCII_GERESH_RE.sub("\u05F3", s)
+
+    # Collapse whitespace to single ASCII spaces
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def extract_channels(
+    canonical_text: str,
+    *,
+    vocalized: bool = False,
+    fold_ligatures: bool = True,
+) -> Dict[str, Any]:
+    """
+    Decompose a canonical v5.1 diplomatic line into its three independent
+    evaluation channels (see TRANSCRIPTION_CONVENTIONS.md §4):
+
+    - `letters`: str of visible base Hebrew letters (+ niqqud if `vocalized=True`)
+      and single spaces. Editorial restorations `[אבג]`, lacunae `[...]`,
+      uncertain `[?]`, and linefillers `~` are excluded; inner visible letters of
+      additions `<אבג>` and deletions `{אבג}` are retained.
+    - `abbreviations`: list[str] of host-anchored marks (`"<host>:<mark>"`) for
+      `׳`, `״`, `U+02D9`, `U+0307`, `U+05BF`.
+    - `diplomatic_marks`: list[str] of canonical structural markup tokens:
+      `LACUNA`, `ADD_OPEN`, `ADD_CLOSE`, `DEL_OPEN`, `DEL_CLOSE`, `UNCERTAIN`, `LINEFILLER`.
+    - `uncertain_letter_indices`: set[int] of 0-based indices in `letters` that were
+      immediately followed by `[?]` (auto-flagged per §3).
+    """
+    s = normalize_diplomatic_dialect(canonical_text, dialect="canonical")
+
+    # 1) Scan structural diplomatic marks in reading order
+    diplomatic_marks: List[str] = []
+    i = 0
+    n = len(s)
+    while i < n:
+        m_lac = LACUNA_RE.match(s, i)
+        if m_lac:
+            diplomatic_marks.append("LACUNA")
+            i = m_lac.end()
+            continue
+        if s.startswith("[?]", i):
+            diplomatic_marks.append("UNCERTAIN")
+            i += 3
+            continue
+        ch = s[i]
+        if ch == "<":
+            diplomatic_marks.append("ADD_OPEN")
+        elif ch == ">":
+            diplomatic_marks.append("ADD_CLOSE")
+        elif ch == "{":
+            diplomatic_marks.append("DEL_OPEN")
+        elif ch == "}":
+            diplomatic_marks.append("DEL_CLOSE")
+        elif ch == "~":
+            diplomatic_marks.append("LINEFILLER")
+        i += 1
+
+    # 2) Build visible stream (strip lacunae and editorial restorations; keep a sentinel for [?])
+    UNCERTAIN_SENTINEL = "\uE000"
+    visible = LACUNA_RE.sub(" ", s)
+    visible = visible.replace("[?]", UNCERTAIN_SENTINEL)
+    visible = EDITORIAL_RESTORATION_RE.sub(" ", visible)
+    visible = visible.replace("~", " ")
+
+    # Optional ligature folding for cross-model comparison
+    if fold_ligatures:
+        visible = visible.replace("\uFB4F", "אל").replace("\u05F2", "יי")
+
+    # 3) Extract host-anchored abbreviations & clean letters + uncertain positions
+    abbreviations: List[str] = []
+    letters_chars: List[str] = []
+    uncertain_letter_indices: set[int] = set()
+    last_host_letter = "_"
+
+    for ch in visible:
+        if ch == UNCERTAIN_SENTINEL:
+            if letters_chars:
+                # Attach uncertainty to the last emitted non-space letter
+                idx = len(letters_chars) - 1
+                while idx >= 0 and letters_chars[idx] == " ":
+                    idx -= 1
+                if idx >= 0:
+                    uncertain_letter_indices.add(idx)
+            continue
+
+        if ch in ABBREV_MARKS:
+            abbreviations.append(f"{last_host_letter}:{ch}")
+            continue
+
+        if ch in ("<", ">", "{", "}", "[", "]"):
+            continue
+
+        if "\u05D0" <= ch <= "\u05EA":
+            letters_chars.append(ch)
+            last_host_letter = ch
+        elif not fold_ligatures and ch in ("\uFB4F", "\u05F2"):
+            letters_chars.append(ch)
+            last_host_letter = ch
+        elif vocalized and ch in NIQQUD_CANTILLATION_SET:
+            letters_chars.append(ch)
+        elif ch.isspace():
+            if letters_chars and letters_chars[-1] != " ":
+                letters_chars.append(" ")
+            last_host_letter = "_"
+
+    # Trim trailing space and adjust uncertain indices safely
+    while letters_chars and letters_chars[-1] == " ":
+        letters_chars.pop()
+    letters_str = "".join(letters_chars)
+    uncertain_letter_indices = {idx for idx in uncertain_letter_indices if 0 <= idx < len(letters_str)}
+
+    return {
+        "canonical": s,
+        "letters": letters_str,
+        "abbreviations": abbreviations,
+        "diplomatic_marks": diplomatic_marks,
+        "uncertain_letter_indices": sorted(uncertain_letter_indices),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 2. Exact Sequence Alignment, CER/WER, and F1
+# ---------------------------------------------------------------------------
+
+def align_sequences(
+    ref: Sequence[Any], hyp: Sequence[Any]
+) -> Tuple[int, List[Tuple[str, Optional[int], Optional[int]]]]:
+    """
+    Exact Levenshtein alignment between `ref` and `hyp`.
+    Returns `(edit_distance, ops)` where each op is:
+      ("eq",  ref_idx, hyp_idx)
+      ("sub", ref_idx, hyp_idx)
+      ("del", ref_idx, None)
+      ("ins", None,    hyp_idx)
+    Tie-breaking order is deterministic: eq/sub > del > ins.
+    """
+    m, n = len(ref), len(hyp)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        dp[i][0] = i
+    for j in range(1, n + 1):
+        dp[0][j] = j
+
+    for i in range(1, m + 1):
+        ri = ref[i - 1]
+        row = dp[i]
+        prev = dp[i - 1]
+        for j in range(1, n + 1):
+            cost = 0 if ri == hyp[j - 1] else 1
+            sub_c = prev[j - 1] + cost
+            del_c = prev[j] + 1
+            ins_c = row[j - 1] + 1
+            best = sub_c
+            if del_c < best:
+                best = del_c
+            if ins_c < best:
+                best = ins_c
+            row[j] = best
+
+    # Backtrack deterministically
+    ops: List[Tuple[str, Optional[int], Optional[int]]] = []
+    i, j = m, n
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            cost = 0 if ref[i - 1] == hyp[j - 1] else 1
+            if dp[i][j] == dp[i - 1][j - 1] + cost:
+                ops.append(("eq" if cost == 0 else "sub", i - 1, j - 1))
+                i -= 1
+                j -= 1
+                continue
+        if i > 0 and dp[i][j] == dp[i - 1][j] + 1:
+            ops.append(("del", i - 1, None))
+            i -= 1
+        else:
+            ops.append(("ins", None, j - 1))
+            j -= 1
+
+    ops.reverse()
+    return dp[m][n], ops
+
+
+def compute_sequence_metrics(ref: Sequence[Any], hyp: Sequence[Any]) -> Dict[str, Any]:
+    """Compute edit distance, error rate, and alignment-based precision/recall/F1."""
+    dist, ops = align_sequences(ref, hyp)
+    ref_len = len(ref)
+    hyp_len = len(hyp)
+    tp = sum(1 for op, _, _ in ops if op == "eq")
+    fp = hyp_len - tp
+    fn = ref_len - tp
+    if ref_len == 0 and hyp_len == 0:
+        err_rate = 0.0
+        prec = rec = f1 = 1.0
+    else:
+        err_rate = dist / ref_len if ref_len > 0 else float(dist)
+        prec = tp / hyp_len if hyp_len > 0 else 0.0
+        rec = tp / ref_len if ref_len > 0 else 0.0
+        f1 = (2.0 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+    return {
+        "distance": dist,
+        "ref_len": ref_len,
+        "hyp_len": hyp_len,
+        "error_rate": err_rate,
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "precision": prec,
+        "recall": rec,
+        "f1": f1,
+        "ops": ops,
+    }
+
+
+def compute_cer_wer(gt_letters: str, pred_letters: str) -> Dict[str, Any]:
+    """Compute exact character and word edit counts & rates on the letters channel."""
+    char_m = compute_sequence_metrics(list(gt_letters), list(pred_letters))
+    gt_words = gt_letters.split()
+    pred_words = pred_letters.split()
+    word_m = compute_sequence_metrics(gt_words, pred_words)
+    return {
+        "char_errors": char_m["distance"],
+        "char_ref_len": char_m["ref_len"],
+        "cer": char_m["error_rate"],
+        "word_errors": word_m["distance"],
+        "word_ref_len": word_m["ref_len"],
+        "wer": word_m["error_rate"],
+        "char_ops": char_m["ops"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# 3. Character-Level Verification States (Silent Error Rate / Flag Recall / Burden)
+# ---------------------------------------------------------------------------
+
+def _resolve_flagged_mask(
+    pred_line: Dict[str, Any],
+    pred_letters: str,
+    uncertain_indices: Sequence[int],
+) -> Tuple[List[bool], int]:
+    """
+    Build a boolean mask `flagged[i]` for every character in `pred_letters`.
+    Supports:
+      1) `chars`: [{"ch": ..., "state": "verified"|"flagged"}, ...] aligned to `pred_letters`
+      2) `flagged_indices`: list of 0-based indices into `pred_letters`
+      3) `flagged_spans`: list of [start, end) spans in `pred_letters`
+    Characters marked with `[?]` in canonical text are ALWAYS flagged.
+    Returns `(flagged_mask, unresolved_flags_count)`.
+    """
+    n = len(pred_letters)
+    flagged = [False] * n
+
+    # 1) Explicit per-character states
+    chars_spec = pred_line.get("chars")
+    if isinstance(chars_spec, list) and chars_spec:
+        # Filter down to characters corresponding to pred_letters
+        filtered_flags: List[bool] = []
+        for item in chars_spec:
+            ch = str(item.get("ch", ""))
+            state = str(item.get("state", "verified")).lower()
+            is_flag = state == "flagged"
+            if ch and (("\u05D0" <= ch <= "\u05EA") or ch == " "):
+                filtered_flags.append(is_flag)
+        if len(filtered_flags) == n:
+            flagged = filtered_flags
+        else:
+            # Best-effort positional transfer up to min length
+            for idx in range(min(len(filtered_flags), n)):
+                flagged[idx] = filtered_flags[idx]
+
+    # 2) Explicit index list
+    for idx in pred_line.get("flagged_indices") or []:
+        if isinstance(idx, int) and 0 <= idx < n:
+            flagged[idx] = True
+
+    # 3) Explicit half-open spans
+    for span in pred_line.get("flagged_spans") or []:
+        if isinstance(span, (list, tuple)) and len(span) == 2:
+            s0, s1 = int(span[0]), int(span[1])
+            for idx in range(max(0, s0), min(n, s1)):
+                flagged[idx] = True
+
+    # 4) Diplomatic [?] auto-flags
+    for idx in uncertain_indices:
+        if 0 <= idx < n:
+            flagged[idx] = True
+
+    total_flagged = sum(1 for x in flagged if x)
+    resolved = int(pred_line.get("resolved_flags", 0) or 0)
+    unresolved = max(0, total_flagged - resolved)
+    return flagged, unresolved
+
+
+def score_line(
+    gt_text: str,
+    pred_line: Dict[str, Any],
+    *,
+    gt_dialect: str = "canonical",
+    pred_dialect: str = "canonical",
+    vocalized: bool = False,
+    fold_ligatures: bool = True,
+) -> Dict[str, Any]:
+    """
+    Score a single line across all 3 diplomatic channels plus verification metrics:
+    silent errors, flag recall, review burden, and approval readiness.
+    """
+    gt_norm = normalize_diplomatic_dialect(gt_text, dialect=gt_dialect)
+    pred_raw = str(pred_line.get("text", ""))
+    if not pred_raw and isinstance(pred_line.get("chars"), list):
+        pred_raw = "".join(str(c.get("ch", "")) for c in pred_line["chars"])
+    pred_norm = normalize_diplomatic_dialect(pred_raw, dialect=pred_dialect)
+
+    gt_ch = extract_channels(gt_norm, vocalized=vocalized, fold_ligatures=fold_ligatures)
+    pred_ch = extract_channels(pred_norm, vocalized=vocalized, fold_ligatures=fold_ligatures)
+
+    # Channel 1: Letters (CER & WER)
+    letters_m = compute_cer_wer(gt_ch["letters"], pred_ch["letters"])
+    # Channel 2: Abbreviations
+    abbrev_m = compute_sequence_metrics(gt_ch["abbreviations"], pred_ch["abbreviations"])
+    # Channel 3: Diplomatic marks
+    diplo_m = compute_sequence_metrics(gt_ch["diplomatic_marks"], pred_ch["diplomatic_marks"])
+
+    # Verification state scoring on letters alignment
+    pred_letters = pred_ch["letters"]
+    flagged_mask, unresolved_flags = _resolve_flagged_mask(
+        pred_line, pred_letters, pred_ch["uncertain_letter_indices"]
+    )
+
+    total_pred_chars = len(pred_letters)
+    flagged_chars = sum(1 for x in flagged_mask if x)
+    verified_chars = total_pred_chars - flagged_chars
+
+    ops = letters_m["char_ops"]
+    # Precompute nearest predicted index before/after each op to evaluate deletions fairly
+    last_pred_idx: Optional[int] = None
+    next_pred_indices: List[Optional[int]] = [None] * len(ops)
+    nxt: Optional[int] = None
+    for k in range(len(ops) - 1, -1, -1):
+        if ops[k][2] is not None:
+            nxt = ops[k][2]
+        next_pred_indices[k] = nxt
+
+    total_errors = 0
+    flagged_errors = 0
+    silent_errors = 0
+
+    for k, (op, _gi, pi) in enumerate(ops):
+        if op == "eq":
+            last_pred_idx = pi
+            continue
+        total_errors += 1
+        if op in ("sub", "ins"):
+            assert pi is not None
+            if flagged_mask[pi]:
+                flagged_errors += 1
+            else:
+                silent_errors += 1
+            last_pred_idx = pi
+        elif op == "del":
+            # A deletion is caught only if an immediately neighboring predicted char is flagged
+            left_flag = (last_pred_idx is not None and flagged_mask[last_pred_idx])
+            right_flag = (next_pred_indices[k] is not None and flagged_mask[next_pred_indices[k]])
+            if left_flag or right_flag:
+                flagged_errors += 1
+            else:
+                silent_errors += 1
+
+    silent_error_rate = (
+        silent_errors / verified_chars if verified_chars > 0 else (0.0 if silent_errors == 0 else 1.0)
+    )
+    flag_recall = (flagged_errors / total_errors) if total_errors > 0 else 1.0
+    review_burden = (flagged_chars / total_pred_chars) if total_pred_chars > 0 else 0.0
+
+    return {
+        "letters": {
+            "errors": letters_m["char_errors"],
+            "ref_len": letters_m["char_ref_len"],
+            "cer": letters_m["cer"],
+            "word_errors": letters_m["word_errors"],
+            "word_ref_len": letters_m["word_ref_len"],
+            "wer": letters_m["wer"],
+        },
+        "abbreviations": {
+            "errors": abbrev_m["distance"],
+            "ref_len": abbrev_m["ref_len"],
+            "hyp_len": abbrev_m["hyp_len"],
+            "tp": abbrev_m["tp"],
+            "cer": abbrev_m["error_rate"],
+            "f1": abbrev_m["f1"],
+        },
+        "diplomatic_marks": {
+            "errors": diplo_m["distance"],
+            "ref_len": diplo_m["ref_len"],
+            "hyp_len": diplo_m["hyp_len"],
+            "tp": diplo_m["tp"],
+            "cer": diplo_m["error_rate"],
+            "f1": diplo_m["f1"],
+        },
+        "verification": {
+            "total_pred_chars": total_pred_chars,
+            "verified_chars": verified_chars,
+            "flagged_chars": flagged_chars,
+            "unresolved_flags": unresolved_flags,
+            "total_errors": total_errors,
+            "flagged_errors": flagged_errors,
+            "silent_errors": silent_errors,
+            "silent_error_rate": silent_error_rate,
+            "flag_recall": flag_recall,
+            "review_burden_pct": review_burden,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# 4. Layout Metrics: Line F1 (IoU 0.5), Reading Order, Region Type, Timing
+# ---------------------------------------------------------------------------
+
+def bbox_from_geom(geom: Any) -> Tuple[float, float, float, float]:
+    """Convert `[x1, y1, x2, y2]` or polygon `[[x, y], ...]` to `(x1, y1, x2, y2)`."""
+    if isinstance(geom, dict):
+        if "bbox" in geom:
+            return bbox_from_geom(geom["bbox"])
+        if "polygon" in geom:
+            return bbox_from_geom(geom["polygon"])
+    if isinstance(geom, (list, tuple)) and len(geom) == 4 and all(
+        isinstance(v, (int, float)) for v in geom
+    ):
+        x1, y1, x2, y2 = (float(v) for v in geom)
+        return (min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2))
+    if isinstance(geom, (list, tuple)) and geom and isinstance(geom[0], (list, tuple)):
+        xs = [float(pt[0]) for pt in geom]
+        ys = [float(pt[1]) for pt in geom]
+        return (min(xs), min(ys), max(xs), max(ys))
+    raise ValueError(f"Invalid line geometry: {geom!r}")
+
+
+def compute_iou(
+    box_a: Tuple[float, float, float, float],
+    box_b: Tuple[float, float, float, float],
+) -> float:
+    """Axis-aligned bounding box IoU in [0.0, 1.0]."""
+    ix1 = max(box_a[0], box_b[0])
+    iy1 = max(box_a[1], box_b[1])
+    ix2 = min(box_a[2], box_b[2])
+    iy2 = min(box_a[3], box_b[3])
+    iw = max(0.0, ix2 - ix1)
+    ih = max(0.0, iy2 - iy1)
+    inter = iw * ih
+    if inter <= 0.0:
+        return 0.0
+    area_a = max(0.0, box_a[2] - box_a[0]) * max(0.0, box_a[3] - box_a[1])
+    area_b = max(0.0, box_b[2] - box_b[0]) * max(0.0, box_b[3] - box_b[1])
+    union = area_a + area_b - inter
+    return inter / union if union > 0.0 else 0.0
+
+
+def compute_line_f1(
+    gt_geoms: Sequence[Any],
+    pred_geoms: Sequence[Any],
+    *,
+    iou_threshold: float = 0.5,
+) -> Dict[str, Any]:
+    """
+    Deterministic greedy 1-to-1 matching of predicted vs GT line boxes at IoU >= 0.5.
+    """
+    gt_boxes = [bbox_from_geom(g) for g in gt_geoms]
+    pred_boxes = [bbox_from_geom(p) for p in pred_geoms]
+
+    candidates: List[Tuple[float, int, int]] = []
+    for gi, gb in enumerate(gt_boxes):
+        for pi, pb in enumerate(pred_boxes):
+            iou = compute_iou(gb, pb)
+            if iou >= iou_threshold:
+                candidates.append((iou, gi, pi))
+
+    # Deterministic tie-break: highest IoU, then lowest gt_idx, then lowest pred_idx
+    candidates.sort(key=lambda t: (-t[0], t[1], t[2]))
+
+    used_gt: set[int] = set()
+    used_pred: set[int] = set()
+    matched_pairs: List[Tuple[int, int, float]] = []
+
+    for iou, gi, pi in candidates:
+        if gi not in used_gt and pi not in used_pred:
+            used_gt.add(gi)
+            used_pred.add(pi)
+            matched_pairs.append((gi, pi, iou))
+
+    matched_pairs.sort(key=lambda t: t[0])
+    tp = len(matched_pairs)
+    fp = len(pred_boxes) - tp
+    fn = len(gt_boxes) - tp
+    if len(gt_boxes) == 0 and len(pred_boxes) == 0:
+        prec = rec = f1 = 1.0
+    else:
+        prec = tp / len(pred_boxes) if pred_boxes else 0.0
+        rec = tp / len(gt_boxes) if gt_boxes else 0.0
+        f1 = (2.0 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+
+    return {
+        "iou_threshold": iou_threshold,
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "precision": prec,
+        "recall": rec,
+        "f1": f1,
+        "matched_pairs": matched_pairs,
+    }
+
+
+def compute_reading_order_metrics(
+    matched_pairs: Sequence[Tuple[int, int, float]],
+) -> Dict[str, Any]:
+    """
+    Evaluate reading order over matched `(gt_order_idx, pred_order_idx, iou)` pairs.
+    Returns pairwise concordance accuracy and Kendall's tau.
+    """
+    k = len(matched_pairs)
+    if k < 2:
+        return {
+            "matched_lines": k,
+            "total_pairs": 0,
+            "concordant_pairs": 0,
+            "inversions": 0,
+            "concordance_accuracy": 1.0 if k >= 0 else 0.0,
+            "kendall_tau": 1.0 if k >= 0 else 0.0,
+        }
+    concordant = 0
+    inversions = 0
+    for a in range(k):
+        g1, p1, _ = matched_pairs[a]
+        for b in range(a + 1, k):
+            g2, p2, _ = matched_pairs[b]
+            if (g1 < g2) == (p1 < p2):
+                concordant += 1
+            else:
+                inversions += 1
+    total = concordant + inversions
+    return {
+        "matched_lines": k,
+        "total_pairs": total,
+        "concordant_pairs": concordant,
+        "inversions": inversions,
+        "concordance_accuracy": concordant / total if total > 0 else 1.0,
+        "kendall_tau": (concordant - inversions) / total if total > 0 else 1.0,
+    }
+
+
+def compute_region_type_metrics(
+    gt_types: Sequence[str],
+    pred_types: Sequence[str],
+    matched_pairs: Sequence[Tuple[int, int, float]],
+) -> Dict[str, Any]:
+    """Compute exact accuracy and macro-F1 of region labels over matched lines."""
+    if not matched_pairs:
+        return {"matched_lines": 0, "accuracy": 0.0, "macro_f1": 0.0, "per_class": {}}
+
+    labels: set[str] = set()
+    correct = 0
+    tp_c: Counter[str] = Counter()
+    fp_c: Counter[str] = Counter()
+    fn_c: Counter[str] = Counter()
+
+    for gi, pi, _ in matched_pairs:
+        g = str(gt_types[gi] if gi < len(gt_types) else "Main")
+        p = str(pred_types[pi] if pi < len(pred_types) else "Main")
+        labels.add(g)
+        labels.add(p)
+        if g == p:
+            correct += 1
+            tp_c[g] += 1
+        else:
+            fp_c[p] += 1
+            fn_c[g] += 1
+
+    per_class: Dict[str, Dict[str, Any]] = {}
+    f1s: List[float] = []
+    for lbl in sorted(labels):
+        tp = tp_c[lbl]
+        fp = fp_c[lbl]
+        fn = fn_c[lbl]
+        prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+        f1 = (2.0 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+        f1s.append(f1)
+        per_class[lbl] = {"tp": tp, "fp": fp, "fn": fn, "precision": prec, "recall": rec, "f1": f1}
+
+    return {
+        "matched_lines": len(matched_pairs),
+        "accuracy": correct / len(matched_pairs),
+        "macro_f1": sum(f1s) / len(f1s) if f1s else 0.0,
+        "per_class": per_class,
+    }
+
+
+def compute_timing_stats(seconds_list: Sequence[float]) -> Dict[str, Any]:
+    """Summarize per-page processing times (seconds)."""
+    vals = sorted(float(x) for x in seconds_list if x is not None and x >= 0.0)
+    if not vals:
+        return {
+            "pages_timed": 0,
+            "mean_seconds_per_page": None,
+            "median_seconds_per_page": None,
+            "p95_seconds_per_page": None,
+        }
+    p95_idx = min(len(vals) - 1, int(math.ceil(0.95 * len(vals))) - 1)
+    return {
+        "pages_timed": len(vals),
+        "mean_seconds_per_page": sum(vals) / len(vals),
+        "median_seconds_per_page": statistics.median(vals),
+        "p95_seconds_per_page": vals[p95_idx],
+    }
+
+
+# ---------------------------------------------------------------------------
+# 5. Bootstrap 95% Confidence Intervals
+# ---------------------------------------------------------------------------
+
+def bootstrap_ratio_ci(
+    pairs: Sequence[Tuple[float, float]],
+    *,
+    n_resamples: int = 1000,
+    seed: int = 42,
+    empty_value: float = 0.0,
+) -> Dict[str, Any]:
+    """
+    Deterministic percentile 95% bootstrap CI for a micro-averaged ratio
+    `sum(num_i) / sum(den_i)` across line-level `(numerator, denominator)` pairs.
+    """
+    n = len(pairs)
+    total_num = sum(p[0] for p in pairs)
+    total_den = sum(p[1] for p in pairs)
+    point = (total_num / total_den) if total_den > 0 else empty_value
+
+    if n == 0 or n_resamples <= 0:
+        return {
+            "point": point,
+            "ci_low": point,
+            "ci_high": point,
+            "n_items": n,
+            "n_resamples": 0,
+        }
+
+    rng = random.Random(seed)
+    samples: List[float] = []
+    for _ in range(n_resamples):
+        s_num = 0.0
+        s_den = 0.0
+        for _k in range(n):
+            num, den = pairs[rng.randrange(n)]
+            s_num += num
+            s_den += den
+        samples.append((s_num / s_den) if s_den > 0 else empty_value)
+
+    samples.sort()
+    lo_idx = max(0, int(math.floor(0.025 * (n_resamples - 1))))
+    hi_idx = min(n_resamples - 1, int(math.ceil(0.975 * (n_resamples - 1))))
+    return {
+        "point": point,
+        "ci_low": samples[lo_idx],
+        "ci_high": samples[hi_idx],
+        "n_items": n,
+        "n_resamples": n_resamples,
+    }
+
+
+def bootstrap_f1_ci(
+    triples: Sequence[Tuple[float, float, float]],
+    *,
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> Dict[str, Any]:
+    """
+    Deterministic 95% bootstrap CI for micro-F1 over `(tp, ref_len, hyp_len)` triples.
+    """
+    def _f1(tp_s: float, ref_s: float, hyp_s: float) -> float:
+        if ref_s == 0 and hyp_s == 0:
+            return 1.0
+        denom = ref_s + hyp_s
+        return (2.0 * tp_s / denom) if denom > 0 else 0.0
+
+    n = len(triples)
+    point = _f1(
+        sum(t[0] for t in triples),
+        sum(t[1] for t in triples),
+        sum(t[2] for t in triples),
+    )
+    if n == 0 or n_resamples <= 0:
+        return {"point": point, "ci_low": point, "ci_high": point, "n_items": n, "n_resamples": 0}
+
+    rng = random.Random(seed)
+    samples: List[float] = []
+    for _ in range(n_resamples):
+        tp_s = ref_s = hyp_s = 0.0
+        for _k in range(n):
+            tp, r_l, h_l = triples[rng.randrange(n)]
+            tp_s += tp
+            ref_s += r_l
+            hyp_s += h_l
+        samples.append(_f1(tp_s, ref_s, hyp_s))
+    samples.sort()
+    lo_idx = max(0, int(math.floor(0.025 * (n_resamples - 1))))
+    hi_idx = min(n_resamples - 1, int(math.ceil(0.975 * (n_resamples - 1))))
+    return {
+        "point": point,
+        "ci_low": samples[lo_idx],
+        "ci_high": samples[hi_idx],
+        "n_items": n,
+        "n_resamples": n_resamples,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 6. Anti-Contamination Guard & Manuscript-Split Isolation Validator
+# ---------------------------------------------------------------------------
+
+def _whole_id_in_text(ms_id: str, haystack: str) -> bool:
+    """
+    Match `ms_id` as a whole identifier so `Vat.ebr.3` NEVER matches `Vat.ebr.30`,
+    while `Vat.ebr.31` matches `BAV_Vat.ebr.31` or `MSS_Vat.ebr.31` or `Vat.ebr.31 f.5r`.
+    """
+    if not ms_id or not haystack:
+        return False
+    pattern = r"(?<![A-Za-z0-9])" + re.escape(ms_id) + r"(?![A-Za-z0-9])"
+    return re.search(pattern, haystack, flags=re.IGNORECASE) is not None
+
+
+def check_folio_contamination(
+    entry: Dict[str, Any],
+    model_id: str,
+    provenance: Dict[str, Any],
+) -> Dict[str, Any]:
+    """
+    Determine whether `(entry, model_id)` is `clean`, `seen`, or `potential_overlap`
+    based on `model_provenance.json`.
+    """
+    models = provenance.get("models", {})
+    if model_id not in models:
+        return {
+            "status": "unknown_model",
+            "seen": False,
+            "exclude_from_clean_avg": True,
+            "reason": f"Model '{model_id}' not registered in model_provenance.json",
+        }
+
+    model_info = models[model_id]
+    datasets = provenance.get("datasets", {})
+    haystack = " | ".join(
+        str(entry.get(k, "") or "")
+        for k in ("id", "manuscript_id", "shelfmark", "source_url")
+    )
+    entry_tags = {str(t).lower() for t in (entry.get("dataset_tags") or [])}
+    entry_collection = str(entry.get("collection", "") or "").lower()
+
+    # 1) Exact training dataset & manuscript ID match -> seen=True
+    for ds_id in model_info.get("training_datasets") or []:
+        if ds_id.lower() in entry_tags:
+            return {
+                "status": "seen",
+                "seen": True,
+                "exclude_from_clean_avg": True,
+                "reason": f"Entry tagged with training dataset '{ds_id}'",
+            }
+        ds_info = datasets.get(ds_id, {})
+        ms_by_trad = ds_info.get("manuscripts_by_tradition") or {}
+        for trad, ms_list in ms_by_trad.items():
+            for ms_id in ms_list:
+                if _whole_id_in_text(ms_id, haystack):
+                    return {
+                        "status": "seen",
+                        "seen": True,
+                        "exclude_from_clean_avg": True,
+                        "reason": f"Matched training manuscript '{ms_id}' in {ds_id} ({trad})",
+                    }
+
+    # 2) Potential overlap collections (e.g., Cairo Genizah / CUDL / PGP)
+    overlap_cols = [
+        str(c).lower() for c in (model_info.get("potential_overlap_collections") or [])
+    ]
+    for col in overlap_cols:
+        col_slug = col.replace(" ", "_")
+        if (
+            (col and col in entry_collection)
+            or (col in entry_tags)
+            or (col_slug in entry_tags)
+        ):
+            return {
+                "status": "potential_overlap",
+                "seen": False,
+                "exclude_from_clean_avg": True,
+                "reason": (
+                    f"Collection/tag '{entry.get('collection')}' overlaps unindexed "
+                    f"training pool '{col}' for {model_id}"
+                ),
+            }
+
+    return {
+        "status": "clean",
+        "seen": False,
+        "exclude_from_clean_avg": False,
+        "reason": "Verified absent from model training datasets and overlap collections",
+    }
+
+
+def validate_manifest(
+    manifest: Dict[str, Any],
+    provenance: Dict[str, Any],
+    *,
+    references_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Audit `clean_eval_manifest.json` for:
+      - Zero manuscript-level split leakage (`manuscript_id` in >1 split)
+      - Zero BiblIA `seen` overlap on clean_eval / clean_holdout entries
+      - Per-tradition line-pool and verified-GT-line coverage vs 150-200 budget
+      - Zero raw image binaries in `references_dir` (if provided)
+    """
+    entries = manifest.get("entries") or []
+    target_min = int((manifest.get("target_lines_per_tradition") or {}).get("min", 150))
+    target_rec = int((manifest.get("target_lines_per_tradition") or {}).get("recommended", 200))
+
+    ms_splits: Dict[str, set[str]] = defaultdict(set)
+    duplicate_ids: List[str] = []
+    seen_entry_ids: set[str] = set()
+    biblia_leaks: List[Dict[str, Any]] = []
+
+    tradition_stats: Dict[str, Dict[str, Any]] = {}
+    for trad in manifest.get("traditions") or []:
+        tradition_stats[trad] = {
+            "clean_eval_folios": 0,
+            "clean_holdout_folios": 0,
+            "clean_eval_expected_lines": 0,
+            "clean_holdout_expected_lines": 0,
+            "clean_eval_verified_gt_lines": 0,
+            "clean_holdout_verified_gt_lines": 0,
+            "non_genizah_clean_eval_expected_lines": 0,
+            "pool_meets_min_target": False,
+            "gt_meets_min_target": False,
+        }
+
+    for entry in entries:
+        eid = str(entry.get("id", ""))
+        if eid in seen_entry_ids:
+            duplicate_ids.append(eid)
+        seen_entry_ids.add(eid)
+
+        ms_id = str(entry.get("manuscript_id", "")).strip()
+        split = str(entry.get("split", "")).strip()
+        if ms_id and split:
+            ms_splits[ms_id].add(split)
+
+        trad = str(entry.get("tradition", "unknown"))
+        if trad not in tradition_stats:
+            tradition_stats[trad] = {
+                "clean_eval_folios": 0,
+                "clean_holdout_folios": 0,
+                "clean_eval_expected_lines": 0,
+                "clean_holdout_expected_lines": 0,
+                "clean_eval_verified_gt_lines": 0,
+                "clean_holdout_verified_gt_lines": 0,
+                "non_genizah_clean_eval_expected_lines": 0,
+                "pool_meets_min_target": False,
+                "gt_meets_min_target": False,
+            }
+
+        exp_lines = int(entry.get("expected_lines", 0) or 0)
+        gt_lines = int(entry.get("verified_gt_lines", 0) or 0)
+        tags = {str(t).lower() for t in (entry.get("dataset_tags") or [])}
+        if split == "clean_eval":
+            tradition_stats[trad]["clean_eval_folios"] += 1
+            tradition_stats[trad]["clean_eval_expected_lines"] += exp_lines
+            tradition_stats[trad]["clean_eval_verified_gt_lines"] += gt_lines
+            if "cairo_genizah" not in tags:
+                tradition_stats[trad]["non_genizah_clean_eval_expected_lines"] += exp_lines
+        elif split == "clean_holdout":
+            tradition_stats[trad]["clean_holdout_folios"] += 1
+            tradition_stats[trad]["clean_holdout_expected_lines"] += exp_lines
+            tradition_stats[trad]["clean_holdout_verified_gt_lines"] += gt_lines
+
+        # Verify against BiblIA_01
+        if "BiblIA_01" in (provenance.get("models") or {}):
+            chk = check_folio_contamination(entry, "BiblIA_01", provenance)
+            if chk["seen"]:
+                biblia_leaks.append({"id": eid, "manuscript_id": ms_id, "reason": chk["reason"]})
+
+    for trad, st in tradition_stats.items():
+        st["pool_meets_min_target"] = st["clean_eval_expected_lines"] >= target_min
+        st["gt_meets_min_target"] = st["clean_eval_verified_gt_lines"] >= target_min
+        st["pool_deficit_to_min"] = max(0, target_min - st["clean_eval_expected_lines"])
+        st["gt_deficit_to_min"] = max(0, target_min - st["clean_eval_verified_gt_lines"])
+        st["target_min"] = target_min
+        st["target_recommended"] = target_rec
+
+    split_leaks = {ms: sorted(s) for ms, s in ms_splits.items() if len(s) > 1}
+
+    stray_images: List[str] = []
+    img_exts = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".bmp"}
+    if references_dir and references_dir.exists():
+        for p in sorted(references_dir.rglob("*")):
+            if "visual_charts" in p.parts:
+                continue
+            if p.is_file() and p.suffix.lower() in img_exts:
+                stray_images.append(str(p))
+    for entry in entries:
+        src = str(entry.get("source_url") or "")
+        if src and not src.startswith(("http://", "https://")):
+            if Path(src).suffix.lower() in img_exts:
+                stray_images.append(src)
+
+    passed = (
+        len(split_leaks) == 0
+        and len(duplicate_ids) == 0
+        and len(biblia_leaks) == 0
+        and len(stray_images) == 0
+    )
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "valid": passed,
+        "total_entries": len(entries),
+        "unique_manuscripts": len(ms_splits),
+        "duplicate_entry_ids": duplicate_ids,
+        "manuscript_split_leaks": split_leaks,
+        "biblia_contamination_leaks": biblia_leaks,
+        "stray_image_binaries": stray_images,
+        "traditions": tradition_stats,
+    }
+
+
+def build_contamination_matrix(
+    manifest: Dict[str, Any],
+    provenance: Dict[str, Any],
+    model_ids: Optional[Sequence[str]] = None,
+) -> Dict[str, Any]:
+    """Compute exact (entry, model) contamination status matrix."""
+    all_models = list(model_ids) if model_ids else sorted((provenance.get("models") or {}).keys())
+    entries = manifest.get("entries") or []
+    matrix: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    summary_by_model: Dict[str, Dict[str, int]] = {}
+
+    for m in all_models:
+        summary_by_model[m] = {"clean": 0, "seen": 0, "potential_overlap": 0, "unknown_model": 0}
+
+    for entry in entries:
+        eid = str(entry["id"])
+        matrix[eid] = {}
+        for m in all_models:
+            res = check_folio_contamination(entry, m, provenance)
+            matrix[eid][m] = res
+            st = res["status"]
+            summary_by_model[m][st] = summary_by_model[m].get(st, 0) + 1
+
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "models": all_models,
+        "summary_by_model": summary_by_model,
+        "matrix": matrix,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 7. 10% Residual-Error Audit Sampler & Scorer
+# ---------------------------------------------------------------------------
+
+def sample_residual_audit(
+    approved_lines: Sequence[Dict[str, Any]],
+    *,
+    rate: float = 0.10,
+    seed: int = 42,
+) -> List[Dict[str, Any]]:
+    """
+    Deterministically select `rate` (default 10%) of approved lines for full
+    paleographic re-audit, stratified by `tradition` when present.
+    """
+    if not approved_lines or rate <= 0.0:
+        return []
+    rng = random.Random(seed)
+    by_trad: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for line in approved_lines:
+        by_trad[str(line.get("tradition", "unspecified"))].append(dict(line))
+
+    selected: List[Dict[str, Any]] = []
+    for trad in sorted(by_trad.keys()):
+        bucket = by_trad[trad]
+        # Sort deterministically before shuffling
+        bucket.sort(key=lambda x: (str(x.get("folio_id", "")), str(x.get("line_id", ""))))
+        k = max(1, int(math.ceil(len(bucket) * rate)))
+        k = min(k, len(bucket))
+        indices = list(range(len(bucket)))
+        rng.shuffle(indices)
+        chosen = sorted(indices[:k])
+        for idx in chosen:
+            item = dict(bucket[idx])
+            item["audit_sampled"] = True
+            selected.append(item)
+    return selected
+
+
+def compute_residual_error_rate(
+    audited_lines: Sequence[Dict[str, Any]],
+    *,
+    seed: int = 42,
+    n_resamples: int = 1000,
+) -> Dict[str, Any]:
+    """
+    Compute post-review residual error rate on audited lines against the v5.1
+    gate (`<= 0.2%`). Each item expects `approved_text` and `audit_gt_text`
+    (canonical diplomatic).
+    """
+    pairs: List[Tuple[float, float]] = []
+    total_err = 0
+    total_ref = 0
+    for item in audited_lines:
+        gt_l = extract_channels(str(item.get("audit_gt_text", "")))["letters"]
+        app_l = extract_channels(str(item.get("approved_text", "")))["letters"]
+        m = compute_cer_wer(gt_l, app_l)
+        total_err += m["char_errors"]
+        total_ref += m["char_ref_len"]
+        pairs.append((float(m["char_errors"]), float(m["char_ref_len"])))
+
+    ci = bootstrap_ratio_ci(pairs, n_resamples=n_resamples, seed=seed, empty_value=0.0)
+    return {
+        "audited_lines": len(audited_lines),
+        "residual_errors": total_err,
+        "audited_ref_chars": total_ref,
+        "residual_error_rate": ci["point"],
+        "ci_95": [ci["ci_low"], ci["ci_high"]],
+        "passes_gate": ci["point"] <= TARGETS["residual_error_rate_max"],
+        "target_max": TARGETS["residual_error_rate_max"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# 8. Blind Disagreement Review Pack Generator (Stage 1c)
+# ---------------------------------------------------------------------------
+
+def build_blind_review_pack(
+    lines: Sequence[Dict[str, Any]],
+    *,
+    audit_rate: float = 0.10,
+    seed: int = 42,
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """
+    Build a blind review pack for `review_disagreements.html` per v5.1 Stage 1c:
+    - Includes ONLY lines with candidate disagreement (or flagged spans), PLUS
+      a deterministic `audit_rate` (default 10%) full-line audit sample of ALL
+      lines so the scholar measures what alignment/consensus misses.
+    - Strips all model/source names from options, shuffles option order and item
+      order deterministically with `seed`.
+    - Returns `(public_review_pack, private_blinding_key)`.
+    """
+    rng = random.Random(seed)
+    sorted_lines = sorted(
+        lines,
+        key=lambda x: (str(x.get("folio_id", "")), str(x.get("line_id", ""))),
+    )
+
+    # Determine 10% full-line audit indices
+    n = len(sorted_lines)
+    audit_k = max(1, int(math.ceil(n * audit_rate))) if n > 0 and audit_rate > 0 else 0
+    all_indices = list(range(n))
+    rng.shuffle(all_indices)
+    audit_set = set(all_indices[:audit_k])
+
+    review_items: List[Dict[str, Any]] = []
+    blinding_key: Dict[str, Any] = {"seed": seed, "items": {}}
+
+    for idx, line in enumerate(sorted_lines):
+        raw_cands: Dict[str, str] = dict(line.get("candidates") or {})
+        norm_by_source = {
+            src: normalize_diplomatic_dialect(txt)
+            for src, txt in sorted(raw_cands.items())
+        }
+        # Deduplicate identical readings into distinct candidate clusters
+        clusters: Dict[str, List[str]] = defaultdict(list)
+        for src, txt in norm_by_source.items():
+            clusters[txt].append(src)
+
+        has_disagreement = len(clusters) > 1 or bool(line.get("flagged_indices")) or bool(line.get("flagged_spans"))
+        is_full_audit = idx in audit_set
+
+        if not has_disagreement and not is_full_audit:
+            continue
+
+        distinct_readings = sorted(clusters.keys())
+        rng.shuffle(distinct_readings)
+
+        item_id = f"rev_{idx:05d}"
+        blind_options: List[Dict[str, Any]] = []
+        opt_map: Dict[str, List[str]] = {}
+        for opt_idx, reading in enumerate(distinct_readings):
+            opt_id = f"opt_{chr(ord('a') + opt_idx)}"
+            blind_options.append({"option_id": opt_id, "text": reading})
+            opt_map[opt_id] = clusters[reading]
+
+        review_mode = (
+            "full_line_audit_with_disagreement"
+            if (is_full_audit and has_disagreement)
+            else ("full_line_audit" if is_full_audit else "disagreement_only")
+        )
+
+        review_items.append({
+            "review_id": item_id,
+            "folio_id": line.get("folio_id", ""),
+            "line_id": line.get("line_id", ""),
+            "tradition": line.get("tradition", ""),
+            "crop_url": line.get("crop_url", ""),
+            "review_mode": review_mode,
+            "options": blind_options,
+        })
+        blinding_key["items"][item_id] = {
+            "folio_id": line.get("folio_id", ""),
+            "line_id": line.get("line_id", ""),
+            "review_mode": review_mode,
+            "option_sources": opt_map,
+        }
+
+    # Randomize presentation order so scholar never sees sequential source patterns
+    rng.shuffle(review_items)
+
+    public_pack = {
+        "schema_version": SCHEMA_VERSION,
+        "blinded": True,
+        "source_labels_exposed": False,
+        "seed": seed,
+        "audit_rate": audit_rate,
+        "total_input_lines": n,
+        "total_review_items": len(review_items),
+        "full_line_audit_items": sum(
+            1 for it in review_items if "full_line_audit" in it["review_mode"]
+        ),
+        "items": review_items,
+    }
+    return public_pack, blinding_key
+
+
+# ---------------------------------------------------------------------------
+# 9. Full Multi-Tradition Pipeline Evaluation & Report Generation
+# ---------------------------------------------------------------------------
+
+def _aggregate_tradition_bucket(
+    scored_lines: Sequence[Dict[str, Any]],
+    layout_records: Sequence[Dict[str, Any]],
+    page_timings: Sequence[float],
+    page_review_minutes: Sequence[float],
+    residual_audit_lines: Sequence[Dict[str, Any]],
+    *,
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> Dict[str, Any]:
+    """Aggregate line-level and page-level scores with 95% bootstrap CIs."""
+    n_lines = len(scored_lines)
+
+    letters_cer_pairs = [(float(x["letters"]["errors"]), float(x["letters"]["ref_len"])) for x in scored_lines]
+    letters_wer_pairs = [(float(x["letters"]["word_errors"]), float(x["letters"]["word_ref_len"])) for x in scored_lines]
+    abbrev_cer_pairs = [(float(x["abbreviations"]["errors"]), float(x["abbreviations"]["ref_len"])) for x in scored_lines]
+    abbrev_f1_triples = [
+        (float(x["abbreviations"]["tp"]), float(x["abbreviations"]["ref_len"]), float(x["abbreviations"]["hyp_len"]))
+        for x in scored_lines
+    ]
+    diplo_cer_pairs = [(float(x["diplomatic_marks"]["errors"]), float(x["diplomatic_marks"]["ref_len"])) for x in scored_lines]
+    diplo_f1_triples = [
+        (float(x["diplomatic_marks"]["tp"]), float(x["diplomatic_marks"]["ref_len"]), float(x["diplomatic_marks"]["hyp_len"]))
+        for x in scored_lines
+    ]
+
+    silent_pairs = [
+        (float(x["verification"]["silent_errors"]), float(x["verification"]["verified_chars"]))
+        for x in scored_lines
+    ]
+    flag_recall_pairs = [
+        (float(x["verification"]["flagged_errors"]), float(x["verification"]["total_errors"]))
+        for x in scored_lines
+    ]
+    burden_pairs = [
+        (float(x["verification"]["flagged_chars"]), float(x["verification"]["total_pred_chars"]))
+        for x in scored_lines
+    ]
+
+    # Deterministic per-metric seed offsets so every metric has independent reproducible draws
+    silent_ci = bootstrap_ratio_ci(silent_pairs, n_resamples=n_resamples, seed=seed + 1, empty_value=0.0)
+    flag_recall_ci = bootstrap_ratio_ci(flag_recall_pairs, n_resamples=n_resamples, seed=seed + 2, empty_value=1.0)
+    burden_ci = bootstrap_ratio_ci(burden_pairs, n_resamples=n_resamples, seed=seed + 3, empty_value=0.0)
+    letters_cer_ci = bootstrap_ratio_ci(letters_cer_pairs, n_resamples=n_resamples, seed=seed + 4, empty_value=0.0)
+    letters_wer_ci = bootstrap_ratio_ci(letters_wer_pairs, n_resamples=n_resamples, seed=seed + 5, empty_value=0.0)
+    abbrev_cer_ci = bootstrap_ratio_ci(abbrev_cer_pairs, n_resamples=n_resamples, seed=seed + 6, empty_value=0.0)
+    abbrev_f1_ci = bootstrap_f1_ci(abbrev_f1_triples, n_resamples=n_resamples, seed=seed + 7)
+    diplo_cer_ci = bootstrap_ratio_ci(diplo_cer_pairs, n_resamples=n_resamples, seed=seed + 8, empty_value=0.0)
+    diplo_f1_ci = bootstrap_f1_ci(diplo_f1_triples, n_resamples=n_resamples, seed=seed + 9)
+
+    # Layout aggregation across pages
+    if layout_records:
+        tp_sum = sum(r["line_f1"]["tp"] for r in layout_records)
+        fp_sum = sum(r["line_f1"]["fp"] for r in layout_records)
+        fn_sum = sum(r["line_f1"]["fn"] for r in layout_records)
+        l_prec = tp_sum / (tp_sum + fp_sum) if (tp_sum + fp_sum) > 0 else 0.0
+        l_rec = tp_sum / (tp_sum + fn_sum) if (tp_sum + fn_sum) > 0 else 0.0
+        l_f1 = (2.0 * l_prec * l_rec / (l_prec + l_rec)) if (l_prec + l_rec) > 0 else 0.0
+
+        ro_vals = [r["reading_order"]["concordance_accuracy"] for r in layout_records]
+        tau_vals = [r["reading_order"]["kendall_tau"] for r in layout_records]
+        rt_acc_vals = [r["region_type"]["accuracy"] for r in layout_records if r["region_type"]["matched_lines"] > 0]
+        rt_f1_vals = [r["region_type"]["macro_f1"] for r in layout_records if r["region_type"]["matched_lines"] > 0]
+
+        layout_summary = {
+            "pages_with_layout": len(layout_records),
+            "line_f1_iou05": l_f1,
+            "line_precision_iou05": l_prec,
+            "line_recall_iou05": l_rec,
+            "reading_order_concordance": sum(ro_vals) / len(ro_vals) if ro_vals else None,
+            "reading_order_kendall_tau": sum(tau_vals) / len(tau_vals) if tau_vals else None,
+            "region_type_accuracy": sum(rt_acc_vals) / len(rt_acc_vals) if rt_acc_vals else None,
+            "region_type_macro_f1": sum(rt_f1_vals) / len(rt_f1_vals) if rt_f1_vals else None,
+        }
+    else:
+        layout_summary = {
+            "pages_with_layout": 0,
+            "line_f1_iou05": None,
+            "line_precision_iou05": None,
+            "line_recall_iou05": None,
+            "reading_order_concordance": None,
+            "reading_order_kendall_tau": None,
+            "region_type_accuracy": None,
+            "region_type_macro_f1": None,
+        }
+
+    residual_summary = (
+        compute_residual_error_rate(residual_audit_lines, seed=seed + 10, n_resamples=n_resamples)
+        if residual_audit_lines
+        else None
+    )
+
+    mean_review_min = (
+        sum(page_review_minutes) / len(page_review_minutes)
+        if page_review_minutes
+        else None
+    )
+
+    return {
+        "lines_evaluated": n_lines,
+        "silent_error_rate": silent_ci,
+        "flag_recall": flag_recall_ci,
+        "review_burden_pct": burden_ci,
+        "mean_review_minutes_per_page": mean_review_min,
+        "letters_cer": letters_cer_ci,
+        "letters_wer": letters_wer_ci,
+        "abbreviations_cer": abbrev_cer_ci,
+        "abbreviations_f1": abbrev_f1_ci,
+        "diplomatic_marks_cer": diplo_cer_ci,
+        "diplomatic_marks_f1": diplo_f1_ci,
+        "residual_audit": residual_summary,
+        "layout": layout_summary,
+        "timing": compute_timing_stats(page_timings),
+        "gates": {
+            "silent_error_ok": silent_ci["point"] <= TARGETS["silent_error_rate_max"] if n_lines > 0 else None,
+            "flag_recall_ok": flag_recall_ci["point"] >= TARGETS["flag_recall_min"] if n_lines > 0 else None,
+            "review_burden_ok": burden_ci["point"] < TARGETS["review_burden_max"] if n_lines > 0 else None,
+            "review_minutes_ok": (
+                mean_review_min < TARGETS["minutes_per_page_max"]
+                if mean_review_min is not None
+                else None
+            ),
+            "residual_error_ok": (
+                residual_summary["passes_gate"] if residual_summary is not None else None
+            ),
+        },
+    }
+
+
+def evaluate_predictions(
+    manifest: Dict[str, Any],
+    predictions: Dict[str, Any],
+    provenance: Dict[str, Any],
+    model_id: str,
+    *,
+    seed: int = 42,
+    n_resamples: int = 1000,
+) -> Dict[str, Any]:
+    """
+    Evaluate a model's page/line predictions against manifest GT records while
+    strictly enforcing anti-contamination exclusion (`seen` / `potential_overlap`
+    pages are reported separately and NEVER included in clean averages).
+    """
+    entries_by_id = {str(e["id"]): e for e in (manifest.get("entries") or [])}
+    model_meta = (provenance.get("models") or {}).get(model_id, {})
+    pred_dialect = str(
+        predictions.get("dialect") or model_meta.get("markup_dialect") or "canonical"
+    )
+
+    clean_lines_by_trad: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    clean_layout_by_trad: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    clean_timing_by_trad: Dict[str, List[float]] = defaultdict(list)
+    clean_revmin_by_trad: Dict[str, List[float]] = defaultdict(list)
+    clean_residual_by_trad: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+
+    all_clean_lines: List[Dict[str, Any]] = []
+    all_clean_layout: List[Dict[str, Any]] = []
+    all_clean_timings: List[float] = []
+    all_clean_revmins: List[float] = []
+    all_clean_residuals: List[Dict[str, Any]] = []
+
+    folio_reports: List[Dict[str, Any]] = []
+    excluded_folios: List[Dict[str, Any]] = []
+
+    pages = predictions.get("pages") or []
+    # Sort pages deterministically by folio_id
+    for page in sorted(pages, key=lambda p: str(p.get("folio_id", ""))):
+        fid = str(page.get("folio_id", ""))
+        entry = entries_by_id.get(fid)
+        if entry is None:
+            entry = {
+                "id": fid,
+                "manuscript_id": page.get("manuscript_id", fid),
+                "shelfmark": page.get("shelfmark", fid),
+                "collection": page.get("collection", ""),
+                "tradition": page.get("tradition", "unknown"),
+                "dataset_tags": page.get("dataset_tags") or [],
+            }
+
+        trad = str(entry.get("tradition", "unknown"))
+        contam = check_folio_contamination(entry, model_id, provenance)
+        vocalized = bool(page.get("vocalized", entry.get("vocalized", False)))
+
+        page_lines = page.get("lines") or []
+        scored_page_lines: List[Dict[str, Any]] = []
+        unresolved_total = 0
+
+        for line in page_lines:
+            gt_txt = line.get("gt_text")
+            if gt_txt is None:
+                continue
+            gt_dialect = str(line.get("gt_dialect", "canonical"))
+            s_line = score_line(
+                str(gt_txt),
+                line,
+                gt_dialect=gt_dialect,
+                pred_dialect=pred_dialect,
+                vocalized=vocalized,
+            )
+            unresolved_total += s_line["verification"]["unresolved_flags"]
+            scored_page_lines.append(s_line)
+
+        # Layout metrics if geometries are provided
+        layout_res: Optional[Dict[str, Any]] = None
+        gt_geoms = page.get("gt_line_geoms")
+        pred_geoms = page.get("pred_line_geoms")
+        if isinstance(gt_geoms, list) and isinstance(pred_geoms, list):
+            lf1 = compute_line_f1(gt_geoms, pred_geoms, iou_threshold=0.5)
+            ro = compute_reading_order_metrics(lf1["matched_pairs"])
+            gt_rtypes = page.get("gt_region_types") or ["Main"] * len(gt_geoms)
+            pred_rtypes = page.get("pred_region_types") or ["Main"] * len(pred_geoms)
+            rt = compute_region_type_metrics(gt_rtypes, pred_rtypes, lf1["matched_pairs"])
+            layout_res = {"line_f1": lf1, "reading_order": ro, "region_type": rt}
+
+        sec_per_page = page.get("seconds_per_page")
+        rev_min = page.get("review_minutes")
+        res_audit = page.get("residual_audit_lines") or []
+
+        folio_summary = {
+            "folio_id": fid,
+            "manuscript_id": entry.get("manuscript_id", ""),
+            "tradition": trad,
+            "contamination": contam,
+            "excluded_from_clean_avg": contam["exclude_from_clean_avg"],
+            "lines_scored": len(scored_page_lines),
+            "unresolved_flags": unresolved_total,
+            "approved": (len(scored_page_lines) > 0 and unresolved_total == 0),
+            "seconds_per_page": sec_per_page,
+            "review_minutes": rev_min,
+            "line_f1_iou05": layout_res["line_f1"]["f1"] if layout_res else None,
+        }
+        folio_reports.append(folio_summary)
+
+        if contam["exclude_from_clean_avg"]:
+            excluded_folios.append(folio_summary)
+            continue
+
+        clean_lines_by_trad[trad].extend(scored_page_lines)
+        all_clean_lines.extend(scored_page_lines)
+        if layout_res is not None:
+            clean_layout_by_trad[trad].append(layout_res)
+            all_clean_layout.append(layout_res)
+        if sec_per_page is not None:
+            clean_timing_by_trad[trad].append(float(sec_per_page))
+            all_clean_timings.append(float(sec_per_page))
+        if rev_min is not None:
+            clean_revmin_by_trad[trad].append(float(rev_min))
+            all_clean_revmins.append(float(rev_min))
+        if res_audit:
+            clean_residual_by_trad[trad].extend(res_audit)
+            all_clean_residuals.extend(res_audit)
+
+    traditions_ordered = list(manifest.get("traditions") or [])
+    for t in sorted(clean_lines_by_trad.keys()):
+        if t not in traditions_ordered:
+            traditions_ordered.append(t)
+
+    by_tradition: Dict[str, Any] = {}
+    for idx, trad in enumerate(traditions_ordered):
+        by_tradition[trad] = _aggregate_tradition_bucket(
+            clean_lines_by_trad.get(trad, []),
+            clean_layout_by_trad.get(trad, []),
+            clean_timing_by_trad.get(trad, []),
+            clean_revmin_by_trad.get(trad, []),
+            clean_residual_by_trad.get(trad, []),
+            n_resamples=n_resamples,
+            seed=seed + 100 * (idx + 1),
+        )
+
+    overall = _aggregate_tradition_bucket(
+        all_clean_lines,
+        all_clean_layout,
+        all_clean_timings,
+        all_clean_revmins,
+        all_clean_residuals,
+        n_resamples=n_resamples,
+        seed=seed,
+    )
+
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "model_id": model_id,
+        "dialect": pred_dialect,
+        "seed": seed,
+        "bootstrap_resamples": n_resamples,
+        "targets": TARGETS,
+        "clean_folios_included": len(folio_reports) - len(excluded_folios),
+        "excluded_folios_count": len(excluded_folios),
+        "excluded_folios": excluded_folios,
+        "overall_clean": overall,
+        "by_tradition_clean": by_tradition,
+        "folios": folio_reports,
+    }
+
+
+def _fmt_pct_ci(ci_obj: Optional[Dict[str, Any]]) -> str:
+    if not ci_obj or ci_obj.get("n_items", 0) == 0:
+        return "—"
+    p = ci_obj["point"] * 100.0
+    lo = ci_obj["ci_low"] * 100.0
+    hi = ci_obj["ci_high"] * 100.0
+    return f"{p:.2f}% [{lo:.2f}–{hi:.2f}%]"
+
+
+def _fmt_opt_float(val: Optional[float], suffix: str = "", scale: float = 1.0) -> str:
+    if val is None:
+        return "—"
+    return f"{val * scale:.2f}{suffix}"
+
+
+def render_markdown_report(report: Dict[str, Any]) -> str:
+    """Render deterministic Markdown summary table per tradition and overall."""
+    lines: List[str] = []
+    lines.append(f"# v5.1 Diplomatic Evaluation Report — `{report['model_id']}`")
+    lines.append("")
+    lines.append(
+        f"- **Clean folios included:** {report['clean_folios_included']} | "
+        f"**Excluded (`seen`/`potential_overlap`):** {report['excluded_folios_count']} | "
+        f"**Bootstrap:** B={report['bootstrap_resamples']}, seed={report['seed']}"
+    )
+    lines.append("")
+    lines.append(
+        "| Tradition | Lines | Silent Err (≤0.3%) | Flag Recall (≥95%) | Burden (<10%) | "
+        "Letters CER | Letters WER | Abbrev F1 | Diplo F1 | Line F1 (0.5) | Order τ | Region F1 | Sec/Page |"
+    )
+    lines.append(
+        "| :--- | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: |"
+    )
+
+    def _row(label: str, bucket: Dict[str, Any]) -> str:
+        lay = bucket["layout"]
+        tim = bucket["timing"]
+        return (
+            f"| {label} | {bucket['lines_evaluated']} | "
+            f"{_fmt_pct_ci(bucket['silent_error_rate'])} | "
+            f"{_fmt_pct_ci(bucket['flag_recall'])} | "
+            f"{_fmt_pct_ci(bucket['review_burden_pct'])} | "
+            f"{_fmt_pct_ci(bucket['letters_cer'])} | "
+            f"{_fmt_pct_ci(bucket['letters_wer'])} | "
+            f"{_fmt_pct_ci(bucket['abbreviations_f1'])} | "
+            f"{_fmt_pct_ci(bucket['diplomatic_marks_f1'])} | "
+            f"{_fmt_opt_float(lay['line_f1_iou05'], '', 1.0)} | "
+            f"{_fmt_opt_float(lay['reading_order_kendall_tau'], '', 1.0)} | "
+            f"{_fmt_opt_float(lay['region_type_macro_f1'], '', 1.0)} | "
+            f"{_fmt_opt_float(tim['mean_seconds_per_page'], 's', 1.0)} |"
+        )
+
+    for trad, bucket in report["by_tradition_clean"].items():
+        lines.append(_row(trad, bucket))
+    lines.append(_row("**OVERALL (clean)**", report["overall_clean"]))
+
+    if report["excluded_folios"]:
+        lines.append("")
+        lines.append("## Excluded Folios (Anti-Contamination Guard)")
+        for ex in report["excluded_folios"]:
+            lines.append(
+                f"- `{ex['folio_id']}` ({ex['manuscript_id']}): "
+                f"`{ex['contamination']['status']}` — {ex['contamination']['reason']}"
+            )
+    lines.append("")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# 10. Built-in Reproducibility Smoke Matrix
+# ---------------------------------------------------------------------------
+
+def run_smoke_matrix(
+    manifest: Dict[str, Any],
+    provenance: Dict[str, Any],
+    *,
+    seed: int = 42,
+    n_resamples: int = 400,
+) -> Dict[str, Any]:
+    """
+    Run a deterministic synthetic end-to-end verification covering all 4 traditions,
+    3 diplomatic channels, character verification states, layout metrics, residual
+    audit, `seen`/`potential_overlap` exclusion, and 2-run byte-identical check.
+    NOTE: Explicitly labeled SYNTHETIC — never reported as real HTR accuracy.
+    """
+    synth_predictions = {
+        "dialect": "canonical",
+        "pages": [
+            {
+                "folio_id": "bsb-cod-hebr-2-98r",
+                "seconds_per_page": 12.4,
+                "review_minutes": 4.2,
+                "gt_line_geoms": [[10, 10, 400, 40], [10, 50, 400, 80], [10, 90, 400, 120]],
+                "pred_line_geoms": [[12, 11, 398, 41], [11, 51, 399, 81], [10, 92, 398, 122]],
+                "gt_region_types": ["Main", "Main", "MasoraMagna"],
+                "pred_region_types": ["Main", "Main", "MasoraMagna"],
+                "lines": [
+                    {"gt_text": "בראשית ברא אלהים את השמים", "text": "בראשית ברא אלהים את השמים"},
+                    {"gt_text": "ואת הארץ והארץ היתה תהו", "text": "ואת הארץ והארץ היתה בהו", "flagged_indices": [20]},
+                    {"gt_text": "ורוח אלהים מרחפת על פני המים", "text": "ורוח אלהים מרחפת על פני המים"},
+                ],
+                "residual_audit_lines": [
+                    {"approved_text": "בראשית ברא אלהים את השמים", "audit_gt_text": "בראשית ברא אלהים את השמים"},
+                ],
+            },
+            {
+                "folio_id": "bl-add-15250-198r",
+                "seconds_per_page": 14.8,
+                "review_minutes": 5.5,
+                "gt_line_geoms": [[20, 20, 420, 55], [20, 65, 420, 100]],
+                "pred_line_geoms": [[21, 21, 419, 54], [20, 66, 418, 99]],
+                "gt_region_types": ["Main", "Main"],
+                "pred_region_types": ["Main", "Main"],
+                "lines": [
+                    {"gt_text": "ויאמר ה׳ אל משה <לאמר> ~", "text": "ויאמר ה׳ אל משה <לאמר> ~"},
+                    {"gt_text": "דבר אל בני ישר׳ {ואמרת} אלהם", "text": "דבר אל בני ישר׳ {ואמרת} אלהם"},
+                ],
+            },
+            {
+                "folio_id": "bsb-cod-hebr-342-50v",
+                "seconds_per_page": 9.6,
+                "review_minutes": 6.1,
+                "gt_line_geoms": [[15, 15, 350, 45], [15, 55, 350, 85]],
+                "pred_line_geoms": [[15, 16, 349, 44], [16, 56, 348, 86]],
+                "gt_region_types": ["Main", "Margin"],
+                "pred_region_types": ["Main", "Margin"],
+                "lines": [
+                    {"gt_text": "אמ׳ רש״י ז״ל על הפסוק [...]", "text": "אמ׳ רש״י ז״ל על הפסוק [...]"},
+                    {"gt_text": "ופירש הטעם כדאיתא בגמ׳", "text": "ופירש הטעם כדאיחא בגמ׳", "flagged_indices": [15]},
+                ],
+            },
+            {
+                "folio_id": "vat-ebr-30-50v",
+                "seconds_per_page": 11.2,
+                "review_minutes": 3.8,
+                "gt_line_geoms": [[10, 10, 380, 42], [10, 52, 380, 84]],
+                "pred_line_geoms": [[11, 11, 379, 41], [10, 53, 378, 83]],
+                "gt_region_types": ["Main", "Main"],
+                "pred_region_types": ["Main", "Main"],
+                "lines": [
+                    {"gt_text": "אמ׳ ר׳ הושעיא אמן פדגוג", "text": "אמ׳ ר׳ הושעיא אמן פדגוג"},
+                    {"gt_text": "אמן מכוסה אמן מוצנע", "text": "אמן מכוסה אמן מוצנע"},
+                ],
+            },
+            # Intentionally contaminated BiblIA folio to prove automatic exclusion!
+            {
+                "folio_id": "vat-ebr-31-synthetic-leak-test",
+                "manuscript_id": "BAV_Vat.ebr.31",
+                "shelfmark": "Vat.ebr.31 f. 10r",
+                "collection": "BAV Vatican",
+                "tradition": "italian",
+                "lines": [
+                    {"gt_text": "טקסט מזוהם לבדיקת סינון", "text": "שגיאה מוחלטת"},
+                ],
+            },
+        ],
+    }
+
+    run1 = evaluate_predictions(
+        manifest, synth_predictions, provenance, "BiblIA_01", seed=seed, n_resamples=n_resamples
+    )
+    run2 = evaluate_predictions(
+        manifest, synth_predictions, provenance, "BiblIA_01", seed=seed, n_resamples=n_resamples
+    )
+    json1 = json.dumps(run1, ensure_ascii=False, sort_keys=True, indent=2)
+    json2 = json.dumps(run2, ensure_ascii=False, sort_keys=True, indent=2)
+    md1 = render_markdown_report(run1)
+    md2 = render_markdown_report(run2)
+
+    return {
+        "synthetic_fixture": True,
+        "byte_identical_json": (json1 == json2),
+        "byte_identical_markdown": (md1 == md2),
+        "sha256_json": hashlib.sha256(json1.encode("utf-8")).hexdigest(),
+        "sha256_md": hashlib.sha256(md1.encode("utf-8")).hexdigest(),
+        "report": run1,
+        "markdown": md1,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 11. CLI Entry Point
+# ---------------------------------------------------------------------------
+
+def _default_ref_path(name: str) -> Path:
+    return Path(__file__).resolve().parent.parent / "references" / name
+
+
+def _load_json(path: Path) -> Dict[str, Any]:
+    with path.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _dump_deterministic_json(obj: Any) -> str:
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="evaluate_pipeline.py",
+        description="v5.1 Diplomatic Transcription & Layout Evaluation Pipeline",
+    )
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    # 1) validate-manifest
+    p_val = sub.add_parser("validate-manifest", help="Audit manifest splits, contamination, and line budgets")
+    p_val.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_val.add_argument("--provenance", type=Path, default=_default_ref_path("model_provenance.json"))
+    p_val.add_argument("--out-json", type=Path, default=None)
+
+    # 2) check-contamination
+    p_con = sub.add_parser("check-contamination", help="Print (folio, model) contamination matrix")
+    p_con.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_con.add_argument("--provenance", type=Path, default=_default_ref_path("model_provenance.json"))
+    p_con.add_argument("--models", nargs="*", default=None)
+    p_con.add_argument("--out-json", type=Path, default=None)
+
+    # 3) evaluate
+    p_ev = sub.add_parser("evaluate", help="Evaluate model predictions with 95%% bootstrap CIs")
+    p_ev.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_ev.add_argument("--provenance", type=Path, default=_default_ref_path("model_provenance.json"))
+    p_ev.add_argument("--predictions", type=Path, required=True)
+    p_ev.add_argument("--model", required=True)
+    p_ev.add_argument("--seed", type=int, default=42)
+    p_ev.add_argument("--bootstrap", type=int, default=1000)
+    p_ev.add_argument("--out-json", type=Path, default=None)
+    p_ev.add_argument("--out-md", type=Path, default=None)
+
+    # 4) audit-sample
+    p_aud = sub.add_parser("audit-sample", help="Draw deterministic 10%% sample of approved lines for residual audit")
+    p_aud.add_argument("--approved", type=Path, required=True)
+    p_aud.add_argument("--rate", type=float, default=0.10)
+    p_aud.add_argument("--seed", type=int, default=42)
+    p_aud.add_argument("--out", type=Path, default=None)
+
+    # 5) build-review-pack
+    p_rev = sub.add_parser("build-review-pack", help="Generate blinded disagreement + 10%% full-line audit pack")
+    p_rev.add_argument("--candidates", type=Path, required=True)
+    p_rev.add_argument("--audit-rate", type=float, default=0.10)
+    p_rev.add_argument("--seed", type=int, default=42)
+    p_rev.add_argument("--out-pack", type=Path, required=True)
+    p_rev.add_argument("--out-key", type=Path, default=None)
+
+    # 6) smoke-matrix
+    p_sm = sub.add_parser("smoke-matrix", help="Verify deterministic 2-run reproducibility on synthetic fixture")
+    p_sm.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_sm.add_argument("--provenance", type=Path, default=_default_ref_path("model_provenance.json"))
+    p_sm.add_argument("--seed", type=int, default=42)
+    p_sm.add_argument("--bootstrap", type=int, default=400)
+
+    args = parser.parse_args(argv)
+
+    if args.cmd == "validate-manifest":
+        manifest = _load_json(args.manifest)
+        prov = _load_json(args.provenance)
+        res = validate_manifest(manifest, prov, references_dir=args.manifest.parent)
+        payload = _dump_deterministic_json(res)
+        if args.out_json:
+            args.out_json.write_text(payload, encoding="utf-8")
+        else:
+            sys.stdout.write(payload)
+        return 0 if res["valid"] else 1
+
+    if args.cmd == "check-contamination":
+        manifest = _load_json(args.manifest)
+        prov = _load_json(args.provenance)
+        res = build_contamination_matrix(manifest, prov, model_ids=args.models)
+        payload = _dump_deterministic_json(res)
+        if args.out_json:
+            args.out_json.write_text(payload, encoding="utf-8")
+        else:
+            sys.stdout.write(payload)
+        return 0
+
+    if args.cmd == "evaluate":
+        manifest = _load_json(args.manifest)
+        prov = _load_json(args.provenance)
+        preds = _load_json(args.predictions)
+        rep = evaluate_predictions(
+            manifest, preds, prov, args.model, seed=args.seed, n_resamples=args.bootstrap
+        )
+        json_text = _dump_deterministic_json(rep)
+        md_text = render_markdown_report(rep)
+        if args.out_json:
+            args.out_json.write_text(json_text, encoding="utf-8")
+        if args.out_md:
+            args.out_md.write_text(md_text, encoding="utf-8")
+        if not args.out_json and not args.out_md:
+            sys.stdout.write(md_text)
+        return 0
+
+    if args.cmd == "audit-sample":
+        data = _load_json(args.approved)
+        lines = data.get("lines", data) if isinstance(data, dict) else data
+        sampled = sample_residual_audit(lines, rate=args.rate, seed=args.seed)
+        payload = _dump_deterministic_json({
+            "schema_version": SCHEMA_VERSION,
+            "rate": args.rate,
+            "seed": args.seed,
+            "total_approved": len(lines),
+            "sampled_count": len(sampled),
+            "lines": sampled,
+        })
+        if args.out:
+            args.out.write_text(payload, encoding="utf-8")
+        else:
+            sys.stdout.write(payload)
+        return 0
+
+    if args.cmd == "build-review-pack":
+        data = _load_json(args.candidates)
+        lines = data.get("lines", data) if isinstance(data, dict) else data
+        pack, key = build_blind_review_pack(lines, audit_rate=args.audit_rate, seed=args.seed)
+        args.out_pack.write_text(_dump_deterministic_json(pack), encoding="utf-8")
+        if args.out_key:
+            args.out_key.write_text(_dump_deterministic_json(key), encoding="utf-8")
+        return 0
+
+    if args.cmd == "smoke-matrix":
+        manifest = _load_json(args.manifest)
+        prov = _load_json(args.provenance)
+        res = run_smoke_matrix(manifest, prov, seed=args.seed, n_resamples=args.bootstrap)
+        sys.stdout.write(res["markdown"] + "\n")
+        sys.stdout.write(
+            f"Reproducibility check: byte_identical_json={res['byte_identical_json']} "
+            f"byte_identical_markdown={res['byte_identical_markdown']} "
+            f"sha256_json={res['sha256_json'][:16]}\n"
+        )
+        return 0 if (res["byte_identical_json"] and res["byte_identical_markdown"]) else 1
+
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

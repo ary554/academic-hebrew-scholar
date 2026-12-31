@@ -1,0 +1,265 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15423-23r",
+  "manuscript_id": "BL_Add_MS_15423",
+  "folio": "23r",
+  "tradition": "italian",
+  "script_style": "italian_semi_cursive",
+  "passage": "Genesis 34:20-35:9",
+  "columns": 1,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0050.jpg",
+  "source_master_sha256": "06712ef36241810fc4d2cb2512eb03a1d64c4346f00c1bcb71f413280d6d65f2",
+  "image_dimensions": [
+    4736,
+    6911
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 27,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "אל שער עירם וידברו אל אנשי עירם לאמר האנשים האלה שלמים",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "הם אתנו וישבו בארץ ויסחרו אתה והארץ הנה רחבת ידים לפניהם",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "את בנתם נקח לנו לנשים ואת בנתינו נתן להם אך בזאת יאתו לנו",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "האנשים לשבת אתנו להיות לעם אחד בהמול לנו כל זכר כאשר הם",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "נמלים מקנהם וקנינם וכל בהמתם הלוא לנו הם אך נאותה להם",
+      "letters_len": 53,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "וישבו אתנו וישמעו אל חמור ואל שכם בנו כל יצאי שער עירו",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "וימלו כל זכר כל יצאי שער עירו ויהי ביום השלישי בהיותם כאבים",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "ויקחו שני בני יעקב שמעון ולוי אחי דינה איש חרבו ויבאו על העיר",
+      "letters_len": 61,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "את דינה מבית שכם ויצאו בני יעקב באו על החללים ויבזו העיר",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "אשר טמאו אחותם את צאנם ואת בקרם ואת חמריהם ואת אשר",
+      "letters_len": 50,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "בעיר ואת אשר בשדה לקחו ואת כל חילם ואת כל טפם ואת נשיהם",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "שבו ויבזו ואת כל אשר בבית ויאמר יעקב אל שמעון ואל לוי עכרתם",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "אתי להבאישני בישב הארץ בכנעני ובפרזי ואני מתי מספר ונאספו",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "עלי והכוני ונשמדתי אני וביתי ויאמרו הכזונה יעשה את אחותנו",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "ויאמר אלהים אל יעקב קום עלה בית",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "אחיך ויאמר יעקב אל ביתו ואל כל אשר עמו הסרו את אלהי הנכר",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "אשר בתככם והטהרו והחליפו שמלתיכם ונקומה ונעלה בית אל",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "ואעשה שם מזבח לאל הענה אתי ביום צרתי ויהי עמדי בדרך אשר",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "הלכתי ויתנו אל יעקב את כל אלהי הנכר אשר בידם ואת הנזמים",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "אשר באזניהם ויטמן אתם יעקב תחת האלה אשר עם שכם ויסעו",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "ויהי חתת אלהים על הערים אשר סביבתיהם ולא רדפו אחרי בני יעקב",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "ויבא יעקב לוזה אשר בארץ כנען הוא בית אל הוא וכל העם אשר עמו",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "ויבן שם מזבח ויקרא למקום אל בית אל כי שם נגלו אליו האלהים בברחו",
+      "letters_len": 63,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "מפני אחיו ותמת דברה מינקת רבקה ותקבר מתחת לבית אל תחת",
+      "letters_len": 53,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "האלון ויקרא שמו אלון בכות וירא אלהים אל",
+      "letters_len": 39,
+      "diplomatic_marks": []
+    }
+  ]
+}

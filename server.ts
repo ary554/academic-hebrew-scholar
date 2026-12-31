@@ -23,10 +23,16 @@ interface EnhancedStripCacheEntry {
 const ENHANCE_STRIP_CACHE = new Map<string, EnhancedStripCacheEntry>();
 const MAX_STRIP_CACHE_ENTRIES = 16;
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-});
+let _aiClient: GoogleGenAI | null = null;
+function getAiClient(): GoogleGenAI {
+  if (!_aiClient) {
+    _aiClient = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+  }
+  return _aiClient;
+}
 
 const TRADITION_GUIDE_MAP: Record<string, string> = {
   ashkenazi: 'scripts/ashkenazi.md',
@@ -194,6 +200,34 @@ const V33_FILE_CATALOG = [
     summary: 'גרסת PowerShell מתוקנת לעותקים חדשים (origin/sefer-issur-ve-heter) עם חסימת PDF והתרעת נתיבים קשיחים',
     baseBranchStatus: 'תוקן ב-v3.4–v3.6',
   },
+  {
+    relPath: '.agents/skills/manuscripts-genizah/scripts/selective_adjudicate.py',
+    title: 'selective_adjudicate.py (v5.1 — שלב ג׳)',
+    category: 'קונצנזוס א-סימטרי ונתב הסלמה',
+    summary: 'קונצנזוס Top-2 + זקיף BiblIA_01 לדגלול בלבד, שומרי זוגות בלבול ומילים מחוברות, וגלאי היסט תחום ברמת העמוד',
+    baseBranchStatus: 'חדש ב-v5.1',
+  },
+  {
+    relPath: '.agents/skills/manuscripts-genizah/scripts/vision_adjudicate.py',
+    title: 'vision_adjudicate.py (v5.1 — שלב ד׳)',
+    category: 'הכרעת Vision סלקטיבית ו-ketos',
+    summary: 'הכרעת Gemini Vision ממוקדת על רצועות מוסלמות עם מגן היסט/עריכה חדשה תלוי-דרגת-מודל וייצוא מניפסט ketos',
+    baseBranchStatus: 'חדש ב-v5.1',
+  },
+  {
+    relPath: '.agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py',
+    title: 'ashkenazi_pipeline.py (v5.1 — 4 שכבות אשכנז)',
+    category: 'שחזור שורות, עוגן סופר ו-ketos אשכנזי',
+    summary: '4 שכבות תיקון לכתב אשכנזי רהוט-למחצה: נירמול RTL + חילוץ פערים מוכחי-דיו, עוגן סופר חזותי אוטומטי, בניית מאגר ketos (Kraken 7.3) ורישום מודל בסיס',
+    baseBranchStatus: 'חדש ב-v5.1',
+  },
+  {
+    relPath: '.agents/skills/manuscripts-genizah/references/ashkenazi_semicursive_training_plan.json',
+    title: 'ashkenazi_semicursive_training_plan.json (v5.1)',
+    category: 'תוכנית אימון מודל בסיס אשכנזי',
+    summary: 'תוכנית שכבה 4 לאימון Ashkenazi_SemiCursive_v51.mlmodel עם חומת הפרדה מוחלטת מול 18 דפי clean_holdout',
+    baseBranchStatus: 'חדש ב-v5.1',
+  },
 ];
 
 const V33_BINARY_ASSETS = [
@@ -331,25 +365,52 @@ async function createServer() {
       '.agents/skills/manuscripts-genizah/scripts/disambiguate_word.py',
       '.agents/skills/manuscripts-genizah/scripts/collate_witnesses.py',
       '.agents/skills/manuscripts-genizah/scripts/expand_abbreviations.py',
+      '.agents/skills/manuscripts-genizah/scripts/evaluate_pipeline.py',
+      '.agents/skills/manuscripts-genizah/scripts/selective_adjudicate.py',
+      '.agents/skills/manuscripts-genizah/scripts/vision_adjudicate.py',
+      '.agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py',
       'tests/test_manuscripts_v3_3.py',
+      'tests/test_eval_v5_stage1.py',
+      'tests/test_eval_v5_stage2.py',
+      'tests/test_eval_v5_stage3.py',
+      'tests/test_eval_v5_stage4.py',
+      'tests/test_eval_v5_ashkenazi.py',
     ];
 
-    await runStep('בדיקת תחביר Python (py_compile)', 'python3', ['-m', 'py_compile', ...pyFiles]);
+    await runStep('בדיקת תחביר Python v5.1 (py_compile)', 'python3', ['-m', 'py_compile', ...pyFiles]);
     await runStep('בדיקת תחביר Shell (merge + setup_htr + setup_imaging)', 'bash', [
       '-n',
       'scripts/merge_skills_to_main.sh',
       '.agents/skills/manuscripts-genizah/scripts/setup_htr_linux.sh',
       '.agents/skills/manuscripts-genizah/scripts/setup_imaging_linux.sh',
     ]);
-    await runStep('ניתוב אוטומטי לערבית-יהודית/קראי (run_htr.py route-model)', 'python3', [
+    await runStep('אימות מניפסט הערכה v5.1 ואפס זיהום (validate-manifest)', 'python3', [
+      '.agents/skills/manuscripts-genizah/scripts/evaluate_pipeline.py',
+      'validate-manifest',
+      '--manifest',
+      '.agents/skills/manuscripts-genizah/references/clean_eval_manifest.json',
+      '--provenance',
+      '.agents/skills/manuscripts-genizah/references/model_provenance.json',
+    ]);
+    await runStep('ניתוב אוטומטי v5.1 אשכנזי רהוט-למחצה (run_htr.py route-model)', 'python3', [
       '.agents/skills/manuscripts-genizah/scripts/run_htr.py',
       'route-model',
       '--tradition',
-      'oriental-karaite',
+      'ashkenazi-cursive',
       '--language',
-      'judeo-arabic',
+      'hebrew',
     ]);
-    await runStep('מערך 17 בדיקות יחידה ורגרסיה v3.6 (unittest)', 'python3', [
+    await runStep('מערך 46 בדיקות v5.1 (שלבים א׳–ד׳ + 4 שכבות אשכנז)', 'python3', [
+      '-m',
+      'unittest',
+      'discover',
+      '-s',
+      'tests',
+      '-p',
+      'test_eval_v5_*.py',
+      '-v',
+    ]);
+    await runStep('מערך 57 בדיקות יחידה ורגרסיה v3.6–v4.x (unittest)', 'python3', [
       '-m',
       'unittest',
       'discover',
@@ -448,6 +509,86 @@ async function createServer() {
     } finally {
       await fs.rm(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  // 3b-v5. Stage 3/4 v5.1 Asymmetric Consensus & Selective Vision Escalation Planner
+  app.post('/api/v5/selective-adjudicate', async (req, res) => {
+    const { primaryHtr, secondaryHtr, sentinelHtr, tradition, profile } = req.body ?? {};
+    if (typeof primaryHtr !== 'string' || !primaryHtr.trim() || typeof secondaryHtr !== 'string' || !secondaryHtr.trim()) {
+      res.status(400).json({ error: 'יש להזין פלטי HTR JSON עבור המנוע הראשי והמנוע המשני.' });
+      return;
+    }
+    if (
+      primaryHtr.length > 250000 ||
+      secondaryHtr.length > 250000 ||
+      (typeof sentinelHtr === 'string' && sentinelHtr.length > 250000)
+    ) {
+      res.status(400).json({ error: 'הקלט חורג ממגבלת הגודל המותרת.' });
+      return;
+    }
+    const allowedProfiles = new Set([
+      'stage2_top2_baseline',
+      'stage3_balanced',
+      'stage3_high_recall',
+      'stage3_zero_hallucination',
+    ]);
+    const safeProfile = typeof profile === 'string' && allowedProfiles.has(profile) ? profile : 'stage3_high_recall';
+    const safeTrad =
+      typeof tradition === 'string' && /^[a-z0-9_-]{1,40}$/i.test(tradition.trim())
+        ? tradition.trim().toLowerCase()
+        : '';
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ahs-v51-sel-'));
+    try {
+      const p1 = path.join(tmpDir, 'primary.json');
+      const p2 = path.join(tmpDir, 'secondary.json');
+      const outPath = path.join(tmpDir, 'plan.json');
+      await fs.writeFile(p1, primaryHtr.trim(), 'utf-8');
+      await fs.writeFile(p2, secondaryHtr.trim(), 'utf-8');
+      const pyArgs = ['select-targets', '--primary', p1, '--secondary', p2, '--profile', safeProfile, '--out', outPath];
+      if (typeof sentinelHtr === 'string' && sentinelHtr.trim()) {
+        const p3 = path.join(tmpDir, 'sentinel.json');
+        await fs.writeFile(p3, sentinelHtr.trim(), 'utf-8');
+        pyArgs.push('--sentinel', p3);
+      }
+      if (safeTrad) pyArgs.push('--tradition', safeTrad);
+      await runPython(path.join(SCRIPTS_DIR, 'selective_adjudicate.py'), pyArgs, 20000);
+      const rawPlan = await fs.readFile(outPath, 'utf-8');
+      res.json(JSON.parse(rawPlan));
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'שגיאה בהרצת selective_adjudicate.py' });
+    } finally {
+      await fs.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  // 3b-v5b. Read-only empirical v5.1 benchmark summaries (Stages 2, 3, and 4)
+  app.get('/api/v5/benchmarks', async (_req, res) => {
+    const out: Record<string, unknown> = {};
+    for (const stage of ['stage2', 'stage3', 'stage4']) {
+      try {
+        const full = path.resolve(REFS_DIR, `${stage}_results.json`);
+        if (!full.startsWith(REFS_DIR + path.sep)) continue;
+        const parsed = JSON.parse(await fs.readFile(full, 'utf-8'));
+        out[stage] = {
+          schema_version: parsed.schema_version,
+          clean_folios: parsed.clean_folios,
+          total_verified_gt_lines: parsed.total_verified_gt_lines,
+          progression: parsed.progression ?? null,
+          overall_clean: parsed.report?.overall_clean ?? null,
+        };
+      } catch {
+        out[stage] = null;
+      }
+    }
+    try {
+      const ashkPath = path.resolve(REFS_DIR, 'ashkenazi_semicursive_training_plan.json');
+      if (ashkPath.startsWith(REFS_DIR + path.sep)) {
+        out.ashkenazi_training_plan = JSON.parse(await fs.readFile(ashkPath, 'utf-8'));
+      }
+    } catch {
+      out.ashkenazi_training_plan = null;
+    }
+    res.json(out);
   });
 
   // 3c. Live runner for REAL edition_witness.py (Arabic->Judeo-Arabic transliteration & witness alignment)
@@ -721,6 +862,7 @@ async function createServer() {
       res.status(500).json({ error: 'מפתח GEMINI_API_KEY אינו מוגדר בסביבת השרת (Settings > Secrets).' });
       return;
     }
+    const ai = getAiClient();
     const safeMime =
       mimeType === 'image/png' || mimeType === 'image/webp' || mimeType === 'image/jpeg'
         ? mimeType
@@ -808,10 +950,18 @@ async function createServer() {
         }
       }
 
+      const isAshkenaziHint =
+        typeof traditionHint === 'string' &&
+        /ashkenaz|rashi|mashait|אשכנז|רש"י|משקט/i.test(traditionHint);
+      const ashkenaziGuard = isAshkenaziHint
+        ? 'שומר כתב אשכנזי (מרובע ורהוט-למחצה): שים לב במיוחד שלא לפצל א׳ רהוטה לשתי אותיות (וי/יו) ולא לקרוא א׳ בתור ו׳; הבחן בקפידה בין מ׳ ל-א׳/ו׳, בין צ׳ ל-ע׳, בין ד׳ ל-ר׳, בין ב׳ ל-כ׳, ושים לב ל-י׳ דקה ולרווחים בין מילים בעמודות צפופות.'
+        : '';
+
       const fullPagePrompt = [
-        'אתה פלאוגרף מומחה בכתבי יד עבריים וערבית-יהודית (במתודולוגיית academic-hebrew-scholar v4.1 המאוחדת).',
+        'אתה פלאוגרף מומחה בכתבי יד עבריים וערבית-יהודית (במתודולוגיית academic-hebrew-scholar v5.1 המאוחדת).',
         'נתח את התמונה בקפדנות מחקרית: לעולם אל תשלים מילים מטושטשות מהזיכרון — סמן כל מילה לא ודאית ב-[?] ולקונה ב-[...].',
-        'אם זוהה כתב מזרחי/קראי/תימני או שפה ערבית-יהודית, המלץ על מודל HTR בשם geniza (MiDRASH_Gen_01) ועל סגמנטציית sofer-mahir.',
+        'ב-v5.1 מודל HTR הראשי המומלץ לכל המסורות הוא geniza (MiDRASH_Gen_01) על סגמנטציית biblia-main (או sofer-mahir בצורת הדף עם גלוסות שוליים), ובכתב אשכנזי רהוט-למחצה יש להפעיל את 4 שכבות ashkenazi_pipeline.py.',
+        ashkenaziGuard,
         traditionHint ? `רמז מסורת מהחוקר: ${String(traditionHint).slice(0, 60)}` : '',
         'הפק JSON מדויק הכולל:',
         '1. זיהוי מסורת כתב, משלב, טווח מאות משוער, רמת ביטחון ומאפייני אותיות מבחן (א, ל, ש, ם).',
@@ -1168,15 +1318,33 @@ async function createServer() {
     }
   });
 
-  // Mount Vite in dev or serve static dist/ in production
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true, version: '5.1' });
+  });
+
+  // Mount Vite in dev (bind port immediately while Vite warms up so startup probes never time out)
   const isProd = process.env.NODE_ENV === 'production';
+  let viteServer: { close: () => Promise<void> } | null = null;
   if (!isProd) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
+    const hmrDisabled = process.env.DISABLE_HMR === 'true';
+    const viteReady = import('vite').then(({ createServer: createViteServer }) =>
+      createViteServer({
+        server: {
+          middlewareMode: true,
+          hmr: !hmrDisabled,
+          watch: hmrDisabled ? null : undefined,
+        },
+        appType: 'spa',
+      }).then((vite) => {
+        viteServer = vite;
+        return vite;
+      })
+    );
+    app.use((req, res, next) => {
+      viteReady
+        .then((vite) => vite.middlewares(req, res, next))
+        .catch(next);
     });
-    app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
@@ -1185,10 +1353,33 @@ async function createServer() {
     });
   }
 
-  const port = Number(process.env.PORT || 3000);
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`Academic Hebrew Scholar v3.5 Studio listening on http://0.0.0.0:${port}`);
+  const portArgIdx = process.argv.indexOf('--port');
+  const cliPort = portArgIdx >= 0 ? Number(process.argv[portArgIdx + 1]) : NaN;
+  const port =
+    Number.isFinite(cliPort) && cliPort > 0
+      ? cliPort
+      : isProd
+        ? Number(process.env.PORT || 3000)
+        : 3000;
+
+  const server = app.listen(port, '0.0.0.0', () => {
+    console.log(`Academic Hebrew Scholar v5.1 Studio listening on http://0.0.0.0:${port}`);
   });
+
+  const shutdown = () => {
+    const forceTimer = setTimeout(() => process.exit(0), 1500);
+    forceTimer.unref();
+    server.close(() => {
+      if (viteServer) {
+        void viteServer.close().finally(() => process.exit(0));
+      } else {
+        process.exit(0);
+      }
+    });
+    server.closeAllConnections?.();
+  };
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
 }
 
 createServer().catch((err) => {

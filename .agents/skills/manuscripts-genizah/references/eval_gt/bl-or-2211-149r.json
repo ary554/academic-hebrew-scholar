@@ -1,0 +1,454 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-or-2211-149r",
+  "manuscript_id": "BL_Or_2211",
+  "folio": "149r",
+  "tradition": "oriental_genizah_yemenite",
+  "script_style": "yemenite_square",
+  "passage": "Ezekiel 44:11-44:18 with Targum Jonathan",
+  "columns": 2,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/or_2211/data/master/13043_0302.jpg",
+  "source_master_sha256": "eca36e2f87418f08ae2f0a709d0c954e1c50356434011a8f20221a3e3b7d738c",
+  "image_dimensions": [
+    4752,
+    6912
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 48,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "ביתא ומשמשין ית ביתא אנון יכסון",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "ית עלתא וית נכסת קודשיא דלעמא",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "ואנון יקומון קדמיהון לשמשותהון",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "יען אשר ישרתו אותם לפני גלוליהם",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "והיו לבית ישראל למכשול עון על",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "כן נשאתי ידי עליהם נאם אדני יהוה",
+      "letters_len": 32,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "ונשאו עונם חלף דהוו משמשין יתהון",
+      "letters_len": 32,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "קדם טעותהון והוו לבית ישראל",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "לתקלת חובין על כן קיימית במימרי",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "עליהון אמר יי אלהים ויקבלון חוביהון",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "ולא יגשו אלי לכהן לי ולגשת על",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "כל קדשי אל קדשי הקדשים ונשאו",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "כלמתם ותועבותם אשר עשו ולא",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "יתקרבון לפלחני לשמשא קדמי",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "ולמקרב על כל קודשי לקודשי",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "קודשיא ויקבלון אתכנעותהון",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "ותועיבתהון דעבדו ונתתי אותם",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "שמרי משמרת הבית לכל עבדתו",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "ולכל אשר יעשה בו ומניתי יתהון",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "נטרי מטרת ביתא לכל פולחניה",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "ולכל דיתעביד ביה",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "והכהנים הלוים בני צדוק אשר",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "שמרו את משמרת מקדשי בתעות",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "בני ישראל מעלי המה יקרבו אלי",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 2,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "לשרתני ועמדו לפני להקריב לי",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 2,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "חלב ודם נאם אדני יהוה וכהניא ליואי",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 2,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "בני צדוק דנטרו ית מטרת מקדשי",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 28,
+      "column": 2,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "במטעי בני ישראל מבתר פולחני",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 29,
+      "column": 2,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "אנון יתקרבון לפלחני לשמשא",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 30,
+      "column": 2,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "קדמי וישמשון על מדבחי לקרבא",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "קדמי תרב ודם נכסת קודשין אמר",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "יי אלהים המה יבאו אל מקדשי והמה",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "יקרבו אל שלחני לשרתני ושמרו את",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "משמרתי אנון ייעלון למקדשי",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "ואינון יתקרבון לפתור לחים אפיא",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "לשמשא קדמי ויטרון ית מטרת",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "מימרי והיה בבואם אל שערי החצר",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "הפנימית בגדי פשתים ילבשו ולא",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "יעלה עליהם צמר בשרתם בשערי",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "החצר הפנימית וביתה ויהי במיעלהון",
+      "letters_len": 32,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "לתרעי דרתא גויתא לבושי בוצא",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "ילבשון ולא תהי עליהון כסות עמר",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 43,
+      "column": 2,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "בשמשותהון בתרעי דרתא גויתא",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 44,
+      "column": 2,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "ולגיו פארי פשתים יהיו על ראשם",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 45,
+      "column": 2,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "ומכנסי פשתים יהיו על מתניהם",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 46,
+      "column": 2,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "לא יחגרו ביזע קובעין דבוץ יהון",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 47,
+      "column": 2,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "על רישיהון ומכנסין דבוץ יהון על",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 48,
+      "column": 2,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "חרציהון ולא ייסרון על חרציהון",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    }
+  ]
+}

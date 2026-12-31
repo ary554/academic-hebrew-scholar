@@ -1,0 +1,148 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-26938-15r",
+  "manuscript_id": "BL_Add_MS_26938",
+  "folio": "15r",
+  "tradition": "italian",
+  "script_style": "italian_square",
+  "passage": "Genesis 9:2-9:11",
+  "columns": 1,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+  "source_master_sha256": "738feea1b2b2affe944f75481f7a9831f605c64aba7373d783e4ab90782c0f9b",
+  "image_dimensions": [
+    4313,
+    6702
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 14,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "תרמש האדמה ובכל דגי הים בידכם נתנו כל",
+      "letters_len": 37,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "עשב נתתי לכם את כל אך בשר בנפשו דמו",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "לא תאכלו ואך את דמכם לנפשתיכם אדרש",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "מיד כל חיה אדרשנו ומיד האדם מיד איש",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "אחיו אדרש את נפש האדם שפך דם האדם",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "באדם דמו ישפך כי בצלם עשה את האדם",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "ואתם פרו ורבו שרצו בארץ ורבו בה ס",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "ויאמר אלהים אל נח ואל בניו אתו לאמר",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "ואני הנני מקים את בריתי אתכם ואת זרעכם",
+      "letters_len": 38,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "אחריכם ואת כל נפש החיה אשר אתכם",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "יצאי התבה לכל חית הארץ והקמתי את",
+      "letters_len": 32,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    }
+  ]
+}

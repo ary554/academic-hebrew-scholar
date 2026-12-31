@@ -1,0 +1,271 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15423-20r",
+  "manuscript_id": "BL_Add_MS_15423",
+  "folio": "20r",
+  "tradition": "italian",
+  "script_style": "italian_semi_cursive",
+  "passage": "Genesis 30:35-31:13",
+  "columns": 1,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+  "source_master_sha256": "1a871a5e447bd55ea21af0cef653e173b10366771b95a878e80d63a99513184c",
+  "image_dimensions": [
+    4736,
+    6911
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 27,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "לבן בו וכל חום בכשבים ויתן ביד בניו וישם דרך שלשת ימים בינו ובין",
+      "letters_len": 64,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "יעקב ויעקב רעה את צאן לבן הנותרת ויקח לו יעקב מקל לבנה לח",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "ולוז וערמון ויפצל בהן פצלות לבנות מחשף הלבן אשר על המקלות",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "ויצג את המקלות אשר פצל ברהטים בשקתות המים אשר תבאן",
+      "letters_len": 50,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "הצאן לשתות לנכח הצאן ויחמנה בבאן לשתות ויחמו הצאן אל",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "המקלות ותלדן הצאן עקדים נקדים וטלאים והכשבים הפריד יעקב",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "ויתן פני הצאן אל עקד וכל חום בצאן לבן וישת לו עדרים לבדו ולא",
+      "letters_len": 60,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "שתם על צאן לבן והיה בכל יחם הצאן המקשרות ושם יעקב את",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן",
+      "letters_len": 51,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש מאד",
+      "letters_len": 53,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "מאד ויהי לו צאן רבות ושפחות ועבדים וגמלים וחמרים וישמע את",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת ~",
+      "letters_len": 57,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד ~",
+      "letters_len": 55,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "ולמולדתך ואהיה עמך וישלח יעקב ויקרא לרחל וללאה השדה אל",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "צאנו ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "אביכן ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "אלהים להרע עמדי אם כה יאמר נקדים יהיה שכרך וילדו כל הצאן",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים ~",
+      "letters_len": 53,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני",
+      "letters_len": 60,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "ויאמר אלי מלאך האלהים בחלום יעקב ואמר הנני ויאמר שא נא עיניך",
+      "letters_len": 60,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "כל אשר לבן עשה לך אנכי האל בית אל אשר משחת שם מצבה",
+      "letters_len": 50,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "אשר נדרת לי שם נדר עתה קום צא מן הארץ הזאת ושוב אל ארץ",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    }
+  ]
+}

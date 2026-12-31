@@ -1,0 +1,543 @@
+{
+  "schema_version": "5.1",
+  "pipeline": "ashkenazi_4layer_v51",
+  "vision_model": "gemini-3.5-flash-lite",
+  "folios": [
+    {
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "vision_model": "gemini-3.5-flash-lite",
+      "rescued_lines_count": 0,
+      "missed_gt_lines_after_rescue": 0,
+      "anchor_lines_used": 6,
+      "ink_first_mode": false,
+      "batch_errors": 0,
+      "post_cer": 0.05836,
+      "post_burden": 0.08197,
+      "vision_seconds_per_page": 33.682
+    },
+    {
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "vision_model": "gemini-3.5-flash-lite",
+      "rescued_lines_count": 0,
+      "missed_gt_lines_after_rescue": 0,
+      "anchor_lines_used": 6,
+      "ink_first_mode": true,
+      "batch_errors": 0,
+      "post_cer": 0.19822,
+      "post_burden": 0.55048,
+      "vision_seconds_per_page": 54.909
+    }
+  ],
+  "report": {
+    "schema_version": "5.1",
+    "model_id": "ashkenazi_4layer_v51",
+    "dialect": "canonical",
+    "seed": 42,
+    "bootstrap_resamples": 1000,
+    "targets": {
+      "silent_error_rate_max": 0.003,
+      "flag_recall_min": 0.95,
+      "review_burden_max": 0.1,
+      "minutes_per_page_max": 10.0,
+      "residual_error_rate_max": 0.002
+    },
+    "clean_folios_included": 2,
+    "excluded_folios_count": 0,
+    "excluded_folios": [],
+    "overall_clean": {
+      "lines_evaluated": 216,
+      "silent_error_rate": {
+        "point": 0.04487917146144994,
+        "ci_low": 0.03490990990990991,
+        "ci_high": 0.057153965785381025,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "flag_recall": {
+        "point": 0.812199036918138,
+        "ci_low": 0.7715289982425307,
+        "ci_high": 0.853125,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "review_burden_pct": {
+        "point": 0.38149466192170817,
+        "ci_low": 0.32723004694835683,
+        "ci_high": 0.4348332944742364,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "mean_review_minutes_per_page": null,
+      "letters_cer": {
+        "point": 0.14766532353638304,
+        "ci_low": 0.13029712615684363,
+        "ci_high": 0.16521139705882354,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "letters_wer": {
+        "point": 0.38683602771362585,
+        "ci_low": 0.34486735870818913,
+        "ci_high": 0.42545871559633025,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "abbreviations_cer": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "abbreviations_f1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "diplomatic_marks_cer": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "diplomatic_marks_f1": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_items": 216,
+        "n_resamples": 1000
+      },
+      "residual_audit": null,
+      "layout": {
+        "pages_with_layout": 0,
+        "line_f1_iou05": null,
+        "line_precision_iou05": null,
+        "line_recall_iou05": null,
+        "reading_order_concordance": null,
+        "reading_order_kendall_tau": null,
+        "region_type_accuracy": null,
+        "region_type_macro_f1": null
+      },
+      "timing": {
+        "pages_timed": 2,
+        "mean_seconds_per_page": 96.7185,
+        "median_seconds_per_page": 96.7185,
+        "p95_seconds_per_page": 115.731
+      },
+      "gates": {
+        "silent_error_ok": false,
+        "flag_recall_ok": false,
+        "review_burden_ok": false,
+        "review_minutes_ok": null,
+        "residual_error_ok": null
+      }
+    },
+    "by_tradition_clean": {
+      "ashkenazi": {
+        "lines_evaluated": 216,
+        "silent_error_rate": {
+          "point": 0.04487917146144994,
+          "ci_low": 0.03489771359807461,
+          "ci_high": 0.05606758832565284,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "flag_recall": {
+          "point": 0.812199036918138,
+          "ci_low": 0.7700348432055749,
+          "ci_high": 0.8541666666666666,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "review_burden_pct": {
+          "point": 0.38149466192170817,
+          "ci_low": 0.3263285024154589,
+          "ci_high": 0.4343200740055504,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "mean_review_minutes_per_page": null,
+        "letters_cer": {
+          "point": 0.14766532353638304,
+          "ci_low": 0.12966928384487272,
+          "ci_high": 0.1670886075949367,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "letters_wer": {
+          "point": 0.38683602771362585,
+          "ci_low": 0.34844868735083534,
+          "ci_high": 0.4269535673839185,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "abbreviations_cer": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "abbreviations_f1": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "diplomatic_marks_cer": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "diplomatic_marks_f1": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 216,
+          "n_resamples": 1000
+        },
+        "residual_audit": null,
+        "layout": {
+          "pages_with_layout": 0,
+          "line_f1_iou05": null,
+          "line_precision_iou05": null,
+          "line_recall_iou05": null,
+          "reading_order_concordance": null,
+          "reading_order_kendall_tau": null,
+          "region_type_accuracy": null,
+          "region_type_macro_f1": null
+        },
+        "timing": {
+          "pages_timed": 2,
+          "mean_seconds_per_page": 96.7185,
+          "median_seconds_per_page": 96.7185,
+          "p95_seconds_per_page": 115.731
+        },
+        "gates": {
+          "silent_error_ok": false,
+          "flag_recall_ok": false,
+          "review_burden_ok": false,
+          "review_minutes_ok": null,
+          "residual_error_ok": null
+        }
+      },
+      "sephardi": {
+        "lines_evaluated": 0,
+        "silent_error_rate": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "flag_recall": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "review_burden_pct": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "mean_review_minutes_per_page": null,
+        "letters_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "letters_wer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "abbreviations_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "abbreviations_f1": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "diplomatic_marks_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "diplomatic_marks_f1": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "residual_audit": null,
+        "layout": {
+          "pages_with_layout": 0,
+          "line_f1_iou05": null,
+          "line_precision_iou05": null,
+          "line_recall_iou05": null,
+          "reading_order_concordance": null,
+          "reading_order_kendall_tau": null,
+          "region_type_accuracy": null,
+          "region_type_macro_f1": null
+        },
+        "timing": {
+          "pages_timed": 0,
+          "mean_seconds_per_page": null,
+          "median_seconds_per_page": null,
+          "p95_seconds_per_page": null
+        },
+        "gates": {
+          "silent_error_ok": null,
+          "flag_recall_ok": null,
+          "review_burden_ok": null,
+          "review_minutes_ok": null,
+          "residual_error_ok": null
+        }
+      },
+      "italian": {
+        "lines_evaluated": 0,
+        "silent_error_rate": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "flag_recall": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "review_burden_pct": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "mean_review_minutes_per_page": null,
+        "letters_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "letters_wer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "abbreviations_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "abbreviations_f1": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "diplomatic_marks_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "diplomatic_marks_f1": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "residual_audit": null,
+        "layout": {
+          "pages_with_layout": 0,
+          "line_f1_iou05": null,
+          "line_precision_iou05": null,
+          "line_recall_iou05": null,
+          "reading_order_concordance": null,
+          "reading_order_kendall_tau": null,
+          "region_type_accuracy": null,
+          "region_type_macro_f1": null
+        },
+        "timing": {
+          "pages_timed": 0,
+          "mean_seconds_per_page": null,
+          "median_seconds_per_page": null,
+          "p95_seconds_per_page": null
+        },
+        "gates": {
+          "silent_error_ok": null,
+          "flag_recall_ok": null,
+          "review_burden_ok": null,
+          "review_minutes_ok": null,
+          "residual_error_ok": null
+        }
+      },
+      "oriental_genizah_yemenite": {
+        "lines_evaluated": 0,
+        "silent_error_rate": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "flag_recall": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "review_burden_pct": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "mean_review_minutes_per_page": null,
+        "letters_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "letters_wer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "abbreviations_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "abbreviations_f1": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "diplomatic_marks_cer": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "diplomatic_marks_f1": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_items": 0,
+          "n_resamples": 0
+        },
+        "residual_audit": null,
+        "layout": {
+          "pages_with_layout": 0,
+          "line_f1_iou05": null,
+          "line_precision_iou05": null,
+          "line_recall_iou05": null,
+          "reading_order_concordance": null,
+          "reading_order_kendall_tau": null,
+          "region_type_accuracy": null,
+          "region_type_macro_f1": null
+        },
+        "timing": {
+          "pages_timed": 0,
+          "mean_seconds_per_page": null,
+          "median_seconds_per_page": null,
+          "p95_seconds_per_page": null
+        },
+        "gates": {
+          "silent_error_ok": null,
+          "flag_recall_ok": null,
+          "review_burden_ok": null,
+          "review_minutes_ok": null,
+          "residual_error_ok": null
+        }
+      }
+    },
+    "folios": [
+      {
+        "folio_id": "bsb-cod-hebr-2-98r",
+        "manuscript_id": "BSB_Cod.hebr.2",
+        "tradition": "ashkenazi",
+        "contamination": {
+          "status": "clean",
+          "seen": false,
+          "exclude_from_clean_avg": false,
+          "reason": "Verified absent from model training datasets and overlap collections"
+        },
+        "excluded_from_clean_avg": false,
+        "lines_scored": 90,
+        "unresolved_flags": 125,
+        "approved": false,
+        "seconds_per_page": 77.706,
+        "review_minutes": null,
+        "line_f1_iou05": null
+      },
+      {
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "manuscript_id": "BSB_Cod.hebr.5(1)",
+        "tradition": "ashkenazi",
+        "contamination": {
+          "status": "clean",
+          "seen": false,
+          "exclude_from_clean_avg": false,
+          "reason": "Verified absent from model training datasets and overlap collections"
+        },
+        "excluded_from_clean_avg": false,
+        "lines_scored": 126,
+        "unresolved_flags": 1483,
+        "approved": false,
+        "seconds_per_page": 115.731,
+        "review_minutes": null,
+        "line_f1_iou05": null
+      }
+    ]
+  }
+}

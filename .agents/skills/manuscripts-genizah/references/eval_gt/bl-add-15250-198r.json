@@ -1,0 +1,859 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15250-198r",
+  "manuscript_id": "BL_Add_MS_15250",
+  "folio": "198r",
+  "tradition": "sephardi",
+  "script_style": "sephardi_square",
+  "passage": "1 Kings 22:47-2 Kings 1:14",
+  "columns": 3,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+  "source_master_sha256": "6cd3507c02a4d3b325747795777042ed33e2ce5d6611dd290a1ab35b6bc02282",
+  "image_dimensions": [
+    5023,
+    6329
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 93,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "ויתר הקדש אשר נשאר",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "בימי אסא אביו בער מן",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "הארץ ומלך אין באדום",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "נצב מלך יהושפט עשר",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "אניות תרשיש ללכת",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "אפירה לזהב ולא הלך",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "כי נשברה אניות בעציון",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "גבר אז אמר אחזיהו בן",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "אחאב אל יהושפט ילכו",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "עבדי עם עבדיך באניות",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "ולא אבה יהושפט וישכב",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "יהושפט עם אבתיו ויקבר",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "עם אבתיו בעיר דוד",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "אביו וימלך יהורם בנו",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "תחתיו אחזיהו בן אחאב",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "מלך על ישראל בשמרון",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "בשנת שבע עשרה",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "ליהושפט מלך יהודה",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "וימלך על ישראל שנתים",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "ויעש הרע בעיני יהוה",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "וילך בדרך אביו ובדרך",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "אמו ובדרך ירבעם בן",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "נבט אשר החטיא את",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "ישראל ויעבד את הבעל",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "וישתחוה לו ויכעס את",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "יהוה אלהי ישראל ככל",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "אשר עשה אביו ויפשע",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 28,
+      "column": 1,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "gt_text": "מואב בישראל אחרי",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 29,
+      "column": 1,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "gt_text": "מות אחאב ויפל אחזיה",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 30,
+      "column": 1,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "gt_text": "בעד השבכה בעליתו",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 31,
+      "column": 1,
+      "line_in_column": 31,
+      "region_type": "Main",
+      "gt_text": "אשר בשמרון ויחל",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "וישלח מלאכים ויאמר",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "אלהם לכו דרשו בבעל",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "זבוב אלהי עקרון אם",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "אחיה מחלי זה",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "ומלאך יהוה דבר",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "אל אליה התשבי קום",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "עלה לקראת מלאכי מלך",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "שמרון ודבר אלהם המבלי",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "אין אלהים בישראל אתם",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "הלכים לדרש בבעל זבוב",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "אלהי עקרון ולכן כה",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 43,
+      "column": 2,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "אמר יהוה המטה אשר",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 44,
+      "column": 2,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "עלית שם לא תרד ממנה",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 45,
+      "column": 2,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "כי מות תמות וילך אליה",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 46,
+      "column": 2,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "וישובו המלאכים אליו",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 47,
+      "column": 2,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "ויאמר אליהם מה זה",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 48,
+      "column": 2,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "שבתם ויאמרו אליו איש",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 49,
+      "column": 2,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "עלה לקראתנו ויאמר",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 50,
+      "column": 2,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "אלינו לכו שובו אל המלך",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 51,
+      "column": 2,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "אשר שלח אתכם ודברתם",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 52,
+      "column": 2,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "אליו כה אמר יהוה המבלי",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 53,
+      "column": 2,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "אין אלהים בישראל אתה",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 54,
+      "column": 2,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "שלח לדרש בבעל זבוב",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 55,
+      "column": 2,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "אלהי עקרון לכן המטה",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 56,
+      "column": 2,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "אשר עלית שם לא תרד",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 57,
+      "column": 2,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "ממנה כי מות תמות וידבר",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 58,
+      "column": 2,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "אלהם מה משפט האיש",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 59,
+      "column": 2,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "gt_text": "אשר עלה לקראתכם",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 60,
+      "column": 2,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "gt_text": "וידבר אליכם את הדברים",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 61,
+      "column": 2,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "gt_text": "האלה ויאמרו אליו איש",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 62,
+      "column": 2,
+      "line_in_column": 31,
+      "region_type": "Main",
+      "gt_text": "בעל שער ואזור עור אזור",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 63,
+      "column": 3,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "במתניו ויאמר אליה",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 64,
+      "column": 3,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "התשבי הוא וישלח אליו",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 65,
+      "column": 3,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "שר חמשים וחמשיו ויעל",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 66,
+      "column": 3,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "אליו והנה ישב על ראש",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 67,
+      "column": 3,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "ההר וידבר אליו איש",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 68,
+      "column": 3,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "האלהים המלך דבר רדה",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 69,
+      "column": 3,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "ויענה אליהו וידבר אל שר",
+      "letters_len": 23,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 70,
+      "column": 3,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "החמשים ואם איש אלהים",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 71,
+      "column": 3,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "אני תרד אש מן השמים",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 72,
+      "column": 3,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "ותאכל אתך ואת חמשיך",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 73,
+      "column": 3,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "ותרד אש מן השמים",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 74,
+      "column": 3,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "ותאכל אתו ואת חמשיו",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 75,
+      "column": 3,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "וישב וישלח אליו שר",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 76,
+      "column": 3,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "חמשים אחר וחמשיו ויען",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 77,
+      "column": 3,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "וידבר אליו איש האלהים",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 78,
+      "column": 3,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "כה אמר המלך מהרה",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 79,
+      "column": 3,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "רדה ויען אליה וידבר",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 80,
+      "column": 3,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "אליהם אם איש האלהים",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 81,
+      "column": 3,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "אני תרד אש מן השמים",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 82,
+      "column": 3,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "ותאכל אתך ואת חמשיך",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 83,
+      "column": 3,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "ותרד אש אלהים מן",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 84,
+      "column": 3,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "השמים ותאכל אתו ואת",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 85,
+      "column": 3,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "חמשיו וישב וישלח שר",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 86,
+      "column": 3,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "חמשים שלשים וחמשיו",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 87,
+      "column": 3,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "ויעל ויבא שר החמשים",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 88,
+      "column": 3,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "השלישי ויכרע על ברכיו",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 89,
+      "column": 3,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "לנגד אליהו ויתחנן אליו",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 90,
+      "column": 3,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "gt_text": "וידבר אליו איש האלהים",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 91,
+      "column": 3,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "gt_text": "תיקר נא נפשי ונפש",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 92,
+      "column": 3,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "gt_text": "עבדיך אלה חמשים",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 93,
+      "column": 3,
+      "line_in_column": 31,
+      "region_type": "Main",
+      "gt_text": "בעיניך הנה ירדה אש",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    }
+  ]
+}

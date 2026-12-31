@@ -502,12 +502,22 @@ class TestManuscriptsV35(unittest.TestCase):
             ("oriental", "auto"),
             ("persian", "auto"),
             ("", "judeo-arabic"),
+            ("ashkenazi-cursive", "hebrew"),
+            ("sephardi", "hebrew"),
+            ("italian", "hebrew"),
         ):
             rec = run_htr.resolve_recommended_model(trad, lang)
-            self.assertEqual(rec, "geniza", f"Expected geniza for ({trad}, {lang})")
+            self.assertEqual(rec, "geniza", f"Expected v5.1 geniza for ({trad}, {lang})")
 
-        self.assertEqual(run_htr.resolve_recommended_model("ashkenazi-cursive", "hebrew"), "ashkenazi")
-        self.assertEqual(run_htr.resolve_recommended_model("sephardi", "hebrew"), "sephardi")
+        # Legacy v3.5 policy remains explicitly accessible for backward compatibility
+        self.assertEqual(
+            run_htr.resolve_recommended_model("ashkenazi-cursive", "hebrew", policy="legacy_v35"),
+            "ashkenazi",
+        )
+        self.assertEqual(
+            run_htr.resolve_recommended_model("sephardi", "hebrew", policy="legacy_v35"),
+            "sephardi",
+        )
 
         proc = subprocess.run(
             [
@@ -525,6 +535,7 @@ class TestManuscriptsV35(unittest.TestCase):
             check=True,
         )
         self.assertIn('"recommended_model": "geniza"', proc.stdout)
+        self.assertIn('"v5_routing_plan"', proc.stdout)
 
     def test_15_disambiguate_judeo_arabic_lexicon_and_proclitics(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -2594,6 +2605,606 @@ class TestManuscriptsV35(unittest.TestCase):
             self.assertIn("CER / WER", sum_md)
             self.assertIn("4.20% / 11.50%", sum_md)
             self.assertIn("Δ-9.80pp", sum_md)
+
+    def test_49_v47_three_column_rtl_and_decoration_not_fourth_col(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        # 3-column Catalan-style Bible page + dense left micrography carpet (should NOT become a 4th column)
+        w, h = 1500, 1200
+        img = Image.new("RGB", (w, h), (236, 226, 204))
+        d = ImageDraw.Draw(img)
+
+        # Left micrography carpet: dense diagonal/crosshatch mesh with no regular body line pitch
+        for yy in range(180, 1020, 7):
+            d.line([(65, yy), (215, yy + 4)], fill=(45, 36, 28), width=2)
+        for xx in range(70, 215, 9):
+            d.line([(xx, 180), (xx + 3, 1020)], fill=(55, 44, 34), width=2)
+
+        # 3 genuine RTL columns (Col 3 left: 320..610, Col 2 center: 710..1000, Col 1 right: 1100..1390)
+        col_spans = [(320, 610), (710, 1000), (1100, 1390)]
+        for x0, x1 in col_spans:
+            for li in range(20):
+                yy = 140 + li * 46
+                for wx in range(x0 + 8, x1 - 36, 44):
+                    d.rectangle([wx, yy, wx + 32, yy + 16], fill=(28, 22, 18))
+
+        det = em._detect_columns_detailed(img.convert("L"), mode="auto")
+        cols = det["columns"]
+        decos = det["decoration_blocks_full"]
+        self.assertEqual(len(cols), 3, f"Expected strictly 3 RTL columns (micrography rejected), got {len(cols)}: cols={cols}, decos={decos}")
+        # Verify RTL ordering: Col 1 rightmost, Col 2 center, Col 3 leftmost
+        self.assertGreater(cols[0][0], cols[1][0])
+        self.assertGreater(cols[1][0], cols[2][0])
+        self.assertGreaterEqual(len(decos), 1, f"Expected left micrography carpet in decoration_blocks, got {decos}")
+
+    def test_50_v47_pre_column_full_width_bands_isolation(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+
+        # 2-column Bible folio with 1 top Masora Magna full-width line + 2 bottom Masora Magna lines
+        w, h = 1100, 1350
+        img = Image.new("RGB", (w, h), (236, 225, 200))
+        d = ImageDraw.Draw(img)
+
+        def _draw_script_line(x0: int, x1: int, y0: int, lh: int = 16, step: int = 18) -> None:
+            for lx in range(x0, x1 - 12, step):
+                # Open-legged Hebrew-like glyph (~35% ink fill across every row, no vertical hollow waist)
+                d.rectangle([lx, y0, lx + 11, y0 + 2], fill=(28, 22, 16))
+                d.rectangle([lx + 2, y0, lx + 4, y0 + lh], fill=(28, 22, 16))
+                d.rectangle([lx + 8, y0, lx + 10, y0 + lh], fill=(28, 22, 16))
+
+        # Top full-width Masora Magna band (crosses central gutter!)
+        _draw_script_line(130, 960, 95, lh=16, step=18)
+
+        # 2 body columns: 16 lines each (y=210..990)
+        for x0, x1 in [(130, 480), (610, 960)]:
+            for li in range(16):
+                yy = 210 + li * 48
+                _draw_script_line(x0 + 6, x1 - 6, yy, lh=18, step=18)
+
+        # 2 bottom full-width Masora Magna bands (cross central gutter!)
+        for bi in range(2):
+            yy = 1090 + bi * 34
+            _draw_script_line(130, 960, yy, lh=14, step=18)
+
+        with tempfile.TemporaryDirectory() as td:
+            inp = Path(td) / "fw_2col.png"
+            out = Path(td) / "out"
+            img.save(inp)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--lines",
+                    "--columns",
+                    "auto",
+                    "--no-trim-borders",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(meta["columns"]), 2, f"Expected 2 columns: {meta.get('columns')}")
+            col_counts = [int(c["lines_count"]) for c in meta["columns"]]
+            self.assertEqual(col_counts, [16, 16], f"Full-width bands must NOT be duplicated into columns: {col_counts}")
+            fw_bands = meta.get("full_width_bands") or []
+            self.assertEqual(len(fw_bands), 3, f"Expected 3 isolated full-width bands (1 top + 2 bottom), got {len(fw_bands)}: {fw_bands}")
+            for fb in fw_bands:
+                self.assertTrue((out / fb["file"]).exists(), f"Missing exported FW strip: {fb}")
+
+    def test_51_v47_display_line_giant_glyph_protection(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        # Single column with 10 normal body lines + 2 giant hollow-square display headers (~2.5x normal height)
+        w, h = 680, 1280
+        img = Image.new("RGB", (w, h), (235, 224, 200))
+        d = ImageDraw.Draw(img)
+
+        def _draw_normal_line(y0: int) -> None:
+            for wx in range(80, 580, 44):
+                d.rectangle([wx, y0, wx + 30, y0 + 18], fill=(28, 22, 16))
+
+        def _draw_giant_hollow_word(y0: int, lh: int = 62) -> None:
+            # Draw 4 giant hollow-square letters (heavy roof + heavy base + thin vertical stems)
+            for k in range(4):
+                lx = 200 + k * 68
+                d.rectangle([lx, y0, lx + 48, y0 + 11], fill=(22, 16, 12))
+                d.rectangle([lx, y0 + lh - 11, lx + 48, y0 + lh], fill=(22, 16, 12))
+                d.rectangle([lx + 40, y0, lx + 48, y0 + lh], fill=(22, 16, 12))
+                d.rectangle([lx, y0 + 14, lx + 8, y0 + lh], fill=(22, 16, 12))
+
+        y = 70
+        for idx in range(12):
+            if idx in (4, 8):
+                y += 14
+                _draw_giant_hollow_word(y, lh=62)
+                y += 96
+            else:
+                _draw_normal_line(y)
+                y += 54
+
+        diag: Dict[str, Any] = {}
+        bands = em.segment_lines(img.convert("L"), min_line_height=12, rgb_col=img, diagnostics=diag)
+        self.assertEqual(len(bands), 12, f"Expected 12 total lines (10 body + 2 intact display headers), got {len(bands)}: {diag}")
+        self.assertGreaterEqual(
+            int(diag.get("display_lines_count", 0)),
+            2,
+            f"Expected >= 2 display_lines tagged without splitting: {diag}",
+        )
+
+    def test_52_v47_review_gate_inset_frame_and_recognize_strips_block(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+
+        # Synthetic Munich-Talmud style page: full-width Gemara lines at top & bottom,
+        # middle zone has a left narrow inset Mishnah block (tighter pitch) beside wider right Gemara block.
+        w, h = 1100, 1450
+        img = Image.new("RGB", (w, h), (235, 224, 198))
+        d = ImageDraw.Draw(img)
+
+        # Top 9 full-width Gemara lines (y=40..380)
+        for i in range(9):
+            yy = 40 + i * 38
+            for wx in range(100, 990, 26):
+                d.rectangle([wx, yy, wx + 18, yy + 24], fill=(28, 22, 16))
+                d.rectangle([wx + 4, yy + 5, wx + 13, yy + 19], fill=(235, 224, 198))
+
+        # Middle L-shaped inset zone (y=390..870, cleanly spanning [0.28..0.56] window):
+        # Right wide Gemara block (x=490..990), pitch=40, tall glyphs (24px)
+        for i in range(12):
+            yy = 392 + i * 40
+            for wx in range(490, 990, 26):
+                d.rectangle([wx, yy, wx + 18, yy + 24], fill=(28, 22, 16))
+                d.rectangle([wx + 4, yy + 5, wx + 13, yy + 19], fill=(235, 224, 198))
+        # Left inset Mishnah block (x=100..400), tighter pitch=25, smaller glyphs (12px) + phase offset
+        for i in range(19):
+            yy = 404 + i * 25
+            for wx in range(100, 400, 18):
+                d.rectangle([wx, yy, wx + 12, yy + 12], fill=(32, 24, 18))
+                d.rectangle([wx + 3, yy + 3, wx + 9, yy + 9], fill=(235, 224, 198))
+
+        # Bottom 14 full-width Gemara lines (y=885..1410)
+        for i in range(14):
+            yy = 885 + i * 38
+            for wx in range(100, 990, 26):
+                d.rectangle([wx, yy, wx + 18, yy + 24], fill=(28, 22, 16))
+                d.rectangle([wx + 4, yy + 5, wx + 13, yy + 19], fill=(235, 224, 198))
+
+        with tempfile.TemporaryDirectory() as td:
+            inp = Path(td) / "talmud_inset.png"
+            out = Path(td) / "out"
+            img.save(inp)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--lines",
+                    "--columns",
+                    "auto",
+                    "--no-trim-borders",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            meta_p = out / "prep_metadata.json"
+            meta = json.loads(meta_p.read_text(encoding="utf-8"))
+            self.assertTrue(
+                meta.get("segmentation_review_required"),
+                f"Inset-frame Talmud page must trigger segmentation_review_required=True: {meta.get('review_reasons')}",
+            )
+            self.assertEqual(meta.get("recommended_engine"), "kraken")
+            reasons_s = " ".join(meta.get("review_reasons") or [])
+            self.assertIn("complex_inset_frame", reasons_s, f"Expected complex_inset_frame reason, got {meta.get('review_reasons')}")
+
+            # Verify run_htr.py recognize-strips blocks flagged prep_metadata.json with exit code 2!
+            blk = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "run_htr.py"),
+                    "recognize-strips",
+                    "--lines-dir",
+                    str(out / "lines"),
+                    "--prep-meta",
+                    str(meta_p),
+                    "--out-dir",
+                    str(Path(td) / "htr_out"),
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(blk.returncode, 2, f"Expected exit code 2 on review-flagged strips, got {blk.returncode}: {blk.stderr}")
+            self.assertIn("ERROR [REVIEW-REQUIRED]", blk.stderr)
+
+    def test_53_v47_masora_parva_horizontal_trim_to_uncovered(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+
+        # 2-column codex with vertical Masora Parva marginal notes in outer right & inter-column margins
+        w, h = 1280, 1200
+        img = Image.new("RGB", (w, h), (236, 226, 204))
+        d = ImageDraw.Draw(img)
+
+        # 2 body columns: left x=220..550, right x=720..1050 (20 dense lines each)
+        for x0, x1 in [(220, 550), (720, 1050)]:
+            for li in range(20):
+                yy = 130 + li * 46
+                for wx in range(x0 + 4, x1 - 30, 40):
+                    d.rectangle([wx, yy, wx + 28, yy + 18], fill=(26, 20, 15))
+
+        # Sparse outer-right Masora Parva notes (x=1100..1155) at 3 heights
+        for yy in (260, 540, 820):
+            d.rectangle([1100, yy, 1148, yy + 13], fill=(42, 34, 26))
+            d.rectangle([1105, yy + 18, 1145, yy + 30], fill=(42, 34, 26))
+
+        # Sparse outer-left Masora Parva notes (x=105..158) at 3 heights
+        for yy in (310, 610, 870):
+            d.rectangle([105, yy, 154, yy + 13], fill=(42, 34, 26))
+            d.rectangle([110, yy + 18, 150, yy + 30], fill=(42, 34, 26))
+
+        with tempfile.TemporaryDirectory() as td:
+            inp = Path(td) / "masora_parva.png"
+            out = Path(td) / "out"
+            img.save(inp)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--lines",
+                    "--columns",
+                    "auto",
+                    "--no-trim-borders",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(meta["columns"]), 2)
+            # Column 1 (right) text width should stay tight (~330px), excluding x=1100..1155 Masora Parva
+            col1_tw = int(meta["columns"][0]["text_width_px"])
+            self.assertLess(col1_tw, 405, f"Masora Parva should be trimmed out of Col 1 width (got {col1_tw}px)")
+            self.assertGreaterEqual(
+                int(meta.get("uncovered_regions_count", 0)),
+                1,
+                f"Trimmed Masora Parva should be captured in uncovered_regions: {meta.get('uncovered_regions_count')}",
+            )
+
+    def test_54_v47_adjacent_page_classification_and_catchword_stain_guard(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import enhance_manuscript as em
+
+        # 1. Full unmasked folio with a facing-page sliver along the extreme right edge (x=965..995)
+        w, h = 1000, 1200
+        img = Image.new("RGB", (w, h), (236, 226, 204))
+        d = ImageDraw.Draw(img)
+        for li in range(18):
+            yy = 120 + li * 48
+            for wx in range(180, 810, 44):
+                d.rectangle([wx, yy, wx + 32, yy + 18], fill=(28, 22, 16))
+        # Adjacent facing-page sliver of handwriting along the extreme right edge (x=925..985, within <=5.5% of right edge)
+        for li in range(8):
+            yy = 260 + li * 48
+            for lx in (928, 944, 960):
+                d.rectangle([lx, yy, lx + 11, yy + 3], fill=(32, 24, 18))
+                d.rectangle([lx + 8, yy, lx + 11, yy + 18], fill=(32, 24, 18))
+                d.rectangle([lx, yy + 15, lx + 11, yy + 18], fill=(32, 24, 18))
+        # Small isolated round ink stain below the last line (NOT a catchword!)
+        d.ellipse([240, 1020, 266, 1036], fill=(45, 36, 28))
+
+        with tempfile.TemporaryDirectory() as td:
+            inp = Path(td) / "adj_and_stain.png"
+            out = Path(td) / "out"
+            img.save(inp)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--lines",
+                    "--columns",
+                    "1",
+                    "--no-trim-borders",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(
+                int(meta.get("adjacent_page_count", 0)),
+                1,
+                f"Extreme right edge sliver must be classified as adjacent_page: {meta.get('adjacent_page_regions')}",
+            )
+            self.assertEqual(
+                int(meta.get("uncovered_regions_count", 0)),
+                0,
+                f"Adjacent facing-page sliver must NOT trigger uncovered marginalia warnings: {meta.get('uncovered_regions_count')}",
+            )
+
+        # 2. Direct unit check of H_char-anchored catchword stain guard
+        cw_img = Image.new("L", (600, 300), 235)
+        cd = ImageDraw.Draw(cw_img)
+        # Body text line at y=40..62
+        for wx in range(80, 520, 40):
+            cd.rectangle([wx, 40, wx + 28, 62], fill=25)
+        # Small isolated ink spot below left margin (< 0.45 * H_char tall, < 0.72 * H_char wide)
+        cd.ellipse([110, 102, 122, 109], fill=40)
+        rej = em.detect_catchword_box(cw_img, 62, 34.0, text_bounds=(80, 520), h_char_px=22.0)
+        self.assertIsNone(rej, f"Isolated solid blotch must be rejected by H_char catchword guard: {rej}")
+
+        # Replace with a genuine multi-letter catchword (multiple vertical strokes + height >= 0.65 * H_char)
+        cd.rectangle([100, 90, 190, 140], fill=235)
+        for lx in (110, 128, 146, 164):
+            cd.rectangle([lx, 96, lx + 12, 118], fill=25)
+            cd.rectangle([lx + 3, 100, lx + 9, 114], fill=235)
+        ok_cw = em.detect_catchword_box(cw_img, 62, 34.0, text_bounds=(80, 520), h_char_px=22.0)
+        self.assertIsNotNone(ok_cw, "Genuine multi-letter catchword must be detected cleanly")
+
+    def test_55_v47_benchmark_external_and_holdout_splits(self) -> None:
+        import benchmark_manuscripts as bm
+
+        # Default dev split remains 9 targets (backward-compatible with test_36)
+        self.assertEqual(len(bm.get_targets_for_split("dev")), 9)
+        self.assertEqual(len(bm.get_targets_for_split("holdout")), 3)
+        self.assertEqual(len(bm.get_targets_for_split("external")), 8)
+        self.assertEqual(len(bm.get_targets_for_split("external_holdout")), 3)
+        self.assertEqual(len(bm.get_targets_for_split("all")), 23)
+
+        # CLI --list --split external and --split external_holdout
+        proc_ext = subprocess.run(
+            [sys.executable, str(SCRIPTS / "benchmark_manuscripts.py"), "--list", "--split", "external"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        ext_list = json.loads(proc_ext.stdout)
+        self.assertEqual(len(ext_list), 8)
+        self.assertIn("bsb-cod-hebr-95-151r", {t["id"] for t in ext_list})
+
+        # Verify new v4.7 assertions in evaluate_target_assertions
+        t_3col = {
+            "id": "demo-3col",
+            "expected_columns": 3,
+            "expected_lines": 90,
+            "line_tolerance": 3,
+            "expected_column_lines": [30, 30, 30],
+            "expected_full_width_bands": 6,
+            "expect_manual_review": False,
+        }
+        st_ok, _ = bm.evaluate_target_assertions(
+            t_3col,
+            detected_lines=90,
+            catchwords=0,
+            meta={
+                "columns": [{"lines_count": 30}, {"lines_count": 30}, {"lines_count": 30}],
+                "full_width_bands": [{}] * 6,
+                "segmentation_review_required": False,
+            },
+        )
+        self.assertEqual(st_ok, "pass")
+
+        st_bad, ch_bad = bm.evaluate_target_assertions(
+            t_3col,
+            detected_lines=90,
+            catchwords=0,
+            meta={
+                "columns": [{"lines_count": 30}, {"lines_count": 30}, {"lines_count": 30}],
+                "full_width_bands": [{}] * 6,
+                "segmentation_review_required": True,
+                "review_reasons": ["low_autocorr_peak"],
+            },
+        )
+        self.assertEqual(st_bad, "fail", f"Unexpected review flag must fail assertion: {ch_bad}")
+
+        # Verify 4-section Markdown rendering
+        md4 = bm.render_summary_md(
+            [
+                {"id": "d1", "split": "dev", "shelfmark": "D1", "status": "pass", "detected_lines": 12, "checks": []},
+                {"id": "h1", "split": "holdout", "shelfmark": "H1", "status": "pass", "detected_lines": 15, "checks": []},
+                {"id": "e1", "split": "external", "shelfmark": "E1", "status": "pass", "detected_lines": 90, "checks": []},
+                {"id": "eh1", "split": "external_holdout", "shelfmark": "EH1", "status": "pass", "detected_lines": 48, "checks": []},
+            ]
+        )
+        self.assertIn("Development Benchmark Set", md4)
+        self.assertIn("Held-Out Validation Set", md4)
+        self.assertIn("External Cross-Tradition Benchmark Set", md4)
+        self.assertIn("External Held-Out Validation Set", md4)
+
+    def test_56_v47_bled_channel_excludes_pca_pc3_and_cuts_color_line_groups(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import random
+        import enhance_manuscript as em
+
+        # Warm sepia paper with crisp brown iron-gall text + chromatic RGB pepper noise (which hits PC3!)
+        rng = random.Random(42)
+        w, h = 760, 880
+        img = Image.new("RGB", (w, h), (234, 212, 174))
+        px = img.load()
+        for y in range(0, h, 2):
+            for x in range(0, w, 2):
+                jitter = rng.randint(-9, 9)
+                px[x, y] = (
+                    max(0, min(255, 234 + jitter)),
+                    max(0, min(255, 212 - jitter)),
+                    max(0, min(255, 174 + jitter)),
+                )
+        d = ImageDraw.Draw(img)
+        # Thin dark scan frame (realistic codex scan so autocontrast preserves warm paper & rubric hue)
+        d.rectangle([0, 0, w - 1, 14], fill=(18, 16, 15))
+        for li in range(12):
+            yy = 80 + li * 62
+            ink_col = (182, 34, 28) if li == 0 else (84, 52, 26)
+            for wx in range(100, 650, 42):
+                d.rectangle([wx, yy, wx + 28, yy + 18], fill=ink_col)
+
+        ch_name, _ch_im = em.select_best_bled_ink_channel(img)
+        self.assertNotEqual(ch_name, "pca_pc3", "pca_pc3 must NEVER be selected as the primary bled-ink channel")
+
+        with tempfile.TemporaryDirectory() as td:
+            inp = Path(td) / "bled_folio.png"
+            out = Path(td) / "out"
+            img.save(inp)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--lines",
+                    "--pca",
+                    "--seam-lines",
+                    "--ink-mode",
+                    "bled",
+                    "--columns",
+                    "1",
+                    "--no-trim-borders",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertTrue((out / "03_best_bled_channel.png").exists())
+            self.assertTrue((out / "channels" / "pca_pc3_undertext_faded.png").exists())
+            grp_files = sorted((out / "line_groups").glob("group_*.png"))
+            self.assertGreaterEqual(len(grp_files), 1)
+            # Verify line_groups/ is cut in sharp FULL COLOR from 01_enhanced.png (NOT grayscale 03_best_bled_channel.png!)
+            with Image.open(grp_files[0]) as gim:
+                rgb_g = gim.convert("RGB")
+                rb = rgb_g.tobytes()
+                color_diff = sum(abs(rb[i] - rb[i + 2]) for i in range(0, len(rb), 30)) / max(1, len(rb) // 30)
+                self.assertGreater(
+                    color_diff,
+                    12.0,
+                    f"line_groups/ in --ink-mode bled must preserve full enhanced color (mean |R-B|={color_diff:.1f})",
+                )
+
+    def test_57_v47_page_edge_stripes_rejected_and_adjacent_vertical_gloss_rotated(self) -> None:
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        import time
+        import enhance_manuscript as em
+
+        # Single-column codex with:
+        # 1) 16 justified horizontal body lines (x=170..710)
+        # 2) Stacked empty book-page edge stripes along the far right margin (x=905..955) -> MUST be rejected!
+        # 3) A vertical right-margin gloss opposite lines 2..9 (x=755..805, narrow ~4.5% gap) -> MUST be trimmed & rotated ±90deg!
+        w, h = 1000, 1220
+        img = Image.new("RGB", (w, h), (235, 224, 200))
+        d = ImageDraw.Draw(img)
+
+        for li in range(16):
+            yy = 120 + li * 62
+            for lx in range(170, 705, 22):
+                d.rectangle([lx, yy, lx + 14, yy + 3], fill=(28, 22, 16))
+                d.rectangle([lx + 10, yy, lx + 14, yy + 20], fill=(28, 22, 16))
+                d.rectangle([lx, yy + 17, lx + 14, yy + 20], fill=(28, 22, 16))
+
+        # Stacked empty book-page edges: continuous vertical parallel dark lines near outer right edge
+        for sx in (908, 918, 928, 938, 948):
+            d.line([(sx, 95), (sx, 1110)], fill=(75, 65, 55), width=2)
+
+        # Adjacent vertical gloss opposite lines 2..9 (x=750..784, y=220..680): vertical column of rotated letters!
+        for gy in range(225, 675, 22):
+            # Rotated 90-deg letter strokes (distinct vertical breaks every 22px!)
+            d.rectangle([752, gy, 774, gy + 4], fill=(32, 24, 18))
+            d.rectangle([752, gy, 756, gy + 13], fill=(32, 24, 18))
+            d.rectangle([768, gy + 5, 774, gy + 13], fill=(32, 24, 18))
+
+        with tempfile.TemporaryDirectory() as td:
+            inp = Path(td) / "vert_gloss_and_edges.png"
+            out = Path(td) / "out"
+            img.save(inp)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "enhance_manuscript.py"),
+                    "--input",
+                    str(inp),
+                    "--out-dir",
+                    str(out),
+                    "--lines",
+                    "--columns",
+                    "1",
+                    "--no-trim-borders",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            meta = json.loads((out / "prep_metadata.json").read_text(encoding="utf-8"))
+            # Body text width must trim off the adjacent vertical gloss (710 - 170 = 540px, well below 640px)
+            tw = int(meta["columns"][0]["text_width_px"])
+            self.assertLess(tw, 610, f"Adjacent vertical gloss must be trimmed out of body lines (got tw={tw}px)")
+
+            mp = out / "uncovered_regions" / "uncovered_manifest.json"
+            self.assertTrue(mp.exists(), "Adjacent vertical gloss must be exported in uncovered_regions")
+            regs = json.loads(mp.read_text(encoding="utf-8")).get("regions") or []
+            # Stacked empty page edges (x > 890) must NOT appear in uncovered_regions!
+            edge_hits = [r for r in regs if r["bbox"][0] >= 880]
+            self.assertEqual(edge_hits, [], f"Stacked empty book-page edges must be filtered out: {edge_hits}")
+            # Vertical gloss (x ~ 750..784) must be captured AND rotated upright (±90deg)!
+            gloss_hits = [r for r in regs if 700 <= r["bbox"][0] <= 840 and abs(float(r.get("rotation_deg", 0.0))) >= 80.0]
+            self.assertGreaterEqual(len(gloss_hits), 1, f"Vertical right-margin gloss must be captured & rotated ±90deg: {regs}")
+
+        # Performance sanity: wide 4200x110 master-scale seam DP + C-speed polygon crop finishes in < 0.8s
+        wide_g = Image.new("L", (4200, 110), 235)
+        wide_rgb = Image.new("RGB", (4200, 220), (235, 224, 200))
+        t0 = time.perf_counter()
+        s_top = em._find_valley_seam(wide_g)
+        s_bot = [160 + (v // 2) for v in s_top]
+        cropped = em._crop_line_with_seams(wide_rgb, 0, 4200, 0, 220, s_top, s_bot)
+        dt = time.perf_counter() - t0
+        self.assertEqual(cropped.size, (4200, 220))
+        self.assertLess(dt, 0.8, f"Master-scale seam DP + polygon crop must run in <0.8s (took {dt:.2f}s)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,155 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-26973-21r",
+  "manuscript_id": "BL_Add_MS_26973",
+  "folio": "21r",
+  "tradition": "italian",
+  "script_style": "italian_semi_cursive",
+  "passage": "Psalms 27:14-28:7",
+  "columns": 1,
+  "vocalized_in_ms": false,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0042.jpg",
+  "source_master_sha256": "e267a3784b022f3cbc2864e0fe2acfec79d25cabf636d0208e9139967d3884a7",
+  "image_dimensions": [
+    4013,
+    5685
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 13,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "יי חזק ויאמץ לבך וקוה אל יי",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "לדוד אליך יי אקרא צורי",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "אל תחרש ממני פן תחשה ממני ונמשל ~",
+      "letters_len": 31,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "ונמשלתי עם יורדי בור שמע קול תחנו ~",
+      "letters_len": 33,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "תחנוני בשועי אליך בנשאי ידי אל דביר",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "קדשך אל תמשכני עם רשעים ועם פ ~",
+      "letters_len": 29,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "פועלי און דברי שלום עם רעיהם ורעה",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "בלבבם תן להם כפעולם וכרוע מע ~",
+      "letters_len": 28,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "מעלליהם כמעשה ידיהם תן להם הש ~",
+      "letters_len": 29,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "השב גמולם להם כי לא יבינו אל פ ~",
+      "letters_len": 30,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "פעלת יי ואל מעשה ידיו יהרסם ולא י ~",
+      "letters_len": 33,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "יבנם ברוך יי כי שמע קול תחנוני",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "יי עזי ומגני בו בטח לבי ונעזרתי ויעל ~",
+      "letters_len": 36,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    }
+  ]
+}

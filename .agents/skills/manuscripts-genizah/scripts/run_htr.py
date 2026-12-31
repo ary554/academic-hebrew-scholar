@@ -66,8 +66,35 @@ VERIFIED_MODELS: Dict[str, Dict[str, str]] = {
         "record_id": "17931017",
         "filename": "MiDRASH_Gen_01.mlmodel",
         "license": "CC-BY-NC-SA-4.0 (Non-Commercial)",
-        "scope": "Cairo Genizah (Hebrew / Aramaic / Judeo-Arabic, NFKD)",
-        "description": "MiDRASH Geniza 01 HTR model (ERC MiDRASH / Princeton HTR4PGP; 86.78% acc)",
+        "needs_bin": "false",
+        "scope": "Universal Hebrew / Aramaic / Judeo-Arabic (Stage 2 #1 across ALL 4 traditions: 6.10% clean CER)",
+        "description": "MiDRASH Geniza 01 HTR model (ERC MiDRASH / Princeton HTR4PGP; Stage 2 winner across Ashkenazi, Sephardi, Italian & Oriental/Yemenite)",
+    },
+    "rediscover-codex": {
+        "doi": "hf:frohrweck/rediscover-hebrew-genizah-nc",
+        "url": "https://huggingface.co/frohrweck/rediscover-hebrew-genizah-nc/resolve/main/kraken/hebrew_codex_biblia_ft.mlmodel",
+        "filename": "hebrew_codex_biblia_ft.mlmodel",
+        "license": "CC-BY-NC-SA-4.0 (Non-Commercial)",
+        "needs_bin": "false",
+        "scope": "Medieval Hebrew Codices (Stage 2 #2 across ALL 4 traditions: 8.19% clean CER; ideal dual-engine consensus partner)",
+        "description": "Rediscover Hebrew Codex BiblIA fine-tune (grayscale/RGB Kraken VGSL; secondary consensus verifier with MiDRASH_Gen_01)",
+    },
+    "rediscover-genizah": {
+        "doi": "hf:frohrweck/rediscover-hebrew-genizah-nc",
+        "url": "https://huggingface.co/frohrweck/rediscover-hebrew-genizah-nc/resolve/main/kraken/hebrew_genizah_ft.mlmodel",
+        "filename": "hebrew_genizah_ft.mlmodel",
+        "license": "CC-BY-NC-SA-4.0 (Non-Commercial)",
+        "needs_bin": "false",
+        "scope": "Cairo Genizah / Oriental fragments (grayscale/RGB Kraken VGSL)",
+        "description": "Rediscover Hebrew Genizah fine-tune (high flag recall 70.5% on Oriental/Genizah scripts)",
+    },
+    "ashkenazi-semicursive": {
+        "doi": "local:ketos-ft:MiDRASH_Gen_01",
+        "filename": "Ashkenazi_SemiCursive_v51.mlmodel",
+        "license": "CC-BY-NC-SA-4.0 (Derived from MiDRASH_Gen_01)",
+        "needs_bin": "false",
+        "scope": "Ashkenazi semi-cursive Rashi / commentary / Talmud hands (Layer 4 ketos fine-tune of MiDRASH_Gen_01)",
+        "description": "Locally fine-tuned Ashkenazi semi-cursive model produced by ashkenazi_pipeline.py train-ashkenazi-model / Colab T4 GPU notebook",
     },
 }
 
@@ -108,13 +135,30 @@ GENIZA_ROUTED_TRADITIONS = {
 GENIZA_ROUTED_LANGUAGES = {"judeo-arabic", "judaeo-arabic", "arabic", "judeo-persian"}
 
 
-def resolve_recommended_model(tradition: str = "", language: str = "") -> str:
+STAGE2_EMPIRICAL_CER_BY_TRADITION: Dict[str, Dict[str, float]] = {
+    "ashkenazi": {"geniza": 0.1152, "rediscover-codex": 0.1598, "general": 0.1718, "ashkenazi": 0.2465},
+    "sephardi": {"geniza": 0.0360, "rediscover-codex": 0.0730, "general": 0.0903, "sephardi": 0.0892},
+    "italian": {"geniza": 0.0638, "rediscover-codex": 0.0718, "general": 0.0847, "italian": 0.0826},
+    "oriental_genizah_yemenite": {"geniza": 0.0378, "rediscover-codex": 0.0482, "general": 0.0612},
+}
+
+
+def resolve_recommended_model(tradition: str = "", language: str = "", *, policy: str = "v5.1") -> str:
     """
-    Routes Oriental / Karaite / Yemenite / Persian / Genizah / Judeo-Arabic manuscripts
-    directly to `geniza` (MiDRASH_Gen_01.mlmodel, Zenodo 17931017), and European bookhands
-    to their matching BiblIA model.
+    Returns the empirically optimal Kraken recognition model key.
+    - `policy="v5.1"` (default): Based on the Stage 2 non-contaminated benchmark (18 clean folios,
+      760 lines, 95% bootstrap CI), `geniza` (`MiDRASH_Gen_01.mlmodel`, grayscale/RGB) won ALL 4
+      traditions decisively (6.10% overall CER; 2.14x better than `Ashkenazi_01` on Ashkenazi and
+      2.48x better than `Sephardi_01` on Sephardi), so all traditions route to `geniza` (or local
+      `ashkenazi-semicursive` if explicitly trained and present in `DEFAULT_MODELS_DIR`).
+    - `policy="legacy_v35"`: Preserves historical v3.5 routing (`ashkenazi`/`italian`/`sephardi`/`general`/`geniza`).
     """
     t = (tradition or "").strip().lower()
+    if policy == "v5.1":
+        is_ashk_semi = t in ("ashkenazi-cursive", "ashkenazi-semicursive", "ashkenazi-rashi", "yiddish-mashait")
+        if is_ashk_semi and (DEFAULT_MODELS_DIR / VERIFIED_MODELS["ashkenazi-semicursive"]["filename"]).exists():
+            return "ashkenazi-semicursive"
+        return "geniza"
     lang = (language or "").strip().lower()
     if lang in GENIZA_ROUTED_LANGUAGES or t in GENIZA_ROUTED_TRADITIONS:
         return "geniza"
@@ -125,6 +169,69 @@ def resolve_recommended_model(tradition: str = "", language: str = "") -> str:
     if t.startswith("sephardi") or t in ("solitreo", "maghrebi", "provencal"):
         return "sephardi"
     return "general"
+
+
+def resolve_v5_routing_plan(
+    tradition: str = "",
+    language: str = "",
+    *,
+    has_margins: bool = False,
+    script_register: str = "",
+    models_dir: Path = DEFAULT_MODELS_DIR,
+) -> Dict[str, Any]:
+    """
+    Stage 3/4 empirically calibrated v5.1 routing plan derived from Stages 2–4:
+      - Primary recognizer: `geniza` (`MiDRASH_Gen_01`, 6.10% clean CER, fastest at 20.7s/page),
+        automatically upgrading to local `ashkenazi-semicursive` (`Ashkenazi_SemiCursive_v51.mlmodel`)
+        when Ashkenazi semi-cursive register is requested and the local ketos checkpoint exists.
+      - Secondary consensus partner: `rediscover-codex` (`hebrew_codex_biblia_ft`, 8.19% CER;
+        Top-2 consensus cuts CER to 5.52% and halves silent error rate from 3.64% -> 1.78%)
+      - Asymmetric 3rd sentinel (flagging only, never votes on text): `general` (`BiblIA_01`)
+      - Default segmenter: `biblia-main` (`BiblIA_main_seg`: 99.54% Line F1, Kendall tau=0.998)
+        with Layer 1 RTL column-order normalization & uncovered-ink gap rescue (`ashkenazi_pipeline.py`),
+        switching to `sofer-mahir` when explicit marginalia/Tzurat HaDaf zones are requested,
+        and `enhance_manuscript_v47` (91.39% Line F1, tau=1.000) as automatic fallback.
+    """
+    t = (tradition or "").strip().lower()
+    reg = (script_register or "").strip().lower()
+    norm_trad = "oriental_genizah_yemenite"
+    if t.startswith("ashkenazi") or t == "yiddish-mashait":
+        norm_trad = "ashkenazi"
+    elif t.startswith("italian"):
+        norm_trad = "italian"
+    elif t.startswith("sephardi") or t in ("solitreo", "maghrebi", "provencal"):
+        norm_trad = "sephardi"
+
+    is_ashk_semi = (
+        t in ("ashkenazi-cursive", "ashkenazi-semicursive", "ashkenazi-rashi", "yiddish-mashait")
+        or (norm_trad == "ashkenazi" and reg in ("semi-cursive", "semicursive", "cursive", "rashi"))
+    )
+    local_ashk_ckpt = models_dir / VERIFIED_MODELS["ashkenazi-semicursive"]["filename"]
+    primary_key = "ashkenazi-semicursive" if (is_ashk_semi and local_ashk_ckpt.exists()) else "geniza"
+
+    seg_key = "sofer-mahir" if has_margins else "biblia-main"
+    return {
+        "policy": "v5.1",
+        "normalized_tradition": norm_trad,
+        "language": (language or "auto").strip().lower() or "auto",
+        "primary_model": primary_key,
+        "primary_filename": VERIFIED_MODELS[primary_key]["filename"],
+        "secondary_model": "rediscover-codex",
+        "secondary_filename": VERIFIED_MODELS["rediscover-codex"]["filename"],
+        "sentinel_model": "general",
+        "sentinel_filename": VERIFIED_MODELS["general"]["filename"],
+        "recommended_seg_model": seg_key,
+        "seg_filename": VERIFIED_SEG_MODELS[seg_key]["filename"],
+        "seg_fallback": "enhance_manuscript_v47",
+        "recommended_conf_threshold": 0.95 if norm_trad == "ashkenazi" else 0.92,
+        "ashkenazi_alef_guard": norm_trad == "ashkenazi",
+        "rtl_column_reorder_and_gap_rescue": True,
+        "ink_first_vision_on_domain_shift": norm_trad == "ashkenazi" or is_ashk_semi,
+        "auto_scribe_anchor": norm_trad == "ashkenazi",
+        "recommended_vision_model": "gemini-helium",
+        "ashkenazi_semicursive_checkpoint_ready": local_ashk_ckpt.exists(),
+        "stage2_evidence": STAGE2_EMPIRICAL_CER_BY_TRADITION.get(norm_trad, {}),
+    }
 
 
 def _find_tool(name: str) -> str:
@@ -185,6 +292,18 @@ def fetch_model(model_key: str, models_dir: Path) -> Path:
     info = VERIFIED_MODELS[model_key]
     if "Non-Commercial" in info.get("license", ""):
         print(f"NOTICE: {info['filename']} is licensed under {info['license']} (academic / non-commercial use).")
+    if info.get("url") and not info.get("record_id"):
+        models_dir.mkdir(parents=True, exist_ok=True)
+        dest = models_dir / info["filename"]
+        if dest.exists() and dest.stat().st_size > 100_000:
+            print(f"Model already cached: {dest} ({dest.stat().st_size // 1024} KB)")
+            return dest
+        print(f"Downloading {info['filename']} from {info['doi']}...")
+        req = urllib.request.Request(info["url"], headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            dest.write_bytes(resp.read())
+        print(f"Saved model: {dest} ({dest.stat().st_size // 1024} KB)")
+        return dest
     return fetch_zenodo_record(info["record_id"], models_dir, info["filename"])
 
 
@@ -667,10 +786,14 @@ def run_ketos_finetune(
         "-d",
         device,
         "train",
+        "-f",
+        "path",
+        "--base-dir",
+        "R",
         "-i",
         str(base_model),
         "--resize",
-        "add",
+        "union",
         "-N",
         str(epochs),
         "-o",
@@ -1214,6 +1337,51 @@ def collect_strip_targets(
     return targets
 
 
+def check_prep_review_gate(
+    lines_dir: Path,
+    prep_meta: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    v4.7 Safety Gate for `recognize-strips`:
+    Inspects sibling `prep_metadata.json` (or explicit `prep_meta`) and blocks strip-mode
+    HTR when `segmentation_review_required` is True (e.g. Talmudic inset frames like BSB
+    Cod.hebr.95, fused multi-columns, pitch_fallback, or low autocorr_peak), directing
+    the workflow to Kraken / Sofer-Mahir instead of silently feeding broken strips to HTR.
+    """
+    cand_paths: List[Path] = []
+    if prep_meta is not None:
+        cand_paths.append(prep_meta / "prep_metadata.json" if prep_meta.is_dir() else prep_meta)
+    else:
+        cand_paths.extend(
+            [
+                lines_dir.parent / "prep_metadata.json",
+                lines_dir.parent.parent / "prep_metadata.json",
+            ]
+        )
+    for mp in cand_paths:
+        if mp.exists() and mp.is_file():
+            try:
+                data = json.loads(mp.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            blocked = bool(data.get("segmentation_review_required", False))
+            reasons = list(data.get("review_reasons", []))
+            if blocked and not reasons:
+                for d in data.get("segmentation_diagnostics", []):
+                    for rr in d.get("review_reasons", []):
+                        if rr not in reasons:
+                            reasons.append(rr)
+                if not reasons:
+                    reasons = ["segmentation_review_required"]
+            return {
+                "blocked": blocked,
+                "reasons": reasons,
+                "recommended_engine": str(data.get("recommended_engine", "kraken" if blocked else "strips")),
+                "meta_path": str(mp),
+            }
+    return {"blocked": False, "reasons": [], "recommended_engine": "strips", "meta_path": None}
+
+
 def recognize_presegmented_strips(
     lines_dir: Path,
     model_path: Path,
@@ -1222,13 +1390,28 @@ def recognize_presegmented_strips(
     catchword_path: Optional[Path] = None,
     include_uncovered: bool = False,
     uncovered_manifest: Optional[Path] = None,
+    prep_meta: Optional[Path] = None,
+    force_review_strips: bool = False,
 ) -> Dict[str, Any]:
     """
     Fallback HTR mode when Kraken's automatic segmenter fails the quality gate on bled ink:
     transcribes each pre-segmented strip (`line_*.png` + optional `catchword.png` +
     optional auto-oriented `uncovered_regions/*.png` when `include_uncovered=True`)
     individually using `kraken ocr --no-segmentation` (no re-segmentation!).
+    v4.7: Refuses to run when sibling `prep_metadata.json` has `segmentation_review_required=true`
+    unless `force_review_strips=True`.
     """
+    gate = check_prep_review_gate(lines_dir, prep_meta=prep_meta)
+    if gate["blocked"] and not force_review_strips:
+        reasons_str = ", ".join(gate["reasons"])
+        raise RuntimeError(
+            f"Refusing `recognize-strips`: `{gate['meta_path']}` is flagged "
+            f"`segmentation_review_required=true` (reasons: {reasons_str}; "
+            f"recommended_engine={gate['recommended_engine']}). "
+            "Run Kraken / Sofer-Mahir region+line segmentation instead, or pass "
+            "`--force-review-strips` to override after manual inspection."
+        )
+
     kraken_bin = _find_kraken_binary()
     out_dir.mkdir(parents=True, exist_ok=True)
     targets = collect_strip_targets(
@@ -1746,35 +1929,39 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list-models", help="List verified open-access Hebrew HTR & zone segmentation models.")
 
-    p_rt = sub.add_parser("route-model", help="Show recommended HTR model for a script tradition & language.")
+    p_rt = sub.add_parser("route-model", help="Show recommended v5.1 HTR & segmentation routing plan for a script tradition & language.")
     p_rt.add_argument("--tradition", default="", help="e.g. oriental, karaite, yemenite, ashkenazi, italian, sephardi")
     p_rt.add_argument("--language", default="", help="e.g. hebrew, aramaic, judeo-arabic, yiddish, ladino")
+    p_rt.add_argument("--has-margins", action="store_true", help="Route segmentation to sofer-mahir for Tzurat HaDaf / glossed margins (default: biblia-main).")
+    p_rt.add_argument("--policy", choices=["v5.1", "legacy_v35"], default="v5.1", help="Routing policy (default: v5.1 empirically calibrated).")
 
-    p_f = sub.add_parser("fetch-model", help="Download a verified Hebrew Kraken HTR .mlmodel from Zenodo.")
-    p_f.add_argument("--model", required=True, help="Model key (general|ashkenazi|italian|sephardi|geniza) or Zenodo DOI.")
+    p_f = sub.add_parser("fetch-model", help="Download a verified Hebrew Kraken HTR .mlmodel from Zenodo or HuggingFace.")
+    p_f.add_argument("--model", required=True, help="Model key (geniza|rediscover-codex|rediscover-genizah|general|ashkenazi|italian|sephardi) or Zenodo DOI.")
     p_f.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
 
-    p_fs = sub.add_parser("fetch-seg-model", help="Download a verified Sofer Mahir Kraken layout/zone segmentation model.")
+    p_fs = sub.add_parser("fetch-seg-model", help="Download a verified Sofer Mahir / BiblIA Kraken layout/zone segmentation model.")
     p_fs.add_argument("--model", required=True, choices=list(VERIFIED_SEG_MODELS.keys()))
     p_fs.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
 
     p_t = sub.add_parser("transcribe", help="Run zone/baseline segmentation + HTR with per-word confidence & bbox output.")
     p_t.add_argument("--input", default="", help="Path to manuscript image (optional if --prep-dir is provided).")
     p_t.add_argument("--prep-dir", default="", help="Optional enhance_manuscript.py output directory (auto-prefers columns/col1+col2 RTL, else 00_masked_deskewed.png).")
-    p_t.add_argument("--model", default="auto", help="Model key (auto|general|ashkenazi|italian|sephardi|geniza), DOI, or local .mlmodel.")
+    p_t.add_argument("--model", default="auto", help="Model key (auto|geniza|rediscover-codex|rediscover-genizah|general|ashkenazi|italian|sephardi), DOI, or local .mlmodel.")
     p_t.add_argument("--tradition", default="", help="Script tradition for `--model auto` routing (e.g. karaite, oriental, yemenite, ashkenazi).")
     p_t.add_argument("--language", default="", help="Manuscript language for `--model auto` routing (e.g. judeo-arabic, hebrew, aramaic).")
-    p_t.add_argument("--seg-model", default="", help="Optional zone segmentation model (sofer-mahir|biblia-main|path/to/.mlmodel).")
+    p_t.add_argument("--seg-model", default="auto", help="Zone segmentation model (auto|biblia-main|sofer-mahir|default|path/to/.mlmodel). Default auto -> biblia-main (or sofer-mahir with --has-margins).")
+    p_t.add_argument("--has-margins", action="store_true", help="With `--seg-model auto`, prefer sofer-mahir for Tzurat HaDaf / marginal commentary.")
     p_t.add_argument("--out-dir", required=True, help="Output directory for HTR draft & confidence JSON.")
     p_t.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
     p_t.add_argument("--device", default="cpu", help="Kraken device (cpu, cuda:0, mps).")
 
     p_bt = sub.add_parser("batch-transcribe", help="Run single-load batch HTR across an entire folder of folios (4-5x faster).")
     p_bt.add_argument("--input-dir", required=True, help="Directory of manuscript folio images.")
-    p_bt.add_argument("--model", default="auto", help="Model key (auto|general|ashkenazi|italian|sephardi|geniza), Zenodo DOI, or local .mlmodel.")
+    p_bt.add_argument("--model", default="auto", help="Model key (auto|geniza|rediscover-codex|rediscover-genizah|general|ashkenazi|italian|sephardi), Zenodo DOI, or local .mlmodel.")
     p_bt.add_argument("--tradition", default="", help="Script tradition for `--model auto` routing.")
     p_bt.add_argument("--language", default="", help="Manuscript language for `--model auto` routing.")
-    p_bt.add_argument("--seg-model", default="", help="Optional zone segmentation model (sofer-mahir|biblia-main|path/to/.mlmodel).")
+    p_bt.add_argument("--seg-model", default="auto", help="Zone segmentation model (auto|biblia-main|sofer-mahir|default|path/to/.mlmodel).")
+    p_bt.add_argument("--has-margins", action="store_true", help="With `--seg-model auto`, prefer sofer-mahir for Tzurat HaDaf / marginal commentary.")
     p_bt.add_argument("--out-dir", required=True, help="Output directory for per-folio HTR drafts & JSONs.")
     p_bt.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
     p_bt.add_argument("--device", default="cpu", help="Kraken device (cpu, cuda:0, mps).")
@@ -1848,6 +2035,8 @@ def main() -> None:
     p_rs.add_argument("--out-dir", required=True, help="Output directory for htr_strips.json & htr_strips.md.")
     p_rs.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR))
     p_rs.add_argument("--device", default="cpu", help="Kraken device (cpu, cuda:0, mps).")
+    p_rs.add_argument("--prep-meta", default="", help="Optional explicit path to prep_metadata.json for segmentation_review_required gate.")
+    p_rs.add_argument("--force-review-strips", action="store_true", help="Override segmentation_review_required=true block after manual verification.")
 
     p_vc = sub.add_parser(
         "export-vision-crops",
@@ -1887,9 +2076,10 @@ def main() -> None:
         return
 
     if args.cmd == "route-model":
-        rec = resolve_recommended_model(args.tradition, args.language)
+        rec = resolve_recommended_model(args.tradition, args.language, policy=args.policy)
         info = VERIFIED_MODELS[rec]
-        print(json.dumps({"recommended_model": rec, **info}, ensure_ascii=False, indent=2))
+        plan = resolve_v5_routing_plan(args.tradition, args.language, has_margins=bool(args.has_margins))
+        print(json.dumps({"recommended_model": rec, **info, "v5_routing_plan": plan}, ensure_ascii=False, indent=2))
         return
 
     if args.cmd == "fetch-model":
@@ -1993,6 +2183,18 @@ def main() -> None:
         return
 
     if args.cmd == "recognize-strips":
+        pm_arg = Path(args.prep_meta) if getattr(args, "prep_meta", "") else None
+        gate = check_prep_review_gate(Path(args.lines_dir), prep_meta=pm_arg)
+        if gate["blocked"] and not getattr(args, "force_review_strips", False):
+            reasons_str = ", ".join(gate["reasons"])
+            print(
+                f"ERROR [REVIEW-REQUIRED]: Refusing `recognize-strips` on `{args.lines_dir}` because "
+                f"`{gate['meta_path']}` has `segmentation_review_required=true` "
+                f"(reasons: {reasons_str}; recommended_engine={gate['recommended_engine']}). "
+                "Use Kraken / Sofer-Mahir instead, or pass `--force-review-strips` after manual inspection.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
         recommended = resolve_recommended_model(args.tradition, args.language)
         model_spec = recommended if args.model == "auto" else args.model
         mp = Path(model_spec)
@@ -2008,6 +2210,8 @@ def main() -> None:
             catchword_path=cw,
             include_uncovered=bool(args.include_uncovered),
             uncovered_manifest=um,
+            prep_meta=pm_arg,
+            force_review_strips=bool(getattr(args, "force_review_strips", False)),
         )
         print(
             json.dumps(
@@ -2106,19 +2310,24 @@ def main() -> None:
 
     recommended = resolve_recommended_model(args.tradition, args.language)
     model_spec = recommended if args.model == "auto" else args.model
-    if recommended == "geniza" and model_spec in ("general", "ashkenazi", "italian", "sephardi"):
+    if model_spec in ("ashkenazi", "italian", "sephardi"):
         print(
-            f"WARNING [MODEL-MISMATCH]: Tradition='{args.tradition}' / Language='{args.language}' detected, "
-            f"but European bookhand model '{model_spec}' was selected. Strongly recommended: `--model geniza` (MiDRASH_Gen_01)!",
+            f"WARNING [LEGACY-MODEL]: Legacy 2021 single-tradition model '{model_spec}' was requested. "
+            "Stage 2 clean benchmarks proved `--model geniza` (MiDRASH_Gen_01) outperforms legacy BiblIA "
+            "tradition models across ALL 4 traditions (6.10% vs 9.75%-14.60% CER).",
             file=sys.stderr,
         )
     mp = Path(model_spec)
     if not mp.exists():
         mp = fetch_model(model_spec, Path(args.models_dir))
     smp: Optional[Path] = None
-    if args.seg_model:
-        cand = Path(args.seg_model)
-        smp = cand if cand.exists() else fetch_seg_model(args.seg_model, Path(args.models_dir))
+    seg_spec = (args.seg_model or "").strip()
+    if seg_spec == "auto":
+        plan = resolve_v5_routing_plan(args.tradition, args.language, has_margins=bool(getattr(args, "has_margins", False)))
+        seg_spec = plan["recommended_seg_model"]
+    if seg_spec and seg_spec != "default":
+        cand = Path(seg_spec)
+        smp = cand if cand.exists() else fetch_seg_model(seg_spec, Path(args.models_dir))
 
     if args.cmd == "batch-transcribe":
         in_dir = Path(args.input_dir)

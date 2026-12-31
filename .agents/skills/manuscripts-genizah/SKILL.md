@@ -12,16 +12,16 @@ description: >
   accuracy-first triage, active-learning ketos fine-tuning, and scribe anchors.
 ---
 
-# קריאת כתבי יד עתיקים מכל המסורות, ערבית-יהודית, גניזה ומחקר במאגרים (v3.5)
+# קריאת כתבי יד עתיקים מכל המסורות, ערבית-יהודית, גניזה ומחקר במאגרים (v5.1)
 
 כישור זה מספק מתודולוגיה פלאוגרפית וקודיקולוגית מלאה לכל מסורות הכתב העברי — **אשכנזי, איטלקי, ספרדי ופרובנסלי (כולל סוליטריאו), ביזנטי, מגרבי ("מעאלק"), תימני, מזרחי/פרסי/קראי (ערבית-יהודית), משקט ביידיש וגניזת קהיר** — כולל כתבי יד קשים במיוחד (נייר עם דיו מרוחה/ספוגה, דהויים, מוכתמים, פלימפססט, צנזורה, צורת הדף וקודקסים ארוכים של 100+ דפים).
 
-> **עיקרון-על של v3.5:** כל כלי או האצה נועדו **להגביה דיוק** — לעולם לא מדלגים על אימות עין בשורות קשות ולעולם לא מעתיקים מילה מטושטשת מהזיכרון או ממהדורה מדעית בלי אימות אות-אחר-אות מול הסריקה.
+> **עיקרון-על של v5.1:** כל כלי או האצה נועדו **להגביה דיוק** — לעולם לא מדלגים על אימות עין בשורות קשות ולעולם לא מעתיקים מילה מטושטשת מהזיכרון או ממהדורה מדעית בלי אימות אות-אחר-אות מול הסריקה.
 > **הערת פרטיות לכתבי יד שלא פורסמו:** במסלול החינמי של Gemini API, נתוני הבקשות עשויים לשמש את גוגל לשיפור מוצרים. בצילומי מאגרים ציבוריים (כתיב, OPenn / הספרייה הבריטית, CUDL, בודליאנה, DigiVatLib, Gallica) אין מגבלה; לצילומים פרטיים שטרם פורסמו השתמש במפתח API בתשלום או ב-Kraken + `ketos` מקומי (`run_htr.py`).
 
 ---
 
-## 1. נוהל חובה לפענוח תמונת כתב יד (6 שלבים — v3.5)
+## 1. נוהל חובה לפענוח תמונת כתב יד (6 שלבים — v5.1)
 
 ### שלב 0: הורדה ברזולוציה מלאה ובדיקת איכות סריקה (`fetch_iiif.py` — חובה לפני קריאה!)
 
@@ -72,29 +72,59 @@ python3 "<SKILL_DIR>/scripts/enhance_manuscript.py" \
 
 - קרא תחילה את `07_lines_overview.png` (ודא שאין פסי כיתוב/כריכה בשורות ושה-`CW` הירוק לוכד את מילת השמירה), ואז קרא את רצועות השורות ב-`line_groups/` (או `lines/`).
 
-### שלב 1ב: ניתוב אוטומטי של מודל HTR לפי מסורת + סגמנטציית `sofer_mahir` (`run_htr.py` v3.5)
+### שלב 1ב: ניתוב אוטומטי מכויל אמפירית (v5.1) + סגמנטציית `biblia-main` / `sofer-mahir` והסלמה סלקטיבית (`run_htr.py` + `selective_adjudicate.py`)
 
-**חשוב:** מודלי BiblIA (`ashkenazi`, `italian`, `sephardi`) אומנו על כתב ספרים אירופי ולא מתאימים לערבית-יהודית או כתב מזרחי/קראי! ב-v3.5, `--model auto` מנתב אוטומטית כתב **מזרחי, קראי, תימני, פרסי, ביזנטי, גניזה או שפה ערבית-יהודית** אל **`geniza` (`MiDRASH_Gen_01.mlmodel`, Zenodo `17931017`)**, ומתריע (`WARNING [MODEL-MISMATCH]`) אם נבחר מודל אירופי בטעות. לדפים עם דיו מרוחה, גלוסות או שומרי דף עדיף להפעיל **`--seg-model sofer-mahir`** במקום פרופיל שורות אופקי:
+**ממצאי תחרות המנועים הנקייה (שלב ב׳ — 18 דפים נקיים, 760 שורות, 0 זיהום):**
+- **זיהוי HTR (`--model auto`):** המודל **`geniza` (`MiDRASH_Gen_01.mlmodel`, Zenodo `17931017`, ללא בינאריזציה)** ניצח בכל 4 מסורות הכתב (`6.10%` CER כללי: `3.60%` ספרדי, `3.78%` מזרחי/תימני, `6.38%` איטלקי, `11.52%` אשכנזי), והביס פי 2.1–2.5 את מודלי המסורות הישנים מ-2021 (`Ashkenazi_01`, `Sephardi_01`, `Italian_01`) גם במסורת הבית שלהם. לכן ב-v5.1 `--model auto` מנתב את **כל המסורות** אל `geniza`, ומצמיד כשותף קונצנזוס משני את **`rediscover-codex` (`hebrew_codex_biblia_ft.mlmodel`, #2 בכל המסורות — `8.19%` CER)**.
+- **סגמנטציה (`--seg-model auto`):** המודל **`biblia-main` (`BiblIA_main_seg`)** ניצח ב-Stage 2A עם **Text Line F1 של `99.54%`** וסדר קריאה **`τ = 0.998`** (16/18 דפים בהתאמה מדויקת), ולכן הוא ברירת המחדל; לדפי צורת הדף עם גלוסות שוליים יש להעביר `--has-margins` (מנתב ל-`sofer-mahir`), ו-`enhance_manuscript.py` משמש כ-Fallback (`τ = 1.000`).
+- **שער הסלמה סלקטיבי (`selective_adjudicate.py`):** טקסט מקונצנזוס Top-2 (`5.52%` CER) + זקיף שלישי א-סימטרי (`BiblIA_01` לדגלול בלבד, ללא שינוי טקסט) + שומרי זוגות בלבול ומילים מחוברות — מגיע ל-`0.13%–0.16%` שגיאות שקטות ו-`97.4%–97.9%` Flag Recall בספרדי (`94.3%` באיטלקי) ומזהה אוטומטית חריגת תחום (`domain_shift_detected`) ל-Vision מלא או `ketos` few-shot.
 
 ```bash
-# בדיקת ניתוב המודל המומלץ למסורת ושפה
-python3 "<SKILL_DIR>/scripts/run_htr.py" route-model --tradition oriental-karaite --language judeo-arabic
+# בדיקת תוכנית הניתוב המלאה v5.1 למסורת ושפה
+python3 "<SKILL_DIR>/scripts/run_htr.py" route-model --tradition ashkenazi --language hebrew
 
-# דף בודד עם ניתוב אוטומטי + סגמנטציית sofer-mahir
+# דף בודד עם ניתוב אוטומטי v5.1 (MiDRASH_Gen_01 + biblia-main; הוסף --has-margins לצורת הדף)
 python3 "<SKILL_DIR>/scripts/run_htr.py" transcribe \
-  --input "<PATH_TO_IMAGE>" --model auto --tradition oriental-karaite --language judeo-arabic \
-  --seg-model sofer-mahir --out-dir "<SCRATCH_DIR>/htr_out"
+  --input "<PATH_TO_IMAGE>" --model auto --seg-model auto --tradition oriental-karaite --language judeo-arabic \
+  --out-dir "<SCRATCH_DIR>/htr_out"
 
 # קונטרס / ספר שלם (טעינת מודל פעם אחת — מהיר פי 4–5 בדיוק זהה!)
 python3 "<SKILL_DIR>/scripts/run_htr.py" batch-transcribe \
-  --input-dir "<FOLIOS_DIR>" --model auto --tradition oriental-karaite --language judeo-arabic \
-  --seg-model sofer-mahir --out-dir "<SCRATCH_DIR>/htr_out"
+  --input-dir "<FOLIOS_DIR>" --model auto --seg-model auto --tradition sephardi --language hebrew \
+  --out-dir "<SCRATCH_DIR>/htr_out"
+
+# בניית רשימת מטרות הסלמה סלקטיביות ל-Vision מקונצנזוס Top-2 + זקיף BiblIA_01
+python3 "<SKILL_DIR>/scripts/selective_adjudicate.py" select-targets \
+  --primary "<SCRATCH_DIR>/htr_midrash.json" --secondary "<SCRATCH_DIR>/htr_rediscover.json" \
+  --sentinel "<SCRATCH_DIR>/htr_biblia.json" --tradition sephardi --profile stage3_high_recall \
+  --out "<SCRATCH_DIR>/vision_escalation_targets.json"
+
+# שלב ד׳ (v5.1): הכרעת Vision סלקטיבית על רצועות מוסלמות בלבד + מגן היסט/עריכה חדשה + ייצוא ketos
+# ממצא אמפירי v5.1: הפעל gemini-helium המלא להכרעה אקדמית (0.14% CER ו-0.05% Silent Error בספרד);
+# gemini-3.5-flash-lite מיועד לטיוטה מהירה בלבד עם strict_lite_guard=True ואינו מחליף ketos בכתב אשכנזי רהוט-למחצה.
+python3 "<SKILL_DIR>/scripts/vision_adjudicate.py" benchmark-stage4 \
+  --profile stage3_high_recall --model gemini-helium --evaluate-only \
+  --out-json "<SKILL_DIR>/references/stage4_results.json"
+
+python3 "<SKILL_DIR>/scripts/vision_adjudicate.py" export-ketos-pack \
+  --stage4-folio-json "<SCRATCH_DIR>/vision_folio.json" --out-dir "<SCRATCH_DIR>/ketos_pack"
+
+# תיקון 4-שכבתי ייעודי לכתבי יד אשכנזיים (מרובע ורהוט-למחצה — v5.1):
+# שכבה 1: נירמול RTL של עמודות (פותרת 3/3 שורות מוחמצות ב-BSB Cod. hebr. 5 -> 0/760) + חילוץ פערי דיו.
+# שכבה 2: עוגן סופר חזותי אוטומטי (auto_scribe_anchor.jpg) + קריאת דיו-תחילה (למודל Gemini 4 מלא בלבד).
+# שכבה 3: חיתוך זוגות .png + .gt.txt עם אוגמנטציה פלאוגרפית ואימון ketos (Kraken 7.3: -f path --base-dir R --resize union).
+# שכבה 4: מודל בסיס ייעודי Ashkenazi_SemiCursive_v51.mlmodel (מזוהה אוטומטית ב-run_htr.py כאשר קיים מקומית).
+python3 "<SKILL_DIR>/scripts/ashkenazi_pipeline.py" rescue-lines --folio-id bsb-cod-hebr-5-1-72r
+python3 "<SKILL_DIR>/scripts/ashkenazi_pipeline.py" prepare-ketos-dataset \
+  --folio-json "<SCRATCH_DIR>/vision_folio.json" --image "<FOLIO_FULL.jpg>" --out-dir "<SCRATCH_DIR>/ketos_ashk"
+python3 "<SKILL_DIR>/scripts/ashkenazi_pipeline.py" train-ashkenazi-model \
+  --dataset-dir "<SCRATCH_DIR>/ketos_ashk" --device cuda:0 --epochs 25
 
 # הצמדת גלוסות שוליים ותיקונים בין-שורתיים לשורת הטקסט העיקרי מקובץ ALTO-XML
 python3 "<SKILL_DIR>/scripts/run_htr.py" align-glosses --alto "<FOLIO_HTR.alto.xml>" --output "<READING_ORDER.md>"
 ```
 
-> **הערת רישיון (`CC-BY-NC-SA-4.0`):** מודל הגניזה (`geniza` — `MiDRASH_Gen_01.mlmodel`, Zenodo `10.5281/zenodo.17931017`) ומודלי הסגמנטציה של `dstoekl/sofer_mahir` (`sofer-mahir`, `biblia-main`) מופצים ברישיון **לא-מסחרי (`CC-BY-NC-SA-4.0`)** למחקר אקדמי.
+> **הערת רישיון (`CC-BY-NC-SA-4.0`):** המודלים `geniza` (`MiDRASH_Gen_01.mlmodel`, Zenodo `10.5281/zenodo.17931017`), `rediscover-codex` (`hebrew_codex_biblia_ft.mlmodel`), ומודלי הסגמנטציה של `dstoekl/sofer_mahir` (`sofer-mahir`, `biblia-main`) מופצים ברישיון **לא-מסחרי (`CC-BY-NC-SA-4.0`)** למחקר אקדמי.
 
 ### שלב 1ג: טריאז' דיוק-תחילה וחיתוך תקריבים אוטומטי (`triage_manuscript.py`)
 

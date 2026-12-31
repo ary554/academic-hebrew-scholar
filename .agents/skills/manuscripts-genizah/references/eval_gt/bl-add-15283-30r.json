@@ -1,0 +1,402 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15283-30r",
+  "manuscript_id": "BL_Add_MS_15283",
+  "folio": "30r",
+  "tradition": "sephardi",
+  "script_style": "sephardi_semi_cursive",
+  "passage": "Genesis 32:10-32:26",
+  "columns": 2,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+  "source_master_sha256": "56f3c783e10791eb43d2560a9c7adf47e1faa5f0b83a514e66d71395c26d1f94",
+  "image_dimensions": [
+    4606,
+    6662
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 42,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "אלי שוב לארצך ולמולדתך ואי ~",
+      "letters_len": 26,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "ואיטיבה עמך קטנתי מכל",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "החסדים ומכל האמת אשר עשית",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "את עבדך כי במקלי עברתי את",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "הירדן הזה ועתה הייתי לשני",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "מחנות הצילני נא מיד אחי מיד",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "עשו כי ירא אנכי אתו פן יבוא",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "והכני אם על בנים ואתה אמרת",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "היטב איטיב עמך ושמתי את",
+      "letters_len": 23,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "זרעך כחול הים אשר לא יספר",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "מרב וילן שם בלילה ההוא ויקח",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "מן הבא בידו מנחה לעשו אחיו",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "עזים מאתים ותישים עשרים",
+      "letters_len": 23,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "רחלים מאתים ואילים עשרים",
+      "letters_len": 24,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "גמלים מיניקות ובניהם שלשים",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "פרות ארבעים ופרים עשרה",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "אתנת עשרים ועירם עשרה",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "ויתן ביד עבדיו עדר עדר לבדו",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "ויאמר אל עבדיו עברו לפני",
+      "letters_len": 24,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "ורוח תשימו בין עדר ובין עדר",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "ויצו את הראשון לאמר כי יפגשך",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 2,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "עשו אחי ושאלך לאמר למי אתה",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 2,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "ואנה תלך ולמי אלה לפניך ואמרת",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 2,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "לעבדך ליעקב מנחה הוא שלוחה",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 2,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "לאדני לעשו והנה גם הוא אחרינו",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 2,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "ויצו גם את השני גם את השלישי",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 2,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "גם את כל ההלכים אחרי העדרים",
+      "letters_len": 27,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 28,
+      "column": 2,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "לאמר כדבר הזה תדברון אל",
+      "letters_len": 23,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 29,
+      "column": 2,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "עשו במצאכם אתו ואמרתם",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 30,
+      "column": 2,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "גם הנה עבדך יעקב אחרינו כי",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "אמר אכפרה פניו במנחה",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "ההלכת לפני ואחרי כן אראה",
+      "letters_len": 24,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "פניו אולי ישא פני ותעבר המנחה",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "על פניו והוא לן בלילה ההוא",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "במחנה ויקם בלילה הוא ויקח",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "את שתי נשיו ואת שתי שפחתיו",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "ואת אחד עשר ילדיו ויעבר",
+      "letters_len": 23,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "את מעבר יבק ויקחם ויעברם",
+      "letters_len": 24,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "את הנחל ויעבר את אשר לו",
+      "letters_len": 23,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "ויותר יעקב לבדו ויאבק איש",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "עמו עד עלות השחר וירא כי",
+      "letters_len": 24,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "לא יכל לו ויגע בכף ירכו ותקע",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-26973-20r",
+  "manuscript_id": "BL_Add_MS_26973",
+  "folio": "20r",
+  "tradition": "italian",
+  "script_style": "italian_semi_cursive",
+  "passage": "Psalms 26:9-27:5",
+  "columns": 1,
+  "vocalized_in_ms": false,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+  "source_master_sha256": "c2d1149569309755765c653ef671a0076d9378fddf96e4eba6bb91ab23dacd14",
+  "image_dimensions": [
+    4051,
+    5623
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 13,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "תאסוף עם חטאים נפשי ועם אנשי דמ ~",
+      "letters_len": 31,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "דמים חיי אשר בידיהם זמה וימינם מלא ~",
+      "letters_len": 34,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "רגלי עמדה במישור במקהלים אברך יי",
+      "letters_len": 32,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "לדוד יי אורי וישעי ממי א ~",
+      "letters_len": 24,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "אירא יי מעוז חיי ממי אפחד בקרוב עלי",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "מרעים לאכול את בשרי צרי ואיבי לי",
+      "letters_len": 32,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "המה כשלו ונפלו אם תחנה עלי מחנה",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "לא יירא לבי אם תקום עלי מלחמה בזא ~",
+      "letters_len": 33,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "בזאת אני בוטח אחת שאלת מאת יי",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "אותה אבקש שבתי בבית יי כל ימי חיי",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "לחזות בנועם יי ולבקר בהכלו כי יצפ ~",
+      "letters_len": 33,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "יצפנני בסכה ביום רעה יסתירני בסתר",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    }
+  ]
+}

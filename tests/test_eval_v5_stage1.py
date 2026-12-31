@@ -1,0 +1,409 @@
+#!/usr/bin/env python3
+"""
+Unit & Integration Tests for manuscripts-genizah v5.1 Stage 1:
+- TRANSCRIPTION_CONVENTIONS.md compliance
+- model_provenance.json anti-contamination verification (145 BiblIA MS IDs, Vat.ebr.30 vs 31)
+- clean_eval_manifest.json split isolation & zero-image checks
+- evaluate_pipeline.py (3-channel CER/WER, silent error rate, flag recall, review burden,
+  layout Line F1 / reading order / region type / timing, 95% bootstrap CI,
+  10% residual audit, blind review pack builder, 2-run byte-identical reproducibility)
+- review_disagreements.html offline & blinding checks
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import unicodedata
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL_DIR = ROOT / ".agents" / "skills" / "manuscripts-genizah"
+SCRIPTS_DIR = SKILL_DIR / "scripts"
+REFS_DIR = SKILL_DIR / "references"
+
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import evaluate_pipeline as ep  # noqa: E402
+
+
+class TestStage1DiplomaticEvaluation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.provenance = json.loads((REFS_DIR / "model_provenance.json").read_text(encoding="utf-8"))
+        cls.manifest = json.loads((REFS_DIR / "clean_eval_manifest.json").read_text(encoding="utf-8"))
+
+    # --- 1. Normalization & Dialect Conversion ---
+
+    def test_01_nfkd_to_nfc_and_final_letters_preserved(self) -> None:
+        # MiDRASH NFKD input + bidi marks + final letters must preserve final forms in NFC
+        nfkd = unicodedata.normalize("NFKD", "\u200fשלום רבך םןףץ\u200e")
+        norm = ep.normalize_diplomatic_dialect(nfkd, dialect="midrash")
+        self.assertEqual(norm, unicodedata.normalize("NFC", "שלום רבך םןףץ"))
+        ch = ep.extract_channels(norm)
+        self.assertEqual(ch["letters"], "שלום רבך םןףץ")
+
+    def test_02_biblia_and_midrash_dialect_mapping(self) -> None:
+        biblia_line = "אמ' ^רש\"י^ [[טעות]] ///"
+        midrash_line = "אמ' (רש\"י) [[טעות]] []"
+        b_norm = ep.normalize_diplomatic_dialect(biblia_line, dialect="biblia")
+        m_norm = ep.normalize_diplomatic_dialect(midrash_line, dialect="midrash")
+        self.assertEqual(b_norm, "אמ׳ <רש״י> {טעות} ~")
+        self.assertEqual(m_norm, "אמ׳ <רש״י> {טעות} ~")
+
+    def test_03_three_channel_extraction_and_vocalization(self) -> None:
+        line = "וַיֹּאמֶר ה׳ [השלם] <אליו> {לא} [...] ג̇ד̇ [?] ~"
+        ch_unvoc = ep.extract_channels(line, vocalized=False)
+        # Editorial restoration [השלם] & lacuna [...] & ~ excluded from letters; <אליו> and {לא} kept
+        self.assertEqual(ch_unvoc["letters"], "ויאמר ה אליו לא גד")
+        self.assertIn("ה:׳", ch_unvoc["abbreviations"])
+        self.assertIn("ג:\u0307", ch_unvoc["abbreviations"])
+        self.assertIn("ד:\u0307", ch_unvoc["abbreviations"])
+        self.assertEqual(
+            ch_unvoc["diplomatic_marks"],
+            ["ADD_OPEN", "ADD_CLOSE", "DEL_OPEN", "DEL_CLOSE", "LACUNA", "UNCERTAIN", "LINEFILLER"],
+        )
+        # Last letter before [?] is 'ד' (index len-1) -> auto-flagged
+        self.assertEqual(ch_unvoc["uncertain_letter_indices"], [len(ch_unvoc["letters"]) - 1])
+
+        # With vocalized=True, niqqud is retained in letters channel
+        ch_voc = ep.extract_channels("וַיֹּאמֶר", vocalized=True)
+        self.assertGreater(len(ch_voc["letters"]), len("ויאמר"))
+
+    def test_04_ligature_folding_toggle(self) -> None:
+        line = "ﭏהים ײ"
+        ch_fold = ep.extract_channels(line, fold_ligatures=True)
+        ch_strict = ep.extract_channels(line, fold_ligatures=False)
+        self.assertEqual(ch_fold["letters"], "אלהים יי")
+        self.assertEqual(ch_strict["letters"], "ﭏהים ײ")
+
+    # --- 2. Verification States: Silent Error Rate, Flag Recall, Burden, Approval ---
+
+    def test_05_silent_vs_flagged_substitution(self) -> None:
+        gt = "בראשית ברא אלהים"
+        # 1 error at index 11 ('ב' instead of 'א')
+        pred_unflagged = {"text": "בראשית ברא בלהים"}
+        s_unflagged = ep.score_line(gt, pred_unflagged)
+        self.assertEqual(s_unflagged["verification"]["silent_errors"], 1)
+        self.assertEqual(s_unflagged["verification"]["flag_recall"], 0.0)
+        self.assertGreater(s_unflagged["verification"]["silent_error_rate"], 0.0)
+
+        pred_flagged = {"text": "בראשית ברא בלהים", "flagged_indices": [11]}
+        s_flagged = ep.score_line(gt, pred_flagged)
+        self.assertEqual(s_flagged["verification"]["silent_errors"], 0)
+        self.assertEqual(s_flagged["verification"]["flagged_errors"], 1)
+        self.assertEqual(s_flagged["verification"]["flag_recall"], 1.0)
+        self.assertEqual(s_flagged["verification"]["silent_error_rate"], 0.0)
+        self.assertAlmostEqual(s_flagged["verification"]["review_burden_pct"], 1.0 / len(gt), places=6)
+
+    def test_06_deletion_cannot_bypass_silent_error_rate(self) -> None:
+        gt = "שלום רב"
+        # Omitted 'ו' without flagging neighboring chars -> MUST be a silent error!
+        s_silent_del = ep.score_line(gt, {"text": "שלם רב"})
+        self.assertEqual(s_silent_del["verification"]["total_errors"], 1)
+        self.assertEqual(s_silent_del["verification"]["silent_errors"], 1)
+        self.assertEqual(s_silent_del["verification"]["flag_recall"], 0.0)
+
+        # If neighboring char index 1 ('ל') is flagged, the deletion is surfaced to the scholar
+        s_caught_del = ep.score_line(gt, {"text": "שלם רב", "flagged_indices": [1]})
+        self.assertEqual(s_caught_del["verification"]["silent_errors"], 0)
+        self.assertEqual(s_caught_del["verification"]["flag_recall"], 1.0)
+
+    def test_07_explicit_chars_state_and_uncertain_autoflag(self) -> None:
+        gt = "דבר"
+        pred = {
+            "chars": [
+                {"ch": "ד", "state": "verified", "conf": 0.99},
+                {"ch": "כ", "state": "flagged", "conf": 0.41},
+                {"ch": "ר", "state": "verified", "conf": 0.98},
+            ]
+        }
+        s = ep.score_line(gt, pred)
+        self.assertEqual(s["verification"]["silent_errors"], 0)
+        self.assertEqual(s["verification"]["flag_recall"], 1.0)
+        self.assertEqual(s["verification"]["unresolved_flags"], 1)
+
+        # Uncertain [?] auto-flags preceding letter even without flagged_indices
+        s_unc = ep.score_line("דבר", {"text": "דכ[?]ר"})
+        self.assertEqual(s_unc["verification"]["silent_errors"], 0)
+        self.assertEqual(s_unc["verification"]["flag_recall"], 1.0)
+
+    # --- 3. Layout Metrics: Line F1 (IoU 0.5), Reading Order, Region Type, Timing ---
+
+    def test_08_line_f1_reading_order_region_type_and_timing(self) -> None:
+        gt_geoms = [
+            [[0, 0], [100, 0], [100, 20], [0, 20]],     # polygon format
+            [0, 30, 100, 50],                           # bbox format
+            [0, 60, 100, 80],
+        ]
+        # Swap order of line 1 and line 2 in predictions to test reading-order inversion
+        pred_geoms = [
+            [2, 1, 99, 20],     # matches gt 0
+            [0, 61, 100, 81],   # matches gt 2
+            [0, 31, 98, 51],    # matches gt 1
+        ]
+        lf1 = ep.compute_line_f1(gt_geoms, pred_geoms, iou_threshold=0.5)
+        self.assertEqual(lf1["tp"], 3)
+        self.assertAlmostEqual(lf1["f1"], 1.0, places=6)
+
+        ro = ep.compute_reading_order_metrics(lf1["matched_pairs"])
+        # Pairs: (0,1)->pred(0,2) concordant; (0,2)->pred(0,1) concordant; (1,2)->pred(2,1) inversion!
+        self.assertEqual(ro["total_pairs"], 3)
+        self.assertEqual(ro["inversions"], 1)
+        self.assertAlmostEqual(ro["concordance_accuracy"], 2.0 / 3.0, places=6)
+        self.assertAlmostEqual(ro["kendall_tau"], 1.0 / 3.0, places=6)
+
+        rt = ep.compute_region_type_metrics(
+            ["Main", "Main", "Margin"],
+            ["Main", "Margin", "Main"],  # matches pred idx 0->gt0(Main), pred idx 1->gt2(Margin), pred idx 2->gt1(Main)
+            lf1["matched_pairs"],
+        )
+        self.assertAlmostEqual(rt["accuracy"], 1.0, places=6)
+        self.assertAlmostEqual(rt["macro_f1"], 1.0, places=6)
+
+        tim = ep.compute_timing_stats([10.0, 20.0, 30.0, 40.0])
+        self.assertAlmostEqual(tim["mean_seconds_per_page"], 25.0, places=6)
+        self.assertAlmostEqual(tim["median_seconds_per_page"], 25.0, places=6)
+        self.assertAlmostEqual(tim["p95_seconds_per_page"], 40.0, places=6)
+
+    # --- 4. Real Provenance & Anti-Contamination Verification ---
+
+    def test_09_real_provenance_145_biblia_and_vat_ebr_30_vs_31(self) -> None:
+        biblia = self.provenance["datasets"]["biblia_zenodo_5167263"]
+        by_trad = biblia["manuscripts_by_tradition"]
+        self.assertEqual(len(by_trad["ashkenazi"]), 56)
+        self.assertEqual(len(by_trad["italian"]), 26)
+        self.assertEqual(len(by_trad["sephardi"]), 63)
+        total_unique = len(set(by_trad["ashkenazi"] + by_trad["italian"] + by_trad["sephardi"]))
+        self.assertEqual(total_unique, 145)
+        self.assertFalse(biblia["vat_ebr_30_present"])
+
+        # Vat.ebr.30 MUST be clean for BiblIA_01, Italian_01, MiDRASH_Gen_01
+        vat30 = {
+            "id": "vat-ebr-30-50v",
+            "manuscript_id": "BAV_Vat.ebr.30",
+            "shelfmark": "Vat.ebr.30 f. 50v",
+            "collection": "BAV Vatican",
+            "dataset_tags": ["external_v47"],
+        }
+        for model in ("BiblIA_01", "Italian_01", "MiDRASH_Gen_01", "kraken_blla_default"):
+            res = ep.check_folio_contamination(vat30, model, self.provenance)
+            self.assertEqual(res["status"], "clean", msg=f"Vat.ebr.30 failed for {model}: {res}")
+            self.assertFalse(res["exclude_from_clean_avg"])
+
+        # Vat.ebr.31 MUST be seen=True for BiblIA_01 and Italian_01, but CLEAN for ppocrv6 and blla
+        vat31 = {
+            "id": "vat-ebr-31-10r",
+            "manuscript_id": "BAV_Vat.ebr.31",
+            "shelfmark": "Vat.ebr.31 f. 10r",
+            "collection": "BAV Vatican",
+            "dataset_tags": [],
+        }
+        for model in ("BiblIA_01", "Italian_01", "SoferMahir_seg", "rediscover_codex_biblia_ft"):
+            res = ep.check_folio_contamination(vat31, model, self.provenance)
+            self.assertEqual(res["status"], "seen", msg=f"Vat.ebr.31 not seen for {model}")
+            self.assertTrue(res["seen"])
+            self.assertTrue(res["exclude_from_clean_avg"])
+
+        for model in ("rediscover_genizah_ppocrv6_ft", "kraken_blla_default", "enhance_manuscript_v47"):
+            res = ep.check_folio_contamination(vat31, model, self.provenance)
+            self.assertEqual(res["status"], "clean", msg=f"Vat.ebr.31 should be clean for {model}")
+
+    def test_10_genizah_overlap_vs_non_genizah_oriental_clean(self) -> None:
+        cudl = {
+            "id": "ts-13j13-3",
+            "manuscript_id": "CUDL_T-S_13J13.3",
+            "collection": "CUDL",
+            "dataset_tags": ["cairo_genizah"],
+        }
+        bl_karaite = {
+            "id": "bl-or-2525-72v",
+            "manuscript_id": "BL_Or_2525",
+            "collection": "British Library (OPenn)",
+            "dataset_tags": ["dev_v47"],
+        }
+        r_cudl_mid = ep.check_folio_contamination(cudl, "MiDRASH_Gen_01", self.provenance)
+        self.assertEqual(r_cudl_mid["status"], "potential_overlap")
+        self.assertTrue(r_cudl_mid["exclude_from_clean_avg"])
+
+        r_cudl_bib = ep.check_folio_contamination(cudl, "BiblIA_01", self.provenance)
+        self.assertEqual(r_cudl_bib["status"], "clean")
+
+        r_bl_mid = ep.check_folio_contamination(bl_karaite, "MiDRASH_Gen_01", self.provenance)
+        self.assertEqual(r_bl_mid["status"], "clean")
+
+    # --- 5. Real Manifest Audit & Split Leakage Guard ---
+
+    def test_11_real_manifest_passes_all_isolation_and_zero_image_checks(self) -> None:
+        audit = ep.validate_manifest(self.manifest, self.provenance, references_dir=REFS_DIR)
+        self.assertTrue(audit["valid"], msg=f"Manifest audit failed: {audit}")
+        self.assertEqual(audit["manuscript_split_leaks"], {})
+        self.assertEqual(audit["biblia_contamination_leaks"], [])
+        self.assertEqual(audit["stray_image_binaries"], [])
+        self.assertEqual(audit["total_entries"], 28)
+        expected_gt = {
+            "ashkenazi": 216,
+            "sephardi": 195,
+            "italian": 175,
+            "oriental_genizah_yemenite": 174,
+        }
+        for trad, exp_lines in expected_gt.items():
+            self.assertTrue(audit["traditions"][trad]["pool_meets_min_target"], msg=f"{trad} pool below 150")
+            self.assertTrue(audit["traditions"][trad]["gt_meets_min_target"], msg=f"{trad} verified GT below 150")
+            self.assertEqual(audit["traditions"][trad]["clean_eval_verified_gt_lines"], exp_lines)
+
+        # Synthetic split leakage MUST be caught!
+        leaky = json.loads(json.dumps(self.manifest))
+        leaky["entries"].append({
+            "id": "bl-or-2525-99r-leak",
+            "manuscript_id": "BL_Or_2525",
+            "tradition": "oriental_genizah_yemenite",
+            "split": "clean_holdout",
+            "expected_lines": 18,
+            "verified_gt_lines": 0,
+        })
+        leaky_audit = ep.validate_manifest(leaky, self.provenance)
+        self.assertFalse(leaky_audit["valid"])
+        self.assertIn("BL_Or_2525", leaky_audit["manuscript_split_leaks"])
+
+    def test_16_all_four_traditions_gt_files_verified_and_canonical(self) -> None:
+        verified_entries = [
+            e for e in self.manifest["entries"] if e.get("gt_status") == "verified_diplomatic_gt"
+        ]
+        self.assertEqual(len(verified_entries), 18)
+        totals = {
+            "ashkenazi": 0,
+            "sephardi": 0,
+            "italian": 0,
+            "oriental_genizah_yemenite": 0,
+        }
+        for entry in verified_entries:
+            gt_rel = entry.get("gt_path")
+            self.assertIsNotNone(gt_rel)
+            gt_file = REFS_DIR / gt_rel
+            self.assertTrue(gt_file.is_file(), msg=f"Missing GT file {gt_file}")
+            gt_doc = json.loads(gt_file.read_text(encoding="utf-8"))
+            self.assertEqual(gt_doc["folio_id"], entry["id"])
+            self.assertEqual(gt_doc["manuscript_id"], entry["manuscript_id"])
+            self.assertEqual(gt_doc["source_master_sha256"], entry["sha256"])
+            self.assertEqual(len(gt_doc["lines"]), entry["verified_gt_lines"])
+            for line in gt_doc["lines"]:
+                txt = line["gt_text"]
+                self.assertEqual(txt, unicodedata.normalize("NFC", txt))
+                ch = ep.extract_channels(txt, vocalized=False)
+                self.assertGreater(len(ch["letters"]), 0)
+            totals[entry["tradition"]] += len(gt_doc["lines"])
+        self.assertEqual(totals["ashkenazi"], 216)
+        self.assertEqual(totals["sephardi"], 195)
+        self.assertEqual(totals["italian"], 175)
+        self.assertEqual(totals["oriental_genizah_yemenite"], 174)
+        self.assertEqual(sum(totals.values()), 760)
+
+    # --- 6. 10% Residual Error Audit ---
+
+    def test_12_residual_audit_sampler_and_gate(self) -> None:
+        approved = [
+            {"folio_id": "f1", "line_id": f"l{i:02d}", "tradition": "ashkenazi"}
+            for i in range(50)
+        ] + [
+            {"folio_id": "f2", "line_id": f"l{i:02d}", "tradition": "sephardi"}
+            for i in range(30)
+        ]
+        s1 = ep.sample_residual_audit(approved, rate=0.10, seed=42)
+        s2 = ep.sample_residual_audit(approved, rate=0.10, seed=42)
+        self.assertEqual(s1, s2)
+        # ceil(50*0.1)=5 + ceil(30*0.1)=3 = 8 lines
+        self.assertEqual(len(s1), 8)
+
+        # 0 errors over 500 chars -> passes <= 0.2% gate
+        clean_res = ep.compute_residual_error_rate(
+            [{"approved_text": "א" * 500, "audit_gt_text": "א" * 500}],
+            seed=42,
+            n_resamples=200,
+        )
+        self.assertTrue(clean_res["passes_gate"])
+        self.assertEqual(clean_res["residual_error_rate"], 0.0)
+
+        # 2 errors over 500 chars = 0.4% -> fails <= 0.2% gate
+        bad_res = ep.compute_residual_error_rate(
+            [{"approved_text": "בב" + "א" * 498, "audit_gt_text": "א" * 500}],
+            seed=42,
+            n_resamples=200,
+        )
+        self.assertFalse(bad_res["passes_gate"])
+        self.assertAlmostEqual(bad_res["residual_error_rate"], 0.004, places=6)
+
+    # --- 7. Blind Disagreement Review Pack ---
+
+    def test_13_blind_review_pack_hides_sources_and_adds_10pct_audit(self) -> None:
+        cand_lines = []
+        for i in range(20):
+            if i in (2, 7):
+                # Disagreement lines
+                cands = {"BiblIA_01": "שלום רב", "MiDRASH_Gen_01": "שלום דב"}
+            else:
+                # Unanimous agreement lines
+                cands = {"BiblIA_01": f"שורה {i}", "MiDRASH_Gen_01": f"שורה {i}"}
+            cand_lines.append({
+                "folio_id": "vat-ebr-30-50v",
+                "line_id": f"line_{i:02d}",
+                "tradition": "oriental_genizah_yemenite",
+                "candidates": cands,
+            })
+
+        pack1, key1 = ep.build_blind_review_pack(cand_lines, audit_rate=0.10, seed=42)
+        pack2, _ = ep.build_blind_review_pack(cand_lines, audit_rate=0.10, seed=42)
+        self.assertEqual(pack1, pack2)
+        self.assertTrue(pack1["blinded"])
+        self.assertFalse(pack1["source_labels_exposed"])
+        # Zero source/model names anywhere in serialized public pack
+        pack_str = json.dumps(pack1, ensure_ascii=False)
+        self.assertNotIn("BiblIA_01", pack_str)
+        self.assertNotIn("MiDRASH_Gen_01", pack_str)
+        # 10% of 20 = 2 full-line audit items included
+        self.assertEqual(pack1["full_line_audit_items"], 2)
+        # Both disagreement lines MUST be present
+        present_lines = {it["line_id"] for it in pack1["items"]}
+        self.assertIn("line_02", present_lines)
+        self.assertIn("line_07", present_lines)
+        # Blinding key preserves source attribution privately
+        self.assertEqual(len(key1["items"]), len(pack1["items"]))
+
+    # --- 8. Full Pipeline & 2-Run Byte-Identical Reproducibility Gate ---
+
+    def test_14_smoke_matrix_byte_identical_and_excludes_seen_folio(self) -> None:
+        res = ep.run_smoke_matrix(self.manifest, self.provenance, seed=42, n_resamples=300)
+        self.assertTrue(res["byte_identical_json"])
+        self.assertTrue(res["byte_identical_markdown"])
+        rep = res["report"]
+        # 4 clean folios included; 1 contaminated Vat.ebr.31 excluded!
+        self.assertEqual(rep["clean_folios_included"], 4)
+        self.assertEqual(rep["excluded_folios_count"], 1)
+        self.assertEqual(rep["excluded_folios"][0]["folio_id"], "vat-ebr-31-synthetic-leak-test")
+        self.assertTrue(rep["excluded_folios"][0]["contamination"]["seen"])
+        # All 4 traditions present and clean silent error rate = 0.0% (all synthetic errors were flagged)
+        self.assertEqual(rep["overall_clean"]["silent_error_rate"]["point"], 0.0)
+        self.assertEqual(rep["overall_clean"]["flag_recall"]["point"], 1.0)
+        for trad in ("ashkenazi", "sephardi", "italian", "oriental_genizah_yemenite"):
+            self.assertGreater(rep["by_tradition_clean"][trad]["lines_evaluated"], 0)
+            ci = rep["by_tradition_clean"][trad]["letters_cer"]
+            self.assertLessEqual(ci["ci_low"], ci["point"])
+            self.assertLessEqual(ci["point"], ci["ci_high"])
+
+    # --- 9. review_disagreements.html Offline & Blinding Check ---
+
+    def test_15_review_disagreements_html_exists_offline_and_rtl(self) -> None:
+        html_path = SCRIPTS_DIR / "review_disagreements.html"
+        self.assertTrue(html_path.is_file())
+        html = html_path.read_text(encoding="utf-8")
+        self.assertIn('dir="rtl"', html)
+        self.assertIn("full_line_audit", html)
+        self.assertIn("review_minutes_per_page", html)
+        self.assertNotIn("https://cdn", html)
+        self.assertNotIn("http://", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,855 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bsb-cod-hebr-2-98r",
+  "manuscript_id": "BSB_Cod.hebr.2",
+  "folio": "98r",
+  "tradition": "ashkenazi",
+  "script_style": "ashkenazi_square",
+  "passage": "Exodus 27:15-28:4 with Targum Onkelos",
+  "columns": 3,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+  "source_master_sha256": "358d6e129cfa6b7e81e64d5d1155f05ea73101a5560babec24fbe9d56173f4b5",
+  "image_dimensions": [
+    4837,
+    6560
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 90,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "סרדין עמודיהון תלתא",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "וסמיכיהון תלתא ול ~",
+      "letters_len": 17,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "ולשער החצר מסך",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "עשרים אמה תכלת",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "וארגמן ותולעת שני ~",
+      "letters_len": 17,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "ושש משזר מעשה",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "רקם עמדיהם ארבעה",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "ואדניהם ארבעה ולתר׳",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "דרתא פרסא עסרין",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "אמין דתכלא וארגונא",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "וצבע זהורי ובוץ שזיר",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "עבד ציר עמודיהון ~",
+      "letters_len": 16,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "ארבעה וסמיכיהון ארב׳",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "כל עמודי החצר סביב",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "מוחשקים כסף וויהם",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "כסף ואדניהם נחשת",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "כל עמודי דרתא סחסח׳",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "מיכבשין כסף וויהון",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "דכסף וסמיכיהון דנחש׳",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "ארך החצר מאה",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "באמה ורחב חמשים",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "בחמשים וקמה חמש",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "אמות שש משזר",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "ואדניהם נחשת וארכ׳",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "דדרתא מאה באמין",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "ופתיא חמשין בחמש׳",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "ורומא חמיש אמין ~",
+      "letters_len": 15,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 28,
+      "column": 1,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "gt_text": "דבוץ שזיר וסמיכיהון",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 29,
+      "column": 1,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "gt_text": "דנחשא לכל כלי המ ~",
+      "letters_len": 16,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 30,
+      "column": 1,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "gt_text": "המשכן בכל עבדתו",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "וכל יתדתיו וכל יתדת",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "החצר נחשת לכל מני",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "מישכנא בכל פלחניה",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "וכל סכוהי וכל סכי דרת׳",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "דנחשא פ",
+      "letters_len": 7,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "ואתה תצוה את",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "בני יש ~",
+      "letters_len": 6,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "ישראל ויקחו אליך",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "שמן זית זך כתית למאור",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "להעלת נר תמיד וא<נ>ת",
+      "letters_len": 18,
+      "diplomatic_marks": [
+        "ADD_OPEN",
+        "ADD_CLOSE"
+      ]
+    },
+    {
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "תפקד ית בני ישר׳ ויסבון",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "לך משח זיתא דכיא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 43,
+      "column": 2,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "כתישא לאנהרא לאד ~",
+      "letters_len": 16,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 44,
+      "column": 2,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "לאדלקא בוצינא",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 45,
+      "column": 2,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "תדירא באהל מועד",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 46,
+      "column": 2,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "מחוץ לפרכת אשר",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 47,
+      "column": 2,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "על העדת יערך אתו",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 48,
+      "column": 2,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "אהרן ובניו מערב עד",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 49,
+      "column": 2,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "בקר לפני יהוה חקת",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 50,
+      "column": 2,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "עולם לדרתם מאת בני",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 51,
+      "column": 2,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "ישראל במשכן זמנא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 52,
+      "column": 2,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "מברא לפרכתא דעל",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 53,
+      "column": 2,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "סהדותא יסדר יתיה",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 54,
+      "column": 2,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "אהרן ובנוהי מרמשא",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 55,
+      "column": 2,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "ועד צפרא ק׳ יי קים",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 56,
+      "column": 2,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "עלם לדריהון מן בני ~",
+      "letters_len": 18,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 57,
+      "column": 2,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "ישר׳ ואתה",
+      "letters_len": 8,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 58,
+      "column": 2,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "gt_text": "הקרב אליך את אהרן",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 59,
+      "column": 2,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "gt_text": "אחיך ואת בניו אתו",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 60,
+      "column": 2,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "gt_text": "מתוך בני ישראל לכהנו",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 61,
+      "column": 3,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "לי אהרן נדב ואביהוא",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 62,
+      "column": 3,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "אלעזר ואיתמר בני אהרן",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 63,
+      "column": 3,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "ואת קרב לותך ית אהרן",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 64,
+      "column": 3,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "אחוך וית בנוהי עמיה",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 65,
+      "column": 3,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "מגו בני ישר׳ לשמשא",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 66,
+      "column": 3,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "קדמי אהרן נדב ואביהו׳",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 67,
+      "column": 3,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "אלעזר ואיתמר בני אהר׳",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 68,
+      "column": 3,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "ועשית בגדי קדש לאהרן",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 69,
+      "column": 3,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "אחיך לכבוד ולתפארת",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 70,
+      "column": 3,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "ותעבד לבושי קדשא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 71,
+      "column": 3,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "לאהרן אחוך ליקר",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 72,
+      "column": 3,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "ולתשבחן ואתה תדבר",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 73,
+      "column": 3,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "אל כל חכמי לב אשר",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 74,
+      "column": 3,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "מילאתיו רוח חכמה ועשו",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 75,
+      "column": 3,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "את בגדי אהרן לקדשו",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 76,
+      "column": 3,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "לכהנו לי ואת תמליל",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 77,
+      "column": 3,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "עם כל חכימי לבא דאש ~",
+      "letters_len": 19,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 78,
+      "column": 3,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "דאשלמית עמיה רוח",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 79,
+      "column": 3,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "חכמה ויעבדון ית לבושי",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 80,
+      "column": 3,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "אהרן לקדשותיה לשמש׳",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 81,
+      "column": 3,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "קדמי ואלה הבגדים",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 82,
+      "column": 3,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "אשר יעשו חשן ואפוד",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 83,
+      "column": 3,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "ומעיל וכתנת תשבץ",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 84,
+      "column": 3,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "מיצנפת ואבנט ועשו ~",
+      "letters_len": 17,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 85,
+      "column": 3,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "בגדי קדש לאהרן אחיך",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 86,
+      "column": 3,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "ולבניו לכהנו לי ואלין",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 87,
+      "column": 3,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "לבושיא דיעבדון חשנא",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 88,
+      "column": 3,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "gt_text": "ואפודא ומעילא וכתונין",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 89,
+      "column": 3,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "gt_text": "מירמצן מיצנפן והמינין",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 90,
+      "column": 3,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "gt_text": "ויעבדון לבושי קדשא",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    }
+  ]
+}

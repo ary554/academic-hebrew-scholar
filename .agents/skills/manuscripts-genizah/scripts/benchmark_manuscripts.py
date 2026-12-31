@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Optional Live Manuscript Benchmark Runner (v4.6).
-Pure Python 3 stdlib — downloads real Cairo Genizah, British Library (OPenn), and
-National Library of Israel (Ktiv) benchmark folios on demand into a local working
-directory (NEVER committed to git), runs `enhance_manuscript.py` (and optionally
-`run_htr.py` + `verify_htr_consensus.py --normalize-fgp`), and emits a structured
-pass/fail/no-check report with line counts, deskew angles/gains, grayscale ink
-retention, download provenance, image dimensions, and separate Dev vs Held-Out tables.
+Optional Live Manuscript Benchmark Runner (v4.7).
+Pure Python 3 stdlib — downloads real Cairo Genizah, British Library (OPenn),
+National Library of Israel (Ktiv), Vatican (BAV), and Bavarian State Library (BSB Munich)
+benchmark folios on demand into a local working directory (NEVER committed to git), runs
+`enhance_manuscript.py` (and optionally `run_htr.py` + `verify_htr_consensus.py --normalize-fgp`),
+and emits a structured pass/fail/no-check report with per-column line counts, full-width bands,
+display lines, review-gate diagnostics, deskew angles/gains, grayscale ink retention,
+download provenance, image dimensions, and separate Dev / Holdout / External / External-Holdout tables.
 
 Usage:
     python3 benchmark_manuscripts.py --list
     python3 benchmark_manuscripts.py --list --split all
     python3 benchmark_manuscripts.py run --work-dir /tmp/ms_bench --targets all --split dev
     python3 benchmark_manuscripts.py run --work-dir /tmp/ms_bench --targets all --split holdout
+    python3 benchmark_manuscripts.py run --work-dir /tmp/ms_bench --targets all --split external
+    python3 benchmark_manuscripts.py run --work-dir /tmp/ms_bench --targets all --split external_holdout
 """
 
 import argparse
@@ -159,10 +162,11 @@ BENCHMARK_TARGETS: List[Dict[str, Any]] = [
         "expected_lines": 18,
         "line_tolerance": 0,
         "expected_catchwords": 1,
+        "expect_manual_review": False,
         "columns": "1",
         "ink_mode": "bled",
         "must_reject_label": False,
-        "notes": "Karaite Judeo-Arabic bled-ink paper folio: exact 18 lines + catchword 'עלי'.",
+        "notes": "Karaite Judeo-Arabic bled-ink paper folio: exact 18 lines + catchword 'עלי', no false review flag.",
     },
     {
         "id": "benzvi-4051-132",
@@ -238,6 +242,258 @@ HOLDOUT_TARGETS: List[Dict[str, Any]] = [
         "ink_mode": "auto",
         "must_reject_label": True,
         "notes": "Held-out fluent cursive Judeo-Arabic letter to Ephraim ha-Haver (exact 17 lines verified on scan).",
+    },
+]
+
+
+# Cross-Tradition External Benchmark Set (v4.7: Vatican, BSB Munich, BL/OPenn; 1-col, 2-col, 3-col, Talmud inset)
+EXTERNAL_TARGETS: List[Dict[str, Any]] = [
+    {
+        "id": "vat-ebr-30-50v",
+        "split": "external",
+        "shelfmark": "Vat.ebr.30 f. 50v",
+        "collection": "Biblioteca Apostolica Vaticana (IIIF)",
+        "source_type": "iiif_manifest",
+        "iiif_manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.30/manifest.json",
+        "page_index": 102,
+        "expected_columns": 1,
+        "expected_lines": 26,
+        "line_tolerance": 1,
+        "expected_column_lines": [26],
+        "expected_full_width_bands": 0,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "opening_closing": {
+            "col1": ["לכרכד שפעת קורות...", "וישלח את לוט..."],
+        },
+        "notes": "Oriental Midrash (Bereshit Rabbah), 1 col, 26 lines; must have no false review flag.",
+    },
+    {
+        "id": "bsb-cod-hebr-342",
+        "split": "external",
+        "shelfmark": "BSB Cod.hebr.342 f. 50v",
+        "collection": "Bayerische Staatsbibliothek Munich (IIIF)",
+        "source_type": "iiif_manifest",
+        "iiif_manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00117580/manifest",
+        "page_index": 101,
+        "expected_columns": 1,
+        "expected_lines": 23,
+        "line_tolerance": 1,
+        "expected_column_lines": [23],
+        "expected_catchwords": 1,
+        "expected_full_width_bands": 0,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "opening_closing": {
+            "col1": ["בנפשנה ותריכנה...", "לדעת ערירות הכוחות הצפונות..."],
+            "catchword": "הצפונות / ה",
+        },
+        "notes": "Italian semi-cursive B&W microfilm, 23 lines + catchword/quire signature; no false review flag.",
+    },
+    {
+        "id": "bl-or-2211-148r",
+        "split": "external",
+        "shelfmark": "BL Or. 2211 f. 148r",
+        "collection": "British Library via OPenn (CC Public Domain Mark 1.0)",
+        "source_type": "openn_tei",
+        "openn_tei_url": "https://openn.library.upenn.edu/Data/0047/or_2211/data/or_2211_TEI.xml",
+        "folio_label": "148r",
+        "expected_columns": 2,
+        "expected_lines": 48,
+        "line_tolerance": 2,
+        "expected_column_lines": [24, 24],
+        "expected_full_width_bands": 1,
+        "expected_catchwords": 0,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "opening_closing": {
+            "col1": ["מפרא למקדשא...", "יעשו הכהנים על המזבח את"],
+            "col2": ["עולותיכם ואת שלמיכם...", "ואעלני באורח תרע צפונא דקדם"],
+            "fw_bottom": ["ידיו ה' חס' וסימנהו'..."],
+        },
+        "notes": "Yemenite 1475 Prophets+Targum, 24+24 + 1 bottom FW Masora line, 0 CW (reject stain), right adjacent_page, no review flag.",
+    },
+    {
+        "id": "bl-or-1467-58r",
+        "split": "external",
+        "shelfmark": "BL Or. 1467 f. 58r",
+        "collection": "British Library via OPenn (CC Public Domain Mark 1.0)",
+        "source_type": "openn_tei",
+        "openn_tei_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/or_1467_TEI.xml",
+        "folio_label": "58r",
+        "expected_columns": 2,
+        "expected_lines": 52,
+        "line_tolerance": 2,
+        "expected_column_lines": [26, 26],
+        "expected_full_width_bands": 2,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "opening_closing": {
+            "col1": ["ועל כל הכלים...", "הראשון וישב העם בקדש ותמת שם מרים"],
+            "col2": ["ותקבר שם...", "והוצאת להם מים מן הסלע והשקית את"],
+        },
+        "notes": "Persian 11th-12th c. Pentateuch, 26+26 + 2 bottom FW Masora lines; Masora Parva trimmed to uncovered_regions.",
+    },
+    {
+        "id": "bl-add-15250-198r",
+        "split": "external",
+        "shelfmark": "BL Add MS 15250 f. 198r",
+        "collection": "British Library via OPenn (CC Public Domain Mark 1.0)",
+        "source_type": "openn_tei",
+        "openn_tei_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/add_ms_15250_TEI.xml",
+        "folio_label": "198r",
+        "expected_columns": 3,
+        "expected_lines": 93,
+        "line_tolerance": 3,
+        "expected_column_lines": [31, 31, 31],
+        "min_full_width_bands": 4,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "opening_closing": {
+            "col1": ["ויתר הקדש...", "אשר בשמרון ויחל"],
+            "col2": ["וישלח מלאכים...", "בעל שער ואזור עור אזור"],
+            "col3": ["במתניו ויאמר...", "בעיניך הנה ירדה אש"],
+        },
+        "notes": "Catalan 3-col Bible (31x3) + top/bottom Masora Magna FW; left micrography carpet must NOT become a 4th column.",
+    },
+    {
+        "id": "bsb-cod-hebr-2-98r",
+        "split": "external",
+        "shelfmark": "BSB Cod.hebr.2 f. 98r",
+        "collection": "Bayerische Staatsbibliothek Munich (IIIF)",
+        "source_type": "iiif_manifest",
+        "iiif_manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00036307/manifest",
+        "page_index": 201,
+        "expected_columns": 3,
+        "expected_lines": 90,
+        "line_tolerance": 3,
+        "expected_column_lines": [30, 30, 30],
+        "expected_full_width_bands": 6,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "opening_closing": {
+            "col1": ["ויעיו ומזרקתיו...", "והובא את בדיו בטבעת"],
+            "col2": ["והיו הבדים...", "ועמדיו עשרים ואדניהם"],
+            "col3": ["עשרים נחשת...", "תנינא חמש עסרי"],
+        },
+        "notes": "Ashkenazi 3-col Bible (30x3) + 2 top + 4 bottom Masora Magna FW bands.",
+    },
+    {
+        "id": "bsb-cod-hebr-5-1-72r",
+        "split": "external",
+        "shelfmark": "BSB Cod.hebr.5(1) f. 72r",
+        "collection": "Bayerische Staatsbibliothek Munich (IIIF)",
+        "source_type": "iiif_manifest",
+        "iiif_manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00036327/manifest",
+        "page_index": 151,
+        "expected_columns": 3,
+        "expected_lines": 121,
+        "line_tolerance": 3,
+        "expected_column_lines": [33, 44, 44],
+        "min_display_lines": 2,
+        "expected_full_width_bands": 0,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "opening_closing": {
+            "col1": ["עשרים כסף...", "טוחן בריחים כדי שלא יהא"],
+            "display_lines": ["חסלת", "ואתה", "תנחומא"],
+            "col2": ["בו שמרים...", "כתאין ואפודיו לידע שהח'"],
+            "col3": ["שהחשב הוא החגור...", "ממין הללו שזורין כל חוט וא'"],
+        },
+        "notes": "Wuerzburg 1233 Rashi commentary, 3 cols: Col 1 ~33 lines incl. 3 giant display_line headers ('חסלת','ואתה','תנחומא'), Col 2=44, Col 3=44.",
+    },
+    {
+        "id": "bsb-cod-hebr-95-151r",
+        "split": "external",
+        "shelfmark": "BSB Cod.hebr.95 f. 151r",
+        "collection": "Bayerische Staatsbibliothek Munich (IIIF)",
+        "source_type": "iiif_manifest",
+        "iiif_manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00003409/manifest",
+        "page_index": 301,
+        "expected_lines": None,
+        "line_tolerance": 0,
+        "expect_manual_review": True,
+        "expected_recommended_engine": "kraken",
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "notes": "Munich Talmud with inset Mishnah frame; must trigger segmentation_review_required=true and recommended_engine=kraken.",
+    },
+]
+
+
+# Frozen External Held-Out Validation Set (3 unseen mid-codex OPenn folios — NEVER used for parameter tuning!)
+EXTERNAL_HOLDOUT_TARGETS: List[Dict[str, Any]] = [
+    {
+        "id": "bl-or-2626-94r",
+        "split": "external_holdout",
+        "shelfmark": "BL Or. 2626 f. 94r",
+        "collection": "British Library via OPenn (External Held-Out)",
+        "source_type": "openn_tei",
+        "openn_tei_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/or_2626_TEI.xml",
+        "folio_label": "94r",
+        "expected_columns": 2,
+        "expected_lines": 46,
+        "line_tolerance": 3,
+        "expected_column_lines": [21, 25],
+        "min_full_width_bands": 4,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "notes": "Frozen external holdout: Lisbon Bible 1483, 2 cols (Col 1=20+gold 'ויקרא' panel, Col 2=25) + 2 top + 3 bottom FW.",
+    },
+    {
+        "id": "bl-add-15282-181r",
+        "split": "external_holdout",
+        "shelfmark": "BL Add MS 15282 f. 181r",
+        "collection": "British Library via OPenn (External Held-Out)",
+        "source_type": "openn_tei",
+        "openn_tei_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/add_ms_15282_TEI.xml",
+        "folio_label": "181r",
+        "expected_columns": 3,
+        "expected_lines": 90,
+        "line_tolerance": 3,
+        "expected_column_lines": [30, 30, 30],
+        "min_full_width_bands": 4,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "notes": "Frozen external holdout: Ashkenazi Pentateuch 1300-1324, 3 cols (30x3) + 2 top + 3 bottom FW; left micrography staff rejected.",
+    },
+    {
+        "id": "bl-or-2348-80r",
+        "split": "external_holdout",
+        "shelfmark": "BL Or. 2348 f. 80r",
+        "collection": "British Library via OPenn (External Held-Out)",
+        "source_type": "openn_tei",
+        "openn_tei_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/or_2348_TEI.xml",
+        "folio_label": "80r",
+        "expected_columns": 2,
+        "expected_lines": 48,
+        "line_tolerance": 2,
+        "expected_column_lines": [24, 24],
+        "min_full_width_bands": 4,
+        "expect_manual_review": False,
+        "columns": "auto",
+        "ink_mode": "auto",
+        "must_reject_label": False,
+        "notes": "Frozen external holdout: Yemenite Torah 1469, 2 cols (24+24) + 2 top + 3 bottom FW.",
     },
 ]
 
@@ -321,7 +577,11 @@ def download_benchmark_target(
     default_src = (
         "OPenn-Master"
         if src_type == "openn_tei"
-        else ("NLI-IIIF" if src_type == "nli_iiif" else "CUDL-IIIF")
+        else (
+            "NLI-IIIF"
+            if src_type == "nli_iiif"
+            else ("IIIF-Manifest" if src_type == "iiif_manifest" else "CUDL-IIIF")
+        )
     )
     meta_sidecar = raw_dir / f"{tid}.source.json"
     for existing in raw_dir.glob(f"{tid}.*"):
@@ -379,6 +639,38 @@ def download_benchmark_target(
                 {
                     "download_source": src_tag,
                     "nli_fl_id": target.get("nli_fl_id"),
+                    "url": cv["image_url"],
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        return dest, src_tag
+
+    if src_type == "iiif_manifest":
+        murl = target["iiif_manifest"]
+        ref = target.get("referer")
+        info = fetch_iiif.inspect_source(murl, width="full", retries=retries, referer=ref)
+        canvases = info.get("canvases") or []
+        if not canvases:
+            raise RuntimeError(f"Empty IIIF manifest for {tid}: {murl}")
+        pidx = int(target.get("page_index", 1))
+        cv = canvases[min(len(canvases) - 1, max(0, pidx - 1))]
+        raw = fetch_iiif._urlopen_with_retry(cv["image_url"], timeout=180, retries=retries, referer=ref)
+        dest = raw_dir / f"{tid}.jpg"
+        dest.write_bytes(raw)
+        low_url = murl.lower()
+        src_tag = (
+            "Vatican-IIIF"
+            if "vatlib" in low_url
+            else ("BSB-IIIF" if "digitale-sammlungen" in low_url else "IIIF-Manifest")
+        )
+        meta_sidecar.write_text(
+            json.dumps(
+                {
+                    "download_source": src_tag,
+                    "page_index": pidx,
+                    "canvas_label": cv.get("label"),
                     "url": cv["image_url"],
                 },
                 indent=2,
@@ -507,6 +799,77 @@ def evaluate_target_assertions(
         else:
             passed = False
             checks.append("rotated_uncovered=0 (expected >= 1)")
+
+    exp_col_lines = target.get("expected_column_lines")
+    cols_meta = meta.get("columns") or []
+    col_counts = [int(c.get("lines_count", 0)) for c in cols_meta]
+    if exp_col_lines is not None:
+        active_assertions += 1
+        col_tol = int(target.get("column_line_tolerance", 1))
+        if len(col_counts) != len(exp_col_lines):
+            passed = False
+            checks.append(f"col_lines={col_counts} (len mismatch vs {exp_col_lines})")
+        else:
+            bad = [
+                f"c{i+1}={got}(exp {want}±{col_tol})"
+                for i, (got, want) in enumerate(zip(col_counts, exp_col_lines))
+                if abs(got - int(want)) > col_tol
+            ]
+            if bad:
+                passed = False
+                checks.append("col_lines=" + "/".join(str(x) for x in col_counts) + " FAIL[" + ",".join(bad) + "]")
+            else:
+                checks.append("col_lines=" + "/".join(str(x) for x in col_counts) + " (ok)")
+
+    fw_cnt = len(meta.get("full_width_bands") or [])
+    exp_fw = target.get("expected_full_width_bands")
+    if exp_fw is not None:
+        active_assertions += 1
+        fw_tol = int(target.get("full_width_tolerance", 0))
+        if abs(fw_cnt - int(exp_fw)) > fw_tol:
+            passed = False
+            checks.append(f"fw={fw_cnt} != expected {exp_fw}±{fw_tol}")
+        else:
+            checks.append(f"fw={fw_cnt} (ok)")
+    elif target.get("min_full_width_bands") is not None:
+        active_assertions += 1
+        min_fw = int(target["min_full_width_bands"])
+        if fw_cnt < min_fw:
+            passed = False
+            checks.append(f"fw={fw_cnt} < min {min_fw}")
+        else:
+            checks.append(f"fw={fw_cnt} (ok >= {min_fw})")
+
+    min_disp = target.get("min_display_lines")
+    if min_disp is not None:
+        active_assertions += 1
+        disp_cnt = sum(int(c.get("display_lines_count", 0)) for c in cols_meta)
+        if disp_cnt < int(min_disp):
+            passed = False
+            checks.append(f"display_lines={disp_cnt} < min {min_disp}")
+        else:
+            checks.append(f"display_lines={disp_cnt} (ok >= {min_disp})")
+
+    exp_rev = target.get("expect_manual_review")
+    if exp_rev is not None:
+        active_assertions += 1
+        got_rev = bool(meta.get("segmentation_review_required", False))
+        if got_rev != bool(exp_rev):
+            passed = False
+            reasons = ",".join(meta.get("review_reasons") or [])
+            checks.append(f"review={got_rev} != expected {bool(exp_rev)}" + (f" [{reasons}]" if reasons else ""))
+        else:
+            checks.append(f"review={got_rev} (ok)")
+
+    exp_eng = target.get("expected_recommended_engine")
+    if exp_eng is not None:
+        active_assertions += 1
+        got_eng = str(meta.get("recommended_engine", "strips"))
+        if got_eng != str(exp_eng):
+            passed = False
+            checks.append(f"engine={got_eng} != expected {exp_eng}")
+        else:
+            checks.append(f"engine={got_eng} (ok)")
 
     if target.get("must_reject_label") and meta.get("rejected_labels_count", 0) < 1:
         checks.append("label_rejection_notice=0(verify visually)")
@@ -821,6 +1184,7 @@ def run_single_benchmark(
         target, detected_lines, catchwords, meta, out_dir=out_dir
     )
 
+    cols_meta = meta.get("columns") or []
     result.update(
         {
             "image": str(img_path),
@@ -831,11 +1195,16 @@ def run_single_benchmark(
                 else None
             ),
             "detected_lines": detected_lines,
+            "column_lines": [int(c.get("lines_count", 0)) for c in cols_meta],
+            "display_lines_count": sum(int(c.get("display_lines_count", 0)) for c in cols_meta),
+            "full_width_bands_count": len(meta.get("full_width_bands") or []),
+            "decoration_blocks_count": len(meta.get("decoration_blocks") or []),
             "catchwords": catchwords,
-            "columns_count": len(meta.get("columns") or []) or 1,
+            "columns_count": len(cols_meta) or 1,
             "split_spread": bool(meta.get("split_spread", False)),
             "grayscale_ink_retention_pct": meta.get("grayscale_ink_retention_pct"),
             "uncovered_regions_count": meta.get("uncovered_regions_count", 0),
+            "adjacent_page_count": meta.get("adjacent_page_count", 0),
             "fragment_mask_applied": meta.get("fragment_mask_applied"),
             "fragments_count": meta.get("fragments_count"),
             "rejected_labels_count": meta.get("rejected_labels_count"),
@@ -843,6 +1212,8 @@ def run_single_benchmark(
             "deskew_gain_pct": meta.get("deskew_gain_pct"),
             "deskew_boundary_rejected": meta.get("deskew_boundary_rejected"),
             "segmentation_review_required": bool(meta.get("segmentation_review_required", False)),
+            "review_reasons": list(meta.get("review_reasons") or []),
+            "recommended_engine": meta.get("recommended_engine", "strips"),
             "prep_elapsed_ms": meta.get("elapsed_ms"),
             "checks": checks,
         }
@@ -986,22 +1357,25 @@ def _render_result_table(rows: List[Dict[str, Any]]) -> List[str]:
 
 
 def render_summary_md(results: List[Dict[str, Any]]) -> str:
-    dev_rows = [r for r in results if r.get("split", "dev") != "holdout"]
-    hold_rows = [r for r in results if r.get("split") == "holdout"]
-    lines = ["# Live Manuscript Benchmark Summary (v4.6)", ""]
-    if dev_rows:
-        if hold_rows:
-            lines.extend(["## Development Benchmark Set", ""])
-        lines.extend(_render_result_table(dev_rows))
-        lines.append("")
-    if hold_rows:
-        lines.extend(
-            [
-                "## Held-Out Validation Set (Untouched — Frozen Parameters)",
-                "",
-            ]
-        )
-        lines.extend(_render_result_table(hold_rows))
+    split_sections = [
+        ("dev", "Development Benchmark Set"),
+        ("holdout", "Held-Out Validation Set (Untouched — Frozen Parameters)"),
+        ("external", "External Cross-Tradition Benchmark Set (v4.7)"),
+        ("external_holdout", "External Held-Out Validation Set (Untouched — Frozen Parameters)"),
+    ]
+    by_split = {
+        key: [r for r in results if r.get("split", "dev") == key]
+        for key, _ in split_sections
+    }
+    present_splits = [key for key, _ in split_sections if by_split[key]]
+    lines = ["# Live Manuscript Benchmark Summary (v4.7)", ""]
+    for key, title in split_sections:
+        rows = by_split[key]
+        if not rows:
+            continue
+        if len(present_splits) > 1 or key != "dev":
+            lines.extend([f"## {title}", ""])
+        lines.extend(_render_result_table(rows))
         lines.append("")
     cer_vals = [float(r["cer_pct"]) for r in results if isinstance(r.get("cer_pct"), (int, float))]
     wer_vals = [float(r["wer_pct"]) for r in results if isinstance(r.get("wer_pct"), (int, float))]
@@ -1020,32 +1394,42 @@ def render_summary_md(results: List[Dict[str, Any]]) -> str:
 def get_targets_for_split(split: str = "dev") -> List[Dict[str, Any]]:
     if split == "holdout":
         return list(HOLDOUT_TARGETS)
+    if split == "external":
+        return list(EXTERNAL_TARGETS)
+    if split == "external_holdout":
+        return list(EXTERNAL_HOLDOUT_TARGETS)
     if split == "all":
-        return list(BENCHMARK_TARGETS) + list(HOLDOUT_TARGETS)
+        return (
+            list(BENCHMARK_TARGETS)
+            + list(HOLDOUT_TARGETS)
+            + list(EXTERNAL_TARGETS)
+            + list(EXTERNAL_HOLDOUT_TARGETS)
+        )
     return list(BENCHMARK_TARGETS)
 
 
 def main() -> None:
+    split_choices = ["dev", "holdout", "external", "external_holdout", "all"]
     ap = argparse.ArgumentParser(
-        description="Optional live manuscript benchmark runner across Dev (7 Genizah + BL Or. 2525 + Ben-Zvi 4051) and 3 Frozen Held-Out Genizah fragments (v4.6)."
+        description="Optional live manuscript benchmark runner across Dev (9), Holdout (3), External (8), and Frozen External-Holdout (3) folios (v4.7)."
     )
     ap.add_argument("--list", action="store_true", help="List configured benchmark manuscripts and exit.")
     ap.add_argument(
         "--split",
-        choices=["dev", "holdout", "all"],
+        choices=split_choices,
         default="dev",
-        help="Target split for --list (default: dev = 9 targets; use `holdout` or `all` for the 3 frozen held-out fragments).",
+        help="Target split for --list (default: dev = 9 targets; use `holdout`, `external`, `external_holdout`, or `all`).",
     )
     sub = ap.add_subparsers(dest="cmd")
 
     p_ls = sub.add_parser("list", help="List configured benchmark manuscripts.")
     p_ls.add_argument("--format", choices=["md", "json"], default="json")
-    p_ls.add_argument("--split", choices=["dev", "holdout", "all"], default="dev")
+    p_ls.add_argument("--split", choices=split_choices, default="dev")
 
     p_run = sub.add_parser("run", help="Download benchmark folios into --work-dir and run preprocessing (+ optional HTR & CER/WER).")
     p_run.add_argument("--work-dir", required=True, help="Local scratch directory for downloaded images and outputs (keep outside git).")
     p_run.add_argument("--targets", default="all", help="Comma-separated target IDs or 'all' (default: all).")
-    p_run.add_argument("--split", choices=["dev", "holdout", "all"], default="dev", help="Target split when --targets=all (default: dev).")
+    p_run.add_argument("--split", choices=split_choices, default="dev", help="Target split when --targets=all (default: dev).")
     p_run.add_argument("--run-htr", action="store_true", help="Also run Kraken HTR + two-sided check-seg on each benchmark target.")
     p_run.add_argument("--compare-raw-htr", action="store_true", help="With --run-htr and --gt-dir, also run HTR on the raw un-preprocessed scan to compute exact ΔCER / ΔWER.")
     p_run.add_argument("--model", default="geniza", help="Kraken model key for --run-htr (default: geniza).")
@@ -1056,7 +1440,7 @@ def main() -> None:
     p_cer.add_argument("--htr-dir", required=True, help="Directory containing <target_id>.json/.txt/.md or <target_id>/*_htr_lines.json transcriptions.")
     p_cer.add_argument("--gt-dir", required=True, help="Directory containing <target_id>.txt/.md diplomatic ground truth files.")
     p_cer.add_argument("--raw-htr-dir", default="", help="Optional directory of raw-scan baseline HTR transcriptions to compute ΔCER / ΔWER.")
-    p_cer.add_argument("--split", choices=["dev", "holdout", "all"], default="all", help="Target split to evaluate (default: all).")
+    p_cer.add_argument("--split", choices=split_choices, default="all", help="Target split to evaluate (default: all).")
     p_cer.add_argument("--no-normalize-fgp", action="store_true", help="Disable FGP/PGP diplomatic bracket normalization.")
     p_cer.add_argument("--format", choices=["md", "json"], default="md")
 

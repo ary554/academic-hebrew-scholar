@@ -1,0 +1,106 @@
+# Diplomatic Transcription & Evaluation Conventions (`manuscripts-genizah` v5.1)
+
+> **Status:** Normative specification for Stage 1+ ground-truth preparation, HTR evaluation, and scholar verification in `manuscripts-genizah` v5.1.
+> **Core Principle:** The primary output is ALWAYS a **diplomatic, character-by-character transcription** of what appears on the manuscript page. Every character belongs to one of two states (`verified` or `flagged`). Linguistic correction, abbreviation expansion, and quotation restoration live strictly in a **separate layer** with explicit confidence scores — they NEVER mutate the diplomatic layer.
+
+---
+
+## 1. Unicode & Character Encoding Rules
+
+1. **Canonical Form (`NFC`):**
+   - Ground truth and canonical diplomatic outputs are stored in **Unicode NFC** (UTF-8, no BOM).
+   - Models trained on **NFKD** (notably `MiDRASH_Gen_01.mlmodel`, Zenodo `17931017`) MUST be normalized via `unicodedata.normalize("NFC", text)` before alignment, while preserving combining diacritical marks explicitly listed below.
+   - Bidirectional control characters (`U+200E`, `U+200F`, `U+202A`–`U+202E`, `U+2066`–`U+2069`) are stripped during evaluation comparison unless explicitly audited.
+
+2. **Base Hebrew / Aramaic / Judeo-Arabic Letters (`U+05D0`–`U+05EA`):**
+   - Preserve the scribe's exact orthography (`כתיב מלא וחסר`, `שין`/`סמך`, doubled `וו`/`יי`, defective spellings). NEVER modernize spelling.
+   - **Final letters (`ך`, `ם`, `ן`, `ף`, `ץ`) are distinct graphemes** and are NEVER folded to medial forms in the diplomatic layer or primary CER.
+   - **Alef-Lamed ligature (`ﭏ`, `U+FB4F`):**
+     - In `strict_diplomatic` mode: preserved if present in the scribe's hand and GT.
+     - In `letters` channel alignment: normalized to `אל` ONLY when comparing across models whose alphabet lacks `U+FB4F` (documented in `model_provenance.json`).
+   - **Judeo-Arabic Diacritical Dots (Upper/Lower Dots for Arabic Phonemes):**
+     - Canonical representation uses **Combining Dot Above (`U+0307`)** on the base consonant: `ג̇` (ج/غ), `ד̇` (ذ), `ט̇` (ظ), `כ̇` (خ), `צ̇` (ض), `ת̇` (ث), and **Hebrew Rafe (`U+05BF`)** when scribal rafe marks fricative pronunciation (`בֿ`, `פֿ`, `כֿ`) or Judeo-Arabic soft consonants per tradition.
+     - In the **`letters` channel**, base consonants are scored strictly; combining Judeo-Arabic dots are scored in the **diacritics/abbreviations sub-metric** (and included in `strict_diplomatic`).
+   - **Vocalization & Cantillation (`U+0591`–`U+05C7`):**
+     - Unvocalized / partially vocalized manuscripts: strip `niqqud` and `te'amim` in the base `letters` channel unless the folio is explicitly tagged `vocalized: true` (e.g., Masoretic Bibles when evaluating vocalized models).
+
+---
+
+## 2. Abbreviations, Acronyms & Sacred Names
+
+Abbreviations are **NEVER silently expanded** in the diplomatic layer. They are preserved verbatim and evaluated in their own dedicated **`abbreviations` channel**:
+
+| Scribal Phenomenon | Canonical Diplomatic Encoding | Example |
+| :--- | :--- | :--- |
+| Single-letter / word-end abbreviation mark (geresh, apostrophe, overdot) | `׳` (`U+05F3`) | `וגו׳`, `אמ׳`, `ר׳` |
+| Multi-letter acronym / gematria mark (gershayim, double stroke) | `״` (`U+05F4`) | `רש״י`, `שנא״`, `הקב״ה` |
+| Ascii `'` / `"` / curly `’` / `”` from raw HTR output | Normalized to `׳` (`U+05F3`) / `״` (`U+05F4`) ONLY in the evaluation normalizer (raw model output kept verbatim) | `אמ'` → `אמ׳` |
+| Tetragrammaton abbreviations (`יי`, `ייי`, `י״י`, `ה׳`, `ד׳`, `ײ`) | Preserved exactly as written (`ײ` `U+05F2` normalized to `יי` in `letters` channel if model lacks `U+05F2`) | `ייי`, `ה׳` |
+
+---
+
+## 3. Diplomatic Editorial Marks (`diplomatic_marks` Channel)
+
+To enable apples-to-apples evaluation across **BiblIA** (`Zenodo 5167263`), **MiDRASH** (`Zenodo 17931017`), **FGP**, and **PGP** transcriptions, the pipeline defines a single canonical diplomatic markup set and lossless dialect mappers:
+
+| Phenomenon | Canonical Markup (`v5.1`) | BiblIA / Sofer Mahir Equivalent | MiDRASH Geniza Equivalent | Scoring Rule |
+| :--- | :--- | :--- | :--- | :--- |
+| **Lacuna / Physical Damage / Illegible** | `[...]` (or `[...3...]` for estimated width) | `[...]` | `[...]` | Scored in `diplomatic_marks`; spans inside `[...]` are excluded from `letters` CER if marked damaged |
+| **Editorial Restoration (not visible on page)** | `[אבג]` (text inside single brackets) | `[אבג]` | `[אבג]` | Excluded from visual `letters` CER (model cannot see missing ink!); preserved in edition export |
+| **Uncertain / Doubtful Reading** | `[?]` immediately after disputed glyph/word | `?` | `?` | Scored in `diplomatic_marks`; triggers automatic `flagged` state |
+| **Scribal Addition (supralinear / interlinear / marginal)** | `<אבג>` | `^אבג^` / `(אבג)` | `(אבג)` | Delimiters scored in `diplomatic_marks`; inner letters scored in `letters` |
+| **Scribal Deletion (strikethrough / erasure / cancellation dots)** | `{אבג}` | `{אבג}` / `[[אבג]]` | `[[אבג]]` | Delimiters scored in `diplomatic_marks`; inner letters scored in `letters` |
+| **Line-filler (graphic filler at left margin)** | `~` (canonical) | `x` / `///` / `[filler]` | `[]` / linefiller tag | Scored in `diplomatic_marks`; excluded from `letters` CER |
+| **Line / Column / Section Boundary** | Newline (`\n`) per physical line; column metadata in JSON | ALTO `<TextLine>` | ALTO / line-per-row | Evaluated line-by-line (reading order verified separately) |
+
+---
+
+## 4. Three-Channel Automatic Evaluation (`CER` / `WER`)
+
+`evaluate_pipeline.py` reports **automatic CER and WER before scholar review** across three separate channels so errors in punctuation or markup NEVER hide letter errors (and vice versa):
+
+1. **`letters` channel (`letters_cer`, `letters_wer`):**
+   - Base Hebrew letters (`U+05D0`–`U+05EA`) and single spaces between words.
+   - Editorial restorations `[אבג]` and lacunae `[...]` are stripped so the engine is evaluated strictly on visible ink; inner visible text of additions `<אבג>` and deletions `{אבג}` is retained.
+2. **`abbreviations` channel (`abbrev_cer`, `abbrev_f1`):**
+   - Extracts all abbreviation marks (`׳`, `״`, overdot `U+02D9`, Judeo-Arabic combining dots `U+0307`, rafe `U+05BF`) anchored to their host character/word.
+3. **`diplomatic_marks` channel (`diplomatic_cer`, `diplomatic_f1`):**
+   - Extracts structural diplomatic tokens (`LACUNA`, `ADD_OPEN`, `ADD_CLOSE`, `DEL_OPEN`, `DEL_CLOSE`, `UNCERTAIN`, `LINEFILLER`).
+
+---
+
+## 5. Character Verification States & v5.1 Acceptance Metrics
+
+Every character $c_i$ emitted by the pipeline carries a verification state:
+- **`verified`**: High calibrated confidence AND full consensus across engines.
+- **`flagged`**: Any disagreement, low confidence, uncertain mark `[?]`, or low-SNR image crop — presented to the scholar alongside its cropped image strip for explicit confirmation.
+
+A page is marked **`approved: true`** ONLY when **zero unresolved `flagged` characters remain**.
+
+### Primary v5.1 Metrics (Computed per Script Tradition with 95% Bootstrap CI, $B=1000$)
+
+1. **Silent Error Rate (`silent_error_rate`) — Primary Accuracy Gate (`target ≤ 0.3%`):**
+   $$\text{Silent Error Rate} = \frac{\text{Edit errors among } \texttt{verified} \text{ characters}}{\text{Total } \texttt{verified} \text{ characters}}$$
+   *(Measures undetected mistakes that would silently reach the scholar without a warning.)*
+
+2. **Flag Recall (`flag_recall`) — Safety Gate (`target ≥ 95.0%`):**
+   $$\text{Flag Recall} = \frac{\text{True character errors marked } \texttt{flagged}}{\text{Total true character errors}}$$
+
+3. **Review Burden (`review_burden_pct` & `minutes_per_page`) — Usability Gate (`target < 10.0%`, `< 10 min/page` on clear square script):**
+   $$\text{Review Burden} = \frac{\text{Total } \texttt{flagged} \text{ characters}}{\text{Total predicted characters}}$$
+
+4. **Residual Error Rate After Review (`residual_error_rate`) — Final Quality Audit (`target ≤ 0.2%`):**
+   - Measured by full paleographic re-audit of a **10% random sample of approved lines** (drawn deterministically via `evaluate_pipeline.py audit-sample --rate 0.10 --seed <N>`).
+
+---
+
+## 6. Anti-Contamination & Split Isolation Policy
+
+1. **Manuscript-Level Splitting (Zero Page Leakage):**
+   - Train / Dev / Test splits are partitioned strictly by **`manuscript_id`** (shelfmark without folio number). Two folios of the same manuscript (e.g., `BL Or 2525 f. 62v` and `BL Or 2525 f. 72v`) MUST NEVER appear in different splits.
+2. **Model Provenance Contamination Guard (`model_provenance.json`):**
+   - Every model in the evaluation matrix declares its training datasets and known training manuscripts in `model_provenance.json`.
+   - Any folio matching a model's training set is automatically flagged **`seen: true`** in the evaluation report and **EXCLUDED** from that model's clean average CER/WER and silent error rate.
+   - Any folio from a collection with partial/unindexed training overlap (e.g., Cairo Genizah CUDL/PGP fragments vs `MiDRASH_Gen_01` or `rediscover-hebrew-genizah-nc`) is conservatively flagged **`potential_overlap`** and excluded from clean averages unless explicitly proven out-of-train.
+3. **Clean Evaluation Budget:**
+   - Stage 1+ clean evaluation requires **150–200 verified diplomatic lines per measured script tradition** (`ashkenazi`, `sephardi`, `italian`, `oriental_genizah_yemenite`) with zero training contamination.

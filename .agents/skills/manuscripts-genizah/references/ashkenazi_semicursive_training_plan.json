@@ -1,0 +1,33 @@
+{
+  "schema_version": "5.1",
+  "target_model_key": "ashkenazi-semicursive",
+  "target_filename": "Ashkenazi_SemiCursive_v51.mlmodel",
+  "base_model_key": "geniza",
+  "base_model_filename": "MiDRASH_Gen_01.mlmodel",
+  "purpose": "Layer 4 dedicated Ashkenazi semi-cursive base model (Rashi, Tosafot, Halakha, Talmud) fixing MiDRASH_Gen_01's 15% semi-cursive domain shift (Alef->Vav, Mem->Alef/Vav, split Yod/Vav).",
+  "strict_eval_isolation": {
+    "manifest": "clean_eval_manifest.json",
+    "forbidden_holdout_manuscripts": [
+      "BL_Add_MS_15282",
+      "BSB_Cod_hebr_2",
+      "BSB_Cod_hebr_5_1"
+    ],
+    "note": "Any multi-manuscript base model MUST hold out entire manuscripts (never train on a folio from a manuscript kept in clean_holdout). Per-scribe few-shot fine-tuning on a user's own manuscript is explicitly allowed via Layer 3 `prepare-ketos-dataset`."
+  },
+  "recommended_hyperparameters": {
+    "tool": "ketos train",
+    "format_type": "path",
+    "base_dir": "R",
+    "resize": "union",
+    "learning_rate": 0.0005,
+    "batch_size": 4,
+    "epochs": 25,
+    "augment_copies": 2,
+    "target_training_lines": "300-500 verified Ashkenazi semi-cursive lines across 5+ distinct hands (BSB Munich, BL OPenn, NLI Ktiv)"
+  },
+  "colab_notebook": "notebooks/hebrew_manuscript_gpu_htr.ipynb",
+  "cli_workflow": [
+    "python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py prepare-ketos-dataset --folio-json <STAGE4_FOLIO.json> --image <FOLIO_IMG> --out-dir <DATASET_DIR> --augment-copies 2",
+    "python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py train-ashkenazi-model --dataset-dir <DATASET_DIR> --device cuda:0 --epochs 25 --batch-size 4"
+  ]
+}

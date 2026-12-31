@@ -1,0 +1,271 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "vat-ebr-30-50v",
+  "manuscript_id": "BAV_Vat.ebr.30",
+  "folio": "50v",
+  "tradition": "oriental_genizah_yemenite",
+  "script_style": "oriental_square",
+  "passage": "Bereshit Rabbah Parasha 41 (Gen 13:5-8)",
+  "columns": 1,
+  "vocalized_in_ms": false,
+  "source_master_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+  "source_master_sha256": "14c6f9ff33f5e5493c619aee8879513865d5f463a958e0108717c1115c49b8d3",
+  "image_dimensions": [
+    1695,
+    2089
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 26,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "פרעו לנו טובות אלא פרעו לנו רעות ה״ה וישלח מלאכים אל בלעם בן בעור",
+      "letters_len": 64,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "ועתה לכה נא ארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳",
+      "letters_len": 64,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "וילך ויך את יש׳ וירש ויהי אחרי כן באו בני מואב ובני עמון ועמהם מהעמונ׳",
+      "letters_len": 68,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לא קידמו",
+      "letters_len": 62,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "וכי לא קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
+      "letters_len": 66,
+      "diplomatic_marks": [
+        "ADD_OPEN",
+        "ADD_CLOSE"
+      ]
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "יי וכנגדן עמדו ארבעה נביאים וחותמו גזר דינם ואלו הן ישעיה וירמיה",
+      "letters_len": 64,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ירמיה",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "אמ׳ הנה ימים באים נאם יי והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
+      "letters_len": 66,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "שממ׳ ובנ׳ בא׳ תיצ׳ יחזקא׳ אמ׳ לבני קדם על בני עמון את׳ למור׳ למען לא <תזכר> {ישבו}",
+      "letters_len": 70,
+      "diplomatic_marks": [
+        "ADD_OPEN",
+        "ADD_CLOSE",
+        "DEL_OPEN",
+        "DEL_CLOSE"
+      ]
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני יי צפניה אמ׳ לכן",
+      "letters_len": 68,
+      "diplomatic_marks": [
+        "ADD_OPEN",
+        "ADD_CLOSE"
+      ]
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "חי אני נאם יי צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
+      "letters_len": 65,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר׳ טוביה בר",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "יצחק אמ׳ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את",
+      "letters_len": 61,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "שתי בנתיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "העמונית אמר יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר׳ ברכיה בש׳ ר׳ יודן בר",
+      "letters_len": 65,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמות של לוט לא",
+      "letters_len": 60,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ~",
+      "letters_len": 58,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "לוט כך אמ׳ הקב״ה לאברהם לזרעך אתן את הארץ הזא׳ ואברהם פרדה",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ~",
+      "letters_len": 60,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "דידהון הינין אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת",
+      "letters_len": 61,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "אימתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברם אל לוט אל נא תהי",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר סימון כשם שהיה ריב בין",
+      "letters_len": 63,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה״ה ויאמר",
+      "letters_len": 59,
+      "diplomatic_marks": []
+    }
+  ]
+}

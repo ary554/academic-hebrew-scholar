@@ -1,0 +1,265 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15423-22r",
+  "manuscript_id": "BL_Add_MS_15423",
+  "folio": "22r",
+  "tradition": "italian",
+  "script_style": "italian_semi_cursive",
+  "passage": "Genesis 32:26-33:15",
+  "columns": 1,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg",
+  "source_master_sha256": "2016078d5ec5cbe8e81d83f7aad5a47fc66bbcf1d60376e2d94539d5879ea05b",
+  "image_dimensions": [
+    4736,
+    6911
+  ],
+  "verification_method": "visual_line_by_line_master_crop_inspection",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 27,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "gt_text": "ויגע בכף ירכו ותקע כף ירך יעקב בהאבקו עמו ויאמר שלחני",
+      "letters_len": 53,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "gt_text": "כי עלה השחר ויאמר לא אשלחך כי אם ברכתני ויאמר אליו",
+      "letters_len": 50,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "gt_text": "מה שמך ויאמר יעקב ויאמר לא יעקב יאמר עוד שמך כי אם",
+      "letters_len": 50,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "gt_text": "ישראל כי שרית עם אלהים ועם אנשים ותוכל וישאל יעקב",
+      "letters_len": 49,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "gt_text": "ויאמר הגידה נא שמך ויאמר למה זה תשאל לשמי ויברך אתו",
+      "letters_len": 51,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "gt_text": "שם ויקרא יעקב שם המקום פניאל כי ראיתי אלהים פנים אל",
+      "letters_len": 51,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "gt_text": "פנים ותנצל נפשי ויזרח לו השמש כאשר עבר את פנואל והוא",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "gt_text": "צלע על ירכו על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "gt_text": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה וישא",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "gt_text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ",
+      "letters_len": 51,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "gt_text": "את הילדים על לאה ועל רחל ועל שתי השפחות וישם את השפחות",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "gt_text": "ואת ילדיהן ראשנה ואת לאה וילדיה אחרנים ואת רחל ואת יוסף",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "gt_text": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "gt_text": "עד אחיו וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "gt_text": "ויבכו וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
+      "letters_len": 53,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "gt_text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "gt_text": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "gt_text": "יוסף ורחל וישתחוו ויאמר מי לך כל המחנה הזה אשר פגשתי",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "gt_text": "ויאמר למצא חן בעיני אדני ויאמר עשו יש לי רב אחי יהי לך",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "gt_text": "אשר לך ויאמר יעקב אל נא אם נא מצאתי חן בעיניך ולקחת",
+      "letters_len": 51,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "gt_text": "מנחתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני קח",
+      "letters_len": 55,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "gt_text": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר",
+      "letters_len": 56,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "gt_text": "בו ויקח ויאמר נסעה ונלכה ואלכה לנגדך ויאמר אליו אדני",
+      "letters_len": 52,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "gt_text": "ידע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד",
+      "letters_len": 54,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "gt_text": "ומתו כל הצאן יעבר נא אדני לפני עבדו ואני אתנהלה לאטי לרגל",
+      "letters_len": 57,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "gt_text": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה",
+      "letters_len": 53,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "gt_text": "ויאמר עשו אציגה נא עמך מן העם אשר אתי ויאמר למה זה",
+      "letters_len": 50,
+      "diplomatic_marks": []
+    }
+  ]
+}
