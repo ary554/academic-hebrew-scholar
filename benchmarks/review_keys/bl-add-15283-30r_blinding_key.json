@@ -5,6 +5,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אלי שוב לארצך ולמולדתך ואי ~"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "חלישוב אחרנך ולמולדכך [וחי/]"
+        },
+        "opt_c": {
+          "BiblIA_01": "חלי שוב ל ארצך ולמולדתך [וחי"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "חלי שוכ׳ לארצך ולמולדדך ⟦ואין"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -18,6 +32,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חלי שוב ל ארצך ולמולדתך [וחי",
+        "MiDRASH_Gen_01": "חלי שוכ׳ לארצך ולמולדדך ⟦ואין",
+        "draft_agent_gt": "אלי שוב לארצך ולמולדתך ואי ~",
+        "rediscover_codex_biblia_ft": "חלישוב אחרנך ולמולדכך [וחי/]"
       },
       "review_mode": "disagreement_only"
     },
@@ -25,19 +45,39 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "וחיטיכה עמך : קטנת י מכל"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ואיטיבה עמך : קשנתי מכל"
+        },
+        "opt_c": {
+          "BiblIA_01": "וחיטיכה עמך : קטוכי מכל"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ואיטיבה עמך קטנתי מכל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
           "BiblIA_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וחיטיכה עמך : קטוכי מכל",
+        "MiDRASH_Gen_01": "ואיטיבה עמך : קשנתי מכל",
+        "draft_agent_gt": "ואיטיבה עמך קטנתי מכל",
+        "rediscover_codex_biblia_ft": "וחיטיכה עמך : קטנת י מכל"
       },
       "review_mode": "disagreement_only"
     },
@@ -45,6 +85,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "קחסדים ומכל קחחד חשר עשים"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "קחסדים ומכל קחחד חשר עשית"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "החסדים ומכל החחת אשר עשית"
+        },
+        "opt_d": {
+          "draft_agent_gt": "החסדים ומכל האמת אשר עשית"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -58,6 +112,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "קחסדים ומכל קחחד חשר עשים",
+        "MiDRASH_Gen_01": "החסדים ומכל החחת אשר עשית",
+        "draft_agent_gt": "החסדים ומכל האמת אשר עשית",
+        "rediscover_codex_biblia_ft": "קחסדים ומכל קחחד חשר עשית"
       },
       "review_mode": "disagreement_only"
     },
@@ -65,6 +125,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "את עבדך כי במקלי עברתי את"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "את עבדך כי כמקלי עבדתי את"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "את ענכדך כ כמקלי עכדתי חת"
+        },
+        "opt_d": {
+          "BiblIA_01": "את עכדך שי במקל עכדתי חת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -78,6 +152,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "את עכדך שי במקל עכדתי חת",
+        "MiDRASH_Gen_01": "את עבדך כי כמקלי עבדתי את",
+        "draft_agent_gt": "את עבדך כי במקלי עברתי את",
+        "rediscover_codex_biblia_ft": "את ענכדך כ כמקלי עכדתי חת"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -85,6 +165,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "קירדן קזה ועתה קייתי לטני"
+        },
+        "opt_b": {
+          "draft_agent_gt": "הירדן הזה ועתה הייתי לשני"
+        },
+        "opt_c": {
+          "BiblIA_01": "קירדן קזה ועלה קייתי לשני"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "קירדן הזה ועדה הייתי לשני"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -98,6 +192,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "קירדן קזה ועלה קייתי לשני",
+        "MiDRASH_Gen_01": "קירדן הזה ועדה הייתי לשני",
+        "draft_agent_gt": "הירדן הזה ועתה הייתי לשני",
+        "rediscover_codex_biblia_ft": "קירדן קזה ועתה קייתי לטני"
       },
       "review_mode": "disagreement_only"
     },
@@ -105,6 +205,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "מחטר : קשלנ נחמיד חחימיך"
+        },
+        "opt_b": {
+          "draft_agent_gt": "מחנות הצילני נא מיד אחי מיד"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "מחנות . הנירני נחמיר אחימיו"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "אחנות : קני לני נחמיד חחימיך"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -118,6 +232,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מחטר : קשלנ נחמיד חחימיך",
+        "MiDRASH_Gen_01": "מחנות . הנירני נחמיר אחימיו",
+        "draft_agent_gt": "מחנות הצילני נא מיד אחי מיד",
+        "rediscover_codex_biblia_ft": "אחנות : קני לני נחמיד חחימיך"
       },
       "review_mode": "disagreement_only"
     },
@@ -125,6 +245,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "נשוכי ירח חנבי חתו פן יכוח"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עשוכי ירח אנכי חתו כן יבוא"
+        },
+        "opt_c": {
+          "BiblIA_01": "נישוכי ידח חנבי חתי פן יכוח"
+        },
+        "opt_d": {
+          "draft_agent_gt": "עשו כי ירא אנכי אתו פן יבוא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -138,6 +272,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "נישוכי ידח חנבי חתי פן יכוח",
+        "MiDRASH_Gen_01": "עשוכי ירח אנכי חתו כן יבוא",
+        "draft_agent_gt": "עשו כי ירא אנכי אתו פן יבוא",
+        "rediscover_codex_biblia_ft": "נשוכי ירח חנבי חתו פן יכוח"
       },
       "review_mode": "disagreement_only"
     },
@@ -145,6 +285,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "וקכני חם על כנים : וחתהחמרם"
+        },
+        "opt_b": {
+          "BiblIA_01": "וקכני חם על בנים : וחדק חחרת"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "והכני חס על בנים : ואת ה חמרת"
+        },
+        "opt_d": {
+          "draft_agent_gt": "והכני אם על בנים ואתה אמרת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -158,6 +312,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וקכני חם על בנים : וחדק חחרת",
+        "MiDRASH_Gen_01": "והכני חס על בנים : ואת ה חמרת",
+        "draft_agent_gt": "והכני אם על בנים ואתה אמרת",
+        "rediscover_codex_biblia_ft": "וקכני חם על כנים : וחתהחמרם"
       },
       "review_mode": "disagreement_only"
     },
@@ -165,6 +325,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "היטב איטיב עמך ושמתי את"
+        },
+        "opt_b": {
+          "BiblIA_01": "היטב חיטיב עמך ושמדי חד"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "היטב חיטיבעמך ושמתי חת"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "קיטב חיטים עמך ושמתי חת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -178,6 +352,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "היטב חיטיב עמך ושמדי חד",
+        "MiDRASH_Gen_01": "היטב חיטיבעמך ושמתי חת",
+        "draft_agent_gt": "היטב איטיב עמך ושמתי את",
+        "rediscover_codex_biblia_ft": "קיטב חיטים עמך ושמתי חת"
       },
       "review_mode": "disagreement_only"
     },
@@ -185,6 +365,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ורעך כחול הים חשר לח יספר"
+        },
+        "opt_b": {
+          "draft_agent_gt": "זרעך כחול הים אשר לא יספר"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "זרעך כחול הים אשר לח יספך"
+        },
+        "opt_d": {
+          "BiblIA_01": "זרעך בחול הים חשל ל חיפפר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -198,6 +392,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "זרעך בחול הים חשל ל חיפפר",
+        "MiDRASH_Gen_01": "זרעך כחול הים אשר לח יספך",
+        "draft_agent_gt": "זרעך כחול הים אשר לא יספר",
+        "rediscover_codex_biblia_ft": "ורעך כחול הים חשר לח יספר"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -205,6 +405,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "מדך : וילן שם בני הקקוח ויקח"
+        },
+        "opt_b": {
+          "draft_agent_gt": "מרב וילן שם בלילה ההוא ויקח"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "מרב : וידן שם כלילה ההוח ויקח"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "מדם : וילןשם בנילה קקוק ויקח"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -218,6 +432,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מדך : וילן שם בני הקקוח ויקח",
+        "MiDRASH_Gen_01": "מרב : וידן שם כלילה ההוח ויקח",
+        "draft_agent_gt": "מרב וילן שם בלילה ההוא ויקח",
+        "rediscover_codex_biblia_ft": "מדם : וילןשם בנילה קקוק ויקח"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -225,6 +445,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "מן הכח כידו מנחה לעשו חחיו ."
+        },
+        "opt_b": {
+          "BiblIA_01": "מן קבח כידו מנחה לעשו חחיו :"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "מן קבח כי דומנחה לעושו חחיו :"
+        },
+        "opt_d": {
+          "draft_agent_gt": "מן הבא בידו מנחה לעשו אחיו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -238,6 +472,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מן קבח כידו מנחה לעשו חחיו :",
+        "MiDRASH_Gen_01": "מן הכח כידו מנחה לעשו חחיו .",
+        "draft_agent_gt": "מן הבא בידו מנחה לעשו אחיו",
+        "rediscover_codex_biblia_ft": "מן קבח כי דומנחה לעושו חחיו :"
       },
       "review_mode": "disagreement_only"
     },
@@ -245,6 +485,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "עזים מחתים וביטים עשרים"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עזים מחתים והישים עשרים"
+        },
+        "opt_c": {
+          "BiblIA_01": "עוזים מחרים ורישים נשרים"
+        },
+        "opt_d": {
+          "draft_agent_gt": "עזים מאתים ותישים עשרים"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -258,6 +512,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עוזים מחרים ורישים נשרים",
+        "MiDRASH_Gen_01": "עזים מחתים והישים עשרים",
+        "draft_agent_gt": "עזים מאתים ותישים עשרים",
+        "rediscover_codex_biblia_ft": "עזים מחתים וביטים עשרים"
       },
       "review_mode": "disagreement_only"
     },
@@ -265,6 +525,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "רחלים מחריסוחילים וושרים :"
+        },
+        "opt_b": {
+          "draft_agent_gt": "רחלים מאתים ואילים עשרים"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "רחלים מחרים וחילים נושרים :"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "רחלים מחתים וחילים עשרים :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -278,6 +552,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "רחלים מחריסוחילים וושרים :",
+        "MiDRASH_Gen_01": "רחלים מחתים וחילים עשרים :",
+        "draft_agent_gt": "רחלים מאתים ואילים עשרים",
+        "rediscover_codex_biblia_ft": "רחלים מחרים וחילים נושרים :"
       },
       "review_mode": "disagreement_only"
     },
@@ -285,6 +565,18 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "גמלים מיניקות ובניהם שלשים",
+          "draft_agent_gt": "גמלים מיניקות ובניהם שלשים"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "גמלים מישקות ובניקם שנשים"
+        },
+        "opt_c": {
+          "BiblIA_01": "ומלים מישקוד וכניקם שנשים"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -296,6 +588,12 @@
         "opt_c": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ומלים מישקוד וכניקם שנשים",
+        "MiDRASH_Gen_01": "גמלים מיניקות ובניהם שלשים",
+        "draft_agent_gt": "גמלים מיניקות ובניהם שלשים",
+        "rediscover_codex_biblia_ft": "גמלים מישקות ובניקם שנשים"
       },
       "review_mode": "disagreement_only"
     },
@@ -303,6 +601,18 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "פרות ארבעים ופרים עשרה",
+          "draft_agent_gt": "פרות ארבעים ופרים עשרה"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "פרות חרבשים ופרים עשרק"
+        },
+        "opt_c": {
+          "BiblIA_01": "פרוד חרבעים ופרים עשרה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -314,6 +624,12 @@
         "opt_c": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "פרוד חרבעים ופרים עשרה",
+        "MiDRASH_Gen_01": "פרות ארבעים ופרים עשרה",
+        "draft_agent_gt": "פרות ארבעים ופרים עשרה",
+        "rediscover_codex_biblia_ft": "פרות חרבשים ופרים עשרק"
       },
       "review_mode": "disagreement_only"
     },
@@ -321,6 +637,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "חהנת עשרים ועירם עשרה ."
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "חהנת עשרים ונירסם נשרה :"
+        },
+        "opt_c": {
+          "BiblIA_01": "חהנת נשרים ועירם נישרה :"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אתנת עשרים ועירם עשרה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -334,6 +664,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חהנת נשרים ועירם נישרה :",
+        "MiDRASH_Gen_01": "חהנת עשרים ועירם עשרה .",
+        "draft_agent_gt": "אתנת עשרים ועירם עשרה",
+        "rediscover_codex_biblia_ft": "חהנת עשרים ונירסם נשרה :"
       },
       "review_mode": "disagreement_only"
     },
@@ -341,6 +677,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויתן ביד ויבדיו עדר עדר בדו"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "ויתן טיר עבדיו עדר עדל כדו"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ויכן ביד עבדיו עדר עדר ובדו"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ויתן ביד עבדיו עדר עדר לבדו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -354,6 +704,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויתן ביד ויבדיו עדר עדר בדו",
+        "MiDRASH_Gen_01": "ויכן ביד עבדיו עדר עדר ובדו",
+        "draft_agent_gt": "ויתן ביד עבדיו עדר עדר לבדו",
+        "rediscover_codex_biblia_ft": "ויתן טיר עבדיו עדר עדל כדו"
       },
       "review_mode": "disagreement_only"
     },
@@ -361,6 +717,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L019",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויחמר חלעכדיו עכרו לפני"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויאמר חל עבדיו עברו לפני"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ויאמר אל עבדיו עברו לפני"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויחמר חלעבדיו נכרו לפני"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -374,6 +744,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויחמר חלעכדיו עכרו לפני",
+        "MiDRASH_Gen_01": "ויאמר חל עבדיו עברו לפני",
+        "draft_agent_gt": "ויאמר אל עבדיו עברו לפני",
+        "rediscover_codex_biblia_ft": "ויחמר חלעבדיו נכרו לפני"
       },
       "review_mode": "disagreement_only"
     },
@@ -381,6 +757,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L020",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ורוח רשימו בין עדר וכין ערר :"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ורוח תשימו בין עדר ובין עדר"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ורוח תשימו בין עדר וכין עדר :"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "ורוח תשימו בין עדרובין עדר :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -394,6 +784,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ורוח רשימו בין עדר וכין ערר :",
+        "MiDRASH_Gen_01": "ורוח תשימו בין עדרובין עדר :",
+        "draft_agent_gt": "ורוח תשימו בין עדר ובין עדר",
+        "rediscover_codex_biblia_ft": "ורוח תשימו בין עדר וכין עדר :"
       },
       "review_mode": "disagreement_only"
     },
@@ -401,6 +797,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L021",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ויציחת הראשון לחמר פי י)טאו"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויצו את הראשון לאמר כי יפגשך"
+        },
+        "opt_c": {
+          "BiblIA_01": "ועיחת קרחשון חחד כי יכישן"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויצוחת קרחשון לחחד כי יפנשך"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -414,6 +824,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ועיחת קרחשון חחד כי יכישן",
+        "MiDRASH_Gen_01": "ויציחת הראשון לחמר פי י)טאו",
+        "draft_agent_gt": "ויצו את הראשון לאמר כי יפגשך",
+        "rediscover_codex_biblia_ft": "ויצוחת קרחשון לחחד כי יפנשך"
       },
       "review_mode": "disagreement_only"
     },
@@ -421,6 +837,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עשו אחי ושאלך לאמר למי אתה"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "עשו חחי ושקלך לקמר למי חגה"
+        },
+        "opt_c": {
+          "BiblIA_01": "עשו חחי ושחלך קתר ומיחנו"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "עשו אחי ושחלך לחמר למיחתה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -434,6 +864,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עשו חחי ושחלך קתר ומיחנו",
+        "MiDRASH_Gen_01": "עשו אחי ושחלך לחמר למיחתה",
+        "draft_agent_gt": "עשו אחי ושאלך לאמר למי אתה",
+        "rediscover_codex_biblia_ft": "עשו חחי ושקלך לקמר למי חגה"
       },
       "review_mode": "disagreement_only"
     },
@@ -441,6 +877,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L023",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ואנה תלך ולמי אלה לפניך ואמרת"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "וחנה תרך ולמי אלה לפניך ואמרב"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "וחנהתלך ולמי חלה לפניך : וומרב"
+        },
+        "opt_d": {
+          "BiblIA_01": "וחנקתלך ולמי חלה לדניך : ואול"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -454,6 +904,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וחנקתלך ולמי חלה לדניך : ואול",
+        "MiDRASH_Gen_01": "וחנה תרך ולמי אלה לפניך ואמרב",
+        "draft_agent_gt": "ואנה תלך ולמי אלה לפניך ואמרת",
+        "rediscover_codex_biblia_ft": "וחנהתלך ולמי חלה לפניך : וומרב"
       },
       "review_mode": "disagreement_only"
     },
@@ -461,6 +917,18 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לעיבדך שעקב מנחה קוח שניחה"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "לעבדך ליעקב מנחה הוא שלוחה",
+          "draft_agent_gt": "לעבדך ליעקב מנחה הוא שלוחה"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "לעוכדך ליעקב מנחה קוח שליחה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -472,6 +940,12 @@
         "opt_c": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לעיבדך שעקב מנחה קוח שניחה",
+        "MiDRASH_Gen_01": "לעבדך ליעקב מנחה הוא שלוחה",
+        "draft_agent_gt": "לעבדך ליעקב מנחה הוא שלוחה",
+        "rediscover_codex_biblia_ft": "לעוכדך ליעקב מנחה קוח שליחה"
       },
       "review_mode": "disagreement_only"
     },
@@ -479,6 +953,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לאדני לעשו והנה גם הוא אחרינו"
+        },
+        "opt_b": {
+          "BiblIA_01": "לחדש לעשו וקנה נם הוח חחרצו :"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "לחדני לעשו והנהנם הוא אחרינו :"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "לארני לעשו וקנה נס קוח חחרצו :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -492,6 +980,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לחדש לעשו וקנה נם הוח חחרצו :",
+        "MiDRASH_Gen_01": "לחדני לעשו והנהנם הוא אחרינו :",
+        "draft_agent_gt": "לאדני לעשו והנה גם הוא אחרינו",
+        "rediscover_codex_biblia_ft": "לארני לעשו וקנה נס קוח חחרצו :"
       },
       "review_mode": "disagreement_only"
     },
@@ -499,6 +993,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L026",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ויני גס חת הסני נסחת קשלישי"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויעגם חת השנינם חת השלישי"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ויצו גם את השני גם את השלישי"
+        },
+        "opt_d": {
+          "BiblIA_01": "ויני גם חד השני נס חד קשלישי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -512,6 +1020,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויני גם חד השני נס חד קשלישי",
+        "MiDRASH_Gen_01": "ויעגם חת השנינם חת השלישי",
+        "draft_agent_gt": "ויצו גם את השני גם את השלישי",
+        "rediscover_codex_biblia_ft": "ויני גס חת הסני נסחת קשלישי"
       },
       "review_mode": "disagreement_only"
     },
@@ -519,6 +1033,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L027",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "גס חתכל קקלכים חחרי העיהם"
+        },
+        "opt_b": {
+          "draft_agent_gt": "גם את כל ההלכים אחרי העדרים"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "גם חתכל הקלכים חחרי העדהם"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "גם את כל ההלכים אחרי העורים"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -533,12 +1061,30 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "גס חתכל קקלכים חחרי העיהם",
+        "MiDRASH_Gen_01": "גם את כל ההלכים אחרי העורים",
+        "draft_agent_gt": "גם את כל ההלכים אחרי העדרים",
+        "rediscover_codex_biblia_ft": "גם חתכל הקלכים חחרי העדהם"
+      },
       "review_mode": "full_line_audit_with_disagreement"
     },
     "rev_00027": {
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L028",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "לאמר כדבר הזה תדברון אל",
+          "draft_agent_gt": "לאמר כדבר הזה תדברון אל"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "לחמר כדכך קזק תדכרון חל"
+        },
+        "opt_c": {
+          "BiblIA_01": "לחמר כדכר הזה תיכרון חל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -551,12 +1097,32 @@
           "BiblIA_01"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לחמר כדכר הזה תיכרון חל",
+        "MiDRASH_Gen_01": "לאמר כדבר הזה תדברון אל",
+        "draft_agent_gt": "לאמר כדבר הזה תדברון אל",
+        "rediscover_codex_biblia_ft": "לחמר כדכך קזק תדכרון חל"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00028": {
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L029",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עשו במצאכם אתו ואמרתם"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עשו במנחככרתו . ואמרתם"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "עשו בינחכם רתו : וחמרתם"
+        },
+        "opt_d": {
+          "BiblIA_01": "עשו בינ כם רדי : וחמרדם"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -570,6 +1136,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עשו בינ כם רדי : וחמרדם",
+        "MiDRASH_Gen_01": "עשו במנחככרתו . ואמרתם",
+        "draft_agent_gt": "עשו במצאכם אתו ואמרתם",
+        "rediscover_codex_biblia_ft": "עשו בינחכם רתו : וחמרתם"
       },
       "review_mode": "disagreement_only"
     },
@@ -577,6 +1149,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L030",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "גם הנה עבדך יעקב אחרינו כי"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "נסהנה עבדך יעקב אחרינו כי"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "נסקנה עבדך יעקם חחרינו כי"
+        },
+        "opt_d": {
+          "BiblIA_01": "נסקנה עבדך יעקם חקרינו כי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -590,6 +1176,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "נסקנה עבדך יעקם חקרינו כי",
+        "MiDRASH_Gen_01": "נסהנה עבדך יעקב אחרינו כי",
+        "draft_agent_gt": "גם הנה עבדך יעקב אחרינו כי",
+        "rediscover_codex_biblia_ft": "נסקנה עבדך יעקם חחרינו כי"
       },
       "review_mode": "disagreement_only"
     },
@@ -597,6 +1189,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L031",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אמר חכפרה פניו כמנחה"
+        },
+        "opt_b": {
+          "BiblIA_01": "חאר חכפרק פשו כמנחק"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "חאר חכפרה פניו כמנחה"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אמר אכפרה פניו במנחה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -610,6 +1216,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חאר חכפרק פשו כמנחק",
+        "MiDRASH_Gen_01": "אמר חכפרה פניו כמנחה",
+        "draft_agent_gt": "אמר אכפרה פניו במנחה",
+        "rediscover_codex_biblia_ft": "חאר חכפרה פניו כמנחה"
       },
       "review_mode": "disagreement_only"
     },
@@ -617,6 +1229,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L032",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ההלכת לפני ואחרי כן אראה"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ההלכת לפני ואחרי כן חראה"
+        },
+        "opt_c": {
+          "BiblIA_01": "קקלבת לפנ וחחדי כן חרחה"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ההנכת לפנ וחחרי כן חרחה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -630,6 +1256,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "קקלבת לפנ וחחדי כן חרחה",
+        "MiDRASH_Gen_01": "ההלכת לפני ואחרי כן חראה",
+        "draft_agent_gt": "ההלכת לפני ואחרי כן אראה",
+        "rediscover_codex_biblia_ft": "ההנכת לפנ וחחרי כן חרחה"
       },
       "review_mode": "disagreement_only"
     },
@@ -637,6 +1269,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L033",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "פשו חוש ישח פני : וכעכר קמשה"
+        },
+        "opt_b": {
+          "BiblIA_01": "פשו חוש ישח בי : ורעכ המניה"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "פניו חולי ישחפני ו ותנובד קמשהן"
+        },
+        "opt_d": {
+          "draft_agent_gt": "פניו אולי ישא פני ותעבר המנחה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -650,6 +1296,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "פשו חוש ישח בי : ורעכ המניה",
+        "MiDRASH_Gen_01": "פניו חולי ישחפני ו ותנובד קמשהן",
+        "draft_agent_gt": "פניו אולי ישא פני ותעבר המנחה",
+        "rediscover_codex_biblia_ft": "פשו חוש ישח פני : וכעכר קמשה"
       },
       "review_mode": "disagreement_only"
     },
@@ -657,6 +1309,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L034",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "עלפניו וקוחלן בלילה קקוח"
+        },
+        "opt_b": {
+          "draft_agent_gt": "על פניו והוא לן בלילה ההוא"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ערפניו והוא לן בעלה ההוא"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "עלפניו וקוחלן בלגלה קקוח"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -670,6 +1336,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עלפניו וקוחלן בלילה קקוח",
+        "MiDRASH_Gen_01": "ערפניו והוא לן בעלה ההוא",
+        "draft_agent_gt": "על פניו והוא לן בלילה ההוא",
+        "rediscover_codex_biblia_ft": "עלפניו וקוחלן בלגלה קקוח"
       },
       "review_mode": "disagreement_only"
     },
@@ -677,6 +1349,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L035",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "באחנה : ויקם כנלהקוח ויהח"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "באחנה : ויקם כניל הקוח ויקח"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "במחנה : ויקם כלילההוח ויקח"
+        },
+        "opt_d": {
+          "draft_agent_gt": "במחנה ויקם בלילה הוא ויקח"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -685,11 +1371,17 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "באחנה : ויקם כנלהקוח ויהח",
+        "MiDRASH_Gen_01": "במחנה : ויקם כלילההוח ויקח",
+        "draft_agent_gt": "במחנה ויקם בלילה הוא ויקח",
+        "rediscover_codex_biblia_ft": "באחנה : ויקם כניל הקוח ויקח"
       },
       "review_mode": "disagreement_only"
     },
@@ -697,6 +1389,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L036",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "חתשתי נשיו וחתשכי שפחשו"
+        },
+        "opt_b": {
+          "BiblIA_01": "חת רי נשיו וחת שכי שפחר"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "חת שתי נשיו ואתשכי שפחו"
+        },
+        "opt_d": {
+          "draft_agent_gt": "את שתי נשיו ואת שתי שפחתיו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -710,6 +1416,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חת רי נשיו וחת שכי שפחר",
+        "MiDRASH_Gen_01": "חת שתי נשיו ואתשכי שפחו",
+        "draft_agent_gt": "את שתי נשיו ואת שתי שפחתיו",
+        "rediscover_codex_biblia_ft": "חתשתי נשיו וחתשכי שפחשו"
       },
       "review_mode": "disagreement_only"
     },
@@ -717,6 +1429,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L037",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "וחת חחד עשר ילריו ויעובר"
+        },
+        "opt_b": {
+          "BiblIA_01": "וחתחחד עשר ילדיו ויעוכר"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ואת אחד עשר י לדיו ויעכר"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ואת אחד עשר ילדיו ויעבר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -730,6 +1456,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וחתחחד עשר ילדיו ויעוכר",
+        "MiDRASH_Gen_01": "ואת אחד עשר י לדיו ויעכר",
+        "draft_agent_gt": "ואת אחד עשר ילדיו ויעבר",
+        "rediscover_codex_biblia_ft": "וחת חחד עשר ילריו ויעובר"
       },
       "review_mode": "disagreement_only"
     },
@@ -737,6 +1469,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L038",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "חת מעבר ידק : ויקחס ויעבים"
+        },
+        "opt_b": {
+          "draft_agent_gt": "את מעבר יבק ויקחם ויעברם"
+        },
+        "opt_c": {
+          "BiblIA_01": "חד מעבר ידה : ויקחם ויעיבום"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "את מעבר ירה : ויקחם ויעבום"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -750,6 +1496,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חד מעבר ידה : ויקחם ויעיבום",
+        "MiDRASH_Gen_01": "את מעבר ירה : ויקחם ויעבום",
+        "draft_agent_gt": "את מעבר יבק ויקחם ויעברם",
+        "rediscover_codex_biblia_ft": "חת מעבר ידק : ויקחס ויעבים"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -757,6 +1509,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L039",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "חת קנחל ויעכר חת חשר לו :"
+        },
+        "opt_b": {
+          "draft_agent_gt": "את הנחל ויעבר את אשר לו"
+        },
+        "opt_c": {
+          "BiblIA_01": "חר קנחל ויעכר חת חשר לו :"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "חת קנחל ויעבר את אשר לו :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -770,6 +1536,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חר קנחל ויעכר חת חשר לו :",
+        "MiDRASH_Gen_01": "חת קנחל ויעבר את אשר לו :",
+        "draft_agent_gt": "את הנחל ויעבר את אשר לו",
+        "rediscover_codex_biblia_ft": "חת קנחל ויעכר חת חשר לו :"
       },
       "review_mode": "disagreement_only"
     },
@@ -777,6 +1549,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L040",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ויותר יעקם לכדו ויקבר חיש"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויותר יעקב לבדו ויחכק איש"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ויותר יעקב לבדו ויאבק איש"
+        },
+        "opt_d": {
+          "BiblIA_01": "ויודר יויקם לכדו ויחכק חיש"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -790,6 +1576,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויודר יויקם לכדו ויחכק חיש",
+        "MiDRASH_Gen_01": "ויותר יעקב לבדו ויחכק איש",
+        "draft_agent_gt": "ויותר יעקב לבדו ויאבק איש",
+        "rediscover_codex_biblia_ft": "ויותר יעקם לכדו ויקבר חיש"
       },
       "review_mode": "disagreement_only"
     },
@@ -797,6 +1589,20 @@
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L041",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "עמו עיד עלות קשחר : וילחכי"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עמו עד ערות השחר : וילא כי"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "עמו עד עלות השחר : וילחכי"
+        },
+        "opt_d": {
+          "draft_agent_gt": "עמו עד עלות השחר וירא כי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -811,12 +1617,32 @@
           "draft_agent_gt"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עמו עיד עלות קשחר : וילחכי",
+        "MiDRASH_Gen_01": "עמו עד ערות השחר : וילא כי",
+        "draft_agent_gt": "עמו עד עלות השחר וירא כי",
+        "rediscover_codex_biblia_ft": "עמו עד עלות השחר : וילחכי"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00041": {
       "folio_id": "bl-add-15283-30r",
       "has_letter_disagreement": true,
       "line_id": "L042",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לח יכול לו ויגע בכף ירכו ולקש"
+        },
+        "opt_b": {
+          "draft_agent_gt": "לא יכל לו ויגע בכף ירכו ותקע"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "לח יכול לו ויצע בכף ירכו ותקש"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "לא יכור לו ויגע ככף ירבו ותקנ"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -830,6 +1656,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לח יכול לו ויגע בכף ירכו ולקש",
+        "MiDRASH_Gen_01": "לא יכור לו ויגע ככף ירבו ותקנ",
+        "draft_agent_gt": "לא יכל לו ויגע בכף ירכו ותקע",
+        "rediscover_codex_biblia_ft": "לח יכול לו ויצע בכף ירכו ותקש"
       },
       "review_mode": "disagreement_only"
     }

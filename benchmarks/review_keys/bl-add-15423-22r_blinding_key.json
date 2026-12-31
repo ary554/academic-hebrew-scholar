@@ -5,6 +5,18 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויגע בכף ירבו ותקע כף ירך יעקב בהאבקו עמו : ויאמר שלחני",
+          "rediscover_codex_biblia_ft": "ויגע בכף ירבו ותקע כף ירך יעקב בהאבקו עמו : ויאמר שלחני"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויגע בכף ירבו ותקע כף ירך יעקב בהאכקו עמו : ויאמר שלחני"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ויגע בכף ירכו ותקע כף ירך יעקב בהאבקו עמו ויאמר שלחני"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -16,6 +28,12 @@
         "opt_c": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויגע בכף ירבו ותקע כף ירך יעקב בהאבקו עמו : ויאמר שלחני",
+        "MiDRASH_Gen_01": "ויגע בכף ירבו ותקע כף ירך יעקב בהאכקו עמו : ויאמר שלחני",
+        "draft_agent_gt": "ויגע בכף ירכו ותקע כף ירך יעקב בהאבקו עמו ויאמר שלחני",
+        "rediscover_codex_biblia_ft": "ויגע בכף ירבו ותקע כף ירך יעקב בהאבקו עמו : ויאמר שלחני"
       },
       "review_mode": "disagreement_only"
     },
@@ -23,17 +41,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "מה שמך ויוומר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מה שמך ויאמר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם",
+          "draft_agent_gt": "מה שמך ויאמר יעקב ויאמר לא יעקב יאמר עוד שמך כי אם",
+          "rediscover_codex_biblia_ft": "מה שמך ויאמר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מה שמך ויוומר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם",
+        "MiDRASH_Gen_01": "מה שמך ויאמר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם",
+        "draft_agent_gt": "מה שמך ויאמר יעקב ויאמר לא יעקב יאמר עוד שמך כי אם",
+        "rediscover_codex_biblia_ft": "מה שמך ויאמר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם"
       },
       "review_mode": "disagreement_only"
     },
@@ -41,19 +73,39 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ישראל כי שרית עם אלהים ועם אנשים ותוכל וישאל יעקב"
+        },
+        "opt_b": {
+          "BiblIA_01": "ישרמל כי שרית עם אלהים ועם אנשים ותוכל : וישאל יעקב"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ישרול כי שרית עם אלהים ועם אנשים ותוכל : וישאל יעקב"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "ישראל כי שרית עם מלהים ועם אנשים ותוכל : וישאל יעקב"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ישרמל כי שרית עם אלהים ועם אנשים ותוכל : וישאל יעקב",
+        "MiDRASH_Gen_01": "ישראל כי שרית עם מלהים ועם אנשים ותוכל : וישאל יעקב",
+        "draft_agent_gt": "ישראל כי שרית עם אלהים ועם אנשים ותוכל וישאל יעקב",
+        "rediscover_codex_biblia_ft": "ישרול כי שרית עם אלהים ועם אנשים ותוכל : וישאל יעקב"
       },
       "review_mode": "disagreement_only"
     },
@@ -61,19 +113,39 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "מאמר הגידה נא שמך ליאמר למה זה תשאל לשמי ויברך אתי"
+        },
+        "opt_b": {
+          "BiblIA_01": "ויאמר הגידה כא שמך ויאמר למה זה תשאל לשמי ויברך אתי"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ויאמר הגידה נא שמך ויאמר למה זה תשאל לשמי ויברך אתו"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "ויאמר הגירה נוי שמך ליאמר למה זה תשאל לשמי ויברך אתו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_c": [
           "draft_agent_gt"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויאמר הגידה כא שמך ויאמר למה זה תשאל לשמי ויברך אתי",
+        "MiDRASH_Gen_01": "ויאמר הגירה נוי שמך ליאמר למה זה תשאל לשמי ויברך אתו",
+        "draft_agent_gt": "ויאמר הגידה נא שמך ויאמר למה זה תשאל לשמי ויברך אתו",
+        "rediscover_codex_biblia_ft": "מאמר הגידה נא שמך ליאמר למה זה תשאל לשמי ויברך אתי"
       },
       "review_mode": "disagreement_only"
     },
@@ -81,6 +153,18 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "שם : ויקרא יעקב שם המקום פניול כי דמיתי מלהים פנים מל"
+        },
+        "opt_b": {
+          "draft_agent_gt": "שם ויקרא יעקב שם המקום פניאל כי ראיתי אלהים פנים אל"
+        },
+        "opt_c": {
+          "BiblIA_01": "שם : ויקרא יעקב שם המקום פטוזל כי ראיתי אלהים פנים אל",
+          "rediscover_codex_biblia_ft": "שם : ויקרא יעקב שם המקום פטוזל כי ראיתי אלהים פנים אל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -92,6 +176,12 @@
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "שם : ויקרא יעקב שם המקום פטוזל כי ראיתי אלהים פנים אל",
+        "MiDRASH_Gen_01": "שם : ויקרא יעקב שם המקום פניול כי דמיתי מלהים פנים מל",
+        "draft_agent_gt": "שם ויקרא יעקב שם המקום פניאל כי ראיתי אלהים פנים אל",
+        "rediscover_codex_biblia_ft": "שם : ויקרא יעקב שם המקום פטוזל כי ראיתי אלהים פנים אל"
       },
       "review_mode": "disagreement_only"
     },
@@ -99,19 +189,35 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "פנים ותנכל נפשי : ויזרח לו השמש כאשר עבד את פנואל והוא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "פנים ותנצל נפשי : ויזרח לו השמש כאשר עבר את פנואל והוא",
+          "draft_agent_gt": "פנים ותנצל נפשי ויזרח לו השמש כאשר עבר את פנואל והוא"
+        },
+        "opt_c": {
+          "BiblIA_01": "פנים ותניכל נפשי : ויזרח לו השמש כאשר ענד את פטואל והוא"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ],
         "opt_c": [
           "BiblIA_01"
-        ],
-        "opt_d": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "פנים ותניכל נפשי : ויזרח לו השמש כאשר ענד את פטואל והוא",
+        "MiDRASH_Gen_01": "פנים ותנצל נפשי : ויזרח לו השמש כאשר עבר את פנואל והוא",
+        "draft_agent_gt": "פנים ותנצל נפשי ויזרח לו השמש כאשר עבר את פנואל והוא",
+        "rediscover_codex_biblia_ft": "פנים ותנכל נפשי : ויזרח לו השמש כאשר עבד את פנואל והוא"
       },
       "review_mode": "disagreement_only"
     },
@@ -119,17 +225,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "יצלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על"
+        },
+        "opt_b": {
+          "BiblIA_01": "צלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
+          "MiDRASH_Gen_01": "צלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
+          "draft_agent_gt": "צלע על ירכו על כן לא יאכלו בני ישראל את גיד הנשה אשר על"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "BiblIA_01",
-          "MiDRASH_Gen_01"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "צלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
+        "MiDRASH_Gen_01": "צלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
+        "draft_agent_gt": "צלע על ירכו על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
+        "rediscover_codex_biblia_ft": "יצלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על"
       },
       "review_mode": "disagreement_only"
     },
@@ -137,17 +257,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "כף הירך עד היום הזה כי נגע בסף ירך יעקב בגיד הנשה : וישא"
+        },
+        "opt_b": {
+          "BiblIA_01": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה : וישא",
+          "draft_agent_gt": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה וישא",
+          "rediscover_codex_biblia_ft": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה : וישא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה : וישא",
+        "MiDRASH_Gen_01": "כף הירך עד היום הזה כי נגע בסף ירך יעקב בגיד הנשה : וישא",
+        "draft_agent_gt": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה וישא",
+        "rediscover_codex_biblia_ft": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה : וישא"
       },
       "review_mode": "disagreement_only"
     },
@@ -155,17 +289,35 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאוה איש ויחץ",
+          "rediscover_codex_biblia_ft": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאוה איש ויחץ"
+        },
+        "opt_b": {
+          "draft_agent_gt": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחין"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאוה איש ויחץ",
+        "MiDRASH_Gen_01": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחין",
+        "draft_agent_gt": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ",
+        "rediscover_codex_biblia_ft": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאוה איש ויחץ"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -173,17 +325,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אחרנים : והוא עבד לפניהם וישתחו ארצה שבע כעמים עד גשתו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אחרנים : והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
+          "draft_agent_gt": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
+          "rediscover_codex_biblia_ft": "אחרנים : והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אחרנים : והוא עבד לפניהם וישתחו ארצה שבע כעמים עד גשתו",
+        "MiDRASH_Gen_01": "אחרנים : והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
+        "draft_agent_gt": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
+        "rediscover_codex_biblia_ft": "אחרנים : והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -191,17 +357,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "עד אחיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
+          "draft_agent_gt": "עד אחיו וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
+          "rediscover_codex_biblia_ft": "עד אחיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עד אהיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
-          "draft_agent_gt"
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עד אחיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
+        "MiDRASH_Gen_01": "עד אהיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
+        "draft_agent_gt": "עד אחיו וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
+        "rediscover_codex_biblia_ft": "עד אחיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו"
       },
       "review_mode": "disagreement_only"
     },
@@ -209,17 +389,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויבכו : וישא את עיניו וירא את הנשים ואת הילד ויאמר מי"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויבכו : וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
+          "draft_agent_gt": "ויבכו וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
+          "rediscover_codex_biblia_ft": "ויבכו : וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
         ],
         "opt_b": [
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויבכו : וישא את עיניו וירא את הנשים ואת הילד ויאמר מי",
+        "MiDRASH_Gen_01": "ויבכו : וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
+        "draft_agent_gt": "ויבכו וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
+        "rediscover_codex_biblia_ft": "ויבכו : וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי"
       },
       "review_mode": "disagreement_only"
     },
@@ -227,17 +421,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותגשן השפחות",
+          "draft_agent_gt": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות",
+          "rediscover_codex_biblia_ft": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותגשן השפחות"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותבשן השפחות"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותגשן השפחות",
+        "MiDRASH_Gen_01": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותבשן השפחות",
+        "draft_agent_gt": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות",
+        "rediscover_codex_biblia_ft": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותגשן השפחות"
       },
       "review_mode": "disagreement_only"
     },
@@ -245,17 +453,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחו ואחר נגש"
+        },
+        "opt_b": {
+          "BiblIA_01": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחוו ואחר נגש",
+          "MiDRASH_Gen_01": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחוו ואחר נגש",
+          "draft_agent_gt": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01",
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
+          "BiblIA_01",
+          "MiDRASH_Gen_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחוו ואחר נגש",
+        "MiDRASH_Gen_01": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחוו ואחר נגש",
+        "draft_agent_gt": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש",
+        "rediscover_codex_biblia_ft": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחו ואחר נגש"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -263,17 +485,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר פגשתי",
+          "draft_agent_gt": "יוסף ורחל וישתחוו ויאמר מי לך כל המחנה הזה אשר פגשתי"
+        },
+        "opt_b": {
+          "BiblIA_01": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר כגשתי",
+          "rediscover_codex_biblia_ft": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר כגשתי"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
+          "MiDRASH_Gen_01",
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר כגשתי",
+        "MiDRASH_Gen_01": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר פגשתי",
+        "draft_agent_gt": "יוסף ורחל וישתחוו ויאמר מי לך כל המחנה הזה אשר פגשתי",
+        "rediscover_codex_biblia_ft": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר כגשתי"
       },
       "review_mode": "disagreement_only"
     },
@@ -281,19 +517,39 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L019",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ויאמר למיכא רון בעיני אדני : ויאמר עשו ישלי רב אחי יהי לך"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויאמר למצא חן בעיני אדני ויאמר עשו יש לי רב אחי יהי לך"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ליאמר למינא חן בעיני אדני : ויאמר עשו יש לי רב אחי יהי לך"
+        },
+        "opt_d": {
+          "BiblIA_01": "ייאמר למיכא רון בעיני אדני : ויאמר עשו ישלי רב אחי יהי לן"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ייאמר למיכא רון בעיני אדני : ויאמר עשו ישלי רב אחי יהי לן",
+        "MiDRASH_Gen_01": "ליאמר למינא חן בעיני אדני : ויאמר עשו יש לי רב אחי יהי לך",
+        "draft_agent_gt": "ויאמר למצא חן בעיני אדני ויאמר עשו יש לי רב אחי יהי לך",
+        "rediscover_codex_biblia_ft": "ויאמר למיכא רון בעיני אדני : ויאמר עשו ישלי רב אחי יהי לך"
       },
       "review_mode": "disagreement_only"
     },
@@ -301,19 +557,39 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L020",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "אשר לך : ויאמר יערב אל נו אם שא מצאתי חן בעיניך ולקחת"
+        },
+        "opt_b": {
+          "BiblIA_01": "אשר לך : ויאמר יעדב מל נ אם נא מצאתי חן בעיניך ולקחת"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "אשר לך : ויאמר יעקב מל נא אם נא מצמתי חן בעיניך ולקחת"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אשר לך ויאמר יעקב אל נא אם נא מצאתי חן בעיניך ולקחת"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אשר לך : ויאמר יעדב מל נ אם נא מצאתי חן בעיניך ולקחת",
+        "MiDRASH_Gen_01": "אשר לך : ויאמר יעקב מל נא אם נא מצמתי חן בעיניך ולקחת",
+        "draft_agent_gt": "אשר לך ויאמר יעקב אל נא אם נא מצאתי חן בעיניך ולקחת",
+        "rediscover_codex_biblia_ft": "אשר לך : ויאמר יערב אל נו אם שא מצאתי חן בעיניך ולקחת"
       },
       "review_mode": "disagreement_only"
     },
@@ -321,19 +597,39 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L021",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "מנזתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני : קח"
+        },
+        "opt_b": {
+          "draft_agent_gt": "מנחתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני קח"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "מנחתי מידו כי על כן ראיתי פניך כראת פני אלהים ותרצני : קח"
+        },
+        "opt_d": {
+          "BiblIA_01": "מטזתי שקי כי על שן ראיתי פניך כראת פני אלהים ותרימני : קח"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מטזתי שקי כי על שן ראיתי פניך כראת פני אלהים ותרימני : קח",
+        "MiDRASH_Gen_01": "מנחתי מידו כי על כן ראיתי פניך כראת פני אלהים ותרצני : קח",
+        "draft_agent_gt": "מנחתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני קח",
+        "rediscover_codex_biblia_ft": "מנזתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני : קח"
       },
       "review_mode": "disagreement_only"
     },
@@ -341,17 +637,35 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "נאא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר"
+        },
+        "opt_b": {
+          "BiblIA_01": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר",
+          "draft_agent_gt": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "נא את ברכתי אשר הבאת לך כי חפני אלהים ום יש לי כל ויפיר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "BiblIA_01",
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר",
+        "MiDRASH_Gen_01": "נא את ברכתי אשר הבאת לך כי חפני אלהים ום יש לי כל ויפיר",
+        "draft_agent_gt": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר",
+        "rediscover_codex_biblia_ft": "נאא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר"
       },
       "review_mode": "disagreement_only"
     },
@@ -359,17 +673,31 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L023",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו מדני"
+        },
+        "opt_b": {
+          "BiblIA_01": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו אדני",
+          "draft_agent_gt": "בו ויקח ויאמר נסעה ונלכה ואלכה לנגדך ויאמר אליו אדני",
+          "rediscover_codex_biblia_ft": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו אדני"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו אדני",
+        "MiDRASH_Gen_01": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו מדני",
+        "draft_agent_gt": "בו ויקח ויאמר נסעה ונלכה ואלכה לנגדך ויאמר אליו אדני",
+        "rediscover_codex_biblia_ft": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו אדני"
       },
       "review_mode": "disagreement_only"
     },
@@ -377,19 +705,39 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ירע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ידע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ידע כי הילדים רכים והיכאן והבקר עלות עלי ודפקום יום אחר"
+        },
+        "opt_d": {
+          "BiblIA_01": "ידם כי הולדים רכים והצאן והבקר עלות עלי ודפקום יום אחד"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_d": [
+        "opt_b": [
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ידם כי הולדים רכים והצאן והבקר עלות עלי ודפקום יום אחד",
+        "MiDRASH_Gen_01": "ידע כי הילדים רכים והיכאן והבקר עלות עלי ודפקום יום אחר",
+        "draft_agent_gt": "ידע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד",
+        "rediscover_codex_biblia_ft": "ירע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד"
       },
       "review_mode": "disagreement_only"
     },
@@ -397,9 +745,23 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ומתו כל הצאן יעבר נא אדני לפני עבדו ואני אתנהלה לאטי לרגל"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ומתו כל הצאן : יעכר נא ארני לפני עבדו ומני אתנהלה למטי לרגל"
+        },
+        "opt_c": {
+          "BiblIA_01": "ומתו כל הצוין : יעבר נא אדני לפנ עבדו ואני אתנהלה לאטי להגל"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ומתו כל הצוין : יעבר נא אדני לפני עבדו ואני אתנהלה לאטי להגל"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
@@ -408,8 +770,14 @@
           "BiblIA_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ומתו כל הצוין : יעבר נא אדני לפנ עבדו ואני אתנהלה לאטי להגל",
+        "MiDRASH_Gen_01": "ומתו כל הצאן : יעכר נא ארני לפני עבדו ומני אתנהלה למטי לרגל",
+        "draft_agent_gt": "ומתו כל הצאן יעבר נא אדני לפני עבדו ואני אתנהלה לאטי לרגל",
+        "rediscover_codex_biblia_ft": "ומתו כל הצוין : יעבר נא אדני לפני עבדו ואני אתנהלה לאטי להגל"
       },
       "review_mode": "disagreement_only"
     },
@@ -417,12 +785,62 @@
       "folio_id": "bl-add-15423-22r",
       "has_letter_disagreement": true,
       "line_id": "L026",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "המלאכה ושר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה :"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל מדני שעירה :"
+        },
+        "opt_c": {
+          "BiblIA_01": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה :",
+          "draft_agent_gt": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01",
+          "draft_agent_gt"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה :",
+        "MiDRASH_Gen_01": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל מדני שעירה :",
+        "draft_agent_gt": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה",
+        "rediscover_codex_biblia_ft": "המלאכה ושר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה :"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00026": {
+      "folio_id": "bl-add-15423-22r",
+      "has_letter_disagreement": true,
+      "line_id": "L027",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ויאמר עשו מיציגה נאו עמך מן העם וישר ויתי ויממר למה זה"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויאמר עשו אציגה נא עמך מן העם אשר אתי ויאמר למה זה"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ויאמר עשו אצגה נוי עמך מן העם אשר אתי ויאמר למה זה"
+        },
+        "opt_d": {
+          "BiblIA_01": "ויאמר עשו אצנה נא עמך מן העם אשר אתי ואמר למה זה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
         ],
         "opt_c": [
           "rediscover_codex_biblia_ft"
@@ -431,25 +849,11 @@
           "BiblIA_01"
         ]
       },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00026": {
-      "folio_id": "bl-add-15423-22r",
-      "has_letter_disagreement": true,
-      "line_id": "L027",
-      "option_sources": {
-        "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "BiblIA_01"
-        ]
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויאמר עשו אצנה נא עמך מן העם אשר אתי ואמר למה זה",
+        "MiDRASH_Gen_01": "ויאמר עשו מיציגה נאו עמך מן העם וישר ויתי ויממר למה זה",
+        "draft_agent_gt": "ויאמר עשו אציגה נא עמך מן העם אשר אתי ויאמר למה זה",
+        "rediscover_codex_biblia_ft": "ויאמר עשו אצגה נוי עמך מן העם אשר אתי ויאמר למה זה"
       },
       "review_mode": "disagreement_only"
     }

@@ -5,6 +5,14 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "בימי אסא אביו בער מן",
+          "MiDRASH_Gen_01": "בימי אסא אביו בער מן",
+          "draft_agent_gt": "בימי אסא אביו בער מן",
+          "rediscover_codex_biblia_ft": "בימי אסא אביו בער מן"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -13,12 +21,28 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בימי אסא אביו בער מן",
+        "MiDRASH_Gen_01": "בימי אסא אביו בער מן",
+        "draft_agent_gt": "בימי אסא אביו בער מן",
+        "rediscover_codex_biblia_ft": "בימי אסא אביו בער מן"
+      },
       "review_mode": "full_line_audit"
     },
     "rev_00006": {
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "כי נשברה אניות בעציון",
+          "draft_agent_gt": "כי נשברה אניות בעציון",
+          "rediscover_codex_biblia_ft": "כי נשברה אניות בעציון"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "כי נשכרה אניות בעציון ."
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -29,15 +53,35 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כי נשברה אניות בעציון",
+        "MiDRASH_Gen_01": "כי נשכרה אניות בעציון .",
+        "draft_agent_gt": "כי נשברה אניות בעציון",
+        "rediscover_codex_biblia_ft": "כי נשברה אניות בעציון"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00007": {
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "גבר אז אמר אחזיהו בן"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "גבר י אז אמר אחזיהו בן"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "גבר : או אמר אחזיהו בן"
+        },
+        "opt_d": {
+          "BiblIA_01": "גבר : אז אמר אחזיהו כן"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
@@ -46,8 +90,14 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "גבר : אז אמר אחזיהו כן",
+        "MiDRASH_Gen_01": "גבר י אז אמר אחזיהו בן",
+        "draft_agent_gt": "גבר אז אמר אחזיהו בן",
+        "rediscover_codex_biblia_ft": "גבר : או אמר אחזיהו בן"
       },
       "review_mode": "disagreement_only"
     },
@@ -55,15 +105,27 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ולא אבה יהושפט : וישכב",
+          "MiDRASH_Gen_01": "ולא אבה יהושפט : וישכב",
+          "draft_agent_gt": "ולא אבה יהושפט וישכב",
+          "rediscover_codex_biblia_ft": "ולא אבה יהושפט : וישכב"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ולא אבה יהושפט : וישכב",
+        "MiDRASH_Gen_01": "ולא אבה יהושפט : וישכב",
+        "draft_agent_gt": "ולא אבה יהושפט וישכב",
+        "rediscover_codex_biblia_ft": "ולא אבה יהושפט : וישכב"
       },
       "review_mode": "full_line_audit"
     },
@@ -71,6 +133,14 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "מלך על ישראל בשמרון",
+          "MiDRASH_Gen_01": "מלך על ישראל בשמרון",
+          "draft_agent_gt": "מלך על ישראל בשמרון",
+          "rediscover_codex_biblia_ft": "מלך על ישראל בשמרון"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -78,6 +148,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מלך על ישראל בשמרון",
+        "MiDRASH_Gen_01": "מלך על ישראל בשמרון",
+        "draft_agent_gt": "מלך על ישראל בשמרון",
+        "rediscover_codex_biblia_ft": "מלך על ישראל בשמרון"
       },
       "review_mode": "full_line_audit"
     },
@@ -85,15 +161,31 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "וישתחוה לו ויכעם את",
+          "rediscover_codex_biblia_ft": "וישתחוה לו ויכעם את"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "וישתחוה לו ויכעס את",
+          "draft_agent_gt": "וישתחוה לו ויכעס את"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וישתחוה לו ויכעם את",
+        "MiDRASH_Gen_01": "וישתחוה לו ויכעס את",
+        "draft_agent_gt": "וישתחוה לו ויכעס את",
+        "rediscover_codex_biblia_ft": "וישתחוה לו ויכעם את"
       },
       "review_mode": "disagreement_only"
     },
@@ -101,15 +193,27 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L027",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אשר עשה אביו : ויפשע",
+          "MiDRASH_Gen_01": "אשר עשה אביו : ויפשע",
+          "draft_agent_gt": "אשר עשה אביו ויפשע",
+          "rediscover_codex_biblia_ft": "אשר עשה אביו : ויפשע"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אשר עשה אביו : ויפשע",
+        "MiDRASH_Gen_01": "אשר עשה אביו : ויפשע",
+        "draft_agent_gt": "אשר עשה אביו ויפשע",
+        "rediscover_codex_biblia_ft": "אשר עשה אביו : ויפשע"
       },
       "review_mode": "full_line_audit"
     },
@@ -117,6 +221,14 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L033",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אלהם לכו דרשו בבעל",
+          "MiDRASH_Gen_01": "אלהם לכו דרשו בבעל",
+          "draft_agent_gt": "אלהם לכו דרשו בבעל",
+          "rediscover_codex_biblia_ft": "אלהם לכו דרשו בבעל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -124,6 +236,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אלהם לכו דרשו בבעל",
+        "MiDRASH_Gen_01": "אלהם לכו דרשו בבעל",
+        "draft_agent_gt": "אלהם לכו דרשו בבעל",
+        "rediscover_codex_biblia_ft": "אלהם לכו דרשו בבעל"
       },
       "review_mode": "full_line_audit"
     },
@@ -131,17 +249,35 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L034",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "זכיב אלהי עקרון אם"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "זכוב אלהי עקרון אם"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "זבוב אלהי עקרון אם",
+          "draft_agent_gt": "זבוב אלהי עקרון אם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "זכיב אלהי עקרון אם",
+        "MiDRASH_Gen_01": "זבוב אלהי עקרון אם",
+        "draft_agent_gt": "זבוב אלהי עקרון אם",
+        "rediscover_codex_biblia_ft": "זכוב אלהי עקרון אם"
       },
       "review_mode": "disagreement_only"
     },
@@ -149,15 +285,31 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L037",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אל אליה התטבי קום"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אל אליה התשבי קום",
+          "draft_agent_gt": "אל אליה התשבי קום",
+          "rediscover_codex_biblia_ft": "אל אליה התשבי קום"
+        }
+      },
       "option_sources": {
         "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אל אליה התטבי קום",
+        "MiDRASH_Gen_01": "אל אליה התשבי קום",
+        "draft_agent_gt": "אל אליה התשבי קום",
+        "rediscover_codex_biblia_ft": "אל אליה התשבי קום"
       },
       "review_mode": "disagreement_only"
     },
@@ -165,6 +317,16 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L039",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "שמרון ודבר אלהם המבלי"
+        },
+        "opt_b": {
+          "BiblIA_01": "שמרון ודבר אלהם המכלי",
+          "MiDRASH_Gen_01": "שמרון ודבר אלהם המכלי",
+          "rediscover_codex_biblia_ft": "שמרון ודבר אלהם המכלי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -174,6 +336,12 @@
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "שמרון ודבר אלהם המכלי",
+        "MiDRASH_Gen_01": "שמרון ודבר אלהם המכלי",
+        "draft_agent_gt": "שמרון ודבר אלהם המבלי",
+        "rediscover_codex_biblia_ft": "שמרון ודבר אלהם המכלי"
       },
       "review_mode": "disagreement_only"
     },
@@ -181,6 +349,16 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L041",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "הלכים לדרש בבעל זכוב",
+          "MiDRASH_Gen_01": "הלכים לדרש בבעל זכוב",
+          "rediscover_codex_biblia_ft": "הלכים לדרש בבעל זכוב"
+        },
+        "opt_b": {
+          "draft_agent_gt": "הלכים לדרש בבעל זבוב"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -190,6 +368,12 @@
         "opt_b": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הלכים לדרש בבעל זכוב",
+        "MiDRASH_Gen_01": "הלכים לדרש בבעל זכוב",
+        "draft_agent_gt": "הלכים לדרש בבעל זבוב",
+        "rediscover_codex_biblia_ft": "הלכים לדרש בבעל זכוב"
       },
       "review_mode": "disagreement_only"
     },
@@ -197,6 +381,14 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L043",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אמר יהוה המטה אשר",
+          "MiDRASH_Gen_01": "אמר יהוה המטה אשר",
+          "draft_agent_gt": "אמר יהוה המטה אשר",
+          "rediscover_codex_biblia_ft": "אמר יהוה המטה אשר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -204,6 +396,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אמר יהוה המטה אשר",
+        "MiDRASH_Gen_01": "אמר יהוה המטה אשר",
+        "draft_agent_gt": "אמר יהוה המטה אשר",
+        "rediscover_codex_biblia_ft": "אמר יהוה המטה אשר"
       },
       "review_mode": "full_line_audit"
     },
@@ -211,15 +409,27 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L045",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "כי מות תמות וילך אליה :",
+          "MiDRASH_Gen_01": "כי מות תמות וילך אליה :",
+          "draft_agent_gt": "כי מות תמות וילך אליה",
+          "rediscover_codex_biblia_ft": "כי מות תמות וילך אליה :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כי מות תמות וילך אליה :",
+        "MiDRASH_Gen_01": "כי מות תמות וילך אליה :",
+        "draft_agent_gt": "כי מות תמות וילך אליה",
+        "rediscover_codex_biblia_ft": "כי מות תמות וילך אליה :"
       },
       "review_mode": "full_line_audit"
     },
@@ -227,6 +437,16 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L051",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אשר שלח אתכם ודברתט"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אשר שלח אתכם ודברתם",
+          "draft_agent_gt": "אשר שלח אתכם ודברתם",
+          "rediscover_codex_biblia_ft": "אשר שלח אתכם ודברתם"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -236,6 +456,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אשר שלח אתכם ודברתט",
+        "MiDRASH_Gen_01": "אשר שלח אתכם ודברתם",
+        "draft_agent_gt": "אשר שלח אתכם ודברתם",
+        "rediscover_codex_biblia_ft": "אשר שלח אתכם ודברתם"
       },
       "review_mode": "disagreement_only"
     },
@@ -243,15 +469,31 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L052",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אליו כה אמר יהוה המכלי",
+          "rediscover_codex_biblia_ft": "אליו כה אמר יהוה המכלי"
+        },
+        "opt_b": {
+          "BiblIA_01": "אליו כה אמר יהוה המבלי",
+          "draft_agent_gt": "אליו כה אמר יהוה המבלי"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אליו כה אמר יהוה המבלי",
+        "MiDRASH_Gen_01": "אליו כה אמר יהוה המכלי",
+        "draft_agent_gt": "אליו כה אמר יהוה המבלי",
+        "rediscover_codex_biblia_ft": "אליו כה אמר יהוה המכלי"
       },
       "review_mode": "disagreement_only"
     },
@@ -259,15 +501,27 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L061",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "האלה : ויאמרו אליו איש",
+          "MiDRASH_Gen_01": "האלה : ויאמרו אליו איש",
+          "draft_agent_gt": "האלה ויאמרו אליו איש",
+          "rediscover_codex_biblia_ft": "האלה : ויאמרו אליו איש"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "האלה : ויאמרו אליו איש",
+        "MiDRASH_Gen_01": "האלה : ויאמרו אליו איש",
+        "draft_agent_gt": "האלה ויאמרו אליו איש",
+        "rediscover_codex_biblia_ft": "האלה : ויאמרו אליו איש"
       },
       "review_mode": "full_line_audit"
     },
@@ -275,6 +529,14 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": false,
       "line_id": "L062",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "בעל שער ואזור עור אזור",
+          "MiDRASH_Gen_01": "בעל שער ואזור עור אזור",
+          "draft_agent_gt": "בעל שער ואזור עור אזור",
+          "rediscover_codex_biblia_ft": "בעל שער ואזור עור אזור"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -282,6 +544,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בעל שער ואזור עור אזור",
+        "MiDRASH_Gen_01": "בעל שער ואזור עור אזור",
+        "draft_agent_gt": "בעל שער ואזור עור אזור",
+        "rediscover_codex_biblia_ft": "בעל שער ואזור עור אזור"
       },
       "review_mode": "full_line_audit"
     },
@@ -289,15 +557,31 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L067",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ההר וידכר אליו איש"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ההר וידבר אליו איש",
+          "draft_agent_gt": "ההר וידבר אליו איש",
+          "rediscover_codex_biblia_ft": "ההר וידבר אליו איש"
+        }
+      },
       "option_sources": {
         "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ההר וידכר אליו איש",
+        "MiDRASH_Gen_01": "ההר וידבר אליו איש",
+        "draft_agent_gt": "ההר וידבר אליו איש",
+        "rediscover_codex_biblia_ft": "ההר וידבר אליו איש"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -305,15 +589,31 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L072",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ותאבל אתך ואת חמשיך"
+        },
+        "opt_b": {
+          "BiblIA_01": "ותאכל אתך ואת חמשיך",
+          "MiDRASH_Gen_01": "ותאכל אתך ואת חמשיך",
+          "draft_agent_gt": "ותאכל אתך ואת חמשיך"
+        }
+      },
       "option_sources": {
         "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
           "draft_agent_gt"
-        ],
-        "opt_b": [
-          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ותאכל אתך ואת חמשיך",
+        "MiDRASH_Gen_01": "ותאכל אתך ואת חמשיך",
+        "draft_agent_gt": "ותאכל אתך ואת חמשיך",
+        "rediscover_codex_biblia_ft": "ותאבל אתך ואת חמשיך"
       },
       "review_mode": "disagreement_only"
     },
@@ -321,15 +621,31 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L081",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אני תדר אש מן השמים",
+          "MiDRASH_Gen_01": "אני תדר אש מן השמים",
+          "rediscover_codex_biblia_ft": "אני תדר אש מן השמים"
+        },
+        "opt_b": {
+          "draft_agent_gt": "אני תרד אש מן השמים"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אני תדר אש מן השמים",
+        "MiDRASH_Gen_01": "אני תדר אש מן השמים",
+        "draft_agent_gt": "אני תרד אש מן השמים",
+        "rediscover_codex_biblia_ft": "אני תדר אש מן השמים"
       },
       "review_mode": "disagreement_only"
     },
@@ -337,6 +653,16 @@
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L084",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "השמים ותאבל אתו ואת",
+          "rediscover_codex_biblia_ft": "השמים ותאבל אתו ואת"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "השמים ותאכל אתו ואת",
+          "draft_agent_gt": "השמים ותאכל אתו ואת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -347,12 +673,28 @@
           "draft_agent_gt"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "השמים ותאבל אתו ואת",
+        "MiDRASH_Gen_01": "השמים ותאכל אתו ואת",
+        "draft_agent_gt": "השמים ותאכל אתו ואת",
+        "rediscover_codex_biblia_ft": "השמים ותאבל אתו ואת"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00087": {
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L088",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "השלישי ויכרע על ברכיו",
+          "draft_agent_gt": "השלישי ויכרע על ברכיו",
+          "rediscover_codex_biblia_ft": "השלישי ויכרע על ברכיו"
+        },
+        "opt_b": {
+          "BiblIA_01": "השלישי :יכדע על בדכיו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -363,12 +705,28 @@
           "BiblIA_01"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "השלישי :יכדע על בדכיו",
+        "MiDRASH_Gen_01": "השלישי ויכרע על ברכיו",
+        "draft_agent_gt": "השלישי ויכרע על ברכיו",
+        "rediscover_codex_biblia_ft": "השלישי ויכרע על ברכיו"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00090": {
       "folio_id": "bl-add-15250-198r",
       "has_letter_disagreement": true,
       "line_id": "L091",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "תיקר נא נפשי ונפש",
+          "draft_agent_gt": "תיקר נא נפשי ונפש",
+          "rediscover_codex_biblia_ft": "תיקר נא נפשי ונפש"
+        },
+        "opt_b": {
+          "BiblIA_01": "תיקד נא נפשי ונפש"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -378,6 +736,12 @@
         "opt_b": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "תיקד נא נפשי ונפש",
+        "MiDRASH_Gen_01": "תיקר נא נפשי ונפש",
+        "draft_agent_gt": "תיקר נא נפשי ונפש",
+        "rediscover_codex_biblia_ft": "תיקר נא נפשי ונפש"
       },
       "review_mode": "disagreement_only"
     }

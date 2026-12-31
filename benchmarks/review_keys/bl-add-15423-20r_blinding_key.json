@@ -5,6 +5,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "התושים העקדים והטלאים ואת כל העזום הנקדות והטלאת כל אשר"
+        },
+        "opt_b": {
+          "BiblIA_01": "התישים העקדים והטלאים ואת כל העזיש הנקדות והטלאת כל אשר"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "התושים המקדים והטלוים ואת כל העזום הנקרות והטלאת כל אשר"
+        },
+        "opt_d": {
+          "draft_agent_gt": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -18,6 +32,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "התישים העקדים והטלאים ואת כל העזיש הנקדות והטלאת כל אשר",
+        "MiDRASH_Gen_01": "התושים המקדים והטלוים ואת כל העזום הנקרות והטלאת כל אשר",
+        "draft_agent_gt": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר",
+        "rediscover_codex_biblia_ft": "התושים העקדים והטלאים ואת כל העזום הנקדות והטלאת כל אשר"
       },
       "review_mode": "disagreement_only"
     },
@@ -25,6 +45,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לבן בו וכל חום בכשבים ויתן ביד בניו וישם דרך שלשת ימים בינו ובין"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "לכן בו וכל חום בכשבים ויבן ביד בטו : וישם דרך שלשת ימים בינו ובין"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "לכן בו וכל חום בכטבים ויתן ביד בנו : ויטם דרך שלשת ימים בינו ובין"
+        },
+        "opt_d": {
+          "BiblIA_01": "לכן בו וכל חום בכשבים ויבן ביד בנו : וישם דרך שלשת ימים בינו ובין"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -38,6 +72,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לכן בו וכל חום בכשבים ויבן ביד בנו : וישם דרך שלשת ימים בינו ובין",
+        "MiDRASH_Gen_01": "לכן בו וכל חום בכטבים ויתן ביד בנו : ויטם דרך שלשת ימים בינו ובין",
+        "draft_agent_gt": "לבן בו וכל חום בכשבים ויתן ביד בניו וישם דרך שלשת ימים בינו ובין",
+        "rediscover_codex_biblia_ft": "לכן בו וכל חום בכשבים ויבן ביד בטו : וישם דרך שלשת ימים בינו ובין"
       },
       "review_mode": "disagreement_only"
     },
@@ -45,12 +85,26 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יעקב ויעקב רעה את צאן לבן הנותרת ויקח לו יעקב מקל לבנה לח"
+        },
+        "opt_b": {
+          "BiblIA_01": "יעקב ויעקב רעה את צאן לבן הנותרת : ויקח לי יעקב מקל לבנה לח"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "יעקב ויעקב רעה את יכמן לבו הנותרת : ויקח לו יעקב מקל לבנה לח"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "יעקב ויעקב רעה את יכמן לבן הנותרת : ויקח לו יעקב מקל לבנה [לח]"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
@@ -58,6 +112,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יעקב ויעקב רעה את צאן לבן הנותרת : ויקח לי יעקב מקל לבנה לח",
+        "MiDRASH_Gen_01": "יעקב ויעקב רעה את יכמן לבו הנותרת : ויקח לו יעקב מקל לבנה לח",
+        "draft_agent_gt": "יעקב ויעקב רעה את צאן לבן הנותרת ויקח לו יעקב מקל לבנה לח",
+        "rediscover_codex_biblia_ft": "יעקב ויעקב רעה את יכמן לבן הנותרת : ויקח לו יעקב מקל לבנה [לח]"
       },
       "review_mode": "disagreement_only"
     },
@@ -65,6 +125,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ולוז וערמון ויפצל בהן פצלות לבנות מחשף הלבן אשר על המקלות"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ולוז וערמון ויפצל בהן פצלות לבנות מחטף הלבו אשר על המקלות :"
+        },
+        "opt_c": {
+          "BiblIA_01": "ולוז ופרמון ויפכל בהן סצלות לבנות מחשף הלבן אשר על המקלית :"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ולוז וערמון ויפצל בהן סצלות לבנות מחשף הלבן אשר על המקלות :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -78,6 +152,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ולוז ופרמון ויפכל בהן סצלות לבנות מחשף הלבן אשר על המקלית :",
+        "MiDRASH_Gen_01": "ולוז וערמון ויפצל בהן פצלות לבנות מחטף הלבו אשר על המקלות :",
+        "draft_agent_gt": "ולוז וערמון ויפצל בהן פצלות לבנות מחשף הלבן אשר על המקלות",
+        "rediscover_codex_biblia_ft": "ולוז וערמון ויפצל בהן סצלות לבנות מחשף הלבן אשר על המקלות :"
       },
       "review_mode": "disagreement_only"
     },
@@ -85,6 +165,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ויצג את המקלות אשר פצל ברהטים בשקתות המים אשר תבאן"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויצג את המקלות אשר פיכל ברהטים בשקתות המים אשר תבון"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ויסף את המקלות אשר סיכל ברהטים בשקתות המים אשר תבאן"
+        },
+        "opt_d": {
+          "BiblIA_01": "ויכף את המקלות אשר פיכל ברהטים בשקתות המים אשר תבאן"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -98,6 +192,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויכף את המקלות אשר פיכל ברהטים בשקתות המים אשר תבאן",
+        "MiDRASH_Gen_01": "ויצג את המקלות אשר פיכל ברהטים בשקתות המים אשר תבון",
+        "draft_agent_gt": "ויצג את המקלות אשר פצל ברהטים בשקתות המים אשר תבאן",
+        "rediscover_codex_biblia_ft": "ויסף את המקלות אשר סיכל ברהטים בשקתות המים אשר תבאן"
       },
       "review_mode": "disagreement_only"
     },
@@ -105,6 +205,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "הצאן לשתות לנכח הצוקן ויחמנה בבאן לשתות : ויחמו הימין אל"
+        },
+        "opt_b": {
+          "BiblIA_01": "הצאן לשתות לנכח היצון ויחמנה בבאן לשתות : ויחמו הצמן אל"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "הצאן לשתות לנכח הימון ויחמנה בביין לשתות : ויחמו הימון וול"
+        },
+        "opt_d": {
+          "draft_agent_gt": "הצאן לשתות לנכח הצאן ויחמנה בבאן לשתות ויחמו הצאן אל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -118,6 +232,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הצאן לשתות לנכח היצון ויחמנה בבאן לשתות : ויחמו הצמן אל",
+        "MiDRASH_Gen_01": "הצאן לשתות לנכח הימון ויחמנה בביין לשתות : ויחמו הימון וול",
+        "draft_agent_gt": "הצאן לשתות לנכח הצאן ויחמנה בבאן לשתות ויחמו הצאן אל",
+        "rediscover_codex_biblia_ft": "הצאן לשתות לנכח הצוקן ויחמנה בבאן לשתות : ויחמו הימין אל"
       },
       "review_mode": "disagreement_only"
     },
@@ -125,6 +245,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "המקלות ותלדן הצאן עקדים נקדים וטלאים והכשבים הפריד יעקב"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "הסקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבים הפריד יעקב"
+        },
+        "opt_c": {
+          "BiblIA_01": "המקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבס הפריד יעקב"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "המקלוף ותלדן היכוון עקרים נקרים וטלמים : והכשבים הפריר יעקב"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -138,6 +272,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבס הפריד יעקב",
+        "MiDRASH_Gen_01": "המקלוף ותלדן היכוון עקרים נקרים וטלמים : והכשבים הפריר יעקב",
+        "draft_agent_gt": "המקלות ותלדן הצאן עקדים נקדים וטלאים והכשבים הפריד יעקב",
+        "rediscover_codex_biblia_ft": "הסקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבים הפריד יעקב"
       },
       "review_mode": "disagreement_only"
     },
@@ -145,6 +285,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ויתן סני הצאון אל עקד וכלחום בצאן לבן וישת לו עדרים לבדו ולא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויתן פני היכוון מל עקר וכל חוס בימון לבן וישת לי עררים לבדו ולה"
+        },
+        "opt_c": {
+          "BiblIA_01": "ויתן פני הצאן אל פקד וכלחום בצאן לבן וישת ללי עדריס לבדו ולא"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ויתן פני הצאן אל עקד וכל חום בצאן לבן וישת לו עדרים לבדו ולא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -158,6 +312,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויתן פני הצאן אל פקד וכלחום בצאן לבן וישת ללי עדריס לבדו ולא",
+        "MiDRASH_Gen_01": "ויתן פני היכוון מל עקר וכל חוס בימון לבן וישת לי עררים לבדו ולה",
+        "draft_agent_gt": "ויתן פני הצאן אל עקד וכל חום בצאן לבן וישת לו עדרים לבדו ולא",
+        "rediscover_codex_biblia_ft": "ויתן סני הצאון אל עקד וכלחום בצאן לבן וישת לו עדרים לבדו ולא"
       },
       "review_mode": "disagreement_only"
     },
@@ -165,19 +325,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "שתם על צאן לבן : והיה בכל יחם הצון המקשרות ושם יעקב את"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "שתם על יצואן לבן : והיה בכל יחם הצוין המקשרות ושם יעקב את"
+        },
+        "opt_c": {
+          "draft_agent_gt": "שתם על צאן לבן והיה בכל יחם הצאן המקשרות ושם יעקב את"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "שתם על צאן לבן : והיה בכל יחם היכוון המקשרות ושם יעקב את"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "שתם על צאן לבן : והיה בכל יחם הצון המקשרות ושם יעקב את",
+        "MiDRASH_Gen_01": "שתם על צאן לבן : והיה בכל יחם היכוון המקשרות ושם יעקב את",
+        "draft_agent_gt": "שתם על צאן לבן והיה בכל יחם הצאן המקשרות ושם יעקב את",
+        "rediscover_codex_biblia_ft": "שתם על יצואן לבן : והיה בכל יחם הצוין המקשרות ושם יעקב את"
       },
       "review_mode": "disagreement_only"
     },
@@ -185,6 +365,18 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "המקלות לעיני הצאן ברהטים ליחמנה במקלות : ובהעטיף הינואן",
+          "rediscover_codex_biblia_ft": "המקלות לעיני הצאן ברהטים ליחמנה במקלות : ובהעטיף הינואן"
+        },
+        "opt_b": {
+          "draft_agent_gt": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "המקלות לעיני היכאן ברהטים ליהמנה במקלות : ובהעטיף היכדן"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -196,6 +388,12 @@
         "opt_c": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המקלות לעיני הצאן ברהטים ליחמנה במקלות : ובהעטיף הינואן",
+        "MiDRASH_Gen_01": "המקלות לעיני היכאן ברהטים ליהמנה במקלות : ובהעטיף היכדן",
+        "draft_agent_gt": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן",
+        "rediscover_codex_biblia_ft": "המקלות לעיני הצאן ברהטים ליחמנה במקלות : ובהעטיף הינואן"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -203,19 +401,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממד:"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "לא ישים והיה העטפים ללבן והקשרים לישקב : ויפרץ האיש ממד"
+        },
+        "opt_c": {
+          "draft_agent_gt": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש מאד"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממר"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממד:",
+        "MiDRASH_Gen_01": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממר",
+        "draft_agent_gt": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש מאד",
+        "rediscover_codex_biblia_ft": "לא ישים והיה העטפים ללבן והקשרים לישקב : ויפרץ האיש ממד"
       },
       "review_mode": "disagreement_only"
     },
@@ -223,6 +441,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "מוד ויהי לו יון רבות ושפחות ועברים וגמלים וחמרים : וישמע מת"
+        },
+        "opt_b": {
+          "BiblIA_01": "מאד ויהי לי יכמן רבות ושפחות ועבדים וגמלים וחמרים : וישמע את"
+        },
+        "opt_c": {
+          "draft_agent_gt": "מאד ויהי לו צאן רבות ושפחות ועבדים וגמלים וחמרים וישמע את"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "מאד ויהי לו יצאן רבות ושפחות ועברים וגמלים וחמרים : וישמע את"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -236,6 +468,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מאד ויהי לי יכמן רבות ושפחות ועבדים וגמלים וחמרים : וישמע את",
+        "MiDRASH_Gen_01": "מוד ויהי לו יון רבות ושפחות ועברים וגמלים וחמרים : וישמע מת",
+        "draft_agent_gt": "מאד ויהי לו צאן רבות ושפחות ועבדים וגמלים וחמרים וישמע את",
+        "rediscover_codex_biblia_ft": "מאד ויהי לו יצאן רבות ושפחות ועברים וגמלים וחמרים : וישמע את"
       },
       "review_mode": "disagreement_only"
     },
@@ -243,6 +481,18 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "דברי בני לבן לאומר לקח יעקב מת כל משר לאבינו ומאשר למבינו"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "דברי בני לן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+        },
+        "opt_c": {
+          "BiblIA_01": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו",
+          "draft_agent_gt": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -254,6 +504,12 @@
           "BiblIA_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו",
+        "MiDRASH_Gen_01": "דברי בני לבן לאומר לקח יעקב מת כל משר לאבינו ומאשר למבינו",
+        "draft_agent_gt": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו",
+        "rediscover_codex_biblia_ft": "דברי בני לן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -261,6 +517,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת ~"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה איננו עמו כת:"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "עשה את כל הכבר הזה : וירא יעקב מתפני לבו והנה איננו עמו כת"
+        },
+        "opt_d": {
+          "BiblIA_01": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה אינכו עמו כת :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -274,6 +544,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה אינכו עמו כת :",
+        "MiDRASH_Gen_01": "עשה את כל הכבר הזה : וירא יעקב מתפני לבו והנה איננו עמו כת",
+        "draft_agent_gt": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת ~",
+        "rediscover_codex_biblia_ft": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה איננו עמו כת:"
       },
       "review_mode": "disagreement_only"
     },
@@ -281,19 +557,35 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל מרץ אבותיך ולמולד"
+        },
+        "opt_b": {
+          "draft_agent_gt": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד ~",
+          "rediscover_codex_biblia_ft": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד :"
+        },
+        "opt_c": {
+          "BiblIA_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל אריץ אבותיך ולמולד :"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_b": [
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל אריץ אבותיך ולמולד :",
+        "MiDRASH_Gen_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל מרץ אבותיך ולמולד",
+        "draft_agent_gt": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד ~",
+        "rediscover_codex_biblia_ft": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד :"
       },
       "review_mode": "disagreement_only"
     },
@@ -301,19 +593,35 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה מל"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ולמולדתך ואהיה עמך וישלח יעקב ויקרא לרחל וללאה השדה אל",
+          "rediscover_codex_biblia_ft": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה אל"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ולמולרתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללמה השדה מל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "draft_agent_gt"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה מל",
+        "MiDRASH_Gen_01": "ולמולרתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללמה השדה מל",
+        "draft_agent_gt": "ולמולדתך ואהיה עמך וישלח יעקב ויקרא לרחל וללאה השדה אל",
+        "rediscover_codex_biblia_ft": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה אל"
       },
       "review_mode": "disagreement_only"
     },
@@ -321,15 +629,27 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": false,
       "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+          "MiDRASH_Gen_01": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+          "draft_agent_gt": "צאנו ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+          "rediscover_codex_biblia_ft": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+        "MiDRASH_Gen_01": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+        "draft_agent_gt": "צאנו ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+        "rediscover_codex_biblia_ft": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל"
       },
       "review_mode": "full_line_audit"
     },
@@ -337,19 +657,35 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "שלשם ואלהי אבי היה עמדי : ואתנה יועתן כי בכל כחי עבדתי את"
+        },
+        "opt_b": {
+          "draft_agent_gt": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
+          "rediscover_codex_biblia_ft": "שלשם ואלהי אבי היה עמדי : ואתנה ידעתן כי בכל כחי עבדתי את"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "שלשם ואלהי אבי היה עמרי : ואתנה ידעתן כי בכל כחי עבדתי את"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "שלשם ואלהי אבי היה עמדי : ואתנה יועתן כי בכל כחי עבדתי את",
+        "MiDRASH_Gen_01": "שלשם ואלהי אבי היה עמרי : ואתנה ידעתן כי בכל כחי עבדתי את",
+        "draft_agent_gt": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
+        "rediscover_codex_biblia_ft": "שלשם ואלהי אבי היה עמדי : ואתנה ידעתן כי בכל כחי עבדתי את"
       },
       "review_mode": "disagreement_only"
     },
@@ -357,17 +693,31 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L019",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "מביכן : ומביכן התלבי והחלף את משכרתי עשרת מנים ולא נתנו"
+        },
+        "opt_b": {
+          "BiblIA_01": "אביכן : ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו",
+          "draft_agent_gt": "אביכן ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו",
+          "rediscover_codex_biblia_ft": "אביכן : ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אביכן : ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו",
+        "MiDRASH_Gen_01": "מביכן : ומביכן התלבי והחלף את משכרתי עשרת מנים ולא נתנו",
+        "draft_agent_gt": "אביכן ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו",
+        "rediscover_codex_biblia_ft": "אביכן : ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו"
       },
       "review_mode": "disagreement_only"
     },
@@ -375,19 +725,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L020",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אלהים להרע עמדי אם כה יאמר נקדים יהיה שכרך וילדו כל הצאן"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מלהים להרע עמדי : אם כה יאמר נקדים והיה שכרך וילדו כל היאן"
+        },
+        "opt_c": {
+          "BiblIA_01": "מלהים להרע עמדי : אסכה יאמר נקדים יהיה שכרך וילדו כלהציק"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "אלהים להרע עמדי : אם כה יאמר נקדים יהיה שכרך וילדו כל הציק"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מלהים להרע עמדי : אסכה יאמר נקדים יהיה שכרך וילדו כלהציק",
+        "MiDRASH_Gen_01": "מלהים להרע עמדי : אם כה יאמר נקדים והיה שכרך וילדו כל היאן",
+        "draft_agent_gt": "אלהים להרע עמדי אם כה יאמר נקדים יהיה שכרך וילדו כל הצאן",
+        "rediscover_codex_biblia_ft": "אלהים להרע עמדי : אם כה יאמר נקדים יהיה שכרך וילדו כל הציק"
       },
       "review_mode": "disagreement_only"
     },
@@ -395,19 +765,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L021",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הכמן עקדים :"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "נקדים ואם כה יאמר עקדים יהיה שכרך וילד כל הצאן עקדים :"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "נקדים ואם כה יאמר עקרים יהיה שכרך וילח כל הצמן עקרים :"
+        },
+        "opt_d": {
+          "draft_agent_gt": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הכמן עקדים :",
+        "MiDRASH_Gen_01": "נקדים ואם כה יאמר עקרים יהיה שכרך וילח כל הצמן עקרים :",
+        "draft_agent_gt": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים ~",
+        "rediscover_codex_biblia_ft": "נקדים ואם כה יאמר עקדים יהיה שכרך וילד כל הצאן עקדים :"
       },
       "review_mode": "disagreement_only"
     },
@@ -415,6 +805,20 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת וחס הצאן ואשא עיני"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "וייכל אלהים את מקנה אביכם ויתן לי : ויהי בעת יהם הצאן ואשרו עיני"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת רחם הצאן ואשא עיני"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -428,6 +832,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת וחס הצאן ואשא עיני",
+        "MiDRASH_Gen_01": "וייכל אלהים את מקנה אביכם ויתן לי : ויהי בעת יהם הצאן ואשרו עיני",
+        "draft_agent_gt": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני",
+        "rediscover_codex_biblia_ft": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת רחם הצאן ואשא עיני"
       },
       "review_mode": "disagreement_only"
     },
@@ -435,19 +845,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L023",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ומרא בחלום והנה העתרים העלים על הימן עקרים נקדים וברדים :"
+        },
+        "opt_b": {
+          "BiblIA_01": "וארא בחלום והנה העתרים העלים על היצאן עקדים נקדים וברדים :"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "וארא בחלום והנה העתרים העלים על היסאון עקדים נקדים וברדים :"
+        },
+        "opt_d": {
+          "draft_agent_gt": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וארא בחלום והנה העתרים העלים על היצאן עקדים נקדים וברדים :",
+        "MiDRASH_Gen_01": "ומרא בחלום והנה העתרים העלים על הימן עקרים נקדים וברדים :",
+        "draft_agent_gt": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים",
+        "rediscover_codex_biblia_ft": "וארא בחלום והנה העתרים העלים על היסאון עקדים נקדים וברדים :"
       },
       "review_mode": "disagreement_only"
     },
@@ -455,19 +885,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויאמר אלי מלאך האוהים בחולם יעקב ואמר הנני : ויאמר שא לאעימך"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "ויאמר אלי מלליך האלהים בחלום יעקב ואמר הנני : ויאמר שא נא שניך"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ואומר אלי מלמך הולהים בחולם יעקב ואמר הנני : ואומר שא נא עיניך"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ויאמר אלי מלאך האלהים בחלום יעקב ואמר הנני ויאמר שא נא עיניך"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
         "opt_c": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויאמר אלי מלאך האוהים בחולם יעקב ואמר הנני : ויאמר שא לאעימך",
+        "MiDRASH_Gen_01": "ואומר אלי מלמך הולהים בחולם יעקב ואמר הנני : ואומר שא נא עיניך",
+        "draft_agent_gt": "ויאמר אלי מלאך האלהים בחלום יעקב ואמר הנני ויאמר שא נא עיניך",
+        "rediscover_codex_biblia_ft": "ויאמר אלי מלליך האלהים בחלום יעקב ואמר הנני : ויאמר שא נא שניך"
       },
       "review_mode": "disagreement_only"
     },
@@ -475,19 +925,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "וראה כל העתרים העלים על הצמן עקרים נקדים וברדים כי ראיתי את"
+        },
+        "opt_b": {
+          "BiblIA_01": "וראה כל העתרים העלים על היכאן עקדים נקדים וברדים כי ראיתי את"
+        },
+        "opt_c": {
+          "draft_agent_gt": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "וראה כל העתרים העלים על היצון עקדים נקדים וברדים כי ראיתי [את"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_b": [
           "BiblIA_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וראה כל העתרים העלים על היכאן עקדים נקדים וברדים כי ראיתי את",
+        "MiDRASH_Gen_01": "וראה כל העתרים העלים על הצמן עקרים נקדים וברדים כי ראיתי את",
+        "draft_agent_gt": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את",
+        "rediscover_codex_biblia_ft": "וראה כל העתרים העלים על היצון עקדים נקדים וברדים כי ראיתי [את"
       },
       "review_mode": "disagreement_only"
     },
@@ -495,19 +965,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L026",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "כל אשר לבן עשה לך אנכי האל בית אל אשר משחת שם מצבה"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "כל אשר לבן עשה לך : אנכי האל ביתאל אשר משחת שם מכבה"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "כל אשר לבן עשה לך : אנכי המל ביתאל משר משחת שם מצבה"
+        },
+        "opt_d": {
+          "BiblIA_01": "כל אשר לבן עשה לך : אנכי המל ביתמל אשר משחת שם מכבה"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כל אשר לבן עשה לך : אנכי המל ביתמל אשר משחת שם מכבה",
+        "MiDRASH_Gen_01": "כל אשר לבן עשה לך : אנכי המל ביתאל משר משחת שם מצבה",
+        "draft_agent_gt": "כל אשר לבן עשה לך אנכי האל בית אל אשר משחת שם מצבה",
+        "rediscover_codex_biblia_ft": "כל אשר לבן עשה לך : אנכי האל ביתאל אשר משחת שם מכבה"
       },
       "review_mode": "disagreement_only"
     },
@@ -515,19 +1005,39 @@
       "folio_id": "bl-add-15423-20r",
       "has_letter_disagreement": true,
       "line_id": "L027",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "משר נדרה לי שם פדר עתה קום צא מן המרץ הזאת וטוב אל אריו"
+        },
+        "opt_b": {
+          "draft_agent_gt": "אשר נדרת לי שם נדר עתה קום צא מן הארץ הזאת ושוב אל ארץ"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "משר נדרת לי שם נדר עפה קום צול מן המרץ הזמת ושוב מל זורין"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "אשר נדרת לי שם נרר עתה קום צו מן הארץ הזאת וטוב אל אוריו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "משר נדרה לי שם פדר עתה קום צא מן המרץ הזאת וטוב אל אריו",
+        "MiDRASH_Gen_01": "משר נדרת לי שם נדר עפה קום צול מן המרץ הזמת ושוב מל זורין",
+        "draft_agent_gt": "אשר נדרת לי שם נדר עתה קום צא מן הארץ הזאת ושוב אל ארץ",
+        "rediscover_codex_biblia_ft": "אשר נדרת לי שם נרר עתה קום צו מן הארץ הזאת וטוב אל אוריו"
       },
       "review_mode": "disagreement_only"
     }

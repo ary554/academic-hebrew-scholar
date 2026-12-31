@@ -5,6 +5,20 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ויהיו בני נח היינאים מן התבה שם וחם ויפת"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויהיו בני נח היצאים מן התבה שם וחם ויפת"
+        },
+        "opt_c": {
+          "BiblIA_01": "ויהיי בני גח הינאים מן התבה נום ירם ויפת"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויהיו בני גח הינאים מן התבה שם וחם ויפת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -18,6 +32,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויהיי בני גח הינאים מן התבה נום ירם ויפת",
+        "MiDRASH_Gen_01": "ויהיו בני נח היינאים מן התבה שם וחם ויפת",
+        "draft_agent_gt": "ויהיו בני נח היצאים מן התבה שם וחם ויפת",
+        "rediscover_codex_biblia_ft": "ויהיו בני גח הינאים מן התבה שם וחם ויפת"
       },
       "review_mode": "disagreement_only"
     },
@@ -25,6 +45,20 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ולם הוא אבי כנען שלשה אלה בני נח"
+        },
+        "opt_b": {
+          "BiblIA_01": "וים הוא אב ˙ כנען שלשוה אלה בני נח"
+        },
+        "opt_c": {
+          "draft_agent_gt": "וחם הוא אבי כנען שלשה אלה בני נח"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "וים הוא אב ˙ כנען : שלשה אלה בני נח"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -38,6 +72,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וים הוא אב ˙ כנען שלשוה אלה בני נח",
+        "MiDRASH_Gen_01": "ולם הוא אבי כנען שלשה אלה בני נח",
+        "draft_agent_gt": "וחם הוא אבי כנען שלשה אלה בני נח",
+        "rediscover_codex_biblia_ft": "וים הוא אב ˙ כנען : שלשה אלה בני נח"
       },
       "review_mode": "disagreement_only"
     },
@@ -45,6 +85,20 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ומאלה נפעה כל הארץ : ויחל נח איש האדנוה"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ומאלה נפצה כל הארץ ייחל נח איש האדנוה"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ומאלה נפצה כל הארץ : ויחל נח איש האדנוה"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ומאלה נפצה כל הארץ ויחל נח איש האדמה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -53,11 +107,17 @@
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ומאלה נפעה כל הארץ : ויחל נח איש האדנוה",
+        "MiDRASH_Gen_01": "ומאלה נפצה כל הארץ ייחל נח איש האדנוה",
+        "draft_agent_gt": "ומאלה נפצה כל הארץ ויחל נח איש האדמה",
+        "rediscover_codex_biblia_ft": "ומאלה נפצה כל הארץ : ויחל נח איש האדנוה"
       },
       "review_mode": "disagreement_only"
     },
@@ -65,17 +125,35 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "וינע כרף : וישת מין הין וישכר ויתול בתיך"
+        },
+        "opt_b": {
+          "BiblIA_01": "וינע כרף וישת מין היין וישכר ייתגל בתיך"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ויטע כרם וישת מן היין וישכר ויתגל בתוך",
+          "draft_agent_gt": "ויטע כרם וישת מן היין וישכר ויתגל בתוך"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וינע כרף וישת מין היין וישכר ייתגל בתיך",
+        "MiDRASH_Gen_01": "ויטע כרם וישת מן היין וישכר ויתגל בתוך",
+        "draft_agent_gt": "ויטע כרם וישת מן היין וישכר ויתגל בתוך",
+        "rediscover_codex_biblia_ft": "וינע כרף : וישת מין הין וישכר ויתול בתיך"
       },
       "review_mode": "disagreement_only"
     },
@@ -83,19 +161,35 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אהלה וירא הם אבי כגען את ערות אביו",
+          "rediscover_codex_biblia_ft": "אהלה : וירא הם אבי כגען את ערות אביו"
+        },
+        "opt_b": {
+          "draft_agent_gt": "אהלה וירא חם אבי כנען את ערות אביו"
+        },
+        "opt_c": {
+          "BiblIA_01": "אהלה : יירא הם אבי כנען את ערית אביו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אהלה : יירא הם אבי כנען את ערית אביו",
+        "MiDRASH_Gen_01": "אהלה וירא הם אבי כגען את ערות אביו",
+        "draft_agent_gt": "אהלה וירא חם אבי כנען את ערות אביו",
+        "rediscover_codex_biblia_ft": "אהלה : וירא הם אבי כגען את ערות אביו"
       },
       "review_mode": "disagreement_only"
     },
@@ -103,19 +197,39 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "וצד לשני אחיו בחוץ : ויקה שם ויפת את"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויגר לשני אחיו בחוץ וויקה שם ויפת את"
+        },
+        "opt_c": {
+          "BiblIA_01": "וצד לשני אחיו בחיץ : ויקף שם ויפת את"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ויגד לשני אחיו בחוץ ויקח שם ויפת את"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_c": [
           "BiblIA_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וצד לשני אחיו בחיץ : ויקף שם ויפת את",
+        "MiDRASH_Gen_01": "ויגר לשני אחיו בחוץ וויקה שם ויפת את",
+        "draft_agent_gt": "ויגד לשני אחיו בחוץ ויקח שם ויפת את",
+        "rediscover_codex_biblia_ft": "וצד לשני אחיו בחוץ : ויקה שם ויפת את"
       },
       "review_mode": "disagreement_only"
     },
@@ -123,19 +237,39 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "השמלה וישציו על נכם שניהם וילכו אחרנית"
+        },
+        "opt_b": {
+          "draft_agent_gt": "השמלה וישימו על שכם שניהם וילכו אחרנית"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "השמלה וישימו על שכם שניהם וילכל אחרנית"
+        },
+        "opt_d": {
+          "BiblIA_01": "השמלה וישיצוי על שכם שניהם וילכו אחרנית"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "draft_agent_gt"
         ],
-        "opt_d": [
+        "opt_c": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "השמלה וישיצוי על שכם שניהם וילכו אחרנית",
+        "MiDRASH_Gen_01": "השמלה וישימו על שכם שניהם וילכל אחרנית",
+        "draft_agent_gt": "השמלה וישימו על שכם שניהם וילכו אחרנית",
+        "rediscover_codex_biblia_ft": "השמלה וישציו על נכם שניהם וילכו אחרנית"
       },
       "review_mode": "disagreement_only"
     },
@@ -143,19 +277,39 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ויכסו את ערות אוניהם ופניהם אחרנית"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויכסו את ערות אביהם ופניהם אחרנית"
+        },
+        "opt_c": {
+          "BiblIA_01": "ויכסו את ערית אניהם ופניהם אחרנית"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויכסו את ערות אגניהם ופניהם אחרני"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_c": [
           "BiblIA_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויכסו את ערית אניהם ופניהם אחרנית",
+        "MiDRASH_Gen_01": "ויכסו את ערות אוניהם ופניהם אחרנית",
+        "draft_agent_gt": "ויכסו את ערות אביהם ופניהם אחרנית",
+        "rediscover_codex_biblia_ft": "ויכסו את ערות אגניהם ופניהם אחרני"
       },
       "review_mode": "disagreement_only"
     },
@@ -163,19 +317,35 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "וערות אביהם לא ראו וייקץ נח מצו וידע",
+          "rediscover_codex_biblia_ft": "וערות אביהם לא ראו : וייקץ נח מצו וידע"
+        },
+        "opt_b": {
+          "draft_agent_gt": "וערות אביהם לא ראו וייקץ נח מיינו וידע"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "וערות אביהם לא ראו וייקין נח נוינו וידע"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וערות אביהם לא ראו וייקץ נח מצו וידע",
+        "MiDRASH_Gen_01": "וערות אביהם לא ראו וייקין נח נוינו וידע",
+        "draft_agent_gt": "וערות אביהם לא ראו וייקץ נח מיינו וידע",
+        "rediscover_codex_biblia_ft": "וערות אביהם לא ראו : וייקץ נח מצו וידע"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -183,19 +353,39 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "את כל אשר עשה לי בני הקנון : ויאמר ארור"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "את כל אשר עשה לי בנו הקנון : ויאמר ארור"
+        },
+        "opt_c": {
+          "draft_agent_gt": "את כל אשר עשה לו בנו הקטן ויאמר ארור"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "את כל אשר עשה לו בגי הקטן : ויאמר ארור"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "את כל אשר עשה לי בני הקנון : ויאמר ארור",
+        "MiDRASH_Gen_01": "את כל אשר עשה לו בגי הקטן : ויאמר ארור",
+        "draft_agent_gt": "את כל אשר עשה לו בנו הקטן ויאמר ארור",
+        "rediscover_codex_biblia_ft": "את כל אשר עשה לי בנו הקנון : ויאמר ארור"
       },
       "review_mode": "disagreement_only"
     },
@@ -203,19 +393,39 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך"
+        },
+        "opt_b": {
+          "BiblIA_01": "בגען עבד עברים יהיה לאחיו : ויאמר ברוך"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "בגען עבד עברים יהיה לאחיו וויאמר ברוך"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "כגען עבד עברים יהיה לאחיו : ויאמר ברוך"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בגען עבד עברים יהיה לאחיו : ויאמר ברוך",
+        "MiDRASH_Gen_01": "בגען עבד עברים יהיה לאחיו וויאמר ברוך",
+        "draft_agent_gt": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך",
+        "rediscover_codex_biblia_ft": "כגען עבד עברים יהיה לאחיו : ויאמר ברוך"
       },
       "review_mode": "disagreement_only"
     },
@@ -223,6 +433,14 @@
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": false,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+          "MiDRASH_Gen_01": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+          "draft_agent_gt": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+          "rediscover_codex_biblia_ft": "אלהים ליפת וישכן באהלי שם ויהי כנען"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -231,25 +449,51 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+        "MiDRASH_Gen_01": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+        "draft_agent_gt": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+        "rediscover_codex_biblia_ft": "אלהים ליפת וישכן באהלי שם ויהי כנען"
+      },
       "review_mode": "full_line_audit"
     },
     "rev_00013": {
       "folio_id": "bl-add-26938-16r",
       "has_letter_disagreement": true,
       "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עבד למו ויחי נח אחר המבול שלש מאות"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עבד למו : ויחצח אחר המביל שלש מאות"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "עבד למו : ויחי גח אחר הניבול שלש מאות"
+        },
+        "opt_d": {
+          "BiblIA_01": "עבד לביו : ויחי גח אחר הנבול שלש מאת"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
           "draft_agent_gt"
         ],
-        "opt_d": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עבד לביו : ויחי גח אחר הנבול שלש מאת",
+        "MiDRASH_Gen_01": "עבד למו : ויחצח אחר המביל שלש מאות",
+        "draft_agent_gt": "עבד למו ויחי נח אחר המבול שלש מאות",
+        "rediscover_codex_biblia_ft": "עבד למו : ויחי גח אחר הניבול שלש מאות"
       },
       "review_mode": "disagreement_only"
     }

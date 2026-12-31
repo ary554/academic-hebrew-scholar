@@ -573,7 +573,124 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertIn("seen_for_midrash_only", gen_cat["clean_genizah_policy_before_step3"]["option_b_fallback"])
         self.assertIn("clean_genizah_evaluation_policy", self.provenance["models"]["MiDRASH_Gen_01"])
 
+    def test_19_no_diplomatic_blinding_leak_and_export_review_bundle(self) -> None:
+        # 1. Strict blinding check: ZERO diplomatic or engine-specific markup (⟦⟧, ~, <>, {}, etc.)
+        #    in ANY option of ANY review_pack.json across all 18 folios, while keeping raw diplomatic
+        #    readings privately in benchmarks/review_keys/.
+        packs_dir = ROOT / "benchmarks" / "review_packs"
+        keys_dir = ROOT / "benchmarks" / "review_keys"
+        forbidden_chars = set("⟦⟧~<>{}[]()/:.˙↑׳״")
+        pack_files = sorted(packs_dir.glob("*/review_pack.json"))
+        self.assertEqual(len(pack_files), 18)
+        for pf in pack_files:
+            pack = json.loads(pf.read_text(encoding="utf-8"))
+            self.assertTrue(pack.get("diplomatic_markup_stripped"))
+            for it in pack.get("items") or []:
+                for opt in it.get("options") or []:
+                    txt = str(opt.get("text") or "")
+                    self.assertNotIn("⟦", txt, msg=f"Blinding leak '⟦' in {pf.parent.name}/{it['review_id']}")
+                    self.assertNotIn("⟧", txt, msg=f"Blinding leak '⟧' in {pf.parent.name}/{it['review_id']}")
+                    bad = [ch for ch in txt if ch in forbidden_chars]
+                    self.assertEqual(
+                        bad,
+                        [],
+                        msg=f"Diplomatic/engine markup leaked in {pf.parent.name}/{it['review_id']}: {bad!r} in {txt!r}",
+                    )
+
+        # Verify rev_00033 in BSB 72r specifically: clean public options, diplomatic marks preserved in key
+        bsb_pack = json.loads((packs_dir / "bsb-cod-hebr-5-1-72r" / "review_pack.json").read_text(encoding="utf-8"))
+        rev33 = next(it for it in bsb_pack["items"] if it["review_id"] == "rev_00033")
+        for opt in rev33["options"]:
+            self.assertNotIn("⟦", opt["text"])
+            self.assertNotIn("⟧", opt["text"])
+            self.assertNotIn("~", opt["text"])
+        bsb_key = json.loads((keys_dir / "bsb-cod-hebr-5-1-72r_blinding_key.json").read_text(encoding="utf-8"))
+        rev33_diplo = json.dumps(bsb_key["items"]["rev_00033"]["option_diplomatic_readings"], ensure_ascii=False)
+        self.assertIn("⟦בז⟧", rev33_diplo)
+        self.assertIn("~", rev33_diplo)
+
+        # Merge preserves draft_agent_gt's diplomatic markup when scholar confirms draft option unedited
+        bsb_gt = json.loads((REFS_DIR / "eval_gt" / "bsb-cod-hebr-5-1-72r.json").read_text(encoding="utf-8"))
+        draft_opt_id = next(
+            oid
+            for oid, srcs in bsb_key["items"]["rev_00033"]["option_sources"].items()
+            if "draft_agent_gt" in srcs
+        )
+        draft_opt_txt = next(o["text"] for o in rev33["options"] if o["option_id"] == draft_opt_id)
+        merged = ep.merge_review_decisions(
+            bsb_gt,
+            {
+                "approved": False,
+                "total_items": 1,
+                "decisions": [{
+                    "review_id": "rev_00033",
+                    "line_id": rev33["line_id"],
+                    "review_mode": rev33["review_mode"],
+                    "resolved": True,
+                    "chosen_option_id": draft_opt_id,
+                    "edited": False,
+                    "diplomatic_gt_text": draft_opt_txt,
+                }],
+            },
+            bsb_key,
+        )
+        merged_l34 = next(ln for ln in merged["lines"] if f"L{ln['reading_order']:03d}" == rev33["line_id"])
+        self.assertIn("~", merged_l34["gt_text"])
+
+        # 2. Offline export-review-bundle: local JPEG crops + double-click index.html + zero blinding keys
+        gitignore_txt = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("review_bundle/", gitignore_txt)
+
+        import shutil
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory(prefix="test_bundle_") as td:
+            td_path = Path(td)
+            cache_dir = td_path / "masters"
+            cache_dir.mkdir()
+            bundle_dir = td_path / "review_bundle"
+            # Create a tiny synthetic master JPEG for an OPenn folio (no network required in tests)
+            sample_fid = "bl-add-26973-20r"
+            sample_master = cache_dir / f"{sample_fid}.jpg"
+            try:
+                from PIL import Image  # type: ignore
+
+                Image.new("RGB", (600, 800), color=(240, 232, 214)).save(sample_master, format="JPEG")
+            except ImportError:
+                convert_bin = shutil.which("convert")
+                self.assertIsNotNone(convert_bin, "Neither Pillow nor ImageMagick convert available for bundle test")
+                subprocess.run([convert_bin, "-size", "600x800", "xc:#f0e8d6", str(sample_master)], check=True)
+
+            summary = ep.export_review_bundle(
+                packs_dir=packs_dir,
+                out_dir=bundle_dir,
+                folio_ids=[sample_fid],
+                include_iiif_local=False,
+                master_cache_dir=cache_dir,
+            )
+            self.assertEqual(summary["folios_exported"], 1)
+            self.assertTrue(summary["offline_bundle"])
+            self.assertFalse(summary["blinding_keys_included"])
+            self.assertEqual(summary["total_local_jpegs"], summary["total_review_items"])
+            self.assertGreater(summary["total_local_jpegs"], 0)
+            self.assertTrue((bundle_dir / "index.html").is_file())
+            self.assertEqual(list(bundle_dir.rglob("*blinding_key*")), [])
+
+            b_pack = json.loads((bundle_dir / sample_fid / "review_pack.json").read_text(encoding="utf-8"))
+            for it in b_pack["items"]:
+                self.assertTrue(it["crop_url"].startswith("crops/"))
+                self.assertTrue(it["crop_url"].endswith(".jpg"))
+                crop_file = bundle_dir / sample_fid / it["crop_url"]
+                self.assertTrue(crop_file.is_file())
+                self.assertGreater(crop_file.stat().st_size, 200)
+
+            b_html = (bundle_dir / sample_fid / "review_disagreements.html").read_text(encoding="utf-8")
+            self.assertIn("crops/rev_", b_html)
+            self.assertNotIn("http://", b_html)
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

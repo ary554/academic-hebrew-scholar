@@ -38,13 +38,19 @@ import json
 import math
 import random
 import re
+import shutil
 import statistics
+import subprocess
 import sys
+import tempfile
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 from urllib.parse import quote as url_quote
+from urllib.parse import urlparse
+from urllib.request import Request as UrlRequest
+from urllib.request import urlopen as url_open
 
 SCHEMA_VERSION = "5.1"
 
@@ -1342,6 +1348,13 @@ def compute_residual_error_rate(
 
 _FINAL_LETTERS_MAP = str.maketrans("ךםןףץ", "כמנפצ")
 _HEBREW_BASE_LETTERS_RE = re.compile(r"[א-ת]+")
+_BLIND_BRACKETED_PLACEHOLDER_RE = re.compile(r"\[\.\.\.(?:\d+\.\.\.)?\]|\[…\]|\[\?\]")
+# Delimiters/marks that may wrap or attach inside a word without splitting it
+_BLIND_INLINE_STRIP_CHARS = frozenset(
+    "⟦⟧<>{}[]()׳״'\"’ʼʹ”″˙\u0307\u05BF"
+)
+# Characters permitted in source-agnostic blind display (Hebrew base letters, ASCII alnum, space)
+_BLIND_ALLOWED_RE = re.compile(r"[^\u05D0-\u05EA0-9A-Za-z\s]")
 
 
 def normalize_for_disagreement(text: str) -> str:
@@ -1359,6 +1372,34 @@ def normalize_for_disagreement(text: str) -> str:
     return "".join(_HEBREW_BASE_LETTERS_RE.findall(norm))
 
 
+def normalize_for_blind_display(text: str) -> str:
+    """
+    Normalize ANY candidate reading (draft_agent_gt, MiDRASH_Gen_01, BiblIA_01,
+    rediscover_codex_biblia_ft, etc.) into a uniform, source-agnostic display
+    string with ZERO diplomatic or engine-specific markup so the scholar cannot
+    infer which option came from the draft or from a specific HTR model:
+      - Strips diplomatic layer markers (`⟦⟧`, `~`, `<>`, `{}`, `[...]`, `[?]`, `[]`, `()`).
+      - Strips engine-specific punctuation/diacritics (`:`, `.`, `/`, `˙`, `↑`, `׳`, `״`, niqqud).
+      - Preserves inner visible letters (e.g. `ו<ל>כל` -> `ולכל`, `⟦בז⟧` -> `בז`)
+        and keeps standard word spacing so competing options are clean, natural
+        Hebrew lines in identical typographic dress.
+      - Original diplomatic markup is retained privately inside `blinding_key`.
+    """
+    s = normalize_diplomatic_dialect(str(text or ""), dialect="canonical")
+    s = _BLIND_BRACKETED_PLACEHOLDER_RE.sub(" ", s)
+    # Fold Hebrew ligatures uniformly
+    s = s.replace("\uFB4F", "אל").replace("\u05F2", "יי")
+    # Strip vocalization, cantillation, and combining marks
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if not ("\u0591" <= ch <= "\u05C7") and ch != "\u0307")
+    s = unicodedata.normalize("NFC", s)
+    # Remove inline diplomatic/abbreviation brackets without splitting host words
+    s = "".join("" if ch in _BLIND_INLINE_STRIP_CHARS else ch for ch in s)
+    # Replace remaining separators (~, :, ., /, ↑, etc.) with spaces
+    s = _BLIND_ALLOWED_RE.sub(" ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def build_blind_review_pack(
     lines: Sequence[Dict[str, Any]],
     *,
@@ -1373,6 +1414,10 @@ def build_blind_review_pack(
       `flagged_indices` / `flagged_spans` are supplied.
     - Includes all disagreement lines PLUS a deterministic `audit_rate` (default 10%)
       full-line audit sample of ALL lines.
+    - Presents ALL candidate options in uniform, source-agnostic plain Hebrew via
+      `normalize_for_blind_display` (zero `⟦⟧`, `~`, `<>`, `{}`, or engine punctuation
+      in public options) so diplomatic markup never leaks source identity.
+    - Stores original canonical diplomatic readings privately inside `blinding_key`.
     - Strips ALL model/source names from public options, shuffles option order and item
       order deterministically with `seed`.
     - Returns `(public_review_pack, private_blinding_key)`.
@@ -1398,24 +1443,29 @@ def build_blind_review_pack(
             for src, txt in sorted((line.get("candidates") or {}).items())
             if str(txt or "").strip()
         }
-        norm_by_source = {
+        diplomatic_by_source = {
             src: normalize_diplomatic_dialect(txt)
             for src, txt in sorted(raw_cands.items())
         }
-        # Deduplicate identical canonical diplomatic readings into distinct blind options
+        blind_by_source = {
+            src: normalize_for_blind_display(txt)
+            for src, txt in sorted(diplomatic_by_source.items())
+            if normalize_for_blind_display(txt)
+        }
+        # Deduplicate identical blind-normalized readings into distinct blind options
         clusters: Dict[str, List[str]] = defaultdict(list)
-        for src, txt in norm_by_source.items():
-            clusters[txt].append(src)
+        for src, btxt in blind_by_source.items():
+            clusters[btxt].append(src)
 
         # Item 3: Letter-level disagreement after niqqud stripping & final-letter folding
         letter_forms = {
             normalize_for_disagreement(txt)
-            for txt in norm_by_source.values()
+            for txt in diplomatic_by_source.values()
         }
         letter_forms_nonempty = {f for f in letter_forms if f}
         has_letter_disagreement = (
             len(letter_forms) > 1
-            if len(norm_by_source) > 1 and (letter_forms_nonempty or len(clusters) > 1)
+            if len(diplomatic_by_source) > 1 and (letter_forms_nonempty or len(clusters) > 1)
             else False
         )
         has_disagreement = (
@@ -1434,10 +1484,15 @@ def build_blind_review_pack(
         item_id = f"rev_{idx:05d}"
         blind_options: List[Dict[str, Any]] = []
         opt_map: Dict[str, List[str]] = {}
+        opt_diplomatic_map: Dict[str, Dict[str, str]] = {}
         for opt_idx, reading in enumerate(distinct_readings):
             opt_id = f"opt_{chr(ord('a') + opt_idx)}"
             blind_options.append({"option_id": opt_id, "text": reading})
-            opt_map[opt_id] = clusters[reading]
+            srcs = clusters[reading]
+            opt_map[opt_id] = srcs
+            opt_diplomatic_map[opt_id] = {
+                s: diplomatic_by_source[s] for s in srcs if s in diplomatic_by_source
+            }
 
         review_mode = (
             "full_line_audit_with_disagreement"
@@ -1472,6 +1527,8 @@ def build_blind_review_pack(
             "review_mode": review_mode,
             "has_letter_disagreement": has_letter_disagreement,
             "option_sources": opt_map,
+            "option_diplomatic_readings": opt_diplomatic_map,
+            "raw_diplomatic_by_source": diplomatic_by_source,
         }
 
     # Randomize presentation order so scholar never sees sequential source patterns
@@ -1485,6 +1542,7 @@ def build_blind_review_pack(
         "schema_version": SCHEMA_VERSION,
         "blinded": True,
         "source_labels_exposed": False,
+        "diplomatic_markup_stripped": True,
         "seed": seed,
         "audit_rate": audit_rate,
         "total_input_lines": n,
@@ -1508,6 +1566,8 @@ def merge_review_decisions(
     Merge exported `verified_diplomatic_decisions.json` with its private
     `<folio_id>_blinding_key.json` from `benchmarks/review_keys/` to update a
     folio's GT JSON and record unblinded source-agreement telemetry.
+    When an unedited blind option matches `draft_agent_gt`, restores the draft's
+    canonical diplomatic markup stored privately in `option_diplomatic_readings`.
     """
     updated = json.loads(json.dumps(gt_doc))
     key_items = blinding_key.get("items") or {}
@@ -1539,7 +1599,7 @@ def merge_review_decisions(
             if normalize_for_disagreement(old_txt) != normalize_for_disagreement(new_txt):
                 audit_changed += 1
 
-        lines_by_id[lid]["gt_text"] = unicodedata.normalize("NFC", new_txt)
+        final_gt_txt = unicodedata.normalize("NFC", new_txt)
         if dec.get("edited"):
             edited_count += 1
             source_selection_counts["scholar_custom_edit"] += 1
@@ -1549,6 +1609,12 @@ def merge_review_decisions(
             srcs = (kinfo.get("option_sources") or {}).get(opt_id) or []
             for s in srcs:
                 source_selection_counts[str(s)] += 1
+            # Restore canonical diplomatic markup if scholar confirmed draft_agent_gt unedited
+            opt_diplo = (kinfo.get("option_diplomatic_readings") or {}).get(opt_id) or {}
+            if "draft_agent_gt" in opt_diplo and str(opt_diplo["draft_agent_gt"]).strip():
+                final_gt_txt = unicodedata.normalize("NFC", str(opt_diplo["draft_agent_gt"]).strip())
+
+        lines_by_id[lid]["gt_text"] = final_gt_txt
 
     verified_by = decisions_doc.get("verified_by")
     verified_date = decisions_doc.get("verified_date")
@@ -2270,6 +2336,384 @@ def generate_folio_review_html_packs(
     return summary
 
 
+_ALLOWED_BUNDLE_IMAGE_HOSTS = frozenset({
+    "openn.library.upenn.edu",
+    "api.digitale-sammlungen.de",
+    "digi.vatlib.it",
+})
+_MAX_BUNDLE_IMAGE_BYTES = 25 * 1024 * 1024
+
+
+def _download_allowlisted_image(url: str, dest: Path, timeout: int = 45) -> Path:
+    """Download an image strictly from an allowlisted HTTPS manuscript repository."""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in _ALLOWED_BUNDLE_IMAGE_HOSTS:
+        raise ValueError(f"Refused non-allowlisted image URL: {url}")
+    req = UrlRequest(url, headers={"User-Agent": "academic-hebrew-scholar/5.1"})
+    with url_open(req, timeout=timeout) as resp:
+        ctype = str(resp.headers.get("Content-Type") or "").lower()
+        if ctype and not ctype.startswith("image/"):
+            raise ValueError(f"Unexpected Content-Type {ctype!r} for {url}")
+        data = resp.read(_MAX_BUNDLE_IMAGE_BYTES + 1)
+        if len(data) > _MAX_BUNDLE_IMAGE_BYTES:
+            raise ValueError(f"Image exceeds 25 MB safety limit: {url}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return dest
+
+
+def _get_image_dimensions(img_path: Path) -> Tuple[int, int]:
+    """Return (width, height) using Pillow if available, else ImageMagick/ffprobe."""
+    try:
+        from PIL import Image  # type: ignore
+
+        with Image.open(img_path) as im:
+            return int(im.width), int(im.height)
+    except ImportError:
+        pass
+    if shutil.which("identify"):
+        out = subprocess.check_output(
+            ["identify", "-format", "%w %h", str(img_path)],
+            text=True,
+        ).strip()
+        parts = out.split()
+        return int(parts[0]), int(parts[1])
+    if shutil.which("convert"):
+        out = subprocess.check_output(
+            ["convert", str(img_path), "-format", "%w %h", "info:"],
+            text=True,
+        ).strip()
+        parts = out.split()
+        return int(parts[0]), int(parts[1])
+    if shutil.which("ffprobe"):
+        out = subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=width,height",
+                "-of",
+                "csv=s=x:p=0",
+                str(img_path),
+            ],
+            text=True,
+        ).strip()
+        w_s, h_s = out.split("x", 1)
+        return int(w_s), int(h_s)
+    raise RuntimeError("No image backend available (install Pillow, ImageMagick `convert`, or `ffmpeg`).")
+
+
+def _crop_master_items_to_jpegs(
+    master_path: Path,
+    items: Sequence[Dict[str, Any]],
+    crops_dir: Path,
+    *,
+    jpeg_quality: int = 90,
+    max_width: int = 1200,
+) -> Dict[str, str]:
+    """
+    Crop every item with a valid `crop_region` from `master_path` into
+    `<crops_dir>/<review_id>.jpg`. Uses Pillow when installed (fastest, single
+    decode in memory), with automatic fallback to ImageMagick `convert` or `ffmpeg`.
+    Returns `{review_id: "crops/<review_id>.jpg"}`.
+    """
+    crops_dir.mkdir(parents=True, exist_ok=True)
+    exported: Dict[str, str] = {}
+
+    # Fast path: Pillow
+    try:
+        from PIL import Image  # type: ignore
+
+        with Image.open(master_path) as raw_im:
+            im = raw_im.convert("RGB")
+            nat_w, nat_h = im.width, im.height
+            for it in items:
+                region = it.get("crop_region")
+                rid = str(it.get("review_id") or "")
+                if not region or not rid:
+                    continue
+                img_w = max(1, int(region.get("img_w") or nat_w))
+                img_h = max(1, int(region.get("img_h") or nat_h))
+                sx = nat_w / float(img_w)
+                sy = nat_h / float(img_h)
+                rx = max(0, min(nat_w - 1, int(round(float(region["x"]) * sx))))
+                ry = max(0, min(nat_h - 1, int(round(float(region["y"]) * sy))))
+                rw = max(1, min(nat_w - rx, int(round(float(region["w"]) * sx))))
+                rh = max(1, min(nat_h - ry, int(round(float(region["h"]) * sy))))
+                crop_im = im.crop((rx, ry, rx + rw, ry + rh))
+                if max_width > 0 and crop_im.width > max_width:
+                    new_h = max(1, int(round(crop_im.height * (max_width / float(crop_im.width)))))
+                    crop_im = crop_im.resize((max_width, new_h), Image.Resampling.LANCZOS)
+                out_name = f"{rid}.jpg"
+                crop_im.save(crops_dir / out_name, format="JPEG", quality=jpeg_quality, optimize=True)
+                exported[rid] = f"crops/{out_name}"
+        return exported
+    except ImportError:
+        pass
+
+    nat_w, nat_h = _get_image_dimensions(master_path)
+    convert_bin = shutil.which("convert")
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not convert_bin and not ffmpeg_bin:
+        raise RuntimeError("No image backend available (install Pillow, ImageMagick `convert`, or `ffmpeg`).")
+
+    if convert_bin:
+        # Batch all crops for this folio in a single ImageMagick decode pass
+        cmd: List[str] = [convert_bin, str(master_path)]
+        for it in items:
+            region = it.get("crop_region")
+            rid = str(it.get("review_id") or "")
+            if not region or not rid:
+                continue
+            img_w = max(1, int(region.get("img_w") or nat_w))
+            img_h = max(1, int(region.get("img_h") or nat_h))
+            sx = nat_w / float(img_w)
+            sy = nat_h / float(img_h)
+            rx = max(0, min(nat_w - 1, int(round(float(region["x"]) * sx))))
+            ry = max(0, min(nat_h - 1, int(round(float(region["y"]) * sy))))
+            rw = max(1, min(nat_w - rx, int(round(float(region["w"]) * sx))))
+            rh = max(1, min(nat_h - ry, int(round(float(region["h"]) * sy))))
+            out_name = f"{rid}.jpg"
+            out_path = crops_dir / out_name
+            cmd.extend(["(", "+clone", "-crop", f"{rw}x{rh}+{rx}+{ry}", "+repage"])
+            if max_width > 0 and rw > max_width:
+                cmd.extend(["-resize", f"{max_width}x>"])
+            cmd.extend(["-quality", str(jpeg_quality), "-write", str(out_path), ")", "+delete"])
+            exported[rid] = f"crops/{out_name}"
+        if exported:
+            cmd.append("null:")
+            subprocess.run(cmd, check=True)
+        return exported
+
+    # Fallback: ffmpeg per crop
+    for it in items:
+        region = it.get("crop_region")
+        rid = str(it.get("review_id") or "")
+        if not region or not rid:
+            continue
+        img_w = max(1, int(region.get("img_w") or nat_w))
+        img_h = max(1, int(region.get("img_h") or nat_h))
+        sx = nat_w / float(img_w)
+        sy = nat_h / float(img_h)
+        rx = max(0, min(nat_w - 1, int(round(float(region["x"]) * sx))))
+        ry = max(0, min(nat_h - 1, int(round(float(region["y"]) * sy))))
+        rw = max(1, min(nat_w - rx, int(round(float(region["w"]) * sx))))
+        rh = max(1, min(nat_h - ry, int(round(float(region["h"]) * sy))))
+        out_name = f"{rid}.jpg"
+        vf = f"crop={rw}:{rh}:{rx}:{ry}"
+        if max_width > 0 and rw > max_width:
+            vf += f",scale={max_width}:-2"
+        subprocess.run(
+            [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(master_path), "-vf", vf, "-q:v", "3", str(crops_dir / out_name)],
+            check=True,
+        )
+        exported[rid] = f"crops/{out_name}"
+    return exported
+
+
+def export_review_bundle(
+    packs_dir: Path,
+    out_dir: Path,
+    *,
+    template_html_path: Optional[Path] = None,
+    folio_ids: Optional[Sequence[str]] = None,
+    include_iiif_local: bool = True,
+    master_cache_dir: Optional[Path] = None,
+    jpeg_quality: int = 90,
+    max_width: int = 1200,
+) -> Dict[str, Any]:
+    """
+    Export a 100% standalone, double-click-ready scholar review bundle (default
+    `review_bundle/`, gitignored outside git) with local JPEG 3-line context crops
+    for EVERY OPenn folio (and optionally IIIF folios too), embedded `review_pack.json`
+    inside each folio's `review_disagreements.html`, and a top-level `index.html`:
+      - Works by double-clicking `review_bundle/index.html` (`file://`), ZERO server required.
+      - Decisions save via browser download (`<folio_id>_verified_diplomatic_decisions.json`).
+      - NEVER copies any blinding keys from `benchmarks/review_keys/`.
+    """
+    tpl_path = template_html_path or (Path(__file__).resolve().parent / "review_disagreements.html")
+    tpl_html = tpl_path.read_text(encoding="utf-8")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    wanted = set(folio_ids) if folio_ids else None
+    index_path = packs_dir / "review_index.json"
+    if index_path.is_file():
+        idx_folios = [f["folio_id"] for f in (_load_json(index_path).get("folios") or [])]
+    else:
+        idx_folios = sorted(p.parent.name for p in packs_dir.glob("*/review_pack.json"))
+
+    if wanted is not None:
+        idx_folios = [fid for fid in idx_folios if fid in wanted]
+
+    exported_folios: List[Dict[str, Any]] = []
+    total_local_jpegs = 0
+    total_items = 0
+
+    for fid in idx_folios:
+        src_pack_path = packs_dir / fid / "review_pack.json"
+        if not src_pack_path.is_file():
+            continue
+        pack = _load_json(src_pack_path)
+        items = pack.get("items") or []
+        f_out_dir = out_dir / fid
+        f_out_dir.mkdir(parents=True, exist_ok=True)
+        crops_dir = f_out_dir / "crops"
+        crops_dir.mkdir(parents=True, exist_ok=True)
+
+        # Ensure zero blinding keys exist in exported bundle
+        stale_key = f_out_dir / "blinding_key.json"
+        if stale_key.exists():
+            stale_key.unlink()
+
+        crop_mode = str(pack.get("crop_delivery_mode") or "none")
+        local_map: Dict[str, str] = {}
+
+        # Identify items needing master-image cropping (OPenn / proxy / crop_region) vs direct IIIF
+        needs_master_crop = [
+            it for it in items
+            if it.get("crop_region") and (
+                crop_mode == "openn_master_crop"
+                or str(it.get("crop_url") or "").startswith("/api/v5/image-proxy")
+                or not str(it.get("crop_url") or "").startswith("https://")
+            )
+        ]
+        direct_iiif_items = [
+            it for it in items
+            if it not in needs_master_crop and str(it.get("crop_url") or "").startswith("https://")
+        ]
+
+        if needs_master_crop:
+            master_url = str(pack.get("master_image_url") or needs_master_crop[0].get("master_image_url") or "")
+            cached_master = None
+            if master_cache_dir is not None:
+                for ext in (".jpg", ".jpeg", ".png", ".tif", ".tiff"):
+                    cand = master_cache_dir / f"{fid}{ext}"
+                    if cand.is_file():
+                        cached_master = cand
+                        break
+            if cached_master is not None:
+                local_map.update(
+                    _crop_master_items_to_jpegs(
+                        cached_master,
+                        needs_master_crop,
+                        crops_dir,
+                        jpeg_quality=jpeg_quality,
+                        max_width=max_width,
+                    )
+                )
+            elif master_url.startswith("https://"):
+                with tempfile.TemporaryDirectory(prefix=f"bundle_{fid}_") as tmp_d:
+                    tmp_master = Path(tmp_d) / f"{fid}.jpg"
+                    _download_allowlisted_image(master_url, tmp_master)
+                    local_map.update(
+                        _crop_master_items_to_jpegs(
+                            tmp_master,
+                            needs_master_crop,
+                            crops_dir,
+                            jpeg_quality=jpeg_quality,
+                            max_width=max_width,
+                        )
+                    )
+
+        if direct_iiif_items and include_iiif_local:
+            for it in direct_iiif_items:
+                rid = str(it.get("review_id") or "")
+                url = str(it.get("crop_url") or "")
+                if not rid or not url:
+                    continue
+                out_name = f"{rid}.jpg"
+                out_jpg = crops_dir / out_name
+                if not out_jpg.is_file():
+                    _download_allowlisted_image(url, out_jpg)
+                local_map[rid] = f"crops/{out_name}"
+
+        # Rewrite pack items to point to local relative crops/<review_id>.jpg
+        bundle_pack = json.loads(json.dumps(pack))
+        for it in bundle_pack.get("items") or []:
+            rid = str(it.get("review_id") or "")
+            if rid in local_map:
+                it["crop_url"] = local_map[rid]
+        if local_map:
+            bundle_pack["crop_delivery_mode"] = (
+                "local_jpeg_bundle"
+                if len(local_map) == len(items)
+                else f"{crop_mode}+local_jpeg"
+            )
+        bundle_pack["offline_bundle"] = True
+
+        (f_out_dir / "review_pack.json").write_text(_dump_deterministic_json(bundle_pack), encoding="utf-8")
+
+        safe_json = json.dumps(bundle_pack, ensure_ascii=False).replace("</", "<\\/")
+        embed_tag = f"<script>window.__EMBEDDED_REVIEW_PACK__ = {safe_json};</script>\n<script>"
+        folio_html = tpl_html.replace("<script>", embed_tag, 1)
+        folio_html = folio_html.replace(
+            "בדיקת מחלוקות עיוורת — תעתוק דיפלומטי (v5.1)",
+            f"בדיקת מחלוקות עיוורת — {bundle_pack.get('shelfmark', fid)} ({bundle_pack.get('gt_status', 'draft_agent_gt')})",
+            1,
+        )
+        (f_out_dir / "review_disagreements.html").write_text(folio_html, encoding="utf-8")
+
+        total_local_jpegs += len(local_map)
+        total_items += len(items)
+        exported_folios.append({
+            "folio_id": fid,
+            "shelfmark": bundle_pack.get("shelfmark", fid),
+            "gt_status": bundle_pack.get("gt_status", "draft_agent_gt"),
+            "review_items": len(items),
+            "local_jpeg_crops": len(local_map),
+            "crop_delivery_mode": bundle_pack.get("crop_delivery_mode"),
+            "html_path": f"{fid}/review_disagreements.html",
+        })
+
+    rows_html = "\n".join(
+        f'<tr><td><a href="{f["html_path"]}">{f["shelfmark"]}</a></td>'
+        f'<td><code>{f["gt_status"]}</code></td>'
+        f'<td><strong>{f["review_items"]}</strong></td>'
+        f'<td>{f["local_jpeg_crops"]}/{f["review_items"]} JPG מקומי</td>'
+        f'<td><code>{f["crop_delivery_mode"]}</code></td></tr>'
+        for f in exported_folios
+    )
+    rows_html += (
+        f'\n<tr style="background:#f5efe4;font-weight:700;">'
+        f'<td colspan="2">סה״כ ({len(exported_folios)} דפים)</td>'
+        f'<td>{total_items}</td>'
+        f'<td>{total_local_jpegs}/{total_items} JPG מקומי</td>'
+        f'<td><code>file://</code> ללא שרת</td></tr>'
+    )
+    bundle_index_html = (
+        '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8" />'
+        '<title>חבילת אימות מקומית (ללא שרת) — manuscripts-genizah v5.1</title>'
+        '<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:28px auto;padding:0 16px;background:#f6f4ef;color:#1d1b18;}'
+        'table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dcd5c9;font-size:0.93rem;}'
+        'th,td{padding:9px 11px;border-bottom:1px solid #e7e1d6;text-align:right;}th{background:#efeae0;}'
+        'a{color:#1d4d4f;font-weight:600;text-decoration:none;}a:hover{text-decoration:underline;}</style>'
+        '</head><body><h1>חבילת אימות חוקר מקומית (לחיצה כפולה, ללא שרת) — v5.1</h1>'
+        '<p>חבילה זו נוצרה באמצעות <code>evaluate_pipeline.py export-review-bundle</code> ואינה נשמרת ב-git. '
+        'כל חיתוכי ה-3 שורות שמורים מקומית כקובצי JPG תחת <code>&lt;folio_id&gt;/crops/</code>. '
+        'לחצו על דף, אשרו את השורות, ולחצו <strong>"ייצא תעתיק מאומת (JSON)"</strong> להורדת קובץ ההחלטות '
+        'ולמיזוגו עם המפתח הפרטי ב-<code>benchmarks/review_keys/</code>.</p>'
+        '<table><thead><tr><th>דף</th><th>סטטוס</th><th>פריטים לבדיקה</th>'
+        '<th>חיתוכי JPG מקומיים</th><th>מצב טעינה</th></tr></thead>'
+        f'<tbody>{rows_html}</tbody></table></body></html>\n'
+    )
+    (out_dir / "index.html").write_text(bundle_index_html, encoding="utf-8")
+
+    manifest_summary = {
+        "schema_version": SCHEMA_VERSION,
+        "offline_bundle": True,
+        "blinding_keys_included": False,
+        "folios_exported": len(exported_folios),
+        "total_review_items": total_items,
+        "total_local_jpegs": total_local_jpegs,
+        "folios": exported_folios,
+    }
+    (out_dir / "bundle_manifest.json").write_text(_dump_deterministic_json(manifest_summary), encoding="utf-8")
+    return manifest_summary
+
+
 # ---------------------------------------------------------------------------
 # 10. Built-in Reproducibility Smoke Matrix
 # ---------------------------------------------------------------------------
@@ -2467,6 +2911,28 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_mr.add_argument("--blinding-key", type=Path, required=True)
     p_mr.add_argument("--out-gt", type=Path, default=None)
 
+    # 6c) export-review-bundle
+    p_eb = sub.add_parser(
+        "export-review-bundle",
+        help="Export a standalone zero-server review bundle (local JPG crops + double-click index.html) outside git",
+    )
+    p_eb.add_argument("--packs-dir", type=Path, default=Path("benchmarks/review_packs"))
+    p_eb.add_argument("--out-dir", type=Path, default=Path("review_bundle"))
+    p_eb.add_argument("--folios", nargs="*", default=None, help="Optional subset of folio IDs to export")
+    p_eb.add_argument(
+        "--openn-only",
+        action="store_true",
+        help="Crop local JPGs only for OPenn/non-IIIF folios and keep live IIIF URLs for IIIF folios",
+    )
+    p_eb.add_argument(
+        "--master-cache-dir",
+        type=Path,
+        default=None,
+        help="Optional local folder with pre-downloaded <folio_id>.jpg masters",
+    )
+    p_eb.add_argument("--jpeg-quality", type=int, default=90)
+    p_eb.add_argument("--max-width", type=int, default=1200)
+
     # 7) smoke-matrix
     p_sm = sub.add_parser("smoke-matrix", help="Verify deterministic 2-run reproducibility on synthetic fixture")
     p_sm.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
@@ -2566,6 +3032,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             args.out_gt.write_text(payload, encoding="utf-8")
         else:
             sys.stdout.write(payload)
+        return 0
+
+    if args.cmd == "export-review-bundle":
+        res = export_review_bundle(
+            packs_dir=args.packs_dir,
+            out_dir=args.out_dir,
+            folio_ids=args.folios,
+            include_iiif_local=not args.openn_only,
+            master_cache_dir=args.master_cache_dir,
+            jpeg_quality=args.jpeg_quality,
+            max_width=args.max_width,
+        )
+        sys.stdout.write(_dump_deterministic_json(res))
         return 0
 
     if args.cmd == "smoke-matrix":

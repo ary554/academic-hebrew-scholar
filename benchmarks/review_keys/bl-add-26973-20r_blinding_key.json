@@ -5,6 +5,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "תאסוף עם חטאים נבשי ועם אנשי רמ"
+        },
+        "opt_b": {
+          "draft_agent_gt": "תאסוף עם חטאים נפשי ועם אנשי דמ ~"
+        },
+        "opt_c": {
+          "BiblIA_01": "תאסוף עם חנואים גבשי ועם אנשי [דח׳]"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "תאסוף עם חטאים גפשי ועם אנשי [דמ׳]"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -19,12 +33,30 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "תאסוף עם חנואים גבשי ועם אנשי [דח׳]",
+        "MiDRASH_Gen_01": "תאסוף עם חטאים נבשי ועם אנשי רמ",
+        "draft_agent_gt": "תאסוף עם חטאים נפשי ועם אנשי דמ ~",
+        "rediscover_codex_biblia_ft": "תאסוף עם חטאים גפשי ועם אנשי [דמ׳]"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00001": {
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "רמים חייו אשר בידיהם זמה וימינה מלא"
+        },
+        "opt_b": {
+          "BiblIA_01": "רמים חייו אשר ביריהם זמה וימינם מלא",
+          "rediscover_codex_biblia_ft": "רמים חייו אשר ביריהם זמה וימינם מלא"
+        },
+        "opt_c": {
+          "draft_agent_gt": "דמים חיי אשר בידיהם זמה וימינם מלא ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -37,15 +69,35 @@
           "draft_agent_gt"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "רמים חייו אשר ביריהם זמה וימינם מלא",
+        "MiDRASH_Gen_01": "רמים חייו אשר בידיהם זמה וימינה מלא",
+        "draft_agent_gt": "דמים חיי אשר בידיהם זמה וימינם מלא ~",
+        "rediscover_codex_biblia_ft": "רמים חייו אשר ביריהם זמה וימינם מלא"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00002": {
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "מלאה שוחד : ואני בתמי אלך פרני וחנני"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מלאה שוחרוזאגי בתמי אלך פרגי וחנני"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "מלאה שוחר : ואנו בתמי אלך ברני וחנני"
+        },
+        "opt_d": {
+          "draft_agent_gt": "מלאה שוחד ואני בתמי אלך פדני וחנני"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
@@ -54,8 +106,14 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מלאה שוחד : ואני בתמי אלך פרני וחנני",
+        "MiDRASH_Gen_01": "מלאה שוחרוזאגי בתמי אלך פרגי וחנני",
+        "draft_agent_gt": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+        "rediscover_codex_biblia_ft": "מלאה שוחר : ואנו בתמי אלך ברני וחנני"
       },
       "review_mode": "disagreement_only"
     },
@@ -63,19 +121,39 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "רגלי עמדה במישור במקהלים אברך יי"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "ורגלי עמרה במישור גמקהלים אברך ייו"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ורגלי עמרה במישור במקהלים אברך ייו"
+        },
+        "opt_d": {
+          "BiblIA_01": ":רגלי עמרה במישור במקהלים אברך ייי"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": ":רגלי עמרה במישור במקהלים אברך ייי",
+        "MiDRASH_Gen_01": "ורגלי עמרה במישור במקהלים אברך ייו",
+        "draft_agent_gt": "רגלי עמדה במישור במקהלים אברך יי",
+        "rediscover_codex_biblia_ft": "ורגלי עמרה במישור גמקהלים אברך ייו"
       },
       "review_mode": "disagreement_only"
     },
@@ -83,6 +161,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לדוך יו אורי וישצעי ממיא"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "לרור גו אורי וישצי [ממיא׳]"
+        },
+        "opt_c": {
+          "draft_agent_gt": "לדוד יי אורי וישעי ממי א ~"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "לדור יי אורי וישעי ממי ⟦א"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -96,6 +188,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לדוך יו אורי וישצעי ממיא",
+        "MiDRASH_Gen_01": "לדור יי אורי וישעי ממי ⟦א",
+        "draft_agent_gt": "לדוד יי אורי וישעי ממי א ~",
+        "rediscover_codex_biblia_ft": "לרור גו אורי וישצי [ממיא׳]"
       },
       "review_mode": "disagreement_only"
     },
@@ -103,6 +201,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אירא י מעון חיי ממי אפחר : בקרוב עלי"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אירא ייי מעח חיי ממי אפחר ובקרוב עלי"
+        },
+        "opt_c": {
+          "draft_agent_gt": "אירא יי מעוז חיי ממי אפחד בקרוב עלי"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "אירא ש מעון חיי ממי אבחר : בקרוב עלי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -116,6 +228,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אירא י מעון חיי ממי אפחר : בקרוב עלי",
+        "MiDRASH_Gen_01": "אירא ייי מעח חיי ממי אפחר ובקרוב עלי",
+        "draft_agent_gt": "אירא יי מעוז חיי ממי אפחד בקרוב עלי",
+        "rediscover_codex_biblia_ft": "אירא ש מעון חיי ממי אבחר : בקרוב עלי"
       },
       "review_mode": "disagreement_only"
     },
@@ -123,6 +241,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "מרעים לאכול את בשרי צרי ואיבי לי"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "מרעים לאנול את בשר יפרי ואויבי לי"
+        },
+        "opt_c": {
+          "BiblIA_01": "מרעים לאבול את בשר יפרי ואויבי לי"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "מרעים לאכול את בשרי צרי ואזיבי לי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -136,6 +268,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מרעים לאבול את בשר יפרי ואויבי לי",
+        "MiDRASH_Gen_01": "מרעים לאכול את בשרי צרי ואזיבי לי",
+        "draft_agent_gt": "מרעים לאכול את בשרי צרי ואיבי לי",
+        "rediscover_codex_biblia_ft": "מרעים לאנול את בשר יפרי ואויבי לי"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -143,6 +281,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "המה כשלו ונפלו אם תחנה עלי מחנה"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "המה בשלו ונתלו ו אם תחנה עלי מחנה"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "המה כשלו ונפלו ו אם תחנה עלי מחנה"
+        },
+        "opt_d": {
+          "BiblIA_01": "המה בשלו ונפלו : אם תחנה עלי מחנה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -156,6 +308,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המה בשלו ונפלו : אם תחנה עלי מחנה",
+        "MiDRASH_Gen_01": "המה בשלו ונתלו ו אם תחנה עלי מחנה",
+        "draft_agent_gt": "המה כשלו ונפלו אם תחנה עלי מחנה",
+        "rediscover_codex_biblia_ft": "המה כשלו ונפלו ו אם תחנה עלי מחנה"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -163,6 +321,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לא יירא לכי אם תהום עלי מלחמה בוא"
+        },
+        "opt_b": {
+          "draft_agent_gt": "לא יירא לבי אם תקום עלי מלחמה בזא ~"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "לא יירא לבי אם תקום עלי מלחמה בוא"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "לא יירא לבי אם תהום עלי מלחמה בוא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -176,6 +348,12 @@
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לא יירא לכי אם תהום עלי מלחמה בוא",
+        "MiDRASH_Gen_01": "לא יירא לבי אם תקום עלי מלחמה בוא",
+        "draft_agent_gt": "לא יירא לבי אם תקום עלי מלחמה בזא ~",
+        "rediscover_codex_biblia_ft": "לא יירא לבי אם תהום עלי מלחמה בוא"
       },
       "review_mode": "disagreement_only"
     },
@@ -183,6 +361,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "גזאת אני בונוח : אחת שאלת מאת [//']"
+        },
+        "opt_b": {
+          "BiblIA_01": "בזאת אני בונוח : אחת שאלת מאף [ש׳]"
+        },
+        "opt_c": {
+          "draft_agent_gt": "בזאת אני בוטח אחת שאלת מאת יי"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "גזאת אני בוטחן אחת שאלת מאת י"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -196,6 +388,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בזאת אני בונוח : אחת שאלת מאף [ש׳]",
+        "MiDRASH_Gen_01": "גזאת אני בוטחן אחת שאלת מאת י",
+        "draft_agent_gt": "בזאת אני בוטח אחת שאלת מאת יי",
+        "rediscover_codex_biblia_ft": "גזאת אני בונוח : אחת שאלת מאת [//']"
       },
       "review_mode": "disagreement_only"
     },
@@ -203,6 +401,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אותה אברש שבתי בבית יו כל ימי חיי"
+        },
+        "opt_b": {
+          "BiblIA_01": "אזתה אבקשי שבתי בבית ש׳ כל ימי חיי"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "אותה אבקש שבתי נבית א׳ כל ימי [חי/]"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אותה אבקש שבתי בבית יי כל ימי חיי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -216,6 +428,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אזתה אבקשי שבתי בבית ש׳ כל ימי חיי",
+        "MiDRASH_Gen_01": "אותה אברש שבתי בבית יו כל ימי חיי",
+        "draft_agent_gt": "אותה אבקש שבתי בבית יי כל ימי חיי",
+        "rediscover_codex_biblia_ft": "אותה אבקש שבתי נבית א׳ כל ימי [חי/]"
       },
       "review_mode": "disagreement_only"
     },
@@ -223,6 +441,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לחזות בנועם יי ולבקר בהכלו כי יצפ ~"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "לחזות בנועם יי ולנקר בהכלו וכי יצפ"
+        },
+        "opt_c": {
+          "BiblIA_01": "לחזות בנועם ש׳ ולבקר בהכלו : כי [יאפ׳]"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "לחזות בנועם ש׳ ולבקר בהכלו ו כי [יאפ׳]"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -231,11 +463,17 @@
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לחזות בנועם ש׳ ולבקר בהכלו : כי [יאפ׳]",
+        "MiDRASH_Gen_01": "לחזות בנועם יי ולנקר בהכלו וכי יצפ",
+        "draft_agent_gt": "לחזות בנועם יי ולבקר בהכלו כי יצפ ~",
+        "rediscover_codex_biblia_ft": "לחזות בנועם ש׳ ולבקר בהכלו ו כי [יאפ׳]"
       },
       "review_mode": "disagreement_only"
     },
@@ -243,6 +481,20 @@
       "folio_id": "bl-add-26973-20r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יצפנני בסכה ביום רעה יסתירני בסתר"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אפנני כבנה ביום רעה יפתיריני בפתר"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "יכהנני בבנה ביום רעה יסתיריני בסתר"
+        },
+        "opt_d": {
+          "BiblIA_01": "יאפנני בסנה ביום רעה יפתיריני בפתר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -256,6 +508,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יאפנני בסנה ביום רעה יפתיריני בפתר",
+        "MiDRASH_Gen_01": "יכהנני בבנה ביום רעה יסתיריני בסתר",
+        "draft_agent_gt": "יצפנני בסכה ביום רעה יסתירני בסתר",
+        "rediscover_codex_biblia_ft": "אפנני כבנה ביום רעה יפתיריני בפתר"
       },
       "review_mode": "disagreement_only"
     }

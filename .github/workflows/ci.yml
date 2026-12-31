@@ -78,6 +78,7 @@ jobs:
           python3 .agents/skills/manuscripts-genizah/scripts/expand_abbreviations.py --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/collate_witnesses.py --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/evaluate_pipeline.py --help >/dev/null
+          python3 .agents/skills/manuscripts-genizah/scripts/evaluate_pipeline.py export-review-bundle --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/selective_adjudicate.py --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/vision_adjudicate.py --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py --help >/dev/null

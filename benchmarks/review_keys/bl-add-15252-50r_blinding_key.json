@@ -5,17 +5,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "שער החצר : את יתדת המשבן",
+          "rediscover_codex_biblia_ft": "שער החצר : את יתדת המשבן"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "שער החצר : את יתדת המשכן",
+          "draft_agent_gt": "שער החצר את יתדת המשכן"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
+          "MiDRASH_Gen_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "שער החצר : את יתדת המשבן",
+        "MiDRASH_Gen_01": "שער החצר : את יתדת המשכן",
+        "draft_agent_gt": "שער החצר את יתדת המשכן",
+        "rediscover_codex_biblia_ft": "שער החצר : את יתדת המשבן"
       },
       "review_mode": "disagreement_only"
     },
@@ -23,6 +37,18 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "בגדי הקדש לאהרן הכהן ואת כגדי"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "בגדי הקדש לאהרן הכהן ואת בגדי",
+          "draft_agent_gt": "בגדי הקדש לאהרן הכהן ואת בגדי"
+        },
+        "opt_c": {
+          "BiblIA_01": "בגרי הקדש לאהרן הכהן ואת כנדי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -34,6 +60,12 @@
         "opt_c": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בגרי הקדש לאהרן הכהן ואת כנדי",
+        "MiDRASH_Gen_01": "בגדי הקדש לאהרן הכהן ואת בגדי",
+        "draft_agent_gt": "בגדי הקדש לאהרן הכהן ואת בגדי",
+        "rediscover_codex_biblia_ft": "בגדי הקדש לאהרן הכהן ואת כגדי"
       },
       "review_mode": "disagreement_only"
     },
@@ -41,6 +73,16 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "הביאו את תרומת יהוה למלאכת",
+          "draft_agent_gt": "הביאו את תרומת יהוה למלאכת",
+          "rediscover_codex_biblia_ft": "הביאו את תרומת יהוה למלאכת"
+        },
+        "opt_b": {
+          "BiblIA_01": "הביאו את תרומת יהוה למלאבת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -50,6 +92,12 @@
         "opt_b": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הביאו את תרומת יהוה למלאבת",
+        "MiDRASH_Gen_01": "הביאו את תרומת יהוה למלאכת",
+        "draft_agent_gt": "הביאו את תרומת יהוה למלאכת",
+        "rediscover_codex_biblia_ft": "הביאו את תרומת יהוה למלאכת"
       },
       "review_mode": "disagreement_only"
     },
@@ -57,19 +105,39 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אהל מועד ובל עבדתו ולבגחי הקדש :"
+        },
+        "opt_b": {
+          "draft_agent_gt": "אהל מועד ו<ל>כל עבדתו ולבגדי הקדש"
+        },
+        "opt_c": {
+          "BiblIA_01": "אהל מועד וכל עבדתו ולבגדי הכדש :"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "אהל מועד ובל עבדתו ולבגדי הקדש :"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_b": [
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אהל מועד וכל עבדתו ולבגדי הכדש :",
+        "MiDRASH_Gen_01": "אהל מועד ובל עבדתו ולבגחי הקדש :",
+        "draft_agent_gt": "אהל מועד ו<ל>כל עבדתו ולבגדי הקדש",
+        "rediscover_codex_biblia_ft": "אהל מועד ובל עבדתו ולבגדי הקדש :"
       },
       "review_mode": "disagreement_only"
     },
@@ -77,6 +145,16 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויבאו האנשים על הנשים כל נדיב",
+          "MiDRASH_Gen_01": "ויבאו האנשים על הנשים כל נדיב",
+          "draft_agent_gt": "ויבאו האנשים על הנשים כל נדיב"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "ויבאו האנשים על הנשים כל נדיך"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -86,6 +164,12 @@
         "opt_b": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויבאו האנשים על הנשים כל נדיב",
+        "MiDRASH_Gen_01": "ויבאו האנשים על הנשים כל נדיב",
+        "draft_agent_gt": "ויבאו האנשים על הנשים כל נדיב",
+        "rediscover_codex_biblia_ft": "ויבאו האנשים על הנשים כל נדיך"
       },
       "review_mode": "disagreement_only"
     },
@@ -93,6 +177,14 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": false,
       "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לב הביאו חח ונזם וטבעת וכומז כל",
+          "MiDRASH_Gen_01": "לב הביאו חח ונזם וטבעת וכומז כל",
+          "draft_agent_gt": "לב הביאו חח ונזם וטבעת וכומז כל",
+          "rediscover_codex_biblia_ft": "לב הביאו חח ונזם וטבעת וכומז כל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -100,6 +192,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לב הביאו חח ונזם וטבעת וכומז כל",
+        "MiDRASH_Gen_01": "לב הביאו חח ונזם וטבעת וכומז כל",
+        "draft_agent_gt": "לב הביאו חח ונזם וטבעת וכומז כל",
+        "rediscover_codex_biblia_ft": "לב הביאו חח ונזם וטבעת וכומז כל"
       },
       "review_mode": "full_line_audit"
     },
@@ -107,19 +205,35 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "כלי זהב וכל איש אשר הניף תנופת",
+          "rediscover_codex_biblia_ft": "כלי זהב : וכל איש אשר הניף תנופת"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "כלי זהב יוכל איש אשר הניף תנופת"
+        },
+        "opt_c": {
+          "BiblIA_01": "בלי זהב : וכל איש אשר הנית תנופת"
+        }
+      },
       "option_sources": {
         "opt_a": [
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_c": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בלי זהב : וכל איש אשר הנית תנופת",
+        "MiDRASH_Gen_01": "כלי זהב יוכל איש אשר הניף תנופת",
+        "draft_agent_gt": "כלי זהב וכל איש אשר הניף תנופת",
+        "rediscover_codex_biblia_ft": "כלי זהב : וכל איש אשר הניף תנופת"
       },
       "review_mode": "disagreement_only"
     },
@@ -127,9 +241,23 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אתו תכלת וארגמן ותולעת שני ושש"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אתו תבלת וארגנין ותולעת שני ושש"
+        },
+        "opt_c": {
+          "BiblIA_01": "אתו תבלת וארגמן ותולעת שני ושש"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "אתו תבלת וארגמין ותולעת שני ושש"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
           "rediscover_codex_biblia_ft"
@@ -138,8 +266,14 @@
           "BiblIA_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אתו תבלת וארגמן ותולעת שני ושש",
+        "MiDRASH_Gen_01": "אתו תבלת וארגמין ותולעת שני ושש",
+        "draft_agent_gt": "אתו תכלת וארגמן ותולעת שני ושש",
+        "rediscover_codex_biblia_ft": "אתו תבלת וארגנין ותולעת שני ושש"
       },
       "review_mode": "disagreement_only"
     },
@@ -147,6 +281,18 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "תחשים הביאו : בלמדים תרומת"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "תחשים הביאו : כלמדים תרומת",
+          "rediscover_codex_biblia_ft": "תחשים הביאו : כלמדים תרומת"
+        },
+        "opt_c": {
+          "draft_agent_gt": "תחשים הביאו כל מרים תרומת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -158,6 +304,12 @@
         "opt_c": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "תחשים הביאו : בלמדים תרומת",
+        "MiDRASH_Gen_01": "תחשים הביאו : כלמדים תרומת",
+        "draft_agent_gt": "תחשים הביאו כל מרים תרומת",
+        "rediscover_codex_biblia_ft": "תחשים הביאו : כלמדים תרומת"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -165,6 +317,16 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "כסף ונחשת הביאו את תרומת יהוה",
+          "draft_agent_gt": "כסף ונחשת הביאו את תרומת יהוה",
+          "rediscover_codex_biblia_ft": "כסף ונחשת הביאו את תרומת יהוה"
+        },
+        "opt_b": {
+          "BiblIA_01": "כסף ונהשת הביאו את תרומת יהוה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -174,6 +336,12 @@
         "opt_b": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כסף ונהשת הביאו את תרומת יהוה",
+        "MiDRASH_Gen_01": "כסף ונחשת הביאו את תרומת יהוה",
+        "draft_agent_gt": "כסף ונחשת הביאו את תרומת יהוה",
+        "rediscover_codex_biblia_ft": "כסף ונחשת הביאו את תרומת יהוה"
       },
       "review_mode": "disagreement_only"
     },
@@ -181,6 +349,14 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": false,
       "line_id": "L021",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אשה חכמת לב בידיה טוו ויביאו",
+          "MiDRASH_Gen_01": "אשה חכמת לב בידיה טוו ויביאו",
+          "draft_agent_gt": "אשה חכמת לב בידיה טוו ויביאו",
+          "rediscover_codex_biblia_ft": "אשה חכמת לב בידיה טוו ויביאו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -188,6 +364,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אשה חכמת לב בידיה טוו ויביאו",
+        "MiDRASH_Gen_01": "אשה חכמת לב בידיה טוו ויביאו",
+        "draft_agent_gt": "אשה חכמת לב בידיה טוו ויביאו",
+        "rediscover_codex_biblia_ft": "אשה חכמת לב בידיה טוו ויביאו"
       },
       "review_mode": "full_line_audit"
     },
@@ -195,6 +377,18 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "המטוה את התבלת ואת הארגמן"
+        },
+        "opt_b": {
+          "draft_agent_gt": "המטוה את התכלת ואת הארגמן",
+          "rediscover_codex_biblia_ft": "המטוה את התכלת ואת הארגמן"
+        },
+        "opt_c": {
+          "BiblIA_01": "המטוה את התבלת ואת הארנמן"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -206,6 +400,12 @@
         "opt_c": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המטוה את התבלת ואת הארנמן",
+        "MiDRASH_Gen_01": "המטוה את התבלת ואת הארגמן",
+        "draft_agent_gt": "המטוה את התכלת ואת הארגמן",
+        "rediscover_codex_biblia_ft": "המטוה את התכלת ואת הארגמן"
       },
       "review_mode": "disagreement_only"
     },
@@ -213,17 +413,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L023",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "את תולעת השני ואת השש : וכל",
+          "draft_agent_gt": "את תולעת השני ואת השש וכל",
+          "rediscover_codex_biblia_ft": "את תולעת השני ואת השש : וכל"
+        },
+        "opt_b": {
+          "BiblIA_01": "את תולעת השני ואת השש : ובל"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "את תולעת השני ואת השש : ובל",
+        "MiDRASH_Gen_01": "את תולעת השני ואת השש : וכל",
+        "draft_agent_gt": "את תולעת השני ואת השש וכל",
+        "rediscover_codex_biblia_ft": "את תולעת השני ואת השש : וכל"
       },
       "review_mode": "disagreement_only"
     },
@@ -231,15 +445,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "הנשים אשר נשא לבן אתנה בחבמה",
+          "rediscover_codex_biblia_ft": "הנשים אשר נשא לבן אתנה בחבמה"
+        },
+        "opt_b": {
+          "BiblIA_01": "הנשים אשר נשא לבן אתנה בחכמה",
+          "draft_agent_gt": "הנשים אשר נשא לבן אתנה בחכמה"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הנשים אשר נשא לבן אתנה בחכמה",
+        "MiDRASH_Gen_01": "הנשים אשר נשא לבן אתנה בחבמה",
+        "draft_agent_gt": "הנשים אשר נשא לבן אתנה בחכמה",
+        "rediscover_codex_biblia_ft": "הנשים אשר נשא לבן אתנה בחבמה"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -247,17 +477,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L027",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "לאפוד ולחשן : ואת הכשם ואת"
+        },
+        "opt_b": {
+          "BiblIA_01": "לאפוד ולחשן : ואת הבשם ואת",
+          "draft_agent_gt": "לאפוד ולחשן ואת הבשם ואת",
+          "rediscover_codex_biblia_ft": "לאפוד ולחשן : ואת הבשם ואת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לאפוד ולחשן : ואת הבשם ואת",
+        "MiDRASH_Gen_01": "לאפוד ולחשן : ואת הכשם ואת",
+        "draft_agent_gt": "לאפוד ולחשן ואת הבשם ואת",
+        "rediscover_codex_biblia_ft": "לאפוד ולחשן : ואת הבשם ואת"
       },
       "review_mode": "disagreement_only"
     },
@@ -265,19 +509,39 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L030",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אשר נרב לכם אתם להביא לכל"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אשר גרב לכם אתם להביא לכל"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "אשר נרב לבם אתם להביא לכל"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אשר נדב לבם אתם להביא לכל"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אשר נרב לכם אתם להביא לכל",
+        "MiDRASH_Gen_01": "אשר נרב לבם אתם להביא לכל",
+        "draft_agent_gt": "אשר נדב לבם אתם להביא לכל",
+        "rediscover_codex_biblia_ft": "אשר גרב לכם אתם להביא לכל"
       },
       "review_mode": "disagreement_only"
     },
@@ -285,15 +549,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L035",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "קרא יהוה בשם פצלאל בן אורי",
+          "rediscover_codex_biblia_ft": "קרא יהוה בשם פצלאל בן אורי"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "קרא יהוה בשם בצלאל בן אורי",
+          "draft_agent_gt": "קרא יהוה בשם בצלאל בן אורי"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "קרא יהוה בשם פצלאל בן אורי",
+        "MiDRASH_Gen_01": "קרא יהוה בשם בצלאל בן אורי",
+        "draft_agent_gt": "קרא יהוה בשם בצלאל בן אורי",
+        "rediscover_codex_biblia_ft": "קרא יהוה בשם פצלאל בן אורי"
       },
       "review_mode": "disagreement_only"
     },
@@ -301,19 +581,39 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L036",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "בן חוד למטה יהודה : וימלא אתו"
+        },
+        "opt_b": {
+          "BiblIA_01": "בןחוד למטה יהודה : וימלא אתו"
+        },
+        "opt_c": {
+          "draft_agent_gt": "בן חור למטה יהודה וימלא אתו"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "כן חור למטה יהודה : וימלא אתו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בןחוד למטה יהודה : וימלא אתו",
+        "MiDRASH_Gen_01": "כן חור למטה יהודה : וימלא אתו",
+        "draft_agent_gt": "בן חור למטה יהודה וימלא אתו",
+        "rediscover_codex_biblia_ft": "בן חוד למטה יהודה : וימלא אתו"
       },
       "review_mode": "disagreement_only"
     },
@@ -321,17 +621,35 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L037",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "רוח אלהים בחכמה בתבונה ובדעת",
+          "rediscover_codex_biblia_ft": "רוח אלהים בחכמה בתבונה ובדעת"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "רוח אלהים בחבמה בתבונה ובדעת"
+        },
+        "opt_c": {
+          "BiblIA_01": "רוח אלהים בחכמה בתבזנה ובדעת"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "רוח אלהים בחכמה בתבזנה ובדעת",
+        "MiDRASH_Gen_01": "רוח אלהים בחבמה בתבונה ובדעת",
+        "draft_agent_gt": "רוח אלהים בחכמה בתבונה ובדעת",
+        "rediscover_codex_biblia_ft": "רוח אלהים בחכמה בתבונה ובדעת"
       },
       "review_mode": "disagreement_only"
     },
@@ -339,6 +657,20 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L038",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ובכל מלאבה : ולחשב מחשכת לע׳]"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ובכל מלאכה : ולחשב מחשבת ⟦לש׳⟧"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ובכל מלאבה : ולחשב מחשבת [לע׳]"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ובכל מלאכה ולחשב מחשבת לע ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -347,11 +679,17 @@
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ובכל מלאבה : ולחשב מחשכת לע׳]",
+        "MiDRASH_Gen_01": "ובכל מלאכה : ולחשב מחשבת ⟦לש׳⟧",
+        "draft_agent_gt": "ובכל מלאכה ולחשב מחשבת לע ~",
+        "rediscover_codex_biblia_ft": "ובכל מלאבה : ולחשב מחשבת [לע׳]"
       },
       "review_mode": "disagreement_only"
     },
@@ -359,17 +697,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L039",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "לעשת כזהב ובכסף ובנחשת . ובחרשת"
+        },
+        "opt_b": {
+          "BiblIA_01": "לעשת בזהב ובכסף ובנחשת : ובחרשת",
+          "draft_agent_gt": "לעשת בזהב ובכסף ובנחשת ובחרשת",
+          "rediscover_codex_biblia_ft": "לעשת בזהב ובכסף ובנחשת : ובחרשת"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
-        "opt_c": [
-          "draft_agent_gt"
+        "opt_b": [
+          "BiblIA_01",
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לעשת בזהב ובכסף ובנחשת : ובחרשת",
+        "MiDRASH_Gen_01": "לעשת כזהב ובכסף ובנחשת . ובחרשת",
+        "draft_agent_gt": "לעשת בזהב ובכסף ובנחשת ובחרשת",
+        "rediscover_codex_biblia_ft": "לעשת בזהב ובכסף ובנחשת : ובחרשת"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -377,17 +729,35 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L042",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "בלבו הוא ואהלי אב בן אחיס מך"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "בלבו הוא ואחליאב כן אחיסמך"
+        },
+        "opt_c": {
+          "BiblIA_01": "בלבו הוא ואהליאב בן אחיסמך",
+          "draft_agent_gt": "בלבו הוא ואהליאב בן אחיסמך"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
           "BiblIA_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בלבו הוא ואהליאב בן אחיסמך",
+        "MiDRASH_Gen_01": "בלבו הוא ואחליאב כן אחיסמך",
+        "draft_agent_gt": "בלבו הוא ואהליאב בן אחיסמך",
+        "rediscover_codex_biblia_ft": "בלבו הוא ואהלי אב בן אחיס מך"
       },
       "review_mode": "disagreement_only"
     },
@@ -395,19 +765,39 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L043",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "למטה דן מלא אתם חכמת לב"
+        },
+        "opt_b": {
+          "BiblIA_01": "למטהדן : מלא אתם הבמת˙ ˙לם"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "למטה דן : מלא אתם הבמת לב"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "למטה חן : מלא אתם חכמתה ולם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
           "BiblIA_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "למטהדן : מלא אתם הבמת˙ ˙לם",
+        "MiDRASH_Gen_01": "למטה חן : מלא אתם חכמתה ולם",
+        "draft_agent_gt": "למטה דן מלא אתם חכמת לב",
+        "rediscover_codex_biblia_ft": "למטה דן : מלא אתם הבמת לב"
       },
       "review_mode": "disagreement_only"
     },
@@ -415,15 +805,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L044",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לעשות כל מלאכת חדש וחשב ורקם",
+          "rediscover_codex_biblia_ft": "לעשות כל מלאכת חדש וחשב ורקם"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "לעשות כל מלאכת חרש וחשב ורקם",
+          "draft_agent_gt": "לעשות כל מלאכת חרש וחשב ורקם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לעשות כל מלאכת חדש וחשב ורקם",
+        "MiDRASH_Gen_01": "לעשות כל מלאכת חרש וחשב ורקם",
+        "draft_agent_gt": "לעשות כל מלאכת חרש וחשב ורקם",
+        "rediscover_codex_biblia_ft": "לעשות כל מלאכת חדש וחשב ורקם"
       },
       "review_mode": "disagreement_only"
     },
@@ -431,19 +837,39 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L045",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "בתבלת ובאר גמן ובתולעת השני ובשש :"
+        },
+        "opt_b": {
+          "draft_agent_gt": "בתכלת ובארגמן ובתולעת השני ובשש"
+        },
+        "opt_c": {
+          "BiblIA_01": "בתבלת וכאר גמן זבתולעת השני ובשש :"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "בתבלת ובארגמן ובתולעת השני ובשש :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בתבלת וכאר גמן זבתולעת השני ובשש :",
+        "MiDRASH_Gen_01": "בתבלת ובארגמן ובתולעת השני ובשש :",
+        "draft_agent_gt": "בתכלת ובארגמן ובתולעת השני ובשש",
+        "rediscover_codex_biblia_ft": "בתבלת ובאר גמן ובתולעת השני ובשש :"
       },
       "review_mode": "disagreement_only"
     },
@@ -451,19 +877,35 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L046",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "וארג עשי כל מלאכה וחשבי מחשבת :",
+          "draft_agent_gt": "וארג עשי כל מלאכה וחשבי מחשבת"
+        },
+        "opt_b": {
+          "BiblIA_01": "וארג עשי כל מלאכה וחשכי מחשכת :"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "וארג עשי כל מלאכה וחשבי מחשכת :"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
+          "MiDRASH_Gen_01",
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_d": [
-          "MiDRASH_Gen_01"
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וארג עשי כל מלאכה וחשכי מחשכת :",
+        "MiDRASH_Gen_01": "וארג עשי כל מלאכה וחשבי מחשבת :",
+        "draft_agent_gt": "וארג עשי כל מלאכה וחשבי מחשבת",
+        "rediscover_codex_biblia_ft": "וארג עשי כל מלאכה וחשבי מחשכת :"
       },
       "review_mode": "disagreement_only"
     },
@@ -471,6 +913,16 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L048",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "חכם לב אשר נתן יהוה חכמה ותבונה",
+          "rediscover_codex_biblia_ft": "חכם לב אשר נתן יהוה חכמה ותבונה"
+        },
+        "opt_b": {
+          "BiblIA_01": "חכם לב אשר נתן יהוה חבמה ותבונה",
+          "MiDRASH_Gen_01": "חכם לב אשר נתן יהוה חבמה ותבונה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt",
@@ -480,6 +932,12 @@
           "BiblIA_01",
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חכם לב אשר נתן יהוה חבמה ותבונה",
+        "MiDRASH_Gen_01": "חכם לב אשר נתן יהוה חבמה ותבונה",
+        "draft_agent_gt": "חכם לב אשר נתן יהוה חכמה ותבונה",
+        "rediscover_codex_biblia_ft": "חכם לב אשר נתן יהוה חכמה ותבונה"
       },
       "review_mode": "disagreement_only"
     },
@@ -487,19 +945,39 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L051",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ויקרא משה אל בצלאל ואל אהליאב"
+        },
+        "opt_b": {
+          "BiblIA_01": "ויקרא משה אל כצלאל ואל אהליאב"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ויקרא משה אל בצלאל ואל אהל י אב׳"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויקרא משה אל כצלאל ואל אהל יאב"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויקרא משה אל כצלאל ואל אהליאב",
+        "MiDRASH_Gen_01": "ויקרא משה אל בצלאל ואל אהל י אב׳",
+        "draft_agent_gt": "ויקרא משה אל בצלאל ואל אהליאב",
+        "rediscover_codex_biblia_ft": "ויקרא משה אל כצלאל ואל אהל יאב"
       },
       "review_mode": "disagreement_only"
     },
@@ -507,6 +985,16 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L053",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "חבמה בלבו כל אשר נשאו לבו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "חכמה בלבו כל אשר נשאו לבו",
+          "draft_agent_gt": "חכמה בלבו כל אשר נשאו לבו",
+          "rediscover_codex_biblia_ft": "חכמה בלבו כל אשר נשאו לבו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -516,6 +1004,12 @@
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חבמה בלבו כל אשר נשאו לבו",
+        "MiDRASH_Gen_01": "חכמה בלבו כל אשר נשאו לבו",
+        "draft_agent_gt": "חכמה בלבו כל אשר נשאו לבו",
+        "rediscover_codex_biblia_ft": "חכמה בלבו כל אשר נשאו לבו"
       },
       "review_mode": "disagreement_only"
     },
@@ -523,6 +1017,14 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": false,
       "line_id": "L055",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויקחו מלפני משה את כל התרומה",
+          "MiDRASH_Gen_01": "ויקחו מלפני משה את כל התרומה",
+          "draft_agent_gt": "ויקחו מלפני משה את כל התרומה",
+          "rediscover_codex_biblia_ft": "ויקחו מלפני משה את כל התרומה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -531,23 +1033,43 @@
           "rediscover_codex_biblia_ft"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויקחו מלפני משה את כל התרומה",
+        "MiDRASH_Gen_01": "ויקחו מלפני משה את כל התרומה",
+        "draft_agent_gt": "ויקחו מלפני משה את כל התרומה",
+        "rediscover_codex_biblia_ft": "ויקחו מלפני משה את כל התרומה"
+      },
       "review_mode": "full_line_audit"
     },
     "rev_00057": {
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L058",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אליו עוד נדבה בבקר בבקר : ויבאו כל",
+          "draft_agent_gt": "אליו עוד נדבה בבקר בבקר ויבאו כל",
+          "rediscover_codex_biblia_ft": "אליו עוד נדבה בבקר בבקר : ויבאו כל"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אליו עזד נדבה בבקר בבקר . ויבא ובל"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
-          "draft_agent_gt"
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אליו עוד נדבה בבקר בבקר : ויבאו כל",
+        "MiDRASH_Gen_01": "אליו עזד נדבה בבקר בבקר . ויבא ובל",
+        "draft_agent_gt": "אליו עוד נדבה בבקר בבקר ויבאו כל",
+        "rediscover_codex_biblia_ft": "אליו עוד נדבה בבקר בבקר : ויבאו כל"
       },
       "review_mode": "disagreement_only"
     },
@@ -555,15 +1077,31 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L059",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "החכמים העשים את כל מלאבת",
+          "rediscover_codex_biblia_ft": "החכמים העשים את כל מלאבת"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "החכמים העשים את כל מלאכת",
+          "draft_agent_gt": "החכמים העשים את כל מלאכת"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "החכמים העשים את כל מלאבת",
+        "MiDRASH_Gen_01": "החכמים העשים את כל מלאכת",
+        "draft_agent_gt": "החכמים העשים את כל מלאכת",
+        "rediscover_codex_biblia_ft": "החכמים העשים את כל מלאבת"
       },
       "review_mode": "disagreement_only"
     },
@@ -571,17 +1109,35 @@
       "folio_id": "bl-add-15252-50r",
       "has_letter_disagreement": true,
       "line_id": "L060",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "הקדש איש איש ממלאכתו אשר",
+          "draft_agent_gt": "הקדש איש איש ממלאכתו אשר"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "הקדש איש איש ממל אבתו אשר"
+        },
+        "opt_c": {
+          "BiblIA_01": "הקדש איש איש ממלא בתו אשר"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הקדש איש איש ממלא בתו אשר",
+        "MiDRASH_Gen_01": "הקדש איש איש ממלאכתו אשר",
+        "draft_agent_gt": "הקדש איש איש ממלאכתו אשר",
+        "rediscover_codex_biblia_ft": "הקדש איש איש ממל אבתו אשר"
       },
       "review_mode": "disagreement_only"
     }

@@ -5,6 +5,20 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "חטאתו כי דלקת אחרי : כי מששת את כלכרי מה מימאת מכל כלי ביתו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "חטאתי פי דלקת אחרי : כי משנית את כל כלי מה מימות מכל כלי ביתך"
+        },
+        "opt_c": {
+          "BiblIA_01": "חטאתו כי דלקת אחדי : כי מששת את כל כוי מה : מימאת מכל הלי ביהו"
+        },
+        "opt_d": {
+          "draft_agent_gt": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -18,6 +32,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חטאתו כי דלקת אחדי : כי מששת את כל כוי מה : מימאת מכל הלי ביהו",
+        "MiDRASH_Gen_01": "חטאתי פי דלקת אחרי : כי משנית את כל כלי מה מימות מכל כלי ביתך",
+        "draft_agent_gt": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך",
+        "rediscover_codex_biblia_ft": "חטאתו כי דלקת אחרי : כי מששת את כלכרי מה מימאת מכל כלי ביתו"
       },
       "review_mode": "disagreement_only"
     },
@@ -25,6 +45,20 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "שים כה נגד אחי ואחיך ויוכיחו בין שטנו : זה עשרים שנה אנהי עמך"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "שים כה נגר אחי ואחיך ויוכיחו בין ששנו : זה עשרים שנה אנסי עמך"
+        },
+        "opt_c": {
+          "draft_agent_gt": "שים כה נגד אחי ואחיך ויוכיחו בין שנינו זה עשרים שנה אנכי עמך"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "שים כה נגר אחי ומחיך ויוכיחו בין שנינו : זה עשרים שנה מנכי עמך"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -38,6 +72,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "שים כה נגד אחי ואחיך ויוכיחו בין שטנו : זה עשרים שנה אנהי עמך",
+        "MiDRASH_Gen_01": "שים כה נגר אחי ומחיך ויוכיחו בין שנינו : זה עשרים שנה מנכי עמך",
+        "draft_agent_gt": "שים כה נגד אחי ואחיך ויוכיחו בין שנינו זה עשרים שנה אנכי עמך",
+        "rediscover_codex_biblia_ft": "שים כה נגר אחי ואחיך ויוכיחו בין ששנו : זה עשרים שנה אנסי עמך"
       },
       "review_mode": "disagreement_only"
     },
@@ -45,6 +85,20 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "רחליך ועזיך לא שכלו ואילי צאנך לא אכלתי טרפה לא הבאתי אליך"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "רחליך ושזיך לא שכלו ומילי יכמנך לא מכלתי : טרפה לא הבמתי מלך"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "רחליך ועזוך לא שכלו ואילי יצאנך לא אכלתי : טרפה לא הבאתי אלך"
+        },
+        "opt_d": {
+          "BiblIA_01": "רחליך ועזוך לא שכלו ואילי צאנך לא אכלתי : טרפה לא הבאתי אלך"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -58,6 +112,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "רחליך ועזוך לא שכלו ואילי צאנך לא אכלתי : טרפה לא הבאתי אלך",
+        "MiDRASH_Gen_01": "רחליך ושזיך לא שכלו ומילי יכמנך לא מכלתי : טרפה לא הבמתי מלך",
+        "draft_agent_gt": "רחליך ועזיך לא שכלו ואילי צאנך לא אכלתי טרפה לא הבאתי אליך",
+        "rediscover_codex_biblia_ft": "רחליך ועזוך לא שכלו ואילי יצאנך לא אכלתי : טרפה לא הבאתי אלך"
       },
       "review_mode": "disagreement_only"
     },
@@ -65,6 +125,20 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה הייתי ביום אכלני"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה : הייתו בים מכלני"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ותכי אחטנה מירי תבקשנה פנבתי יום וככתי לילה : הייתו ביום מכלט"
+        },
+        "opt_d": {
+          "BiblIA_01": "אנכי אחטנה מידי תבקטנה גנבתי יום וגנבתי לילה : הייתו באם מכלי"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -78,6 +152,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אנכי אחטנה מידי תבקטנה גנבתי יום וגנבתי לילה : הייתו באם מכלי",
+        "MiDRASH_Gen_01": "ותכי אחטנה מירי תבקשנה פנבתי יום וככתי לילה : הייתו ביום מכלט",
+        "draft_agent_gt": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה הייתי ביום אכלני",
+        "rediscover_codex_biblia_ft": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה : הייתו בים מכלני"
       },
       "review_mode": "disagreement_only"
     },
@@ -85,6 +165,18 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדתיך",
+          "rediscover_codex_biblia_ft": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדתיך"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדויך"
+        },
+        "opt_c": {
+          "draft_agent_gt": "חרב וקרח בלילה ותדד שנתי מעיני זה לי עשרים שנה בביתך עבדתיך"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -96,6 +188,12 @@
         "opt_c": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדתיך",
+        "MiDRASH_Gen_01": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדויך",
+        "draft_agent_gt": "חרב וקרח בלילה ותדד שנתי מעיני זה לי עשרים שנה בביתך עבדתיך",
+        "rediscover_codex_biblia_ft": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדתיך"
       },
       "review_mode": "disagreement_only"
     },
@@ -103,6 +201,18 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ארבע עשרה שנה בשתי בנתוך ושש שנים בצונך ותחלף את"
+        },
+        "opt_b": {
+          "BiblIA_01": "ארבע עשרה שנה בשתי בנתך ושש שעם בצונך ותחלף את"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ארבע עשרה שנה בשתי בנתיך ושש שנים בצאנך ותחלף את",
+          "draft_agent_gt": "ארבע עשרה שנה בשתי בנתיך ושש שנים בצאנך ותחלף את"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -115,12 +225,32 @@
           "draft_agent_gt"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ארבע עשרה שנה בשתי בנתך ושש שעם בצונך ותחלף את",
+        "MiDRASH_Gen_01": "ארבע עשרה שנה בשתי בנתיך ושש שנים בצאנך ותחלף את",
+        "draft_agent_gt": "ארבע עשרה שנה בשתי בנתיך ושש שנים בצאנך ותחלף את",
+        "rediscover_codex_biblia_ft": "ארבע עשרה שנה בשתי בנתוך ושש שנים בצונך ותחלף את"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00006": {
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "משסרתי עשרת מנים : לללי אלהי אבי אלהי אברהם ופחד יצחק היה"
+        },
+        "opt_b": {
+          "draft_agent_gt": "משכרתי עשרת מנים לולי אלהי אבי אלהי אברהם ופחד יצחק היה"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "משסרתו עשרת מנים : לולי אלהי אבי אלהי אברהם ופחד ייצחק היה"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "משכרתו עשרת מנים : לולי אלהי אבי מלהי אברהם ופחד יצחק הוה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -134,6 +264,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "משסרתי עשרת מנים : לללי אלהי אבי אלהי אברהם ופחד יצחק היה",
+        "MiDRASH_Gen_01": "משכרתו עשרת מנים : לולי אלהי אבי מלהי אברהם ופחד יצחק הוה",
+        "draft_agent_gt": "משכרתי עשרת מנים לולי אלהי אבי אלהי אברהם ופחד יצחק היה",
+        "rediscover_codex_biblia_ft": "משסרתו עשרת מנים : לולי אלהי אבי אלהי אברהם ופחד ייצחק היה"
       },
       "review_mode": "disagreement_only"
     },
@@ -141,6 +277,20 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ויוכח"
+        },
+        "opt_b": {
+          "BiblIA_01": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ויכח"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ואכח"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "לי כי עתה ריקם של חתני מת עשי ואת יגיע כפי רמה מלהים ויוכח"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -154,6 +304,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ויכח",
+        "MiDRASH_Gen_01": "לי כי עתה ריקם של חתני מת עשי ואת יגיע כפי רמה מלהים ויוכח",
+        "draft_agent_gt": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ויוכח",
+        "rediscover_codex_biblia_ft": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ואכח"
       },
       "review_mode": "disagreement_only"
     },
@@ -161,6 +317,20 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אמש : ויען לבן ויאמר אל יעקב הבמת בנתי והבנים בני והצאן צאני"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אמש : ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן יכאני"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ימש : ויען לבו ויאמר מל יעקב הבנות בנתו והבניס בני והיכאן יכאני"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אמש ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן צאני"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -175,12 +345,28 @@
           "draft_agent_gt"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אמש : ויען לבן ויאמר אל יעקב הבמת בנתי והבנים בני והצאן צאני",
+        "MiDRASH_Gen_01": "ימש : ויען לבו ויאמר מל יעקב הבנות בנתו והבניס בני והיכאן יכאני",
+        "draft_agent_gt": "אמש ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן צאני",
+        "rediscover_codex_biblia_ft": "אמש : ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן יכאני"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00009": {
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": false,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן",
+          "rediscover_codex_biblia_ft": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן"
+        },
+        "opt_b": {
+          "BiblIA_01": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן",
+          "draft_agent_gt": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01",
@@ -191,25 +377,47 @@
           "draft_agent_gt"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן",
+        "MiDRASH_Gen_01": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן",
+        "draft_agent_gt": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן",
+        "rediscover_codex_biblia_ft": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן"
+      },
       "review_mode": "full_line_audit"
     },
     "rev_00010": {
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך",
+          "rediscover_codex_biblia_ft": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :"
+        },
+        "opt_b": {
+          "BiblIA_01": "אסר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לער ביני ובינך :"
+        }
+      },
       "option_sources": {
         "opt_a": [
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
-        ],
-        "opt_d": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אסר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :",
+        "MiDRASH_Gen_01": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לער ביני ובינך :",
+        "draft_agent_gt": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך",
+        "rediscover_codex_biblia_ft": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :"
       },
       "review_mode": "disagreement_only"
     },
@@ -217,19 +425,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקריו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויקח יעקב אבן וירימה מצבה : ויאמר יעקב רמחיו לקטו מבנים ויקחו"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ויקח יעקב אבן וירימה מצבה ויאמר יעקב לאחיו לקטו אבנים ויקחו"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקחו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקריו",
+        "MiDRASH_Gen_01": "ויקח יעקב אבן וירימה מצבה : ויאמר יעקב רמחיו לקטו מבנים ויקחו",
+        "draft_agent_gt": "ויקח יעקב אבן וירימה מצבה ויאמר יעקב לאחיו לקטו אבנים ויקחו",
+        "rediscover_codex_biblia_ft": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקחו"
       },
       "review_mode": "disagreement_only"
     },
@@ -237,19 +465,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אבנים ויעשו גל ויאכלו שם על הגל ויקרא לו לבן יגר שהדותא ויעקב"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מבנים ויעשו גר ויאכלו שם על הגל : ויקרא לו לבן יגר טהרותא ויעקב"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן גר שהרותוא ויעקם"
+        },
+        "opt_d": {
+          "BiblIA_01": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן יגר שהרותוא ויעקב"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
         "opt_c": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן יגר שהרותוא ויעקב",
+        "MiDRASH_Gen_01": "מבנים ויעשו גר ויאכלו שם על הגל : ויקרא לו לבן יגר טהרותא ויעקב",
+        "draft_agent_gt": "אבנים ויעשו גל ויאכלו שם על הגל ויקרא לו לבן יגר שהדותא ויעקב",
+        "rediscover_codex_biblia_ft": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן גר שהרותוא ויעקם"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -257,19 +505,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "קראי לו גלער : ואומר לכן רגל הזה עד ביני ובינך היום על כן קרור . שמו"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "קרא לו גלשד : ויאמר לבן הגל הזה עד ביני ובינך היום על בן קרא שמי"
+        },
+        "opt_c": {
+          "BiblIA_01": "קרא לו גלעד : ויאמר לכן הגל הזה ער ביני ובינך היום על כן קרא שמי"
+        },
+        "opt_d": {
+          "draft_agent_gt": "קרא לו גלעד ויאמר לבן הגל הזה עד ביני ובינך היום על כן קרא שמו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "קרא לו גלעד : ויאמר לכן הגל הזה ער ביני ובינך היום על כן קרא שמי",
+        "MiDRASH_Gen_01": "קראי לו גלער : ואומר לכן רגל הזה עד ביני ובינך היום על כן קרור . שמו",
+        "draft_agent_gt": "קרא לו גלעד ויאמר לבן הגל הזה עד ביני ובינך היום על כן קרא שמו",
+        "rediscover_codex_biblia_ft": "קרא לו גלשד : ויאמר לבן הגל הזה עד ביני ובינך היום על בן קרא שמי"
       },
       "review_mode": "disagreement_only"
     },
@@ -277,19 +545,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "גלעד : והמצפה אשר אמר יכף יהוה ביני ובינך כי נסתר איש מרעהו :"
+        },
+        "opt_b": {
+          "draft_agent_gt": "גלעד והמצפה אשר אמר יצף יהוה ביני ובינך כי נסתר איש מרעהו"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "גלער : והמצפה אשר אמר ייכף יהוה ביני ובינך כי נסתר איש מרעהו :"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "פלעך : והמצפה אשר אמר יצף יהוה ביני וכינך כי נסתר מיש מרעהו :"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "גלעד : והמצפה אשר אמר יכף יהוה ביני ובינך כי נסתר איש מרעהו :",
+        "MiDRASH_Gen_01": "פלעך : והמצפה אשר אמר יצף יהוה ביני וכינך כי נסתר מיש מרעהו :",
+        "draft_agent_gt": "גלעד והמצפה אשר אמר יצף יהוה ביני ובינך כי נסתר איש מרעהו",
+        "rediscover_codex_biblia_ft": "גלער : והמצפה אשר אמר ייכף יהוה ביני ובינך כי נסתר איש מרעהו :"
       },
       "review_mode": "disagreement_only"
     },
@@ -297,6 +585,18 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אם תענה מת בנתי ומם תקח נשים על בנתי מין איש עמנו רמה מלהים"
+        },
+        "opt_b": {
+          "draft_agent_gt": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים",
+          "rediscover_codex_biblia_ft": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
+        },
+        "opt_c": {
+          "BiblIA_01": "אם תכנה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -309,25 +609,51 @@
           "BiblIA_01"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אם תכנה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים",
+        "MiDRASH_Gen_01": "אם תענה מת בנתי ומם תקח נשים על בנתי מין איש עמנו רמה מלהים",
+        "draft_agent_gt": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים",
+        "rediscover_codex_biblia_ft": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
+      },
       "review_mode": "disagreement_only"
     },
     "rev_00016": {
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ער ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
+        },
+        "opt_b": {
+          "draft_agent_gt": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "עד ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
+        },
+        "opt_d": {
+          "BiblIA_01": "ער בינ ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המצכה אשר"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ער בינ ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המצכה אשר",
+        "MiDRASH_Gen_01": "עד ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר",
+        "draft_agent_gt": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר",
+        "rediscover_codex_biblia_ft": "ער ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -335,19 +661,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "יריתו ביני ובנך : על הגל הזה ועדה המצבה אם אני לא אעכר אליך"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "יריתי ביני ובינך : על הגל הזה ועדה המצבה מם אני לא אעבר אליך"
+        },
+        "opt_c": {
+          "draft_agent_gt": "יריתי ביני ובינך עד הגל הזה ועדה המצבה אם אני לא אעבר אליך"
+        },
+        "opt_d": {
+          "BiblIA_01": "וריתי ביני ובצך : עד הגל הזה ועדה המצכה אם אני לא מעכר אליך"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וריתי ביני ובצך : עד הגל הזה ועדה המצכה אם אני לא מעכר אליך",
+        "MiDRASH_Gen_01": "יריתי ביני ובינך : על הגל הזה ועדה המצבה מם אני לא אעבר אליך",
+        "draft_agent_gt": "יריתי ביני ובינך עד הגל הזה ועדה המצבה אם אני לא אעבר אליך",
+        "rediscover_codex_biblia_ft": "יריתו ביני ובנך : על הגל הזה ועדה המצבה אם אני לא אעכר אליך"
       },
       "review_mode": "disagreement_only"
     },
@@ -355,19 +701,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L019",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "את הפל הגה ויום אתה לא תעבר אלי את הגל הזה ואת המצבה הזוות"
+        },
+        "opt_b": {
+          "BiblIA_01": "וות הגלהזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "אות הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
+        },
+        "opt_d": {
+          "draft_agent_gt": "את הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וות הגלהזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת",
+        "MiDRASH_Gen_01": "את הפל הגה ויום אתה לא תעבר אלי את הגל הזה ואת המצבה הזוות",
+        "draft_agent_gt": "את הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת",
+        "rediscover_codex_biblia_ft": "אות הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
       },
       "review_mode": "disagreement_only"
     },
@@ -375,17 +741,35 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L020",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "לרעה : אלהי אברהם ואלהי נחור ושפטו ביטנו אלהי אביהם וישבע"
+        },
+        "opt_b": {
+          "draft_agent_gt": "לרעה אלהי אברהם ואלהי נחור ישפטו בינינו אלהי אביהם וישבע"
+        },
+        "opt_c": {
+          "BiblIA_01": "לרעה : אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע",
+          "rediscover_codex_biblia_ft": "לרעה : אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לרעה : אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע",
+        "MiDRASH_Gen_01": "לרעה : אלהי אברהם ואלהי נחור ושפטו ביטנו אלהי אביהם וישבע",
+        "draft_agent_gt": "לרעה אלהי אברהם ואלהי נחור ישפטו בינינו אלהי אביהם וישבע",
+        "rediscover_codex_biblia_ft": "לרעה : אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע"
       },
       "review_mode": "disagreement_only"
     },
@@ -393,19 +777,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L021",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יעקב בפחד אביו יצחק ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם"
+        },
+        "opt_b": {
+          "BiblIA_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זכח בהר ייקרא לאחיו לאכל לחם"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זבח בהר ויקרמ למחיו למכל לחם"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "יעקב בפחד מביו יצחק : ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
         "opt_d": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זכח בהר ייקרא לאחיו לאכל לחם",
+        "MiDRASH_Gen_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זבח בהר ויקרמ למחיו למכל לחם",
+        "draft_agent_gt": "יעקב בפחד אביו יצחק ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם",
+        "rediscover_codex_biblia_ft": "יעקב בפחד מביו יצחק : ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם"
       },
       "review_mode": "disagreement_only"
     },
@@ -413,19 +817,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ויאכלו לחם ויליצו בהר : וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויאכלו לחם וילצו בהר : וישכם לבן בבקר מנשק לבניו ולבנותיו ויברך"
+        },
+        "opt_c": {
+          "BiblIA_01": "ויאמו לחם מלצו בהר : וישכם לבן בבקר ויינשק לבניו ולבנותיו ויברך"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ויאכלו לחם וילינו בהר וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_d": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויאמו לחם מלצו בהר : וישכם לבן בבקר ויינשק לבניו ולבנותיו ויברך",
+        "MiDRASH_Gen_01": "ויאכלו לחם וילצו בהר : וישכם לבן בבקר מנשק לבניו ולבנותיו ויברך",
+        "draft_agent_gt": "ויאכלו לחם וילינו בהר וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך",
+        "rediscover_codex_biblia_ft": "ויאכלו לחם ויליצו בהר : וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך"
       },
       "review_mode": "disagreement_only"
     },
@@ -433,19 +857,35 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L023",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אתהם וילך וישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :",
+          "draft_agent_gt": "אתהם וילך וישב לבן למקמו ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אתהם וילך מישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "אתהם וילך וישב לבן למקקו : ויעקב הלך לדרכו ויכגעו בו מלאכי מלהים :"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
+          "BiblIA_01",
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_d": [
-          "BiblIA_01"
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אתהם וילך וישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :",
+        "MiDRASH_Gen_01": "אתהם וילך וישב לבן למקקו : ויעקב הלך לדרכו ויכגעו בו מלאכי מלהים :",
+        "draft_agent_gt": "אתהם וילך וישב לבן למקמו ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים",
+        "rediscover_codex_biblia_ft": "אתהם וילך מישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :"
       },
       "review_mode": "disagreement_only"
     },
@@ -453,19 +893,35 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ויאמר יעקב סישר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :"
+        },
+        "opt_b": {
+          "BiblIA_01": "ויאמר יעקב באשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :",
+          "draft_agent_gt": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
-          "MiDRASH_Gen_01"
+        "opt_b": [
+          "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_c": [
+          "MiDRASH_Gen_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויאמר יעקב באשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :",
+        "MiDRASH_Gen_01": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :",
+        "draft_agent_gt": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים",
+        "rediscover_codex_biblia_ft": "ויאמר יעקב סישר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :"
       },
       "review_mode": "disagreement_only"
     },
@@ -473,19 +929,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "בשלה ]מר מתוים ובו מרלכסי מנה מרשה ססר"
+        },
+        "opt_b": {
+          "draft_agent_gt": "וישלח יעקב מלאכים לפניו אל עשו אחיו ארצה שעיר"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "וישלוה וך מחדים ובי ול כסו חמו מר כה סמיר"
+        },
+        "opt_d": {
+          "BiblIA_01": "וושלה ך מחדם חבר ול כסו חמו מר שה ששיר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וושלה ך מחדם חבר ול כסו חמו מר שה ששיר",
+        "MiDRASH_Gen_01": "בשלה ]מר מתוים ובו מרלכסי מנה מרשה ססר",
+        "draft_agent_gt": "וישלח יעקב מלאכים לפניו אל עשו אחיו ארצה שעיר",
+        "rediscover_codex_biblia_ft": "וישלוה וך מחדים ובי ול כסו חמו מר כה סמיר"
       },
       "review_mode": "disagreement_only"
     },
@@ -493,19 +969,39 @@
       "folio_id": "bl-add-15423-21r",
       "has_letter_disagreement": true,
       "line_id": "L026",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "שדה אדום ויצו אתם לאמר כה תאמרון לאדני"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "שדה מרום : ויימו וותם ליומר כה תוומרין להתט"
+        },
+        "opt_c": {
+          "BiblIA_01": "שדה ארום : ויכו אתם לאמר כה תאמרון לאועי"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "שדה ארום : וייכו אתם לאמר כה תאמרון לארנ"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ],
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "שדה ארום : ויכו אתם לאמר כה תאמרון לאועי",
+        "MiDRASH_Gen_01": "שדה מרום : ויימו וותם ליומר כה תוומרין להתט",
+        "draft_agent_gt": "שדה אדום ויצו אתם לאמר כה תאמרון לאדני",
+        "rediscover_codex_biblia_ft": "שדה ארום : וייכו אתם לאמר כה תאמרון לארנ"
       },
       "review_mode": "disagreement_only"
     }

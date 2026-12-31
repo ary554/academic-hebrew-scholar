@@ -5,6 +5,20 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "תרמש האדמה ובכל דגי הים בידכם נתנו כל"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "תרמש האדמה ובכל רג˙ הים בירכם נתנו : כל"
+        },
+        "opt_c": {
+          "BiblIA_01": "תרמש האדמה ובכל רגי הים בירכם נתנו : כל"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "תדמש האדמה ובכל דגי הים בידכם נתנו כל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -18,6 +32,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "תרמש האדמה ובכל רגי הים בירכם נתנו : כל",
+        "MiDRASH_Gen_01": "תדמש האדמה ובכל דגי הים בידכם נתנו כל",
+        "draft_agent_gt": "תרמש האדמה ובכל דגי הים בידכם נתנו כל",
+        "rediscover_codex_biblia_ft": "תרמש האדמה ובכל רג˙ הים בירכם נתנו : כל"
       },
       "review_mode": "disagreement_only"
     },
@@ -25,6 +45,18 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "רמש אשר הוא ח לכם יהיה לאכלה כי רם"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
+          "draft_agent_gt": "רמש אשר הוא חי לכם יהיה לאכלה כירק"
+        },
+        "opt_c": {
+          "BiblIA_01": "למש אשר הוא ר לכח יהיה לאכלה כי רק"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -36,6 +68,12 @@
         "opt_c": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "למש אשר הוא ר לכח יהיה לאכלה כי רק",
+        "MiDRASH_Gen_01": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
+        "draft_agent_gt": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
+        "rediscover_codex_biblia_ft": "רמש אשר הוא ח לכם יהיה לאכלה כי רם"
       },
       "review_mode": "disagreement_only"
     },
@@ -43,19 +81,35 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "עשב נתת : לכנז את כל אד בשר בנתשו דנו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עשב נתת. לכם את כל אך בשר בנפשו דמו",
+          "rediscover_codex_biblia_ft": "עשב נתת ˙ לכם את כל : אך בשר בנפשו דמו"
+        },
+        "opt_c": {
+          "draft_agent_gt": "עשב נתתי לכם את כל אך בשר בנפשו דמו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עשב נתת : לכנז את כל אד בשר בנתשו דנו",
+        "MiDRASH_Gen_01": "עשב נתת. לכם את כל אך בשר בנפשו דמו",
+        "draft_agent_gt": "עשב נתתי לכם את כל אך בשר בנפשו דמו",
+        "rediscover_codex_biblia_ft": "עשב נתת ˙ לכם את כל : אך בשר בנפשו דמו"
       },
       "review_mode": "disagreement_only"
     },
@@ -63,17 +117,31 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "לא תאכלו : ואר את דמכם לנפשתיכם אדרש"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש",
+          "draft_agent_gt": "לא תאכלו ואך את דמכם לנפשתיכם אדרש",
+          "rediscover_codex_biblia_ft": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
-          "draft_agent_gt"
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לא תאכלו : ואר את דמכם לנפשתיכם אדרש",
+        "MiDRASH_Gen_01": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש",
+        "draft_agent_gt": "לא תאכלו ואך את דמכם לנפשתיכם אדרש",
+        "rediscover_codex_biblia_ft": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש"
       },
       "review_mode": "disagreement_only"
     },
@@ -81,19 +149,39 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "מיד כל חיה אררשנו ונייד הארם מיל איש"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מיד כל חיה אררשנו וגייד האדם מיל איש"
+        },
+        "opt_c": {
+          "draft_agent_gt": "מיד כל חיה אדרשנו ומיד האדם מיד איש"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "מיר כל חיה אררשנו ונייד הארם מיד איש"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מיד כל חיה אררשנו ונייד הארם מיל איש",
+        "MiDRASH_Gen_01": "מיד כל חיה אררשנו וגייד האדם מיל איש",
+        "draft_agent_gt": "מיד כל חיה אדרשנו ומיד האדם מיד איש",
+        "rediscover_codex_biblia_ft": "מיר כל חיה אררשנו ונייד הארם מיד איש"
       },
       "review_mode": "disagreement_only"
     },
@@ -101,19 +189,39 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אחיו אדרש את נפש האדם : שכך דם האדם"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אחיו אררש את נפנן האדם : שפך דם הארם"
+        },
+        "opt_c": {
+          "BiblIA_01": "אחיו אד רש את נפנן האדם : שפך ים הארם"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אחיו אדרש את נפש האדם שפך דם האדם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_d": [
+        "opt_c": [
           "BiblIA_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אחיו אד רש את נפנן האדם : שפך ים הארם",
+        "MiDRASH_Gen_01": "אחיו אדרש את נפש האדם : שכך דם האדם",
+        "draft_agent_gt": "אחיו אדרש את נפש האדם שפך דם האדם",
+        "rediscover_codex_biblia_ft": "אחיו אררש את נפנן האדם : שפך דם הארם"
       },
       "review_mode": "disagreement_only"
     },
@@ -121,19 +229,39 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "באדם דמו ישפך כי בצלם עשה את האדם"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "בארם דניו ישפך כי בצלם עשה את האדם :"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "באדם דניו ישפך כי בצלם עשה את האדם :"
+        },
+        "opt_d": {
+          "BiblIA_01": "בארם רניו ישפך כי בצלם עשה את הארם :"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בארם רניו ישפך כי בצלם עשה את הארם :",
+        "MiDRASH_Gen_01": "באדם דניו ישפך כי בצלם עשה את האדם :",
+        "draft_agent_gt": "באדם דמו ישפך כי בצלם עשה את האדם",
+        "rediscover_codex_biblia_ft": "בארם דניו ישפך כי בצלם עשה את האדם :"
       },
       "review_mode": "disagreement_only"
     },
@@ -141,19 +269,39 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ואתם פרו ורבו שרצו בארין ורבו בה : [ס]"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ואתם פרו ורבו שרצו בארץ ורבו בה ס"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ואתם פרו ורבו שריגו בארץ ורברבה : ⟦ס׳⟧"
+        },
+        "opt_d": {
+          "BiblIA_01": "ואתם פרו ורבו שרעו בארין ורבו בה : [ס׳]"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ואתם פרו ורבו שרעו בארין ורבו בה : [ס׳]",
+        "MiDRASH_Gen_01": "ואתם פרו ורבו שריגו בארץ ורברבה : ⟦ס׳⟧",
+        "draft_agent_gt": "ואתם פרו ורבו שרצו בארץ ורבו בה ס",
+        "rediscover_codex_biblia_ft": "ואתם פרו ורבו שרצו בארין ורבו בה : [ס]"
       },
       "review_mode": "disagreement_only"
     },
@@ -161,19 +309,39 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ייאמר אלהים אל נרן ואל בניו אתו לאמר :"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "ויאמר אלהים אל נרן ואל בניו אתו לאמר :"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "לאמר אלהים אל נח ואל בניו אתו לאמר :"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ויאמר אלהים אל נח ואל בניו אתו לאמר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ייאמר אלהים אל נרן ואל בניו אתו לאמר :",
+        "MiDRASH_Gen_01": "לאמר אלהים אל נח ואל בניו אתו לאמר :",
+        "draft_agent_gt": "ויאמר אלהים אל נח ואל בניו אתו לאמר",
+        "rediscover_codex_biblia_ft": "ויאמר אלהים אל נרן ואל בניו אתו לאמר :"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -181,19 +349,39 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ואני הנני מקים את כריתי אתכם ואת ורעכם"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ואני הנני מקים את בריתי אתכם ואת זרעכם"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ואני הנג ˙ מקים את כייתי אתכם ואת זרעכם"
+        },
+        "opt_d": {
+          "BiblIA_01": "ואנ׳ הנו ˙ מקים את בייתי אתכם ואת ורעכנםה"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "draft_agent_gt"
         ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ואנ׳ הנו ˙ מקים את בייתי אתכם ואת ורעכנםה",
+        "MiDRASH_Gen_01": "ואני הנני מקים את כריתי אתכם ואת ורעכם",
+        "draft_agent_gt": "ואני הנני מקים את בריתי אתכם ואת זרעכם",
+        "rediscover_codex_biblia_ft": "ואני הנג ˙ מקים את כייתי אתכם ואת זרעכם"
       },
       "review_mode": "disagreement_only"
     },
@@ -201,19 +389,35 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "אחריכם : ואת כל נפנו החיה אשר אתכם"
+        },
+        "opt_b": {
+          "BiblIA_01": "אחריכם : ואת כל נפנן החיה אשר אתכם"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "אחריכם : ואת כל נפש החיה אשר אתכם",
+          "draft_agent_gt": "אחריכם ואת כל נפש החיה אשר אתכם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "BiblIA_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אחריכם : ואת כל נפנן החיה אשר אתכם",
+        "MiDRASH_Gen_01": "אחריכם : ואת כל נפש החיה אשר אתכם",
+        "draft_agent_gt": "אחריכם ואת כל נפש החיה אשר אתכם",
+        "rediscover_codex_biblia_ft": "אחריכם : ואת כל נפנו החיה אשר אתכם"
       },
       "review_mode": "disagreement_only"
     },
@@ -221,17 +425,35 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "בעיף בבהמה ובכל חית הארץ אתכם מכל"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "בעוף בבהנה ובכל חית הארץ אתכם מכל"
+        },
+        "opt_c": {
+          "draft_agent_gt": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
+          "rediscover_codex_biblia_ft": "בעוף בבהמה ובכל חית הארץ אתכם מכל"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "draft_agent_gt",
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בעיף בבהמה ובכל חית הארץ אתכם מכל",
+        "MiDRASH_Gen_01": "בעוף בבהנה ובכל חית הארץ אתכם מכל",
+        "draft_agent_gt": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
+        "rediscover_codex_biblia_ft": "בעוף בבהמה ובכל חית הארץ אתכם מכל"
       },
       "review_mode": "disagreement_only"
     },
@@ -239,19 +461,39 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יצאי התבה לכל חית הארץ והקמתי את"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "יצאי התכה לכל חית הארץ : והקמת ˙ את"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "יצא . התכה לכל חית הארץ והקנית . את"
+        },
+        "opt_d": {
+          "BiblIA_01": "יעאי ההכה לכל חית הארץ : והקמת : את"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יעאי ההכה לכל חית הארץ : והקמת : את",
+        "MiDRASH_Gen_01": "יצא . התכה לכל חית הארץ והקנית . את",
+        "draft_agent_gt": "יצאי התבה לכל חית הארץ והקמתי את",
+        "rediscover_codex_biblia_ft": "יצאי התכה לכל חית הארץ : והקמת ˙ את"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -259,6 +501,18 @@
       "folio_id": "bl-add-26938-15r",
       "has_letter_disagreement": true,
       "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ברית : אתכם ולא יכרת כל בשר עוד [ממ/]"
+        },
+        "opt_b": {
+          "BiblIA_01": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
+          "draft_agent_gt": "בריתי אתכם ולא יכרת כל בשר עוד ממי"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "בריתי אתכם ולא יכרת כל כשר עוד ממ."
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -270,6 +524,12 @@
         "opt_c": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
+        "MiDRASH_Gen_01": "בריתי אתכם ולא יכרת כל כשר עוד ממ.",
+        "draft_agent_gt": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
+        "rediscover_codex_biblia_ft": "ברית : אתכם ולא יכרת כל בשר עוד [ממ/]"
       },
       "review_mode": "disagreement_only"
     }

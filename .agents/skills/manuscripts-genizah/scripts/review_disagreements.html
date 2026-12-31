@@ -328,6 +328,7 @@
 
 <main>
   <div class="toolbar">
+    <a href="../index.html" class="file-label" style="text-decoration:none;">← לכל הדפים (אינדקס)</a>
     <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
     <input id="packFile" type="file" accept=".json,application/json" />
     <label class="file-label" for="localMasterFile" title="אופציונלי לעבודה לא-מקוונת (file://) עם דפי OPenn">טען תמונת master מקומית</label>
@@ -396,12 +397,17 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isLocalCropPath(url) {
+    return typeof url === "string" && /^crops\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(url);
+  }
+
   function isSafeImageSrc(url) {
     if (!url || typeof url !== "string") return false;
     return (
       url.startsWith("https://") ||
       url.startsWith("/api/v5/image-proxy?") ||
-      url.startsWith("blob:")
+      url.startsWith("blob:") ||
+      isLocalCropPath(url)
     );
   }
 
@@ -602,15 +608,15 @@
     const targetRel = item.target_rel || (region ? { y: region.target_y_rel, h: region.target_h_rel } : null);
     const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
 
-    // Case 1: Direct IIIF region image URL (BSB Munich / BAV Vatican)
-    if (cropUrl.startsWith("https://") && isSafeImageSrc(cropUrl)) {
+    // Case 1: Direct IIIF region URL OR local offline bundle JPEG (crops/rev_XXXXX.jpg)
+    if ((cropUrl.startsWith("https://") || isLocalCropPath(cropUrl)) && isSafeImageSrc(cropUrl)) {
       frame.innerHTML =
         '<div class="crop-stage-wrap" style="transform:scale(' +
         state.zoom +
         ');">' +
         '<img id="cropImg" src="' +
         escapeHtml(cropUrl) +
-        '" alt="חיתוך 3 שורות מכתב היד (IIIF)" style="filter:' +
+        '" alt="חיתוך 3 שורות מכתב היד" style="filter:' +
         filterCss +
         ';" />' +
         buildTargetGuideHtml(targetRel) +
@@ -983,7 +989,8 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "verified_diplomatic_decisions.json";
+    const fidSafe = state.pack.folio_id ? String(state.pack.folio_id).replace(/[^A-Za-z0-9._-]/g, "_") + "_" : "";
+    a.download = fidSafe + "verified_diplomatic_decisions.json";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

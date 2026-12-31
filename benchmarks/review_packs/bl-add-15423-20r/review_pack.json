@@ -2,6 +2,7 @@
   "audit_rate": 0.1,
   "blinded": true,
   "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
   "disagreement_items_total": 26,
   "disagreement_only_items": 24,
   "engines_count": 3,
@@ -14,39 +15,125 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 592,
+        "h": 587,
         "img_h": 6911,
         "img_w": 4736,
-        "target_h_rel": 0.3361,
-        "target_y_rel": 0.3277,
-        "w": 2770,
-        "x": 1441,
-        "y": 2431
+        "target_h_rel": 0.339,
+        "target_y_rel": 0.322,
+        "w": 2752,
+        "x": 1450,
+        "y": 1394
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1441,2431,2770,592",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,1394,2752,587",
       "folio_id": "bl-add-15423-20r",
-      "line_id": "L013",
-      "line_in_column": 13,
+      "line_id": "L006",
+      "line_in_column": 6,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "דברי בני לבן לאומר לקח יעקב מת כל משר לאבינו ומאשר למבינו"
+          "text": "הצאן לשתות לנכח הצוקן ויחמנה בבאן לשתות ויחמו הימין אל"
         },
         {
           "option_id": "opt_b",
-          "text": "דברי בני לן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+          "text": "הצאן לשתות לנכח היצון ויחמנה בבאן לשתות ויחמו הצמן אל"
         },
         {
           "option_id": "opt_c",
-          "text": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+          "text": "הצאן לשתות לנכח הימון ויחמנה בביין לשתות ויחמו הימון וול"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "הצאן לשתות לנכח הצאן ויחמנה בבאן לשתות ויחמו הצאן אל"
         }
       ],
-      "review_id": "rev_00012",
-      "review_mode": "full_line_audit_with_disagreement",
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3361,
-        "y": 0.3277
+        "h": 0.339,
+        "y": 0.322
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 592,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3345,
+        "target_y_rel": 0.3361,
+        "w": 2766,
+        "x": 1441,
+        "y": 2129
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1441,2129,2766,592",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש ממד"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לא ישים והיה העטפים ללבן והקשרים לישקב ויפרץ האיש ממד"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש מאד"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש ממר"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3345,
+        "y": 0.3361
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 586,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3225,
+        "target_y_rel": 0.3276,
+        "w": 2779,
+        "x": 1432,
+        "y": 2736
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1432,2736,2779,586",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L015",
+      "line_in_column": 15,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל מרץ אבותיך ולמולד"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל אריץ אבותיך ולמולד"
+        }
+      ],
+      "review_id": "rev_00014",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3225,
+        "y": 0.3276
       },
       "tradition": "italian"
     },
@@ -70,19 +157,19 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "נקדים ואם כה יאמר עקרים יהיה שכרך וילח כל הצמן עקרים :"
+          "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הכמן עקדים"
         },
         {
           "option_id": "opt_b",
-          "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים ~"
+          "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילד כל הצאן עקדים"
         },
         {
           "option_id": "opt_c",
-          "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הכמן עקדים :"
+          "text": "נקדים ואם כה יאמר עקרים יהיה שכרך וילח כל הצמן עקרים"
         },
         {
           "option_id": "opt_d",
-          "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילד כל הצאן עקדים :"
+          "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים"
         }
       ],
       "review_id": "rev_00020",
@@ -90,6 +177,256 @@
       "target_rel": {
         "h": 0.3217,
         "y": 0.3617
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 591,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3503,
+        "target_y_rel": 0.3249,
+        "w": 2752,
+        "x": 1450,
+        "y": 1094
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,1094,2752,591",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L004",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולוז וערמון ויפצל בהן פצלות לבנות מחשף הלבן אשר על המקלות"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ולוז וערמון ויפצל בהן פצלות לבנות מחטף הלבו אשר על המקלות"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ולוז ופרמון ויפכל בהן סצלות לבנות מחשף הלבן אשר על המקלית"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ולוז וערמון ויפצל בהן סצלות לבנות מחשף הלבן אשר על המקלות"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3503,
+        "y": 0.3249
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 619,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3215,
+        "target_y_rel": 0.2989,
+        "w": 2775,
+        "x": 1432,
+        "y": 4380
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1432,4380,2775,619",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L026",
+      "line_in_column": 26,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כל אשר לבן עשה לך אנכי האל בית אל אשר משחת שם מצבה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כל אשר לבן עשה לך אנכי האל ביתאל אשר משחת שם מכבה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "כל אשר לבן עשה לך אנכי המל ביתאל משר משחת שם מצבה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "כל אשר לבן עשה לך אנכי המל ביתמל אשר משחת שם מכבה"
+        }
+      ],
+      "review_id": "rev_00025",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3215,
+        "y": 0.2989
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 597,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3551,
+        "target_y_rel": 0.3149,
+        "w": 2781,
+        "x": 1431,
+        "y": 2875
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1431,2875,2781,597",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולמולדתך ואהיה עמך וישלח יעקב ויקרא לרחל וללאה השדה מל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ולמולדתך ואהיה עמך וישלח יעקב ויקרא לרחל וללאה השדה אל"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ולמולרתך ואהיה עמך וישלח יעקב ויקרא לרחל וללמה השדה מל"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3551,
+        "y": 0.3149
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 597,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.325,
+        "target_y_rel": 0.3384,
+        "w": 2752,
+        "x": 1450,
+        "y": 1535
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,1535,2752,597",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "המקלות ותלדן הצאן עקדים נקדים וטלאים והכשבים הפריד יעקב"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "הסקלות ותלדן הכאן עקדים נקרים וטלאים והכשבים הפריד יעקב"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "המקלות ותלדן הכאן עקדים נקרים וטלאים והכשבס הפריד יעקב"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "המקלוף ותלדן היכוון עקרים נקרים וטלמים והכשבים הפריר יעקב"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.325,
+        "y": 0.3384
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 596,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3322,
+        "target_y_rel": 0.3339,
+        "w": 2762,
+        "x": 1445,
+        "y": 1980
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1445,1980,2762,596",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הינואן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "המקלות לעיני היכאן ברהטים ליהמנה במקלות ובהעטיף היכדן"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3322,
+        "y": 0.3339
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 587,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3373,
+        "target_y_rel": 0.3237,
+        "w": 2748,
+        "x": 1450,
+        "y": 956
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,956,2748,587",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יעקב ויעקב רעה את צאן לבן הנותרת ויקח לו יעקב מקל לבנה לח"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "יעקב ויעקב רעה את צאן לבן הנותרת ויקח לי יעקב מקל לבנה לח"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "יעקב ויעקב רעה את יכמן לבו הנותרת ויקח לו יעקב מקל לבנה לח"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "יעקב ויעקב רעה את יכמן לבן הנותרת ויקח לו יעקב מקל לבנה לח"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3373,
+        "y": 0.3237
       },
       "tradition": "italian"
     },
@@ -117,15 +454,15 @@
         },
         {
           "option_id": "opt_b",
-          "text": "מלהים להרע עמדי : אסכה יאמר נקדים יהיה שכרך וילדו כלהציק"
+          "text": "מלהים להרע עמדי אם כה יאמר נקדים והיה שכרך וילדו כל היאן"
         },
         {
           "option_id": "opt_c",
-          "text": "אלהים להרע עמדי : אם כה יאמר נקדים יהיה שכרך וילדו כל הציק"
+          "text": "מלהים להרע עמדי אסכה יאמר נקדים יהיה שכרך וילדו כלהציק"
         },
         {
           "option_id": "opt_d",
-          "text": "מלהים להרע עמדי : אם כה יאמר נקדים והיה שכרך וילדו כל היאן"
+          "text": "אלהים להרע עמדי אם כה יאמר נקדים יהיה שכרך וילדו כל הציק"
         }
       ],
       "review_id": "rev_00019",
@@ -133,178 +470,6 @@
       "target_rel": {
         "h": 0.3277,
         "y": 0.3328
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 574,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3223,
-        "target_y_rel": 0.3397,
-        "w": 2775,
-        "x": 1427,
-        "y": 3933
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1427,3933,2775,574",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L023",
-      "line_in_column": 23,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ומרא בחלום והנה העתרים העלים על הימן עקרים נקדים וברדים :"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וארא בחלום והנה העתרים העלים על היסאון עקדים נקדים וברדים :"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "וארא בחלום והנה העתרים העלים על היצאן עקדים נקדים וברדים :"
-        }
-      ],
-      "review_id": "rev_00022",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3223,
-        "y": 0.3397
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 764,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.301,
-        "target_y_rel": 0.2775,
-        "w": 2757,
-        "x": 1445,
-        "y": 4507
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1445,4507,2757,764",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L027",
-      "line_in_column": 27,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אשר נדרת לי שם נדר עתה קום צא מן הארץ הזאת ושוב אל ארץ"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אשר נדרת לי שם נרר עתה קום צו מן הארץ הזאת וטוב אל אוריו"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "משר נדרה לי שם פדר עתה קום צא מן המרץ הזאת וטוב אל אריו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "משר נדרת לי שם נדר עפה קום צול מן המרץ הזמת ושוב מל זורין"
-        }
-      ],
-      "review_id": "rev_00026",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.301,
-        "y": 0.2775
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 574,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3206,
-        "target_y_rel": 0.3397,
-        "w": 2782,
-        "x": 1426,
-        "y": 4082
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,4082,2782,574",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L024",
-      "line_in_column": 24,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ואומר אלי מלמך הולהים בחולם יעקב ואמר הנני : ואומר שא נא עיניך"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויאמר אלי מלאך האוהים בחולם יעקב ואמר הנני : ויאמר שא לאעימך"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויאמר אלי מלאך האלהים בחלום יעקב ואמר הנני ויאמר שא נא עיניך"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויאמר אלי מלליך האלהים בחלום יעקב ואמר הנני : ויאמר שא נא שניך"
-        }
-      ],
-      "review_id": "rev_00023",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3206,
-        "y": 0.3397
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 588,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3231,
-        "target_y_rel": 0.3418,
-        "w": 2773,
-        "x": 1435,
-        "y": 3173
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1435,3173,2773,588",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L018",
-      "line_in_column": 18,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "שלשם ואלהי אבי היה עמדי : ואתנה ידעתן כי בכל כחי עבדתי את"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "שלשם ואלהי אבי היה עמרי : ואתנה ידעתן כי בכל כחי עבדתי את"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "שלשם ואלהי אבי היה עמדי : ואתנה יועתן כי בכל כחי עבדתי את"
-        }
-      ],
-      "review_id": "rev_00017",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3231,
-        "y": 0.3418
       },
       "tradition": "italian"
     },
@@ -354,514 +519,6 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 592,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3345,
-        "target_y_rel": 0.3361,
-        "w": 2766,
-        "x": 1441,
-        "y": 2129
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1441,2129,2766,592",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L011",
-      "line_in_column": 11,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממר"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "לא ישים והיה העטפים ללבן והקשרים לישקב : ויפרץ האיש ממד"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממד:"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש מאד"
-        }
-      ],
-      "review_id": "rev_00010",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3345,
-        "y": 0.3361
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 588,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3231,
-        "target_y_rel": 0.335,
-        "w": 2771,
-        "x": 1436,
-        "y": 3326
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1436,3326,2771,588",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L019",
-      "line_in_column": 19,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "מביכן : ומביכן התלבי והחלף את משכרתי עשרת מנים ולא נתנו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אביכן : ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "אביכן ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו"
-        }
-      ],
-      "review_id": "rev_00018",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3231,
-        "y": 0.335
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 600,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.33,
-        "target_y_rel": 0.3383,
-        "w": 2757,
-        "x": 1445,
-        "y": 1827
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1445,1827,2757,600",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L009",
-      "line_in_column": 9,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "שתם על צאן לבן והיה בכל יחם הצאן המקשרות ושם יעקב את"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "שתם על יצואן לבן : והיה בכל יחם הצוין המקשרות ושם יעקב את"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "שתם על צאן לבן : והיה בכל יחם הצון המקשרות ושם יעקב את"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "שתם על צאן לבן : והיה בכל יחם היכוון המקשרות ושם יעקב את"
-        }
-      ],
-      "review_id": "rev_00008",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.33,
-        "y": 0.3383
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 619,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3215,
-        "target_y_rel": 0.2989,
-        "w": 2775,
-        "x": 1432,
-        "y": 4380
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1432,4380,2775,619",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L026",
-      "line_in_column": 26,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "כל אשר לבן עשה לך : אנכי האל ביתאל אשר משחת שם מכבה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "כל אשר לבן עשה לך אנכי האל בית אל אשר משחת שם מצבה"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "כל אשר לבן עשה לך : אנכי המל ביתמל אשר משחת שם מכבה"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "כל אשר לבן עשה לך : אנכי המל ביתאל משר משחת שם מצבה"
-        }
-      ],
-      "review_id": "rev_00025",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3215,
-        "y": 0.2989
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 596,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3322,
-        "target_y_rel": 0.3339,
-        "w": 2762,
-        "x": 1445,
-        "y": 1980
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1445,1980,2762,596",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L010",
-      "line_in_column": 10,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות : ובהעטיף הינואן"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "המקלות לעיני היכאן ברהטים ליהמנה במקלות : ובהעטיף היכדן"
-        }
-      ],
-      "review_id": "rev_00009",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.3322,
-        "y": 0.3339
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 586,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3225,
-        "target_y_rel": 0.3276,
-        "w": 2779,
-        "x": 1432,
-        "y": 2736
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1432,2736,2779,586",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L015",
-      "line_in_column": 15,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל אריץ אבותיך ולמולד :"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד ~"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל מרץ אבותיך ולמולד"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד :"
-        }
-      ],
-      "review_id": "rev_00014",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3225,
-        "y": 0.3276
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 597,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.325,
-        "target_y_rel": 0.3384,
-        "w": 2752,
-        "x": 1450,
-        "y": 1535
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,1535,2752,597",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L007",
-      "line_in_column": 7,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "המקלות ותלדן הצאן עקדים נקדים וטלאים והכשבים הפריד יעקב"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "הסקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבים הפריד יעקב"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "המקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבס הפריד יעקב"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "המקלוף ותלדן היכוון עקרים נקרים וטלמים : והכשבים הפריר יעקב"
-        }
-      ],
-      "review_id": "rev_00006",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.325,
-        "y": 0.3384
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 567,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3104,
-        "target_y_rel": 0.3333,
-        "w": 2777,
-        "x": 1426,
-        "y": 3790
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,3790,2777,567",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L022",
-      "line_in_column": 22,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת וחס הצאן ואשא עיני"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "וייכל אלהים את מקנה אביכם ויתן לי : ויהי בעת יהם הצאן ואשרו עיני"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת רחם הצאן ואשא עיני"
-        }
-      ],
-      "review_id": "rev_00021",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3104,
-        "y": 0.3333
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 588,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3231,
-        "target_y_rel": 0.3503,
-        "w": 2761,
-        "x": 1450,
-        "y": 2577
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,2577,2761,588",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L014",
-      "line_in_column": 14,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת ~"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה איננו עמו כת:"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "עשה את כל הכבר הזה : וירא יעקב מתפני לבו והנה איננו עמו כת"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה אינכו עמו כת :"
-        }
-      ],
-      "review_id": "rev_00013",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3231,
-        "y": 0.3503
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 587,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.339,
-        "target_y_rel": 0.322,
-        "w": 2752,
-        "x": 1450,
-        "y": 1394
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,1394,2752,587",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L006",
-      "line_in_column": 6,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "הצאן לשתות לנכח הצוקן ויחמנה בבאן לשתות : ויחמו הימין אל"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "הצאן לשתות לנכח היצון ויחמנה בבאן לשתות : ויחמו הצמן אל"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "הצאן לשתות לנכח הימון ויחמנה בביין לשתות : ויחמו הימון וול"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "הצאן לשתות לנכח הצאן ויחמנה בבאן לשתות ויחמו הצאן אל"
-        }
-      ],
-      "review_id": "rev_00005",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.339,
-        "y": 0.322
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 577,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.312,
-        "target_y_rel": 0.3432,
-        "w": 2782,
-        "x": 1426,
-        "y": 4232
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,4232,2782,577",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L025",
-      "line_in_column": 25,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "וראה כל העתרים העלים על היצון עקדים נקדים וברדים כי ראיתי [את"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "וראה כל העתרים העלים על הצמן עקרים נקדים וברדים כי ראיתי את"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "וראה כל העתרים העלים על היכאן עקדים נקדים וברדים כי ראיתי את"
-        }
-      ],
-      "review_id": "rev_00024",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.312,
-        "y": 0.3432
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 591,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3503,
-        "target_y_rel": 0.3249,
-        "w": 2752,
-        "x": 1450,
-        "y": 1094
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,1094,2752,591",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L004",
-      "line_in_column": 4,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ולוז וערמון ויפצל בהן פצלות לבנות מחשף הלבן אשר על המקלות"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ולוז וערמון ויפצל בהן פצלות לבנות מחטף הלבו אשר על המקלות :"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ולוז ופרמון ויפכל בהן סצלות לבנות מחשף הלבן אשר על המקלית :"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ולוז וערמון ויפצל בהן סצלות לבנות מחשף הלבן אשר על המקלות :"
-        }
-      ],
-      "review_id": "rev_00003",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3503,
-        "y": 0.3249
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
         "h": 584,
         "img_h": 6911,
         "img_w": 4736,
@@ -883,15 +540,15 @@
         },
         {
           "option_id": "opt_b",
-          "text": "לכן בו וכל חום בכשבים ויבן ביד בטו : וישם דרך שלשת ימים בינו ובין"
+          "text": "לכן בו וכל חום בכשבים ויבן ביד בטו וישם דרך שלשת ימים בינו ובין"
         },
         {
           "option_id": "opt_c",
-          "text": "לכן בו וכל חום בכטבים ויתן ביד בנו : ויטם דרך שלשת ימים בינו ובין"
+          "text": "לכן בו וכל חום בכטבים ויתן ביד בנו ויטם דרך שלשת ימים בינו ובין"
         },
         {
           "option_id": "opt_d",
-          "text": "לכן בו וכל חום בכשבים ויבן ביד בנו : וישם דרך שלשת ימים בינו ובין"
+          "text": "לכן בו וכל חום בכשבים ויבן ביד בנו וישם דרך שלשת ימים בינו ובין"
         }
       ],
       "review_id": "rev_00001",
@@ -899,92 +556,6 @@
       "target_rel": {
         "h": 0.3014,
         "y": 0.3459
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 587,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3373,
-        "target_y_rel": 0.3237,
-        "w": 2748,
-        "x": 1450,
-        "y": 956
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,956,2748,587",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L003",
-      "line_in_column": 3,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "יעקב ויעקב רעה את צאן לבן הנותרת : ויקח לי יעקב מקל לבנה לח"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "יעקב ויעקב רעה את צאן לבן הנותרת ויקח לו יעקב מקל לבנה לח"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "יעקב ויעקב רעה את יכמן לבו הנותרת : ויקח לו יעקב מקל לבנה לח"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "יעקב ויעקב רעה את יכמן לבן הנותרת : ויקח לו יעקב מקל לבנה [לח]"
-        }
-      ],
-      "review_id": "rev_00002",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3373,
-        "y": 0.3237
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 597,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3551,
-        "target_y_rel": 0.3149,
-        "w": 2781,
-        "x": 1431,
-        "y": 2875
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1431,2875,2781,597",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L016",
-      "line_in_column": 16,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה מל"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ולמולרתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללמה השדה מל"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ולמולדתך ואהיה עמך וישלח יעקב ויקרא לרחל וללאה השדה אל"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה אל"
-        }
-      ],
-      "review_id": "rev_00015",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3551,
-        "y": 0.3149
       },
       "tradition": "italian"
     },
@@ -1009,10 +580,6 @@
         {
           "option_id": "opt_a",
           "text": "צאנו ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל"
         }
       ],
       "review_id": "rev_00016",
@@ -1020,6 +587,49 @@
       "target_rel": {
         "h": 0.3295,
         "y": 0.3461
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 574,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3223,
+        "target_y_rel": 0.3397,
+        "w": 2775,
+        "x": 1427,
+        "y": 3933
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1427,3933,2775,574",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L023",
+      "line_in_column": 23,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ומרא בחלום והנה העתרים העלים על הימן עקרים נקדים וברדים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וארא בחלום והנה העתרים העלים על היצאן עקדים נקדים וברדים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וארא בחלום והנה העתרים העלים על היסאון עקדים נקדים וברדים"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים"
+        }
+      ],
+      "review_id": "rev_00022",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3223,
+        "y": 0.3397
       },
       "tradition": "italian"
     },
@@ -1069,6 +679,420 @@
     {
       "column": 1,
       "crop_region": {
+        "h": 764,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.301,
+        "target_y_rel": 0.2775,
+        "w": 2757,
+        "x": 1445,
+        "y": 4507
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1445,4507,2757,764",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L027",
+      "line_in_column": 27,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "משר נדרה לי שם פדר עתה קום צא מן המרץ הזאת וטוב אל אריו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אשר נדרת לי שם נדר עתה קום צא מן הארץ הזאת ושוב אל ארץ"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "משר נדרת לי שם נדר עפה קום צול מן המרץ הזמת ושוב מל זורין"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אשר נדרת לי שם נרר עתה קום צו מן הארץ הזאת וטוב אל אוריו"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.301,
+        "y": 0.2775
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 592,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3209,
+        "target_y_rel": 0.3395,
+        "w": 2766,
+        "x": 1441,
+        "y": 2280
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1441,2280,2766,592",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מוד ויהי לו יון רבות ושפחות ועברים וגמלים וחמרים וישמע מת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מאד ויהי לי יכמן רבות ושפחות ועבדים וגמלים וחמרים וישמע את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מאד ויהי לו צאן רבות ושפחות ועבדים וגמלים וחמרים וישמע את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מאד ויהי לו יצאן רבות ושפחות ועברים וגמלים וחמרים וישמע את"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3209,
+        "y": 0.3395
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 592,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3361,
+        "target_y_rel": 0.3277,
+        "w": 2770,
+        "x": 1441,
+        "y": 2431
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1441,2431,2770,592",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דברי בני לבן לאומר לקח יעקב מת כל משר לאבינו ומאשר למבינו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דברי בני לן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3361,
+        "y": 0.3277
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 567,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3104,
+        "target_y_rel": 0.3333,
+        "w": 2777,
+        "x": 1426,
+        "y": 3790
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,3790,2777,567",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L022",
+      "line_in_column": 22,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויכל אלהים את מקנה אביכם ויתן לי ויהי בעת וחס הצאן ואשא עיני"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וייכל אלהים את מקנה אביכם ויתן לי ויהי בעת יהם הצאן ואשרו עיני"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויכל אלהים את מקנה אביכם ויתן לי ויהי בעת רחם הצאן ואשא עיני"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3104,
+        "y": 0.3333
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 588,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3231,
+        "target_y_rel": 0.3503,
+        "w": 2761,
+        "x": 1450,
+        "y": 2577
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,2577,2761,588",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עשה את כל הכבר הזה וירא יעקב אתפט לבן והנה איננו עמו כת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עשה את כל הכבר הזה וירא יעקב מתפני לבו והנה איננו עמו כת"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "עשה את כל הכבר הזה וירא יעקב אתפט לבן והנה אינכו עמו כת"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3231,
+        "y": 0.3503
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 588,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3231,
+        "target_y_rel": 0.335,
+        "w": 2771,
+        "x": 1436,
+        "y": 3326
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1436,3326,2771,588",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L019",
+      "line_in_column": 19,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מביכן ומביכן התלבי והחלף את משכרתי עשרת מנים ולא נתנו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אביכן ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו"
+        }
+      ],
+      "review_id": "rev_00018",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3231,
+        "y": 0.335
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 600,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.33,
+        "target_y_rel": 0.3383,
+        "w": 2757,
+        "x": 1445,
+        "y": 1827
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1445,1827,2757,600",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שתם על צאן לבן והיה בכל יחם הצון המקשרות ושם יעקב את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "שתם על יצואן לבן והיה בכל יחם הצוין המקשרות ושם יעקב את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "שתם על צאן לבן והיה בכל יחם הצאן המקשרות ושם יעקב את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "שתם על צאן לבן והיה בכל יחם היכוון המקשרות ושם יעקב את"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.33,
+        "y": 0.3383
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 577,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.312,
+        "target_y_rel": 0.3432,
+        "w": 2782,
+        "x": 1426,
+        "y": 4232
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,4232,2782,577",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L025",
+      "line_in_column": 25,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וראה כל העתרים העלים על הצמן עקרים נקדים וברדים כי ראיתי את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וראה כל העתרים העלים על היכאן עקדים נקדים וברדים כי ראיתי את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וראה כל העתרים העלים על היצון עקדים נקדים וברדים כי ראיתי את"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.312,
+        "y": 0.3432
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 588,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3231,
+        "target_y_rel": 0.3418,
+        "w": 2773,
+        "x": 1435,
+        "y": 3173
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1435,3173,2773,588",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L018",
+      "line_in_column": 18,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שלשם ואלהי אבי היה עמדי ואתנה יועתן כי בכל כחי עבדתי את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "שלשם ואלהי אבי היה עמרי ואתנה ידעתן כי בכל כחי עבדתי את"
+        }
+      ],
+      "review_id": "rev_00017",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3231,
+        "y": 0.3418
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 574,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3206,
+        "target_y_rel": 0.3397,
+        "w": 2782,
+        "x": 1426,
+        "y": 4082
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,4082,2782,574",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L024",
+      "line_in_column": 24,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויאמר אלי מלאך האוהים בחולם יעקב ואמר הנני ויאמר שא לאעימך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויאמר אלי מלליך האלהים בחלום יעקב ואמר הנני ויאמר שא נא שניך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואומר אלי מלמך הולהים בחולם יעקב ואמר הנני ואומר שא נא עיניך"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויאמר אלי מלאך האלהים בחלום יעקב ואמר הנני ויאמר שא נא עיניך"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3206,
+        "y": 0.3397
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
         "h": 595,
         "img_h": 6911,
         "img_w": 4736,
@@ -1106,49 +1130,6 @@
       "target_rel": {
         "h": 0.3479,
         "y": 0.3227
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 592,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3209,
-        "target_y_rel": 0.3395,
-        "w": 2766,
-        "x": 1441,
-        "y": 2280
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1441,2280,2766,592",
-      "folio_id": "bl-add-15423-20r",
-      "line_id": "L012",
-      "line_in_column": 12,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "מוד ויהי לו יון רבות ושפחות ועברים וגמלים וחמרים : וישמע מת"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "מאד ויהי לי יכמן רבות ושפחות ועבדים וגמלים וחמרים : וישמע את"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "מאד ויהי לו צאן רבות ושפחות ועבדים וגמלים וחמרים וישמע את"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "מאד ויהי לו יצאן רבות ושפחות ועברים וגמלים וחמרים : וישמע את"
-        }
-      ],
-      "review_id": "rev_00011",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3209,
-        "y": 0.3395
       },
       "tradition": "italian"
     }

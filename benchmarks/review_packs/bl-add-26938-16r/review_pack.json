@@ -2,6 +2,7 @@
   "audit_rate": 0.1,
   "blinded": true,
   "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
   "disagreement_items_total": 12,
   "disagreement_only_items": 11,
   "engines_count": 3,
@@ -11,49 +12,6 @@
   "full_line_audit_with_disagreement_items": 1,
   "gt_status": "draft_agent_gt",
   "items": [
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 859,
-        "img_h": 6702,
-        "img_w": 4313,
-        "target_h_rel": 0.2584,
-        "target_y_rel": 0.3609,
-        "w": 2726,
-        "x": 1075,
-        "y": 2745
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1075,2745,2726,859",
-      "folio_id": "bl-add-26938-16r",
-      "line_id": "L008",
-      "line_in_column": 8,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויכסו את ערות אוניהם ופניהם אחרנית"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויכסו את ערות אגניהם ופניהם אחרני"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויכסו את ערית אניהם ופניהם אחרנית"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויכסו את ערות אביהם ופניהם אחרנית"
-        }
-      ],
-      "review_id": "rev_00007",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2584,
-        "y": 0.3609
-      },
-      "tradition": "italian"
-    },
     {
       "column": 1,
       "crop_region": {
@@ -74,7 +32,7 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "ומאלה נפעה כל הארץ : ויחל נח איש האדנוה"
+          "text": "ומאלה נפעה כל הארץ ויחל נח איש האדנוה"
         },
         {
           "option_id": "opt_b",
@@ -82,11 +40,11 @@
         },
         {
           "option_id": "opt_c",
-          "text": "ומאלה נפצה כל הארץ ויחל נח איש האדמה"
+          "text": "ומאלה נפצה כל הארץ ויחל נח איש האדנוה"
         },
         {
           "option_id": "opt_d",
-          "text": "ומאלה נפצה כל הארץ : ויחל נח איש האדנוה"
+          "text": "ומאלה נפצה כל הארץ ויחל נח איש האדמה"
         }
       ],
       "review_id": "rev_00002",
@@ -94,264 +52,6 @@
       "target_rel": {
         "h": 0.2729,
         "y": 0.3475
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 868,
-        "img_h": 6702,
-        "img_w": 4313,
-        "target_h_rel": 0.2696,
-        "target_y_rel": 0.3698,
-        "w": 2712,
-        "x": 1076,
-        "y": 2233
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1076,2233,2712,868",
-      "folio_id": "bl-add-26938-16r",
-      "line_id": "L006",
-      "line_in_column": 6,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויגד לשני אחיו בחוץ ויקח שם ויפת את"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וצד לשני אחיו בחוץ : ויקה שם ויפת את"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויגר לשני אחיו בחוץ וויקה שם ויפת את"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "וצד לשני אחיו בחיץ : ויקף שם ויפת את"
-        }
-      ],
-      "review_id": "rev_00005",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2696,
-        "y": 0.3698
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 868,
-        "img_h": 6702,
-        "img_w": 4313,
-        "target_h_rel": 0.265,
-        "target_y_rel": 0.3698,
-        "w": 2683,
-        "x": 1119,
-        "y": 2997
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1119,2997,2683,868",
-      "folio_id": "bl-add-26938-16r",
-      "line_id": "L009",
-      "line_in_column": 9,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "וערות אביהם לא ראו וייקץ נח מצו וידע"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וערות אביהם לא ראו וייקץ נח מיינו וידע"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "וערות אביהם לא ראו וייקין נח נוינו וידע"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "וערות אביהם לא ראו : וייקץ נח מצו וידע"
-        }
-      ],
-      "review_id": "rev_00008",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.265,
-        "y": 0.3698
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 843,
-        "img_h": 6702,
-        "img_w": 4313,
-        "target_h_rel": 0.2871,
-        "target_y_rel": 0.3642,
-        "w": 2728,
-        "x": 1070,
-        "y": 2494
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1070,2494,2728,843",
-      "folio_id": "bl-add-26938-16r",
-      "line_id": "L007",
-      "line_in_column": 7,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "השמלה וישיצוי על שכם שניהם וילכו אחרנית"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "השמלה וישציו על נכם שניהם וילכו אחרנית"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "השמלה וישימו על שכם שניהם וילכו אחרנית"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "השמלה וישימו על שכם שניהם וילכל אחרנית"
-        }
-      ],
-      "review_id": "rev_00006",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2871,
-        "y": 0.3642
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 896,
-        "img_h": 6702,
-        "img_w": 4313,
-        "target_h_rel": 0.2701,
-        "target_y_rel": 0.365,
-        "w": 2691,
-        "x": 1119,
-        "y": 3488
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1119,3488,2691,896",
-      "folio_id": "bl-add-26938-16r",
-      "line_id": "L011",
-      "line_in_column": 11,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "כגען עבד עברים יהיה לאחיו : ויאמר ברוך"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "בגען עבד עברים יהיה לאחיו וויאמר ברוך"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "בגען עבד עברים יהיה לאחיו : ויאמר ברוך"
-        }
-      ],
-      "review_id": "rev_00010",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2701,
-        "y": 0.365
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 1006,
-        "img_h": 6702,
-        "img_w": 4313,
-        "target_h_rel": 0.2893,
-        "target_y_rel": 0.3052,
-        "w": 2626,
-        "x": 1217,
-        "y": 4268
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1217,4268,2626,1006",
-      "folio_id": "bl-add-26938-16r",
-      "line_id": "L014",
-      "line_in_column": 14,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "עבד לביו : ויחי גח אחר הנבול שלש מאת"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "עבד למו : ויחי גח אחר הניבול שלש מאות"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "עבד למו ויחי נח אחר המבול שלש מאות"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "עבד למו : ויחצח אחר המביל שלש מאות"
-        }
-      ],
-      "review_id": "rev_00013",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2893,
-        "y": 0.3052
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 873,
-        "img_h": 6702,
-        "img_w": 4313,
-        "target_h_rel": 0.2967,
-        "target_y_rel": 0.3562,
-        "w": 2634,
-        "x": 1154,
-        "y": 1980
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1154,1980,2634,873",
-      "folio_id": "bl-add-26938-16r",
-      "line_id": "L005",
-      "line_in_column": 5,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אהלה : יירא הם אבי כנען את ערית אביו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אהלה וירא חם אבי כנען את ערות אביו"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "אהלה : וירא הם אבי כגען את ערות אביו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "אהלה וירא הם אבי כגען את ערות אביו"
-        }
-      ],
-      "review_id": "rev_00004",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2967,
-        "y": 0.3562
       },
       "tradition": "italian"
     },
@@ -383,6 +83,135 @@
       "target_rel": {
         "h": 0.2557,
         "y": 0.3428
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 859,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2584,
+        "target_y_rel": 0.3609,
+        "w": 2726,
+        "x": 1075,
+        "y": 2745
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1075,2745,2726,859",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויכסו את ערות אוניהם ופניהם אחרנית"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויכסו את ערות אביהם ופניהם אחרנית"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויכסו את ערית אניהם ופניהם אחרנית"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויכסו את ערות אגניהם ופניהם אחרני"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2584,
+        "y": 0.3609
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 861,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2822,
+        "target_y_rel": 0.3705,
+        "w": 2679,
+        "x": 1088,
+        "y": 1233
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1088,1233,2679,861",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולם הוא אבי כנען שלשה אלה בני נח"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וים הוא אב כנען שלשוה אלה בני נח"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וחם הוא אבי כנען שלשה אלה בני נח"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וים הוא אב כנען שלשה אלה בני נח"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2822,
+        "y": 0.3705
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 843,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2871,
+        "target_y_rel": 0.3642,
+        "w": 2728,
+        "x": 1070,
+        "y": 2494
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1070,2494,2728,843",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "השמלה וישציו על נכם שניהם וילכו אחרנית"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "השמלה וישימו על שכם שניהם וילכו אחרנית"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "השמלה וישימו על שכם שניהם וילכל אחרנית"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "השמלה וישיצוי על שכם שניהם וילכו אחרנית"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2871,
+        "y": 0.3642
       },
       "tradition": "italian"
     },
@@ -432,43 +261,43 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 861,
+        "h": 1006,
         "img_h": 6702,
         "img_w": 4313,
-        "target_h_rel": 0.2822,
-        "target_y_rel": 0.3705,
-        "w": 2679,
-        "x": 1088,
-        "y": 1233
+        "target_h_rel": 0.2893,
+        "target_y_rel": 0.3052,
+        "w": 2626,
+        "x": 1217,
+        "y": 4268
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1088,1233,2679,861",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1217,4268,2626,1006",
       "folio_id": "bl-add-26938-16r",
-      "line_id": "L002",
-      "line_in_column": 2,
+      "line_id": "L014",
+      "line_in_column": 14,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "ולם הוא אבי כנען שלשה אלה בני נח"
+          "text": "עבד למו ויחי נח אחר המבול שלש מאות"
         },
         {
           "option_id": "opt_b",
-          "text": "וים הוא אב ˙ כנען שלשוה אלה בני נח"
+          "text": "עבד למו ויחצח אחר המביל שלש מאות"
         },
         {
           "option_id": "opt_c",
-          "text": "וחם הוא אבי כנען שלשה אלה בני נח"
+          "text": "עבד למו ויחי גח אחר הניבול שלש מאות"
         },
         {
           "option_id": "opt_d",
-          "text": "וים הוא אב ˙ כנען : שלשה אלה בני נח"
+          "text": "עבד לביו ויחי גח אחר הנבול שלש מאת"
         }
       ],
-      "review_id": "rev_00001",
+      "review_id": "rev_00013",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2822,
-        "y": 0.3705
+        "h": 0.2893,
+        "y": 0.3052
       },
       "tradition": "italian"
     },
@@ -492,11 +321,11 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "וינע כרף וישת מין היין וישכר ייתגל בתיך"
+          "text": "וינע כרף וישת מין הין וישכר ויתול בתיך"
         },
         {
           "option_id": "opt_b",
-          "text": "וינע כרף : וישת מין הין וישכר ויתול בתיך"
+          "text": "וינע כרף וישת מין היין וישכר ייתגל בתיך"
         },
         {
           "option_id": "opt_c",
@@ -508,6 +337,49 @@
       "target_rel": {
         "h": 0.2927,
         "y": 0.3559
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 868,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2696,
+        "target_y_rel": 0.3698,
+        "w": 2712,
+        "x": 1076,
+        "y": 2233
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1076,2233,2712,868",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וצד לשני אחיו בחוץ ויקה שם ויפת את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויגר לשני אחיו בחוץ וויקה שם ויפת את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וצד לשני אחיו בחיץ ויקף שם ויפת את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויגד לשני אחיו בחוץ ויקח שם ויפת את"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2696,
+        "y": 0.3698
       },
       "tradition": "italian"
     },
@@ -531,19 +403,19 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "את כל אשר עשה לי בני הקנון : ויאמר ארור"
+          "text": "את כל אשר עשה לי בני הקנון ויאמר ארור"
         },
         {
           "option_id": "opt_b",
-          "text": "את כל אשר עשה לו בנו הקטן ויאמר ארור"
+          "text": "את כל אשר עשה לי בנו הקנון ויאמר ארור"
         },
         {
           "option_id": "opt_c",
-          "text": "את כל אשר עשה לו בגי הקטן : ויאמר ארור"
+          "text": "את כל אשר עשה לו בנו הקטן ויאמר ארור"
         },
         {
           "option_id": "opt_d",
-          "text": "את כל אשר עשה לי בנו הקנון : ויאמר ארור"
+          "text": "את כל אשר עשה לו בגי הקטן ויאמר ארור"
         }
       ],
       "review_id": "rev_00009",
@@ -551,6 +423,127 @@
       "target_rel": {
         "h": 0.298,
         "y": 0.3395
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 896,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2701,
+        "target_y_rel": 0.365,
+        "w": 2691,
+        "x": 1119,
+        "y": 3488
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1119,3488,2691,896",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בגען עבד עברים יהיה לאחיו ויאמר ברוך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בגען עבד עברים יהיה לאחיו וויאמר ברוך"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "כגען עבד עברים יהיה לאחיו ויאמר ברוך"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2701,
+        "y": 0.365
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 873,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2967,
+        "target_y_rel": 0.3562,
+        "w": 2634,
+        "x": 1154,
+        "y": 1980
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1154,1980,2634,873",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אהלה וירא הם אבי כגען את ערות אביו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אהלה וירא חם אבי כנען את ערות אביו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אהלה יירא הם אבי כנען את ערית אביו"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2967,
+        "y": 0.3562
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 868,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3698,
+        "w": 2683,
+        "x": 1119,
+        "y": 2997
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1119,2997,2683,868",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וערות אביהם לא ראו וייקץ נח מצו וידע"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וערות אביהם לא ראו וייקץ נח מיינו וידע"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וערות אביהם לא ראו וייקין נח נוינו וידע"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3698
       },
       "tradition": "italian"
     }

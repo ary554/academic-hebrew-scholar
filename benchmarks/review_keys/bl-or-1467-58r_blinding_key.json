@@ -5,6 +5,20 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "וצל מל קבלים ועל הנחשות אשר היושם [ועל"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "ועל מל הבלים ועל הנפשות אשר היו שם ועל"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ועל כל הכלים ועל הנפשות אשר היו שם ועל"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "על כל הסלים ועל הנפשות אשר היו שם ועל"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -18,6 +32,12 @@
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וצל מל קבלים ועל הנחשות אשר היושם [ועל",
+        "MiDRASH_Gen_01": "על כל הסלים ועל הנפשות אשר היו שם ועל",
+        "draft_agent_gt": "ועל כל הכלים ועל הנפשות אשר היו שם ועל",
+        "rediscover_codex_biblia_ft": "ועל מל הבלים ועל הנפשות אשר היו שם ועל"
       },
       "review_mode": "disagreement_only"
     },
@@ -25,6 +45,20 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "היגע בעצם אובחלל או במת או בקבר : ויסם"
+        },
+        "opt_b": {
+          "BiblIA_01": "דילצב עוצם אי בחלל אי במת או בקבר : ויסם"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "התגע בעצם או בחלל או במת או בקבר ויסב"
+        },
+        "opt_d": {
+          "draft_agent_gt": "הנגע בעצם או בחלל או במת או בקבר ויסב"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -38,6 +72,12 @@
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "דילצב עוצם אי בחלל אי במת או בקבר : ויסם",
+        "MiDRASH_Gen_01": "התגע בעצם או בחלל או במת או בקבר ויסב",
+        "draft_agent_gt": "הנגע בעצם או בחלל או במת או בקבר ויסב",
+        "rediscover_codex_biblia_ft": "היגע בעצם אובחלל או במת או בקבר : ויסם"
       },
       "review_mode": "disagreement_only"
     },
@@ -45,6 +85,18 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "איזובא ויטבול במיא גבר דכי וידי על משכנא"
+        },
+        "opt_b": {
+          "BiblIA_01": "איזובא ויטבול במיא גבל רכי וידי על משכנא"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "איזובא ויטבול במיא גבר רכי וידי על משכנא",
+          "rediscover_codex_biblia_ft": "איזובא ויטבול במיא גבר רכי וידי על משכנא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -56,6 +108,12 @@
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "איזובא ויטבול במיא גבל רכי וידי על משכנא",
+        "MiDRASH_Gen_01": "איזובא ויטבול במיא גבר רכי וידי על משכנא",
+        "draft_agent_gt": "איזובא ויטבול במיא גבר דכי וידי על משכנא",
+        "rediscover_codex_biblia_ft": "איזובא ויטבול במיא גבר רכי וידי על משכנא"
       },
       "review_mode": "disagreement_only"
     },
@@ -63,6 +121,18 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ועל כל מניא ועל נפשתא דהוו תסן ועל רקרב"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "ועל כל מניא ועל נפשתארהוו תמן ועל רקרב"
+        },
+        "opt_c": {
+          "BiblIA_01": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
+          "draft_agent_gt": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -74,6 +144,12 @@
           "BiblIA_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
+        "MiDRASH_Gen_01": "ועל כל מניא ועל נפשתא דהוו תסן ועל רקרב",
+        "draft_agent_gt": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
+        "rediscover_codex_biblia_ft": "ועל כל מניא ועל נפשתארהוו תמן ועל רקרב"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -81,19 +157,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "בגרמא או בקטילא או במיתא או בקברא .",
+          "draft_agent_gt": "בגרמא או בקטילא או במיתא או בקברא"
+        },
+        "opt_b": {
+          "BiblIA_01": "בגדמא או בקטילא או במיתא או בקברא"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "בגלמא או בקטילא או במיתא או בקברא"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
-        "opt_d": [
-          "draft_agent_gt"
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בגדמא או בקטילא או במיתא או בקברא",
+        "MiDRASH_Gen_01": "בגרמא או בקטילא או במיתא או בקברא .",
+        "draft_agent_gt": "בגרמא או בקטילא או במיתא או בקברא",
+        "rediscover_codex_biblia_ft": "בגלמא או בקטילא או במיתא או בקברא"
       },
       "review_mode": "disagreement_only"
     },
@@ -101,17 +193,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "והזה הטהר על הטמא ביום השלישי וביום"
+        },
+        "opt_b": {
+          "BiblIA_01": "יהזה הטהל על הטמא ביום השלישי וביום"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "והזה הטהל על הטמא ביום השלישי וביום",
+          "rediscover_codex_biblia_ft": "והזה הטהל על הטמא ביום השלישי וביום"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_c": [
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יהזה הטהל על הטמא ביום השלישי וביום",
+        "MiDRASH_Gen_01": "והזה הטהל על הטמא ביום השלישי וביום",
+        "draft_agent_gt": "והזה הטהר על הטמא ביום השלישי וביום",
+        "rediscover_codex_biblia_ft": "והזה הטהל על הטמא ביום השלישי וביום"
       },
       "review_mode": "disagreement_only"
     },
@@ -119,17 +229,31 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ורחץ במים וטהר בערב : וידי דכיא על מסאבא",
+          "draft_agent_gt": "ורחץ במים וטהר בערב וידי דכיא על מסאבא",
+          "rediscover_codex_biblia_ft": "ורחץ במים וטהר בערב : וידי דכיא על מסאבא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ורחץ בקים וטהר בערב וידי דכיא על מסאכא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ורחץ במים וטהר בערב : וידי דכיא על מסאבא",
+        "MiDRASH_Gen_01": "ורחץ בקים וטהר בערב וידי דכיא על מסאכא",
+        "draft_agent_gt": "ורחץ במים וטהר בערב וידי דכיא על מסאבא",
+        "rediscover_codex_biblia_ft": "ורחץ במים וטהר בערב : וידי דכיא על מסאבא"
       },
       "review_mode": "disagreement_only"
     },
@@ -137,17 +261,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ביומא תליתאה וביומא שביעאה וידכיניה",
+          "draft_agent_gt": "ביומא תליתאה וביומא שביעאה וידכיניה"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ביומא תליתאה וביומא שביעאה וירסיניה"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ביומא תליתאה וביומא שביעאה וירכיניה"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "draft_agent_gt"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ביומא תליתאה וביומא שביעאה וידכיניה",
+        "MiDRASH_Gen_01": "ביומא תליתאה וביומא שביעאה וירסיניה",
+        "draft_agent_gt": "ביומא תליתאה וביומא שביעאה וידכיניה",
+        "rediscover_codex_biblia_ft": "ביומא תליתאה וביומא שביעאה וירכיניה"
       },
       "review_mode": "disagreement_only"
     },
@@ -155,17 +297,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ביומא שביעאה ויצבע לבושוה י ויחסי ⟦ש⟧"
+        },
+        "opt_b": {
+          "BiblIA_01": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש׳]",
+          "rediscover_codex_biblia_ft": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש׳]"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ביומא שביעאה ויצבע לבושוהי ויסחי ב ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש׳]",
+        "MiDRASH_Gen_01": "ביומא שביעאה ויצבע לבושוה י ויחסי ⟦ש⟧",
+        "draft_agent_gt": "ביומא שביעאה ויצבע לבושוהי ויסחי ב ~",
+        "rediscover_codex_biblia_ft": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש׳]"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -173,19 +333,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "במיא וידכי בלמשא : ואיש אשר יטמא ולא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "במיא וירכי בלמשא ואיש אשר יטמא ולא"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "במיא וירכי ברמשא ואיש אשר יטמא ולא"
+        },
+        "opt_d": {
+          "draft_agent_gt": "במיא וידכי ברמשא ואיש אשר יטמא ולא"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "במיא וידכי בלמשא : ואיש אשר יטמא ולא",
+        "MiDRASH_Gen_01": "במיא וירכי בלמשא ואיש אשר יטמא ולא",
+        "draft_agent_gt": "במיא וידכי ברמשא ואיש אשר יטמא ולא",
+        "rediscover_codex_biblia_ft": "במיא וירכי ברמשא ואיש אשר יטמא ולא"
       },
       "review_mode": "disagreement_only"
     },
@@ -193,17 +373,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "יתחטא ונסרתם הנפש ההוא מתוך הקהל"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "יתחטא ונכרתה הנפש ההוא מתוך הקהל",
+          "draft_agent_gt": "יתחטא ונכרתה הנפש ההוא מתוך הקהל"
+        },
+        "opt_c": {
+          "BiblIA_01": "יתחטא ונברתם הנפש ההוא מתוך הקהל"
+        }
+      },
       "option_sources": {
         "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
         ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יתחטא ונברתם הנפש ההוא מתוך הקהל",
+        "MiDRASH_Gen_01": "יתחטא ונכרתה הנפש ההוא מתוך הקהל",
+        "draft_agent_gt": "יתחטא ונכרתה הנפש ההוא מתוך הקהל",
+        "rediscover_codex_biblia_ft": "יתחטא ונסרתם הנפש ההוא מתוך הקהל"
       },
       "review_mode": "disagreement_only"
     },
@@ -211,6 +409,18 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "כי את מקדש יהוה טמא מי נדה לא זרק עליו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "כו את מקדש יהוה טמא קינרה לא זרק עליו"
+        },
+        "opt_c": {
+          "BiblIA_01": "כי את מקדש יהוה טמא מינדה לא זכק עליו",
+          "rediscover_codex_biblia_ft": "כי את מקדש יהוה טמא מינדה לא זכק עליו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
@@ -222,6 +432,12 @@
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כי את מקדש יהוה טמא מינדה לא זכק עליו",
+        "MiDRASH_Gen_01": "כו את מקדש יהוה טמא קינרה לא זרק עליו",
+        "draft_agent_gt": "כי את מקדש יהוה טמא מי נדה לא זרק עליו",
+        "rediscover_codex_biblia_ft": "כי את מקדש יהוה טמא מינדה לא זכק עליו"
       },
       "review_mode": "disagreement_only"
     },
@@ -229,19 +445,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "טמא הוא וגבר ריסתאב ולא ידי עלוהי [ויש׳]"
+        },
+        "opt_b": {
+          "draft_agent_gt": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ויש ~"
+        },
+        "opt_c": {
+          "BiblIA_01": "טמא הוא וגבר דיסתאם ולא ידי עלוהי [ויש׳]"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "טמא הוא וגבר דיסתאב ולא ידי עלוהי ⟦ויש׳⟧"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ],
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "טמא הוא וגבר דיסתאם ולא ידי עלוהי [ויש׳]",
+        "MiDRASH_Gen_01": "טמא הוא וגבר דיסתאב ולא ידי עלוהי ⟦ויש׳⟧",
+        "draft_agent_gt": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ויש ~",
+        "rediscover_codex_biblia_ft": "טמא הוא וגבר ריסתאב ולא ידי עלוהי [ויש׳]"
       },
       "review_mode": "disagreement_only"
     },
@@ -249,19 +485,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "וישתיצי אנשא ההוא מגו קה לא אריית ⟦/⟧"
+        },
+        "opt_b": {
+          "draft_agent_gt": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ ~"
+        },
+        "opt_c": {
+          "BiblIA_01": "וישתיצי אנשא ההוא מגו קהלא אריית []"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "וישתיצי אנשא ההוא מגו קהלא ארי [ית [/]"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וישתיצי אנשא ההוא מגו קהלא אריית []",
+        "MiDRASH_Gen_01": "וישתיצי אנשא ההוא מגו קה לא אריית ⟦/⟧",
+        "draft_agent_gt": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ ~",
+        "rediscover_codex_biblia_ft": "וישתיצי אנשא ההוא מגו קהלא ארי [ית [/]"
       },
       "review_mode": "disagreement_only"
     },
@@ -269,19 +525,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "מקדשא דיי סאיב מי אדיותא לא אזדריקו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מקדשא דיוי סאיב מן אריותא לא אזדריקו"
+        },
+        "opt_c": {
+          "BiblIA_01": "מקרשא דיוי טאיב מי אדיותא לא אזרריקו"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "מקדשא ריוי סאיב מי אדיותא לא אזרריקו"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_d": [
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מקרשא דיוי טאיב מי אדיותא לא אזרריקו",
+        "MiDRASH_Gen_01": "מקדשא דיוי סאיב מן אריותא לא אזדריקו",
+        "draft_agent_gt": "מקדשא דיי סאיב מי אדיותא לא אזדריקו",
+        "rediscover_codex_biblia_ft": "מקדשא ריוי סאיב מי אדיותא לא אזרריקו"
       },
       "review_mode": "disagreement_only"
     },
@@ -289,19 +565,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עלוהי מסאב הוא והיתה להם לחקת עולם",
+          "rediscover_codex_biblia_ft": "עלוהי מסאב הוא : והיתה להם לחקת עולם"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "עלוהי מסאם הוא והיתה להם לחקת עולם"
+        },
+        "opt_c": {
+          "BiblIA_01": "עלוהי מקאב הוא והיתה להם לחקת עולם"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עלוהי מקאב הוא והיתה להם לחקת עולם",
+        "MiDRASH_Gen_01": "עלוהי מסאם הוא והיתה להם לחקת עולם",
+        "draft_agent_gt": "עלוהי מסאב הוא והיתה להם לחקת עולם",
+        "rediscover_codex_biblia_ft": "עלוהי מסאב הוא : והיתה להם לחקת עולם"
       },
       "review_mode": "disagreement_only"
     },
@@ -309,17 +601,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ומזה מיהנדה יכבס בגדיו והנגע במי הנדה",
+          "rediscover_codex_biblia_ft": "ומזה מיהנדה יכבס בגדיו והנגע במי הנדה"
+        },
+        "opt_b": {
+          "BiblIA_01": "וקזה מיהנדליכבס בגדיו והנגע במי הנדה"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ומזה מי הנדה יכבס בגדיו והנגע במי הנדה"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וקזה מיהנדליכבס בגדיו והנגע במי הנדה",
+        "MiDRASH_Gen_01": "ומזה מיהנדה יכבס בגדיו והנגע במי הנדה",
+        "draft_agent_gt": "ומזה מי הנדה יכבס בגדיו והנגע במי הנדה",
+        "rediscover_codex_biblia_ft": "ומזה מיהנדה יכבס בגדיו והנגע במי הנדה"
       },
       "review_mode": "disagreement_only"
     },
@@ -327,19 +637,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L019",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "יטמאער הערב . ותהי להון לקים עלם ודמרי"
+        },
+        "opt_b": {
+          "BiblIA_01": "יטמאעד הערב ותהילהון לקים עלם ורמרי"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "יטמא ער העלב ותהילהון לקים עלם ודמרי"
+        },
+        "opt_d": {
+          "draft_agent_gt": "יטמא עד הערב ותהי להון לקים עלם ודמדי"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_c": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יטמאעד הערב ותהילהון לקים עלם ורמרי",
+        "MiDRASH_Gen_01": "יטמאער הערב . ותהי להון לקים עלם ודמרי",
+        "draft_agent_gt": "יטמא עד הערב ותהי להון לקים עלם ודמדי",
+        "rediscover_codex_biblia_ft": "יטמא ער העלב ותהילהון לקים עלם ודמרי"
       },
       "review_mode": "disagreement_only"
     },
@@ -347,19 +677,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L020",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "מי אדיוותא יצבע לבושוה יודיקרב במי [א/]"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מי אריותא יצבע לבושוה יודיק רב במי אש"
+        },
+        "opt_c": {
+          "BiblIA_01": "מי אדיו[ונא יצבע לב ושוהיודיקרב במי [א/]"
+        },
+        "opt_d": {
+          "draft_agent_gt": "מי אדיותא יצבע לבושוהי ודיקרב במי א ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מי אדיו[ונא יצבע לב ושוהיודיקרב במי [א/]",
+        "MiDRASH_Gen_01": "מי אריותא יצבע לבושוה יודיק רב במי אש",
+        "draft_agent_gt": "מי אדיותא יצבע לבושוהי ודיקרב במי א ~",
+        "rediscover_codex_biblia_ft": "מי אדיוותא יצבע לבושוה יודיקרב במי [א/]"
       },
       "review_mode": "disagreement_only"
     },
@@ -367,17 +717,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L021",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "אדיותא יהי מסאב עד למשא : נכל אשר"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אדיותא יהי מסאב עד רמשא וכל אשר",
+          "draft_agent_gt": "אדיותא יהי מסאב עד רמשא וכל אשר"
+        },
+        "opt_c": {
+          "BiblIA_01": "אדיותא יהי מסאם עד למשא וכל אשר"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אדיותא יהי מסאם עד למשא וכל אשר",
+        "MiDRASH_Gen_01": "אדיותא יהי מסאב עד רמשא וכל אשר",
+        "draft_agent_gt": "אדיותא יהי מסאב עד רמשא וכל אשר",
+        "rediscover_codex_biblia_ft": "אדיותא יהי מסאב עד למשא : נכל אשר"
       },
       "review_mode": "disagreement_only"
     },
@@ -385,6 +753,18 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "יגעבו הטמא יטמא והנפש הננעת תטמא"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "יגעבו הטמא יטמא והנפש הנגעת תטמא"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "יגע בו הטמא יטמא והנפש הנגעת תטמא",
+          "draft_agent_gt": "יגע בו הטמא יטמא והנפש הנגעת תטמא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
@@ -396,6 +776,12 @@
           "MiDRASH_Gen_01",
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יגעבו הטמא יטמא והנפש הננעת תטמא",
+        "MiDRASH_Gen_01": "יגע בו הטמא יטמא והנפש הנגעת תטמא",
+        "draft_agent_gt": "יגע בו הטמא יטמא והנפש הנגעת תטמא",
+        "rediscover_codex_biblia_ft": "יגעבו הטמא יטמא והנפש הנגעת תטמא"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -403,17 +789,31 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L023",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עד הערב וכל דיקרב ביה מסאבא יהי מס ~"
+        },
+        "opt_b": {
+          "BiblIA_01": "עד הערב וכל ריקרב ביה מסאבא יהי [מש׳]",
+          "MiDRASH_Gen_01": "עד הערב וכל ריקרב ביה מסאבא יהי ⟦מש׳⟧",
+          "rediscover_codex_biblia_ft": "עד הערב וכל ריקרב ביה מסאבא יהי [מש׳]"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
+          "BiblIA_01",
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "עד הערב וכל ריקרב ביה מסאבא יהי [מש׳]",
+        "MiDRASH_Gen_01": "עד הערב וכל ריקרב ביה מסאבא יהי ⟦מש׳⟧",
+        "draft_agent_gt": "עד הערב וכל דיקרב ביה מסאבא יהי מס ~",
+        "rediscover_codex_biblia_ft": "עד הערב וכל ריקרב ביה מסאבא יהי [מש׳]"
       },
       "review_mode": "disagreement_only"
     },
@@ -421,19 +821,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "מסאב ואוש איקרב ביה יהי מסאב עד ומשו"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מסאב ואנש דיקרב ביה יהי מסאב עד ומשג",
+          "rediscover_codex_biblia_ft": "מסאב ואנש דיקרב ביה יהי מסאב עד ומשג ˙"
+        },
+        "opt_c": {
+          "draft_agent_gt": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "BiblIA_01"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
           "draft_agent_gt"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מסאב ואוש איקרב ביה יהי מסאב עד ומשו",
+        "MiDRASH_Gen_01": "מסאב ואנש דיקרב ביה יהי מסאב עד ומשג",
+        "draft_agent_gt": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא",
+        "rediscover_codex_biblia_ft": "מסאב ואנש דיקרב ביה יהי מסאב עד ומשג ˙"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -441,6 +857,20 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "כל העדה קדבר צן בחדש"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויבאו בני ישראל כל העדה מדבר צן בחדש"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "לכל העדה מרב רצן בחדש"
+        },
+        "opt_d": {
+          "BiblIA_01": "כל העדה חדבר צן בחדש"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
@@ -449,11 +879,17 @@
           "draft_agent_gt"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כל העדה חדבר צן בחדש",
+        "MiDRASH_Gen_01": "לכל העדה מרב רצן בחדש",
+        "draft_agent_gt": "ויבאו בני ישראל כל העדה מדבר צן בחדש",
+        "rediscover_codex_biblia_ft": "כל העדה קדבר צן בחדש"
       },
       "review_mode": "disagreement_only"
     },
@@ -461,6 +897,20 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L026",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "בהעם בקדש ותסת שם מרים"
+        },
+        "opt_b": {
+          "draft_agent_gt": "הראשון וישב העם בקדש ותמת שם מרים"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ברעם בקרש ותמת שם מרים"
+        },
+        "opt_d": {
+          "BiblIA_01": "ברעם בקדש ותמת שם מרים"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "MiDRASH_Gen_01"
@@ -474,6 +924,12 @@
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ברעם בקדש ותמת שם מרים",
+        "MiDRASH_Gen_01": "בהעם בקדש ותסת שם מרים",
+        "draft_agent_gt": "הראשון וישב העם בקדש ותמת שם מרים",
+        "rediscover_codex_biblia_ft": "ברעם בקרש ותמת שם מרים"
       },
       "review_mode": "full_line_audit_with_disagreement"
     },
@@ -481,19 +937,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L027",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ותקבר שם ואתו בני ישל׳ כל כנשתא למדברא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ותקבר שם ואתו בני ישר כל כנשתא למדבר"
+        },
+        "opt_c": {
+          "BiblIA_01": "ותקבר שם : ואתו בני ישר כל כנשתא למרברא",
+          "rediscover_codex_biblia_ft": "ותקבר שם : ואתו בני ישר׳ כל כנשתא למרברא"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
-          "BiblIA_01"
+        "opt_c": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ותקבר שם : ואתו בני ישר כל כנשתא למרברא",
+        "MiDRASH_Gen_01": "ותקבר שם ואתו בני ישר כל כנשתא למדבר",
+        "draft_agent_gt": "ותקבר שם ואתו בני ישל׳ כל כנשתא למדברא",
+        "rediscover_codex_biblia_ft": "ותקבר שם : ואתו בני ישר׳ כל כנשתא למרברא"
       },
       "review_mode": "disagreement_only"
     },
@@ -501,19 +973,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L028",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "רצין בירחא קדמאה ויתיב עמא ברקם ומיתת"
+        },
+        "opt_b": {
+          "draft_agent_gt": "דצין בירחא קדמאה ויתיב עמא ברקם ומיתת"
+        },
+        "opt_c": {
+          "BiblIA_01": "רצין בילחא קדמאה ויתם עמא בלקם ומיתת"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "רצין בירחא קדמאה ויתם עמא ברקם ומיתת"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "רצין בילחא קדמאה ויתם עמא בלקם ומיתת",
+        "MiDRASH_Gen_01": "רצין בירחא קדמאה ויתיב עמא ברקם ומיתת",
+        "draft_agent_gt": "דצין בירחא קדמאה ויתיב עמא ברקם ומיתת",
+        "rediscover_codex_biblia_ft": "רצין בירחא קדמאה ויתם עמא ברקם ומיתת"
       },
       "review_mode": "disagreement_only"
     },
@@ -521,19 +1013,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L029",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "תמן מרים ואתקברת תמן ולא היהמים לעדה"
+        },
+        "opt_b": {
+          "BiblIA_01": "תמן מרים ואתקברת תמן : ולא היה מים לעדה",
+          "draft_agent_gt": "תמן מרים ואתקברת תמן ולא היה מים לעדה"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "תמן מלים ואתקברת תמן ולא היה מים לעדה"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
+          "BiblIA_01",
           "draft_agent_gt"
         ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "תמן מרים ואתקברת תמן : ולא היה מים לעדה",
+        "MiDRASH_Gen_01": "תמן מלים ואתקברת תמן ולא היה מים לעדה",
+        "draft_agent_gt": "תמן מרים ואתקברת תמן ולא היה מים לעדה",
+        "rediscover_codex_biblia_ft": "תמן מרים ואתקברת תמן ולא היהמים לעדה"
       },
       "review_mode": "disagreement_only"
     },
@@ -541,19 +1049,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L030",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ויקהלו על משה ועל אהרן ולא הו מיא [לש]"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויקהלו על משה ועל אהרן ולא הוו מיא לכ ~"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לש⟧"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ויקהלו על משה ועל אהרן ולא הו היא [לש׳]"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויקהלו על משה ועל אהרן ולא הו מיא [לש]",
+        "MiDRASH_Gen_01": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לש⟧",
+        "draft_agent_gt": "ויקהלו על משה ועל אהרן ולא הוו מיא לכ ~",
+        "rediscover_codex_biblia_ft": "ויקהלו על משה ועל אהרן ולא הו היא [לש׳]"
       },
       "review_mode": "disagreement_only"
     },
@@ -561,19 +1089,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L031",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לכנשתא ואתכנישו על משה ועל אהרן ~"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "לכנשתא ואת כגישו על משה ועל אהרן [/]"
+        },
+        "opt_c": {
+          "BiblIA_01": "לכנשתא ואת )נגישו על משה ועל אהרן [ש]"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "לכנשתא ואת כנישו על משה ועל אהרן ⟦ש⟧"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לכנשתא ואת )נגישו על משה ועל אהרן [ש]",
+        "MiDRASH_Gen_01": "לכנשתא ואת כנישו על משה ועל אהרן ⟦ש⟧",
+        "draft_agent_gt": "לכנשתא ואתכנישו על משה ועל אהרן ~",
+        "rediscover_codex_biblia_ft": "לכנשתא ואת כגישו על משה ועל אהרן [/]"
       },
       "review_mode": "disagreement_only"
     },
@@ -581,19 +1129,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L032",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "וירב העם עם משה ויאמרו לאמר זלו גוענו"
+        },
+        "opt_b": {
+          "draft_agent_gt": "וירב העם עם משה ויאמרו לאמר ולו גוענו"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "ונכב העם עם משה ויאמרו לאמק ולו גוענו"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "ונקב העם עם משה ויאמרו לא מר ולו גוענו"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וירב העם עם משה ויאמרו לאמר זלו גוענו",
+        "MiDRASH_Gen_01": "ונקב העם עם משה ויאמרו לא מר ולו גוענו",
+        "draft_agent_gt": "וירב העם עם משה ויאמרו לאמר ולו גוענו",
+        "rediscover_codex_biblia_ft": "ונכב העם עם משה ויאמרו לאמק ולו גוענו"
       },
       "review_mode": "disagreement_only"
     },
@@ -601,19 +1169,31 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L033",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "בגוע אחינו לפני יהוה : ונצא עמ עם משה"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "בגוע אחינו לפני יהוה . ונצא עמא עם משה",
+          "draft_agent_gt": "בגוע אחינו לפני יהוה ונצא עמא עם משה",
+          "rediscover_codex_biblia_ft": "בגוע אחינו לפני יהוה ˙ ונצא עמא עם משה"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "בגוע אחינו לפני יהוה : ונצא עמ עם משה",
+        "MiDRASH_Gen_01": "בגוע אחינו לפני יהוה . ונצא עמא עם משה",
+        "draft_agent_gt": "בגוע אחינו לפני יהוה ונצא עמא עם משה",
+        "rediscover_codex_biblia_ft": "בגוע אחינו לפני יהוה ˙ ונצא עמא עם משה"
       },
       "review_mode": "disagreement_only"
     },
@@ -621,19 +1201,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L035",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "קדם יוי ולמה הבאתם את קדל יהוה אלה/]"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "קדם יוי ולמה הבאתם את קהל יהוה אלה ⟦ש⟧"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "קדם יוי ולמה הבאתם את קרל יהוה אלה/]"
+        },
+        "opt_d": {
+          "draft_agent_gt": "קדם יי ולמה הבאתם את קהל יהוה אל ה ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
           "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "קדם יוי ולמה הבאתם את קדל יהוה אלה/]",
+        "MiDRASH_Gen_01": "קדם יוי ולמה הבאתם את קהל יהוה אלה ⟦ש⟧",
+        "draft_agent_gt": "קדם יי ולמה הבאתם את קהל יהוה אל ה ~",
+        "rediscover_codex_biblia_ft": "קדם יוי ולמה הבאתם את קרל יהוה אלה/]"
       },
       "review_mode": "disagreement_only"
     },
@@ -641,200 +1241,16 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L036",
-      "option_sources": {
-        "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
-          "draft_agent_gt",
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "BiblIA_01"
-        ]
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "המדבר הזה למות שם אנחנו ובעירנו : ולמא",
+          "draft_agent_gt": "המדבר הזה למות שם אנחנו ובעירנו ולמא",
+          "rediscover_codex_biblia_ft": "המדבר הזה למות שם אנחנו ובעירנו ולמא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "המדבר הזה לקות שם אנהנו ובעירנו ולמא"
+        }
       },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00036": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L037",
-      "option_sources": {
-        "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00037": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L038",
-      "option_sources": {
-        "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00038": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L039",
-      "option_sources": {
-        "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_d": [
-          "MiDRASH_Gen_01"
-        ]
-      },
-      "review_mode": "full_line_audit_with_disagreement"
-    },
-    "rev_00039": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L040",
-      "option_sources": {
-        "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_d": [
-          "draft_agent_gt"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00040": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L041",
-      "option_sources": {
-        "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "draft_agent_gt"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00041": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L042",
-      "option_sources": {
-        "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "draft_agent_gt"
-        ],
-        "opt_d": [
-          "BiblIA_01"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00042": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L043",
-      "option_sources": {
-        "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "BiblIA_01"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00043": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L044",
-      "option_sources": {
-        "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_c": [
-          "rediscover_codex_biblia_ft"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00044": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L045",
-      "option_sources": {
-        "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "draft_agent_gt",
-          "rediscover_codex_biblia_ft"
-        ]
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00045": {
-      "folio_id": "bl-or-1467-58r",
-      "has_letter_disagreement": true,
-      "line_id": "L046",
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
@@ -845,23 +1261,427 @@
           "MiDRASH_Gen_01"
         ]
       },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המדבר הזה למות שם אנחנו ובעירנו : ולמא",
+        "MiDRASH_Gen_01": "המדבר הזה לקות שם אנהנו ובעירנו ולמא",
+        "draft_agent_gt": "המדבר הזה למות שם אנחנו ובעירנו ולמא",
+        "rediscover_codex_biblia_ft": "המדבר הזה למות שם אנחנו ובעירנו ולמא"
+      },
       "review_mode": "disagreement_only"
     },
-    "rev_00046": {
+    "rev_00036": {
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
-      "line_id": "L047",
+      "line_id": "L037",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "לא אתיתון ית קהלא ריוו למדברא הורין [לש]"
+        },
+        "opt_b": {
+          "BiblIA_01": "לא אתיתין ית קהלא דיוי למרברא הדין [לש]"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "לא אתיתון יתקה לא ריון למרבלא הדין ⟦לש⟧"
+        },
+        "opt_d": {
+          "draft_agent_gt": "{לא} אתיתון ית קהלא דיי למדברא הדין לי ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לא אתיתין ית קהלא דיוי למרברא הדין [לש]",
+        "MiDRASH_Gen_01": "לא אתיתון יתקה לא ריון למרבלא הדין ⟦לש⟧",
+        "draft_agent_gt": "{לא} אתיתון ית קהלא דיי למדברא הדין לי ~",
+        "rediscover_codex_biblia_ft": "לא אתיתון ית קהלא ריוו למדברא הורין [לש]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00037": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L038",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ליממת תכין אנחנא ובעילנא ולמה העליתנו"
+        },
+        "opt_b": {
+          "BiblIA_01": "ליממת תכמן אנחנא ובעירנא : ולמד דעליתנו"
+        },
+        "opt_c": {
+          "draft_agent_gt": "ליממת תמן אנחנא ובעירנא ולמה העליתנו"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "ליממת תמן אבחנא ובעירנא : ולמה דעליתכו"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ליממת תכמן אנחנא ובעירנא : ולמד דעליתנו",
+        "MiDRASH_Gen_01": "ליממת תכין אנחנא ובעילנא ולמה העליתנו",
+        "draft_agent_gt": "ליממת תמן אנחנא ובעירנא ולמה העליתנו",
+        "rediscover_codex_biblia_ft": "ליממת תמן אבחנא ובעירנא : ולמה דעליתכו"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00038": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L039",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "מקצרים להביא אתנו אל המקום הדעהזה"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ממצרים להביא אתנו אל המקום הרע הזה"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ממצרים להביא אתנו אל המקום הלעהזה"
+        },
+        "opt_d": {
+          "BiblIA_01": "מחצרים להביא אתנו אל המרום הדע הזה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "מחצרים להביא אתנו אל המרום הדע הזה",
+        "MiDRASH_Gen_01": "ממצרים להביא אתנו אל המקום הלעהזה",
+        "draft_agent_gt": "ממצרים להביא אתנו אל המקום הרע הזה",
+        "rediscover_codex_biblia_ft": "מקצרים להביא אתנו אל המקום הדעהזה"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00039": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L040",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "לא קקום זרע ותאנה וגפן ורמון ומים אין [/]"
+        },
+        "opt_b": {
+          "draft_agent_gt": "לא מקום זרע ותאנה וגפן ורמון ומים אין ~"
+        },
+        "opt_c": {
+          "BiblIA_01": "לא קקום זרע ותאנה וגפן ורמון ומיס אין []"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "לא מקום זרץ ותאנה וגפן ורמון ומים אין ⟦/⟧"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לא קקום זרע ותאנה וגפן ורמון ומיס אין []",
+        "MiDRASH_Gen_01": "לא מקום זרץ ותאנה וגפן ורמון ומים אין ⟦/⟧",
+        "draft_agent_gt": "לא מקום זרע ותאנה וגפן ורמון ומים אין ~",
+        "rediscover_codex_biblia_ft": "לא קקום זרע ותאנה וגפן ורמון ומים אין [/]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00040": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L041",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "לשתות . ולמא אסיקתונא ממצלים לאיתאה"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "לשתות ולמא אסיקתו נא ממצרים לאיתאה"
+        },
+        "opt_c": {
+          "draft_agent_gt": "לשתות ולמא אסיקתונא ממצרים לאיתאה"
+        },
+        "opt_d": {
+          "BiblIA_01": "לשתות ולמא אסיקתונא ממצרים לא יתאה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לשתות ולמא אסיקתונא ממצרים לא יתאה",
+        "MiDRASH_Gen_01": "לשתות . ולמא אסיקתונא ממצלים לאיתאה",
+        "draft_agent_gt": "לשתות ולמא אסיקתונא ממצרים לאיתאה",
+        "rediscover_codex_biblia_ft": "לשתות ולמא אסיקתו נא ממצרים לאיתאה"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00041": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L042",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "יתנא לאתרא בישא הרין לא אתר כשר"
+        },
+        "opt_b": {
+          "draft_agent_gt": "יתנא לאתרא בישא הדין לא אתר כשר"
+        },
+        "opt_c": {
+          "BiblIA_01": "יתנא לאתרא בישא הרין לא אתל כשר"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "יתנא לאתרא בישא הדין לא אתל כשר"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יתנא לאתרא בישא הרין לא אתל כשר",
+        "MiDRASH_Gen_01": "יתנא לאתרא בישא הדין לא אתל כשר",
+        "draft_agent_gt": "יתנא לאתרא בישא הדין לא אתר כשר",
+        "rediscover_codex_biblia_ft": "יתנא לאתרא בישא הרין לא אתר כשר"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00042": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L043",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לבית זרע ואף לא תינין וגופנין ורמונין ומיא"
+        },
+        "opt_b": {
+          "BiblIA_01": "לבית ז]דע ואף לא תינין ומפנין ירמונין ומיא"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "לבית זרע ואף לא תינין ומפנין ורמונין ומיא",
+          "rediscover_codex_biblia_ft": "לבית זרע ואף לא תינין ומפנין ורמונין [ומיא]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
           "draft_agent_gt"
         ],
         "opt_b": [
           "BiblIA_01"
         ],
         "opt_c": [
+          "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לבית ז]דע ואף לא תינין ומפנין ירמונין ומיא",
+        "MiDRASH_Gen_01": "לבית זרע ואף לא תינין ומפנין ורמונין ומיא",
+        "draft_agent_gt": "לבית זרע ואף לא תינין וגופנין ורמונין ומיא",
+        "rediscover_codex_biblia_ft": "לבית זרע ואף לא תינין ומפנין ורמונין [ומיא]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00043": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L044",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "ליתלמשתי ויבא משה ואהכן מפני הקהל"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "לית למשתי ויבא משה ואהרן מפני הקהל",
+          "draft_agent_gt": "לית למשתי ויבא משה ואהרן מפני הקהל"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "לית למשתי ויבא משה ואהכן מפני הק׳הל"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ליתלמשתי ויבא משה ואהכן מפני הקהל",
+        "MiDRASH_Gen_01": "לית למשתי ויבא משה ואהרן מפני הקהל",
+        "draft_agent_gt": "לית למשתי ויבא משה ואהרן מפני הקהל",
+        "rediscover_codex_biblia_ft": "לית למשתי ויבא משה ואהכן מפני הק׳הל"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00044": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L045",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "אל פתח אהל מוער ויפלו על פניהם וידא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אלפתח אהל מועד ויפלו על פניהם וירא"
+        },
+        "opt_c": {
+          "draft_agent_gt": "אל פתח אהל מועד ויפלו על פניהם וירא",
+          "rediscover_codex_biblia_ft": "אל פתח אהל מועד ויפלו על פניהם וירא"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אל פתח אהל מוער ויפלו על פניהם וידא",
+        "MiDRASH_Gen_01": "אלפתח אהל מועד ויפלו על פניהם וירא",
+        "draft_agent_gt": "אל פתח אהל מועד ויפלו על פניהם וירא",
+        "rediscover_codex_biblia_ft": "אל פתח אהל מועד ויפלו על פניהם וירא"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00045": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L046",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "כבוד יהוה אליהם . ועל משה ואהלן מן"
+        },
+        "opt_b": {
+          "BiblIA_01": "כבוד יהוה אליהם ועל משה ואהרן מן",
+          "draft_agent_gt": "כבוד יהוה אליהם ועל משה ואהרן מן",
+          "rediscover_codex_biblia_ft": "כבוד יהוה אליהם ועל משה ואהרן מן"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "כבוד יהוה אליהם ועל משה ואהרן מן",
+        "MiDRASH_Gen_01": "כבוד יהוה אליהם . ועל משה ואהלן מן",
+        "draft_agent_gt": "כבוד יהוה אליהם ועל משה ואהרן מן",
+        "rediscover_codex_biblia_ft": "כבוד יהוה אליהם ועל משה ואהרן מן"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00046": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L047",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "קדם קהלא לתרע משכן זסנא ונפלו על"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "קדם קהלא לתרע משכן זמנא ונפלו על",
+          "draft_agent_gt": "קדם קהלא לתרע משכן זמנא ונפלו על"
+        },
+        "opt_c": {
+          "BiblIA_01": "קדם קהלא לתרע משכן זנא ונפלו על"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "קדם קהלא לתרע משכן זנא ונפלו על",
+        "MiDRASH_Gen_01": "קדם קהלא לתרע משכן זמנא ונפלו על",
+        "draft_agent_gt": "קדם קהלא לתרע משכן זמנא ונפלו על",
+        "rediscover_codex_biblia_ft": "קדם קהלא לתרע משכן זסנא ונפלו על"
       },
       "review_mode": "disagreement_only"
     },
@@ -869,19 +1689,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L048",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "אפיהון ואתגלי יקרא ריוו להון"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "אפיהון ואתגלי יקרא ריו להון"
+        },
+        "opt_c": {
+          "BiblIA_01": "אפיהון ואתגלי יקרא דיי להון :",
+          "draft_agent_gt": "אפיהון ואתגלי יקרא דיי להון"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_d": [
-          "BiblIA_01"
+          "BiblIA_01",
+          "draft_agent_gt"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "אפיהון ואתגלי יקרא דיי להון :",
+        "MiDRASH_Gen_01": "אפיהון ואתגלי יקרא ריוו להון",
+        "draft_agent_gt": "אפיהון ואתגלי יקרא דיי להון",
+        "rediscover_codex_biblia_ft": "אפיהון ואתגלי יקרא ריו להון"
       },
       "review_mode": "disagreement_only"
     },
@@ -889,19 +1725,39 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L049",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "וידבר יהוה אל קשה לאמר ומלל קה את"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "וידבר יתוה אל חשה לאמר : ומלל קה את"
+        },
+        "opt_c": {
+          "draft_agent_gt": "וידבר יהוה אל משה לאמר ומליל׳ קח את"
+        },
+        "opt_d": {
+          "BiblIA_01": "וידבר יהוה אל קשה לאמר : ומלל קח את"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_d": [
           "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וידבר יהוה אל קשה לאמר : ומלל קח את",
+        "MiDRASH_Gen_01": "וידבר יהוה אל קשה לאמר ומלל קה את",
+        "draft_agent_gt": "וידבר יהוה אל משה לאמר ומליל׳ קח את",
+        "rediscover_codex_biblia_ft": "וידבר יתוה אל חשה לאמר : ומלל קה את"
       },
       "review_mode": "disagreement_only"
     },
@@ -909,17 +1765,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L050",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "המטה והקהל את העדה אתה ואהלן אהיף"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "המטה והקהל את העדה אתה ואהרן אחיך",
+          "draft_agent_gt": "המטה והקהל את העדה אתה ואהרן אחיך"
+        },
+        "opt_c": {
+          "BiblIA_01": "המטה והקהל את העדה אתה ואהלן אהיך"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המטה והקהל את העדה אתה ואהלן אהיך",
+        "MiDRASH_Gen_01": "המטה והקהל את העדה אתה ואהרן אחיך",
+        "draft_agent_gt": "המטה והקהל את העדה אתה ואהרן אחיך",
+        "rediscover_codex_biblia_ft": "המטה והקהל את העדה אתה ואהלן אהיף"
       },
       "review_mode": "disagreement_only"
     },
@@ -927,19 +1801,31 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L051",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו[צ]"
+        },
+        "opt_b": {
+          "BiblIA_01": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו ]",
+          "MiDRASH_Gen_01": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ⟦/⟧",
+          "draft_agent_gt": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ~"
+        }
+      },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
+          "BiblIA_01",
+          "MiDRASH_Gen_01",
           "draft_agent_gt"
-        ],
-        "opt_d": [
-          "MiDRASH_Gen_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו ]",
+        "MiDRASH_Gen_01": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ⟦/⟧",
+        "draft_agent_gt": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ~",
+        "rediscover_codex_biblia_ft": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו[צ]"
       },
       "review_mode": "disagreement_only"
     },
@@ -947,17 +1833,35 @@
       "folio_id": "bl-or-1467-58r",
       "has_letter_disagreement": true,
       "line_id": "L052",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "והוצאת להם לים מן הקלע והשקית את"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "והוצאת להם מים מן הסלע והשקית את",
+          "draft_agent_gt": "והוצאת להם מים מן הסלע והשקית את"
+        },
+        "opt_c": {
+          "BiblIA_01": "והיצאת להם לים מן הקלע והשקית את"
+        }
+      },
       "option_sources": {
         "opt_a": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
+      },
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "והיצאת להם לים מן הקלע והשקית את",
+        "MiDRASH_Gen_01": "והוצאת להם מים מן הסלע והשקית את",
+        "draft_agent_gt": "והוצאת להם מים מן הסלע והשקית את",
+        "rediscover_codex_biblia_ft": "והוצאת להם לים מן הקלע והשקית את"
       },
       "review_mode": "disagreement_only"
     }

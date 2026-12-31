@@ -2,6 +2,7 @@
   "audit_rate": 0.1,
   "blinded": true,
   "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
   "disagreement_items_total": 25,
   "disagreement_only_items": 23,
   "engines_count": 3,
@@ -11,123 +12,6 @@
   "full_line_audit_with_disagreement_items": 2,
   "gt_status": "draft_agent_gt",
   "items": [
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 569,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3409,
-        "target_y_rel": 0.3374,
-        "w": 2761,
-        "x": 1418,
-        "y": 1274
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1418,1274,2761,569",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L005",
-      "line_in_column": 5,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדתיך"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדויך"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "חרב וקרח בלילה ותדד שנתי מעיני זה לי עשרים שנה בביתך עבדתיך"
-        }
-      ],
-      "review_id": "rev_00004",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3409,
-        "y": 0.3374
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 582,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3093,
-        "target_y_rel": 0.3419,
-        "w": 2811,
-        "x": 1389,
-        "y": 3947
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1389,3947,2811,582",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L023",
-      "line_in_column": 23,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אתהם וילך וישב לבן למקקו : ויעקב הלך לדרכו ויכגעו בו מלאכי מלהים :"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אתהם וילך וישב לבן למקמו ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "אתהם וילך מישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "אתהם וילך וישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :"
-        }
-      ],
-      "review_id": "rev_00022",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3093,
-        "y": 0.3419
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 583,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3413,
-        "target_y_rel": 0.3173,
-        "w": 2761,
-        "x": 1423,
-        "y": 2016
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1423,2016,2761,583",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L010",
-      "line_in_column": 10,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן"
-        }
-      ],
-      "review_id": "rev_00009",
-      "review_mode": "full_line_audit",
-      "target_rel": {
-        "h": 0.3413,
-        "y": 0.3173
-      },
-      "tradition": "italian"
-    },
     {
       "column": 1,
       "crop_region": {
@@ -148,19 +32,15 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לער ביני ובינך :"
-        },
-        {
-          "option_id": "opt_c",
           "text": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך"
         },
         {
-          "option_id": "opt_d",
-          "text": "אסר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :"
+          "option_id": "opt_b",
+          "text": "אסר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לער ביני ובינך"
         }
       ],
       "review_id": "rev_00010",
@@ -168,6 +48,385 @@
       "target_rel": {
         "h": 0.325,
         "y": 0.3384
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 872,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.4656,
+        "target_y_rel": 0.3498,
+        "w": 2786,
+        "x": 1394,
+        "y": 4206
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1394,4206,2786,872",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L025",
+      "line_in_column": 25,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בשלה מר מתוים ובו מרלכסי מנה מרשה ססר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וישלח יעקב מלאכים לפניו אל עשו אחיו ארצה שעיר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וישלוה וך מחדים ובי ול כסו חמו מר כה סמיר"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וושלה ך מחדם חבר ול כסו חמו מר שה ששיר"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.4656,
+        "y": 0.3498
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 550,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3436,
+        "target_y_rel": 0.3,
+        "w": 2784,
+        "x": 1386,
+        "y": 2930
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1386,2930,2784,550",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אם תענה מת בנתי ומם תקח נשים על בנתי מין איש עמנו רמה מלהים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אם תכנה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3436,
+        "y": 0.3
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 580,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3034,
+        "target_y_rel": 0.3638,
+        "w": 2761,
+        "x": 1414,
+        "y": 822
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,822,2761,580",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שים כה נגד אחי ואחיך ויוכיחו בין שטנו זה עשרים שנה אנהי עמך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "שים כה נגר אחי ואחיך ויוכיחו בין ששנו זה עשרים שנה אנסי עמך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "שים כה נגד אחי ואחיך ויוכיחו בין שנינו זה עשרים שנה אנכי עמך"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "שים כה נגר אחי ומחיך ויוכיחו בין שנינו זה עשרים שנה מנכי עמך"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3034,
+        "y": 0.3638
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 579,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3195,
+        "target_y_rel": 0.3592,
+        "w": 2756,
+        "x": 1423,
+        "y": 2309
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1423,2309,2756,579",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויקח יעקב אבן וירימה מיסבה ויאמר יעקב לאחיו לקטו אבנים ויקריו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויקח יעקב אבן וירימה מצבה ויאמר יעקב רמחיו לקטו מבנים ויקחו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויקח יעקב אבן וירימה מצבה ויאמר יעקב לאחיו לקטו אבנים ויקחו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויקח יעקב אבן וירימה מיסבה ויאמר יעקב לאחיו לקטו אבנים ויקחו"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3195,
+        "y": 0.3592
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 860,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.2779,
+        "target_y_rel": 0.3326,
+        "w": 2738,
+        "x": 1418,
+        "y": 4451
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1418,4451,2738,860",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L026",
+      "line_in_column": 26,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שדה אדום ויצו אתם לאמר כה תאמרון לאדני"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "שדה מרום ויימו וותם ליומר כה תוומרין להתט"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "שדה ארום ויכו אתם לאמר כה תאמרון לאועי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "שדה ארום וייכו אתם לאמר כה תאמרון לארנ"
+        }
+      ],
+      "review_id": "rev_00025",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2779,
+        "y": 0.3326
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 657,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.2892,
+        "target_y_rel": 0.4049,
+        "w": 2756,
+        "x": 1414,
+        "y": 600
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,600,2756,657",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חטאתו כי דלקת אחרי כי מששת את כלכרי מה מימאת מכל כלי ביתו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "חטאתי פי דלקת אחרי כי משנית את כל כלי מה מימות מכל כלי ביתך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "חטאתו כי דלקת אחדי כי מששת את כל כוי מה מימאת מכל הלי ביהו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2892,
+        "y": 0.4049
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 584,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3168,
+        "target_y_rel": 0.3339,
+        "w": 2766,
+        "x": 1409,
+        "y": 3495
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1409,3495,2766,584",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L020",
+      "line_in_column": 20,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לרעה אלהי אברהם ואלהי נחור ושפטו ביטנו אלהי אביהם וישבע"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לרעה אלהי אברהם ואלהי נחור ישפטו בינינו אלהי אביהם וישבע"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לרעה אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע"
+        }
+      ],
+      "review_id": "rev_00019",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3168,
+        "y": 0.3339
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 579,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3195,
+        "target_y_rel": 0.3437,
+        "w": 2771,
+        "x": 1404,
+        "y": 3049
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1404,3049,2771,579",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ער ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ער בינ ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצכה אשר"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3195,
+        "y": 0.3437
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 570,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3333,
+        "target_y_rel": 0.3211,
+        "w": 2761,
+        "x": 1414,
+        "y": 985
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,985,2761,570",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "רחליך ועזיך לא שכלו ואילי צאנך לא אכלתי טרפה לא הבאתי אליך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "רחליך ושזיך לא שכלו ומילי יכמנך לא מכלתי טרפה לא הבמתי מלך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "רחליך ועזוך לא שכלו ואילי יצאנך לא אכלתי טרפה לא הבאתי אלך"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "רחליך ועזוך לא שכלו ואילי צאנך לא אכלתי טרפה לא הבאתי אלך"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3333,
+        "y": 0.3211
       },
       "tradition": "italian"
     },
@@ -195,15 +454,15 @@
         },
         {
           "option_id": "opt_b",
-          "text": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה : הייתו בים מכלני"
+          "text": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה הייתו בים מכלני"
         },
         {
           "option_id": "opt_c",
-          "text": "ותכי אחטנה מירי תבקשנה פנבתי יום וככתי לילה : הייתו ביום מכלט"
+          "text": "ותכי אחטנה מירי תבקשנה פנבתי יום וככתי לילה הייתו ביום מכלט"
         },
         {
           "option_id": "opt_d",
-          "text": "אנכי אחטנה מידי תבקטנה גנבתי יום וגנבתי לילה : הייתו באם מכלי"
+          "text": "אנכי אחטנה מידי תבקטנה גנבתי יום וגנבתי לילה הייתו באם מכלי"
         }
       ],
       "review_id": "rev_00003",
@@ -273,7 +532,7 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "משסרתי עשרת מנים : לללי אלהי אבי אלהי אברהם ופחד יצחק היה"
+          "text": "משסרתי עשרת מנים לללי אלהי אבי אלהי אברהם ופחד יצחק היה"
         },
         {
           "option_id": "opt_b",
@@ -281,11 +540,11 @@
         },
         {
           "option_id": "opt_c",
-          "text": "משסרתו עשרת מנים : לולי אלהי אבי אלהי אברהם ופחד ייצחק היה"
+          "text": "משסרתו עשרת מנים לולי אלהי אבי אלהי אברהם ופחד ייצחק היה"
         },
         {
           "option_id": "opt_d",
-          "text": "משכרתו עשרת מנים : לולי אלהי אבי מלהי אברהם ופחד יצחק הוה"
+          "text": "משכרתו עשרת מנים לולי אלהי אבי מלהי אברהם ופחד יצחק הוה"
         }
       ],
       "review_id": "rev_00006",
@@ -299,508 +558,74 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 584,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3168,
-        "target_y_rel": 0.3339,
-        "w": 2766,
-        "x": 1409,
-        "y": 3495
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1409,3495,2766,584",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L020",
-      "line_in_column": 20,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לרעה : אלהי אברהם ואלהי נחור ושפטו ביטנו אלהי אביהם וישבע"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "לרעה : אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "לרעה אלהי אברהם ואלהי נחור ישפטו בינינו אלהי אביהם וישבע"
-        }
-      ],
-      "review_id": "rev_00019",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3168,
-        "y": 0.3339
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 567,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.2787,
-        "target_y_rel": 0.388,
-        "w": 2791,
-        "x": 1385,
-        "y": 2757
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1385,2757,2791,567",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L015",
-      "line_in_column": 15,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "גלעד : והמצפה אשר אמר יכף יהוה ביני ובינך כי נסתר איש מרעהו :"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "גלער : והמצפה אשר אמר ייכף יהוה ביני ובינך כי נסתר איש מרעהו :"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "פלעך : והמצפה אשר אמר יצף יהוה ביני וכינך כי נסתר מיש מרעהו :"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "גלעד והמצפה אשר אמר יצף יהוה ביני ובינך כי נסתר איש מרעהו"
-        }
-      ],
-      "review_id": "rev_00014",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2787,
-        "y": 0.388
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 579,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3195,
-        "target_y_rel": 0.3437,
-        "w": 2771,
-        "x": 1404,
-        "y": 3049
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1404,3049,2771,579",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L017",
-      "line_in_column": 17,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ער ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ער בינ ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המצכה אשר"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "עד ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
-        }
-      ],
-      "review_id": "rev_00016",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.3195,
-        "y": 0.3437
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 657,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.2892,
-        "target_y_rel": 0.4049,
-        "w": 2756,
-        "x": 1414,
-        "y": 600
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,600,2756,657",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L001",
-      "line_in_column": 1,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "חטאתו כי דלקת אחרי : כי מששת את כלכרי מה מימאת מכל כלי ביתו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "חטאתי פי דלקת אחרי : כי משנית את כל כלי מה מימות מכל כלי ביתך"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "חטאתו כי דלקת אחדי : כי מששת את כל כוי מה : מימאת מכל הלי ביהו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך"
-        }
-      ],
-      "review_id": "rev_00000",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2892,
-        "y": 0.4049
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 580,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3034,
-        "target_y_rel": 0.3638,
-        "w": 2761,
-        "x": 1414,
-        "y": 822
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,822,2761,580",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L002",
-      "line_in_column": 2,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "שים כה נגד אחי ואחיך ויוכיחו בין שטנו : זה עשרים שנה אנהי עמך"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "שים כה נגר אחי ואחיך ויוכיחו בין ששנו : זה עשרים שנה אנסי עמך"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "שים כה נגד אחי ואחיך ויוכיחו בין שנינו זה עשרים שנה אנכי עמך"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "שים כה נגר אחי ומחיך ויוכיחו בין שנינו : זה עשרים שנה מנכי עמך"
-        }
-      ],
-      "review_id": "rev_00001",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3034,
-        "y": 0.3638
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 550,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3436,
-        "target_y_rel": 0.3,
-        "w": 2784,
-        "x": 1386,
-        "y": 2930
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1386,2930,2784,550",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L016",
-      "line_in_column": 16,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אם תענה מת בנתי ומם תקח נשים על בנתי מין איש עמנו רמה מלהים"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "אם תכנה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
-        }
-      ],
-      "review_id": "rev_00015",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3436,
-        "y": 0.3
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 579,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3195,
-        "target_y_rel": 0.3437,
-        "w": 2809,
-        "x": 1390,
-        "y": 3793
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1390,3793,2809,579",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L022",
-      "line_in_column": 22,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויאכלו לחם וילינו בהר וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויאמו לחם מלצו בהר : וישכם לבן בבקר ויינשק לבניו ולבנותיו ויברך"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויאכלו לחם ויליצו בהר : וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויאכלו לחם וילצו בהר : וישכם לבן בבקר מנשק לבניו ולבנותיו ויברך"
-        }
-      ],
-      "review_id": "rev_00021",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3195,
-        "y": 0.3437
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 570,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3333,
-        "target_y_rel": 0.3211,
-        "w": 2761,
-        "x": 1414,
-        "y": 985
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,985,2761,570",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L003",
-      "line_in_column": 3,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "רחליך ועזיך לא שכלו ואילי צאנך לא אכלתי טרפה לא הבאתי אליך"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "רחליך ושזיך לא שכלו ומילי יכמנך לא מכלתי : טרפה לא הבמתי מלך"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "רחליך ועזוך לא שכלו ואילי יצאנך לא אכלתי : טרפה לא הבאתי אלך"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "רחליך ועזוך לא שכלו ואילי צאנך לא אכלתי : טרפה לא הבאתי אלך"
-        }
-      ],
-      "review_id": "rev_00002",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3333,
-        "y": 0.3211
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 860,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.2779,
-        "target_y_rel": 0.3326,
-        "w": 2738,
-        "x": 1418,
-        "y": 4451
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1418,4451,2738,860",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L026",
-      "line_in_column": 26,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "שדה ארום : ויכו אתם לאמר כה תאמרון לאועי"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "שדה אדום ויצו אתם לאמר כה תאמרון לאדני"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "שדה מרום : ויימו וותם ליומר כה תוומרין להתט"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "שדה ארום : וייכו אתם לאמר כה תאמרון לארנ"
-        }
-      ],
-      "review_id": "rev_00025",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2779,
-        "y": 0.3326
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 579,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3195,
-        "target_y_rel": 0.3592,
-        "w": 2756,
-        "x": 1423,
-        "y": 2309
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1423,2309,2756,579",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L012",
-      "line_in_column": 12,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקריו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויקח יעקב אבן וירימה מצבה ויאמר יעקב לאחיו לקטו אבנים ויקחו"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקחו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויקח יעקב אבן וירימה מצבה : ויאמר יעקב רמחיו לקטו מבנים ויקחו"
-        }
-      ],
-      "review_id": "rev_00011",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3195,
-        "y": 0.3592
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 570,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3404,
-        "target_y_rel": 0.314,
-        "w": 2765,
-        "x": 1414,
-        "y": 2469
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,2469,2765,570",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L013",
-      "line_in_column": 13,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "מבנים ויעשו גר ויאכלו שם על הגל : ויקרא לו לבן יגר טהרותא ויעקב"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אבנים ויעשו גל ויאכלו שם על הגל ויקרא לו לבן יגר שהדותא ויעקב"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן יגר שהרותוא ויעקב"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן גר שהרותוא ויעקם"
-        }
-      ],
-      "review_id": "rev_00012",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.3404,
-        "y": 0.314
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
         "h": 583,
         "img_h": 6911,
         "img_w": 4736,
-        "target_h_rel": 0.3328,
-        "target_y_rel": 0.3379,
-        "w": 2771,
-        "x": 1404,
-        "y": 3642
+        "target_h_rel": 0.3413,
+        "target_y_rel": 0.3173,
+        "w": 2761,
+        "x": 1423,
+        "y": 2016
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1404,3642,2771,583",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1423,2016,2761,583",
       "folio_id": "bl-add-15423-21r",
-      "line_id": "L021",
-      "line_in_column": 21,
+      "line_id": "L010",
+      "line_in_column": 10,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "יעקב בפחד מביו יצחק : ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם"
+          "text": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן"
         },
         {
           "option_id": "opt_b",
-          "text": "יעקב בפחר מביו יצחק : ויזבח יעקב זבח בהר ויקרמ למחיו למכל לחם"
+          "text": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.3413,
+        "y": 0.3173
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 859,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.2049,
+        "target_y_rel": 0.2398,
+        "w": 2809,
+        "x": 1390,
+        "y": 4102
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1390,4102,2809,859",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L024",
+      "line_in_column": 24,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויאמר יעקב סישר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויאמר יעקב באשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים"
         },
         {
           "option_id": "opt_c",
-          "text": "יעקב בפחר מביו יצחק : ויזבח יעקב זכח בהר ייקרא לאחיו לאכל לחם"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "יעקב בפחד אביו יצחק ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם"
+          "text": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים"
         }
       ],
-      "review_id": "rev_00020",
+      "review_id": "rev_00023",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3328,
-        "y": 0.3379
+        "h": 0.2049,
+        "y": 0.2398
       },
       "tradition": "italian"
     },
@@ -824,19 +649,19 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "קרא לו גלעד : ויאמר לכן הגל הזה ער ביני ובינך היום על כן קרא שמי"
+          "text": "קראי לו גלער ואומר לכן רגל הזה עד ביני ובינך היום על כן קרור שמו"
         },
         {
           "option_id": "opt_b",
-          "text": "קרא לו גלעד ויאמר לבן הגל הזה עד ביני ובינך היום על כן קרא שמו"
+          "text": "קרא לו גלשד ויאמר לבן הגל הזה עד ביני ובינך היום על בן קרא שמי"
         },
         {
           "option_id": "opt_c",
-          "text": "קרא לו גלשד : ויאמר לבן הגל הזה עד ביני ובינך היום על בן קרא שמי"
+          "text": "קרא לו גלעד ויאמר לכן הגל הזה ער ביני ובינך היום על כן קרא שמי"
         },
         {
           "option_id": "opt_d",
-          "text": "קראי לו גלער : ואומר לכן רגל הזה עד ביני ובינך היום על כן קרור . שמו"
+          "text": "קרא לו גלעד ויאמר לבן הגל הזה עד ביני ובינך היום על כן קרא שמו"
         }
       ],
       "review_id": "rev_00013",
@@ -844,6 +669,49 @@
       "target_rel": {
         "h": 0.3328,
         "y": 0.3379
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 579,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3195,
+        "target_y_rel": 0.3437,
+        "w": 2809,
+        "x": 1390,
+        "y": 3793
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1390,3793,2809,579",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L022",
+      "line_in_column": 22,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויאכלו לחם ויליצו בהר וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויאכלו לחם וילצו בהר וישכם לבן בבקר מנשק לבניו ולבנותיו ויברך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויאמו לחם מלצו בהר וישכם לבן בבקר ויינשק לבניו ולבנותיו ויברך"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויאכלו לחם וילינו בהר וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3195,
+        "y": 0.3437
       },
       "tradition": "italian"
     },
@@ -871,15 +739,15 @@
         },
         {
           "option_id": "opt_b",
-          "text": "אות הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
+          "text": "וות הגלהזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
         },
         {
           "option_id": "opt_c",
-          "text": "את הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
+          "text": "אות הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
         },
         {
           "option_id": "opt_d",
-          "text": "וות הגלהזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
+          "text": "את הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
         }
       ],
       "review_id": "rev_00018",
@@ -887,92 +755,6 @@
       "target_rel": {
         "h": 0.3282,
         "y": 0.3402
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 580,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.3034,
-        "target_y_rel": 0.3483,
-        "w": 2766,
-        "x": 1418,
-        "y": 1864
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1418,1864,2766,580",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L009",
-      "line_in_column": 9,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אמש : ויען לבן ויאמר אל יעקב הבמת בנתי והבנים בני והצאן צאני"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אמש : ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן יכאני"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ימש : ויען לבו ויאמר מל יעקב הבנות בנתו והבניס בני והיכאן יכאני"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "אמש ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן צאני"
-        }
-      ],
-      "review_id": "rev_00008",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3034,
-        "y": 0.3483
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 872,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.4656,
-        "target_y_rel": 0.3498,
-        "w": 2786,
-        "x": 1394,
-        "y": 4206
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1394,4206,2786,872",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L025",
-      "line_in_column": 25,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "בשלה ]מר מתוים ובו מרלכסי מנה מרשה ססר"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וושלה ך מחדם חבר ול כסו חמו מר שה ששיר"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "וישלוה וך מחדים ובי ול כסו חמו מר כה סמיר"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "וישלח יעקב מלאכים לפניו אל עשו אחיו ארצה שעיר"
-        }
-      ],
-      "review_id": "rev_00024",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.4656,
-        "y": 0.3498
       },
       "tradition": "italian"
     },
@@ -996,19 +778,19 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "יריתי ביני ובינך : על הגל הזה ועדה המצבה מם אני לא אעבר אליך"
+          "text": "יריתו ביני ובנך על הגל הזה ועדה המצבה אם אני לא אעכר אליך"
         },
         {
           "option_id": "opt_b",
-          "text": "יריתי ביני ובינך עד הגל הזה ועדה המצבה אם אני לא אעבר אליך"
+          "text": "יריתי ביני ובינך על הגל הזה ועדה המצבה מם אני לא אעבר אליך"
         },
         {
           "option_id": "opt_c",
-          "text": "וריתי ביני ובצך : עד הגל הזה ועדה המצכה אם אני לא מעכר אליך"
+          "text": "יריתי ביני ובינך עד הגל הזה ועדה המצבה אם אני לא אעבר אליך"
         },
         {
           "option_id": "opt_d",
-          "text": "יריתו ביני ובנך : על הגל הזה ועדה המצבה אם אני לא אעכר אליך"
+          "text": "וריתי ביני ובצך עד הגל הזה ועדה המצכה אם אני לא מעכר אליך"
         }
       ],
       "review_id": "rev_00017",
@@ -1016,49 +798,6 @@
       "target_rel": {
         "h": 0.3282,
         "y": 0.3316
-      },
-      "tradition": "italian"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 859,
-        "img_h": 6911,
-        "img_w": 4736,
-        "target_h_rel": 0.2049,
-        "target_y_rel": 0.2398,
-        "w": 2809,
-        "x": 1390,
-        "y": 4102
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1390,4102,2809,859",
-      "folio_id": "bl-add-15423-21r",
-      "line_id": "L024",
-      "line_in_column": 24,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויאמר יעקב באשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויאמר יעקב סישר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים"
-        }
-      ],
-      "review_id": "rev_00023",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.2049,
-        "y": 0.2398
       },
       "tradition": "italian"
     },
@@ -1102,6 +841,256 @@
       "target_rel": {
         "h": 0.3195,
         "y": 0.3437
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 582,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3093,
+        "target_y_rel": 0.3419,
+        "w": 2811,
+        "x": 1389,
+        "y": 3947
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1389,3947,2811,582",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L023",
+      "line_in_column": 23,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אתהם וילך וישב לבן למקמו ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אתהם וילך מישב לבן למקמו ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אתהם וילך וישב לבן למקקו ויעקב הלך לדרכו ויכגעו בו מלאכי מלהים"
+        }
+      ],
+      "review_id": "rev_00022",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3093,
+        "y": 0.3419
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 580,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3034,
+        "target_y_rel": 0.3483,
+        "w": 2766,
+        "x": 1418,
+        "y": 1864
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1418,1864,2766,580",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אמש ויען לבן ויאמר אל יעקב הבמת בנתי והבנים בני והצאן צאני"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אמש ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן יכאני"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ימש ויען לבו ויאמר מל יעקב הבנות בנתו והבניס בני והיכאן יכאני"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אמש ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן צאני"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3034,
+        "y": 0.3483
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 569,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3409,
+        "target_y_rel": 0.3374,
+        "w": 2761,
+        "x": 1418,
+        "y": 1274
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1418,1274,2761,569",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חרב וקרח בלילה ותדר שנתי מעיני זה לי עשרים שנה בביתך עבדתיך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "חרב וקרח בלילה ותדר שנתי מעיני זה לי עשרים שנה בביתך עבדויך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "חרב וקרח בלילה ותדד שנתי מעיני זה לי עשרים שנה בביתך עבדתיך"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3409,
+        "y": 0.3374
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 567,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.2787,
+        "target_y_rel": 0.388,
+        "w": 2791,
+        "x": 1385,
+        "y": 2757
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1385,2757,2791,567",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L015",
+      "line_in_column": 15,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "גלעד והמצפה אשר אמר יכף יהוה ביני ובינך כי נסתר איש מרעהו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "גלעד והמצפה אשר אמר יצף יהוה ביני ובינך כי נסתר איש מרעהו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "גלער והמצפה אשר אמר ייכף יהוה ביני ובינך כי נסתר איש מרעהו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "פלעך והמצפה אשר אמר יצף יהוה ביני וכינך כי נסתר מיש מרעהו"
+        }
+      ],
+      "review_id": "rev_00014",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2787,
+        "y": 0.388
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 583,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3328,
+        "target_y_rel": 0.3379,
+        "w": 2771,
+        "x": 1404,
+        "y": 3642
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1404,3642,2771,583",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L021",
+      "line_in_column": 21,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יעקב בפחד אביו יצחק ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "יעקב בפחר מביו יצחק ויזבח יעקב זכח בהר ייקרא לאחיו לאכל לחם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "יעקב בפחר מביו יצחק ויזבח יעקב זבח בהר ויקרמ למחיו למכל לחם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "יעקב בפחד מביו יצחק ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם"
+        }
+      ],
+      "review_id": "rev_00020",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3328,
+        "y": 0.3379
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 570,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3404,
+        "target_y_rel": 0.314,
+        "w": 2765,
+        "x": 1414,
+        "y": 2469
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,2469,2765,570",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אבנים ויעשו גל ויאכלו שם על הגל ויקרא לו לבן יגר שהדותא ויעקב"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מבנים ויעשו גר ויאכלו שם על הגל ויקרא לו לבן יגר טהרותא ויעקב"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אבנים ויעשו גל ויאכלו שם על הגל ויקרא לו לבן גר שהרותוא ויעקם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אבנים ויעשו גל ויאכלו שם על הגל ויקרא לו לבן יגר שהרותוא ויעקב"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3404,
+        "y": 0.314
       },
       "tradition": "italian"
     }
