@@ -269,17 +269,19 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertIn("BL_Or_2525", leaky_audit["manuscript_split_leaks"])
 
     def test_16_all_four_traditions_gt_files_verified_and_canonical(self) -> None:
-        verified_entries = [
-            e for e in self.manifest["entries"] if e.get("gt_status") == "verified_diplomatic_gt"
+        gt_entries = [
+            e for e in self.manifest["entries"]
+            if e.get("gt_status") in ("draft_agent_gt", "verified_diplomatic_gt")
         ]
-        self.assertEqual(len(verified_entries), 18)
+        self.assertEqual(len(gt_entries), 18)
         totals = {
             "ashkenazi": 0,
             "sephardi": 0,
             "italian": 0,
             "oriental_genizah_yemenite": 0,
         }
-        for entry in verified_entries:
+        review_packs_dir = ROOT / "benchmarks" / "review_packs"
+        for entry in gt_entries:
             gt_rel = entry.get("gt_path")
             self.assertIsNotNone(gt_rel)
             gt_file = REFS_DIR / gt_rel
@@ -289,17 +291,33 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             self.assertEqual(gt_doc["manuscript_id"], entry["manuscript_id"])
             self.assertEqual(gt_doc["source_master_sha256"], entry["sha256"])
             self.assertEqual(len(gt_doc["lines"]), entry["verified_gt_lines"])
+            # Governance fields MUST exist on every GT file (Item 3)
+            self.assertIn(gt_doc.get("gt_status"), ("draft_agent_gt", "verified_diplomatic_gt"))
+            for gov_field in ("verified_by", "verified_date", "review_minutes"):
+                self.assertIn(gov_field, gt_doc, msg=f"Missing {gov_field} in {gt_file}")
+            # Per-folio offline review_disagreements.html MUST exist
+            folio_html = review_packs_dir / entry["id"] / "review_disagreements.html"
+            self.assertTrue(folio_html.is_file(), msg=f"Missing per-folio review HTML {folio_html}")
             for line in gt_doc["lines"]:
                 txt = line["gt_text"]
                 self.assertEqual(txt, unicodedata.normalize("NFC", txt))
                 ch = ep.extract_channels(txt, vocalized=False)
                 self.assertGreater(len(ch["letters"]), 0)
+            if entry["id"] == "bsb-cod-hebr-5-1-72r":
+                # Verify scholar audit corrections on BSB Cod.hebr.5(1) 72r L1 and L5
+                self.assertTrue(gt_doc["lines"][0]["gt_text"].startswith("ומרדדין"))
+                self.assertIn("ארגמ׳", gt_doc["lines"][4]["gt_text"])
             totals[entry["tradition"]] += len(gt_doc["lines"])
         self.assertEqual(totals["ashkenazi"], 216)
         self.assertEqual(totals["sephardi"], 195)
         self.assertEqual(totals["italian"], 175)
         self.assertEqual(totals["oriental_genizah_yemenite"], 174)
         self.assertEqual(sum(totals.values()), 760)
+
+        # Markdown reports evaluated against draft_agent_gt MUST carry 'מול טיוטה' label
+        smoke = ep.run_smoke_matrix(self.manifest, self.provenance, seed=42, n_resamples=100)
+        self.assertEqual(smoke["report"]["gt_verification_status"], "draft_agent_gt")
+        self.assertIn("מול טיוטה", smoke["markdown"])
 
     # --- 6. 10% Residual Error Audit ---
 
@@ -403,6 +421,58 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertIn("review_minutes_per_page", html)
         self.assertNotIn("https://cdn", html)
         self.assertNotIn("http://", html)
+
+    def test_17_block_b_genre_holdout_masorah_vat30_midrash_and_polygons(self) -> None:
+        # Item 5: Manifest genre tags (608 biblical / 152 non-biblical) + by_genre_clean report
+        val = ep.validate_manifest(self.manifest, self.provenance, references_dir=REFS_DIR)
+        self.assertEqual(val["by_genre"]["biblical"]["clean_eval_gt_lines"], 608)
+        self.assertEqual(val["by_genre"]["non_biblical"]["clean_eval_gt_lines"], 152)
+        res = ep.run_smoke_matrix(self.manifest, self.provenance, seed=42, n_resamples=200)
+        self.assertIn("biblical", res["report"]["by_genre_clean"])
+        self.assertIn("non_biblical", res["report"]["by_genre_clean"])
+        self.assertIn("Results by Genre (Biblical vs. Non-Biblical)", res["markdown"])
+
+        # Item 6: Frozen holdout readiness explicitly flags 0-line holdouts
+        self.assertFalse(val["holdout_readiness"]["all_traditions_ready"])
+        self.assertTrue(val["holdout_readiness"]["warning"])
+
+        # Item 7: BL Add MS 15250 f.198r records verified marginal_qere on L4 and L7
+        add15250 = json.loads((REFS_DIR / "eval_gt" / "bl-add-15250-198r.json").read_text(encoding="utf-8"))
+        l4 = next(ln for ln in add15250["lines"] if ln["reading_order"] == 4)
+        l7 = next(ln for ln in add15250["lines"] if ln["reading_order"] == 7)
+        self.assertEqual(l4["marginal_qere"]["qere_text"], "עשה ק")
+        self.assertEqual(l7["marginal_qere"]["qere_text"], "נשברו ק")
+
+        # Item 8: Vat.ebr.30 verified as folio 51r (IIIF canvas/p0103)
+        vat_entry = next(e for e in self.manifest["entries"] if e["id"] == "vat-ebr-30-50v")
+        self.assertEqual(vat_entry["folio"], "51r")
+        self.assertEqual(vat_entry["shelfmark"], "Vat.ebr.30 f. 51r")
+        vat_gt = json.loads((REFS_DIR / "eval_gt" / "vat-ebr-30-50v.json").read_text(encoding="utf-8"))
+        self.assertEqual(vat_gt["folio"], "51r")
+
+        # Item 9: MiDRASH Zenodo 17734473 & mssearch.midrash.eu audit records in model_provenance.json
+        ds = self.provenance["datasets"]
+        self.assertIn("midrash_zenodo_17734473", ds)
+        self.assertIn("mssearch_midrash_eu", ds)
+        self.assertEqual(ds["mssearch_midrash_eu"]["overlap_with_clean_eval_manifest"]["bsb_munich_count_found"], 0)
+        self.assertEqual(ds["mssearch_midrash_eu"]["overlap_with_clean_eval_manifest"]["british_library_count_found"], 0)
+        self.assertIn("Vat.ebr.30", ds["mssearch_midrash_eu"]["overlap_with_clean_eval_manifest"]["vatican_matches_found"])
+
+        # Item 10: Layout polygons audit explicitly reports missing polygons & Cod.hebr.95 status
+        self.assertEqual(val["layout_polygons_audit"]["total_gt_folios"], 18)
+        self.assertEqual(val["layout_polygons_audit"]["cod_hebr_95_status"], "pending_scholar_diplomatic_gt")
+
+        # Item 11: Pairwise CI significance reports 'אין הכרעה' on overlapping intervals
+        pw = ep.compute_pairwise_ci_significance({
+            "M1": {"point": 0.05, "ci_low": 0.03, "ci_high": 0.07},
+            "M2": {"point": 0.06, "ci_low": 0.04, "ci_high": 0.08},
+            "M3": {"point": 0.15, "ci_low": 0.12, "ci_high": 0.18},
+        })
+        by_pair = {(c["model_a"], c["model_b"]): c for c in pw}
+        self.assertEqual(by_pair[("M1", "M2")]["verdict"], "אין הכרעה")
+        self.assertFalse(by_pair[("M1", "M2")]["statistically_significant"])
+        self.assertEqual(by_pair[("M1", "M3")]["winner"], "M1")
+        self.assertTrue(by_pair[("M1", "M3")]["statistically_significant"])
 
 
 if __name__ == "__main__":

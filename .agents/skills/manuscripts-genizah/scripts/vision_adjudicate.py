@@ -46,6 +46,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 SCRIPTS_DIR = Path(__file__).resolve().parent
 REFS_DIR = SCRIPTS_DIR.parent / "references"
 REPO_ROOT = SCRIPTS_DIR.parents[3]
+BENCHMARKS_RESULTS_DIR = REPO_ROOT / "benchmarks" / "results"
 BRIDGE_PATH = SCRIPTS_DIR / "vision_bridge.mjs"
 
 if str(SCRIPTS_DIR) not in sys.path:
@@ -135,25 +136,25 @@ def adjudicate_line_safely(
     domain_shift_page: bool = False,
     vision_model: str = "gemini-helium",
     strict_lite_guard: bool = True,
+    witness_flag_only: bool = True,
     max_word_quad_drift: float = 0.42,
     max_full_line_drift: float = 0.85,
 ) -> Dict[str, Any]:
     """
-    Pure-stdlib deterministic post-Vision safety gate.
+    Pure-stdlib deterministic post-Vision safety gate (Sections 6b & 6c).
 
-    Guarantees:
-      1. Drift Guard: rejects runaway VLM rewrites on `word_quad_vision` lines and falls back
-         to Top-2 consensus with human review flags preserved.
-      2. Model-Tier-Aware Corroboration:
-         - Full VLM (`gemini-helium`): clears pre-Vision flags when Vision confirms a reading
-           corroborated by >=1 HTR engine (or clean word-space split) with `confidence == "high"`.
-         - Lite VLM (`*lite*`) or `domain_shift_page`: retains human-review flags on any
-           hard Top-2 disagreement (`primary != secondary`) or sentinel-disagreed char unless
-           Vision + at least TWO HTR engines agree (3-way corroboration!), preventing lite-model
-           overconfidence from creating silent errors.
-      3. Novel-Edit & Uncertainty Guard: preserves Vision's edit when it introduces a letter
-         not seen in any HTR engine (or has `medium`/`low` confidence / `uncertain_words`),
-         AND flags those exact character indices for human verification.
+    Default Mode (`witness_flag_only=True` — REQUIRED for scholarly production):
+      - Vision acts STRICTLY as an advisory flagging witness.
+      - NEVER mutates diplomatic `text` (`text` remains `base_txt` = Top-2 HTR consensus;
+        0 unapproved letter edits, 0 `vision_novel_edit` injections into committed text).
+      - NEVER clears any pre-existing HTR flag (`set(pre_flags) <= set(flagged_indices)`).
+      - Stores Vision's reading in `vision_proposal` for side-by-side scholar inspection,
+        and ADDS `vision_witness_disagree` / `vision_uncertain_word` flags wherever Vision
+        disagrees with HTR or marks uncertainty.
+
+    Opt-in Experimental Mode (`witness_flag_only=False` — NOT default):
+      - Applies Drift Guard, Model-Tier Corroboration, and Novel-Edit flagging when
+        explicitly requested for comparative benchmarks.
     """
     base_txt = _normalize_letters(top2_text, "canonical")
     pre_flags = sorted({i for i in pre_flagged_indices if 0 <= i < len(base_txt)})
@@ -162,10 +163,13 @@ def adjudicate_line_safely(
     if escalation_tier == "clean_accept" or vision_output is None:
         return {
             "text": base_txt,
+            "vision_proposal": None,
             "flagged_indices": pre_flags,
             "reasons_by_idx": {str(i): ["pre_vision_flag"] for i in pre_flags},
             "status": "clean_accept" if escalation_tier == "clean_accept" else "vision_missing_fallback",
             "vision_applied": False,
+            "vision_witness_only": bool(witness_flag_only),
+            "vision_proposed_edit": False,
             "drift_rejected": False,
         }
 
@@ -181,14 +185,17 @@ def adjudicate_line_safely(
     ]
     uncertain_words = [w for w in uncertain_words if w]
 
-    # Empty or wildly bloated Vision output -> reject immediately
+    # Empty or wildly bloated Vision output -> reject immediately (preserve base_txt & flag all)
     if not vis_txt or (len(base_txt) >= 6 and len(vis_txt) > max(len(base_txt) * 1.65, len(base_txt) + 12)):
         return {
             "text": base_txt,
+            "vision_proposal": vis_txt or None,
             "flagged_indices": list(range(len(base_txt))) if base_txt else [],
             "reasons_by_idx": {str(i): ["vision_length_guard_reject"] for i in range(len(base_txt))},
             "status": "drift_rejected",
             "vision_applied": False,
+            "vision_witness_only": bool(witness_flag_only),
+            "vision_proposed_edit": bool(vis_txt and vis_txt != base_txt),
             "drift_rejected": True,
         }
 
@@ -201,7 +208,6 @@ def adjudicate_line_safely(
     no_space_dist = s2.exact_levenshtein_distance(base_txt.replace(" ", ""), vis_txt.replace(" ", ""))
     no_space_drift = no_space_dist / float(max(len(base_txt.replace(" ", "")), len(vis_txt.replace(" ", "")), 1))
 
-    # On lite models with domain-shift pages, keep tighter drift limit to block semi-cursive drift
     if strict_lite_guard and is_lite_model and domain_shift_page:
         limit = min(max_word_quad_drift, 0.35)
     else:
@@ -209,15 +215,70 @@ def adjudicate_line_safely(
     if no_space_drift > limit and no_space_dist > 5:
         return {
             "text": base_txt,
+            "vision_proposal": vis_txt,
             "flagged_indices": sorted(set(pre_flags) | set(range(len(base_txt)))),
             "reasons_by_idx": {str(i): ["vision_drift_guard_reject"] for i in range(len(base_txt))},
             "status": "drift_rejected",
             "vision_applied": False,
+            "vision_witness_only": bool(witness_flag_only),
+            "vision_proposed_edit": vis_txt != base_txt,
             "drift_rejected": True,
             "drift_ratio": round(no_space_drift, 4),
         }
 
-    # Vision output accepted — now compute strict post-Vision human-review flags
+    # DEFAULT SCHOLARLY MODE (Sections 6b & 6c): Vision is strictly a flagging witness.
+    # It NEVER clears pre_flags and NEVER mutates diplomatic `text` without scholar approval!
+    if witness_flag_only:
+        reasons_w: Dict[int, List[str]] = defaultdict(list)
+        for idx in pre_flags:
+            reasons_w[idx].append("pre_vision_flag")
+
+        _, ops_bv = ep.align_sequences(list(base_txt), list(vis_txt))
+        last_bi = 0
+        for op, bi, vi in ops_bv:
+            if bi is not None:
+                last_bi = bi
+            if op != "eq":
+                if bi is not None and 0 <= bi < len(base_txt):
+                    reasons_w[bi].append("vision_witness_disagree")
+                elif base_txt:
+                    # Pure insertion in Vision proposal: anchor flag on adjacent base_txt index
+                    anchor_i = min(max(0, last_bi), len(base_txt) - 1)
+                    reasons_w[anchor_i].append("vision_witness_disagree")
+
+        if vis_conf == "low":
+            for idx in list(reasons_w.keys()):
+                reasons_w[idx].append("vision_low_conf")
+
+        if uncertain_words:
+            cur = 0
+            for tok in base_txt.split(" "):
+                t_start = cur
+                t_end = cur + len(tok)
+                if tok and any(tok == uw or (len(uw) >= 2 and uw in tok) for uw in uncertain_words):
+                    for k in range(t_start, t_end):
+                        reasons_w[k].append("vision_uncertain_word")
+                cur = t_end + 1
+
+        post_flags_w = sorted(i for i, rlist in reasons_w.items() if rlist)
+        proposed_edit = vis_txt != base_txt
+        added_new = bool(set(post_flags_w) - set(pre_flags))
+        return {
+            "text": base_txt,
+            "vision_proposal": vis_txt,
+            "flagged_indices": post_flags_w,
+            "reasons_by_idx": {str(k): sorted(set(v)) for k, v in reasons_w.items() if v},
+            "status": "vision_witness_flagged" if (proposed_edit or added_new) else "vision_witness_confirmed",
+            "vision_applied": False,
+            "vision_witness_only": True,
+            "vision_proposed_edit": proposed_edit,
+            "drift_rejected": False,
+            "vision_confidence": vis_conf,
+            "edit_dist_from_top2": edit_dist,
+            "drift_ratio": round(drift_ratio, 4),
+        }
+
+    # Opt-in legacy auto-rewrite mode (witness_flag_only=False)
     p_norm = _normalize_letters(primary_text, primary_dialect) if primary_text else base_txt
     s_norm = _normalize_letters(secondary_text, secondary_dialect) if secondary_text else base_txt
     m_norm = _normalize_letters(sentinel_text, sentinel_dialect) if sentinel_text else ""
@@ -226,7 +287,6 @@ def adjudicate_line_safely(
     s_al = _aligned_char_set(vis_txt, s_norm)
     m_al = _aligned_char_set(vis_txt, m_norm) if m_norm else [None] * len(vis_txt)
 
-    # Map pre-Vision flags onto vis_txt coordinates
     pre_flag_set = set(pre_flags)
     _, ops_vb = ep.align_sequences(list(vis_txt), list(base_txt))
     was_pre_flagged = [False] * len(vis_txt)
@@ -254,15 +314,12 @@ def adjudicate_line_safely(
             elif was_pre_flagged[i] and (p_al[i] != s_al[i]):
                 reasons[i].append("vision_med_conf_disagree")
 
-        # Model-tier zero-hallucination guard: lite VLMs cannot silently dismiss hard HTR
-        # disagreements without >=2 HTR engines agreeing with Vision!
         if strict_lite_guard and is_lite_model and was_pre_flagged[i]:
             if not top2_unanimous_agree and htr_votes < 2:
                 reasons[i].append("lite_disagree_hold")
             elif domain_shift_page and not (top2_unanimous_agree and (not m_norm or ch == m_al[i])):
                 reasons[i].append("lite_domain_shift_hold")
 
-    # Flag any word explicitly marked uncertain by Vision
     if uncertain_words:
         cur = 0
         for tok in vis_txt.split(" "):
@@ -276,10 +333,13 @@ def adjudicate_line_safely(
     post_flags = sorted(i for i, rlist in reasons.items() if rlist)
     return {
         "text": vis_txt,
+        "vision_proposal": vis_txt,
         "flagged_indices": post_flags,
         "reasons_by_idx": {str(k): sorted(set(v)) for k, v in reasons.items() if v},
         "status": "vision_adjudicated",
         "vision_applied": True,
+        "vision_witness_only": False,
+        "vision_proposed_edit": vis_txt != base_txt,
         "drift_rejected": False,
         "vision_confidence": vis_conf,
         "edit_dist_from_top2": edit_dist,
@@ -509,6 +569,7 @@ def adjudicate_cached_folio(
     lines_per_strip: int = 10,
     concurrency: int = 6,
     thinking_level: str = "auto",
+    witness_flag_only: bool = True,
     delete_image_after: bool = True,
     force_rerun: bool = False,
 ) -> Dict[str, Any]:
@@ -660,6 +721,7 @@ def adjudicate_cached_folio(
             domain_shift_page=domain_shift,
             vision_model=model,
             strict_lite_guard=True,
+            witness_flag_only=witness_flag_only,
         )
         status_counts[safe_res["status"]] += 1
         final_lines.append({
@@ -669,12 +731,14 @@ def adjudicate_cached_folio(
             "escalation_tier": pline["escalation_tier"],
             "top2_text": pline["text"],
             "text": safe_res["text"],
+            "vision_proposal": safe_res.get("vision_proposal"),
             "flagged_indices": safe_res["flagged_indices"],
             "reasons_by_idx": safe_res["reasons_by_idx"],
             "status": safe_res["status"],
             "vision_applied": safe_res["vision_applied"],
+            "vision_witness_only": safe_res.get("vision_witness_only", True),
             "drift_rejected": safe_res["drift_rejected"],
-            "vision_raw": vision_by_pred_idx.get(idx),
+            "vision_raw": vision_by_pred_idx.get(orig_idx),
         })
 
     htr_sec = round(
@@ -716,6 +780,7 @@ def evaluate_stage4_cached(
     seg_engine: str = "BiblIA_main_seg",
     profile: str = "stage3_high_recall",
     model: str = "gemini-helium",
+    witness_flag_only: bool = True,
     seed: int = 42,
     n_resamples: int = 1000,
     out_json: Optional[Path] = None,
@@ -792,12 +857,14 @@ def evaluate_stage4_cached(
                 domain_shift_page=bool(plan["domain_shift_detected"]),
                 vision_model=vmodel,
                 strict_lite_guard=True,
+                witness_flag_only=witness_flag_only,
             )
             vlines_re.append({
                 "line_no": new_idx + 1,
                 "orig_pred_idx": orig_idx,
                 "top2_text": pline["text"],
                 "text": safe_res["text"],
+                "vision_proposal": safe_res.get("vision_proposal"),
                 "flagged_indices": safe_res["flagged_indices"],
                 "reasons_by_idx": safe_res["reasons_by_idx"],
                 "status": safe_res["status"],
@@ -910,7 +977,7 @@ def evaluate_stage4_cached(
         }
 
     # Load Stage 2 & Stage 3 references for direct end-to-end progression summary
-    stage3_ref_path = REFS_DIR / "stage3_results.json"
+    stage3_ref_path = BENCHMARKS_RESULTS_DIR / "stage3_results.json"
     progression: Dict[str, Any] = {}
     if stage3_ref_path.exists():
         s3 = json.loads(stage3_ref_path.read_text(encoding="utf-8"))
@@ -1042,9 +1109,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_bench.add_argument("--folio-ids", default="", help="Optional comma-separated subset of folio IDs to run")
     p_bench.add_argument("--force-rerun", action="store_true")
     p_bench.add_argument("--evaluate-only", action="store_true", help="Skip API calls; evaluate all 18 cached folios")
+    p_bench.add_argument(
+        "--allow-unverified-rewrite",
+        action="store_true",
+        help="Opt-in experimental auto-rewrite mode (NOT recommended; default is witness_flag_only=True per Sections 6b/6c)",
+    )
     p_bench.add_argument("--seed", type=int, default=42)
     p_bench.add_argument("--bootstrap", type=int, default=1000)
-    p_bench.add_argument("--out-json", type=Path, default=REFS_DIR / "stage4_results.json")
+    p_bench.add_argument("--out-json", type=Path, default=BENCHMARKS_RESULTS_DIR / "stage4_results.json")
     p_bench.add_argument("--out-review-pack", type=Path, default=None)
 
     p_ketos = sub.add_parser("export-ketos-pack", help="Export ketos fine-tuning manifest from Stage 4 folio JSON")
@@ -1056,6 +1128,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = ap.parse_args(argv)
 
     if args.cmd == "benchmark-stage4":
+        witness_only = not bool(args.allow_unverified_rewrite)
         _, _, gt_entries = s2.load_manifest_and_gt()
         if not args.evaluate_only:
             want_ids = {x.strip() for x in args.folio_ids.split(",") if x.strip()} if args.folio_ids else None
@@ -1071,6 +1144,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     lines_per_strip=args.lines_per_strip,
                     concurrency=args.concurrency,
                     thinking_level=args.thinking_level,
+                    witness_flag_only=witness_only,
                     delete_image_after=True,
                     force_rerun=args.force_rerun,
                 )
@@ -1079,7 +1153,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     f"escalated={res['escalated_lines']}/{res['total_pred_lines']} "
                     f"batches={res['vision_batches']} errs={len(res['batch_errors'])} "
                     f"vision_s={res['vision_seconds_per_page']}s wall={time.perf_counter()-t0:.1f}s "
-                    f"domain_shift={res['domain_shift_detected']}",
+                    f"domain_shift={res['domain_shift_detected']} witness_only={witness_only}",
                     flush=True,
                 )
             if want_ids is not None:
@@ -1090,6 +1164,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             stage4_work_dir=args.stage4_work_dir,
             profile=args.profile,
             model=args.model,
+            witness_flag_only=witness_only,
             seed=args.seed,
             n_resamples=args.bootstrap,
             out_json=args.out_json,

@@ -561,16 +561,19 @@ async function createServer() {
     }
   });
 
-  // 3b-v5b. Read-only empirical v5.1 benchmark summaries (Stages 2, 3, and 4)
+  // 3b-v5b. Read-only empirical v5.1 benchmark summaries (Stages 2, 3, and 4 — stored outside .agents/ in benchmarks/results/)
   app.get('/api/v5/benchmarks', async (_req, res) => {
     const out: Record<string, unknown> = {};
+    const BENCH_RESULTS_DIR = path.resolve(process.cwd(), 'benchmarks', 'results');
     for (const stage of ['stage2', 'stage3', 'stage4']) {
       try {
-        const full = path.resolve(REFS_DIR, `${stage}_results.json`);
-        if (!full.startsWith(REFS_DIR + path.sep)) continue;
+        const full = path.resolve(BENCH_RESULTS_DIR, `${stage}_results.json`);
+        if (!full.startsWith(BENCH_RESULTS_DIR + path.sep)) continue;
         const parsed = JSON.parse(await fs.readFile(full, 'utf-8'));
         out[stage] = {
           schema_version: parsed.schema_version,
+          gt_verification_status: parsed.gt_verification_status ?? 'draft_agent_gt',
+          evaluation_basis_label: parsed.evaluation_basis_label ?? 'מול טיוטה (draft_agent_gt)',
           clean_folios: parsed.clean_folios,
           total_verified_gt_lines: parsed.total_verified_gt_lines,
           progression: parsed.progression ?? null,
@@ -1321,6 +1324,18 @@ async function createServer() {
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, version: '5.1' });
   });
+
+  // Serve per-folio offline scholar review packs directly in the browser (hiding private blinding_key.json)
+  const reviewPacksDir = path.resolve(process.cwd(), 'benchmarks', 'review_packs');
+  const guardBlindingKey: express.RequestHandler = (req, res, next) => {
+    if (path.basename(req.path).toLowerCase() === 'blinding_key.json') {
+      res.status(403).json({ error: 'blinding_key.json is private during blind scholar review.' });
+      return;
+    }
+    next();
+  };
+  app.use('/benchmarks/review_packs', guardBlindingKey, express.static(reviewPacksDir, { index: 'index.html' }));
+  app.use('/review-packs', guardBlindingKey, express.static(reviewPacksDir, { index: 'index.html' }));
 
   // Mount Vite in dev (bind port immediately while Vite warms up so startup probes never time out)
   const isProd = process.env.NODE_ENV === 'production';

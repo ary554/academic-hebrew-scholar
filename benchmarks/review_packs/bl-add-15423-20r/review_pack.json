@@ -1,0 +1,60 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-add-15423-20r",
+  "full_line_audit_items": 3,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L010",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L013",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15423-20r",
+      "line_id": "L017",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "צאנו ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 15423 f. 20r",
+  "source_labels_exposed": false,
+  "total_input_lines": 27,
+  "total_review_items": 3,
+  "verified_by": null,
+  "verified_date": null
+}

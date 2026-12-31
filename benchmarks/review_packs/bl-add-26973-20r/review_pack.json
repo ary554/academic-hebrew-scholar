@@ -1,0 +1,46 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-add-26973-20r",
+  "full_line_audit_items": 2,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L008",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "המה כשלו ונפלו אם תחנה עלי מחנה"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L007",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מרעים לאכול את בשרי צרי ואיבי לי"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 26973 f. 20r",
+  "source_labels_exposed": false,
+  "total_input_lines": 13,
+  "total_review_items": 2,
+  "verified_by": null,
+  "verified_date": null
+}

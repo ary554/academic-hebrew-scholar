@@ -1,0 +1,116 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-add-15252-50r",
+  "full_line_audit_items": 6,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L012",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לב הביאו חח ונזם וטבעת וכומז כל"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L010",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אהל מועד ו<ל>כל עבדתו ולבגדי הקדש"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L021",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשה חכמת לב בידיה טוו ויביאו"
+        }
+      ],
+      "review_id": "rev_00020",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L017",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תחשים הביאו כל מרים תרומת"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L024",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הנשים אשר נשא לבן אתנה בחכמה"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L039",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לעשת בזהב ובכסף ובנחשת ובחרשת"
+        }
+      ],
+      "review_id": "rev_00038",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L055",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויקחו מלפני משה את כל התרומה"
+        }
+      ],
+      "review_id": "rev_00054",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 15252 f. 50r",
+  "source_labels_exposed": false,
+  "total_input_lines": 60,
+  "total_review_items": 7,
+  "verified_by": null,
+  "verified_date": null
+}

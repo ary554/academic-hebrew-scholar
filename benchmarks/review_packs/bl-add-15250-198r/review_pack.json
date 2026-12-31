@@ -1,0 +1,158 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-add-15250-198r",
+  "full_line_audit_items": 10,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L002",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בימי אסא אביו בער מן"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L027",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשר עשה אביו ויפשע"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L043",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אמר יהוה המטה אשר"
+        }
+      ],
+      "review_id": "rev_00042",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L067",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ההר וידבר אליו איש"
+        }
+      ],
+      "review_id": "rev_00066",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L016",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מלך על ישראל בשמרון"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L062",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בעל שער ואזור עור אזור"
+        }
+      ],
+      "review_id": "rev_00061",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L061",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "האלה ויאמרו אליו איש"
+        }
+      ],
+      "review_id": "rev_00060",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L011",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולא אבה יהושפט וישכב"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L033",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אלהם לכו דרשו בבעל"
+        }
+      ],
+      "review_id": "rev_00032",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L045",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כי מות תמות וילך אליה"
+        }
+      ],
+      "review_id": "rev_00044",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 15250 f. 198r",
+  "source_labels_exposed": false,
+  "total_input_lines": 93,
+  "total_review_items": 10,
+  "verified_by": null,
+  "verified_date": null
+}

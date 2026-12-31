@@ -18,6 +18,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "scripts"
 REFS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "references"
+BENCHMARKS_RESULTS_DIR = REPO_ROOT / "benchmarks" / "results"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -113,9 +114,15 @@ class TestStage2Helpers(unittest.TestCase):
 
 class TestStage2ResultsArtifact(unittest.TestCase):
     def setUp(self) -> None:
-        self.results_path = REFS_DIR / "stage2_results.json"
+        self.results_path = BENCHMARKS_RESULTS_DIR / "stage2_results.json"
         self.assertTrue(self.results_path.exists(), f"Missing {self.results_path}")
         self.data = json.loads(self.results_path.read_text(encoding="utf-8"))
+
+    def test_results_moved_outside_agent_references(self) -> None:
+        # Item 15: stage2/3/4 & ashkenazi result JSONs must NOT live inside .agents/.../references/
+        for fname in ("stage2_results.json", "stage3_results.json", "stage4_results.json", "ashkenazi_v51_results.json"):
+            self.assertFalse((REFS_DIR / fname).exists(), f"{fname} must be in benchmarks/results/, not references/")
+            self.assertTrue((BENCHMARKS_RESULTS_DIR / fname).exists(), f"Missing benchmarks/results/{fname}")
 
     def test_schema_and_coverage(self) -> None:
         self.assertEqual(self.data["schema_version"], "5.1")
@@ -126,6 +133,18 @@ class TestStage2ResultsArtifact(unittest.TestCase):
         self.assertEqual(set(self.data["segmentation_competition"].keys()), set(s2.SEG_ENGINES))
         self.assertEqual(set(self.data["recognition_competition"].keys()), set(s2.RECOGNITION_MODELS.keys()))
         self.assertIn("rediscover_genizah_ppocrv6_ft", self.data["cpu_infeasible_models"])
+        # Item 12: GPU competition models registered (PP-OCRv6, Surya, Qwen3-VL witness-only, HeOCR)
+        gpu_models = self.data.get("gpu_competition_models") or {}
+        for gm in ("rediscover_genizah_ppocrv6_ft", "surya_ocr", "qwen3_vl_8b_hebrew_v21b", "heocr"):
+            self.assertIn(gm, gpu_models)
+        self.assertEqual(gpu_models["qwen3_vl_8b_hebrew_v21b"]["role"], "witness_flag_only")
+        # Item 11: Pairwise CI significance present for all traditions + overall, emitting 'אין הכרעה' on overlaps
+        pw = self.data.get("pairwise_significance_by_tradition") or {}
+        for key in list(self.data["traditions"]) + ["overall"]:
+            self.assertIn(key, pw)
+            self.assertEqual(len(pw[key]), 21)
+        has_no_decision = any(c["verdict"] == "אין הכרעה" for c in pw["ashkenazi"])
+        self.assertTrue(has_no_decision, "Overlapping Ashkenazi CIs must explicitly report 'אין הכרעה'")
 
     def test_segmentation_winner_and_invariants(self) -> None:
         winner = self.data["segmentation_winner"]

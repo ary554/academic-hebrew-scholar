@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>review_disagreements.html — בדיקת מחלוקות עיוורת (v5.1)</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --paper: #ffffff;
+    --ink: #1d1b18;
+    --muted: #5c564c;
+    --border: #dcd5c9;
+    --accent: #1d4d4f;
+    --accent-soft: #e6f0f0;
+    --warn: #8c4a14;
+    --warn-soft: #fdf2e6;
+    --ok: #1f6b3b;
+    --ok-soft: #e8f6ed;
+    --diff: #fff0b3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .stat strong { color: var(--ink); }
+  main {
+    max-width: 1020px;
+    margin: 22px auto;
+    padding: 0 18px 40px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  button, .file-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.88rem;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button.primary, .file-label.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  input[type="file"] { display: none; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .mode-banner {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .mode-disagreement {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfd7d8;
+  }
+  .mode-audit {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid #f0cfa9;
+  }
+  .crop-frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #1a1917;
+    padding: 10px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow: auto;
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .crop-frame img {
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .crop-placeholder {
+    color: #bdb6aa;
+    font-family: system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .crop-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    align-items: center;
+  }
+  .option-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .option-btn {
+    text-align: right;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--paper);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+  }
+  .option-btn:hover { border-color: var(--accent); }
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .option-key {
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .hebrew-line {
+    font-size: 1.55rem;
+    letter-spacing: 0.01em;
+    word-spacing: 0.08em;
+    direction: rtl;
+    unicode-bidi: plaintext;
+    flex: 1;
+  }
+  mark.diff-char {
+    background: var(--diff);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .editor-box {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 6px;
+  }
+  .editor-box label {
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .editor-input {
+    width: 100%;
+    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", serif;
+    font-size: 1.55rem;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    direction: rtl;
+  }
+  .quick-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .quick-marks button {
+    padding: 4px 9px;
+    font-size: 0.82rem;
+  }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .approval-status {
+    font-family: system-ui, sans-serif;
+    font-size: 0.86rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+  .approval-pending { background: var(--warn-soft); color: var(--warn); }
+  .approval-ready { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+  .empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    color: var(--muted);
+    font-family: system-ui, sans-serif;
+  }
+  .shortcuts {
+    margin-top: 12px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>בדיקת מחלוקות עיוורת — BL Add MS 26973 f. 21r (draft_agent_gt)</h1>
+  <div class="meta-bar">
+    <span class="stat">התקדמות: <strong id="statProgress">0 / 0</strong></span>
+    <span class="stat">ביקורת שורה מלאה (10%): <strong id="statAudit">0</strong></span>
+    <span class="stat">זמן עבודה: <strong id="statTimer">00:00</strong></span>
+    <span id="approvalBadge" class="approval-status approval-pending">טרם נטען קובץ</span>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
+    <input id="packFile" type="file" accept=".json,application/json" />
+    <input id="scholarName" type="text" placeholder="שם החוקר/ת לאימות (verified_by)" style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:system-ui,sans-serif;font-size:0.86rem;min-width:210px;" />
+    <button id="btnExport" disabled>ייצא תעתיק מאומת (JSON)</button>
+    <button id="btnJumpUnresolved" disabled>עבור למחלוקת הבאה שטרם נפתרה</button>
+  </div>
+
+  <div id="stage" class="card">
+    <div class="empty-state">
+      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-review-pack</code>.</p>
+      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; דף מסומן כמאושר רק לאחר פתרון כל הסימונים.</p>
+    </div>
+  </div>
+</main>
+
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "seed": 42, "audit_rate": 0.1, "total_input_lines": 13, "total_review_items": 2, "full_line_audit_items": 2, "items": [{"review_id": "rev_00007", "folio_id": "bl-add-26973-21r", "line_id": "L008", "tradition": "italian", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "בלבבם תן להם כפעולם וכרוע מע ~"}]}, {"review_id": "rev_00006", "folio_id": "bl-add-26973-21r", "line_id": "L007", "tradition": "italian", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "פועלי און דברי שלום עם רעיהם ורעה"}]}], "folio_id": "bl-add-26973-21r", "shelfmark": "BL Add MS 26973 f. 21r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null};</script>
+<script>
+(function () {
+  "use strict";
+
+  const HEBREW_LABELS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ז׳", "ח׳", "ט׳"];
+  const state = {
+    pack: null,
+    index: 0,
+    decisions: {},       // review_id -> { chosen_option_id, final_text, edited, resolved_at_sec }
+    zoom: 1.0,
+    invert: false,
+    highContrast: false,
+    startedAtMs: null,
+    timerHandle: null,
+  };
+
+  const elStage = document.getElementById("stage");
+  const elPackFile = document.getElementById("packFile");
+  const elBtnExport = document.getElementById("btnExport");
+  const elBtnJump = document.getElementById("btnJumpUnresolved");
+  const elStatProgress = document.getElementById("statProgress");
+  const elStatAudit = document.getElementById("statAudit");
+  const elStatTimer = document.getElementById("statTimer");
+  const elApprovalBadge = document.getElementById("approvalBadge");
+
+  function elapsedSeconds() {
+    if (!state.startedAtMs) return 0;
+    return Math.max(0, Math.floor((Date.now() - state.startedAtMs) / 1000));
+  }
+
+  function formatTimer(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return m + ":" + s;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlightDiffs(text, allTexts) {
+    if (!allTexts || allTexts.length <= 1) return escapeHtml(text);
+    const chars = Array.from(text);
+    const others = allTexts.map((t) => Array.from(t));
+    return chars
+      .map((ch, idx) => {
+        const differs = others.some((arr) => arr[idx] !== ch);
+        const safe = escapeHtml(ch);
+        return differs ? '<mark class="diff-char">' + safe + "</mark>" : safe;
+      })
+      .join("");
+  }
+
+  function resolvedCount() {
+    if (!state.pack) return 0;
+    return state.pack.items.filter((it) => {
+      const d = state.decisions[it.review_id];
+      return d && typeof d.final_text === "string" && d.final_text.trim().length > 0;
+    }).length;
+  }
+
+  function updateHeader() {
+    if (!state.pack) return;
+    const total = state.pack.items.length;
+    const done = resolvedCount();
+    const auditCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("full_line_audit")
+    ).length;
+
+    elStatProgress.textContent = done + " / " + total;
+    elStatAudit.textContent = String(auditCount);
+    elStatTimer.textContent = formatTimer(elapsedSeconds());
+    elBtnExport.disabled = total === 0;
+    elBtnJump.disabled = done >= total;
+
+    if (total > 0 && done === total) {
+      elApprovalBadge.textContent = "מאושר (0 סימונים פתוחים)";
+      elApprovalBadge.className = "approval-status approval-ready";
+    } else {
+      elApprovalBadge.textContent = "ממתין לאישור (" + (total - done) + " פתוחים)";
+      elApprovalBadge.className = "approval-status approval-pending";
+    }
+  }
+
+  function renderCurrent() {
+    updateHeader();
+    if (!state.pack || !state.pack.items.length) {
+      elStage.innerHTML = '<div class="empty-state">אין פריטים לבדיקה בחבילה זו.</div>';
+      return;
+    }
+
+    const item = state.pack.items[state.index];
+    const dec = state.decisions[item.review_id] || null;
+    const isAudit = String(item.review_mode || "").includes("full_line_audit");
+    const allTexts = (item.options || []).map((o) => o.text || "");
+    const editorVal = dec ? dec.final_text : (allTexts[0] || "");
+
+    const filterCss =
+      (state.invert ? "invert(1) " : "") +
+      (state.highContrast ? "contrast(1.45) " : "");
+
+    const bannerClass = isAudit ? "mode-banner mode-audit" : "mode-banner mode-disagreement";
+    const bannerLabel = isAudit
+      ? "ביקורת שורה מלאה (מדגם 10%): יש לאמת את השורה כולה אות-באות מול הצילום"
+      : "בדיקת מחלוקת עיוורת: בחר את הקריאה המדויקת או תקן ידנית (מקור הקריאות מוסתר)";
+
+    const cropHtml = item.crop_url
+      ? '<img id="cropImg" src="' +
+        escapeHtml(item.crop_url) +
+        '" alt="חיתוך שורה מכתב היד" style="transform:scale(' +
+        state.zoom +
+        ");filter:" +
+        filterCss +
+        '" />'
+      : '<span class="crop-placeholder">אין קישור תמונה מצורף לפריט זה (' +
+        escapeHtml(item.folio_id || "") +
+        " · " +
+        escapeHtml(item.line_id || "") +
+        ")</span>";
+
+    const optionsHtml = (item.options || [])
+      .map((opt, i) => {
+        const label = "אפשרות " + (HEBREW_LABELS[i] || String(i + 1));
+        const isSel = dec && dec.chosen_option_id === opt.option_id && !dec.edited;
+        return (
+          '<button type="button" class="option-btn' +
+          (isSel ? " selected" : "") +
+          '" data-opt-id="' +
+          escapeHtml(opt.option_id) +
+          '" data-opt-idx="' +
+          i +
+          '">' +
+          '<span class="option-key">[' +
+          (i + 1) +
+          "] " +
+          label +
+          "</span>" +
+          '<span class="hebrew-line">' +
+          highlightDiffs(opt.text || "", allTexts) +
+          "</span></button>"
+        );
+      })
+      .join("");
+
+    elStage.innerHTML =
+      '<div class="' +
+      bannerClass +
+      '"><span>' +
+      bannerLabel +
+      "</span><span>פריט " +
+      (state.index + 1) +
+      " מתוך " +
+      state.pack.items.length +
+      " · " +
+      escapeHtml(item.folio_id || "") +
+      " / " +
+      escapeHtml(item.line_id || "") +
+      "</span></div>" +
+      '<div class="crop-controls">' +
+      '<button type="button" id="btnZoomIn">הגדל +</button>' +
+      '<button type="button" id="btnZoomOut">הקטן −</button>' +
+      '<button type="button" id="btnInvert">הפוך צבעים</button>' +
+      '<button type="button" id="btnContrast">ניגודיות גבוהה</button>' +
+      "</div>" +
+      '<div class="crop-frame">' +
+      cropHtml +
+      "</div>" +
+      '<div class="option-list">' +
+      optionsHtml +
+      "</div>" +
+      '<div class="editor-box">' +
+      '<label for="customReading">תעתיק דיפלומטי סופי לאישור (שכבה דיפלומטית בלבד — ללא פתיחת ראשי תיבות):</label>' +
+      '<input id="customReading" class="editor-input" type="text" value="' +
+      escapeHtml(editorVal) +
+      '" />' +
+      '<div class="quick-marks">' +
+      '<button type="button" data-ins="׳">׳ גרש</button>' +
+      '<button type="button" data-ins="״">״ גרשיים</button>' +
+      '<button type="button" data-ins="[...]">[...] נזק</button>' +
+      '<button type="button" data-ins="[?]">[?] מסופק</button>' +
+      '<button type="button" data-ins="<>">&lt;&gt; תוספת</button>' +
+      '<button type="button" data-ins="{}">{} מחיקה</button>' +
+      '<button type="button" data-ins="~">~ מילוי שורה</button>' +
+      "</div></div>" +
+      '<div class="nav-footer">' +
+      '<div><button type="button" id="btnPrev"' +
+      (state.index === 0 ? " disabled" : "") +
+      '>הקודם</button> <button type="button" id="btnNext"' +
+      (state.index >= state.pack.items.length - 1 ? " disabled" : "") +
+      ">הבא</button></div>" +
+      '<button type="button" id="btnConfirm" class="primary">אשר שורה זו ועבור לבאה (Enter)</button>' +
+      "</div>" +
+      '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
+
+    // Bind handlers
+    document.getElementById("btnZoomIn").onclick = () => {
+      state.zoom = Math.min(2.6, +(state.zoom + 0.2).toFixed(2));
+      renderCurrent();
+    };
+    document.getElementById("btnZoomOut").onclick = () => {
+      state.zoom = Math.max(0.6, +(state.zoom - 0.2).toFixed(2));
+      renderCurrent();
+    };
+    document.getElementById("btnInvert").onclick = () => {
+      state.invert = !state.invert;
+      renderCurrent();
+    };
+    document.getElementById("btnContrast").onclick = () => {
+      state.highContrast = !state.highContrast;
+      renderCurrent();
+    };
+
+    const elInput = document.getElementById("customReading");
+    elStage.querySelectorAll(".option-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute("data-opt-idx"));
+        const opt = item.options[idx];
+        elInput.value = opt.text || "";
+        state.decisions[item.review_id] = {
+          chosen_option_id: opt.option_id,
+          final_text: opt.text || "",
+          edited: false,
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        renderCurrent();
+      };
+    });
+
+    elStage.querySelectorAll(".quick-marks button").forEach((btn) => {
+      btn.onclick = () => {
+        const tok = btn.getAttribute("data-ins") || "";
+        const pos = elInput.selectionStart ?? elInput.value.length;
+        const end = elInput.selectionEnd ?? pos;
+        elInput.value = elInput.value.slice(0, pos) + tok + elInput.value.slice(end);
+        elInput.focus();
+      };
+    });
+
+    document.getElementById("btnPrev").onclick = () => {
+      if (state.index > 0) {
+        state.index -= 1;
+        renderCurrent();
+      }
+    };
+    document.getElementById("btnNext").onclick = () => {
+      if (state.index < state.pack.items.length - 1) {
+        state.index += 1;
+        renderCurrent();
+      }
+    };
+    document.getElementById("btnConfirm").onclick = () => confirmAndAdvance(elInput.value);
+  }
+
+  function confirmAndAdvance(textValue) {
+    if (!state.pack || !state.pack.items.length) return;
+    const item = state.pack.items[state.index];
+    const trimmed = String(textValue || "").trim();
+    if (!trimmed) return;
+    const matchedOpt = (item.options || []).find((o) => (o.text || "").trim() === trimmed);
+    state.decisions[item.review_id] = {
+      chosen_option_id: matchedOpt ? matchedOpt.option_id : "custom_edit",
+      final_text: trimmed,
+      edited: !matchedOpt,
+      review_mode: item.review_mode,
+      resolved_at_sec: elapsedSeconds(),
+    };
+    if (state.index < state.pack.items.length - 1) {
+      state.index += 1;
+    }
+    renderCurrent();
+  }
+
+  function loadPack(jsonObj) {
+    if (!jsonObj || !Array.isArray(jsonObj.items)) {
+      elStage.innerHTML = '<div class="empty-state">מבנה קובץ לא תקין: נדרש מערך items.</div>';
+      return;
+    }
+    state.pack = jsonObj;
+    state.index = 0;
+    state.decisions = {};
+    state.startedAtMs = Date.now();
+    if (state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(() => {
+      elStatTimer.textContent = formatTimer(elapsedSeconds());
+    }, 1000);
+    renderCurrent();
+  }
+
+  elPackFile.addEventListener("change", (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        loadPack(JSON.parse(String(reader.result || "{}")));
+      } catch (_err) {
+        elStage.innerHTML = '<div class="empty-state">שגיאה בפענוח קובץ ה-JSON.</div>';
+      }
+    };
+    reader.readAsText(f, "utf-8");
+  });
+
+  elBtnJump.addEventListener("click", () => {
+    if (!state.pack) return;
+    const idx = state.pack.items.findIndex((it) => !state.decisions[it.review_id]);
+    if (idx >= 0) {
+      state.index = idx;
+      renderCurrent();
+    }
+  });
+
+  elBtnExport.addEventListener("click", () => {
+    if (!state.pack) return;
+    const total = state.pack.items.length;
+    const done = resolvedCount();
+    const totalSec = elapsedSeconds();
+    const uniqueFolios = new Set(state.pack.items.map((it) => it.folio_id || ""));
+    const pagesCount = Math.max(1, uniqueFolios.size);
+    const elScholar = document.getElementById("scholarName");
+    const verifiedBy = elScholar ? String(elScholar.value || "").trim() || null : null;
+    const verifiedDate = new Date().toISOString().slice(0, 10);
+    const out = {
+      schema_version: "5.1",
+      blinded_review: true,
+      folio_id: state.pack.folio_id || null,
+      gt_status_before: state.pack.gt_status || "draft_agent_gt",
+      gt_status_after: (total > 0 && done === total && verifiedBy) ? "verified_diplomatic_gt" : "draft_agent_gt",
+      verified_by: verifiedBy,
+      verified_date: verifiedBy ? verifiedDate : null,
+      seed: state.pack.seed,
+      total_items: total,
+      resolved_items: done,
+      unresolved_flags: total - done,
+      approved: total > 0 && done === total,
+      elapsed_seconds: totalSec,
+      review_minutes_per_page: +(totalSec / 60.0 / pagesCount).toFixed(3),
+      decisions: state.pack.items.map((it) => {
+        const d = state.decisions[it.review_id] || null;
+        return {
+          review_id: it.review_id,
+          folio_id: it.folio_id,
+          line_id: it.line_id,
+          tradition: it.tradition,
+          review_mode: it.review_mode,
+          resolved: Boolean(d),
+          chosen_option_id: d ? d.chosen_option_id : null,
+          edited: d ? d.edited : false,
+          diplomatic_gt_text: d ? d.final_text : null,
+        };
+      }),
+    };
+    const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "verified_diplomatic_decisions.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    if (!state.pack || !state.pack.items.length) return;
+    const active = document.activeElement;
+    const isEditing = active && active.id === "customReading";
+
+    if (ev.key === "Enter" && !ev.shiftKey) {
+      const inp = document.getElementById("customReading");
+      if (inp) {
+        ev.preventDefault();
+        confirmAndAdvance(inp.value);
+      }
+      return;
+    }
+    if (isEditing) return;
+
+    if (ev.key >= "1" && ev.key <= "9") {
+      const idx = Number(ev.key) - 1;
+      const item = state.pack.items[state.index];
+      if (item.options && item.options[idx]) {
+        const inp = document.getElementById("customReading");
+        if (inp) inp.value = item.options[idx].text || "";
+        state.decisions[item.review_id] = {
+          chosen_option_id: item.options[idx].option_id,
+          final_text: item.options[idx].text || "",
+          edited: false,
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        renderCurrent();
+      }
+    } else if (ev.key === "ArrowLeft" && state.index < state.pack.items.length - 1) {
+      state.index += 1;
+      renderCurrent();
+    } else if (ev.key === "ArrowRight" && state.index > 0) {
+      state.index -= 1;
+      renderCurrent();
+    }
+  });
+  if (window.__EMBEDDED_REVIEW_PACK__) {
+    loadPack(window.__EMBEDDED_REVIEW_PACK__);
+  }
+})();
+</script>
+</body>
+</html>

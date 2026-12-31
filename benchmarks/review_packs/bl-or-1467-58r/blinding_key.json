@@ -1,0 +1,75 @@
+{
+  "items": {
+    "rev_00003": {
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L004",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00009": {
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L010",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00021": {
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L022",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00023": {
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L024",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00025": {
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L026",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00036": {
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L037",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00038": {
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L039",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "seed": 42
+}

@@ -1,0 +1,25 @@
+{
+  "items": {
+    "rev_00006": {
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L007",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00007": {
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L008",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "seed": 42
+}

@@ -1,0 +1,46 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-add-26938-17r",
+  "full_line_audit_items": 2,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L013",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וצבים עד לשע אלה בני חם למשפחתם"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L009",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואת הערקי ואת הסיני ואת הארודי ואת"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 26938 f. 17r",
+  "source_labels_exposed": false,
+  "total_input_lines": 14,
+  "total_review_items": 2,
+  "verified_by": null,
+  "verified_date": null
+}

@@ -65,6 +65,50 @@
       "exact_shelfmark_list_published": false,
       "verification_note": "Zenodo 17931017 metadata states training on documentary (HTR4PGP) and literary Cairo Genizah texts (Tannaitic, Talmud, Judeo-Arabic) without publishing an exact train/val shelfmark list. Therefore any Cairo Genizah / CUDL T-S / PGP fragment is conservatively flagged potential_overlap unless verified out-of-train."
     },
+    "midrash_zenodo_17734473": {
+      "name": "MiDRASH Automatic Transcriptions of the Cairo Geniza Fragments",
+      "doi": "10.5281/zenodo.17734473",
+      "url": "https://zenodo.org/records/17734473",
+      "license": "CC-BY-4.0",
+      "corpus_role": "automatic_htr_output_corpus_not_gt_training_set",
+      "collections": ["NLI Cairo Genizah (Ktiv 99-IDs)"],
+      "verified_date": "2026-12-30",
+      "overlap_with_clean_eval_manifest": {
+        "bsb_munich_manuscripts_present": false,
+        "british_library_manuscripts_present": false,
+        "vatican_codices_present": false,
+        "cairo_genizah_fragments_status": "potential_overlap_conservative_exclusion"
+      },
+      "verification_note": "Verified via Zenodo 17734473 record metadata (MiDRASH_Geniza_Transcriptions_0.8.txt.zip, 444.6 MB): contains automatic Kraken transcriptions of NLI Cairo Geniza fragments generated using MiDRASH_Gen_01, not European codex ground truth. All BSB Munich and British Library OPenn manuscripts in clean_eval_manifest.json have zero overlap; CUDL/PGP Cairo Genizah fragments remain conservatively flagged potential_overlap."
+    },
+    "mssearch_midrash_eu": {
+      "name": "MiDRASH Hebrew Manuscripts Search Portal (mssearch.midrash.eu)",
+      "url": "https://mssearch.midrash.eu/data/library.json",
+      "corpus_role": "automatic_htr_search_portal",
+      "verified_date": "2026-12-30",
+      "total_manuscripts_indexed": 2932,
+      "collections_breakdown": {
+        "BnF": 1361,
+        "Oxford_Bodl_ChCh_Merton": 817,
+        "Vatican_BAV": 754,
+        "BSB_Munich": 0,
+        "British_Library": 0
+      },
+      "overlap_with_clean_eval_manifest": {
+        "bsb_munich_count_found": 0,
+        "british_library_count_found": 0,
+        "vatican_matches_found": ["Vat.ebr.30"],
+        "vat_ebr_30_record": {
+          "doc_id": "Vat.ebr.30",
+          "ktiv_system_number": "990001285640205171",
+          "pages_indexed": 395,
+          "search_available": true,
+          "transcription_available": true,
+          "caveat": "Vat.ebr.30 is indexed in the MiDRASH automatic-HTR search portal (mssearch.midrash.eu). Although MiDRASH_Gen_01 (Zenodo 17931017) reports fine-tuning on Cairo Genizah material, Vat.ebr.30's presence in mssearch.midrash.eu is explicitly recorded here so researchers can evaluate Oriental/Yemenite both with and without Vat.ebr.30 (148 remaining BL Or 2211/1467 lines have 0% presence in mssearch.midrash.eu)."
+        }
+      },
+      "verification_note": "Programmatically audited live against https://mssearch.midrash.eu/data/library.json on 2026-12-30. Confirmed 0 BSB Munich and 0 British Library manuscripts among all 2,932 indexed manuscripts (17 of 18 current clean_eval GT folios are 100% absent from BiblIA 5167263, Zenodo 17734473, and mssearch.midrash.eu). BAV Vat.ebr.30 IS indexed on mssearch.midrash.eu (doc_id='Vat.ebr.30', 395 pages)."
+    },
     "rediscover_pgp_20899": {
       "name": "Rediscover PGP + IIIF Cairo Genizah Training Set (20,899 lines / 1,473 fragments)",
       "url": "https://huggingface.co/frohrweck/rediscover-hebrew-genizah-nc",
@@ -152,9 +196,10 @@
       "script_traditions": ["oriental_genizah_yemenite"],
       "reported_accuracy_on_train_family": 86.78,
       "training_datasets": ["midrash_htr4pgp_genizah"],
+      "audited_external_portals": ["midrash_zenodo_17734473", "mssearch_midrash_eu"],
       "training_tradition_subsets": [],
       "potential_overlap_collections": ["Cairo Genizah", "CUDL", "PGP", "JTS/ENA", "Bodleian"],
-      "notes": "Finetuned on Cairo Genizah documentary (HTR4PGP) and literary texts (Tannaitic, Talmud, Judeo-Arabic). Non-Genizah Oriental/Yemenite/Persian codices (BL Or 2525, BL Or 2211, BL Or 1467, Vat.ebr.30, Ben-Zvi 4051) are CLEAN; CUDL/PGP Genizah items are flagged potential_overlap unless proven excluded."
+      "notes": "Finetuned on Cairo Genizah documentary (HTR4PGP) and literary texts (Tannaitic, Talmud, Judeo-Arabic). Live audit (2026-12-30) against Zenodo 17734473 and mssearch.midrash.eu/data/library.json confirmed 0 BSB Munich and 0 British Library manuscripts indexed (17/18 GT folios 100% absent). BAV Vat.ebr.30 IS indexed on mssearch.midrash.eu (automatic-HTR portal, doc_id='Vat.ebr.30') and is documented in datasets.mssearch_midrash_eu. CUDL/PGP Genizah items remain conservatively flagged potential_overlap."
     },
     "rediscover_genizah_ft": {
       "filename": "hebrew_genizah_ft.mlmodel",
@@ -259,6 +304,58 @@
       "training_tradition_subsets": [],
       "potential_overlap_collections": [],
       "notes": "Rule-based segmentation frozen at v4.7-final. Zero ML training weights; clean on BiblIA, holdout, and external_holdout."
+    },
+    "surya_ocr": {
+      "filename": "datalab-to/surya",
+      "task": "segmentation_and_recognition",
+      "engine": "surya-gpu",
+      "source_type": "huggingface",
+      "source_id": "datalab-to/surya",
+      "source_url": "https://github.com/VikParuchuri/surya",
+      "license": "GPL-3.0 (code) / Modified AI-Pubs Open Rail-M (weights; research permitted)",
+      "unicode_normalization": "NFC",
+      "markup_dialect": "plain",
+      "script_traditions": ["ashkenazi", "italian", "sephardi", "oriental_genizah_yemenite"],
+      "training_datasets": [],
+      "training_tradition_subsets": [],
+      "potential_overlap_collections": [],
+      "hardware_requirement": "GPU (Colab T4 / A100)",
+      "notes": "Multilingual line detection, reading-order, and OCR candidate registered for Stage 2 GPU competition (weights license explicitly permits academic research)."
+    },
+    "qwen3_vl_8b_hebrew_v21b": {
+      "filename": "isaacmg/qwen3-vl-8b-hebrew-v21b-ckpt",
+      "task": "vision_witness_flag_only",
+      "role": "witness_flag_only",
+      "engine": "vlm-lora-gpu",
+      "source_type": "huggingface",
+      "source_id": "isaacmg/qwen3-vl-8b-hebrew-v21b-ckpt",
+      "source_url": "https://huggingface.co/isaacmg/qwen3-vl-8b-hebrew-v21b-ckpt",
+      "license": "Apache-2.0",
+      "unicode_normalization": "NFC",
+      "markup_dialect": "plain",
+      "script_traditions": ["ashkenazi", "italian", "sephardi", "oriental_genizah_yemenite"],
+      "training_datasets": [],
+      "training_tradition_subsets": [],
+      "potential_overlap_collections": [],
+      "hardware_requirement": "GPU (Colab T4/L4/A100, >=16 GB VRAM)",
+      "notes": "Apache-2.0 Hebrew Qwen3-VL-8B adapter. Strictly restricted to witness_flag_only role (Stages 6b/6c): may flag disagreements and propose alternatives in review UI, NEVER clears flags or mutates diplomatic text without scholar approval."
+    },
+    "heocr": {
+      "filename": "heocr",
+      "task": "recognition",
+      "engine": "heocr-gpu",
+      "source_type": "github",
+      "source_id": "heocr",
+      "source_url": "https://github.com/heocr",
+      "license": "Research / Open-Source",
+      "unicode_normalization": "NFC",
+      "markup_dialect": "plain",
+      "script_traditions": ["ashkenazi", "italian", "sephardi", "oriental_genizah_yemenite"],
+      "training_datasets": [],
+      "training_tradition_subsets": [],
+      "potential_overlap_collections": [],
+      "hardware_requirement": "GPU (Colab T4)",
+      "notes": "Dedicated Hebrew OCR candidate registered for Stage 2 GPU benchmark expansion alongside Kraken, Surya, and PP-OCRv6."
     }
   }
 }

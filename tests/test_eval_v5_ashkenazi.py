@@ -25,6 +25,7 @@ from unittest import mock
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "scripts"
 REFS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "references"
+BENCHMARKS_RESULTS_DIR = REPO_ROOT / "benchmarks" / "results"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -115,42 +116,92 @@ class TestAshkenaziLayer2(unittest.TestCase):
 
 
 class TestAshkenaziLayer3And4(unittest.TestCase):
-    def test_prepare_ketos_dataset_crops_augments_and_blocks_clean_holdout(self) -> None:
-        try:
-            from PIL import Image
-        except ImportError:
-            self.skipTest("Pillow not installed")
+    def test_contamination_guard_blocks_clean_eval_and_holdout_by_manuscript_id(self) -> None:
+        clean_manifest = REFS_DIR / "clean_eval_manifest.json"
+        # Canonical normalization: BSB_Cod.hebr.5(1) == BSB_Cod_hebr_5_1
+        self.assertEqual(
+            ap.normalize_manuscript_id("BSB_Cod.hebr.5(1)"),
+            ap.normalize_manuscript_id("BSB_Cod_hebr_5_1"),
+        )
 
+        # Must block exact clean_eval folio
+        with self.assertRaises(ValueError):
+            ap.check_training_contamination("bsb-cod-hebr-5-1-72r", forbid_eval_manifest=clean_manifest)
+
+        # Must block ANOTHER folio of the SAME clean_eval manuscript (manuscript-level isolation!)
+        with self.assertRaises(ValueError):
+            ap.check_training_contamination("bsb-cod-hebr-5-1-73r", forbid_eval_manifest=clean_manifest)
+
+        # Must block alternate punctuation spelling via manuscript_id
+        with self.assertRaises(ValueError):
+            ap.check_training_contamination(
+                "custom-train-folio-1r",
+                manuscript_id="BSB_Cod_hebr_5_1",
+                forbid_eval_manifest=clean_manifest,
+            )
+
+        # Must block another folio of BSB_Cod.hebr.2 (clean_eval)
+        with self.assertRaises(ValueError):
+            ap.check_training_contamination("bsb-cod-hebr-2-99v", forbid_eval_manifest=clean_manifest)
+
+        # Must block clean_holdout manuscript (exact and sibling folio)
+        with self.assertRaises(ValueError):
+            ap.check_training_contamination("bl-add-15282-181r", forbid_eval_manifest=clean_manifest)
+        with self.assertRaises(ValueError):
+            ap.check_training_contamination("bl-add-15282-10r", forbid_eval_manifest=clean_manifest)
+
+        # Must ALLOW a genuinely unrelated non-manifest Ashkenazi manuscript
+        ap.check_training_contamination(
+            "bsb-cod-hebr-400-12r",
+            manuscript_id="BSB_Cod.hebr.400",
+            forbid_eval_manifest=clean_manifest,
+        )
+
+    def test_prepare_ketos_dataset_crops_augments_and_blocks_clean_holdout(self) -> None:
+        clean_manifest = REFS_DIR / "clean_eval_manifest.json"
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             img_path = tmp / "page.jpg"
+
+            # 1. Contamination guard MUST block clean_eval folio, sibling folio of same manuscript, AND clean_holdout
+            # (Runs BEFORE PIL import so even environments without Pillow enforce it!)
+            for blocked_fid, blocked_ms in (
+                ("bsb-cod-hebr-5-1-72r", "BSB_Cod.hebr.5(1)"),
+                ("bsb-cod-hebr-5-1-73r", "BSB_Cod_hebr_5_1"),
+                ("bl-add-15282-181r", "BL_Add_MS_15282"),
+            ):
+                blocked_json = tmp / f"blocked_{blocked_fid}.json"
+                blocked_json.write_text(
+                    json.dumps({
+                        "folio_id": blocked_fid,
+                        "manuscript_id": blocked_ms,
+                        "tradition": "ashkenazi",
+                        "lines": [{"line_no": 1, "text": "בראשית", "bbox": [50, 50, 500, 90], "flagged_indices": []}],
+                    }),
+                    encoding="utf-8",
+                )
+                with self.assertRaises(ValueError):
+                    ap.prepare_ashkenazi_ketos_dataset(
+                        blocked_json,
+                        img_path,
+                        tmp / f"out_blocked_{blocked_fid}",
+                        work_size=(600, 400),
+                        forbid_eval_manifest=clean_manifest,
+                    )
+
+            try:
+                from PIL import Image
+            except ImportError:
+                self.skipTest("Pillow not installed (contamination blocking verified above)")
+
             Image.new("RGB", (600, 400), color=(240, 234, 220)).save(img_path)
 
-            # 1. Contamination guard MUST block any folio listed in frozen clean_holdout
-            blocked_json = tmp / "blocked.json"
-            blocked_json.write_text(
-                json.dumps({
-                    "folio_id": "bsb-cod-hebr-5-1-72r",
-                    "tradition": "ashkenazi",
-                    "lines": [{"line_no": 1, "text": "בראשית", "bbox": [50, 50, 500, 90], "flagged_indices": []}],
-                }),
-                encoding="utf-8",
-            )
-            clean_manifest = REFS_DIR / "clean_eval_manifest.json"
-            with self.assertRaises(ValueError):
-                ap.prepare_ashkenazi_ketos_dataset(
-                    blocked_json,
-                    img_path,
-                    tmp / "out_blocked",
-                    work_size=(600, 400),
-                    forbid_eval_manifest=clean_manifest,
-                )
-
-            # 2. Clean non-holdout folio builds real .png + .gt.txt + Kraken 7.3 command
+            # 2. Clean non-manifest manuscript builds real .png + .gt.txt + Kraken 7.3 command
             ok_json = tmp / "train_folio.json"
             ok_json.write_text(
                 json.dumps({
-                    "folio_id": "bsb-cod-hebr-5-1-73r-train",
+                    "folio_id": "bsb-cod-hebr-400-12r-train",
+                    "manuscript_id": "BSB_Cod.hebr.400",
                     "tradition": "ashkenazi",
                     "lines": [
                         {"line_no": i + 1, "text": f"שורה מאומתת {i + 1}", "bbox": [50, 30 + i * 50, 550, 70 + i * 50], "flagged_indices": []}
@@ -180,10 +231,24 @@ class TestAshkenaziLayer3And4(unittest.TestCase):
     def test_layer4_registry_and_local_checkpoint_autorouting(self) -> None:
         self.assertIn("ashkenazi-semicursive", run_htr.VERIFIED_MODELS)
         plan_path = REFS_DIR / "ashkenazi_semicursive_training_plan.json"
+        manifest_path = REFS_DIR / "clean_eval_manifest.json"
         self.assertTrue(plan_path.exists())
         plan_data = json.loads(plan_path.read_text(encoding="utf-8"))
+        manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(plan_data["target_model_key"], "ashkenazi-semicursive")
-        self.assertIn("BSB_Cod_hebr_5_1", plan_data["strict_eval_isolation"]["forbidden_holdout_manuscripts"])
+        iso = plan_data["strict_eval_isolation"]
+
+        # Verify zero contradiction between training plan and clean_eval_manifest.json splits!
+        ashk_eval = {
+            e["manuscript_id"] for e in manifest_data["entries"]
+            if e["tradition"] == "ashkenazi" and e["split"] == "clean_eval"
+        }
+        ashk_holdout = {
+            e["manuscript_id"] for e in manifest_data["entries"]
+            if e["tradition"] == "ashkenazi" and e["split"] == "clean_holdout"
+        }
+        self.assertEqual(set(iso["forbidden_clean_eval_manuscripts"]), ashk_eval)
+        self.assertEqual(set(iso["forbidden_clean_holdout_manuscripts"]), ashk_holdout)
         self.assertEqual(plan_data["recommended_hyperparameters"]["resize"], "union")
 
         # Without local checkpoint -> routes to geniza (MiDRASH_Gen_01) with 4-layer flags
@@ -203,12 +268,15 @@ class TestAshkenaziLayer3And4(unittest.TestCase):
             self.assertTrue(r_with_ckpt["ashkenazi_semicursive_checkpoint_ready"])
 
     def test_stage4_results_has_zero_missed_gt_lines(self) -> None:
-        s4_path = REFS_DIR / "stage4_results.json"
+        s4_path = BENCHMARKS_RESULTS_DIR / "stage4_results.json"
         self.assertTrue(s4_path.exists())
         s4 = json.loads(s4_path.read_text(encoding="utf-8"))
         self.assertEqual(s4["status_counts"].get("missed_gt_line", 0), 0)
         self.assertEqual(sum(s4["status_counts"].values()), 760)
         self.assertLess(s4["report"]["overall_clean"]["letters_cer"]["point"], 0.041)
+        # Item 13: external release URL hook registered in run_htr.py (since .mlmodel is gitignored)
+        self.assertIn("release_url", run_htr.VERIFIED_MODELS["ashkenazi-semicursive"])
+        self.assertTrue(run_htr.VERIFIED_MODELS["ashkenazi-semicursive"]["release_url"].startswith("https://"))
 
 
 if __name__ == "__main__":

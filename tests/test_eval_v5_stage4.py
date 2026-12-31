@@ -19,6 +19,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "scripts"
 REFS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "references"
+BENCHMARKS_RESULTS_DIR = REPO_ROOT / "benchmarks" / "results"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -54,9 +55,11 @@ class TestStage4SafetyGuards(unittest.TestCase):
         self.assertEqual(res["text"], "בראשית ברא אלהים את השמים")
         self.assertEqual(len(res["flagged_indices"]), len(res["text"]))
 
-    def test_full_helium_corroborated_resolution_clears_flag_while_novel_edit_is_flagged(self) -> None:
-        # Primary had 'זכוב', Secondary had 'זבוב'; Vision confirms 'זבוב' with high conf -> flag cleared!
-        res_corr = va.adjudicate_line_safely(
+    def test_default_witness_only_never_mutates_text_and_never_clears_flags(self) -> None:
+        # Sections 6b & 6c: default mode MUST be witness_flag_only=True.
+        # Even when Vision has high confidence and matches secondary/sentinel, it MUST NOT
+        # alter `text` and MUST NOT clear pre-existing HTR flags!
+        res = va.adjudicate_line_safely(
             "בעל זכוב אלהי",
             [5],
             {"adjudicated_text": "בעל זבוב אלהי", "confidence": "high", "uncertain_words": []},
@@ -65,11 +68,54 @@ class TestStage4SafetyGuards(unittest.TestCase):
             sentinel_text="בעל זבוב אלהי",
             vision_model="gemini-helium",
         )
+        self.assertTrue(res["vision_witness_only"])
+        self.assertFalse(res["vision_applied"])
+        self.assertEqual(res["text"], "בעל זכוב אלהי")
+        self.assertEqual(res["vision_proposal"], "בעל זבוב אלהי")
+        self.assertTrue(res["vision_proposed_edit"])
+        self.assertIn(5, res["flagged_indices"])
+        self.assertIn("pre_vision_flag", res["reasons_by_idx"]["5"])
+        self.assertIn("vision_witness_disagree", res["reasons_by_idx"]["5"])
+
+        # When Vision disagrees on an UNFLAGGED character, it ADDS a flag without mutating text!
+        res_add = va.adjudicate_line_safely(
+            "בעל זכוב אלהי",
+            [],
+            {"adjudicated_text": "בעל זגוב אלהי", "confidence": "high", "uncertain_words": []},
+            vision_model="gemini-helium",
+        )
+        self.assertEqual(res_add["text"], "בעל זכוב אלהי")
+        self.assertEqual(res_add["vision_proposal"], "בעל זגוב אלהי")
+        self.assertIn(5, res_add["flagged_indices"])
+        self.assertIn("vision_witness_disagree", res_add["reasons_by_idx"]["5"])
+
+        # When Vision agrees with HTR, pre-existing flags are STILL preserved (never cleared!)
+        res_agree = va.adjudicate_line_safely(
+            "בעל זכוב אלהי",
+            [5],
+            {"adjudicated_text": "בעל זכוב אלהי", "confidence": "high", "uncertain_words": []},
+            vision_model="gemini-helium",
+        )
+        self.assertEqual(res_agree["text"], "בעל זכוב אלהי")
+        self.assertEqual(res_agree["flagged_indices"], [5])
+        self.assertEqual(res_agree["status"], "vision_witness_confirmed")
+
+    def test_opt_in_legacy_auto_rewrite_guards(self) -> None:
+        # Opt-in witness_flag_only=False (experimental only, never default)
+        res_corr = va.adjudicate_line_safely(
+            "בעל זכוב אלהי",
+            [5],
+            {"adjudicated_text": "בעל זבוב אלהי", "confidence": "high", "uncertain_words": []},
+            primary_text="בעל זכוב אלהי",
+            secondary_text="בעל זבוב אלהי",
+            sentinel_text="בעל זבוב אלהי",
+            vision_model="gemini-helium",
+            witness_flag_only=False,
+        )
         self.assertTrue(res_corr["vision_applied"])
         self.assertEqual(res_corr["text"], "בעל זבוב אלהי")
         self.assertEqual(res_corr["flagged_indices"], [])
 
-        # Novel letter 'ג' unseen in all 3 HTR engines -> text kept, index MUST be flagged!
         res_novel = va.adjudicate_line_safely(
             "בעל זכוב אלהי",
             [5],
@@ -78,13 +124,13 @@ class TestStage4SafetyGuards(unittest.TestCase):
             secondary_text="בעל זבוב אלהי",
             sentinel_text="בעל זבוב אלהי",
             vision_model="gemini-helium",
+            witness_flag_only=False,
         )
         self.assertEqual(res_novel["text"], "בעל זגוב אלהי")
         self.assertIn(5, res_novel["flagged_indices"])
         self.assertIn("vision_novel_edit", res_novel["reasons_by_idx"]["5"])
 
     def test_lite_model_tier_guard_holds_hard_top2_disagreement(self) -> None:
-        # Primary != Secondary and Sentinel absent -> lite model cannot silently clear hard disagreement
         res_lite = va.adjudicate_line_safely(
             "דבר משה",
             [0],
@@ -94,6 +140,7 @@ class TestStage4SafetyGuards(unittest.TestCase):
             sentinel_text="",
             vision_model="gemini-3.5-flash-lite",
             strict_lite_guard=True,
+            witness_flag_only=False,
         )
         self.assertTrue(res_lite["vision_applied"])
         self.assertIn(0, res_lite["flagged_indices"])
@@ -109,6 +156,7 @@ class TestStage4SafetyGuards(unittest.TestCase):
             vision_model="gemini-helium",
         )
         self.assertEqual(res["flagged_indices"], [4, 5, 6])
+        self.assertIn("vision_uncertain_word", res["reasons_by_idx"]["4"])
 
     def test_scale_bbox_and_export_ketos_pack(self) -> None:
         box = va.scale_bbox_to_full_res([0, 0, 1200, 100], [1200, 1800], (2400, 3600))
@@ -146,7 +194,7 @@ class TestStage4SafetyGuards(unittest.TestCase):
 
 class TestStage4ResultsArtifact(unittest.TestCase):
     def setUp(self) -> None:
-        self.path = REFS_DIR / "stage4_results.json"
+        self.path = BENCHMARKS_RESULTS_DIR / "stage4_results.json"
         self.assertTrue(self.path.exists(), f"Missing {self.path}")
         self.data = json.loads(self.path.read_text(encoding="utf-8"))
 

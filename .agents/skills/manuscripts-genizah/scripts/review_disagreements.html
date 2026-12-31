@@ -268,6 +268,7 @@
   <div class="toolbar">
     <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
     <input id="packFile" type="file" accept=".json,application/json" />
+    <input id="scholarName" type="text" placeholder="שם החוקר/ת לאימות (verified_by)" style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:system-ui,sans-serif;font-size:0.86rem;min-width:210px;" />
     <button id="btnExport" disabled>ייצא תעתיק מאומת (JSON)</button>
     <button id="btnJumpUnresolved" disabled>עבור למחלוקת הבאה שטרם נפתרה</button>
   </div>
@@ -603,9 +604,17 @@
     const totalSec = elapsedSeconds();
     const uniqueFolios = new Set(state.pack.items.map((it) => it.folio_id || ""));
     const pagesCount = Math.max(1, uniqueFolios.size);
+    const elScholar = document.getElementById("scholarName");
+    const verifiedBy = elScholar ? String(elScholar.value || "").trim() || null : null;
+    const verifiedDate = new Date().toISOString().slice(0, 10);
     const out = {
       schema_version: "5.1",
       blinded_review: true,
+      folio_id: state.pack.folio_id || null,
+      gt_status_before: state.pack.gt_status || "draft_agent_gt",
+      gt_status_after: (total > 0 && done === total && verifiedBy) ? "verified_diplomatic_gt" : "draft_agent_gt",
+      verified_by: verifiedBy,
+      verified_date: verifiedBy ? verifiedDate : null,
       seed: state.pack.seed,
       total_items: total,
       resolved_items: done,
@@ -677,6 +686,9 @@
       renderCurrent();
     }
   });
+  if (window.__EMBEDDED_REVIEW_PACK__) {
+    loadPack(window.__EMBEDDED_REVIEW_PACK__);
+  }
 })();
 </script>
 </body>

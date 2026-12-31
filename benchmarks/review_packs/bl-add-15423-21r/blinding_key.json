@@ -1,0 +1,35 @@
+{
+  "items": {
+    "rev_00009": {
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L010",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00012": {
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L013",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00016": {
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L017",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "seed": 42
+}

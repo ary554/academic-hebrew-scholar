@@ -90,11 +90,14 @@ VERIFIED_MODELS: Dict[str, Dict[str, str]] = {
     },
     "ashkenazi-semicursive": {
         "doi": "local:ketos-ft:MiDRASH_Gen_01",
+        "release_url": "https://github.com/ary554/academic-hebrew-scholar/releases/latest/download/Ashkenazi_SemiCursive_v51.mlmodel",
+        "zenodo_doi": "pending_gpu_training_and_double_gate_release",
+        "publication_status": "plan_only_awaiting_colab_t4_training",
         "filename": "Ashkenazi_SemiCursive_v51.mlmodel",
         "license": "CC-BY-NC-SA-4.0 (Derived from MiDRASH_Gen_01)",
         "needs_bin": "false",
-        "scope": "Ashkenazi semi-cursive Rashi / commentary / Talmud hands (Layer 4 ketos fine-tune of MiDRASH_Gen_01)",
-        "description": "Locally fine-tuned Ashkenazi semi-cursive model produced by ashkenazi_pipeline.py train-ashkenazi-model / Colab T4 GPU notebook",
+        "scope": "Ashkenazi semi-cursive Rashi / commentary / Talmud hands (Layer 4 ketos fine-tune of MiDRASH_Gen_01 on 300-500 non-manifest lines)",
+        "description": "Dedicated Ashkenazi semi-cursive model trained via Colab T4 GPU notebook (Cell 5ג) and published as an external GitHub Release / Zenodo artifact (.mlmodel excluded from git via .gitignore); requires double-gate acceptance (CER + Silent Error Rate) before replacing MiDRASH_Gen_01.",
     },
 }
 
@@ -228,6 +231,8 @@ def resolve_v5_routing_plan(
         "rtl_column_reorder_and_gap_rescue": True,
         "ink_first_vision_on_domain_shift": norm_trad == "ashkenazi" or is_ashk_semi,
         "auto_scribe_anchor": norm_trad == "ashkenazi",
+        "default_escalation_profile": "stage3_high_recall",
+        "vision_mode": "witness_flag_only",
         "recommended_vision_model": "gemini-helium",
         "ashkenazi_semicursive_checkpoint_ready": local_ashk_ckpt.exists(),
         "stage2_evidence": STAGE2_EMPIRICAL_CER_BY_TRADITION.get(norm_trad, {}),

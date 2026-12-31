@@ -1,0 +1,105 @@
+{
+  "items": {
+    "rev_00001": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L002",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00010": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L011",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00015": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L016",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00026": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L027",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00032": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L033",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00042": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L043",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00044": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L045",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00060": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L061",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00061": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L062",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00066": {
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L067",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "seed": 42
+}

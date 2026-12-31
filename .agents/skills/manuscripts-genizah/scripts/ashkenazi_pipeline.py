@@ -43,6 +43,7 @@ import argparse
 import json
 import math
 import random
+import re
 import shutil
 import statistics
 import subprocess
@@ -55,6 +56,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 SCRIPTS_DIR = Path(__file__).resolve().parent
 REFS_DIR = SCRIPTS_DIR.parent / "references"
 REPO_ROOT = SCRIPTS_DIR.parents[3]
+BENCHMARKS_RESULTS_DIR = REPO_ROOT / "benchmarks" / "results"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -477,6 +479,7 @@ def adjudicate_ashkenazi_folio_v51(
     lines_per_strip: int = 6,
     concurrency: int = 3,
     thinking_level: str = "low",
+    witness_flag_only: bool = True,
     delete_image_after: bool = True,
     force_rerun: bool = False,
 ) -> Dict[str, Any]:
@@ -665,14 +668,16 @@ def adjudicate_ashkenazi_folio_v51(
         v_raw = vision_by_midx.get(m_idx)
         if meta["source"] == "uncovered_ink_rescue":
             vis_txt = va._normalize_letters(str((v_raw or {}).get("adjudicated_text") or ""), "canonical")
-            vis_conf = str((v_raw or {}).get("confidence") or "medium").lower()
-            flags = list(range(len(vis_txt))) if vis_conf != "high" else []
+            # Every rescued line has zero HTR consensus -> ALWAYS flag 100% for explicit scholar approval!
+            flags = list(range(len(vis_txt)))
             safe_res = {
-                "text": vis_txt,
+                "text": "" if witness_flag_only else vis_txt,
+                "vision_proposal": vis_txt,
                 "flagged_indices": flags,
                 "reasons_by_idx": {str(i): ["rescued_line_verify"] for i in flags},
-                "status": "rescued_vision_transcribed" if vis_txt else "rescued_empty",
-                "vision_applied": bool(vis_txt),
+                "status": "rescued_vision_proposal" if (witness_flag_only and vis_txt) else ("rescued_vision_transcribed" if vis_txt else "rescued_empty"),
+                "vision_applied": bool(vis_txt and not witness_flag_only),
+                "vision_witness_only": bool(witness_flag_only),
                 "drift_rejected": False,
             }
         else:
@@ -690,7 +695,7 @@ def adjudicate_ashkenazi_folio_v51(
                 domain_shift_page=domain_shift,
                 vision_model=model,
                 strict_lite_guard=True,
-                # On ink-first Ashkenazi semi-cursive, allow wider correction against noisy HTR
+                witness_flag_only=witness_flag_only,
                 max_full_line_drift=0.92 if domain_shift else 0.85,
             )
         status_counts[safe_res["status"]] += 1
@@ -701,10 +706,12 @@ def adjudicate_ashkenazi_folio_v51(
             "escalation_tier": meta["escalation_tier"],
             "top2_text": meta["top2_text"],
             "text": safe_res["text"],
+            "vision_proposal": safe_res.get("vision_proposal"),
             "flagged_indices": safe_res["flagged_indices"],
             "reasons_by_idx": safe_res["reasons_by_idx"],
             "status": safe_res["status"],
             "vision_applied": safe_res["vision_applied"],
+            "vision_witness_only": safe_res.get("vision_witness_only", True),
             "drift_rejected": safe_res["drift_rejected"],
             "vision_raw": v_raw,
         })
@@ -760,6 +767,103 @@ def _augment_line_image(im: Any, variant: int, rng: random.Random) -> Any:
     return out
 
 
+def normalize_manuscript_id(identifier: str) -> str:
+    """
+    Canonicalizes manuscript/folio identifiers so naming variants match identically:
+      `BSB_Cod.hebr.5(1)` == `BSB_Cod_hebr_5_1` == `bsb-cod-hebr-5-1`
+    """
+    return re.sub(r"[^a-z0-9]+", "_", (identifier or "").strip().lower()).strip("_")
+
+
+def _manuscript_aliases_for_entry(entry: Dict[str, Any]) -> set[str]:
+    """Generate canonical normalized aliases for a manifest entry at both manuscript and folio levels."""
+    aliases: set[str] = set()
+    ms_id = str(entry.get("manuscript_id") or "").strip()
+    fid = str(entry.get("id") or "").strip()
+    shelf = str(entry.get("shelfmark") or "").strip()
+    folio = str(entry.get("folio") or "").strip()
+
+    for raw in (ms_id, fid):
+        norm = normalize_manuscript_id(raw)
+        if norm:
+            aliases.add(norm)
+            # Collapse optional `_ms_` (e.g., `bl_add_ms_15282` <-> `bl_add_15282`)
+            if "_ms_" in norm:
+                aliases.add(norm.replace("_ms_", "_"))
+            # Strip repository prefixes (`bav_`, `cudl_`) and collapse `t_s_` <-> `ts_`
+            for pref in ("bav_", "cudl_"):
+                if norm.startswith(pref):
+                    stripped = norm[len(pref):]
+                    aliases.add(stripped)
+                    if stripped.startswith("t_s_"):
+                        aliases.add("ts_" + stripped[4:])
+
+    # Strip trailing folio token from folio id (e.g. `bl_add_15282_181r` -> `bl_add_15282`)
+    fid_norm = normalize_manuscript_id(fid)
+    fol_norm = normalize_manuscript_id(folio)
+    if fid_norm and fol_norm and fid_norm.endswith("_" + fol_norm):
+        stem = fid_norm[: -(len(fol_norm) + 1)]
+        if stem:
+            aliases.add(stem)
+
+    # Also strip trailing `f. <folio>` from shelfmark if present
+    if shelf:
+        shelf_base = re.sub(r"\bf\.?\s*\S+\s*$", "", shelf, flags=re.IGNORECASE).strip()
+        sn = normalize_manuscript_id(shelf_base)
+        if sn:
+            aliases.add(sn)
+            if "_ms_" in sn:
+                aliases.add(sn.replace("_ms_", "_"))
+
+    return {a for a in aliases if len(a) >= 4}
+
+
+def check_training_contamination(
+    folio_id: str,
+    *,
+    manuscript_id: Optional[str] = None,
+    shelfmark: Optional[str] = None,
+    forbid_eval_manifest: Optional[Path] = None,
+) -> None:
+    """
+    Pure-stdlib manuscript-level contamination guard.
+    Blocks training on ANY manuscript listed in `forbid_eval_manifest` — covering BOTH
+    `clean_eval` AND `clean_holdout` (and any other split in the manifest) — using
+    normalized manuscript identifiers so `BSB_Cod.hebr.5(1)`, `BSB_Cod_hebr_5_1`, and
+    any folio `bsb-cod-hebr-5-1-*` are all blocked identically.
+    """
+    if forbid_eval_manifest is None or not forbid_eval_manifest.exists():
+        return
+    mf = json.loads(forbid_eval_manifest.read_text(encoding="utf-8"))
+
+    candidates: set[str] = set()
+    for raw in (folio_id, manuscript_id or "", shelfmark or ""):
+        norm = normalize_manuscript_id(raw)
+        if norm:
+            candidates.add(norm)
+            if "_ms_" in norm:
+                candidates.add(norm.replace("_ms_", "_"))
+            for pref in ("bav_", "cudl_"):
+                if norm.startswith(pref):
+                    stripped = norm[len(pref):]
+                    candidates.add(stripped)
+                    if stripped.startswith("t_s_"):
+                        candidates.add("ts_" + stripped[4:])
+
+    for entry in mf.get("entries", []):
+        aliases = _manuscript_aliases_for_entry(entry)
+        for cand in candidates:
+            for alias in aliases:
+                if cand == alias or cand.startswith(alias + "_"):
+                    raise ValueError(
+                        f"CONTAMINATION BLOCKED: training folio '{folio_id}' "
+                        f"(manuscript_id='{manuscript_id or ''}') matches protected manifest "
+                        f"manuscript '{entry.get('manuscript_id')}' (id='{entry.get('id')}', "
+                        f"split='{entry.get('split')}'). Training on ANY clean_eval or "
+                        f"clean_holdout manuscript is strictly forbidden."
+                    )
+
+
 def prepare_ashkenazi_ketos_dataset(
     folio_json_path: Path,
     image_path: Path,
@@ -775,18 +879,19 @@ def prepare_ashkenazi_ketos_dataset(
     """
     Crops real full-resolution `.png` + `.gt.txt` line training pairs for `ketos train`
     from a Stage 4 / Ashkenazi adjudicated folio JSON, with optional mild paleographic
-    augmentation (`augment_copies`) and optional manuscript-isolation check against
-    `clean_eval_manifest.json` (for Layer 4 base-model training).
+    augmentation (`augment_copies`) and strict manuscript-level contamination guard
+    blocking ALL `clean_eval` and `clean_holdout` manuscripts in `forbid_eval_manifest`.
     """
-    from PIL import Image
-
     vdata = json.loads(folio_json_path.read_text(encoding="utf-8"))
     fid = vdata["folio_id"]
-    if forbid_eval_manifest is not None and forbid_eval_manifest.exists():
-        mf = json.loads(forbid_eval_manifest.read_text(encoding="utf-8"))
-        eval_ids = {e["id"] for e in mf.get("entries", []) if e.get("split") == "clean_holdout"}
-        if fid in eval_ids:
-            raise ValueError(f"CONTAMINATION BLOCKED: {fid} belongs to frozen clean_holdout split!")
+    check_training_contamination(
+        fid,
+        manuscript_id=vdata.get("manuscript_id"),
+        shelfmark=vdata.get("shelfmark"),
+        forbid_eval_manifest=forbid_eval_manifest,
+    )
+
+    from PIL import Image
 
     lines_dir = out_dir / "lines"
     lines_dir.mkdir(parents=True, exist_ok=True)
@@ -991,7 +1096,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_adj.add_argument("--stage2-work-dir", type=Path, default=s2.DEFAULT_WORK_DIR)
     p_adj.add_argument("--work-dir", type=Path, default=DEFAULT_ASHKENAZI_WORK_DIR)
     p_adj.add_argument("--force-rerun", action="store_true")
-    p_adj.add_argument("--out-json", type=Path, default=REFS_DIR / "ashkenazi_v51_results.json")
+    p_adj.add_argument("--out-json", type=Path, default=BENCHMARKS_RESULTS_DIR / "ashkenazi_v51_results.json")
 
     p_prep = sub.add_parser("prepare-ketos-dataset", help="Crop real .png + .gt.txt ketos pairs from folio JSON")
     p_prep.add_argument("--folio-json", type=Path, required=True)

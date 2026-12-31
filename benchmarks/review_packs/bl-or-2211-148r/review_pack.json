@@ -1,0 +1,88 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-or-2211-148r",
+  "full_line_audit_items": 5,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-2211-148r",
+      "line_id": "L022",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וידכון יתיה ויקרבון קורבניה ויכלו"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-2211-148r",
+      "line_id": "L030",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ברעוא קדמי אמר יי אלהים וישב"
+        }
+      ],
+      "review_id": "rev_00029",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-2211-148r",
+      "line_id": "L024",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יעשו הכהנים על המזבח את"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-2211-148r",
+      "line_id": "L025",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עולותיכם ואת שלמיכם ורצאתי"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-2211-148r",
+      "line_id": "L011",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "והשליכו הכהנים עליהם מלח והעלו"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Or. 2211 f. 148r",
+  "source_labels_exposed": false,
+  "total_input_lines": 48,
+  "total_review_items": 5,
+  "verified_by": null,
+  "verified_date": null
+}

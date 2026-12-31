@@ -2,7 +2,8 @@
   "schema_version": "5.1",
   "folio_id": "vat-ebr-30-50v",
   "manuscript_id": "BAV_Vat.ebr.30",
-  "folio": "50v",
+  "folio": "51r",
+  "folio_verification_note": "Verified against DigiVatLib IIIF manifest canvas/p0103 (label='51r', Vat.ebr.30_0103_fa_0051r.jp2); previously mislabeled 50v (which is canvas/p0102). Entry folio_id 'vat-ebr-30-50v' retained as legacy key for cached Stage 2-4 compatibility.",
   "tradition": "oriental_genizah_yemenite",
   "script_style": "oriental_square",
   "passage": "Bereshit Rabbah Parasha 41 (Gen 13:5-8)",
@@ -267,5 +268,9 @@
       "letters_len": 59,
       "diplomatic_marks": []
     }
-  ]
+  ],
+  "gt_status": "draft_agent_gt",
+  "verified_by": null,
+  "verified_date": null,
+  "review_minutes": null
 }

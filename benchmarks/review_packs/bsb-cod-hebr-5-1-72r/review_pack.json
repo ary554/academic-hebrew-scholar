@@ -1,0 +1,214 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bsb-cod-hebr-5-1-72r",
+  "full_line_audit_items": 13,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L048",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כתפות וחובר זו לזו במחט"
+        }
+      ],
+      "review_id": "rev_00047",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L102",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וכפילים כאותן שעושין לבו ~"
+        }
+      ],
+      "review_id": "rev_00101",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L059",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ארוג ולא יארגנו {ול} לבד ויח ~"
+        }
+      ],
+      "review_id": "rev_00058",
+      "review_mode": "disagreement_only",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L091",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שיראה הק׳ שבטים כתובים"
+        }
+      ],
+      "review_id": "rev_00090",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L031",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מלפניו כנגד לבו שאין נופלות"
+        }
+      ],
+      "review_id": "rev_00030",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L103",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לבורת אלא כאותן שעשין ~"
+        }
+      ],
+      "review_id": "rev_00102",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L050",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולא יארגם עמו אלא יארגם"
+        }
+      ],
+      "review_id": "rev_00049",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L126",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ומדרש אגדה"
+        }
+      ],
+      "review_id": "rev_00125",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L101",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חוטין ולא מעשה נקבים וכפ ~"
+        }
+      ],
+      "review_id": "rev_00100",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L010",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולמד מן המקרא וירקעו את"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L017",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אריגת שתי קירות שאין צו ~"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L063",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ועל השנית גד אשר יששכר"
+        }
+      ],
+      "review_id": "rev_00062",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L077",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ופתוחים פתוחי חותם כתר ~"
+        }
+      ],
+      "review_id": "rev_00076",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "line_id": "L022",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "צמודה לו מלמעלה דוגמת סי ~"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BSB Cod.hebr.5(1) f. 72r",
+  "source_labels_exposed": false,
+  "total_input_lines": 126,
+  "total_review_items": 14,
+  "verified_by": null,
+  "verified_date": null
+}

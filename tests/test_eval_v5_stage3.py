@@ -19,6 +19,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "scripts"
 REFS_DIR = REPO_ROOT / ".agents" / "skills" / "manuscripts-genizah" / "references"
+BENCHMARKS_RESULTS_DIR = REPO_ROOT / "benchmarks" / "results"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -152,7 +153,7 @@ class TestStage3SelectiveAdjudication(unittest.TestCase):
 
 class TestStage3ResultsArtifact(unittest.TestCase):
     def setUp(self) -> None:
-        self.path = REFS_DIR / "stage3_results.json"
+        self.path = BENCHMARKS_RESULTS_DIR / "stage3_results.json"
         self.assertTrue(self.path.exists(), f"Missing {self.path}")
         self.data = json.loads(self.path.read_text(encoding="utf-8"))
 

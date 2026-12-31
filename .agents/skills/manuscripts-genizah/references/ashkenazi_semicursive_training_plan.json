@@ -7,12 +7,16 @@
   "purpose": "Layer 4 dedicated Ashkenazi semi-cursive base model (Rashi, Tosafot, Halakha, Talmud) fixing MiDRASH_Gen_01's 15% semi-cursive domain shift (Alef->Vav, Mem->Alef/Vav, split Yod/Vav).",
   "strict_eval_isolation": {
     "manifest": "clean_eval_manifest.json",
-    "forbidden_holdout_manuscripts": [
-      "BL_Add_MS_15282",
-      "BSB_Cod_hebr_2",
-      "BSB_Cod_hebr_5_1"
+    "policy": "block_all_manifest_manuscripts_normalized",
+    "forbidden_clean_eval_manuscripts": [
+      "BSB_Cod.hebr.2",
+      "BSB_Cod.hebr.5(1)",
+      "BSB_Cod.hebr.95"
     ],
-    "note": "Any multi-manuscript base model MUST hold out entire manuscripts (never train on a folio from a manuscript kept in clean_holdout). Per-scribe few-shot fine-tuning on a user's own manuscript is explicitly allowed via Layer 3 `prepare-ketos-dataset`."
+    "forbidden_clean_holdout_manuscripts": [
+      "BL_Add_MS_15282"
+    ],
+    "note": "Reconciled with clean_eval_manifest.json: BSB_Cod.hebr.2, BSB_Cod.hebr.5(1), and BSB_Cod.hebr.95 are in clean_eval, while BL_Add_MS_15282 is in clean_holdout. check_training_contamination() dynamically blocks EVERY manuscript in clean_eval_manifest.json across BOTH clean_eval and clean_holdout with canonical name normalization (e.g. BSB_Cod.hebr.5(1) == BSB_Cod_hebr_5_1)."
   },
   "recommended_hyperparameters": {
     "tool": "ketos train",
@@ -23,11 +27,25 @@
     "batch_size": 4,
     "epochs": 25,
     "augment_copies": 2,
-    "target_training_lines": "300-500 verified Ashkenazi semi-cursive lines across 5+ distinct hands (BSB Munich, BL OPenn, NLI Ktiv)"
+    "target_training_lines": "300-500 verified Ashkenazi semi-cursive lines across 5+ distinct hands NOT present in clean_eval_manifest.json (BSB Munich, BL OPenn, NLI Ktiv)"
   },
   "colab_notebook": "notebooks/hebrew_manuscript_gpu_htr.ipynb",
+  "double_gate_acceptance": {
+    "status": "pending_colab_gpu_training",
+    "gate_1_cer": "Must achieve statistically significant lower Letters CER (non-overlapping 95% bootstrap CI) than MiDRASH_Gen_01 on Ashkenazi clean_eval (currently 11.52% vs draft_agent_gt).",
+    "gate_2_silent_error_and_flag_recall": "Must NOT increase Silent Error Rate or degrade Flag Recall under stage3_high_recall (witness_flag_only=True).",
+    "gate_3_frozen_holdout": "Single-shot verification on frozen Ashkenazi clean_holdout (BL_Add_MS_15282 f.181r) once human diplomatic GT is transcribed."
+  },
+  "artifact_publishing": {
+    "git_storage_policy": "Binary *.mlmodel files are excluded by .gitignore — never commit trained checkpoints directly to git.",
+    "publish_targets": [
+      "GitHub Release asset: https://github.com/ary554/academic-hebrew-scholar/releases/latest/download/Ashkenazi_SemiCursive_v51.mlmodel",
+      "Zenodo deposit (CC-BY-NC-SA-4.0, derived from MiDRASH_Gen_01 Zenodo 17931017)"
+    ],
+    "registry_hook": "Register final release URL + SHA-256 in VERIFIED_MODELS['ashkenazi-semicursive'] inside .agents/skills/manuscripts-genizah/scripts/run_htr.py."
+  },
   "cli_workflow": [
-    "python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py prepare-ketos-dataset --folio-json <STAGE4_FOLIO.json> --image <FOLIO_IMG> --out-dir <DATASET_DIR> --augment-copies 2",
+    "python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py prepare-ketos-dataset --folio-json <NON_MANIFEST_FOLIO.json> --image <FOLIO_IMG> --out-dir <DATASET_DIR> --augment-copies 2",
     "python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py train-ashkenazi-model --dataset-dir <DATASET_DIR> --device cuda:0 --epochs 25 --batch-size 4"
   ]
 }

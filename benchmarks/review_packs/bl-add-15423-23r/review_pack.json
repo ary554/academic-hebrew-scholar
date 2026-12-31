@@ -1,0 +1,60 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-add-15423-23r",
+  "full_line_audit_items": 3,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15423-23r",
+      "line_id": "L010",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את דינה מבית שכם ויצאו בני יעקב באו על החללים ויבזו העיר"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15423-23r",
+      "line_id": "L013",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שבו ויבזו ואת כל אשר בבית ויאמר יעקב אל שמעון ואל לוי עכרתם"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15423-23r",
+      "line_id": "L017",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit",
+      "tradition": "italian"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 15423 f. 23r",
+  "source_labels_exposed": false,
+  "total_input_lines": 27,
+  "total_review_items": 3,
+  "verified_by": null,
+  "verified_date": null
+}

@@ -450,5 +450,9 @@
       "letters_len": 27,
       "diplomatic_marks": []
     }
-  ]
+  ],
+  "gt_status": "draft_agent_gt",
+  "verified_by": null,
+  "verified_date": null,
+  "review_minutes": null
 }

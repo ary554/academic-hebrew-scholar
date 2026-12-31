@@ -1,0 +1,158 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bsb-cod-hebr-2-98r",
+  "full_line_audit_items": 9,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L002",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וסמיכיהון תלתא ול ~"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L027",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ורומא חמיש אמין ~"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L041",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תפקד ית בני ישר׳ ויסבון"
+        }
+      ],
+      "review_id": "rev_00040",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L073",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אל כל חכמי לב אשר"
+        }
+      ],
+      "review_id": "rev_00072",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L016",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כסף ואדניהם נחשת"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L067",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אלעזר ואיתמר בני אהר׳"
+        }
+      ],
+      "review_id": "rev_00066",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L059",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אחיך ואת בניו אתו"
+        }
+      ],
+      "review_id": "rev_00058",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L011",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וצבע זהורי ובוץ שזיר"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L040",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "להעלת נר תמיד וא<נ>ת"
+        }
+      ],
+      "review_id": "rev_00039",
+      "review_mode": "disagreement_only",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L043",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כתישא לאנהרא לאד ~"
+        }
+      ],
+      "review_id": "rev_00042",
+      "review_mode": "full_line_audit",
+      "tradition": "ashkenazi"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BSB Cod.hebr.2 f. 98r",
+  "source_labels_exposed": false,
+  "total_input_lines": 90,
+  "total_review_items": 10,
+  "verified_by": null,
+  "verified_date": null
+}

@@ -105,9 +105,70 @@ CPU_INFEASIBLE_NOTES = {
     "rediscover_genizah_ppocrv6_ft": (
         "PPOCRv6Model (hebrew_genizah_ppocrv6_ft.safetensors, 62.5 MB) exceeded >15 min "
         "on a single 1695x2089 page (31 lines) on 4-vCPU / 4 GB RAM without GPU/NNPACK; "
-        "marked GPU-required and excluded from CPU runtime competition."
+        "NOT disqualified — deferred to Google Colab T4 GPU execution (Cell 5ד in "
+        "notebooks/hebrew_manuscript_gpu_htr.ipynb)."
     )
 }
+
+# Item 12: Stage 2 GPU-accelerated competition candidates (executed in Colab T4/L4 GPU notebook)
+GPU_COMPETITION_MODELS: Dict[str, Dict[str, Any]] = {
+    "rediscover_genizah_ppocrv6_ft": {
+        "source": "hf:frohrweck/rediscover-hebrew-genizah-nc",
+        "license": "CC-BY-NC-4.0",
+        "role": "recognition",
+        "hardware": "colab_t4_gpu",
+        "status": "queued_for_colab_gpu_run",
+        "notes": "Run on Colab T4 GPU rather than disqualifying on CPU.",
+    },
+    "surya_ocr": {
+        "source": "github:VikParuchuri/surya",
+        "license": "GPL-3.0 (code) / Modified AI-Pubs Open Rail-M (weights; research permitted)",
+        "role": "segmentation_and_recognition",
+        "hardware": "colab_t4_gpu",
+        "status": "queued_for_colab_gpu_run",
+        "notes": "Research-permitted weights license; benchmarks both layout line detection and OCR.",
+    },
+    "qwen3_vl_8b_hebrew_v21b": {
+        "source": "hf:isaacmg/qwen3-vl-8b-hebrew-v21b-ckpt",
+        "license": "Apache-2.0",
+        "role": "witness_flag_only",
+        "hardware": "colab_t4_or_l4_gpu",
+        "status": "queued_for_colab_gpu_run",
+        "notes": "Strictly witness_flag_only (Stages 6b/6c): flags disagreements and suggests alternatives without ever mutating diplomatic text or clearing flags.",
+    },
+    "heocr": {
+        "source": "github:heocr",
+        "license": "Research / Open-Source",
+        "role": "recognition",
+        "hardware": "colab_t4_gpu",
+        "status": "queued_for_colab_gpu_run",
+        "notes": "Dedicated Hebrew OCR candidate evaluated on GPU alongside Kraken and Surya.",
+    },
+}
+
+
+def compute_stage2_pairwise_significance(
+    rec_results: Dict[str, Any],
+    traditions: Sequence[str],
+) -> Dict[str, List[Dict[str, Any]]]:
+    """
+    Item 11: For every tradition (plus 'overall'), compare every pair of Stage 2 models
+    using their 95% bootstrap CIs on `letters_cer` and emit 'אין הכרעה' whenever intervals overlap.
+    """
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for trad in list(traditions) + ["overall"]:
+        model_cis: Dict[str, Dict[str, Any]] = {}
+        for mid, rdata in rec_results.items():
+            rep = rdata.get("report") or {}
+            bucket = (
+                rep.get("overall_clean")
+                if trad == "overall"
+                else (rep.get("by_tradition_clean") or {}).get(trad)
+            )
+            if bucket and (bucket.get("letters_cer") or {}).get("n_items", 0) > 0:
+                model_cis[mid] = bucket["letters_cer"]
+        out[trad] = ep.compute_pairwise_ci_significance(model_cis, lower_is_better=True)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -477,7 +538,7 @@ def load_manifest_and_gt(
     provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
     gt_entries: List[Dict[str, Any]] = []
     for entry in manifest["entries"]:
-        if entry.get("gt_status") != "verified_diplomatic_gt":
+        if entry.get("gt_status") not in ("verified_diplomatic_gt", "draft_agent_gt"):
             continue
         gt_file = manifest_path.parent / entry["gt_path"]
         gt_data = json.loads(gt_file.read_text(encoding="utf-8"))
@@ -1262,6 +1323,8 @@ def evaluate_stage2(
                 "report": ev_ens,
             }
 
+    pairwise_sig = compute_stage2_pairwise_significance(rec_results, traditions)
+
     summary = {
         "schema_version": "5.1",
         "stage": "stage2_engine_competition",
@@ -1277,8 +1340,10 @@ def evaluate_stage2(
             t: [{"model_id": m, "letters_cer": round(c, 5)} for c, m in best_per_trad[t]]
             for t in traditions
         },
+        "pairwise_significance_by_tradition": pairwise_sig,
         "ensembles": ensembles,
         "cpu_infeasible_models": CPU_INFEASIBLE_NOTES,
+        "gpu_competition_models": GPU_COMPETITION_MODELS,
     }
 
     if out_json:

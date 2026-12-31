@@ -1,0 +1,88 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-add-15283-30r",
+  "full_line_audit_items": 5,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L004",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את עבדך כי במקלי עברתי את"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L010",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "זרעך כחול הים אשר לא יספר"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L027",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "גם את כל ההלכים אחרי העדרים"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L038",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את מעבר יבק ויקחם ויעברם"
+        }
+      ],
+      "review_id": "rev_00037",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L011",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מרב וילן שם בלילה ההוא ויקח"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "tradition": "sephardi"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 15283 f. 30r",
+  "source_labels_exposed": false,
+  "total_input_lines": 42,
+  "total_review_items": 5,
+  "verified_by": null,
+  "verified_date": null
+}

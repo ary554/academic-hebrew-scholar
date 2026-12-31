@@ -16,6 +16,7 @@
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
   "conventions_version": "5.1",
+  "marginal_qere_layer_policy": "separate_layer_excluded_from_main_letters_channel",
   "verified_gt_lines": 93,
   "lines": [
     {
@@ -52,7 +53,13 @@
       "region_type": "Main",
       "gt_text": "נצב מלך יהושפט עשר",
       "letters_len": 18,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "marginal_qere": {
+        "qere_text": "עשה ק",
+        "ketiv_word": "עשר",
+        "circellus_present": true,
+        "margin_side": "right"
+      }
     },
     {
       "reading_order": 5,
@@ -79,7 +86,13 @@
       "region_type": "Main",
       "gt_text": "כי נשברה אניות בעציון",
       "letters_len": 21,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "marginal_qere": {
+        "qere_text": "נשברו ק",
+        "ketiv_word": "נשברה",
+        "circellus_present": true,
+        "margin_side": "right"
+      }
     },
     {
       "reading_order": 8,
@@ -855,5 +868,9 @@
       "letters_len": 18,
       "diplomatic_marks": []
     }
-  ]
+  ],
+  "gt_status": "draft_agent_gt",
+  "verified_by": null,
+  "verified_date": null,
+  "review_minutes": null
 }

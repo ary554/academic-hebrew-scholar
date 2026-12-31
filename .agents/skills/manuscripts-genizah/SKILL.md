@@ -77,10 +77,19 @@ python3 "<SKILL_DIR>/scripts/enhance_manuscript.py" \
 **ממצאי תחרות המנועים הנקייה (שלב ב׳ — 18 דפים נקיים, 760 שורות, 0 זיהום):**
 - **זיהוי HTR (`--model auto`):** המודל **`geniza` (`MiDRASH_Gen_01.mlmodel`, Zenodo `17931017`, ללא בינאריזציה)** ניצח בכל 4 מסורות הכתב (`6.10%` CER כללי: `3.60%` ספרדי, `3.78%` מזרחי/תימני, `6.38%` איטלקי, `11.52%` אשכנזי), והביס פי 2.1–2.5 את מודלי המסורות הישנים מ-2021 (`Ashkenazi_01`, `Sephardi_01`, `Italian_01`) גם במסורת הבית שלהם. לכן ב-v5.1 `--model auto` מנתב את **כל המסורות** אל `geniza`, ומצמיד כשותף קונצנזוס משני את **`rediscover-codex` (`hebrew_codex_biblia_ft.mlmodel`, #2 בכל המסורות — `8.19%` CER)**.
 - **סגמנטציה (`--seg-model auto`):** המודל **`biblia-main` (`BiblIA_main_seg`)** ניצח ב-Stage 2A עם **Text Line F1 של `99.54%`** וסדר קריאה **`τ = 0.998`** (16/18 דפים בהתאמה מדויקת), ולכן הוא ברירת המחדל; לדפי צורת הדף עם גלוסות שוליים יש להעביר `--has-margins` (מנתב ל-`sofer-mahir`), ו-`enhance_manuscript.py` משמש כ-Fallback (`τ = 1.000`).
-- **שער הסלמה סלקטיבי (`selective_adjudicate.py`):** טקסט מקונצנזוס Top-2 (`5.52%` CER) + זקיף שלישי א-סימטרי (`BiblIA_01` לדגלול בלבד, ללא שינוי טקסט) + שומרי זוגות בלבול ומילים מחוברות — מגיע ל-`0.13%–0.16%` שגיאות שקטות ו-`97.4%–97.9%` Flag Recall בספרדי (`94.3%` באיטלקי) ומזהה אוטומטית חריגת תחום (`domain_shift_detected`) ל-Vision מלא או `ketos` few-shot.
+- **שער הסלמה סלקטיבי — ברירת המחדל (`selective_adjudicate.py`, פרופיל `stage3_high_recall`):** טקסט מקונצנזוס Top-2 (`5.28%` CER מול טיוטה) + זקיף שלישי א-סימטרי (`BiblIA_01` לדגלול בלבד, ללא שינוי טקסט) + שומרי זוגות בלבול ומילים מחוברות. בשלב 3 (`stage3_high_recall`, מול טיוטה `draft_agent_gt`) התקבלו **`0.94%` שגיאות שקטות ו-`88.2%` כיסוי סימון (`Flag Recall`)**, בעוד שבניסוי שכתוב אוטומטי של Vision (שלב 4 עם `gemini-helium`) השגיאות השקטות **עלו ל-`1.60%`**, כיסוי הסימון **ירד ל-`65.0%`**, ונרשמו **`135` עריכות מומצאות (`vision_novel_edit`)**.
+- **כלל ברזל למודל ראייה (סעיפים 6ב ו-6ג — `witness_flag_only=True`):** מודל ראייה (Gemini Vision או מתאם VLM אחר) משמש **כעד שמסמן ומציע בלבד (`vision_proposal`)**. **אסור לו לנקות סימון קיים או לשנות אות בטקסט הדיפלומטי בלי אישור מפורש של החוקר.**
+- **פילוח שקוף לפי מסורת (נמדד מול טיוטה `draft_agent_gt` טרם אימות חוקר — בניסוי השכתוב האוטומטי שנאסר כברירת מחדל):**
+
+| מסורת כתב | ז'אנר בסט הנוכחי | CER (מול טיוטה) | שגיאות שקטות (מול טיוטה) | הערה מתודולוגית |
+| :--- | :--- | :---: | :---: | :--- |
+| **אשכנזי** | מקרא + פירוש רש"י רהוט-למחצה | `10.1%` | `3.8%` | מדגים מדוע שכתוב Vision אוטומטי אסור; נדרש `stage3_high_recall` + אימון `ketos` |
+| **איטלקי** | מקרא ותהילים | `3.4%` | `1.4%` | חורג מיעד `0.3%` שגיאות שקטות בשכתוב אוטומטי |
+| **מזרחי / תימני** | מקרא + תרגום + מדרש | `3.4%` | `2.1%` | חורג מיעד `0.3%` שגיאות שקטות בשכתוב אוטומטי |
+| **ספרדי** | **מקרא בלבד** (הטיה חריפה!) | `0.14%` | `0.05%` | **אינו מייצג טקסט רבני, גניזה או כתיבה רהוטה** (מודל שפה מכיר מקרא בעל פה) |
 
 ```bash
-# בדיקת תוכנית הניתוב המלאה v5.1 למסורת ושפה
+# בדיקת תוכנית הניתוב המלאה v5.1 למסורת ושפה (ברירת מחדל: stage3_high_recall + witness_flag_only)
 python3 "<SKILL_DIR>/scripts/run_htr.py" route-model --tradition ashkenazi --language hebrew
 
 # דף בודד עם ניתוב אוטומטי v5.1 (MiDRASH_Gen_01 + biblia-main; הוסף --has-margins לצורת הדף)
@@ -93,18 +102,17 @@ python3 "<SKILL_DIR>/scripts/run_htr.py" batch-transcribe \
   --input-dir "<FOLIOS_DIR>" --model auto --seg-model auto --tradition sephardi --language hebrew \
   --out-dir "<SCRATCH_DIR>/htr_out"
 
-# בניית רשימת מטרות הסלמה סלקטיביות ל-Vision מקונצנזוס Top-2 + זקיף BiblIA_01
+# בניית רשימת מטרות הסלמה סלקטיביות (פרופיל ברירת המחדל: stage3_high_recall)
 python3 "<SKILL_DIR>/scripts/selective_adjudicate.py" select-targets \
   --primary "<SCRATCH_DIR>/htr_midrash.json" --secondary "<SCRATCH_DIR>/htr_rediscover.json" \
   --sentinel "<SCRATCH_DIR>/htr_biblia.json" --tradition sephardi --profile stage3_high_recall \
   --out "<SCRATCH_DIR>/vision_escalation_targets.json"
 
-# שלב ד׳ (v5.1): הכרעת Vision סלקטיבית על רצועות מוסלמות בלבד + מגן היסט/עריכה חדשה + ייצוא ketos
-# ממצא אמפירי v5.1: הפעל gemini-helium המלא להכרעה אקדמית (0.14% CER ו-0.05% Silent Error בספרד);
-# gemini-3.5-flash-lite מיועד לטיוטה מהירה בלבד עם strict_lite_guard=True ואינו מחליף ketos בכתב אשכנזי רהוט-למחצה.
+# שלב ד׳ (v5.1 — עד מסמן בלבד! witness_flag_only=True כברירת מחדל):
+# מודל הראייה מוסיף סימונים והצעה ב-vision_proposal בלבד; לעולם אינו משנה אות ואינו מנקה סימון ללא אישור חוקר.
 python3 "<SKILL_DIR>/scripts/vision_adjudicate.py" benchmark-stage4 \
   --profile stage3_high_recall --model gemini-helium --evaluate-only \
-  --out-json "<SKILL_DIR>/references/stage4_results.json"
+  --out-json "benchmarks/results/stage4_results.json"
 
 python3 "<SKILL_DIR>/scripts/vision_adjudicate.py" export-ketos-pack \
   --stage4-folio-json "<SCRATCH_DIR>/vision_folio.json" --out-dir "<SCRATCH_DIR>/ketos_pack"

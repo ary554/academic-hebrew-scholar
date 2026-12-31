@@ -3405,5 +3405,7 @@
     "sephardi",
     "italian",
     "oriental_genizah_yemenite"
-  ]
+  ],
+  "gt_verification_status": "draft_agent_gt",
+  "evaluation_basis_label": "מול טיוטה (draft_agent_gt — טרם אומתה בידי חוקר)"
 }

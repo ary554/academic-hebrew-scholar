@@ -1,0 +1,116 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "folio_id": "bl-or-1467-58r",
+  "full_line_audit_items": 6,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L037",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "{לא} אתיתון ית קהלא דיי למדברא הדין לי ~"
+        }
+      ],
+      "review_id": "rev_00036",
+      "review_mode": "disagreement_only",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L010",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ביומא שביעאה ויצבע לבושוהי ויסחי ב ~"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L039",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ממצרים להביא אתנו אל המקום הרע הזה"
+        }
+      ],
+      "review_id": "rev_00038",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L022",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יגע בו הטמא יטמא והנפש הנגעת תטמא"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L026",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הראשון וישב העם בקדש ותמת שם מרים"
+        }
+      ],
+      "review_id": "rev_00025",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L004",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_url": "",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L024",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "full_line_audit",
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Or. 1467 f. 58r",
+  "source_labels_exposed": false,
+  "total_input_lines": 52,
+  "total_review_items": 7,
+  "verified_by": null,
+  "verified_date": null
+}

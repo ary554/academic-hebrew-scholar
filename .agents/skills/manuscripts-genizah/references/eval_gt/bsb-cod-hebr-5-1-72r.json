@@ -23,8 +23,8 @@
       "column": 1,
       "line_in_column": 1,
       "region_type": "Main",
-      "gt_text": "מרדדין את הזהב כמין טסין",
-      "letters_len": 24,
+      "gt_text": "ומרדדין את הזהב כמין טסין",
+      "letters_len": 25,
       "diplomatic_marks": []
     },
     {
@@ -65,8 +65,8 @@
       "column": 1,
       "line_in_column": 5,
       "region_type": "Main",
-      "gt_text": "זהב עם שש חוטין של ארג ~",
-      "letters_len": 22,
+      "gt_text": "זהב עם שש חוטין של ארגמ׳ ~",
+      "letters_len": 23,
       "diplomatic_marks": [
         "LINEFILLER"
       ]
@@ -1264,5 +1264,13 @@
       "letters_len": 10,
       "diplomatic_marks": []
     }
+  ],
+  "gt_status": "draft_agent_gt",
+  "verified_by": null,
+  "verified_date": null,
+  "review_minutes": null,
+  "scholar_partial_fixes": [
+    "L001: מרדדין -> ומרדדין (scholar audit against BSB scan)",
+    "L005: ארג -> ארגמ׳ (scholar audit against BSB scan; full folio verification still pending)"
   ]
 }

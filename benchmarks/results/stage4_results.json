@@ -1164,5 +1164,8 @@
     "blinding_key_path": "/tmp/stage4_eval/stage4_blind_review_pack_blinding_key.json",
     "total_items": 478,
     "audit_items": 77
-  }
+  },
+  "gt_verification_status": "draft_agent_gt",
+  "evaluation_basis_label": "מול טיוטה (draft_agent_gt — טרם אומתה בידי חוקר)",
+  "vision_policy_notice": "HISTORICAL AUTO-REWRITE SNAPSHOT: This benchmark recorded unapproved Vision rewrites (Silent Error rose from 0.94% in Stage 3 to 1.60%, Flag Recall dropped from 88.2% to 65.0%, with 135 vision_novel_edit). Default production policy is now stage3_high_recall + witness_flag_only=True (Sections 6b/6c)."
 }

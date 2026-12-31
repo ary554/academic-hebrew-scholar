@@ -53,6 +53,12 @@ To enable apples-to-apples evaluation across **BiblIA** (`Zenodo 5167263`), **Mi
 | **Line-filler (graphic filler at left margin)** | `~` (canonical) | `x` / `///` / `[filler]` | `[]` / linefiller tag | Scored in `diplomatic_marks`; excluded from `letters` CER |
 | **Line / Column / Section Boundary** | Newline (`\n`) per physical line; column metadata in JSON | ALTO `<TextLine>` | ALTO / line-per-row | Evaluated line-by-line (reading order verified separately) |
 
+### 3.1 Masorah Parva, Marginal Qere & Circellus (`marginal_qere` Layer)
+
+Masoretic Bibles (e.g., `BL Add MS 15250 f. 198r`) contain Masorah Parva circelli (`֯`) over main-column Ketiv words (such as `עשר` in L4 and `נשברה` in L7) paired with marginal Qere notes (`עשה ק`, `נשברו ק`):
+- **Main-column `gt_text` (`letters` channel):** Records ONLY the **Ketiv** written in the text column (`עשר`, `נשברה`). Marginal Qere notes and Masorah circelli are **explicitly excluded** from the main-column `letters` CER so Ketiv orthography is never conflated with marginal reading instructions.
+- **Dedicated `marginal_qere` layer (JSON line field):** When present and verified on the scan, marginal Qere notes and circelli are recorded in a separate per-line `marginal_qere` object (`{"qere_text": "עשה ק", "ketiv_word": "עשר", "circellus_present": true, "margin_side": "right"}`) for scholarly apparatus export and future marginalia segmentation evaluation.
+
 ---
 
 ## 4. Three-Channel Automatic Evaluation (`CER` / `WER`)
@@ -66,6 +72,10 @@ To enable apples-to-apples evaluation across **BiblIA** (`Zenodo 5167263`), **Mi
    - Extracts all abbreviation marks (`׳`, `״`, overdot `U+02D9`, Judeo-Arabic combining dots `U+0307`, rafe `U+05BF`) anchored to their host character/word.
 3. **`diplomatic_marks` channel (`diplomatic_cer`, `diplomatic_f1`):**
    - Extracts structural diplomatic tokens (`LACUNA`, `ADD_OPEN`, `ADD_CLOSE`, `DEL_OPEN`, `DEL_CLOSE`, `UNCERTAIN`, `LINEFILLER`).
+
+### 4.1 Current Stage 6d Status & Genre Stratification
+- **Stage 6d (Diplomatic & Abbreviation Emission — OPEN):** Current off-the-shelf Kraken models (`MiDRASH_Gen_01`, `BiblIA_01`, `rediscover_*`) do not yet emit canonical `v5.1` diplomatic delimiters or consistent Hebrew geresh/gershayim marks; accordingly `abbreviations_f1` and `diplomatic_marks_f1` currently report `0.0%` until Stage 6d post-detection/fine-tuning is implemented.
+- **Mandatory Genre Stratification (`by_genre_clean`):** Because LLMs memorize the Hebrew Bible, EVERY evaluation report MUST report `biblical` vs. `non_biblical` separately with 95% bootstrap CIs (never pooling Biblical and Non-Biblical scores without a genre breakdown).
 
 ---
 

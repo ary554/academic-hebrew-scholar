@@ -2,7 +2,7 @@
   "bootstrap_resamples": 1000,
   "clean_folios": 18,
   "cpu_infeasible_models": {
-    "rediscover_genizah_ppocrv6_ft": "PPOCRv6Model (hebrew_genizah_ppocrv6_ft.safetensors, 62.5 MB) exceeded >15 min on a single 1695x2089 page (31 lines) on 4-vCPU / 4 GB RAM without GPU/NNPACK; marked GPU-required and excluded from CPU runtime competition."
+    "rediscover_genizah_ppocrv6_ft": "PPOCRv6Model (hebrew_genizah_ppocrv6_ft.safetensors, 62.5 MB) exceeded >15 min on a single 1695x2089 page (31 lines) on 4-vCPU / 4 GB RAM without GPU/NNPACK; NOT disqualified — deferred to Google Colab T4 GPU execution (Cell 5ד in notebooks/hebrew_manuscript_gpu_htr.ipynb)."
   },
   "ensembles": {
     "ensemble_top2_consensus_tau85": {
@@ -10931,5 +10931,2048 @@
     "sephardi",
     "italian",
     "oriental_genizah_yemenite"
-  ]
+  ],
+  "gt_verification_status": "draft_agent_gt",
+  "evaluation_basis_label": "מול טיוטה (draft_agent_gt — טרם אומתה בידי חוקר)",
+  "pairwise_significance_by_tradition": {
+    "ashkenazi": [
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "BiblIA_01",
+        "point_a": 0.246504,
+        "ci_a": [
+          0.218999,
+          0.277829
+        ],
+        "point_b": 0.171842,
+        "ci_b": [
+          0.149218,
+          0.197858
+        ],
+        "delta_abs": 0.074662,
+        "ci_gap": 0.021141,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Italian_01",
+        "point_a": 0.246504,
+        "ci_a": [
+          0.218999,
+          0.277829
+        ],
+        "point_b": 0.185115,
+        "ci_b": [
+          0.164204,
+          0.210376
+        ],
+        "delta_abs": 0.061389,
+        "ci_gap": 0.008623,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.246504,
+        "ci_a": [
+          0.218999,
+          0.277829
+        ],
+        "point_b": 0.115193,
+        "ci_b": [
+          0.096044,
+          0.140599
+        ],
+        "delta_abs": 0.131311,
+        "ci_gap": 0.0784,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.246504,
+        "ci_a": [
+          0.218999,
+          0.277829
+        ],
+        "point_b": 0.189144,
+        "ci_b": [
+          0.167019,
+          0.214818
+        ],
+        "delta_abs": 0.05736,
+        "ci_gap": 0.004181,
+        "statistically_significant": true,
+        "winner": "Sephardi_01",
+        "verdict": "מובהק: Sephardi_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.246504,
+        "ci_a": [
+          0.218999,
+          0.277829
+        ],
+        "point_b": 0.159753,
+        "ci_b": [
+          0.136569,
+          0.187778
+        ],
+        "delta_abs": 0.08675,
+        "ci_gap": 0.031221,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.246504,
+        "ci_a": [
+          0.218999,
+          0.277829
+        ],
+        "point_b": 0.179426,
+        "ci_b": [
+          0.159024,
+          0.205134
+        ],
+        "delta_abs": 0.067078,
+        "ci_gap": 0.013865,
+        "statistically_significant": true,
+        "winner": "rediscover_genizah_ft",
+        "verdict": "מובהק: rediscover_genizah_ft"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Italian_01",
+        "point_a": 0.171842,
+        "ci_a": [
+          0.149218,
+          0.197858
+        ],
+        "point_b": 0.185115,
+        "ci_b": [
+          0.164204,
+          0.210376
+        ],
+        "delta_abs": 0.013273,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.171842,
+        "ci_a": [
+          0.149218,
+          0.197858
+        ],
+        "point_b": 0.115193,
+        "ci_b": [
+          0.096044,
+          0.140599
+        ],
+        "delta_abs": 0.056648,
+        "ci_gap": 0.008619,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.171842,
+        "ci_a": [
+          0.149218,
+          0.197858
+        ],
+        "point_b": 0.189144,
+        "ci_b": [
+          0.167019,
+          0.214818
+        ],
+        "delta_abs": 0.017303,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.171842,
+        "ci_a": [
+          0.149218,
+          0.197858
+        ],
+        "point_b": 0.159753,
+        "ci_b": [
+          0.136569,
+          0.187778
+        ],
+        "delta_abs": 0.012088,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.171842,
+        "ci_a": [
+          0.149218,
+          0.197858
+        ],
+        "point_b": 0.179426,
+        "ci_b": [
+          0.159024,
+          0.205134
+        ],
+        "delta_abs": 0.007585,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.185115,
+        "ci_a": [
+          0.164204,
+          0.210376
+        ],
+        "point_b": 0.115193,
+        "ci_b": [
+          0.096044,
+          0.140599
+        ],
+        "delta_abs": 0.069922,
+        "ci_gap": 0.023604,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.185115,
+        "ci_a": [
+          0.164204,
+          0.210376
+        ],
+        "point_b": 0.189144,
+        "ci_b": [
+          0.167019,
+          0.214818
+        ],
+        "delta_abs": 0.004029,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.185115,
+        "ci_a": [
+          0.164204,
+          0.210376
+        ],
+        "point_b": 0.159753,
+        "ci_b": [
+          0.136569,
+          0.187778
+        ],
+        "delta_abs": 0.025361,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.185115,
+        "ci_a": [
+          0.164204,
+          0.210376
+        ],
+        "point_b": 0.179426,
+        "ci_b": [
+          0.159024,
+          0.205134
+        ],
+        "delta_abs": 0.005689,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.115193,
+        "ci_a": [
+          0.096044,
+          0.140599
+        ],
+        "point_b": 0.189144,
+        "ci_b": [
+          0.167019,
+          0.214818
+        ],
+        "delta_abs": 0.073951,
+        "ci_gap": 0.026419,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.115193,
+        "ci_a": [
+          0.096044,
+          0.140599
+        ],
+        "point_b": 0.159753,
+        "ci_b": [
+          0.136569,
+          0.187778
+        ],
+        "delta_abs": 0.04456,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.115193,
+        "ci_a": [
+          0.096044,
+          0.140599
+        ],
+        "point_b": 0.179426,
+        "ci_b": [
+          0.159024,
+          0.205134
+        ],
+        "delta_abs": 0.064233,
+        "ci_gap": 0.018425,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.189144,
+        "ci_a": [
+          0.167019,
+          0.214818
+        ],
+        "point_b": 0.159753,
+        "ci_b": [
+          0.136569,
+          0.187778
+        ],
+        "delta_abs": 0.029391,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.189144,
+        "ci_a": [
+          0.167019,
+          0.214818
+        ],
+        "point_b": 0.179426,
+        "ci_b": [
+          0.159024,
+          0.205134
+        ],
+        "delta_abs": 0.009718,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "rediscover_codex_biblia_ft",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.159753,
+        "ci_a": [
+          0.136569,
+          0.187778
+        ],
+        "point_b": 0.179426,
+        "ci_b": [
+          0.159024,
+          0.205134
+        ],
+        "delta_abs": 0.019673,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      }
+    ],
+    "sephardi": [
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "BiblIA_01",
+        "point_a": 0.131843,
+        "ci_a": [
+          0.107027,
+          0.155014
+        ],
+        "point_b": 0.090328,
+        "ci_b": [
+          0.071262,
+          0.10993
+        ],
+        "delta_abs": 0.041515,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Italian_01",
+        "point_a": 0.131843,
+        "ci_a": [
+          0.107027,
+          0.155014
+        ],
+        "point_b": 0.097856,
+        "ci_b": [
+          0.078043,
+          0.116107
+        ],
+        "delta_abs": 0.033987,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.131843,
+        "ci_a": [
+          0.107027,
+          0.155014
+        ],
+        "point_b": 0.03604,
+        "ci_b": [
+          0.027498,
+          0.044756
+        ],
+        "delta_abs": 0.095803,
+        "ci_gap": 0.062271,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.131843,
+        "ci_a": [
+          0.107027,
+          0.155014
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.072068,
+          0.106561
+        ],
+        "delta_abs": 0.042655,
+        "ci_gap": 0.000466,
+        "statistically_significant": true,
+        "winner": "Sephardi_01",
+        "verdict": "מובהק: Sephardi_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.131843,
+        "ci_a": [
+          0.107027,
+          0.155014
+        ],
+        "point_b": 0.072993,
+        "ci_b": [
+          0.055518,
+          0.089477
+        ],
+        "delta_abs": 0.05885,
+        "ci_gap": 0.01755,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.131843,
+        "ci_a": [
+          0.107027,
+          0.155014
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.074551,
+          0.103078
+        ],
+        "delta_abs": 0.042655,
+        "ci_gap": 0.003949,
+        "statistically_significant": true,
+        "winner": "rediscover_genizah_ft",
+        "verdict": "מובהק: rediscover_genizah_ft"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Italian_01",
+        "point_a": 0.090328,
+        "ci_a": [
+          0.071262,
+          0.10993
+        ],
+        "point_b": 0.097856,
+        "ci_b": [
+          0.078043,
+          0.116107
+        ],
+        "delta_abs": 0.007527,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.090328,
+        "ci_a": [
+          0.071262,
+          0.10993
+        ],
+        "point_b": 0.03604,
+        "ci_b": [
+          0.027498,
+          0.044756
+        ],
+        "delta_abs": 0.054288,
+        "ci_gap": 0.026506,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.090328,
+        "ci_a": [
+          0.071262,
+          0.10993
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.072068,
+          0.106561
+        ],
+        "delta_abs": 0.001141,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.090328,
+        "ci_a": [
+          0.071262,
+          0.10993
+        ],
+        "point_b": 0.072993,
+        "ci_b": [
+          0.055518,
+          0.089477
+        ],
+        "delta_abs": 0.017336,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.090328,
+        "ci_a": [
+          0.071262,
+          0.10993
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.074551,
+          0.103078
+        ],
+        "delta_abs": 0.001141,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.097856,
+        "ci_a": [
+          0.078043,
+          0.116107
+        ],
+        "point_b": 0.03604,
+        "ci_b": [
+          0.027498,
+          0.044756
+        ],
+        "delta_abs": 0.061816,
+        "ci_gap": 0.033287,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.097856,
+        "ci_a": [
+          0.078043,
+          0.116107
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.072068,
+          0.106561
+        ],
+        "delta_abs": 0.008668,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.097856,
+        "ci_a": [
+          0.078043,
+          0.116107
+        ],
+        "point_b": 0.072993,
+        "ci_b": [
+          0.055518,
+          0.089477
+        ],
+        "delta_abs": 0.024863,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.097856,
+        "ci_a": [
+          0.078043,
+          0.116107
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.074551,
+          0.103078
+        ],
+        "delta_abs": 0.008668,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.03604,
+        "ci_a": [
+          0.027498,
+          0.044756
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.072068,
+          0.106561
+        ],
+        "delta_abs": 0.053148,
+        "ci_gap": 0.027312,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.03604,
+        "ci_a": [
+          0.027498,
+          0.044756
+        ],
+        "point_b": 0.072993,
+        "ci_b": [
+          0.055518,
+          0.089477
+        ],
+        "delta_abs": 0.036953,
+        "ci_gap": 0.010762,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.03604,
+        "ci_a": [
+          0.027498,
+          0.044756
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.074551,
+          0.103078
+        ],
+        "delta_abs": 0.053148,
+        "ci_gap": 0.029795,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.089188,
+        "ci_a": [
+          0.072068,
+          0.106561
+        ],
+        "point_b": 0.072993,
+        "ci_b": [
+          0.055518,
+          0.089477
+        ],
+        "delta_abs": 0.016195,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.089188,
+        "ci_a": [
+          0.072068,
+          0.106561
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.074551,
+          0.103078
+        ],
+        "delta_abs": 0.0,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "rediscover_codex_biblia_ft",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.072993,
+        "ci_a": [
+          0.055518,
+          0.089477
+        ],
+        "point_b": 0.089188,
+        "ci_b": [
+          0.074551,
+          0.103078
+        ],
+        "delta_abs": 0.016195,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      }
+    ],
+    "italian": [
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "BiblIA_01",
+        "point_a": 0.145618,
+        "ci_a": [
+          0.134742,
+          0.156747
+        ],
+        "point_b": 0.084687,
+        "ci_b": [
+          0.074945,
+          0.095537
+        ],
+        "delta_abs": 0.060931,
+        "ci_gap": 0.039206,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Italian_01",
+        "point_a": 0.145618,
+        "ci_a": [
+          0.134742,
+          0.156747
+        ],
+        "point_b": 0.082595,
+        "ci_b": [
+          0.072288,
+          0.093613
+        ],
+        "delta_abs": 0.063023,
+        "ci_gap": 0.04113,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.145618,
+        "ci_a": [
+          0.134742,
+          0.156747
+        ],
+        "point_b": 0.063762,
+        "ci_b": [
+          0.055679,
+          0.073449
+        ],
+        "delta_abs": 0.081856,
+        "ci_gap": 0.061293,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.145618,
+        "ci_a": [
+          0.134742,
+          0.156747
+        ],
+        "point_b": 0.201502,
+        "ci_b": [
+          0.187947,
+          0.214463
+        ],
+        "delta_abs": 0.055884,
+        "ci_gap": 0.0312,
+        "statistically_significant": true,
+        "winner": "Ashkenazi_01",
+        "verdict": "מובהק: Ashkenazi_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.145618,
+        "ci_a": [
+          0.134742,
+          0.156747
+        ],
+        "point_b": 0.071763,
+        "ci_b": [
+          0.061688,
+          0.082874
+        ],
+        "delta_abs": 0.073855,
+        "ci_gap": 0.051869,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.145618,
+        "ci_a": [
+          0.134742,
+          0.156747
+        ],
+        "point_b": 0.155465,
+        "ci_b": [
+          0.143716,
+          0.167835
+        ],
+        "delta_abs": 0.009847,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Italian_01",
+        "point_a": 0.084687,
+        "ci_a": [
+          0.074945,
+          0.095537
+        ],
+        "point_b": 0.082595,
+        "ci_b": [
+          0.072288,
+          0.093613
+        ],
+        "delta_abs": 0.002093,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.084687,
+        "ci_a": [
+          0.074945,
+          0.095537
+        ],
+        "point_b": 0.063762,
+        "ci_b": [
+          0.055679,
+          0.073449
+        ],
+        "delta_abs": 0.020926,
+        "ci_gap": 0.001495,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.084687,
+        "ci_a": [
+          0.074945,
+          0.095537
+        ],
+        "point_b": 0.201502,
+        "ci_b": [
+          0.187947,
+          0.214463
+        ],
+        "delta_abs": 0.116814,
+        "ci_gap": 0.09241,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.084687,
+        "ci_a": [
+          0.074945,
+          0.095537
+        ],
+        "point_b": 0.071763,
+        "ci_b": [
+          0.061688,
+          0.082874
+        ],
+        "delta_abs": 0.012925,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.084687,
+        "ci_a": [
+          0.074945,
+          0.095537
+        ],
+        "point_b": 0.155465,
+        "ci_b": [
+          0.143716,
+          0.167835
+        ],
+        "delta_abs": 0.070778,
+        "ci_gap": 0.04818,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.082595,
+        "ci_a": [
+          0.072288,
+          0.093613
+        ],
+        "point_b": 0.063762,
+        "ci_b": [
+          0.055679,
+          0.073449
+        ],
+        "delta_abs": 0.018833,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.082595,
+        "ci_a": [
+          0.072288,
+          0.093613
+        ],
+        "point_b": 0.201502,
+        "ci_b": [
+          0.187947,
+          0.214463
+        ],
+        "delta_abs": 0.118907,
+        "ci_gap": 0.094335,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.082595,
+        "ci_a": [
+          0.072288,
+          0.093613
+        ],
+        "point_b": 0.071763,
+        "ci_b": [
+          0.061688,
+          0.082874
+        ],
+        "delta_abs": 0.010832,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.082595,
+        "ci_a": [
+          0.072288,
+          0.093613
+        ],
+        "point_b": 0.155465,
+        "ci_b": [
+          0.143716,
+          0.167835
+        ],
+        "delta_abs": 0.072871,
+        "ci_gap": 0.050104,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.063762,
+        "ci_a": [
+          0.055679,
+          0.073449
+        ],
+        "point_b": 0.201502,
+        "ci_b": [
+          0.187947,
+          0.214463
+        ],
+        "delta_abs": 0.13774,
+        "ci_gap": 0.114498,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.063762,
+        "ci_a": [
+          0.055679,
+          0.073449
+        ],
+        "point_b": 0.071763,
+        "ci_b": [
+          0.061688,
+          0.082874
+        ],
+        "delta_abs": 0.008001,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.063762,
+        "ci_a": [
+          0.055679,
+          0.073449
+        ],
+        "point_b": 0.155465,
+        "ci_b": [
+          0.143716,
+          0.167835
+        ],
+        "delta_abs": 0.091704,
+        "ci_gap": 0.070267,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.201502,
+        "ci_a": [
+          0.187947,
+          0.214463
+        ],
+        "point_b": 0.071763,
+        "ci_b": [
+          0.061688,
+          0.082874
+        ],
+        "delta_abs": 0.129739,
+        "ci_gap": 0.105074,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.201502,
+        "ci_a": [
+          0.187947,
+          0.214463
+        ],
+        "point_b": 0.155465,
+        "ci_b": [
+          0.143716,
+          0.167835
+        ],
+        "delta_abs": 0.046036,
+        "ci_gap": 0.020112,
+        "statistically_significant": true,
+        "winner": "rediscover_genizah_ft",
+        "verdict": "מובהק: rediscover_genizah_ft"
+      },
+      {
+        "model_a": "rediscover_codex_biblia_ft",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.071763,
+        "ci_a": [
+          0.061688,
+          0.082874
+        ],
+        "point_b": 0.155465,
+        "ci_b": [
+          0.143716,
+          0.167835
+        ],
+        "delta_abs": 0.083703,
+        "ci_gap": 0.060843,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      }
+    ],
+    "oriental_genizah_yemenite": [
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "BiblIA_01",
+        "point_a": 0.082521,
+        "ci_a": [
+          0.072562,
+          0.092575
+        ],
+        "point_b": 0.061241,
+        "ci_b": [
+          0.052532,
+          0.07061
+        ],
+        "delta_abs": 0.02128,
+        "ci_gap": 0.001952,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Italian_01",
+        "point_a": 0.082521,
+        "ci_a": [
+          0.072562,
+          0.092575
+        ],
+        "point_b": 0.057018,
+        "ci_b": [
+          0.048683,
+          0.065677
+        ],
+        "delta_abs": 0.025504,
+        "ci_gap": 0.006885,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.082521,
+        "ci_a": [
+          0.072562,
+          0.092575
+        ],
+        "point_b": 0.037849,
+        "ci_b": [
+          0.030792,
+          0.045629
+        ],
+        "delta_abs": 0.044672,
+        "ci_gap": 0.026933,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.082521,
+        "ci_a": [
+          0.072562,
+          0.092575
+        ],
+        "point_b": 0.083658,
+        "ci_b": [
+          0.072228,
+          0.095513
+        ],
+        "delta_abs": 0.001137,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.082521,
+        "ci_a": [
+          0.072562,
+          0.092575
+        ],
+        "point_b": 0.048246,
+        "ci_b": [
+          0.040902,
+          0.057056
+        ],
+        "delta_abs": 0.034276,
+        "ci_gap": 0.015506,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.082521,
+        "ci_a": [
+          0.072562,
+          0.092575
+        ],
+        "point_b": 0.066277,
+        "ci_b": [
+          0.058221,
+          0.075608
+        ],
+        "delta_abs": 0.016244,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Italian_01",
+        "point_a": 0.061241,
+        "ci_a": [
+          0.052532,
+          0.07061
+        ],
+        "point_b": 0.057018,
+        "ci_b": [
+          0.048683,
+          0.065677
+        ],
+        "delta_abs": 0.004224,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.061241,
+        "ci_a": [
+          0.052532,
+          0.07061
+        ],
+        "point_b": 0.037849,
+        "ci_b": [
+          0.030792,
+          0.045629
+        ],
+        "delta_abs": 0.023392,
+        "ci_gap": 0.006902,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.061241,
+        "ci_a": [
+          0.052532,
+          0.07061
+        ],
+        "point_b": 0.083658,
+        "ci_b": [
+          0.072228,
+          0.095513
+        ],
+        "delta_abs": 0.022417,
+        "ci_gap": 0.001617,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.061241,
+        "ci_a": [
+          0.052532,
+          0.07061
+        ],
+        "point_b": 0.048246,
+        "ci_b": [
+          0.040902,
+          0.057056
+        ],
+        "delta_abs": 0.012995,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.061241,
+        "ci_a": [
+          0.052532,
+          0.07061
+        ],
+        "point_b": 0.066277,
+        "ci_b": [
+          0.058221,
+          0.075608
+        ],
+        "delta_abs": 0.005036,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.057018,
+        "ci_a": [
+          0.048683,
+          0.065677
+        ],
+        "point_b": 0.037849,
+        "ci_b": [
+          0.030792,
+          0.045629
+        ],
+        "delta_abs": 0.019168,
+        "ci_gap": 0.003054,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.057018,
+        "ci_a": [
+          0.048683,
+          0.065677
+        ],
+        "point_b": 0.083658,
+        "ci_b": [
+          0.072228,
+          0.095513
+        ],
+        "delta_abs": 0.026641,
+        "ci_gap": 0.006551,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.057018,
+        "ci_a": [
+          0.048683,
+          0.065677
+        ],
+        "point_b": 0.048246,
+        "ci_b": [
+          0.040902,
+          0.057056
+        ],
+        "delta_abs": 0.008772,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.057018,
+        "ci_a": [
+          0.048683,
+          0.065677
+        ],
+        "point_b": 0.066277,
+        "ci_b": [
+          0.058221,
+          0.075608
+        ],
+        "delta_abs": 0.009259,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.037849,
+        "ci_a": [
+          0.030792,
+          0.045629
+        ],
+        "point_b": 0.083658,
+        "ci_b": [
+          0.072228,
+          0.095513
+        ],
+        "delta_abs": 0.045809,
+        "ci_gap": 0.026599,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.037849,
+        "ci_a": [
+          0.030792,
+          0.045629
+        ],
+        "point_b": 0.048246,
+        "ci_b": [
+          0.040902,
+          0.057056
+        ],
+        "delta_abs": 0.010396,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.037849,
+        "ci_a": [
+          0.030792,
+          0.045629
+        ],
+        "point_b": 0.066277,
+        "ci_b": [
+          0.058221,
+          0.075608
+        ],
+        "delta_abs": 0.028428,
+        "ci_gap": 0.012592,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.083658,
+        "ci_a": [
+          0.072228,
+          0.095513
+        ],
+        "point_b": 0.048246,
+        "ci_b": [
+          0.040902,
+          0.057056
+        ],
+        "delta_abs": 0.035413,
+        "ci_gap": 0.015172,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.083658,
+        "ci_a": [
+          0.072228,
+          0.095513
+        ],
+        "point_b": 0.066277,
+        "ci_b": [
+          0.058221,
+          0.075608
+        ],
+        "delta_abs": 0.017381,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "rediscover_codex_biblia_ft",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.048246,
+        "ci_a": [
+          0.040902,
+          0.057056
+        ],
+        "point_b": 0.066277,
+        "ci_b": [
+          0.058221,
+          0.075608
+        ],
+        "delta_abs": 0.018031,
+        "ci_gap": 0.001165,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      }
+    ],
+    "overall": [
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "BiblIA_01",
+        "point_a": 0.144605,
+        "ci_a": [
+          0.135436,
+          0.153564
+        ],
+        "point_b": 0.095529,
+        "ci_b": [
+          0.087844,
+          0.103192
+        ],
+        "delta_abs": 0.049076,
+        "ci_gap": 0.032243,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Italian_01",
+        "point_a": 0.144605,
+        "ci_a": [
+          0.135436,
+          0.153564
+        ],
+        "point_b": 0.09754,
+        "ci_b": [
+          0.090124,
+          0.105338
+        ],
+        "delta_abs": 0.047066,
+        "ci_gap": 0.030097,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.144605,
+        "ci_a": [
+          0.135436,
+          0.153564
+        ],
+        "point_b": 0.060962,
+        "ci_b": [
+          0.055608,
+          0.06728
+        ],
+        "delta_abs": 0.083643,
+        "ci_gap": 0.068155,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.144605,
+        "ci_a": [
+          0.135436,
+          0.153564
+        ],
+        "point_b": 0.146004,
+        "ci_b": [
+          0.13697,
+          0.154623
+        ],
+        "delta_abs": 0.001398,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.144605,
+        "ci_a": [
+          0.135436,
+          0.153564
+        ],
+        "point_b": 0.081895,
+        "ci_b": [
+          0.074664,
+          0.089657
+        ],
+        "delta_abs": 0.06271,
+        "ci_gap": 0.045778,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Ashkenazi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.144605,
+        "ci_a": [
+          0.135436,
+          0.153564
+        ],
+        "point_b": 0.123192,
+        "ci_b": [
+          0.115533,
+          0.131218
+        ],
+        "delta_abs": 0.021413,
+        "ci_gap": 0.004217,
+        "statistically_significant": true,
+        "winner": "rediscover_genizah_ft",
+        "verdict": "מובהק: rediscover_genizah_ft"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Italian_01",
+        "point_a": 0.095529,
+        "ci_a": [
+          0.087844,
+          0.103192
+        ],
+        "point_b": 0.09754,
+        "ci_b": [
+          0.090124,
+          0.105338
+        ],
+        "delta_abs": 0.00201,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.095529,
+        "ci_a": [
+          0.087844,
+          0.103192
+        ],
+        "point_b": 0.060962,
+        "ci_b": [
+          0.055608,
+          0.06728
+        ],
+        "delta_abs": 0.034567,
+        "ci_gap": 0.020564,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.095529,
+        "ci_a": [
+          0.087844,
+          0.103192
+        ],
+        "point_b": 0.146004,
+        "ci_b": [
+          0.13697,
+          0.154623
+        ],
+        "delta_abs": 0.050474,
+        "ci_gap": 0.033778,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.095529,
+        "ci_a": [
+          0.087844,
+          0.103192
+        ],
+        "point_b": 0.081895,
+        "ci_b": [
+          0.074664,
+          0.089657
+        ],
+        "delta_abs": 0.013635,
+        "ci_gap": 0.0,
+        "statistically_significant": false,
+        "winner": null,
+        "verdict": "אין הכרעה"
+      },
+      {
+        "model_a": "BiblIA_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.095529,
+        "ci_a": [
+          0.087844,
+          0.103192
+        ],
+        "point_b": 0.123192,
+        "ci_b": [
+          0.115533,
+          0.131218
+        ],
+        "delta_abs": 0.027662,
+        "ci_gap": 0.012341,
+        "statistically_significant": true,
+        "winner": "BiblIA_01",
+        "verdict": "מובהק: BiblIA_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "MiDRASH_Gen_01",
+        "point_a": 0.09754,
+        "ci_a": [
+          0.090124,
+          0.105338
+        ],
+        "point_b": 0.060962,
+        "ci_b": [
+          0.055608,
+          0.06728
+        ],
+        "delta_abs": 0.036577,
+        "ci_gap": 0.022844,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.09754,
+        "ci_a": [
+          0.090124,
+          0.105338
+        ],
+        "point_b": 0.146004,
+        "ci_b": [
+          0.13697,
+          0.154623
+        ],
+        "delta_abs": 0.048464,
+        "ci_gap": 0.031631,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.09754,
+        "ci_a": [
+          0.090124,
+          0.105338
+        ],
+        "point_b": 0.081895,
+        "ci_b": [
+          0.074664,
+          0.089657
+        ],
+        "delta_abs": 0.015645,
+        "ci_gap": 0.000467,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Italian_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.09754,
+        "ci_a": [
+          0.090124,
+          0.105338
+        ],
+        "point_b": 0.123192,
+        "ci_b": [
+          0.115533,
+          0.131218
+        ],
+        "delta_abs": 0.025652,
+        "ci_gap": 0.010195,
+        "statistically_significant": true,
+        "winner": "Italian_01",
+        "verdict": "מובהק: Italian_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "Sephardi_01",
+        "point_a": 0.060962,
+        "ci_a": [
+          0.055608,
+          0.06728
+        ],
+        "point_b": 0.146004,
+        "ci_b": [
+          0.13697,
+          0.154623
+        ],
+        "delta_abs": 0.085041,
+        "ci_gap": 0.06969,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.060962,
+        "ci_a": [
+          0.055608,
+          0.06728
+        ],
+        "point_b": 0.081895,
+        "ci_b": [
+          0.074664,
+          0.089657
+        ],
+        "delta_abs": 0.020933,
+        "ci_gap": 0.007384,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "MiDRASH_Gen_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.060962,
+        "ci_a": [
+          0.055608,
+          0.06728
+        ],
+        "point_b": 0.123192,
+        "ci_b": [
+          0.115533,
+          0.131218
+        ],
+        "delta_abs": 0.06223,
+        "ci_gap": 0.048253,
+        "statistically_significant": true,
+        "winner": "MiDRASH_Gen_01",
+        "verdict": "מובהק: MiDRASH_Gen_01"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_codex_biblia_ft",
+        "point_a": 0.146004,
+        "ci_a": [
+          0.13697,
+          0.154623
+        ],
+        "point_b": 0.081895,
+        "ci_b": [
+          0.074664,
+          0.089657
+        ],
+        "delta_abs": 0.064109,
+        "ci_gap": 0.047313,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      },
+      {
+        "model_a": "Sephardi_01",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.146004,
+        "ci_a": [
+          0.13697,
+          0.154623
+        ],
+        "point_b": 0.123192,
+        "ci_b": [
+          0.115533,
+          0.131218
+        ],
+        "delta_abs": 0.022812,
+        "ci_gap": 0.005752,
+        "statistically_significant": true,
+        "winner": "rediscover_genizah_ft",
+        "verdict": "מובהק: rediscover_genizah_ft"
+      },
+      {
+        "model_a": "rediscover_codex_biblia_ft",
+        "model_b": "rediscover_genizah_ft",
+        "point_a": 0.081895,
+        "ci_a": [
+          0.074664,
+          0.089657
+        ],
+        "point_b": 0.123192,
+        "ci_b": [
+          0.115533,
+          0.131218
+        ],
+        "delta_abs": 0.041297,
+        "ci_gap": 0.025876,
+        "statistically_significant": true,
+        "winner": "rediscover_codex_biblia_ft",
+        "verdict": "מובהק: rediscover_codex_biblia_ft"
+      }
+    ]
+  },
+  "gpu_competition_models": {
+    "rediscover_genizah_ppocrv6_ft": {
+      "source": "hf:frohrweck/rediscover-hebrew-genizah-nc",
+      "license": "CC-BY-NC-4.0",
+      "role": "recognition",
+      "hardware": "colab_t4_gpu",
+      "status": "queued_for_colab_gpu_run",
+      "notes": "Run on Colab T4 GPU rather than disqualifying on CPU."
+    },
+    "surya_ocr": {
+      "source": "github:VikParuchuri/surya",
+      "license": "GPL-3.0 (code) / Modified AI-Pubs Open Rail-M (weights; research permitted)",
+      "role": "segmentation_and_recognition",
+      "hardware": "colab_t4_gpu",
+      "status": "queued_for_colab_gpu_run",
+      "notes": "Research-permitted weights license; benchmarks both layout line detection and OCR."
+    },
+    "qwen3_vl_8b_hebrew_v21b": {
+      "source": "hf:isaacmg/qwen3-vl-8b-hebrew-v21b-ckpt",
+      "license": "Apache-2.0",
+      "role": "witness_flag_only",
+      "hardware": "colab_t4_or_l4_gpu",
+      "status": "queued_for_colab_gpu_run",
+      "notes": "Strictly witness_flag_only (Stages 6b/6c): flags disagreements and suggests alternatives without ever mutating diplomatic text or clearing flags."
+    },
+    "heocr": {
+      "source": "github:heocr",
+      "license": "Research / Open-Source",
+      "role": "recognition",
+      "hardware": "colab_t4_gpu",
+      "status": "queued_for_colab_gpu_run",
+      "notes": "Dedicated Hebrew OCR candidate evaluated on GPU alongside Kraken and Surya."
+    }
+  }
 }

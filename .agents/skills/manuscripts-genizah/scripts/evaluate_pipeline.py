@@ -831,6 +831,78 @@ def bootstrap_f1_ci(
     }
 
 
+def compute_pairwise_ci_significance(
+    model_cis: Dict[str, Dict[str, Any]],
+    *,
+    lower_is_better: bool = True,
+) -> List[Dict[str, Any]]:
+    """
+    Item 11 pairwise statistical significance check across models using 95% bootstrap CIs.
+    For every pair (model_a, model_b):
+      - If CI_95(A) and CI_95(B) are strictly disjoint (gap exceeds CI overlap):
+        declares the strictly better model as `winner` with `statistically_significant=True`
+        and `verdict="הכרעה מובהקת (95% CI)"`.
+      - If CI_95(A) and CI_95(B) overlap (difference is within confidence intervals):
+        sets `winner=None`, `statistically_significant=False`, and `verdict="אין הכרעה"`.
+    """
+    names = sorted(model_cis.keys())
+    comparisons: List[Dict[str, Any]] = []
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a_name = names[i]
+            b_name = names[j]
+            a = model_cis[a_name]
+            b = model_cis[b_name]
+            a_pt = float(a.get("point", 0.0))
+            a_lo = float(a.get("ci_low", a_pt))
+            a_hi = float(a.get("ci_high", a_pt))
+            b_pt = float(b.get("point", 0.0))
+            b_lo = float(b.get("ci_low", b_pt))
+            b_hi = float(b.get("ci_high", b_pt))
+
+            if lower_is_better:
+                if a_hi < b_lo:
+                    winner = a_name
+                    sig = True
+                    ci_gap = b_lo - a_hi
+                elif b_hi < a_lo:
+                    winner = b_name
+                    sig = True
+                    ci_gap = a_lo - b_hi
+                else:
+                    winner = None
+                    sig = False
+                    ci_gap = 0.0
+            else:
+                if a_lo > b_hi:
+                    winner = a_name
+                    sig = True
+                    ci_gap = a_lo - b_hi
+                elif b_lo > a_hi:
+                    winner = b_name
+                    sig = True
+                    ci_gap = b_lo - a_hi
+                else:
+                    winner = None
+                    sig = False
+                    ci_gap = 0.0
+
+            comparisons.append({
+                "model_a": a_name,
+                "model_b": b_name,
+                "point_a": round(a_pt, 6),
+                "ci_a": [round(a_lo, 6), round(a_hi, 6)],
+                "point_b": round(b_pt, 6),
+                "ci_b": [round(b_lo, 6), round(b_hi, 6)],
+                "delta_abs": round(abs(a_pt - b_pt), 6),
+                "ci_gap": round(ci_gap, 6),
+                "statistically_significant": sig,
+                "winner": winner,
+                "verdict": f"מובהק: {winner}" if sig else "אין הכרעה",
+            })
+    return comparisons
+
+
 # ---------------------------------------------------------------------------
 # 6. Anti-Contamination Guard & Manuscript-Split Isolation Validator
 # ---------------------------------------------------------------------------
@@ -1028,6 +1100,101 @@ def validate_manifest(
             if Path(src).suffix.lower() in img_exts:
                 stray_images.append(src)
 
+    gt_status_counts: Counter[str] = Counter()
+    human_verified_lines = 0
+    draft_agent_lines = 0
+    genre_counts: Dict[str, Dict[str, int]] = {
+        "biblical": {"clean_eval_folios": 0, "clean_eval_gt_lines": 0, "clean_eval_expected_lines": 0},
+        "non_biblical": {"clean_eval_folios": 0, "clean_eval_gt_lines": 0, "clean_eval_expected_lines": 0},
+    }
+    subgenre_gt_lines: Counter[str] = Counter()
+    holdout_pending_folios: List[str] = []
+
+    for entry in entries:
+        gst = str(entry.get("gt_status") or "pending_scholar_diplomatic_gt")
+        gt_status_counts[gst] += 1
+        gl = int(entry.get("verified_gt_lines", 0) or 0)
+        el = int(entry.get("expected_lines", 0) or 0)
+        if gst == "verified_diplomatic_gt" and entry.get("verified_by"):
+            human_verified_lines += gl
+        elif gst == "draft_agent_gt":
+            draft_agent_lines += gl
+
+        split = str(entry.get("split", "")).strip()
+        genre = str(entry.get("genre") or "unspecified").strip()
+        subgenre = str(entry.get("subgenre") or "unspecified").strip()
+        if split == "clean_eval":
+            if genre not in genre_counts:
+                genre_counts[genre] = {"clean_eval_folios": 0, "clean_eval_gt_lines": 0, "clean_eval_expected_lines": 0}
+            genre_counts[genre]["clean_eval_folios"] += 1
+            genre_counts[genre]["clean_eval_gt_lines"] += gl
+            genre_counts[genre]["clean_eval_expected_lines"] += el
+            subgenre_gt_lines[subgenre] += gl
+        elif split == "clean_holdout" and gl == 0:
+            holdout_pending_folios.append(str(entry.get("id", "")))
+
+    # Item 6: explicit frozen clean_holdout readiness check per tradition
+    holdout_ready_per_tradition = {
+        trad: (st["clean_holdout_verified_gt_lines"] > 0)
+        for trad, st in tradition_stats.items()
+    }
+    holdout_all_ready = bool(holdout_ready_per_tradition) and all(holdout_ready_per_tradition.values())
+    holdout_warning = (
+        None
+        if holdout_all_ready
+        else (
+            "FROZEN HOLDOUT INCOMPLETE: 0 transcribed lines in clean_holdout for traditions "
+            + ", ".join(sorted(t for t, ok in holdout_ready_per_tradition.items() if not ok))
+            + f" (queued folios: {', '.join(holdout_pending_folios)})."
+        )
+    )
+
+    # Item 10: layout line bbox/polygon audit across eval_gt files + Cod.hebr.95 status
+    gt_folios_scanned = 0
+    gt_folios_with_polygons = 0
+    gt_lines_scanned = 0
+    gt_lines_with_polygons = 0
+    cod95_status = "not_in_manifest"
+    for entry in entries:
+        if entry.get("id") == "bsb-cod-hebr-95-151r":
+            cod95_status = str(entry.get("gt_status") or "pending_scholar_diplomatic_gt")
+        gt_rel = entry.get("gt_path")
+        if references_dir and gt_rel:
+            gt_fp = references_dir / gt_rel
+            if gt_fp.is_file():
+                gt_folios_scanned += 1
+                try:
+                    gdoc = _load_json(gt_fp)
+                    glines = gdoc.get("lines") or []
+                    folio_has_poly = False
+                    for gln in glines:
+                        gt_lines_scanned += 1
+                        if gln.get("bbox") or gln.get("polygon"):
+                            gt_lines_with_polygons += 1
+                            folio_has_poly = True
+                    if folio_has_poly:
+                        gt_folios_with_polygons += 1
+                except Exception:
+                    pass
+
+    layout_polygons_audit = {
+        "total_gt_folios": gt_folios_scanned,
+        "folios_with_line_polygons": gt_folios_with_polygons,
+        "total_gt_lines": gt_lines_scanned,
+        "lines_with_bbox_or_polygon": gt_lines_with_polygons,
+        "cod_hebr_95_status": cod95_status,
+        "warning": (
+            None
+            if (gt_folios_scanned > 0 and gt_folios_with_polygons == gt_folios_scanned)
+            else (
+                f"LAYOUT POLYGONS MISSING: {gt_folios_with_polygons}/{gt_folios_scanned} GT folios "
+                f"({gt_lines_with_polygons}/{gt_lines_scanned} lines) contain bbox/polygon geometry; "
+                f"Line F1 & reading-order Kendall tau remain unmeasured on GT until annotated "
+                f"(BSB Cod.hebr.95 Talmud status: {cod95_status})."
+            )
+        ),
+    }
+
     passed = (
         len(split_leaks) == 0
         and len(duplicate_ids) == 0
@@ -1043,6 +1210,24 @@ def validate_manifest(
         "manuscript_split_leaks": split_leaks,
         "biblia_contamination_leaks": biblia_leaks,
         "stray_image_binaries": stray_images,
+        "gt_status_counts": dict(gt_status_counts),
+        "human_verified_gt_lines": human_verified_lines,
+        "draft_agent_gt_lines": draft_agent_lines,
+        "evaluation_basis_label": (
+            "מול אמת מידה מאומתת (verified_diplomatic_gt)"
+            if (human_verified_lines > 0 and draft_agent_lines == 0)
+            else "מול טיוטה (draft_agent_gt — טרם אומתה בידי חוקר)"
+        ),
+        "by_genre": genre_counts,
+        "subgenre_gt_lines": dict(subgenre_gt_lines),
+        "non_biblical_expansion_targets": manifest.get("non_biblical_expansion_targets"),
+        "holdout_readiness": {
+            "ready_per_tradition": holdout_ready_per_tradition,
+            "all_traditions_ready": holdout_all_ready,
+            "pending_holdout_folios": holdout_pending_folios,
+            "warning": holdout_warning,
+        },
+        "layout_polygons_audit": layout_polygons_audit,
         "traditions": tradition_stats,
     }
 
@@ -1413,6 +1598,12 @@ def evaluate_predictions(
     clean_revmin_by_trad: Dict[str, List[float]] = defaultdict(list)
     clean_residual_by_trad: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
 
+    clean_lines_by_genre: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    clean_layout_by_genre: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    clean_timing_by_genre: Dict[str, List[float]] = defaultdict(list)
+    clean_revmin_by_genre: Dict[str, List[float]] = defaultdict(list)
+    clean_residual_by_genre: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+
     all_clean_lines: List[Dict[str, Any]] = []
     all_clean_layout: List[Dict[str, Any]] = []
     all_clean_timings: List[float] = []
@@ -1434,10 +1625,14 @@ def evaluate_predictions(
                 "shelfmark": page.get("shelfmark", fid),
                 "collection": page.get("collection", ""),
                 "tradition": page.get("tradition", "unknown"),
+                "genre": page.get("genre", "unspecified"),
+                "subgenre": page.get("subgenre", "unspecified"),
                 "dataset_tags": page.get("dataset_tags") or [],
             }
 
         trad = str(entry.get("tradition", "unknown"))
+        genre = str(page.get("genre") or entry.get("genre") or "unspecified")
+        subgenre = str(page.get("subgenre") or entry.get("subgenre") or "unspecified")
         contam = check_folio_contamination(entry, model_id, provenance)
         vocalized = bool(page.get("vocalized", entry.get("vocalized", False)))
 
@@ -1460,10 +1655,16 @@ def evaluate_predictions(
             unresolved_total += s_line["verification"]["unresolved_flags"]
             scored_page_lines.append(s_line)
 
-        # Layout metrics if geometries are provided
+        # Layout metrics if geometries are provided (either page-level or per-line bbox/polygon)
         layout_res: Optional[Dict[str, Any]] = None
         gt_geoms = page.get("gt_line_geoms")
         pred_geoms = page.get("pred_line_geoms")
+        if not (isinstance(gt_geoms, list) and isinstance(pred_geoms, list)):
+            line_gt_geoms = [ln.get("gt_polygon") or ln.get("gt_bbox") for ln in page_lines if (ln.get("gt_polygon") or ln.get("gt_bbox"))]
+            line_pred_geoms = [ln.get("pred_polygon") or ln.get("pred_bbox") for ln in page_lines if (ln.get("pred_polygon") or ln.get("pred_bbox"))]
+            if line_gt_geoms and line_pred_geoms:
+                gt_geoms = line_gt_geoms
+                pred_geoms = line_pred_geoms
         if isinstance(gt_geoms, list) and isinstance(pred_geoms, list):
             lf1 = compute_line_f1(gt_geoms, pred_geoms, iou_threshold=0.5)
             ro = compute_reading_order_metrics(lf1["matched_pairs"])
@@ -1476,10 +1677,16 @@ def evaluate_predictions(
         rev_min = page.get("review_minutes")
         res_audit = page.get("residual_audit_lines") or []
 
+        folio_gt_status = str(entry.get("gt_status") or "draft_agent_gt")
         folio_summary = {
             "folio_id": fid,
             "manuscript_id": entry.get("manuscript_id", ""),
             "tradition": trad,
+            "genre": genre,
+            "subgenre": subgenre,
+            "gt_status": folio_gt_status,
+            "verified_by": entry.get("verified_by"),
+            "verified_date": entry.get("verified_date"),
             "contamination": contam,
             "excluded_from_clean_avg": contam["exclude_from_clean_avg"],
             "lines_scored": len(scored_page_lines),
@@ -1496,18 +1703,23 @@ def evaluate_predictions(
             continue
 
         clean_lines_by_trad[trad].extend(scored_page_lines)
+        clean_lines_by_genre[genre].extend(scored_page_lines)
         all_clean_lines.extend(scored_page_lines)
         if layout_res is not None:
             clean_layout_by_trad[trad].append(layout_res)
+            clean_layout_by_genre[genre].append(layout_res)
             all_clean_layout.append(layout_res)
         if sec_per_page is not None:
             clean_timing_by_trad[trad].append(float(sec_per_page))
+            clean_timing_by_genre[genre].append(float(sec_per_page))
             all_clean_timings.append(float(sec_per_page))
         if rev_min is not None:
             clean_revmin_by_trad[trad].append(float(rev_min))
+            clean_revmin_by_genre[genre].append(float(rev_min))
             all_clean_revmins.append(float(rev_min))
         if res_audit:
             clean_residual_by_trad[trad].extend(res_audit)
+            clean_residual_by_genre[genre].extend(res_audit)
             all_clean_residuals.extend(res_audit)
 
     traditions_ordered = list(manifest.get("traditions") or [])
@@ -1527,6 +1739,24 @@ def evaluate_predictions(
             seed=seed + 100 * (idx + 1),
         )
 
+    genres_ordered = ["biblical", "non_biblical"]
+    for g in sorted(clean_lines_by_genre.keys()):
+        if g not in genres_ordered:
+            genres_ordered.append(g)
+
+    by_genre: Dict[str, Any] = {}
+    for idx, g in enumerate(genres_ordered):
+        if g in ("biblical", "non_biblical") or clean_lines_by_genre.get(g):
+            by_genre[g] = _aggregate_tradition_bucket(
+                clean_lines_by_genre.get(g, []),
+                clean_layout_by_genre.get(g, []),
+                clean_timing_by_genre.get(g, []),
+                clean_revmin_by_genre.get(g, []),
+                clean_residual_by_genre.get(g, []),
+                n_resamples=n_resamples,
+                seed=seed + 500 + 100 * (idx + 1),
+            )
+
     overall = _aggregate_tradition_bucket(
         all_clean_lines,
         all_clean_layout,
@@ -1537,10 +1767,24 @@ def evaluate_predictions(
         seed=seed,
     )
 
+    clean_folios_list = [f for f in folio_reports if not f["excluded_from_clean_avg"]]
+    all_human_verified = bool(clean_folios_list) and all(
+        f.get("gt_status") == "verified_diplomatic_gt" and bool(f.get("verified_by"))
+        for f in clean_folios_list
+    )
+    gt_verif_status = "verified_diplomatic_gt" if all_human_verified else "draft_agent_gt"
+    eval_basis_label = (
+        "מול אמת מידה מאומתת (verified_diplomatic_gt)"
+        if all_human_verified
+        else "מול טיוטה (draft_agent_gt — טרם אומתה בידי חוקר)"
+    )
+
     return {
         "schema_version": SCHEMA_VERSION,
         "model_id": model_id,
         "dialect": pred_dialect,
+        "gt_verification_status": gt_verif_status,
+        "evaluation_basis_label": eval_basis_label,
         "seed": seed,
         "bootstrap_resamples": n_resamples,
         "targets": TARGETS,
@@ -1549,6 +1793,7 @@ def evaluate_predictions(
         "excluded_folios": excluded_folios,
         "overall_clean": overall,
         "by_tradition_clean": by_tradition,
+        "by_genre_clean": by_genre,
         "folios": folio_reports,
     }
 
@@ -1571,8 +1816,13 @@ def _fmt_opt_float(val: Optional[float], suffix: str = "", scale: float = 1.0) -
 def render_markdown_report(report: Dict[str, Any]) -> str:
     """Render deterministic Markdown summary table per tradition and overall."""
     lines: List[str] = []
+    basis_label = report.get("evaluation_basis_label") or "מול טיוטה (draft_agent_gt — טרם אומתה בידי חוקר)"
+    is_draft = report.get("gt_verification_status") != "verified_diplomatic_gt"
+    cer_hdr = "Letters CER (מול טיוטה)" if is_draft else "Letters CER"
+    wer_hdr = "Letters WER (מול טיוטה)" if is_draft else "Letters WER"
     lines.append(f"# v5.1 Diplomatic Evaluation Report — `{report['model_id']}`")
     lines.append("")
+    lines.append(f"- **סטטוס אמת מידה (Evaluation Basis):** {basis_label}")
     lines.append(
         f"- **Clean folios included:** {report['clean_folios_included']} | "
         f"**Excluded (`seen`/`potential_overlap`):** {report['excluded_folios_count']} | "
@@ -1580,8 +1830,8 @@ def render_markdown_report(report: Dict[str, Any]) -> str:
     )
     lines.append("")
     lines.append(
-        "| Tradition | Lines | Silent Err (≤0.3%) | Flag Recall (≥95%) | Burden (<10%) | "
-        "Letters CER | Letters WER | Abbrev F1 | Diplo F1 | Line F1 (0.5) | Order τ | Region F1 | Sec/Page |"
+        f"| Tradition | Lines | Silent Err (≤0.3%) | Flag Recall (≥95%) | Burden (<10%) | "
+        f"{cer_hdr} | {wer_hdr} | Abbrev F1 | Diplo F1 | Line F1 (0.5) | Order τ | Region F1 | Sec/Page |"
     )
     lines.append(
         "| :--- | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: |"
@@ -1609,6 +1859,21 @@ def render_markdown_report(report: Dict[str, Any]) -> str:
         lines.append(_row(trad, bucket))
     lines.append(_row("**OVERALL (clean)**", report["overall_clean"]))
 
+    by_genre = report.get("by_genre_clean") or {}
+    if by_genre:
+        lines.append("")
+        lines.append("## Results by Genre (Biblical vs. Non-Biblical)")
+        lines.append("")
+        lines.append(
+            f"| Genre | Lines | Silent Err (≤0.3%) | Flag Recall (≥95%) | Burden (<10%) | "
+            f"{cer_hdr} | {wer_hdr} | Abbrev F1 | Diplo F1 | Line F1 (0.5) | Order τ | Region F1 | Sec/Page |"
+        )
+        lines.append(
+            "| :--- | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: |"
+        )
+        for g_name, g_bucket in by_genre.items():
+            lines.append(_row(g_name, g_bucket))
+
     if report["excluded_folios"]:
         lines.append("")
         lines.append("## Excluded Folios (Anti-Contamination Guard)")
@@ -1619,6 +1884,144 @@ def render_markdown_report(report: Dict[str, Any]) -> str:
             )
     lines.append("")
     return "\n".join(lines)
+
+
+def generate_folio_review_html_packs(
+    manifest: Dict[str, Any],
+    *,
+    references_dir: Path,
+    out_dir: Path,
+    template_html_path: Optional[Path] = None,
+    engine_predictions_dir: Optional[Path] = None,
+    audit_rate: float = 0.10,
+    seed: int = 42,
+) -> Dict[str, Any]:
+    """
+    Generate a self-contained offline RTL `review_disagreements.html` (plus JSON pack +
+    blinding key) for EVERY folio with a GT file in `manifest`:
+      - Compares engine readings (if `engine_predictions_dir` contains `<folio_id>.json`)
+        against the `draft_agent_gt` text and includes ONLY lines with disagreements
+        (or uncertain/marked draft lines), PLUS a deterministic 10% random sample of lines
+        for full paleographic audit (`full_line_audit`).
+      - Embeds the pack cleanly via `window.__EMBEDDED_REVIEW_PACK__` so the scholar can
+        open any folio's `review_disagreements.html` directly in a browser and export
+        `verified_diplomatic_decisions.json` with `verified_by`, `verified_date`, and
+        `review_minutes_per_page`.
+    """
+    tpl_path = template_html_path or (Path(__file__).resolve().parent / "review_disagreements.html")
+    tpl_html = tpl_path.read_text(encoding="utf-8")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    folio_summaries: List[Dict[str, Any]] = []
+    for entry in manifest.get("entries") or []:
+        gt_rel = entry.get("gt_path")
+        if not gt_rel:
+            continue
+        gt_file = references_dir / gt_rel
+        if not gt_file.is_file():
+            continue
+        gt_doc = _load_json(gt_file)
+        fid = str(entry["id"])
+        trad = str(entry.get("tradition", ""))
+
+        # Optional per-folio engine readings map: {line_id: {engine_name: text}}
+        eng_by_line: Dict[str, Dict[str, str]] = {}
+        if engine_predictions_dir is not None:
+            ep_path = engine_predictions_dir / f"{fid}.json"
+            if ep_path.is_file():
+                ep_data = _load_json(ep_path)
+                for ln in ep_data.get("lines") or []:
+                    lid = str(ln.get("line_id") or f"L{int(ln.get('reading_order', ln.get('line_no', 0))):03d}")
+                    cands = ln.get("candidates") or {}
+                    if isinstance(cands, dict):
+                        eng_by_line[lid] = {str(k): str(v) for k, v in cands.items()}
+
+        cand_lines: List[Dict[str, Any]] = []
+        for idx, gln in enumerate(gt_doc.get("lines") or [], start=1):
+            lid = f"L{int(gln.get('reading_order', idx)):03d}"
+            gt_txt = str(gln.get("gt_text") or "")
+            cands: Dict[str, str] = {"draft_agent_gt": gt_txt}
+            if lid in eng_by_line:
+                cands.update(eng_by_line[lid])
+            # Also surface lines carrying diplomatic uncertainty/editorial marks for targeted review
+            marks = gln.get("diplomatic_marks") or []
+            flagged_spans = ["diplomatic_mark"] if any(
+                m in ("UNCERTAIN", "LACUNA", "DEL_OPEN", "ADD_OPEN") for m in marks
+            ) else []
+            cand_lines.append({
+                "folio_id": fid,
+                "line_id": lid,
+                "tradition": trad,
+                "crop_url": "",
+                "candidates": cands,
+                "flagged_spans": flagged_spans,
+            })
+
+        pack, key = build_blind_review_pack(cand_lines, audit_rate=audit_rate, seed=seed)
+        pack["folio_id"] = fid
+        pack["shelfmark"] = entry.get("shelfmark", fid)
+        pack["gt_status"] = gt_doc.get("gt_status", entry.get("gt_status", "draft_agent_gt"))
+        pack["verified_by"] = gt_doc.get("verified_by")
+        pack["verified_date"] = gt_doc.get("verified_date")
+        pack["review_minutes"] = gt_doc.get("review_minutes")
+
+        fdir = out_dir / fid
+        fdir.mkdir(parents=True, exist_ok=True)
+        (fdir / "review_pack.json").write_text(_dump_deterministic_json(pack), encoding="utf-8")
+        (fdir / "blinding_key.json").write_text(_dump_deterministic_json(key), encoding="utf-8")
+
+        # Safely embed JSON inside <script> (escape </script> sequences)
+        safe_json = json.dumps(pack, ensure_ascii=False).replace("</", "<\\/")
+        embed_tag = f"<script>window.__EMBEDDED_REVIEW_PACK__ = {safe_json};</script>\n<script>"
+        folio_html = tpl_html.replace("<script>", embed_tag, 1)
+        folio_html = folio_html.replace(
+            "בדיקת מחלוקות עיוורת — תעתוק דיפלומטי (v5.1)",
+            f"בדיקת מחלוקות עיוורת — {entry.get('shelfmark', fid)} ({pack['gt_status']})",
+            1,
+        )
+        (fdir / "review_disagreements.html").write_text(folio_html, encoding="utf-8")
+
+        folio_summaries.append({
+            "folio_id": fid,
+            "shelfmark": entry.get("shelfmark", fid),
+            "tradition": trad,
+            "gt_status": pack["gt_status"],
+            "total_lines": pack["total_input_lines"],
+            "review_items": pack["total_review_items"],
+            "full_line_audit_items": pack["full_line_audit_items"],
+            "html_path": f"{fid}/review_disagreements.html",
+        })
+
+    # Write clean RTL index.html listing all per-folio review packs
+    rows_html = "\n".join(
+        f'<tr><td><a href="{s["html_path"]}">{s["shelfmark"]}</a></td>'
+        f'<td>{s["tradition"]}</td><td><code>{s["gt_status"]}</code></td>'
+        f'<td>{s["total_lines"]}</td><td>{s["review_items"]}</td>'
+        f'<td>{s["full_line_audit_items"]}</td></tr>'
+        for s in folio_summaries
+    )
+    index_html = (
+        '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8" />'
+        '<title>חבילות אימות חוקר — manuscripts-genizah v5.1</title>'
+        '<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:28px auto;padding:0 16px;background:#f6f4ef;color:#1d1b18;}'
+        'table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dcd5c9;}'
+        'th,td{padding:10px 12px;border-bottom:1px solid #e7e1d6;text-align:right;}th{background:#efeae0;}</style>'
+        '</head><body><h1>חבילות אימות חוקר לפי דף (מחלוקות + 10% ביקורת מלאה)</h1>'
+        '<p>כל דף מכיל רק שורות עם מחלוקת/סימון דיפלומטי + מדגם אקראי דטרמיניסטי של 10% לביקורת מלאה. '
+        'עד לחתימת חוקר, כל דף מסומן <code>draft_agent_gt</code> וכל מדד CER מדווח <strong>"מול טיוטה"</strong>.</p>'
+        '<table><thead><tr><th>דף</th><th>מסורת</th><th>סטטוס</th><th>שורות</th><th>פריטי בדיקה</th><th>ביקורת מלאה (10%)</th></tr></thead>'
+        f'<tbody>{rows_html}</tbody></table></body></html>\n'
+    )
+    (out_dir / "index.html").write_text(index_html, encoding="utf-8")
+    summary = {
+        "schema_version": SCHEMA_VERSION,
+        "seed": seed,
+        "audit_rate": audit_rate,
+        "folios_generated": len(folio_summaries),
+        "folios": folio_summaries,
+    }
+    (out_dir / "review_index.json").write_text(_dump_deterministic_json(summary), encoding="utf-8")
+    return summary
 
 
 # ---------------------------------------------------------------------------
@@ -1796,7 +2199,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_rev.add_argument("--out-pack", type=Path, required=True)
     p_rev.add_argument("--out-key", type=Path, default=None)
 
-    # 6) smoke-matrix
+    # 6) build-folio-reviews
+    p_fr = sub.add_parser(
+        "build-folio-reviews",
+        help="Generate per-folio offline review_disagreements.html (disagreements + 10%% full-line audit)",
+    )
+    p_fr.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_fr.add_argument("--engine-preds-dir", type=Path, default=None)
+    p_fr.add_argument("--out-dir", type=Path, default=Path("benchmarks/review_packs"))
+    p_fr.add_argument("--audit-rate", type=float, default=0.10)
+    p_fr.add_argument("--seed", type=int, default=42)
+
+    # 7) smoke-matrix
     p_sm = sub.add_parser("smoke-matrix", help="Verify deterministic 2-run reproducibility on synthetic fixture")
     p_sm.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
     p_sm.add_argument("--provenance", type=Path, default=_default_ref_path("model_provenance.json"))
@@ -1869,6 +2283,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         args.out_pack.write_text(_dump_deterministic_json(pack), encoding="utf-8")
         if args.out_key:
             args.out_key.write_text(_dump_deterministic_json(key), encoding="utf-8")
+        return 0
+
+    if args.cmd == "build-folio-reviews":
+        manifest = _load_json(args.manifest)
+        summary = generate_folio_review_html_packs(
+            manifest,
+            references_dir=args.manifest.parent,
+            out_dir=args.out_dir,
+            engine_predictions_dir=args.engine_preds_dir,
+            audit_rate=args.audit_rate,
+            seed=args.seed,
+        )
+        sys.stdout.write(_dump_deterministic_json(summary))
         return 0
 
     if args.cmd == "smoke-matrix":

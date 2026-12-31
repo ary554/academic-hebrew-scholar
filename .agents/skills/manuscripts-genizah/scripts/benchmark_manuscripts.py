@@ -251,7 +251,7 @@ EXTERNAL_TARGETS: List[Dict[str, Any]] = [
     {
         "id": "vat-ebr-30-50v",
         "split": "external",
-        "shelfmark": "Vat.ebr.30 f. 50v",
+        "shelfmark": "Vat.ebr.30 f. 51r",
         "collection": "Biblioteca Apostolica Vaticana (IIIF)",
         "source_type": "iiif_manifest",
         "iiif_manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.30/manifest.json",
@@ -268,7 +268,7 @@ EXTERNAL_TARGETS: List[Dict[str, Any]] = [
         "opening_closing": {
             "col1": ["לכרכד שפעת קורות...", "וישלח את לוט..."],
         },
-        "notes": "Oriental Midrash (Bereshit Rabbah), 1 col, 26 lines; must have no false review flag.",
+        "notes": "Oriental Midrash (Bereshit Rabbah), 1 col, 26 lines; verified f. 51r (IIIF canvas/p0103 = 0-indexed page_index 102; legacy id vat-ebr-30-50v retained). Must have no false review flag.",
     },
     {
         "id": "bsb-cod-hebr-342",
