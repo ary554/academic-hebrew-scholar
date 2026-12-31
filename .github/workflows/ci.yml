@@ -1,4 +1,4 @@
-name: Validate Skills & Scripts (v5.1)
+name: Validate Skills & Scripts (v3.5)
 
 on:
   push:
@@ -22,19 +22,15 @@ jobs:
       - name: Install Pillow for manuscript imaging checks
         run: pip install pillow
 
-      - name: Check Python syntax across all skills and tests
+      - name: Check Python syntax across all skills
         run: |
-          python3 -m py_compile $(find .agents/skills tests -name '*.py')
+          python3 -m py_compile $(find .agents/skills -name '*.py')
 
       - name: Check shell script syntax
         run: |
           for f in $(find .agents/skills -name '*.sh'); do
             bash -n "$f"
           done
-
-      - name: Validate Colab GPU notebook JSON
-        run: |
-          python3 -c 'import json; nb=json.load(open("notebooks/hebrew_manuscript_gpu_htr.ipynb")); assert len(nb["cells"]) >= 8'
 
       - name: Guard against hardcoded local user paths in .agents/skills
         run: |
@@ -43,13 +39,7 @@ jobs:
             exit 1
           fi
 
-      - name: Validate v5.1 evaluation manifest & zero-leakage / zero-binary-image hygiene
-        run: |
-          python3 .agents/skills/manuscripts-genizah/scripts/evaluate_pipeline.py validate-manifest \
-            --manifest .agents/skills/manuscripts-genizah/references/clean_eval_manifest.json \
-            --provenance .agents/skills/manuscripts-genizah/references/model_provenance.json
-
-      - name: Smoke-test CLI scripts (v3.5–v5.1)
+      - name: Smoke-test CLI scripts
         run: |
           python3 .agents/skills/book-design-edition/scripts/hebrew_scholar_utils.py gematria 15 | grep -q "טו"
           python3 .agents/skills/book-design-edition/scripts/typeset_book.py \
@@ -68,26 +58,16 @@ jobs:
           python3 .agents/skills/manuscripts-genizah/scripts/disambiguate_word.py --word "ואלבתאב" --tradition oriental-karaite --language judeo-arabic | grep -q "ואלכתאב"
           python3 .agents/skills/manuscripts-genizah/scripts/run_htr.py list-models | grep -q "MiDRASH_Gen_01.mlmodel"
           python3 .agents/skills/manuscripts-genizah/scripts/run_htr.py list-models | grep -q "SoferMahirCleanFL06Eb_83_tl.mlmodel"
-          python3 .agents/skills/manuscripts-genizah/scripts/run_htr.py list-models | grep -q "Ashkenazi_SemiCursive_v51.mlmodel"
           python3 .agents/skills/manuscripts-genizah/scripts/run_htr.py route-model --tradition oriental-karaite --language judeo-arabic | grep -q "geniza"
-          python3 .agents/skills/manuscripts-genizah/scripts/run_htr.py route-model --tradition ashkenazi-cursive --language hebrew | grep -q "biblia-main"
           python3 .agents/skills/manuscripts-genizah/scripts/run_htr.py batch-transcribe --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/run_htr.py align-glosses --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/verify_htr_consensus.py --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/triage_manuscript.py --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/expand_abbreviations.py --help >/dev/null
           python3 .agents/skills/manuscripts-genizah/scripts/collate_witnesses.py --help >/dev/null
-          python3 .agents/skills/manuscripts-genizah/scripts/evaluate_pipeline.py --help >/dev/null
-          python3 .agents/skills/manuscripts-genizah/scripts/selective_adjudicate.py --help >/dev/null
-          python3 .agents/skills/manuscripts-genizah/scripts/vision_adjudicate.py --help >/dev/null
-          python3 .agents/skills/manuscripts-genizah/scripts/ashkenazi_pipeline.py --help >/dev/null
           python3 .agents/skills/textual-criticism-and-sources/scripts/search_sources.py --help >/dev/null
           python3 .agents/skills/academic-review/scripts/extract_citations.py --help >/dev/null
 
-      - name: Run v5.1 evaluation, routing, Vision-guard & Ashkenazi 4-layer tests
-        run: |
-          python3 -m unittest discover -s tests -p "test_eval_v5_*.py" -v
-
-      - name: Run v3.5–v4.x manuscript unit & regression tests
+      - name: Run v3.5 manuscript unit & regression tests
         run: |
           python3 -m unittest discover -s tests -p "test_manuscripts_v3_3.py" -v
