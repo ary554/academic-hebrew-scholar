@@ -474,6 +474,106 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertEqual(by_pair[("M1", "M3")]["winner"], "M1")
         self.assertTrue(by_pair[("M1", "M3")]["statistically_significant"])
 
+    def test_18_review_pack_crops_multi_engine_keys_and_doc_audit(self) -> None:
+        # Item 3: normalize_for_disagreement ignores niqqud & final-letter variants, catches any letter diff
+        self.assertEqual(
+            ep.normalize_for_disagreement("שָׁלוֹם רַב"),
+            ep.normalize_for_disagreement("שלומ רב"),
+        )
+        self.assertNotEqual(
+            ep.normalize_for_disagreement("ומרדדין את הזהב"),
+            ep.normalize_for_disagreement("ומרדדין את הוהב"),
+        )
+        # Disagreement check skips lines differing ONLY in niqqud/final-letter/filler, flags any letter diff
+        pack_norm, _ = ep.build_blind_review_pack([
+            {
+                "folio_id": "f",
+                "line_id": "L001",
+                "tradition": "ashkenazi",
+                "candidates": {"draft": "שָׁלוֹם ~", "eng1": "שלומ"},
+            },
+            {
+                "folio_id": "f",
+                "line_id": "L002",
+                "tradition": "ashkenazi",
+                "candidates": {"draft": "הזהב", "eng1": "הוהב"},
+            },
+        ], audit_rate=0.0, seed=42)
+        self.assertEqual(len(pack_norm["items"]), 1)
+        self.assertEqual(pack_norm["items"][0]["line_id"], "L002")
+        self.assertEqual(pack_norm["items"][0]["review_mode"], "disagreement_only")
+
+        # Items 1, 2, 3, 4: All 18 generated review packs have crops, real disagreements, and separated keys
+        packs_dir = ROOT / "benchmarks" / "review_packs"
+        keys_dir = ROOT / "benchmarks" / "review_keys"
+        leaked_keys = list(packs_dir.rglob("*blinding_key*"))
+        self.assertEqual(leaked_keys, [], msg=f"Blinding keys leaked inside review_packs: {leaked_keys}")
+
+        key_files = sorted(keys_dir.glob("*_blinding_key.json"))
+        self.assertEqual(len(key_files), 18)
+
+        idx_doc = json.loads((packs_dir / "review_index.json").read_text(encoding="utf-8"))
+        self.assertEqual(idx_doc["folios_generated"], 18)
+        self.assertEqual(idx_doc["totals"]["items_with_crop"], idx_doc["totals"]["review_items"])
+        self.assertGreater(idx_doc["totals"]["disagreement_only_items"], 400)
+
+        # Verify BSB Cod.hebr.5(1) 72r specifically (Items 1, 2, 3, 5)
+        bsb_pack = json.loads((packs_dir / "bsb-cod-hebr-5-1-72r" / "review_pack.json").read_text(encoding="utf-8"))
+        bsb_pack_raw = json.dumps(bsb_pack, ensure_ascii=False)
+        for secret_model in ("MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"):
+            self.assertNotIn(secret_model, bsb_pack_raw)
+        self.assertGreaterEqual(bsb_pack["disagreement_only_items"], 80)
+        for it in bsb_pack["items"]:
+            self.assertTrue(it["crop_url"].startswith("https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/"))
+        multi_opts = [it for it in bsb_pack["items"] if len(it["options"]) >= 2]
+        self.assertGreaterEqual(len(multi_opts), 90)
+
+        # Item 4: merge_review_decisions unblinds via review_keys and updates gt_status when approved
+        bsb_gt = json.loads((REFS_DIR / "eval_gt" / "bsb-cod-hebr-5-1-72r.json").read_text(encoding="utf-8"))
+        bsb_key = json.loads((keys_dir / "bsb-cod-hebr-5-1-72r_blinding_key.json").read_text(encoding="utf-8"))
+        first_item = bsb_pack["items"][0]
+        merged = ep.merge_review_decisions(
+            bsb_gt,
+            {
+                "approved": True,
+                "verified_by": "Dr. Test Scholar",
+                "verified_date": "2026-12-31",
+                "review_minutes_per_page": 7.5,
+                "total_items": 1,
+                "decisions": [{
+                    "review_id": first_item["review_id"],
+                    "line_id": first_item["line_id"],
+                    "review_mode": first_item["review_mode"],
+                    "resolved": True,
+                    "chosen_option_id": first_item["options"][0]["option_id"],
+                    "edited": False,
+                    "diplomatic_gt_text": first_item["options"][0]["text"],
+                }],
+            },
+            bsb_key,
+        )
+        self.assertEqual(merged["gt_status"], "verified_diplomatic_gt")
+        self.assertEqual(merged["verified_by"], "Dr. Test Scholar")
+        self.assertTrue(merged["scholar_merge_summary"]["unblinded_source_selections"])
+
+        # Item 6: bsb-cod-hebr-5-1-72r uses external_agent_audit_fixes (not scholar_partial_fixes)
+        self.assertNotIn("scholar_partial_fixes", bsb_gt)
+        self.assertIn("external_agent_audit_fixes", bsb_gt)
+        self.assertIn("Hark", " ".join(bsb_gt["external_agent_audit_fixes"]))
+
+        # Item 7: clean_eval_manifest.json has zero 'visually verified' claims and explicitly states 0 human-verified lines
+        manifest_raw = (REFS_DIR / "clean_eval_manifest.json").read_text(encoding="utf-8")
+        self.assertNotIn("visually verified", manifest_raw.lower())
+        self.assertIn("draft_agent_gt", self.manifest["description"])
+        self.assertIn("= 0", self.manifest["description"])
+
+        # Item 8: Clean Genizah two-track policy locked before Step 3 in manifest & provenance
+        gen_cat = self.manifest["non_biblical_expansion_targets"]["categories"]["genizah_diverse"]
+        self.assertIn("clean_genizah_policy_before_step3", gen_cat)
+        self.assertIn("seen_for_midrash_only", gen_cat["clean_genizah_policy_before_step3"]["option_b_fallback"])
+        self.assertIn("clean_genizah_evaluation_policy", self.provenance["models"]["MiDRASH_Gen_01"])
+
 
 if __name__ == "__main__":
     unittest.main()
+

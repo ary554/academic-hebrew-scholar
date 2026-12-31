@@ -1325,10 +1325,84 @@ async function createServer() {
     res.json({ ok: true, version: '5.1' });
   });
 
-  // Serve per-folio offline scholar review packs directly in the browser (hiding private blinding_key.json)
+  // Allowlisted read-only image proxy for client-side OPenn/IIIF context cropping in scholar review packs
+  const ALLOWED_MANUSCRIPT_IMAGE_HOSTS = new Set([
+    'openn.library.upenn.edu',
+    'api.digitale-sammlungen.de',
+    'digi.vatlib.it',
+  ]);
+  app.get('/api/v5/image-proxy', async (req, res) => {
+    const rawUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
+    if (!rawUrl || rawUrl.length > 2048) {
+      res.status(400).json({ error: 'Missing or invalid url parameter.' });
+      return;
+    }
+    let parsed: URL;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      res.status(400).json({ error: 'Malformed URL.' });
+      return;
+    }
+    if (parsed.protocol !== 'https:' || !ALLOWED_MANUSCRIPT_IMAGE_HOSTS.has(parsed.hostname.toLowerCase())) {
+      res.status(403).json({ error: 'Host not permitted by manuscript image allowlist.' });
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30_000);
+    try {
+      const upstream = await fetch(parsed.toString(), {
+        method: 'GET',
+        redirect: 'manual',
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; academic-hebrew-scholar/5.1)',
+          Accept: 'image/jpeg,image/png,image/webp,image/*;q=0.8',
+        },
+      });
+      if (upstream.status >= 300 && upstream.status < 400) {
+        res.status(502).json({ error: 'Upstream redirects are not permitted on manuscript image proxy.' });
+        return;
+      }
+      if (!upstream.ok) {
+        res.status(upstream.status).json({ error: `Upstream image server returned ${upstream.status}.` });
+        return;
+      }
+      const ct = (upstream.headers.get('content-type') || '').toLowerCase();
+      if (!ct.startsWith('image/')) {
+        res.status(415).json({ error: 'Upstream response is not an image.' });
+        return;
+      }
+      const cl = Number(upstream.headers.get('content-length') || '0');
+      const MAX_BYTES = 25 * 1024 * 1024;
+      if (Number.isFinite(cl) && cl > MAX_BYTES) {
+        res.status(413).json({ error: 'Upstream image exceeds 25 MB proxy limit.' });
+        return;
+      }
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      if (buf.length > MAX_BYTES) {
+        res.status(413).json({ error: 'Upstream image exceeds 25 MB proxy limit.' });
+        return;
+      }
+      res.setHeader('Content-Type', ct.split(';')[0]);
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.send(buf);
+    } catch (err) {
+      const isAbort = err instanceof Error && err.name === 'AbortError';
+      res.status(isAbort ? 504 : 502).json({
+        error: isAbort ? 'Upstream manuscript image request timed out.' : 'Failed fetching manuscript image.',
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+
+  // Serve per-folio offline scholar review packs directly in the browser (blinding keys live separately in benchmarks/review_keys/)
   const reviewPacksDir = path.resolve(process.cwd(), 'benchmarks', 'review_packs');
   const guardBlindingKey: express.RequestHandler = (req, res, next) => {
-    if (path.basename(req.path).toLowerCase() === 'blinding_key.json') {
+    const base = path.basename(req.path).toLowerCase();
+    if (base === 'blinding_key.json' || base.endsWith('_blinding_key.json')) {
       res.status(403).json({ error: 'blinding_key.json is private during blind scholar review.' });
       return;
     }

@@ -1,0 +1,445 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-26938-15r",
+  "manuscript_id": "BL_Add_MS_26938",
+  "shelfmark": "BL Add MS 26938 f. 15r",
+  "tradition": "italian",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4313,
+    6702
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 14,
+  "gt_lines_total": 14,
+  "matched_lines": 14,
+  "mean_match_similarity": 0.9568,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        1216,
+        1253,
+        3734,
+        1515
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9667,
+      "candidates": {
+        "MiDRASH_Gen_01": "תדמש האדמה ובכל דגי הים בידכם נתנו כל",
+        "rediscover_codex_biblia_ft": "תרמש האדמה ובכל רג˙ הים בירכם נתנו : כל",
+        "BiblIA_01": "תרמש האדמה ובכל רגי הים בירכם נתנו : כל"
+      },
+      "context_bbox": [
+        1115,
+        886,
+        3843,
+        1815
+      ],
+      "target_rel": {
+        "y": 0.395,
+        "h": 0.282
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        1314,
+        1524,
+        3742,
+        1749
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
+        "rediscover_codex_biblia_ft": "רמש אשר הוא ח לכם יהיה לאכלה כי רם",
+        "BiblIA_01": "למש אשר הוא ר לכח יהיה לאכלה כי רק"
+      },
+      "context_bbox": [
+        1119,
+        1197,
+        3843,
+        2044
+      ],
+      "target_rel": {
+        "y": 0.3861,
+        "h": 0.2656
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        1294,
+        1758,
+        3746,
+        1988
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.963,
+      "candidates": {
+        "MiDRASH_Gen_01": "עשב נתת. לכם את כל אך בשר בנפשו דמו",
+        "rediscover_codex_biblia_ft": "עשב נתת ˙ לכם את כל : אך בשר בנפשו דמו",
+        "BiblIA_01": "עשב נתת : לכנז את כל אד בשר בנתשו דנו"
+      },
+      "context_bbox": [
+        1184,
+        1466,
+        3844,
+        2292
+      ],
+      "target_rel": {
+        "y": 0.3535,
+        "h": 0.2785
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        1282,
+        1992,
+        3746,
+        2234
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש",
+        "rediscover_codex_biblia_ft": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש",
+        "BiblIA_01": "לא תאכלו : ואר את דמכם לנפשתיכם אדרש"
+      },
+      "context_bbox": [
+        1121,
+        1698,
+        3849,
+        2536
+      ],
+      "target_rel": {
+        "y": 0.3508,
+        "h": 0.2888
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        1220,
+        2255,
+        3750,
+        2476
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8621,
+      "candidates": {
+        "MiDRASH_Gen_01": "מיד כל חיה אררשנו וגייד האדם מיל איש",
+        "rediscover_codex_biblia_ft": "מיר כל חיה אררשנו ונייד הארם מיד איש",
+        "BiblIA_01": "מיד כל חיה אררשנו ונייד הארם מיל איש"
+      },
+      "context_bbox": [
+        1119,
+        1937,
+        3851,
+        2819
+      ],
+      "target_rel": {
+        "y": 0.3605,
+        "h": 0.2506
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        1269,
+        2521,
+        3750,
+        2764
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9615,
+      "candidates": {
+        "MiDRASH_Gen_01": "אחיו אדרש את נפש האדם : שכך דם האדם",
+        "rediscover_codex_biblia_ft": "אחיו אררש את נפנן האדם : שפך דם הארם",
+        "BiblIA_01": "אחיו אד רש את נפנן האדם : שפך ים הארם"
+      },
+      "context_bbox": [
+        1121,
+        2194,
+        3849,
+        3075
+      ],
+      "target_rel": {
+        "y": 0.3712,
+        "h": 0.2758
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        1282,
+        2764,
+        3742,
+        3014
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9259,
+      "candidates": {
+        "MiDRASH_Gen_01": "באדם דניו ישפך כי בצלם עשה את האדם :",
+        "rediscover_codex_biblia_ft": "בארם דניו ישפך כי בצלם עשה את האדם :",
+        "BiblIA_01": "בארם רניו ישפך כי בצלם עשה את הארם :"
+      },
+      "context_bbox": [
+        1171,
+        2459,
+        3848,
+        3335
+      ],
+      "target_rel": {
+        "y": 0.3482,
+        "h": 0.2854
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        1331,
+        3027,
+        3750,
+        3273
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9259,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואתם פרו ורבו שריגו בארץ ורברבה : ⟦ס'⟧",
+        "rediscover_codex_biblia_ft": "ואתם פרו ורבו שרצו בארין ורבו בה : [ס]",
+        "BiblIA_01": "ואתם פרו ורבו שרעו בארין ורבו בה : [ס']"
+      },
+      "context_bbox": [
+        1185,
+        2702,
+        3847,
+        3569
+      ],
+      "target_rel": {
+        "y": 0.3749,
+        "h": 0.2837
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        1306,
+        3257,
+        3750,
+        3507
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.931,
+      "candidates": {
+        "MiDRASH_Gen_01": "לאמר אלהים אל נח ואל בניו אתו לאמר :",
+        "rediscover_codex_biblia_ft": "ויאמר אלהים אל נרן ואל בניו אתו לאמר :",
+        "BiblIA_01": "ייאמר אלהים אל נרן ואל בניו אתו לאמר :"
+      },
+      "context_bbox": [
+        1208,
+        2965,
+        3873,
+        3807
+      ],
+      "target_rel": {
+        "y": 0.3468,
+        "h": 0.2969
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        1339,
+        3491,
+        3775,
+        3745
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9355,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואני הנני מקים את כריתי אתכם ואת ורעכם",
+        "rediscover_codex_biblia_ft": "ואני הנג ˙ מקים את כייתי אתכם ואת זרעכם",
+        "BiblIA_01": "ואנ' הנו ˙ מקים את בייתי אתכם ואת ורעכנםה"
+      },
+      "context_bbox": [
+        1209,
+        3193,
+        3872,
+        4076
+      ],
+      "target_rel": {
+        "y": 0.3375,
+        "h": 0.2877
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        1368,
+        3762,
+        3775,
+        4012
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אחריכם : ואת כל נפש החיה אשר אתכם",
+        "rediscover_codex_biblia_ft": "אחריכם : ואת כל נפנו החיה אשר אתכם",
+        "BiblIA_01": "אחריכם : ואת כל נפנן החיה אשר אתכם"
+      },
+      "context_bbox": [
+        1243,
+        3429,
+        3871,
+        4370
+      ],
+      "target_rel": {
+        "y": 0.3539,
+        "h": 0.2657
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        1343,
+        4029,
+        3775,
+        4308
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בעוף בבהנה ובכל חית הארץ אתכם מכל",
+        "rediscover_codex_biblia_ft": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
+        "BiblIA_01": "בעיף בבהמה ובכל חית הארץ אתכם מכל"
+      },
+      "context_bbox": [
+        1246,
+        3692,
+        3872,
+        4620
+      ],
+      "target_rel": {
+        "y": 0.3631,
+        "h": 0.3006
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        1372,
+        4267,
+        3763,
+        4550
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9231,
+      "candidates": {
+        "MiDRASH_Gen_01": "יצא . התכה לכל חית הארץ והקנית . את",
+        "rediscover_codex_biblia_ft": "יצאי התכה לכל חית הארץ : והקמת ˙ את",
+        "BiblIA_01": "יעאי ההכה לכל חית הארץ : והקמת : את"
+      },
+      "context_bbox": [
+        1247,
+        3958,
+        3871,
+        4913
+      ],
+      "target_rel": {
+        "y": 0.3236,
+        "h": 0.2963
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        1356,
+        4521,
+        3771,
+        4842
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בריתי אתכם ולא יכרת כל כשר עוד ממ.",
+        "rediscover_codex_biblia_ft": "ברית : אתכם ולא יכרת כל בשר עוד [ממ/]",
+        "BiblIA_01": "בריתי אתכם ולא יכרת כל בשר עוד ממי"
+      },
+      "context_bbox": [
+        1259,
+        4187,
+        3868,
+        5291
+      ],
+      "target_rel": {
+        "y": 0.3025,
+        "h": 0.2908
+      },
+      "crop_url": ""
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-26973-21r",
+  "manuscript_id": "BL_Add_MS_26973",
+  "shelfmark": "BL Add MS 26973 f. 21r",
+  "tradition": "italian",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0042.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4013,
+    5685
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 13,
+  "gt_lines_total": 13,
+  "matched_lines": 13,
+  "mean_match_similarity": 0.8954,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        1441,
+        784,
+        3371,
+        1032
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.7273,
+      "candidates": {
+        "MiDRASH_Gen_01": "יי חום ויאמצ לגר והוה אל ייי",
+        "rediscover_codex_biblia_ft": "ליי חוב ויאמץ לבר והוה אל י",
+        "BiblIA_01": "ייי חזם ויאומתו לבר והזה אל ייי"
+      },
+      "context_bbox": [
+        974,
+        437,
+        3448,
+        1370
+      ],
+      "target_rel": {
+        "y": 0.3719,
+        "h": 0.2658
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        1051,
+        1097,
+        3333,
+        1308
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8421,
+      "candidates": {
+        "MiDRASH_Gen_01": "לרור אליך ייי אקרא צורי",
+        "rediscover_codex_biblia_ft": "לרוך אליר יי אהרא אורי]",
+        "BiblIA_01": "לדור אלר ייי אהרא אזר :"
+      },
+      "context_bbox": [
+        918,
+        731,
+        3485,
+        1678
+      ],
+      "target_rel": {
+        "y": 0.3865,
+        "h": 0.2228
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        1009,
+        1384,
+        3394,
+        1625
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.96,
+      "candidates": {
+        "MiDRASH_Gen_01": "אל תחרש ממני פן תחשה ממני וגמשל",
+        "rediscover_codex_biblia_ft": "אל תחרש ממנו פן תחשה ממני וגמשל",
+        "BiblIA_01": "אל תחרש ממנ פן תחשה ממני זנמשל"
+      },
+      "context_bbox": [
+        891,
+        1037,
+        3496,
+        1998
+      ],
+      "target_rel": {
+        "y": 0.3611,
+        "h": 0.2508
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        986,
+        1709,
+        3401,
+        1938
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8929,
+      "candidates": {
+        "MiDRASH_Gen_01": "ונמשלתי עם אורי בורו שמע קול תחנו",
+        "rediscover_codex_biblia_ft": "ונמשלתי עם יוורי בזרו שמע קול תחנו",
+        "BiblIA_01": "ונמשלתי עם יוורי בור :ו שמע קול תחנו"
+      },
+      "context_bbox": [
+        889,
+        1327,
+        3498,
+        2301
+      ],
+      "target_rel": {
+        "y": 0.3922,
+        "h": 0.2351
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        1009,
+        2034,
+        3394,
+        2244
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9655,
+      "candidates": {
+        "MiDRASH_Gen_01": "תחגוני בשועי אליך בנשאי ידי אל דביר",
+        "rediscover_codex_biblia_ft": "תחגותי בשועי אליך גנשאי ירי אם דביך",
+        "BiblIA_01": "תחנוני בשועי אליך בנשאי י אל דבזר"
+      },
+      "context_bbox": [
+        891,
+        1657,
+        3496,
+        2583
+      ],
+      "target_rel": {
+        "y": 0.4071,
+        "h": 0.2268
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        1032,
+        2305,
+        3398,
+        2531
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "קדשך : אל תמשכני עם רשעים ועם ⟦ב'⟧",
+        "rediscover_codex_biblia_ft": "קדשך : אל תמשכני עם רשעים ועם [פ']",
+        "BiblIA_01": "קדשך : אל תמשכני עם רשעים זעם [פ']"
+      },
+      "context_bbox": [
+        914,
+        1978,
+        3493,
+        2866
+      ],
+      "target_rel": {
+        "y": 0.3682,
+        "h": 0.2545
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        1040,
+        2596,
+        3394,
+        2810
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "פועלי און דברי שלום עם רעיהם ורעה",
+        "rediscover_codex_biblia_ft": "פועל י און דברי שלום עם רעהם ורעה",
+        "BiblIA_01": "פועל: און דברי שלום עם רצהפ ורעה"
+      },
+      "context_bbox": [
+        938,
+        2251,
+        3492,
+        3162
+      ],
+      "target_rel": {
+        "y": 0.3787,
+        "h": 0.2349
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        1040,
+        2879,
+        3390,
+        3108
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.7917,
+      "candidates": {
+        "MiDRASH_Gen_01": "בלבכם ותן להם בפעולם וברוע מש",
+        "rediscover_codex_biblia_ft": "גלככם ותן להם נפעולם וברוע [מע']",
+        "BiblIA_01": "נלבכם ו תן להם נפעולפ וברוע [מש']"
+      },
+      "context_bbox": [
+        923,
+        2539,
+        3488,
+        3452
+      ],
+      "target_rel": {
+        "y": 0.3724,
+        "h": 0.2508
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        1017,
+        3154,
+        3394,
+        3395
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9583,
+      "candidates": {
+        "MiDRASH_Gen_01": "מעלליהם במעשה ידיהם תן להם הש⟧",
+        "rediscover_codex_biblia_ft": "מעלליהם נמעשה יריהם תן לתם [הש']",
+        "BiblIA_01": "מעלליהם נמעשה ריהם תן לתם הש']"
+      },
+      "context_bbox": [
+        922,
+        2819,
+        3489,
+        3780
+      ],
+      "target_rel": {
+        "y": 0.3486,
+        "h": 0.2508
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        1078,
+        3475,
+        3379,
+        3720
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8696,
+      "candidates": {
+        "MiDRASH_Gen_01": "השב גמולם להם וכי לא ציו אל ⟦כ⟧",
+        "rediscover_codex_biblia_ft": "השב גמולם להם :ו כי לא צצו אל [פ']",
+        "BiblIA_01": "השב' גמולם להם : כי לא בצו אל [פ']"
+      },
+      "context_bbox": [
+        917,
+        3093,
+        3486,
+        4056
+      ],
+      "target_rel": {
+        "y": 0.3967,
+        "h": 0.2544
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        1009,
+        3739,
+        3375,
+        3995
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8846,
+      "candidates": {
+        "MiDRASH_Gen_01": "פעלת ליי ואל מעשה דדיו יהרסם ולא ⟦/⟧",
+        "rediscover_codex_biblia_ft": "פעלת  ואל מעשה דיו הרמם ולא [/]",
+        "BiblIA_01": "פעלת ליי ואל מעשה דיו ארמם ולא [/]"
+      },
+      "context_bbox": [
+        914,
+        3411,
+        3474,
+        4346
+      ],
+      "target_rel": {
+        "y": 0.3508,
+        "h": 0.2738
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        1036,
+        4072,
+        3363,
+        4282
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8519,
+      "candidates": {
+        "MiDRASH_Gen_01": "יגינם וברוך ייי כי שמע קול תחנוני",
+        "rediscover_codex_biblia_ft": "יכינם : נרוך ייי כי שמל' קול תחנוני",
+        "BiblIA_01": "זבינם : ברור ייי כי שמע קול תחנוני :"
+      },
+      "context_bbox": [
+        897,
+        3687,
+        3468,
+        4647
+      ],
+      "target_rel": {
+        "y": 0.401,
+        "h": 0.2188
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        990,
+        4374,
+        3302,
+        4595
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8966,
+      "candidates": {
+        "MiDRASH_Gen_01": "ני עזי ומגמי בו נטח לבי ונעזרתי ויעל",
+        "rediscover_codex_biblia_ft": "נעזי ומפג בו בטח לבי וגעזרתי ויעל",
+        "BiblIA_01": "ינ עקי ומנמ' בו בטח ללבז ונעזרתי ויעל"
+      },
+      "context_bbox": [
+        898,
+        4017,
+        3455,
+        4904
+      ],
+      "target_rel": {
+        "y": 0.4025,
+        "h": 0.2492
+      },
+      "crop_url": ""
+    }
+  ]
+}

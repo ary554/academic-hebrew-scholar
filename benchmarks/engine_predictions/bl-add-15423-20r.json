@@ -1,0 +1,835 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15423-20r",
+  "manuscript_id": "BL_Add_MS_15423",
+  "shelfmark": "BL Add MS 15423 f. 20r",
+  "tradition": "italian",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4736,
+    6911
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 27,
+  "gt_lines_total": 27,
+  "matched_lines": 27,
+  "mean_match_similarity": 0.9603,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        1538,
+        848,
+        4096,
+        1042
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9574,
+      "candidates": {
+        "MiDRASH_Gen_01": "התושים המקדים והטלוים ואת כל העזום הנקרות והטלאת כל אשר",
+        "rediscover_codex_biblia_ft": "התושים העקדים והטלאים ואת כל העזום הנקדות והטלאת כל אשר",
+        "BiblIA_01": "התישים העקדים והטלאים ואת כל העזיש הנקדות והטלאת כל אשר"
+      },
+      "context_bbox": [
+        1436,
+        577,
+        4198,
+        1230
+      ],
+      "target_rel": {
+        "y": 0.415,
+        "h": 0.2971
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        1552,
+        1006,
+        4096,
+        1182
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9412,
+      "candidates": {
+        "MiDRASH_Gen_01": "לכן בו וכל חום בכטבים ויתן ביד בנו : ויטם דרך שלשת ימים בינו ובין",
+        "rediscover_codex_biblia_ft": "לכן בו וכל חום בכשבים ויבן ביד בטו : וישם דרך שלשת ימים בינו ובין",
+        "BiblIA_01": "לכן בו וכל חום בכשבים ויבן ביד בנו : וישם דרך שלשת ימים בינו ובין"
+      },
+      "context_bbox": [
+        1436,
+        804,
+        4198,
+        1388
+      ],
+      "target_rel": {
+        "y": 0.3459,
+        "h": 0.3014
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        1556,
+        1146,
+        4096,
+        1344
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9778,
+      "candidates": {
+        "MiDRASH_Gen_01": "יעקב ויעקב רעה את יכמן לבו הנותרת : ויקח לו יעקב מקל לבנה לח",
+        "rediscover_codex_biblia_ft": "יעקב ויעקב רעה את יכמן לבן הנותרת : ויקח לו יעקב מקל לבנה [לח]",
+        "BiblIA_01": "יעקב ויעקב רעה את צאן לבן הנותרת : ויקח לי יעקב מקל לבנה לח"
+      },
+      "context_bbox": [
+        1450,
+        956,
+        4198,
+        1543
+      ],
+      "target_rel": {
+        "y": 0.3237,
+        "h": 0.3373
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        1552,
+        1286,
+        4096,
+        1493
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9787,
+      "candidates": {
+        "MiDRASH_Gen_01": "ולוז וערמון ויפצל בהן פצלות לבנות מחטף הלבו אשר על המקלות :",
+        "rediscover_codex_biblia_ft": "ולוז וערמון ויפצל בהן סצלות לבנות מחשף הלבן אשר על המקלות :",
+        "BiblIA_01": "ולוז ופרמון ויפכל בהן סצלות לבנות מחשף הלבן אשר על המקלית :"
+      },
+      "context_bbox": [
+        1450,
+        1094,
+        4202,
+        1685
+      ],
+      "target_rel": {
+        "y": 0.3249,
+        "h": 0.3503
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        1561,
+        1444,
+        4100,
+        1633
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9286,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויצג את המקלות אשר פיכל ברהטים בשקתות המים אשר תבון",
+        "rediscover_codex_biblia_ft": "ויסף את המקלות אשר סיכל ברהטים בשקתות המים אשר תבאן",
+        "BiblIA_01": "ויכף את המקלות אשר פיכל ברהטים בשקתות המים אשר תבאן"
+      },
+      "context_bbox": [
+        1450,
+        1239,
+        4202,
+        1829
+      ],
+      "target_rel": {
+        "y": 0.3475,
+        "h": 0.3203
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        1552,
+        1583,
+        4096,
+        1782
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9318,
+      "candidates": {
+        "MiDRASH_Gen_01": "הצאן לשתות לנכח הימון ויחמנה בביין לשתות : ויחמו הימון וול",
+        "rediscover_codex_biblia_ft": "הצאן לשתות לנכח הצוקן ויחמנה בבאן לשתות : ויחמו הימין אל",
+        "BiblIA_01": "הצאן לשתות לנכח היצון ויחמנה בבאן לשתות : ויחמו הצמן אל"
+      },
+      "context_bbox": [
+        1450,
+        1394,
+        4202,
+        1981
+      ],
+      "target_rel": {
+        "y": 0.322,
+        "h": 0.339
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        1552,
+        1737,
+        4100,
+        1931
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9362,
+      "candidates": {
+        "MiDRASH_Gen_01": "המקלוף ותלדן היכוון עקרים נקרים וטלמים : והכשבים הפריר יעקב",
+        "rediscover_codex_biblia_ft": "הסקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבים הפריד יעקב",
+        "BiblIA_01": "המקלות ותלדן הכאן עקדים נקרים וטלאים : והכשבס הפריד יעקב"
+      },
+      "context_bbox": [
+        1450,
+        1535,
+        4202,
+        2132
+      ],
+      "target_rel": {
+        "y": 0.3384,
+        "h": 0.325
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        1552,
+        1877,
+        4100,
+        2084
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9583,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויתן פני היכוון מל עקר וכל חוס בימון לבן וישת לי עררים לבדו ולה",
+        "rediscover_codex_biblia_ft": "ויתן סני הצאון אל עקד וכלחום בצאן לבן וישת לו עדרים לבדו ולא",
+        "BiblIA_01": "ויתן פני הצאן אל פקד וכלחום בצאן לבן וישת ללי עדריס לבדו ולא"
+      },
+      "context_bbox": [
+        1445,
+        1685,
+        4202,
+        2280
+      ],
+      "target_rel": {
+        "y": 0.3227,
+        "h": 0.3479
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        1547,
+        2030,
+        4096,
+        2228
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9756,
+      "candidates": {
+        "MiDRASH_Gen_01": "שתם על צאן לבן : והיה בכל יחם היכוון המקשרות ושם יעקב את",
+        "rediscover_codex_biblia_ft": "שתם על יצואן לבן : והיה בכל יחם הצוין המקשרות ושם יעקב את",
+        "BiblIA_01": "שתם על צאן לבן : והיה בכל יחם הצון המקשרות ושם יעקב את"
+      },
+      "context_bbox": [
+        1445,
+        1827,
+        4202,
+        2427
+      ],
+      "target_rel": {
+        "y": 0.3383,
+        "h": 0.33
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        1552,
+        2179,
+        4100,
+        2377
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9348,
+      "candidates": {
+        "MiDRASH_Gen_01": "המקלות לעיני היכאן ברהטים ליהמנה במקלות : ובהעטיף היכדן",
+        "rediscover_codex_biblia_ft": "המקלות לעיני הצאן ברהטים ליחמנה במקלות : ובהעטיף הינואן",
+        "BiblIA_01": "המקלות לעיני הצאן ברהטים ליחמנה במקלות : ובהעטיף הינואן"
+      },
+      "context_bbox": [
+        1445,
+        1980,
+        4207,
+        2576
+      ],
+      "target_rel": {
+        "y": 0.3339,
+        "h": 0.3322
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        1556,
+        2328,
+        4105,
+        2526
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9773,
+      "candidates": {
+        "MiDRASH_Gen_01": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממר",
+        "rediscover_codex_biblia_ft": "לא ישים והיה העטפים ללבן והקשרים לישקב : ויפרץ האיש ממד",
+        "BiblIA_01": "לא ישים והיה העטפים ללבן והקשרים ליעקב : ויפרץ האיש ממד:"
+      },
+      "context_bbox": [
+        1441,
+        2129,
+        4207,
+        2721
+      ],
+      "target_rel": {
+        "y": 0.3361,
+        "h": 0.3345
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        1543,
+        2481,
+        4105,
+        2671
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9583,
+      "candidates": {
+        "MiDRASH_Gen_01": "מוד ויהי לו יון רבות ושפחות ועברים וגמלים וחמרים : וישמע מת",
+        "rediscover_codex_biblia_ft": "מאד ויהי לו יצאן רבות ושפחות ועברים וגמלים וחמרים : וישמע את",
+        "BiblIA_01": "מאד ויהי לי יכמן רבות ושפחות ועבדים וגמלים וחמרים : וישמע את"
+      },
+      "context_bbox": [
+        1441,
+        2280,
+        4207,
+        2872
+      ],
+      "target_rel": {
+        "y": 0.3395,
+        "h": 0.3209
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        1561,
+        2625,
+        4105,
+        2824
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "דברי בני לבן לאומר לקח יעקב מת כל משר לאבינו ומאשר למבינו",
+        "rediscover_codex_biblia_ft": "דברי בני לן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו",
+        "BiblIA_01": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו"
+      },
+      "context_bbox": [
+        1441,
+        2431,
+        4211,
+        3023
+      ],
+      "target_rel": {
+        "y": 0.3277,
+        "h": 0.3361
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        1556,
+        2783,
+        4109,
+        2973
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9318,
+      "candidates": {
+        "MiDRASH_Gen_01": "עשה את כל הכבר הזה : וירא יעקב מתפני לבו והנה איננו עמו כת",
+        "rediscover_codex_biblia_ft": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה איננו עמו כת:",
+        "BiblIA_01": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה אינכו עמו כת :"
+      },
+      "context_bbox": [
+        1450,
+        2577,
+        4211,
+        3165
+      ],
+      "target_rel": {
+        "y": 0.3503,
+        "h": 0.3231
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L015",
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "bbox": [
+        1552,
+        2928,
+        4109,
+        3117
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל מרץ אבותיך ולמולד",
+        "rediscover_codex_biblia_ft": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד :",
+        "BiblIA_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל אריץ אבותיך ולמולד :"
+      },
+      "context_bbox": [
+        1432,
+        2736,
+        4211,
+        3322
+      ],
+      "target_rel": {
+        "y": 0.3276,
+        "h": 0.3225
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L016",
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "bbox": [
+        1534,
+        3063,
+        4105,
+        3275
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ולמולרתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללמה השדה מל",
+        "rediscover_codex_biblia_ft": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה אל",
+        "BiblIA_01": "ולמולדתך ואהיה עמך : וישלח יעקב ויקרא לרחל וללאה השדה מל"
+      },
+      "context_bbox": [
+        1431,
+        2875,
+        4212,
+        3472
+      ],
+      "target_rel": {
+        "y": 0.3149,
+        "h": 0.3551
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L017",
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "bbox": [
+        1552,
+        3221,
+        4100,
+        3419
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+        "rediscover_codex_biblia_ft": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
+        "BiblIA_01": "צאנו : ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל"
+      },
+      "context_bbox": [
+        1432,
+        3013,
+        4207,
+        3614
+      ],
+      "target_rel": {
+        "y": 0.3461,
+        "h": 0.3295
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L018",
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "bbox": [
+        1538,
+        3374,
+        4105,
+        3564
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "שלשם ואלהי אבי היה עמרי : ואתנה ידעתן כי בכל כחי עבדתי את",
+        "rediscover_codex_biblia_ft": "שלשם ואלהי אבי היה עמדי : ואתנה ידעתן כי בכל כחי עבדתי את",
+        "BiblIA_01": "שלשם ואלהי אבי היה עמדי : ואתנה יועתן כי בכל כחי עבדתי את"
+      },
+      "context_bbox": [
+        1435,
+        3173,
+        4208,
+        3761
+      ],
+      "target_rel": {
+        "y": 0.3418,
+        "h": 0.3231
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L019",
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "bbox": [
+        1552,
+        3523,
+        4105,
+        3713
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "מביכן : ומביכן התלבי והחלף את משכרתי עשרת מנים ולא נתנו",
+        "rediscover_codex_biblia_ft": "אביכן : ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו",
+        "BiblIA_01": "אביכן : ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו"
+      },
+      "context_bbox": [
+        1436,
+        3326,
+        4207,
+        3914
+      ],
+      "target_rel": {
+        "y": 0.335,
+        "h": 0.3231
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L020",
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "bbox": [
+        1538,
+        3672,
+        4100,
+        3866
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9556,
+      "candidates": {
+        "MiDRASH_Gen_01": "מלהים להרע עמדי : אם כה יאמר נקדים והיה שכרך וילדו כל היאן",
+        "rediscover_codex_biblia_ft": "אלהים להרע עמדי : אם כה יאמר נקדים יהיה שכרך וילדו כל הציק",
+        "BiblIA_01": "מלהים להרע עמדי : אסכה יאמר נקדים יהיה שכרך וילדו כלהציק"
+      },
+      "context_bbox": [
+        1436,
+        3475,
+        4207,
+        4067
+      ],
+      "target_rel": {
+        "y": 0.3328,
+        "h": 0.3277
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L021",
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "bbox": [
+        1543,
+        3834,
+        4100,
+        4019
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9767,
+      "candidates": {
+        "MiDRASH_Gen_01": "נקדים ואם כה יאמר עקרים יהיה שכרך וילח כל הצמן עקרים :",
+        "rediscover_codex_biblia_ft": "נקדים ואם כה יאמר עקדים יהיה שכרך וילד כל הצאן עקדים :",
+        "BiblIA_01": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הכמן עקדים :"
+      },
+      "context_bbox": [
+        1427,
+        3626,
+        4202,
+        4201
+      ],
+      "target_rel": {
+        "y": 0.3617,
+        "h": 0.3217
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L022",
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "bbox": [
+        1529,
+        3979,
+        4100,
+        4155
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9583,
+      "candidates": {
+        "MiDRASH_Gen_01": "וייכל אלהים את מקנה אביכם ויתן לי : ויהי בעת יהם הצאן ואשרו עיני",
+        "rediscover_codex_biblia_ft": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת רחם הצאן ואשא עיני",
+        "BiblIA_01": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת וחס הצאן ואשא עיני"
+      },
+      "context_bbox": [
+        1426,
+        3790,
+        4203,
+        4357
+      ],
+      "target_rel": {
+        "y": 0.3333,
+        "h": 0.3104
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L023",
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "bbox": [
+        1538,
+        4128,
+        4100,
+        4313
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9574,
+      "candidates": {
+        "MiDRASH_Gen_01": "ומרא בחלום והנה העתרים העלים על הימן עקרים נקדים וברדים :",
+        "rediscover_codex_biblia_ft": "וארא בחלום והנה העתרים העלים על היסאון עקדים נקדים וברדים :",
+        "BiblIA_01": "וארא בחלום והנה העתרים העלים על היצאן עקדים נקדים וברדים :"
+      },
+      "context_bbox": [
+        1427,
+        3933,
+        4202,
+        4507
+      ],
+      "target_rel": {
+        "y": 0.3397,
+        "h": 0.3223
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L024",
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "bbox": [
+        1529,
+        4277,
+        4096,
+        4461
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9184,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואומר אלי מלמך הולהים בחולם יעקב ואמר הנני : ואומר שא נא עיניך",
+        "rediscover_codex_biblia_ft": "ויאמר אלי מלליך האלהים בחלום יעקב ואמר הנני : ויאמר שא נא שניך",
+        "BiblIA_01": "ויאמר אלי מלאך האוהים בחולם יעקב ואמר הנני : ויאמר שא לאעימך"
+      },
+      "context_bbox": [
+        1426,
+        4082,
+        4208,
+        4656
+      ],
+      "target_rel": {
+        "y": 0.3397,
+        "h": 0.3206
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L025",
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "bbox": [
+        1534,
+        4430,
+        4105,
+        4610
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9388,
+      "candidates": {
+        "MiDRASH_Gen_01": "וראה כל העתרים העלים על הצמן עקרים נקדים וברדים כי ראיתי את",
+        "rediscover_codex_biblia_ft": "וראה כל העתרים העלים על היצון עקדים נקדים וברדים כי ראיתי [את",
+        "BiblIA_01": "וראה כל העתרים העלים על היכאן עקדים נקדים וברדים כי ראיתי את"
+      },
+      "context_bbox": [
+        1426,
+        4232,
+        4208,
+        4809
+      ],
+      "target_rel": {
+        "y": 0.3432,
+        "h": 0.312
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L026",
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "bbox": [
+        1547,
+        4565,
+        4100,
+        4764
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9737,
+      "candidates": {
+        "MiDRASH_Gen_01": "כל אשר לבן עשה לך : אנכי המל ביתאל משר משחת שם מצבה",
+        "rediscover_codex_biblia_ft": "כל אשר לבן עשה לך : אנכי האל ביתאל אשר משחת שם מכבה",
+        "BiblIA_01": "כל אשר לבן עשה לך : אנכי המל ביתמל אשר משחת שם מכבה"
+      },
+      "context_bbox": [
+        1432,
+        4380,
+        4207,
+        4999
+      ],
+      "target_rel": {
+        "y": 0.2989,
+        "h": 0.3215
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L027",
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "bbox": [
+        1547,
+        4719,
+        4096,
+        4949
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8605,
+      "candidates": {
+        "MiDRASH_Gen_01": "משר נדרת לי שם נדר עפה קום צול מן המרץ הזמת ושוב מל זורין",
+        "rediscover_codex_biblia_ft": "אשר נדרת לי שם נרר עתה קום צו מן הארץ הזאת וטוב אל אוריו",
+        "BiblIA_01": "משר נדרה לי שם פדר עתה קום צא מן המרץ הזאת וטוב אל אריו"
+      },
+      "context_bbox": [
+        1445,
+        4507,
+        4202,
+        5271
+      ],
+      "target_rel": {
+        "y": 0.2775,
+        "h": 0.301
+      },
+      "crop_url": ""
+    }
+  ]
+}

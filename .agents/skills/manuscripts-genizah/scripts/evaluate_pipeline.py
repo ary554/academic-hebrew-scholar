@@ -44,6 +44,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from urllib.parse import quote as url_quote
 
 SCHEMA_VERSION = "5.1"
 
@@ -1339,6 +1340,25 @@ def compute_residual_error_rate(
 # 8. Blind Disagreement Review Pack Generator (Stage 1c)
 # ---------------------------------------------------------------------------
 
+_FINAL_LETTERS_MAP = str.maketrans("ךםןףץ", "כמנפצ")
+_HEBREW_BASE_LETTERS_RE = re.compile(r"[א-ת]+")
+
+
+def normalize_for_disagreement(text: str) -> str:
+    """
+    Normalize a reading for letter-level disagreement detection per v5.1 review spec:
+      1. NFKD decomposition + strip Hebrew niqqud & cantillation (U+0591-U+05C7).
+      2. Fold final Hebrew letters (ך->כ, ם->מ, ן->נ, ף->פ, ץ->צ).
+      3. Keep only Hebrew base letters ([א-ת]) so ANY letter difference between
+         any engine and the draft triggers a disagreement, while pure punctuation/
+         linefiller/niqqud/sofit-only variations do not cause false positives.
+    """
+    norm = unicodedata.normalize("NFKD", str(text or ""))
+    norm = "".join(ch for ch in norm if not ("\u0591" <= ch <= "\u05C7"))
+    norm = norm.translate(_FINAL_LETTERS_MAP)
+    return "".join(_HEBREW_BASE_LETTERS_RE.findall(norm))
+
+
 def build_blind_review_pack(
     lines: Sequence[Dict[str, Any]],
     *,
@@ -1347,10 +1367,13 @@ def build_blind_review_pack(
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """
     Build a blind review pack for `review_disagreements.html` per v5.1 Stage 1c:
-    - Includes ONLY lines with candidate disagreement (or flagged spans), PLUS
-      a deterministic `audit_rate` (default 10%) full-line audit sample of ALL
-      lines so the scholar measures what alignment/consensus misses.
-    - Strips all model/source names from options, shuffles option order and item
+    - A line is flagged as a disagreement whenever at least one engine reading differs
+      from the draft/another reading in ANY base letter (after stripping niqqud/cantillation
+      and normalizing final letters via `normalize_for_disagreement`), OR when explicit
+      `flagged_indices` / `flagged_spans` are supplied.
+    - Includes all disagreement lines PLUS a deterministic `audit_rate` (default 10%)
+      full-line audit sample of ALL lines.
+    - Strips ALL model/source names from public options, shuffles option order and item
       order deterministically with `seed`.
     - Returns `(public_review_pack, private_blinding_key)`.
     """
@@ -1360,7 +1383,6 @@ def build_blind_review_pack(
         key=lambda x: (str(x.get("folio_id", "")), str(x.get("line_id", ""))),
     )
 
-    # Determine 10% full-line audit indices
     n = len(sorted_lines)
     audit_k = max(1, int(math.ceil(n * audit_rate))) if n > 0 and audit_rate > 0 else 0
     all_indices = list(range(n))
@@ -1371,17 +1393,36 @@ def build_blind_review_pack(
     blinding_key: Dict[str, Any] = {"seed": seed, "items": {}}
 
     for idx, line in enumerate(sorted_lines):
-        raw_cands: Dict[str, str] = dict(line.get("candidates") or {})
+        raw_cands: Dict[str, str] = {
+            str(src): str(txt)
+            for src, txt in sorted((line.get("candidates") or {}).items())
+            if str(txt or "").strip()
+        }
         norm_by_source = {
             src: normalize_diplomatic_dialect(txt)
             for src, txt in sorted(raw_cands.items())
         }
-        # Deduplicate identical readings into distinct candidate clusters
+        # Deduplicate identical canonical diplomatic readings into distinct blind options
         clusters: Dict[str, List[str]] = defaultdict(list)
         for src, txt in norm_by_source.items():
             clusters[txt].append(src)
 
-        has_disagreement = len(clusters) > 1 or bool(line.get("flagged_indices")) or bool(line.get("flagged_spans"))
+        # Item 3: Letter-level disagreement after niqqud stripping & final-letter folding
+        letter_forms = {
+            normalize_for_disagreement(txt)
+            for txt in norm_by_source.values()
+        }
+        letter_forms_nonempty = {f for f in letter_forms if f}
+        has_letter_disagreement = (
+            len(letter_forms) > 1
+            if len(norm_by_source) > 1 and (letter_forms_nonempty or len(clusters) > 1)
+            else False
+        )
+        has_disagreement = (
+            has_letter_disagreement
+            or bool(line.get("flagged_indices"))
+            or bool(line.get("flagged_spans"))
+        )
         is_full_audit = idx in audit_set
 
         if not has_disagreement and not is_full_audit:
@@ -1404,7 +1445,7 @@ def build_blind_review_pack(
             else ("full_line_audit" if is_full_audit else "disagreement_only")
         )
 
-        review_items.append({
+        item_obj: Dict[str, Any] = {
             "review_id": item_id,
             "folio_id": line.get("folio_id", ""),
             "line_id": line.get("line_id", ""),
@@ -1412,16 +1453,33 @@ def build_blind_review_pack(
             "crop_url": line.get("crop_url", ""),
             "review_mode": review_mode,
             "options": blind_options,
-        })
+        }
+        if line.get("column") is not None:
+            item_obj["column"] = line["column"]
+        if line.get("line_in_column") is not None:
+            item_obj["line_in_column"] = line["line_in_column"]
+        if line.get("master_image_url"):
+            item_obj["master_image_url"] = line["master_image_url"]
+        if line.get("crop_region"):
+            item_obj["crop_region"] = line["crop_region"]
+        if line.get("target_rel"):
+            item_obj["target_rel"] = line["target_rel"]
+
+        review_items.append(item_obj)
         blinding_key["items"][item_id] = {
             "folio_id": line.get("folio_id", ""),
             "line_id": line.get("line_id", ""),
             "review_mode": review_mode,
+            "has_letter_disagreement": has_letter_disagreement,
             "option_sources": opt_map,
         }
 
     # Randomize presentation order so scholar never sees sequential source patterns
     rng.shuffle(review_items)
+
+    disagree_only_n = sum(1 for it in review_items if it["review_mode"] == "disagreement_only")
+    audit_disagree_n = sum(1 for it in review_items if it["review_mode"] == "full_line_audit_with_disagreement")
+    audit_only_n = sum(1 for it in review_items if it["review_mode"] == "full_line_audit")
 
     public_pack = {
         "schema_version": SCHEMA_VERSION,
@@ -1431,12 +1489,87 @@ def build_blind_review_pack(
         "audit_rate": audit_rate,
         "total_input_lines": n,
         "total_review_items": len(review_items),
-        "full_line_audit_items": sum(
-            1 for it in review_items if "full_line_audit" in it["review_mode"]
-        ),
+        "disagreement_only_items": disagree_only_n,
+        "full_line_audit_with_disagreement_items": audit_disagree_n,
+        "full_line_audit_only_items": audit_only_n,
+        "disagreement_items_total": disagree_only_n + audit_disagree_n,
+        "full_line_audit_items": audit_disagree_n + audit_only_n,
         "items": review_items,
     }
     return public_pack, blinding_key
+
+
+def merge_review_decisions(
+    gt_doc: Dict[str, Any],
+    decisions_doc: Dict[str, Any],
+    blinding_key: Dict[str, Any],
+) -> Dict[str, Any]:
+    """
+    Merge exported `verified_diplomatic_decisions.json` with its private
+    `<folio_id>_blinding_key.json` from `benchmarks/review_keys/` to update a
+    folio's GT JSON and record unblinded source-agreement telemetry.
+    """
+    updated = json.loads(json.dumps(gt_doc))
+    key_items = blinding_key.get("items") or {}
+    lines_by_id: Dict[str, Dict[str, Any]] = {}
+    for idx, ln in enumerate(updated.get("lines") or [], start=1):
+        lid = f"L{int(ln.get('reading_order', idx)):03d}"
+        lines_by_id[lid] = ln
+
+    source_selection_counts: Counter[str] = Counter()
+    edited_count = 0
+    resolved_count = 0
+    audit_checked = 0
+    audit_changed = 0
+
+    for dec in decisions_doc.get("decisions") or []:
+        if not dec.get("resolved"):
+            continue
+        resolved_count += 1
+        lid = str(dec.get("line_id") or "")
+        rid = str(dec.get("review_id") or "")
+        new_txt = str(dec.get("diplomatic_gt_text") or "").strip()
+        if not new_txt or lid not in lines_by_id:
+            continue
+
+        old_txt = str(lines_by_id[lid].get("gt_text") or "")
+        is_audit = "full_line_audit" in str(dec.get("review_mode") or "")
+        if is_audit:
+            audit_checked += 1
+            if normalize_for_disagreement(old_txt) != normalize_for_disagreement(new_txt):
+                audit_changed += 1
+
+        lines_by_id[lid]["gt_text"] = unicodedata.normalize("NFC", new_txt)
+        if dec.get("edited"):
+            edited_count += 1
+            source_selection_counts["scholar_custom_edit"] += 1
+        else:
+            opt_id = str(dec.get("chosen_option_id") or "")
+            kinfo = key_items.get(rid) or {}
+            srcs = (kinfo.get("option_sources") or {}).get(opt_id) or []
+            for s in srcs:
+                source_selection_counts[str(s)] += 1
+
+    verified_by = decisions_doc.get("verified_by")
+    verified_date = decisions_doc.get("verified_date")
+    approved = bool(decisions_doc.get("approved")) and bool(verified_by)
+    updated["gt_status"] = "verified_diplomatic_gt" if approved else updated.get("gt_status", "draft_agent_gt")
+    if verified_by:
+        updated["verified_by"] = verified_by
+    if verified_date:
+        updated["verified_date"] = verified_date
+    if decisions_doc.get("review_minutes_per_page") is not None:
+        updated["review_minutes"] = decisions_doc["review_minutes_per_page"]
+
+    updated["scholar_merge_summary"] = {
+        "resolved_items": resolved_count,
+        "total_review_items": int(decisions_doc.get("total_items") or len(decisions_doc.get("decisions") or [])),
+        "scholar_custom_edits": edited_count,
+        "full_line_audit_checked": audit_checked,
+        "full_line_audit_changed": audit_changed,
+        "unblinded_source_selections": dict(source_selection_counts),
+    }
+    return updated
 
 
 # ---------------------------------------------------------------------------
@@ -1891,26 +2024,37 @@ def generate_folio_review_html_packs(
     *,
     references_dir: Path,
     out_dir: Path,
+    keys_dir: Optional[Path] = None,
     template_html_path: Optional[Path] = None,
     engine_predictions_dir: Optional[Path] = None,
     audit_rate: float = 0.10,
     seed: int = 42,
 ) -> Dict[str, Any]:
     """
-    Generate a self-contained offline RTL `review_disagreements.html` (plus JSON pack +
-    blinding key) for EVERY folio with a GT file in `manifest`:
-      - Compares engine readings (if `engine_predictions_dir` contains `<folio_id>.json`)
-        against the `draft_agent_gt` text and includes ONLY lines with disagreements
-        (or uncertain/marked draft lines), PLUS a deterministic 10% random sample of lines
-        for full paleographic audit (`full_line_audit`).
-      - Embeds the pack cleanly via `window.__EMBEDDED_REVIEW_PACK__` so the scholar can
-        open any folio's `review_disagreements.html` directly in a browser and export
-        `verified_diplomatic_decisions.json` with `verified_by`, `verified_date`, and
-        `review_minutes_per_page`.
+    Generate a self-contained RTL `review_disagreements.html` + `review_pack.json`
+    for EVERY folio with a GT file in `manifest`, while storing private blinding
+    keys SEPARATELY in `keys_dir` (default: `<out_dir>/../review_keys/`):
+      - Loads real Stage 2 engine readings + 3-line context crop boxes from
+        `engine_predictions_dir/<folio_id>.json`.
+      - Flags EVERY line where at least one engine differs from `draft_agent_gt`
+        in ANY base letter (after stripping niqqud and normalizing final letters),
+        PLUS a deterministic 10% random full-line audit sample.
+      - Populates `crop_url` (IIIF region URL for IIIF folios, or allowlisted
+        `/api/v5/image-proxy?url=...#xywh=...` + `crop_region` for OPenn folios).
+      - NEVER writes `blinding_key.json` inside `out_dir` (removes any stale one).
     """
     tpl_path = template_html_path or (Path(__file__).resolve().parent / "review_disagreements.html")
     tpl_html = tpl_path.read_text(encoding="utf-8")
     out_dir.mkdir(parents=True, exist_ok=True)
+    resolved_keys_dir = keys_dir or (out_dir.parent / "review_keys")
+    resolved_keys_dir.mkdir(parents=True, exist_ok=True)
+
+    # Auto-detect benchmarks/engine_predictions if caller didn't override
+    preds_dir = engine_predictions_dir
+    if preds_dir is None:
+        candidate_preds = out_dir.parent / "engine_predictions"
+        if candidate_preds.is_dir():
+            preds_dir = candidate_preds
 
     folio_summaries: List[Dict[str, Any]] = []
     for entry in manifest.get("entries") or []:
@@ -1923,36 +2067,78 @@ def generate_folio_review_html_packs(
         gt_doc = _load_json(gt_file)
         fid = str(entry["id"])
         trad = str(entry.get("tradition", ""))
+        master_url = str(entry.get("master_image_url") or gt_doc.get("source_master_url") or "")
+        img_dims = gt_doc.get("image_dimensions") or [0, 0]
 
-        # Optional per-folio engine readings map: {line_id: {engine_name: text}}
-        eng_by_line: Dict[str, Dict[str, str]] = {}
-        if engine_predictions_dir is not None:
-            ep_path = engine_predictions_dir / f"{fid}.json"
+        eng_by_line: Dict[str, Dict[str, Any]] = {}
+        ep_models: List[str] = []
+        crop_delivery_mode = "none"
+        if preds_dir is not None:
+            ep_path = preds_dir / f"{fid}.json"
             if ep_path.is_file():
                 ep_data = _load_json(ep_path)
+                ep_models = [str(m) for m in (ep_data.get("recognition_models") or [])]
+                crop_delivery_mode = str(ep_data.get("crop_delivery_mode") or "none")
+                if ep_data.get("image_dimensions"):
+                    img_dims = ep_data["image_dimensions"]
+                if ep_data.get("master_image_url"):
+                    master_url = str(ep_data["master_image_url"])
                 for ln in ep_data.get("lines") or []:
                     lid = str(ln.get("line_id") or f"L{int(ln.get('reading_order', ln.get('line_no', 0))):03d}")
-                    cands = ln.get("candidates") or {}
-                    if isinstance(cands, dict):
-                        eng_by_line[lid] = {str(k): str(v) for k, v in cands.items()}
+                    eng_by_line[lid] = ln
 
         cand_lines: List[Dict[str, Any]] = []
+        crops_ready = 0
         for idx, gln in enumerate(gt_doc.get("lines") or [], start=1):
             lid = f"L{int(gln.get('reading_order', idx)):03d}"
             gt_txt = str(gln.get("gt_text") or "")
             cands: Dict[str, str] = {"draft_agent_gt": gt_txt}
-            if lid in eng_by_line:
-                cands.update(eng_by_line[lid])
-            # Also surface lines carrying diplomatic uncertainty/editorial marks for targeted review
+            ep_line = eng_by_line.get(lid) or {}
+            ep_cands = ep_line.get("candidates") or {}
+            if isinstance(ep_cands, dict):
+                for k, v in ep_cands.items():
+                    if str(v or "").strip():
+                        cands[str(k)] = str(v)
+
+            crop_url = str(ep_line.get("crop_url") or "")
+            ctx_box = ep_line.get("context_bbox")
+            target_rel = ep_line.get("target_rel")
+            crop_region: Optional[Dict[str, Any]] = None
+            if isinstance(ctx_box, list) and len(ctx_box) == 4:
+                cx1, cy1, cx2, cy2 = [int(v) for v in ctx_box]
+                cw = max(1, cx2 - cx1)
+                ch = max(1, cy2 - cy1)
+                crop_region = {
+                    "x": cx1,
+                    "y": cy1,
+                    "w": cw,
+                    "h": ch,
+                    "img_w": int(img_dims[0] or 0),
+                    "img_h": int(img_dims[1] or 0),
+                    "target_y_rel": float((target_rel or {}).get("y", 0.33)),
+                    "target_h_rel": float((target_rel or {}).get("h", 0.33)),
+                }
+                if not crop_url and master_url.startswith("https://"):
+                    crop_url = f"/api/v5/image-proxy?url={url_quote(master_url, safe='')}#xywh={cx1},{cy1},{cw},{ch}"
+
+            if crop_url:
+                crops_ready += 1
+
             marks = gln.get("diplomatic_marks") or []
             flagged_spans = ["diplomatic_mark"] if any(
                 m in ("UNCERTAIN", "LACUNA", "DEL_OPEN", "ADD_OPEN") for m in marks
             ) else []
+
             cand_lines.append({
                 "folio_id": fid,
                 "line_id": lid,
+                "column": gln.get("column"),
+                "line_in_column": gln.get("line_in_column"),
                 "tradition": trad,
-                "crop_url": "",
+                "crop_url": crop_url,
+                "master_image_url": master_url,
+                "crop_region": crop_region,
+                "target_rel": target_rel,
                 "candidates": cands,
                 "flagged_spans": flagged_spans,
             })
@@ -1964,11 +2150,25 @@ def generate_folio_review_html_packs(
         pack["verified_by"] = gt_doc.get("verified_by")
         pack["verified_date"] = gt_doc.get("verified_date")
         pack["review_minutes"] = gt_doc.get("review_minutes")
+        pack["master_image_url"] = master_url
+        pack["crop_delivery_mode"] = crop_delivery_mode
+        pack["engines_count"] = len(ep_models)
+
+        key["folio_id"] = fid
+        key["shelfmark"] = entry.get("shelfmark", fid)
+        key["recognition_models"] = ep_models
 
         fdir = out_dir / fid
         fdir.mkdir(parents=True, exist_ok=True)
+        # Item 4: remove any legacy blinding_key.json from public review_packs directory
+        stale_key = fdir / "blinding_key.json"
+        if stale_key.exists():
+            stale_key.unlink()
+
         (fdir / "review_pack.json").write_text(_dump_deterministic_json(pack), encoding="utf-8")
-        (fdir / "blinding_key.json").write_text(_dump_deterministic_json(key), encoding="utf-8")
+        (resolved_keys_dir / f"{fid}_blinding_key.json").write_text(
+            _dump_deterministic_json(key), encoding="utf-8"
+        )
 
         # Safely embed JSON inside <script> (escape </script> sequences)
         safe_json = json.dumps(pack, ensure_ascii=False).replace("</", "<\\/")
@@ -1981,35 +2181,72 @@ def generate_folio_review_html_packs(
         )
         (fdir / "review_disagreements.html").write_text(folio_html, encoding="utf-8")
 
+        multi_opt_items = sum(1 for it in pack["items"] if len(it.get("options") or []) >= 2)
+        items_with_crop = sum(1 for it in pack["items"] if bool(it.get("crop_url")))
         folio_summaries.append({
             "folio_id": fid,
             "shelfmark": entry.get("shelfmark", fid),
             "tradition": trad,
             "gt_status": pack["gt_status"],
             "total_lines": pack["total_input_lines"],
-            "review_items": pack["total_review_items"],
+            "disagreement_only_items": pack["disagreement_only_items"],
+            "full_line_audit_with_disagreement_items": pack["full_line_audit_with_disagreement_items"],
+            "full_line_audit_only_items": pack["full_line_audit_only_items"],
+            "disagreement_items_total": pack["disagreement_items_total"],
             "full_line_audit_items": pack["full_line_audit_items"],
+            "review_items": pack["total_review_items"],
+            "multi_option_items": multi_opt_items,
+            "items_with_crop": items_with_crop,
+            "engines_count": len(ep_models),
+            "crop_delivery_mode": crop_delivery_mode,
             "html_path": f"{fid}/review_disagreements.html",
         })
 
-    # Write clean RTL index.html listing all per-folio review packs
+    tot_lines = sum(s["total_lines"] for s in folio_summaries)
+    tot_dis_only = sum(s["disagreement_only_items"] for s in folio_summaries)
+    tot_dis_all = sum(s["disagreement_items_total"] for s in folio_summaries)
+    tot_audit = sum(s["full_line_audit_items"] for s in folio_summaries)
+    tot_rev = sum(s["review_items"] for s in folio_summaries)
+    tot_crops = sum(s["items_with_crop"] for s in folio_summaries)
+
     rows_html = "\n".join(
         f'<tr><td><a href="{s["html_path"]}">{s["shelfmark"]}</a></td>'
         f'<td>{s["tradition"]}</td><td><code>{s["gt_status"]}</code></td>'
-        f'<td>{s["total_lines"]}</td><td>{s["review_items"]}</td>'
-        f'<td>{s["full_line_audit_items"]}</td></tr>'
+        f'<td>{s["total_lines"]}</td>'
+        f'<td><strong>{s["disagreement_items_total"]}</strong> ({s["disagreement_only_items"]} בלבד)</td>'
+        f'<td>{s["full_line_audit_items"]}</td>'
+        f'<td><strong>{s["review_items"]}</strong></td>'
+        f'<td>{s["engines_count"]} מנועים</td>'
+        f'<td>{s["items_with_crop"]}/{s["review_items"]} (<code>{s["crop_delivery_mode"]}</code>)</td></tr>'
         for s in folio_summaries
+    )
+    rows_html += (
+        f'\n<tr style="background:#f5efe4;font-weight:700;">'
+        f'<td colspan="3">סה״כ ({len(folio_summaries)} דפים)</td>'
+        f'<td>{tot_lines}</td>'
+        f'<td>{tot_dis_all} ({tot_dis_only} בלבד)</td>'
+        f'<td>{tot_audit}</td>'
+        f'<td>{tot_rev}</td>'
+        f'<td>—</td>'
+        f'<td>{tot_crops}/{tot_rev}</td></tr>'
     )
     index_html = (
         '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8" />'
         '<title>חבילות אימות חוקר — manuscripts-genizah v5.1</title>'
-        '<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:28px auto;padding:0 16px;background:#f6f4ef;color:#1d1b18;}'
-        'table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dcd5c9;}'
-        'th,td{padding:10px 12px;border-bottom:1px solid #e7e1d6;text-align:right;}th{background:#efeae0;}</style>'
-        '</head><body><h1>חבילות אימות חוקר לפי דף (מחלוקות + 10% ביקורת מלאה)</h1>'
-        '<p>כל דף מכיל רק שורות עם מחלוקת/סימון דיפלומטי + מדגם אקראי דטרמיניסטי של 10% לביקורת מלאה. '
+        '<style>body{font-family:system-ui,sans-serif;max-width:1180px;margin:28px auto;padding:0 16px;background:#f6f4ef;color:#1d1b18;}'
+        'table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dcd5c9;font-size:0.92rem;}'
+        'th,td{padding:9px 11px;border-bottom:1px solid #e7e1d6;text-align:right;}th{background:#efeae0;}'
+        'a{color:#1d4d4f;font-weight:600;text-decoration:none;}a:hover{text-decoration:underline;}</style>'
+        '</head><body><h1>חבילות אימות חוקר לפי דף — מחלוקות מנועים + 10% ביקורת מלאה (v5.1)</h1>'
+        '<p>כל פריט מחלוקת משווה בסדר עיוור אקראי בין טיוטת ה-GT לבין 3 מנועי שלב 2 '
+        '(<code>MiDRASH_Gen_01</code>, <code>rediscover_codex_biblia_ft</code>, <code>BiblIA_01</code>) '
+        'ומציג חיתוך מוגדל של השורה עם שורה מעליה ושורה מתחתיה. '
+        'מחלוקת מוגדרת ככל שורה שבה לפחות מנוע אחד שונה מהטיוטה באות כלשהי (אחרי נרמול סופיות והסרת ניקוד). '
+        'מפתחות הפענוח נשמרים בנפרד ב-<code>benchmarks/review_keys/</code> (מחוץ לתיקיית החבילות). '
         'עד לחתימת חוקר, כל דף מסומן <code>draft_agent_gt</code> וכל מדד CER מדווח <strong>"מול טיוטה"</strong>.</p>'
-        '<table><thead><tr><th>דף</th><th>מסורת</th><th>סטטוס</th><th>שורות</th><th>פריטי בדיקה</th><th>ביקורת מלאה (10%)</th></tr></thead>'
+        '<table><thead><tr><th>דף</th><th>מסורת</th><th>סטטוס</th><th>שורות</th>'
+        '<th>מחלוקות (אותיות)</th><th>ביקורת מלאה (10%)</th><th>סה״כ פריטים</th>'
+        '<th>מנועים</th><th>חיתוכי 3 שורות</th></tr></thead>'
         f'<tbody>{rows_html}</tbody></table></body></html>\n'
     )
     (out_dir / "index.html").write_text(index_html, encoding="utf-8")
@@ -2017,7 +2254,16 @@ def generate_folio_review_html_packs(
         "schema_version": SCHEMA_VERSION,
         "seed": seed,
         "audit_rate": audit_rate,
+        "keys_dir": str(resolved_keys_dir),
         "folios_generated": len(folio_summaries),
+        "totals": {
+            "total_lines": tot_lines,
+            "disagreement_only_items": tot_dis_only,
+            "disagreement_items_total": tot_dis_all,
+            "full_line_audit_items": tot_audit,
+            "review_items": tot_rev,
+            "items_with_crop": tot_crops,
+        },
         "folios": folio_summaries,
     }
     (out_dir / "review_index.json").write_text(_dump_deterministic_json(summary), encoding="utf-8")
@@ -2207,8 +2453,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_fr.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
     p_fr.add_argument("--engine-preds-dir", type=Path, default=None)
     p_fr.add_argument("--out-dir", type=Path, default=Path("benchmarks/review_packs"))
+    p_fr.add_argument("--keys-dir", type=Path, default=None)
     p_fr.add_argument("--audit-rate", type=float, default=0.10)
     p_fr.add_argument("--seed", type=int, default=42)
+
+    # 6b) merge-review-decisions
+    p_mr = sub.add_parser(
+        "merge-review-decisions",
+        help="Merge scholar verified_diplomatic_decisions.json with private blinding key from benchmarks/review_keys/",
+    )
+    p_mr.add_argument("--gt-json", type=Path, required=True)
+    p_mr.add_argument("--decisions", type=Path, required=True)
+    p_mr.add_argument("--blinding-key", type=Path, required=True)
+    p_mr.add_argument("--out-gt", type=Path, default=None)
 
     # 7) smoke-matrix
     p_sm = sub.add_parser("smoke-matrix", help="Verify deterministic 2-run reproducibility on synthetic fixture")
@@ -2291,11 +2548,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             manifest,
             references_dir=args.manifest.parent,
             out_dir=args.out_dir,
+            keys_dir=args.keys_dir,
             engine_predictions_dir=args.engine_preds_dir,
             audit_rate=args.audit_rate,
             seed=args.seed,
         )
         sys.stdout.write(_dump_deterministic_json(summary))
+        return 0
+
+    if args.cmd == "merge-review-decisions":
+        gt_doc = _load_json(args.gt_json)
+        dec_doc = _load_json(args.decisions)
+        key_doc = _load_json(args.blinding_key)
+        merged = merge_review_decisions(gt_doc, dec_doc, key_doc)
+        payload = _dump_deterministic_json(merged)
+        if args.out_gt:
+            args.out_gt.write_text(payload, encoding="utf-8")
+        else:
+            sys.stdout.write(payload)
         return 0
 
     if args.cmd == "smoke-matrix":

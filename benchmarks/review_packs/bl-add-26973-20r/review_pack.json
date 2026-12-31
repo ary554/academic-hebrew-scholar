@@ -1,46 +1,580 @@
 {
   "audit_rate": 0.1,
   "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "disagreement_items_total": 13,
+  "disagreement_only_items": 11,
+  "engines_count": 3,
   "folio_id": "bl-add-26973-20r",
   "full_line_audit_items": 2,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 2,
   "gt_status": "draft_agent_gt",
   "items": [
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 907,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2756,
+        "target_y_rel": 0.3407,
+        "w": 2607,
+        "x": 888,
+        "y": 1953
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=888,1953,2607,907",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אירא י מעון חיי ממי אפחר : בקרוב עלי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אירא ייי מעח חיי ממי אפחר ובקרוב עלי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אירא יי מעוז חיי ממי אפחד בקרוב עלי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אירא ש מעון חיי ממי אבחר : בקרוב עלי"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2756,
+        "y": 0.3407
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 982,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.224,
+        "target_y_rel": 0.4257,
+        "w": 2595,
+        "x": 890,
+        "y": 3040
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=890,3040,2595,982",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "גזאת אני בונוח : אחת שאלת מאת [//']"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בזאת אני בונוח : אחת שאלת מאף [ש׳]"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בזאת אני בוטח אחת שאלת מאת יי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "גזאת אני בוטחן אחת שאלת מאת י"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.224,
+        "y": 0.4257
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 962,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2807,
+        "target_y_rel": 0.3233,
+        "w": 2607,
+        "x": 880,
+        "y": 2784
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=880,2784,2607,962",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לא יירא לכי אם תהום עלי מלחמה בוא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לא יירא לבי אם תקום עלי מלחמה בזא ~"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לא יירא לבי אם תקום עלי מלחמה בוא"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לא יירא לבי אם תהום עלי מלחמה בוא"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2807,
+        "y": 0.3233
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 1005,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3731,
+        "w": 2628,
+        "x": 868,
+        "y": 995
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=868,995,2628,1005",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מלאה שוחד ואני בתמי אלך פדני וחנני"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מלאה שוחרוזאגי בתמי אלך פרגי וחנני"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מלאה שוחר : ואנו בתמי אלך ברני וחנני"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מלאה שוחד : ואני בתמי אלך פרני וחנני"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3731
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 948,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2563,
+        "target_y_rel": 0.3945,
+        "w": 2615,
+        "x": 880,
+        "y": 2478
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=880,2478,2615,948",
       "folio_id": "bl-add-26973-20r",
       "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "options": [
         {
           "option_id": "opt_a",
           "text": "המה כשלו ונפלו אם תחנה עלי מחנה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "המה בשלו ונתלו ו אם תחנה עלי מחנה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "המה כשלו ונפלו ו אם תחנה עלי מחנה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "המה בשלו ונפלו : אם תחנה עלי מחנה"
         }
       ],
       "review_id": "rev_00007",
-      "review_mode": "full_line_audit",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2563,
+        "y": 0.3945
+      },
       "tradition": "italian"
     },
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 945,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2614,
+        "target_y_rel": 0.3725,
+        "w": 2618,
+        "x": 865,
+        "y": 3990
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=865,3990,2618,945",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יצפנני בסכה ביום רעה יסתירני בסתר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אפנני כבנה ביום רעה יפתיריני בפתר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "יכהנני בבנה ביום רעה יסתיריני בסתר"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "יאפנני בסנה ביום רעה יפתיריני בפתר"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2614,
+        "y": 0.3725
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 963,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.269,
+        "target_y_rel": 0.3551,
+        "w": 2615,
+        "x": 880,
+        "y": 2197
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=880,2197,2615,963",
       "folio_id": "bl-add-26973-20r",
       "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "options": [
         {
           "option_id": "opt_a",
           "text": "מרעים לאכול את בשרי צרי ואיבי לי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מרעים לאנול את בשר יפרי ואויבי לי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מרעים לאבול את בשר יפרי ואויבי לי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מרעים לאכול את בשרי צרי ואזיבי לי"
         }
       ],
       "review_id": "rev_00006",
-      "review_mode": "full_line_audit",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.269,
+        "y": 0.3551
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 954,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2516,
+        "target_y_rel": 0.3742,
+        "w": 2620,
+        "x": 864,
+        "y": 3695
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=864,3695,2620,954",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לחזות בנועם יי ולבקר בהכלו כי יצפ ~"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לחזות בנועם יי ולנקר בהכלו וכי יצפ"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לחזות בנועם ש׳ ולבקר בהכלו ו כי [יאפ׳]"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לחזות בנועם ש׳ ולבקר בהכלו : כי [יאפ׳]"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2516,
+        "y": 0.3742
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 961,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2653,
+        "target_y_rel": 0.3351,
+        "w": 2628,
+        "x": 868,
+        "y": 739
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=868,739,2628,961",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "רמים חייו אשר בידיהם זמה וימינה מלא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "רמים חייו אשר ביריהם זמה וימינם מלא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "דמים חיי אשר בידיהם זמה וימינם מלא ~"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2653,
+        "y": 0.3351
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 930,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2323,
+        "target_y_rel": 0.4075,
+        "w": 2565,
+        "x": 905,
+        "y": 1636
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=905,1636,2565,930",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לדוך יו אורי וישצעי ממיא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לרור גו אורי וישצי [ממיא׳]"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לדוד יי אורי וישעי ממי א ~"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לדור יי אורי וישעי ממי ⟦א"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2323,
+        "y": 0.4075
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 983,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2482,
+        "target_y_rel": 0.3876,
+        "w": 2628,
+        "x": 868,
+        "y": 1309
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=868,1309,2628,983",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L004",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ורגלי עמרה במישור גמקהלים אברך ייו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ורגלי עמרה במישור במקהלים אברך ייו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": ":רגלי עמרה במישור במקהלים אברך ייי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "רגלי עמדה במישור במקהלים אברך יי"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2482,
+        "y": 0.3876
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 940,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2255,
+        "target_y_rel": 0.3723,
+        "w": 2610,
+        "x": 871,
+        "y": 3405
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=871,3405,2610,940",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אותה אברש שבתי בבית יו כל ימי חיי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אזתה אבקשי שבתי בבית ש׳ כל ימי חיי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אותה אבקש שבתי נבית א׳ כל ימי [חי/]"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אותה אבקש שבתי בבית יי כל ימי חיי"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2255,
+        "y": 0.3723
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 933,
+        "img_h": 5623,
+        "img_w": 4051,
+        "target_h_rel": 0.2722,
+        "target_y_rel": 0.3816,
+        "w": 2607,
+        "x": 884,
+        "y": 447
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=884,447,2607,933",
+      "folio_id": "bl-add-26973-20r",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תאסוף עם חטאים נבשי ועם אנשי רמ"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "תאסוף עם חטאים נפשי ועם אנשי דמ ~"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "תאסוף עם חנואים גבשי ועם אנשי [דח׳]"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "תאסוף עם חטאים גפשי ועם אנשי [דמ׳]"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2722,
+        "y": 0.3816
+      },
       "tradition": "italian"
     }
   ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
   "review_minutes": null,
   "schema_version": "5.1",
   "seed": 42,
   "shelfmark": "BL Add MS 26973 f. 20r",
   "source_labels_exposed": false,
   "total_input_lines": 13,
-  "total_review_items": 2,
+  "total_review_items": 13,
   "verified_by": null,
   "verified_date": null
 }

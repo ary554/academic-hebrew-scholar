@@ -1,0 +1,805 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15423-21r",
+  "manuscript_id": "BL_Add_MS_15423",
+  "shelfmark": "BL Add MS 15423 f. 21r",
+  "tradition": "italian",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4736,
+    6911
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 27,
+  "gt_lines_total": 26,
+  "matched_lines": 26,
+  "mean_match_similarity": 0.9451,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        1516,
+        866,
+        4064,
+        1056
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8889,
+      "candidates": {
+        "MiDRASH_Gen_01": "חטאתי פי דלקת אחרי : כי משנית את כל כלי מה מימות מכל כלי ביתך",
+        "rediscover_codex_biblia_ft": "חטאתו כי דלקת אחרי : כי מששת את כלכרי מה מימאת מכל כלי ביתו",
+        "BiblIA_01": "חטאתו כי דלקת אחדי : כי מששת את כל כוי מה : מימאת מכל הלי ביהו"
+      },
+      "context_bbox": [
+        1414,
+        600,
+        4170,
+        1257
+      ],
+      "target_rel": {
+        "y": 0.4049,
+        "h": 0.2892
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        1516,
+        1033,
+        4068,
+        1209
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9375,
+      "candidates": {
+        "MiDRASH_Gen_01": "שים כה נגר אחי ומחיך ויוכיחו בין שנינו : זה עשרים שנה מנכי עמך",
+        "rediscover_codex_biblia_ft": "שים כה נגר אחי ואחיך ויוכיחו בין ששנו : זה עשרים שנה אנסי עמך",
+        "BiblIA_01": "שים כה נגד אחי ואחיך ויוכיחו בין שטנו : זה עשרים שנה אנהי עמך"
+      },
+      "context_bbox": [
+        1414,
+        822,
+        4175,
+        1402
+      ],
+      "target_rel": {
+        "y": 0.3638,
+        "h": 0.3034
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        1525,
+        1168,
+        4073,
+        1358
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9574,
+      "candidates": {
+        "MiDRASH_Gen_01": "רחליך ושזיך לא שכלו ומילי יכמנך לא מכלתי : טרפה לא הבמתי מלך",
+        "rediscover_codex_biblia_ft": "רחליך ועזוך לא שכלו ואילי יצאנך לא אכלתי : טרפה לא הבאתי אלך",
+        "BiblIA_01": "רחליך ועזוך לא שכלו ואילי צאנך לא אכלתי : טרפה לא הבאתי אלך"
+      },
+      "context_bbox": [
+        1414,
+        985,
+        4175,
+        1555
+      ],
+      "target_rel": {
+        "y": 0.3211,
+        "h": 0.3333
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        1538,
+        1322,
+        4068,
+        1507
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9412,
+      "candidates": {
+        "MiDRASH_Gen_01": "ותכי אחטנה מירי תבקשנה פנבתי יום וככתי לילה : הייתו ביום מכלט",
+        "rediscover_codex_biblia_ft": "אנכי אחטנה מידי תבקשנה גנבתי יום וגנבתי לילה : הייתו בים מכלני",
+        "BiblIA_01": "אנכי אחטנה מידי תבקטנה גנבתי יום וגנבתי לילה : הייתו באם מכלי"
+      },
+      "context_bbox": [
+        1419,
+        1122,
+        4178,
+        1706
+      ],
+      "target_rel": {
+        "y": 0.3425,
+        "h": 0.3168
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        1520,
+        1466,
+        4077,
+        1660
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9792,
+      "candidates": {
+        "MiDRASH_Gen_01": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדויך",
+        "rediscover_codex_biblia_ft": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדתיך",
+        "BiblIA_01": "חרב וקרח בלילה ותדר שנתי מעיני : זה לי עשרים שנה בביתך עבדתיך"
+      },
+      "context_bbox": [
+        1418,
+        1274,
+        4179,
+        1843
+      ],
+      "target_rel": {
+        "y": 0.3374,
+        "h": 0.3409
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        1525,
+        1624,
+        4073,
+        1795
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ארבע עשרה שנה בשתי בנתיך ושש שנים בצאנך ותחלף את",
+        "rediscover_codex_biblia_ft": "ארבע עשרה שנה בשתי בנתוך ושש שנים בצונך ותחלף את",
+        "BiblIA_01": "ארבע עשרה שנה בשתי בנתך ושש שעם בצונך ותחלף את"
+      },
+      "context_bbox": [
+        1418,
+        1423,
+        4179,
+        1996
+      ],
+      "target_rel": {
+        "y": 0.3508,
+        "h": 0.2984
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        1520,
+        1755,
+        4077,
+        1953
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9556,
+      "candidates": {
+        "MiDRASH_Gen_01": "משכרתו עשרת מנים : לולי אלהי אבי מלהי אברהם ופחד יצחק הוה",
+        "rediscover_codex_biblia_ft": "משסרתו עשרת מנים : לולי אלהי אבי אלהי אברהם ופחד ייצחק היה",
+        "BiblIA_01": "משסרתי עשרת מנים : לללי אלהי אבי אלהי אברהם ופחד יצחק היה"
+      },
+      "context_bbox": [
+        1418,
+        1574,
+        4179,
+        2143
+      ],
+      "target_rel": {
+        "y": 0.3181,
+        "h": 0.348
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        1520,
+        1908,
+        4073,
+        2093
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9783,
+      "candidates": {
+        "MiDRASH_Gen_01": "לי כי עתה ריקם של חתני מת עשי ואת יגיע כפי רמה מלהים ויוכח",
+        "rediscover_codex_biblia_ft": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ואכח",
+        "BiblIA_01": "לי כי עתה ריקם שלחתני את עניי ואת יגיע כפי ראה אלהים ויכח"
+      },
+      "context_bbox": [
+        1418,
+        1709,
+        4179,
+        2288
+      ],
+      "target_rel": {
+        "y": 0.3437,
+        "h": 0.3195
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        1525,
+        2066,
+        4073,
+        2242
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9592,
+      "candidates": {
+        "MiDRASH_Gen_01": "ימש : ויען לבו ויאמר מל יעקב הבנות בנתו והבניס בני והיכאן יכאני",
+        "rediscover_codex_biblia_ft": "אמש : ויען לבן ויאמר אל יעקב הבנות בנתי והבנים בני והצאן יכאני",
+        "BiblIA_01": "אמש : ויען לבן ויאמר אל יעקב הבמת בנתי והבנים בני והצאן צאני"
+      },
+      "context_bbox": [
+        1418,
+        1864,
+        4184,
+        2444
+      ],
+      "target_rel": {
+        "y": 0.3483,
+        "h": 0.3034
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        1525,
+        2201,
+        4082,
+        2400
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן",
+        "rediscover_codex_biblia_ft": "וכל אשר אתה ראה ליהוא ולבנתי מה אעשה לאלה היום או לבניהן",
+        "BiblIA_01": "וכל אשר אתה ראה לי הוא ולבנתי מה אעשה לאלה היום או לבניהן"
+      },
+      "context_bbox": [
+        1423,
+        2016,
+        4184,
+        2599
+      ],
+      "target_rel": {
+        "y": 0.3173,
+        "h": 0.3413
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        1525,
+        2355,
+        4073,
+        2549
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לער ביני ובינך :",
+        "rediscover_codex_biblia_ft": "אשר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :",
+        "BiblIA_01": "אסר ילדו : ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך :"
+      },
+      "context_bbox": [
+        1423,
+        2153,
+        4184,
+        2750
+      ],
+      "target_rel": {
+        "y": 0.3384,
+        "h": 0.325
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        1525,
+        2517,
+        4077,
+        2702
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.96,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויקח יעקב אבן וירימה מצבה : ויאמר יעקב רמחיו לקטו מבנים ויקחו",
+        "rediscover_codex_biblia_ft": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקחו",
+        "BiblIA_01": "ויקח יעקב אבן וירימה מיסבה : ויאמר יעקב לאחיו לקטו אבנים ויקריו"
+      },
+      "context_bbox": [
+        1423,
+        2309,
+        4179,
+        2888
+      ],
+      "target_rel": {
+        "y": 0.3592,
+        "h": 0.3195
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        1525,
+        2648,
+        4073,
+        2842
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.96,
+      "candidates": {
+        "MiDRASH_Gen_01": "מבנים ויעשו גר ויאכלו שם על הגל : ויקרא לו לבן יגר טהרותא ויעקב",
+        "rediscover_codex_biblia_ft": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן גר שהרותוא ויעקם",
+        "BiblIA_01": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן יגר שהרותוא ויעקב"
+      },
+      "context_bbox": [
+        1414,
+        2469,
+        4179,
+        3039
+      ],
+      "target_rel": {
+        "y": 0.314,
+        "h": 0.3404
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        1516,
+        2797,
+        4073,
+        2991
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9375,
+      "candidates": {
+        "MiDRASH_Gen_01": "קראי לו גלער : ואומר לכן רגל הזה עד ביני ובינך היום על כן קרור . שמו",
+        "rediscover_codex_biblia_ft": "קרא לו גלשד : ויאמר לבן הגל הזה עד ביני ובינך היום על בן קרא שמי",
+        "BiblIA_01": "קרא לו גלעד : ויאמר לכן הגל הזה ער ביני ובינך היום על כן קרא שמי"
+      },
+      "context_bbox": [
+        1386,
+        2600,
+        4175,
+        3183
+      ],
+      "target_rel": {
+        "y": 0.3379,
+        "h": 0.3328
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L015",
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "bbox": [
+        1488,
+        2977,
+        4068,
+        3135
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9783,
+      "candidates": {
+        "MiDRASH_Gen_01": "פלעך : והמצפה אשר אמר יצף יהוה ביני וכינך כי נסתר מיש מרעהו :",
+        "rediscover_codex_biblia_ft": "גלער : והמצפה אשר אמר ייכף יהוה ביני ובינך כי נסתר איש מרעהו :",
+        "BiblIA_01": "גלעד : והמצפה אשר אמר יכף יהוה ביני ובינך כי נסתר איש מרעהו :"
+      },
+      "context_bbox": [
+        1385,
+        2757,
+        4176,
+        3324
+      ],
+      "target_rel": {
+        "y": 0.388,
+        "h": 0.2787
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L016",
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "bbox": [
+        1506,
+        3095,
+        4064,
+        3284
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אם תענה מת בנתי ומם תקח נשים על בנתי מין איש עמנו רמה מלהים",
+        "rediscover_codex_biblia_ft": "אם תענה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים",
+        "BiblIA_01": "אם תכנה את בנתי ואם תקח נשים על בנתי אין איש עמנו ראה אלהים"
+      },
+      "context_bbox": [
+        1386,
+        2930,
+        4170,
+        3480
+      ],
+      "target_rel": {
+        "y": 0.3,
+        "h": 0.3436
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L017",
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "bbox": [
+        1511,
+        3248,
+        4068,
+        3433
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9565,
+      "candidates": {
+        "MiDRASH_Gen_01": "עד ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר",
+        "rediscover_codex_biblia_ft": "ער ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר",
+        "BiblIA_01": "ער בינ ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המצכה אשר"
+      },
+      "context_bbox": [
+        1404,
+        3049,
+        4175,
+        3628
+      ],
+      "target_rel": {
+        "y": 0.3437,
+        "h": 0.3195
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L018",
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "bbox": [
+        1506,
+        3392,
+        4073,
+        3582
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9565,
+      "candidates": {
+        "MiDRASH_Gen_01": "יריתי ביני ובינך : על הגל הזה ועדה המצבה מם אני לא אעבר אליך",
+        "rediscover_codex_biblia_ft": "יריתו ביני ובנך : על הגל הזה ועדה המצבה אם אני לא אעכר אליך",
+        "BiblIA_01": "וריתי ביני ובצך : עד הגל הזה ועדה המצכה אם אני לא מעכר אליך"
+      },
+      "context_bbox": [
+        1403,
+        3200,
+        4176,
+        3779
+      ],
+      "target_rel": {
+        "y": 0.3316,
+        "h": 0.3282
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L019",
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "bbox": [
+        1511,
+        3541,
+        4073,
+        3731
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9773,
+      "candidates": {
+        "MiDRASH_Gen_01": "את הפל הגה ויום אתה לא תעבר אלי את הגל הזה ואת המצבה הזוות",
+        "rediscover_codex_biblia_ft": "אות הגל הזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת",
+        "BiblIA_01": "וות הגלהזה ואם אתה לא תעבר אלי את הגל הזה ואת המצבה הזאת"
+      },
+      "context_bbox": [
+        1404,
+        3344,
+        4175,
+        3923
+      ],
+      "target_rel": {
+        "y": 0.3402,
+        "h": 0.3282
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L020",
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "bbox": [
+        1516,
+        3690,
+        4073,
+        3875
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9574,
+      "candidates": {
+        "MiDRASH_Gen_01": "לרעה : אלהי אברהם ואלהי נחור ושפטו ביטנו אלהי אביהם וישבע",
+        "rediscover_codex_biblia_ft": "לרעה : אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע",
+        "BiblIA_01": "לרעה : אלהי אברהם ואלהי נחור ישפטו ביטנו אלהי אביהם וישבע"
+      },
+      "context_bbox": [
+        1409,
+        3495,
+        4175,
+        4079
+      ],
+      "target_rel": {
+        "y": 0.3339,
+        "h": 0.3168
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L021",
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "bbox": [
+        1516,
+        3839,
+        4073,
+        4033
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9792,
+      "candidates": {
+        "MiDRASH_Gen_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זבח בהר ויקרמ למחיו למכל לחם",
+        "rediscover_codex_biblia_ft": "יעקב בפחד מביו יצחק : ויזבח יעקב זבח בהר ויקרא לאחיו לאכל לחם",
+        "BiblIA_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זכח בהר ייקרא לאחיו לאכל לחם"
+      },
+      "context_bbox": [
+        1404,
+        3642,
+        4175,
+        4225
+      ],
+      "target_rel": {
+        "y": 0.3379,
+        "h": 0.3328
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L022",
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "bbox": [
+        1506,
+        3992,
+        4073,
+        4177
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9811,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויאכלו לחם וילצו בהר : וישכם לבן בבקר מנשק לבניו ולבנותיו ויברך",
+        "rediscover_codex_biblia_ft": "ויאכלו לחם ויליצו בהר : וישכם לבן בבקר וינשק לבניו ולבנותיו ויברך",
+        "BiblIA_01": "ויאמו לחם מלצו בהר : וישכם לבן בבקר ויינשק לבניו ולבנותיו ויברך"
+      },
+      "context_bbox": [
+        1390,
+        3793,
+        4199,
+        4372
+      ],
+      "target_rel": {
+        "y": 0.3437,
+        "h": 0.3195
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L023",
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "bbox": [
+        1493,
+        4146,
+        4096,
+        4326
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אתהם וילך וישב לבן למקקו : ויעקב הלך לדרכו ויכגעו בו מלאכי מלהים :",
+        "rediscover_codex_biblia_ft": "אתהם וילך מישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :",
+        "BiblIA_01": "אתהם וילך וישב לבן למקמו : ויעקב הלך לדרכו ויפגעו בו מלאכי אלהים :"
+      },
+      "context_bbox": [
+        1389,
+        3947,
+        4200,
+        4529
+      ],
+      "target_rel": {
+        "y": 0.3419,
+        "h": 0.3093
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L024",
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "bbox": [
+        1497,
+        4308,
+        4077,
+        4484
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויאמר יעקב כאשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :",
+        "rediscover_codex_biblia_ft": "ויאמר יעקב סישר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :",
+        "BiblIA_01": "ויאמר יעקב באשר ראם מחנה אלהים זה ויקרא שם המקום ההוא מחנים :"
+      },
+      "context_bbox": [
+        1390,
+        4102,
+        4199,
+        4961
+      ],
+      "target_rel": {
+        "y": 0.2398,
+        "h": 0.2049
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L025",
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "bbox": [
+        1497,
+        4511,
+        4077,
+        4917
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.4595,
+      "candidates": {
+        "MiDRASH_Gen_01": "בשלה ]מר מתוים ובו מרלכסי מנה מרשה ססר",
+        "rediscover_codex_biblia_ft": "וישלוה וך מחדים ובי ול כסו חמו מר כה סמיר",
+        "BiblIA_01": "וושלה ך מחדם חבר ול כסו חמו מר שה ששיר"
+      },
+      "context_bbox": [
+        1394,
+        4206,
+        4180,
+        5078
+      ],
+      "target_rel": {
+        "y": 0.3498,
+        "h": 0.4656
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L026",
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "bbox": [
+        1520,
+        4737,
+        3491,
+        4976
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.871,
+      "candidates": {
+        "MiDRASH_Gen_01": "שדה מרום : ויימו וותם ליומר כה תוומרין להתט",
+        "rediscover_codex_biblia_ft": "שדה ארום : וייכו אתם לאמר כה תאמרון לארנ",
+        "BiblIA_01": "שדה ארום : ויכו אתם לאמר כה תאמרון לאועי"
+      },
+      "context_bbox": [
+        1418,
+        4451,
+        4156,
+        5311
+      ],
+      "target_rel": {
+        "y": 0.3326,
+        "h": 0.2779
+      },
+      "crop_url": ""
+    }
+  ]
+}

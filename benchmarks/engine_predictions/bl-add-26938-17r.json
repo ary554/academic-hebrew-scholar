@@ -1,0 +1,445 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-26938-17r",
+  "manuscript_id": "BL_Add_MS_26938",
+  "shelfmark": "BL Add MS 26938 f. 17r",
+  "tradition": "italian",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4313,
+    6702
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 14,
+  "gt_lines_total": 14,
+  "matched_lines": 14,
+  "mean_match_similarity": 0.9447,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        1179,
+        1216,
+        3668,
+        1499
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8667,
+      "candidates": {
+        "MiDRASH_Gen_01": "בארין שנער : כן הארץ ההוא ייצא אשור ויכן",
+        "rediscover_codex_biblia_ft": "בארין שנער : מן הארץ ההיא יצא אשור ויבן",
+        "BiblIA_01": "בארין שנער : מן תארץ ההיא ייצא אשור ויבן"
+      },
+      "context_bbox": [
+        1079,
+        820,
+        3768,
+        1816
+      ],
+      "target_rel": {
+        "y": 0.3976,
+        "h": 0.2841
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        1191,
+        1454,
+        3668,
+        1745
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9643,
+      "candidates": {
+        "MiDRASH_Gen_01": "את גגוה ואת רחבת עיר ואת כלח : ואת רסן",
+        "rediscover_codex_biblia_ft": "את ננוה ואת רחבת עיר ואה כלח : ואת רסן",
+        "BiblIA_01": "את ננוה ואת רחבת עיר ואת כלף : ואת רסן"
+      },
+      "context_bbox": [
+        1080,
+        1143,
+        3771,
+        2015
+      ],
+      "target_rel": {
+        "y": 0.3567,
+        "h": 0.3337
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        1323,
+        1700,
+        3672,
+        1942
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.963,
+      "candidates": {
+        "MiDRASH_Gen_01": "בין בנוה ובין כלח היא העיר הגדלה : ⟦ס'⟧",
+        "rediscover_codex_biblia_ft": "בין ננוה ובו כלח היא העיר הגדלך : [ק']",
+        "BiblIA_01": "בין ניצוה ובו כלח היא העיר הגדלד : ס"
+      },
+      "context_bbox": [
+        1073,
+        1394,
+        3770,
+        2273
+      ],
+      "target_rel": {
+        "y": 0.3481,
+        "h": 0.2753
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        1167,
+        1926,
+        3676,
+        2213
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9355,
+      "candidates": {
+        "MiDRASH_Gen_01": "ומצרים ילד את לידים ואת ענניים ואת להכם",
+        "rediscover_codex_biblia_ft": "ומצרים ילד את לידים ואת ענמים ואת להכם",
+        "BiblIA_01": "ומצרים ילד את לידים ואת ענמים ואת להנם"
+      },
+      "context_bbox": [
+        1067,
+        1628,
+        3776,
+        2528
+      ],
+      "target_rel": {
+        "y": 0.3311,
+        "h": 0.3189
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        1236,
+        2209,
+        3676,
+        2456
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.963,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואת נפתחים וואת בתרסים ואת כסלחים",
+        "rediscover_codex_biblia_ft": "ואת נפתחים : ואת כתרסים ואת כסלחים",
+        "BiblIA_01": "ואת נפתחים : ואת בתרסים ואת כסלחים"
+      },
+      "context_bbox": [
+        1069,
+        1864,
+        3774,
+        2776
+      ],
+      "target_rel": {
+        "y": 0.3783,
+        "h": 0.2708
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        1236,
+        2480,
+        3672,
+        2714
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9231,
+      "candidates": {
+        "MiDRASH_Gen_01": "אשר יצאו משם פלשתים ואת כפת ריבו .",
+        "rediscover_codex_biblia_ft": "אשר יצאו משם פלשתים ואת כפתריבך :",
+        "BiblIA_01": "אשר ינאו משם פלשתים ואת כפתריבן :"
+      },
+      "context_bbox": [
+        1139,
+        2151,
+        3794,
+        3048
+      ],
+      "target_rel": {
+        "y": 0.3668,
+        "h": 0.2609
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        1310,
+        2710,
+        3697,
+        2990
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9615,
+      "candidates": {
+        "MiDRASH_Gen_01": "וכנען . לד את צידן בכלו ואת חת : ואת",
+        "rediscover_codex_biblia_ft": "ובנען ילד את צידן בכרו ואת חת : ואת",
+        "BiblIA_01": "ובנען ילד את צידן בכרו ואת חת : ואת"
+      },
+      "context_bbox": [
+        1141,
+        2410,
+        3792,
+        3290
+      ],
+      "target_rel": {
+        "y": 0.3409,
+        "h": 0.3182
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        1253,
+        2981,
+        3689,
+        3220
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "היכוסי ואת האמרי ואת הגרגשי : ואת החוי",
+        "rediscover_codex_biblia_ft": "היבוסי ואת האמרי ואת הגרגשי : ואת [החו/",
+        "BiblIA_01": "היבוסי ואת האמרי ואת הגרגשי : ואת החוי"
+      },
+      "context_bbox": [
+        1156,
+        2650,
+        3794,
+        3522
+      ],
+      "target_rel": {
+        "y": 0.3796,
+        "h": 0.2741
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        1319,
+        3248,
+        3697,
+        3462
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9643,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואת הערקי ואת הסיני : ואת הארורי ואת",
+        "rediscover_codex_biblia_ft": "ואת הערקי ואת הסיני : ואת הארוד : ואת",
+        "BiblIA_01": "ואת הערם : ואת הסיני : ואת הארור : ואת"
+      },
+      "context_bbox": [
+        1158,
+        2927,
+        3812,
+        3754
+      ],
+      "target_rel": {
+        "y": 0.3881,
+        "h": 0.2588
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        1347,
+        3487,
+        3717,
+        3700
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8889,
+      "candidates": {
+        "MiDRASH_Gen_01": "הצמר . ואת החמתי ואחר נפינו משפחה",
+        "rediscover_codex_biblia_ft": "הצמר ˙ ואת החמתי ואחר נפנו משפחת",
+        "BiblIA_01": "הצמר ˙ ואת החמתי ואחר נפינו משפחת"
+      },
+      "context_bbox": [
+        1133,
+        3195,
+        3812,
+        4073
+      ],
+      "target_rel": {
+        "y": 0.3326,
+        "h": 0.2426
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        1228,
+        3725,
+        3713,
+        4020
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9697,
+      "candidates": {
+        "MiDRASH_Gen_01": "הכנענו : ויהי גבול הכנעני מצידן באכה גררה",
+        "rediscover_codex_biblia_ft": "המעני : ויהי גבול הכנעני מצידן באכה זדרה",
+        "BiblIA_01": "הכעני : ויהי גבול הכנעני מצידן באכה זדיה"
+      },
+      "context_bbox": [
+        1129,
+        3413,
+        3816,
+        4320
+      ],
+      "target_rel": {
+        "y": 0.344,
+        "h": 0.3252
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        1339,
+        4016,
+        3717,
+        4246
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8261,
+      "candidates": {
+        "MiDRASH_Gen_01": "עד עזר באבה סדמה ועמרה וארמר",
+        "rediscover_codex_biblia_ft": "עד עזר באכה קדמה ועמרה וארמר",
+        "BiblIA_01": "עד עזר באכה קדמה ועמרה וארמר"
+      },
+      "context_bbox": [
+        1133,
+        3667,
+        3825,
+        4567
+      ],
+      "target_rel": {
+        "y": 0.3878,
+        "h": 0.2556
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        1347,
+        4250,
+        3730,
+        4509
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "וצבים עד לשע ואלה בני חם למשפחתם",
+        "rediscover_codex_biblia_ft": "וצבים עד לשע : אלה בניחם למשפחתם",
+        "BiblIA_01": "וצבים עד לשע : אלה בני חם למשפחתם"
+      },
+      "context_bbox": [
+        1232,
+        3951,
+        3829,
+        4882
+      ],
+      "target_rel": {
+        "y": 0.3212,
+        "h": 0.2782
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        1327,
+        4501,
+        3734,
+        4817
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ללשנתם בארצתם בגויהם : ולשם . לדגם",
+        "rediscover_codex_biblia_ft": "ללשנתם בארצתם בגויהם : ולשם ילד גם",
+        "BiblIA_01": "ללשנתם בארנתם בגויהם : ולשם ילד גם"
+      },
+      "context_bbox": [
+        1231,
+        4171,
+        3830,
+        5259
+      ],
+      "target_rel": {
+        "y": 0.3033,
+        "h": 0.2904
+      },
+      "crop_url": ""
+    }
+  ]
+}

@@ -17,7 +17,8 @@
     --warn-soft: #fdf2e6;
     --ok: #1f6b3b;
     --ok-soft: #e8f6ed;
-    --diff: #fff0b3;
+    --diff: #ffe484;
+    --diff-border: #d99b00;
   }
   * { box-sizing: border-box; }
   body {
@@ -45,10 +46,10 @@
   .meta-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--muted);
   }
   .stat {
@@ -59,7 +60,7 @@
   }
   .stat strong { color: var(--ink); }
   main {
-    max-width: 1020px;
+    max-width: 1060px;
     margin: 22px auto;
     padding: 0 18px 40px;
   }
@@ -73,8 +74,8 @@
   }
   button, .file-label {
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.88rem;
-    padding: 8px 14px;
+    font-size: 0.86rem;
+    padding: 7px 13px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--paper);
@@ -85,6 +86,12 @@
     background: var(--accent);
     color: #fff;
     border-color: var(--accent);
+  }
+  button.active-toggle {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
   }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   input[type="file"] { display: none; }
@@ -105,6 +112,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
   }
   .mode-disagreement {
     background: var(--accent-soft);
@@ -116,37 +124,88 @@
     color: var(--warn);
     border: 1px solid #f0cfa9;
   }
-  .crop-frame {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #1a1917;
-    padding: 10px;
-    margin-bottom: 16px;
-    text-align: center;
-    overflow: auto;
-    min-height: 92px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .crop-frame img {
-    max-width: 100%;
-    height: auto;
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
-  .crop-placeholder {
-    color: #bdb6aa;
-    font-family: system-ui, sans-serif;
-    font-size: 0.88rem;
-  }
   .crop-controls {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-family: system-ui, sans-serif;
     font-size: 0.8rem;
     color: var(--muted);
     align-items: center;
+  }
+  .crop-caption {
+    margin-inline-start: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .crop-frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #1a1917;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow: auto;
+    min-height: 140px;
+    max-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .crop-stage-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    transform-origin: center top;
+    transition: transform 0.15s ease;
+  }
+  .crop-stage-wrap img,
+  .crop-stage-wrap canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.15s ease;
+  }
+  .target-guide-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed rgba(255, 212, 71, 0.88);
+    border-bottom: 2px dashed rgba(255, 212, 71, 0.88);
+    background: rgba(255, 224, 102, 0.08);
+    pointer-events: none;
+  }
+  .target-guide-tag {
+    position: absolute;
+    right: 6px;
+    top: -19px;
+    background: rgba(29, 77, 79, 0.92);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .css-crop-viewport {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+    margin: 0 auto;
+  }
+  .css-crop-viewport img {
+    position: absolute;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  .crop-placeholder {
+    color: #d6cfc2;
+    font-family: system-ui, sans-serif;
+    font-size: 0.86rem;
+    padding: 16px;
   }
   .option-list {
     display: grid;
@@ -174,7 +233,8 @@
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--muted);
-    min-width: 68px;
+    min-width: 78px;
+    flex-shrink: 0;
   }
   .hebrew-line {
     font-size: 1.55rem;
@@ -186,7 +246,8 @@
   }
   mark.diff-char {
     background: var(--diff);
-    color: inherit;
+    color: #2b1d00;
+    border-bottom: 2px solid var(--diff-border);
     padding: 0 2px;
     border-radius: 3px;
   }
@@ -233,7 +294,7 @@
   }
   .approval-status {
     font-family: system-ui, sans-serif;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     padding: 6px 12px;
     border-radius: 6px;
   }
@@ -258,7 +319,8 @@
   <h1>בדיקת מחלוקות עיוורת — BL Add MS 15252 f. 50r (draft_agent_gt)</h1>
   <div class="meta-bar">
     <span class="stat">התקדמות: <strong id="statProgress">0 / 0</strong></span>
-    <span class="stat">ביקורת שורה מלאה (10%): <strong id="statAudit">0</strong></span>
+    <span class="stat">מחלוקות: <strong id="statDisagree">0</strong></span>
+    <span class="stat">ביקורת מלאה (10%): <strong id="statAudit">0</strong></span>
     <span class="stat">זמן עבודה: <strong id="statTimer">00:00</strong></span>
     <span id="approvalBadge" class="approval-status approval-pending">טרם נטען קובץ</span>
   </div>
@@ -268,6 +330,8 @@
   <div class="toolbar">
     <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
     <input id="packFile" type="file" accept=".json,application/json" />
+    <label class="file-label" for="localMasterFile" title="אופציונלי לעבודה לא-מקוונת (file://) עם דפי OPenn">טען תמונת master מקומית</label>
+    <input id="localMasterFile" type="file" accept="image/*" />
     <input id="scholarName" type="text" placeholder="שם החוקר/ת לאימות (verified_by)" style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:system-ui,sans-serif;font-size:0.86rem;min-width:210px;" />
     <button id="btnExport" disabled>ייצא תעתיק מאומת (JSON)</button>
     <button id="btnJumpUnresolved" disabled>עבור למחלוקת הבאה שטרם נפתרה</button>
@@ -275,34 +339,41 @@
 
   <div id="stage" class="card">
     <div class="empty-state">
-      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-review-pack</code>.</p>
-      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; דף מסומן כמאושר רק לאחר פתרון כל הסימונים.</p>
+      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-folio-reviews</code>.</p>
+      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; מפתחות הפענוח נשמרים בנפרד ב-<code>benchmarks/review_keys/</code>.</p>
     </div>
   </div>
 </main>
 
-<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "seed": 42, "audit_rate": 0.1, "total_input_lines": 60, "total_review_items": 7, "full_line_audit_items": 6, "items": [{"review_id": "rev_00011", "folio_id": "bl-add-15252-50r", "line_id": "L012", "tradition": "sephardi", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "לב הביאו חח ונזם וטבעת וכומז כל"}]}, {"review_id": "rev_00009", "folio_id": "bl-add-15252-50r", "line_id": "L010", "tradition": "sephardi", "crop_url": "", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אהל מועד ו<ל>כל עבדתו ולבגדי הקדש"}]}, {"review_id": "rev_00020", "folio_id": "bl-add-15252-50r", "line_id": "L021", "tradition": "sephardi", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "אשה חכמת לב בידיה טוו ויביאו"}]}, {"review_id": "rev_00016", "folio_id": "bl-add-15252-50r", "line_id": "L017", "tradition": "sephardi", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "תחשים הביאו כל מרים תרומת"}]}, {"review_id": "rev_00023", "folio_id": "bl-add-15252-50r", "line_id": "L024", "tradition": "sephardi", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "הנשים אשר נשא לבן אתנה בחכמה"}]}, {"review_id": "rev_00038", "folio_id": "bl-add-15252-50r", "line_id": "L039", "tradition": "sephardi", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "לעשת בזהב ובכסף ובנחשת ובחרשת"}]}, {"review_id": "rev_00054", "folio_id": "bl-add-15252-50r", "line_id": "L055", "tradition": "sephardi", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "ויקחו מלפני משה את כל התרומה"}]}], "folio_id": "bl-add-15252-50r", "shelfmark": "BL Add MS 15252 f. 50r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null};</script>
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "seed": 42, "audit_rate": 0.1, "total_input_lines": 60, "total_review_items": 33, "disagreement_only_items": 27, "full_line_audit_with_disagreement_items": 3, "full_line_audit_only_items": 3, "disagreement_items_total": 30, "full_line_audit_items": 6, "items": [{"review_id": "rev_00012", "folio_id": "bl-add-15252-50r", "line_id": "L013", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2380,1513,594", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כלי זהב : וכל איש אשר הניף תנופת"}, {"option_id": "opt_b", "text": "כלי זהב וכל איש אשר הניף תנופת"}, {"option_id": "opt_c", "text": "כלי זהב יוכל איש אשר הניף תנופת"}, {"option_id": "opt_d", "text": "בלי זהב : וכל איש אשר הנית תנופת"}], "column": 1, "line_in_column": 13, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2939, "y": 2380, "w": 1513, "h": 594, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3401, "target_h_rel": 0.3502}, "target_rel": {"y": 0.3401, "h": 0.3502}}, {"review_id": "rev_00017", "folio_id": "bl-add-15252-50r", "line_id": "L018", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2925,3150,1518,565", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כסף ונחשת הביאו את תרומת יהוה"}, {"option_id": "opt_b", "text": "כסף ונהשת הביאו את תרומת יהוה"}], "column": 1, "line_in_column": 18, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2925, "y": 3150, "w": 1518, "h": 565, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3186, "target_h_rel": 0.3133}, "target_rel": {"y": 0.3186, "h": 0.3133}}, {"review_id": "rev_00029", "folio_id": "bl-add-15252-50r", "line_id": "L030", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2945,4885,1478,716", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אשר נרב לבם אתם להביא לכל"}, {"option_id": "opt_b", "text": "אשר נרב לכם אתם להביא לכל"}, {"option_id": "opt_c", "text": "אשר גרב לכם אתם להביא לכל"}, {"option_id": "opt_d", "text": "אשר נדב לבם אתם להביא לכל"}], "column": 1, "line_in_column": 30, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2945, "y": 4885, "w": 1478, "h": 716, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.2556, "target_h_rel": 0.3101}, "target_rel": {"y": 0.2556, "h": 0.3101}}, {"review_id": "rev_00043", "folio_id": "bl-add-15252-50r", "line_id": "L044", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1024,2515,1677,614", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "לעשות כל מלאכת חרש וחשב ורקם"}, {"option_id": "opt_b", "text": "לעשות כל מלאכת חדש וחשב ורקם"}], "column": 2, "line_in_column": 14, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1024, "y": 2515, "w": 1677, "h": 614, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.316, "target_h_rel": 0.3469}, "target_rel": {"y": 0.316, "h": 0.3469}}, {"review_id": "rev_00014", "folio_id": "bl-add-15252-50r", "line_id": "L015", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2683,1518,596", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אתו תבלת וארגמין ותולעת שני ושש"}, {"option_id": "opt_b", "text": "אתו תבלת וארגנין ותולעת שני ושש"}, {"option_id": "opt_c", "text": "אתו תבלת וארגמן ותולעת שני ושש"}, {"option_id": "opt_d", "text": "אתו תכלת וארגמן ותולעת שני ושש"}], "column": 1, "line_in_column": 15, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2939, "y": 2683, "w": 1518, "h": 596, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3557, "target_h_rel": 0.3188}, "target_rel": {"y": 0.3557, "h": 0.3188}}, {"review_id": "rev_00054", "folio_id": "bl-add-15252-50r", "line_id": "L055", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1075,4165,1602,581", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "ויקחו מלפני משה את כל התרומה"}], "column": 2, "line_in_column": 25, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1075, "y": 4165, "w": 1602, "h": 581, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3201, "target_h_rel": 0.3442}, "target_rel": {"y": 0.3201, "h": 0.3442}}, {"review_id": "rev_00044", "folio_id": "bl-add-15252-50r", "line_id": "L045", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1022,2657,1672,621", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בתבלת ובאר גמן ובתולעת השני ובשש :"}, {"option_id": "opt_b", "text": "בתבלת וכאר גמן זבתולעת השני ובשש :"}, {"option_id": "opt_c", "text": "בתבלת ובארגמן ובתולעת השני ובשש :"}, {"option_id": "opt_d", "text": "בתכלת ובארגמן ובתולעת השני ובשש"}], "column": 2, "line_in_column": 15, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1022, "y": 2657, "w": 1672, "h": 621, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3398, "target_h_rel": 0.3349}, "target_rel": {"y": 0.3398, "h": 0.3349}}, {"review_id": "rev_00042", "folio_id": "bl-add-15252-50r", "line_id": "L043", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1062,2383,1638,588", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "למטה דן : מלא אתם הבמת לב"}, {"option_id": "opt_b", "text": "למטהדן : מלא אתם הבמת˙ ˙לם"}, {"option_id": "opt_c", "text": "למטה חן : מלא אתם חכמתה ולם"}, {"option_id": "opt_d", "text": "למטה דן מלא אתם חכמת לב"}], "column": 2, "line_in_column": 13, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1062, "y": 2383, "w": 1638, "h": 588, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3146, "target_h_rel": 0.3316}, "target_rel": {"y": 0.3146, "h": 0.3316}}, {"review_id": "rev_00047", "folio_id": "bl-add-15252-50r", "line_id": "L048", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1074,3123,1631,597", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "חכם לב אשר נתן יהוה חכמה ותבונה"}, {"option_id": "opt_b", "text": "חכם לב אשר נתן יהוה חבמה ותבונה"}], "column": 2, "line_in_column": 18, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1074, "y": 3123, "w": 1631, "h": 597, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.325, "target_h_rel": 0.3266}, "target_rel": {"y": 0.325, "h": 0.3266}}, {"review_id": "rev_00052", "folio_id": "bl-add-15252-50r", "line_id": "L053", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1075,3900,1616,549", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "חבמה בלבו כל אשר נשאו לבו"}, {"option_id": "opt_b", "text": "חכמה בלבו כל אשר נשאו לבו"}], "column": 2, "line_in_column": 23, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1075, "y": 3900, "w": 1616, "h": 549, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3424, "target_h_rel": 0.3151}, "target_rel": {"y": 0.3424, "h": 0.3151}}, {"review_id": "rev_00035", "folio_id": "bl-add-15252-50r", "line_id": "L036", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1071,1324,1633,591", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בן חור למטה יהודה וימלא אתו"}, {"option_id": "opt_b", "text": "בן חוד למטה יהודה : וימלא אתו"}, {"option_id": "opt_c", "text": "כן חור למטה יהודה : וימלא אתו"}, {"option_id": "opt_d", "text": "בןחוד למטה יהודה : וימלא אתו"}], "column": 2, "line_in_column": 6, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1071, "y": 1324, "w": 1633, "h": 591, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3553, "target_h_rel": 0.3147}, "target_rel": {"y": 0.3553, "h": 0.3147}}, {"review_id": "rev_00036", "folio_id": "bl-add-15252-50r", "line_id": "L037", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1069,1482,1637,594", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "רוח אלהים בחבמה בתבונה ובדעת"}, {"option_id": "opt_b", "text": "רוח אלהים בחכמה בתבונה ובדעת"}, {"option_id": "opt_c", "text": "רוח אלהים בחכמה בתבזנה ובדעת"}], "column": 2, "line_in_column": 7, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1069, "y": 1482, "w": 1637, "h": 594, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3013, "target_h_rel": 0.3502}, "target_rel": {"y": 0.3013, "h": 0.3502}}, {"review_id": "rev_00004", "folio_id": "bl-add-15252-50r", "line_id": "L005", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2953,1186,1494,622", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בגדי הקדש לאהרן הכהן ואת כגדי"}, {"option_id": "opt_b", "text": "בגדי הקדש לאהרן הכהן ואת בגדי"}, {"option_id": "opt_c", "text": "בגרי הקדש לאהרן הכהן ואת כנדי"}], "column": 1, "line_in_column": 5, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2953, "y": 1186, "w": 1494, "h": 622, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3248, "target_h_rel": 0.365}, "target_rel": {"y": 0.3248, "h": 0.365}}, {"review_id": "rev_00021", "folio_id": "bl-add-15252-50r", "line_id": "L022", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2935,3745,1507,560", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "המטוה את התבלת ואת הארגמן"}, {"option_id": "opt_b", "text": "המטוה את התכלת ואת הארגמן"}, {"option_id": "opt_c", "text": "המטוה את התבלת ואת הארנמן"}], "column": 1, "line_in_column": 22, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2935, "y": 3745, "w": 1507, "h": 560, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3536, "target_h_rel": 0.3161}, "target_rel": {"y": 0.3536, "h": 0.3161}}, {"review_id": "rev_00020", "folio_id": "bl-add-15252-50r", "line_id": "L021", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2941,3570,1500,596", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "אשה חכמת לב בידיה טוו ויביאו"}], "column": 1, "line_in_column": 21, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2941, "y": 3570, "w": 1500, "h": 596, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3674, "target_h_rel": 0.3121}, "target_rel": {"y": 0.3674, "h": 0.3121}}, {"review_id": "rev_00001", "folio_id": "bl-add-15252-50r", "line_id": "L002", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2984,740,1436,630", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שער החצר : את יתדת המשבן"}, {"option_id": "opt_b", "text": "שער החצר : את יתדת המשכן"}, {"option_id": "opt_c", "text": "שער החצר את יתדת המשכן"}], "column": 1, "line_in_column": 2, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2984, "y": 740, "w": 1436, "h": 630, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3524, "target_h_rel": 0.346}, "target_rel": {"y": 0.3524, "h": 0.346}}, {"review_id": "rev_00016", "folio_id": "bl-add-15252-50r", "line_id": "L017", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2926,3003,1530,550", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "תחשים הביאו : בלמדים תרומת"}, {"option_id": "opt_b", "text": "תחשים הביאו : כלמדים תרומת"}, {"option_id": "opt_c", "text": "תחשים הביאו כל מרים תרומת"}], "column": 1, "line_in_column": 17, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2926, "y": 3003, "w": 1530, "h": 550, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3473, "target_h_rel": 0.3309}, "target_rel": {"y": 0.3473, "h": 0.3309}}, {"review_id": "rev_00034", "folio_id": "bl-add-15252-50r", "line_id": "L035", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1103,1144,1597,625", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "קרא יהוה בשם בצלאל בן אורי"}, {"option_id": "opt_b", "text": "קרא יהוה בשם פצלאל בן אורי"}], "column": 2, "line_in_column": 5, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1103, "y": 1144, "w": 1597, "h": 625, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3616, "target_h_rel": 0.312}, "target_rel": {"y": 0.3616, "h": 0.312}}, {"review_id": "rev_00026", "folio_id": "bl-add-15252-50r", "line_id": "L027", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2949,4446,1475,590", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "לאפוד ולחשן : ואת הכשם ואת"}, {"option_id": "opt_b", "text": "לאפוד ולחשן : ואת הבשם ואת"}, {"option_id": "opt_c", "text": "לאפוד ולחשן ואת הבשם ואת"}], "column": 1, "line_in_column": 27, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2949, "y": 4446, "w": 1475, "h": 590, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3237, "target_h_rel": 0.339}, "target_rel": {"y": 0.3237, "h": 0.339}}, {"review_id": "rev_00057", "folio_id": "bl-add-15252-50r", "line_id": "L058", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1062,4620,1610,561", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אליו עזד נדבה בבקר בבקר . ויבא ובל"}, {"option_id": "opt_b", "text": "אליו עוד נדבה בבקר בבקר : ויבאו כל"}, {"option_id": "opt_c", "text": "אליו עוד נדבה בבקר בבקר ויבאו כל"}], "column": 2, "line_in_column": 28, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1062, "y": 4620, "w": 1610, "h": 561, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3298, "target_h_rel": 0.3476}, "target_rel": {"y": 0.3298, "h": 0.3476}}, {"review_id": "rev_00022", "folio_id": "bl-add-15252-50r", "line_id": "L023", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2934,3892,1509,565", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "את תולעת השני ואת השש וכל"}, {"option_id": "opt_b", "text": "את תולעת השני ואת השש : וכל"}, {"option_id": "opt_c", "text": "את תולעת השני ואת השש : ובל"}], "column": 1, "line_in_column": 23, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2934, "y": 3892, "w": 1509, "h": 565, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.2903, "target_h_rel": 0.3628}, "target_rel": {"y": 0.2903, "h": 0.3628}}, {"review_id": "rev_00008", "folio_id": "bl-add-15252-50r", "line_id": "L009", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2918,1779,1523,612", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "הביאו את תרומת יהוה למלאכת"}, {"option_id": "opt_b", "text": "הביאו את תרומת יהוה למלאבת"}], "column": 1, "line_in_column": 9, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2918, "y": 1779, "w": 1523, "h": 612, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3252, "target_h_rel": 0.3562}, "target_rel": {"y": 0.3252, "h": 0.3562}}, {"review_id": "rev_00037", "folio_id": "bl-add-15252-50r", "line_id": "L038", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1044,1609,1660,598", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ובכל מלאבה : ולחשב מחשכת לע׳]"}, {"option_id": "opt_b", "text": "ובכל מלאכה : ולחשב מחשבת ⟦לש׳⟧"}, {"option_id": "opt_c", "text": "ובכל מלאכה ולחשב מחשבת לע ~"}, {"option_id": "opt_d", "text": "ובכל מלאבה : ולחשב מחשבת [לע׳]"}], "column": 2, "line_in_column": 8, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1044, "y": 1609, "w": 1660, "h": 598, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3445, "target_h_rel": 0.3495}, "target_rel": {"y": 0.3445, "h": 0.3495}}, {"review_id": "rev_00023", "folio_id": "bl-add-15252-50r", "line_id": "L024", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2935,4010,1498,587", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "הנשים אשר נשא לבן אתנה בחכמה"}, {"option_id": "opt_b", "text": "הנשים אשר נשא לבן אתנה בחבמה"}], "column": 1, "line_in_column": 24, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2935, "y": 4010, "w": 1498, "h": 587, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3646, "target_h_rel": 0.3101}, "target_rel": {"y": 0.3646, "h": 0.3101}}, {"review_id": "rev_00041", "folio_id": "bl-add-15252-50r", "line_id": "L042", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1084,2239,1616,572", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בלבו הוא ואחליאב כן אחיסמך"}, {"option_id": "opt_b", "text": "בלבו הוא ואהלי אב בן אחיס מך"}, {"option_id": "opt_c", "text": "בלבו הוא ואהליאב בן אחיסמך"}], "column": 2, "line_in_column": 12, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1084, "y": 2239, "w": 1616, "h": 572, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3374, "target_h_rel": 0.3339}, "target_rel": {"y": 0.3374, "h": 0.3339}}, {"review_id": "rev_00045", "folio_id": "bl-add-15252-50r", "line_id": "L046", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1023,2820,1683,599", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "וארג עשי כל מלאכה וחשבי מחשכת :"}, {"option_id": "opt_b", "text": "וארג עשי כל מלאכה וחשבי מחשבת"}, {"option_id": "opt_c", "text": "וארג עשי כל מלאכה וחשכי מחשכת :"}, {"option_id": "opt_d", "text": "וארג עשי כל מלאכה וחשבי מחשבת :"}], "column": 2, "line_in_column": 16, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1023, "y": 2820, "w": 1683, "h": 599, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3589, "target_h_rel": 0.3189}, "target_rel": {"y": 0.3589, "h": 0.3189}}, {"review_id": "rev_00059", "folio_id": "bl-add-15252-50r", "line_id": "L060", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1084,4898,1597,738", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "הקדש איש איש ממל אבתו אשר"}, {"option_id": "opt_b", "text": "הקדש איש איש ממלא בתו אשר"}, {"option_id": "opt_c", "text": "הקדש איש איש ממלאכתו אשר"}], "column": 2, "line_in_column": 30, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1084, "y": 4898, "w": 1597, "h": 738, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.2615, "target_h_rel": 0.3076}, "target_rel": {"y": 0.2615, "h": 0.3076}}, {"review_id": "rev_00038", "folio_id": "bl-add-15252-50r", "line_id": "L039", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1042,1771,1651,601", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "לעשת בזהב ובכסף ובנחשת : ובחרשת"}, {"option_id": "opt_b", "text": "לעשת כזהב ובכסף ובנחשת . ובחרשת"}, {"option_id": "opt_c", "text": "לעשת בזהב ובכסף ובנחשת ובחרשת"}], "column": 2, "line_in_column": 9, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1042, "y": 1771, "w": 1651, "h": 601, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3444, "target_h_rel": 0.2945}, "target_rel": {"y": 0.3444, "h": 0.2945}}, {"review_id": "rev_00010", "folio_id": "bl-add-15252-50r", "line_id": "L011", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2917,2080,1534,595", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויבאו האנשים על הנשים כל נדיב"}, {"option_id": "opt_b", "text": "ויבאו האנשים על הנשים כל נדיך"}], "column": 1, "line_in_column": 11, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2917, "y": 2080, "w": 1534, "h": 595, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3782, "target_h_rel": 0.321}, "target_rel": {"y": 0.3782, "h": 0.321}}, {"review_id": "rev_00058", "folio_id": "bl-add-15252-50r", "line_id": "L059", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1063,4761,1617,601", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "החכמים העשים את כל מלאכת"}, {"option_id": "opt_b", "text": "החכמים העשים את כל מלאבת"}], "column": 2, "line_in_column": 29, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1063, "y": 4761, "w": 1617, "h": 601, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3228, "target_h_rel": 0.2945}, "target_rel": {"y": 0.3228, "h": 0.2945}}, {"review_id": "rev_00050", "folio_id": "bl-add-15252-50r", "line_id": "L051", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1070,3590,1622,583", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויקרא משה אל בצלאל ואל אהל י אב׳"}, {"option_id": "opt_b", "text": "ויקרא משה אל בצלאל ואל אהליאב"}, {"option_id": "opt_c", "text": "ויקרא משה אל כצלאל ואל אהליאב"}, {"option_id": "opt_d", "text": "ויקרא משה אל כצלאל ואל אהל יאב"}], "column": 2, "line_in_column": 21, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 1070, "y": 3590, "w": 1622, "h": 583, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3019, "target_h_rel": 0.3654}, "target_rel": {"y": 0.3019, "h": 0.3654}}, {"review_id": "rev_00009", "folio_id": "bl-add-15252-50r", "line_id": "L010", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2916,1926,1527,622", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אהל מועד ובל עבדתו ולבגדי הקדש :"}, {"option_id": "opt_b", "text": "אהל מועד וכל עבדתו ולבגדי הכדש :"}, {"option_id": "opt_c", "text": "אהל מועד ובל עבדתו ולבגחי הקדש :"}, {"option_id": "opt_d", "text": "אהל מועד ו<ל>כל עבדתו ולבגדי הקדש"}], "column": 1, "line_in_column": 10, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2916, "y": 1926, "w": 1527, "h": 622, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3248, "target_h_rel": 0.336}, "target_rel": {"y": 0.3248, "h": 0.336}}, {"review_id": "rev_00011", "folio_id": "bl-add-15252-50r", "line_id": "L012", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2256,1513,583", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "לב הביאו חח ונזם וטבעת וכומז כל"}], "column": 1, "line_in_column": 12, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_region": {"x": 2939, "y": 2256, "w": 1513, "h": 583, "img_w": 4764, "img_h": 6874, "target_y_rel": 0.3019, "target_h_rel": 0.3345}, "target_rel": {"y": 0.3019, "h": 0.3345}}], "folio_id": "bl-add-15252-50r", "shelfmark": "BL Add MS 15252 f. 50r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg", "crop_delivery_mode": "openn_master_crop", "engines_count": 3};</script>
 <script>
 (function () {
   "use strict";
 
   const HEBREW_LABELS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ז׳", "ח׳", "ט׳"];
+  const FINAL_FOLD = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+
   const state = {
     pack: null,
     index: 0,
-    decisions: {},       // review_id -> { chosen_option_id, final_text, edited, resolved_at_sec }
+    decisions: {},
     zoom: 1.0,
     invert: false,
     highContrast: false,
+    showTargetGuide: true,
     startedAtMs: null,
     timerHandle: null,
+    localMasterUrl: null,
+    masterImgCache: {}, // url -> Promise<HTMLImageElement>
   };
 
   const elStage = document.getElementById("stage");
   const elPackFile = document.getElementById("packFile");
+  const elLocalMasterFile = document.getElementById("localMasterFile");
   const elBtnExport = document.getElementById("btnExport");
   const elBtnJump = document.getElementById("btnJumpUnresolved");
   const elStatProgress = document.getElementById("statProgress");
+  const elStatDisagree = document.getElementById("statDisagree");
   const elStatAudit = document.getElementById("statAudit");
   const elStatTimer = document.getElementById("statTimer");
   const elApprovalBadge = document.getElementById("approvalBadge");
@@ -326,17 +397,119 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isSafeImageSrc(url) {
+    if (!url || typeof url !== "string") return false;
+    return (
+      url.startsWith("https://") ||
+      url.startsWith("/api/v5/image-proxy?") ||
+      url.startsWith("blob:")
+    );
+  }
+
+  function normDiffChar(ch) {
+    return FINAL_FOLD[ch] || ch;
+  }
+
+  /**
+   * Align char array `a` against char array `b` using Levenshtein DP and return
+   * a boolean mask marking every index in `a` that does NOT align to an equal char in `b`.
+   */
+  function diffMaskAgainst(a, b) {
+    const m = a.length;
+    const n = b.length;
+    const dp = new Array(m + 1);
+    for (let i = 0; i <= m; i++) {
+      dp[i] = new Int32Array(n + 1);
+      dp[i][0] = i;
+    }
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= m; i++) {
+      const ca = normDiffChar(a[i - 1]);
+      for (let j = 1; j <= n; j++) {
+        const cost = ca === normDiffChar(b[j - 1]) ? 0 : 1;
+        let best = dp[i - 1][j - 1] + cost;
+        const del = dp[i - 1][j] + 1;
+        const ins = dp[i][j - 1] + 1;
+        if (del < best) best = del;
+        if (ins < best) best = ins;
+        dp[i][j] = best;
+      }
+    }
+
+    const mask = new Array(m).fill(true);
+    let i = m;
+    let j = n;
+    while (i > 0 && j > 0) {
+      const ca = normDiffChar(a[i - 1]);
+      const cb = normDiffChar(b[j - 1]);
+      if (ca === cb && dp[i][j] === dp[i - 1][j - 1]) {
+        mask[i - 1] = false;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j - 1] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+      } else {
+        j -= 1;
+      }
+    }
+    return mask;
+  }
+
+  /**
+   * True DP alignment diff highlighter: highlights ONLY characters that differ
+   * from at least one competing reading (insertions/deletions never shift the rest of the line).
+   */
   function highlightDiffs(text, allTexts) {
     if (!allTexts || allTexts.length <= 1) return escapeHtml(text);
     const chars = Array.from(text);
-    const others = allTexts.map((t) => Array.from(t));
-    return chars
-      .map((ch, idx) => {
-        const differs = others.some((arr) => arr[idx] !== ch);
-        const safe = escapeHtml(ch);
-        return differs ? '<mark class="diff-char">' + safe + "</mark>" : safe;
-      })
-      .join("");
+    const differs = new Array(chars.length).fill(false);
+
+    for (let k = 0; k < allTexts.length; k++) {
+      if (allTexts[k] === text) continue;
+      const other = Array.from(allTexts[k] || "");
+      const mask = diffMaskAgainst(chars, other);
+      for (let i = 0; i < chars.length; i++) {
+        if (mask[i]) differs[i] = true;
+      }
+    }
+
+    let html = "";
+    let inMark = false;
+    for (let i = 0; i < chars.length; i++) {
+      const safe = escapeHtml(chars[i]);
+      if (differs[i] && !inMark) {
+        html += '<mark class="diff-char">';
+        inMark = true;
+      } else if (!differs[i] && inMark) {
+        html += "</mark>";
+        inMark = false;
+      }
+      html += safe;
+    }
+    if (inMark) html += "</mark>";
+    return html;
+  }
+
+  function loadImageCached(src) {
+    if (!state.masterImgCache[src]) {
+      state.masterImgCache[src] = new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = (e) => {
+          delete state.masterImgCache[src];
+          reject(e);
+        };
+        img.src = src;
+      });
+    }
+    return state.masterImgCache[src];
   }
 
   function resolvedCount() {
@@ -354,8 +527,12 @@
     const auditCount = state.pack.items.filter((it) =>
       String(it.review_mode || "").includes("full_line_audit")
     ).length;
+    const disagreeCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("disagreement")
+    ).length;
 
     elStatProgress.textContent = done + " / " + total;
+    elStatDisagree.textContent = String(disagreeCount);
     elStatAudit.textContent = String(auditCount);
     elStatTimer.textContent = formatTimer(elapsedSeconds());
     elBtnExport.disabled = total === 0;
@@ -370,6 +547,159 @@
     }
   }
 
+  function buildTargetGuideHtml(targetRel) {
+    if (!state.showTargetGuide || !targetRel) return "";
+    const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+    const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+    return (
+      '<div class="target-guide-band" style="top:' +
+      topPct.toFixed(2) +
+      "%;height:" +
+      hPct.toFixed(2) +
+      '%;"><span class="target-guide-tag">השורה לבדיקה</span></div>'
+    );
+  }
+
+  function renderCssFallbackCrop(container, imgSrc, region, targetRel, filterCss) {
+    const viewW = Math.min(920, Math.max(460, container.clientWidth - 28 || 820));
+    const scale = viewW / Math.max(1, region.w);
+    const viewH = Math.max(90, Math.round(region.h * scale));
+    const fullW = Math.round(region.img_w * scale);
+    const fullH = Math.round(region.img_h * scale);
+    const offX = -Math.round(region.x * scale);
+    const offY = -Math.round(region.y * scale);
+    container.innerHTML =
+      '<div class="crop-stage-wrap" style="transform:scale(' +
+      state.zoom +
+      ');">' +
+      '<div class="css-crop-viewport" style="width:' +
+      viewW +
+      "px;height:" +
+      viewH +
+      'px;">' +
+      '<img src="' +
+      escapeHtml(imgSrc) +
+      '" alt="חיתוך 3 שורות מכתב היד" style="left:' +
+      offX +
+      "px;top:" +
+      offY +
+      "px;width:" +
+      fullW +
+      "px;height:" +
+      fullH +
+      "px;filter:" +
+      filterCss +
+      ';" />' +
+      buildTargetGuideHtml(targetRel) +
+      "</div></div>";
+  }
+
+  function mountCropView(item, filterCss) {
+    const frame = document.getElementById("cropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.crop_url || "");
+    const region = item.crop_region || null;
+    const targetRel = item.target_rel || (region ? { y: region.target_y_rel, h: region.target_h_rel } : null);
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    // Case 1: Direct IIIF region image URL (BSB Munich / BAV Vatican)
+    if (cropUrl.startsWith("https://") && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<div class="crop-stage-wrap" style="transform:scale(' +
+        state.zoom +
+        ');">' +
+        '<img id="cropImg" src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך 3 שורות מכתב היד (IIIF)" style="filter:' +
+        filterCss +
+        ';" />' +
+        buildTargetGuideHtml(targetRel) +
+        "</div>";
+      return;
+    }
+
+    // Case 2: OPenn / master image with crop_region (on-the-fly canvas crop or CSS fallback)
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך מוגדל (3 שורות הקשר)...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            const outW = Math.min(1200, Math.max(rw, 720));
+            const outH = Math.max(60, Math.round((rh / Math.max(1, rw)) * outW));
+
+            const wrap = document.createElement("div");
+            wrap.className = "crop-stage-wrap";
+            wrap.style.transform = "scale(" + state.zoom + ")";
+
+            const canvas = document.createElement("canvas");
+            canvas.id = "cropCanvas";
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            wrap.appendChild(canvas);
+
+            if (state.showTargetGuide && targetRel) {
+              const band = document.createElement("div");
+              band.className = "target-guide-band";
+              const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+              const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+              band.style.top = topPct.toFixed(2) + "%";
+              band.style.height = hPct.toFixed(2) + "%";
+              const tag = document.createElement("span");
+              tag.className = "target-guide-tag";
+              tag.textContent = "השורה לבדיקה";
+              band.appendChild(tag);
+              wrap.appendChild(band);
+            }
+            frame.innerHTML = "";
+            frame.appendChild(wrap);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+            } else {
+              frame.innerHTML =
+                '<span class="crop-placeholder">לא ניתן לטעון את תמונת המקור מהשרת. ניתן לטעון תמונת master מקומית דרך כפתור "טען תמונת master מקומית".</span>';
+            }
+          });
+        return;
+      }
+
+      // Direct offline file:// fallback using pure CSS viewport clipping (no CORS needed)
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+        return;
+      }
+    }
+
+    frame.innerHTML =
+      '<span class="crop-placeholder">אין קישור תמונה או קואורדינטות חיתוך לפריט זה (' +
+      escapeHtml(item.folio_id || "") +
+      " · " +
+      escapeHtml(item.line_id || "") +
+      ")</span>";
+  }
+
   function renderCurrent() {
     updateHeader();
     if (!state.pack || !state.pack.items.length) {
@@ -380,6 +710,7 @@
     const item = state.pack.items[state.index];
     const dec = state.decisions[item.review_id] || null;
     const isAudit = String(item.review_mode || "").includes("full_line_audit");
+    const hasDisagreement = String(item.review_mode || "").includes("disagreement");
     const allTexts = (item.options || []).map((o) => o.text || "");
     const editorVal = dec ? dec.final_text : (allTexts[0] || "");
 
@@ -389,22 +720,14 @@
 
     const bannerClass = isAudit ? "mode-banner mode-audit" : "mode-banner mode-disagreement";
     const bannerLabel = isAudit
-      ? "ביקורת שורה מלאה (מדגם 10%): יש לאמת את השורה כולה אות-באות מול הצילום"
-      : "בדיקת מחלוקת עיוורת: בחר את הקריאה המדויקת או תקן ידנית (מקור הקריאות מוסתר)";
+      ? (hasDisagreement
+          ? "ביקורת שורה מלאה (מדגם 10%) + מחלוקת מנועים: אמת את כל השורה מול הצילום"
+          : "ביקורת שורה מלאה (מדגם 10%): אמת את השורה כולה אות-באות מול הצילום")
+      : "בדיקת מחלוקת עיוורת: השווה בין הקריאות המוצעות (האותיות השונות מודגשות) או תקן ידנית";
 
-    const cropHtml = item.crop_url
-      ? '<img id="cropImg" src="' +
-        escapeHtml(item.crop_url) +
-        '" alt="חיתוך שורה מכתב היד" style="transform:scale(' +
-        state.zoom +
-        ");filter:" +
-        filterCss +
-        '" />'
-      : '<span class="crop-placeholder">אין קישור תמונה מצורף לפריט זה (' +
-        escapeHtml(item.folio_id || "") +
-        " · " +
-        escapeHtml(item.line_id || "") +
-        ")</span>";
+    const locParts = [escapeHtml(item.folio_id || ""), escapeHtml(item.line_id || "")];
+    if (item.column) locParts.push("טור " + escapeHtml(String(item.column)));
+    if (item.line_in_column) locParts.push("שורה " + escapeHtml(String(item.line_in_column)));
 
     const optionsHtml = (item.options || [])
       .map((opt, i) => {
@@ -440,19 +763,23 @@
       " מתוך " +
       state.pack.items.length +
       " · " +
-      escapeHtml(item.folio_id || "") +
-      " / " +
-      escapeHtml(item.line_id || "") +
+      locParts.join(" / ") +
       "</span></div>" +
       '<div class="crop-controls">' +
       '<button type="button" id="btnZoomIn">הגדל +</button>' +
       '<button type="button" id="btnZoomOut">הקטן −</button>' +
-      '<button type="button" id="btnInvert">הפוך צבעים</button>' +
-      '<button type="button" id="btnContrast">ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnInvert"' +
+      (state.invert ? ' class="active-toggle"' : "") +
+      '>הפוך צבעים</button>' +
+      '<button type="button" id="btnContrast"' +
+      (state.highContrast ? ' class="active-toggle"' : "") +
+      '>ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnGuide"' +
+      (state.showTargetGuide ? ' class="active-toggle"' : "") +
+      '>מסגרת שורה</button>' +
+      '<span class="crop-caption">חיתוך הקשר: שורה מעל + שורת מטרה + שורה מתחת</span>' +
       "</div>" +
-      '<div class="crop-frame">' +
-      cropHtml +
-      "</div>" +
+      '<div id="cropFrame" class="crop-frame"></div>' +
       '<div class="option-list">' +
       optionsHtml +
       "</div>" +
@@ -480,7 +807,8 @@
       "</div>" +
       '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
 
-    // Bind handlers
+    mountCropView(item, filterCss);
+
     document.getElementById("btnZoomIn").onclick = () => {
       state.zoom = Math.min(2.6, +(state.zoom + 0.2).toFixed(2));
       renderCurrent();
@@ -495,6 +823,10 @@
     };
     document.getElementById("btnContrast").onclick = () => {
       state.highContrast = !state.highContrast;
+      renderCurrent();
+    };
+    document.getElementById("btnGuide").onclick = () => {
+      state.showTargetGuide = !state.showTargetGuide;
       renderCurrent();
     };
 
@@ -589,6 +921,16 @@
     reader.readAsText(f, "utf-8");
   });
 
+  if (elLocalMasterFile) {
+    elLocalMasterFile.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      if (state.localMasterUrl) URL.revokeObjectURL(state.localMasterUrl);
+      state.localMasterUrl = URL.createObjectURL(f);
+      renderCurrent();
+    });
+  }
+
   elBtnJump.addEventListener("click", () => {
     if (!state.pack) return;
     const idx = state.pack.items.findIndex((it) => !state.decisions[it.review_id]);
@@ -652,9 +994,10 @@
   document.addEventListener("keydown", (ev) => {
     if (!state.pack || !state.pack.items.length) return;
     const active = document.activeElement;
-    const isEditing = active && active.id === "customReading";
+    const isEditing = active && (active.id === "customReading" || active.id === "scholarName");
 
     if (ev.key === "Enter" && !ev.shiftKey) {
+      if (active && active.id === "scholarName") return;
       const inp = document.getElementById("customReading");
       if (inp) {
         ev.preventDefault();

@@ -1,0 +1,1585 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-or-1467-58r",
+  "manuscript_id": "BL_Or_1467",
+  "shelfmark": "BL Or. 1467 f. 58r",
+  "tradition": "oriental_genizah_yemenite",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4840,
+    6397
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 55,
+  "gt_lines_total": 52,
+  "matched_lines": 52,
+  "mean_match_similarity": 0.9555,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        2747,
+        807,
+        4540,
+        1037
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "על כל הסלים ועל הנפשות אשר היו שם ועל",
+        "rediscover_codex_biblia_ft": "ועל מל הבלים ועל הנפשות אשר היו שם ועל",
+        "BiblIA_01": "וצל מל קבלים ועל הנחשות אשר היושם [ועל"
+      },
+      "context_bbox": [
+        2666,
+        485,
+        4612,
+        1270
+      ],
+      "target_rel": {
+        "y": 0.4102,
+        "h": 0.293
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        2738,
+        972,
+        4540,
+        1212
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9655,
+      "candidates": {
+        "MiDRASH_Gen_01": "התגע בעצם או בחלל או במת או בקבר ויסב",
+        "rediscover_codex_biblia_ft": "היגע בעצם אובחלל או במת או בקבר : ויסם",
+        "BiblIA_01": "דילצב עוצם אי בחלל אי במת או בקבר : ויסם"
+      },
+      "context_bbox": [
+        2666,
+        747,
+        4612,
+        1424
+      ],
+      "target_rel": {
+        "y": 0.3323,
+        "h": 0.3545
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        2738,
+        1134,
+        4527,
+        1364
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9697,
+      "candidates": {
+        "MiDRASH_Gen_01": "איזובא ויטבול במיא גבר רכי וידי על משכנא",
+        "rediscover_codex_biblia_ft": "איזובא ויטבול במיא גבר רכי וידי על משכנא",
+        "BiblIA_01": "איזובא ויטבול במיא גבל רכי וידי על משכנא"
+      },
+      "context_bbox": [
+        2652,
+        914,
+        4612,
+        1607
+      ],
+      "target_rel": {
+        "y": 0.3175,
+        "h": 0.3319
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        2724,
+        1290,
+        4540,
+        1549
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ועל כל מניא ועל נפשתא דהוו תסן ועל רקרב",
+        "rediscover_codex_biblia_ft": "ועל כל מניא ועל נפשתארהוו תמן ועל רקרב",
+        "BiblIA_01": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב"
+      },
+      "context_bbox": [
+        2651,
+        1069,
+        4618,
+        1775
+      ],
+      "target_rel": {
+        "y": 0.313,
+        "h": 0.3669
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        2733,
+        1484,
+        4545,
+        1710
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בגרמא או בקטילא או במיתא או בקברא .",
+        "rediscover_codex_biblia_ft": "בגלמא או בקטילא או במיתא או בקברא",
+        "BiblIA_01": "בגדמא או בקטילא או במיתא או בקברא"
+      },
+      "context_bbox": [
+        2652,
+        1234,
+        4626,
+        1941
+      ],
+      "target_rel": {
+        "y": 0.3536,
+        "h": 0.3197
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        2729,
+        1645,
+        4554,
+        1885
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9655,
+      "candidates": {
+        "MiDRASH_Gen_01": "והזה הטהל על הטמא ביום השלישי וביום",
+        "rediscover_codex_biblia_ft": "והזה הטהל על הטמא ביום השלישי וביום",
+        "BiblIA_01": "יהזה הטהל על הטמא ביום השלישי וביום"
+      },
+      "context_bbox": [
+        2656,
+        1424,
+        4632,
+        2106
+      ],
+      "target_rel": {
+        "y": 0.324,
+        "h": 0.3519
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        2738,
+        1820,
+        4559,
+        2046
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "השביעי וחטאו ביום השביעי וכבס בגדיו",
+        "rediscover_codex_biblia_ft": "השביעי וחטאו ביום השביעי וכבס בגדיו",
+        "BiblIA_01": "השביעי וחטאו ביום השביעיוכבס בגדיו"
+      },
+      "context_bbox": [
+        2624,
+        1589,
+        4646,
+        2273
+      ],
+      "target_rel": {
+        "y": 0.3377,
+        "h": 0.3304
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        2697,
+        1982,
+        4573,
+        2217
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ורחץ בקים וטהר בערב וידי דכיא על מסאכא",
+        "rediscover_codex_biblia_ft": "ורחץ במים וטהר בערב : וידי דכיא על מסאבא",
+        "BiblIA_01": "ורחץ במים וטהר בערב : וידי דכיא על מסאבא"
+      },
+      "context_bbox": [
+        2622,
+        1761,
+        4652,
+        2433
+      ],
+      "target_rel": {
+        "y": 0.3289,
+        "h": 0.3497
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        2729,
+        2157,
+        4577,
+        2374
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ביומא תליתאה וביומא שביעאה וירסיניה",
+        "rediscover_codex_biblia_ft": "ביומא תליתאה וביומא שביעאה וירכיניה",
+        "BiblIA_01": "ביומא תליתאה וביומא שביעאה וידכיניה"
+      },
+      "context_bbox": [
+        2623,
+        1928,
+        4656,
+        2589
+      ],
+      "target_rel": {
+        "y": 0.3464,
+        "h": 0.3283
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        2738,
+        2318,
+        4582,
+        2535
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8966,
+      "candidates": {
+        "MiDRASH_Gen_01": "ביומא שביעאה ויצבע לבושוה י ויחסי ⟦ש⟧",
+        "rediscover_codex_biblia_ft": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש']",
+        "BiblIA_01": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש']"
+      },
+      "context_bbox": [
+        2646,
+        2103,
+        4660,
+        2736
+      ],
+      "target_rel": {
+        "y": 0.3397,
+        "h": 0.3428
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        2720,
+        2489,
+        4586,
+        2682
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9643,
+      "candidates": {
+        "MiDRASH_Gen_01": "במיא וירכי בלמשא ואיש אשר יטמא ולא",
+        "rediscover_codex_biblia_ft": "במיא וירכי ברמשא ואיש אשר יטמא ולא",
+        "BiblIA_01": "במיא וידכי בלמשא : ואיש אשר יטמא ולא"
+      },
+      "context_bbox": [
+        2645,
+        2270,
+        4661,
+        2919
+      ],
+      "target_rel": {
+        "y": 0.3374,
+        "h": 0.2974
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        2738,
+        2659,
+        4586,
+        2871
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "יתחטא ונכרתה הנפש ההוא מתוך הקהל",
+        "rediscover_codex_biblia_ft": "יתחטא ונסרתם הנפש ההוא מתוך הקהל",
+        "BiblIA_01": "יתחטא ונברתם הנפש ההוא מתוך הקהל"
+      },
+      "context_bbox": [
+        2636,
+        2436,
+        4670,
+        3090
+      ],
+      "target_rel": {
+        "y": 0.341,
+        "h": 0.3242
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        2710,
+        2811,
+        4596,
+        3037
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9655,
+      "candidates": {
+        "MiDRASH_Gen_01": "כו את מקדש יהוה טמא קינרה לא זרק עליו",
+        "rediscover_codex_biblia_ft": "כי את מקדש יהוה טמא מינדה לא זכק עליו",
+        "BiblIA_01": "כי את מקדש יהוה טמא מינדה לא זכק עליו"
+      },
+      "context_bbox": [
+        2635,
+        2603,
+        4675,
+        3245
+      ],
+      "target_rel": {
+        "y": 0.324,
+        "h": 0.352
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        2752,
+        2996,
+        4600,
+        3189
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9677,
+      "candidates": {
+        "MiDRASH_Gen_01": "טמא הוא וגבר דיסתאב ולא ידי עלוהי ⟦ויש'⟧",
+        "rediscover_codex_biblia_ft": "טמא הוא וגבר ריסתאב ולא ידי עלוהי [ויש']",
+        "BiblIA_01": "טמא הוא וגבר דיסתאם ולא ידי עלוהי [ויש']"
+      },
+      "context_bbox": [
+        2636,
+        2763,
+        4679,
+        3399
+      ],
+      "target_rel": {
+        "y": 0.3664,
+        "h": 0.3035
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L015",
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "bbox": [
+        2747,
+        3143,
+        4605,
+        3351
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9643,
+      "candidates": {
+        "MiDRASH_Gen_01": "וישתיצי אנשא ההוא מגו קה לא אריית ⟦/⟧",
+        "rediscover_codex_biblia_ft": "וישתיצי אנשא ההוא מגו קהלא ארי [ית [/]",
+        "BiblIA_01": "וישתיצי אנשא ההוא מגו קהלא אריית []"
+      },
+      "context_bbox": [
+        2641,
+        2944,
+        4684,
+        3559
+      ],
+      "target_rel": {
+        "y": 0.3236,
+        "h": 0.3382
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L016",
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "bbox": [
+        2715,
+        3314,
+        4610,
+        3507
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9,
+      "candidates": {
+        "MiDRASH_Gen_01": "מקדשא דיוי סאיב מן אריותא לא אזדריקו",
+        "rediscover_codex_biblia_ft": "מקדשא ריוי סאיב מי אדיותא לא אזרריקו",
+        "BiblIA_01": "מקרשא דיוי טאיב מי אדיותא לא אזרריקו"
+      },
+      "context_bbox": [
+        2639,
+        3095,
+        4686,
+        3744
+      ],
+      "target_rel": {
+        "y": 0.3374,
+        "h": 0.2974
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L017",
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "bbox": [
+        2747,
+        3475,
+        4605,
+        3696
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "עלוהי מסאם הוא והיתה להם לחקת עולם",
+        "rediscover_codex_biblia_ft": "עלוהי מסאב הוא : והיתה להם לחקת עולם",
+        "BiblIA_01": "עלוהי מקאב הוא והיתה להם לחקת עולם"
+      },
+      "context_bbox": [
+        2641,
+        3259,
+        4684,
+        3913
+      ],
+      "target_rel": {
+        "y": 0.3303,
+        "h": 0.3379
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L018",
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "bbox": [
+        2743,
+        3659,
+        4610,
+        3858
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ומזה מיהנדה יכבס בגדיו והנגע במי הנדה",
+        "rediscover_codex_biblia_ft": "ומזה מיהנדה יכבס בגדיו והנגע במי הנדה",
+        "BiblIA_01": "וקזה מיהנדליכבס בגדיו והנגע במי הנדה"
+      },
+      "context_bbox": [
+        2649,
+        3425,
+        4685,
+        4073
+      ],
+      "target_rel": {
+        "y": 0.3611,
+        "h": 0.3071
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L019",
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "bbox": [
+        2724,
+        3807,
+        4605,
+        4023
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "יטמאער הערב . ותהי להון לקים עלם ודמרי",
+        "rediscover_codex_biblia_ft": "יטמא ער העלב ותהילהון לקים עלם ודמרי",
+        "BiblIA_01": "יטמאעד הערב ותהילהון לקים עלם ורמרי"
+      },
+      "context_bbox": [
+        2649,
+        3605,
+        4685,
+        4239
+      ],
+      "target_rel": {
+        "y": 0.3186,
+        "h": 0.3407
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L020",
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "bbox": [
+        2743,
+        3982,
+        4605,
+        4185
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9667,
+      "candidates": {
+        "MiDRASH_Gen_01": "מי אריותא יצבע לבושוה יודיק רב במי אש",
+        "rediscover_codex_biblia_ft": "מי אדיוותא יצבע לבושוה יודיקרב במי [א/]",
+        "BiblIA_01": "מי אדיו[ונא יצבע לב ושוהיודיקרב במי [א/]"
+      },
+      "context_bbox": [
+        2650,
+        3756,
+        4679,
+        4402
+      ],
+      "target_rel": {
+        "y": 0.3498,
+        "h": 0.3142
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L021",
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "bbox": [
+        2775,
+        4148,
+        4605,
+        4351
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אדיותא יהי מסאב עד רמשא וכל אשר",
+        "rediscover_codex_biblia_ft": "אדיותא יהי מסאב עד למשא : נכל אשר",
+        "BiblIA_01": "אדיותא יהי מסאם עד למשא וכל אשר"
+      },
+      "context_bbox": [
+        2670,
+        3931,
+        4678,
+        4581
+      ],
+      "target_rel": {
+        "y": 0.3338,
+        "h": 0.3123
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L022",
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "bbox": [
+        2770,
+        4318,
+        4605,
+        4530
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "יגע בו הטמא יטמא והנפש הנגעת תטמא",
+        "rediscover_codex_biblia_ft": "יגעבו הטמא יטמא והנפש הנגעת תטמא",
+        "BiblIA_01": "יגעבו הטמא יטמא והנפש הננעת תטמא"
+      },
+      "context_bbox": [
+        2697,
+        4095,
+        4678,
+        4740
+      ],
+      "target_rel": {
+        "y": 0.3457,
+        "h": 0.3287
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L023",
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "bbox": [
+        2770,
+        4480,
+        4596,
+        4687
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9259,
+      "candidates": {
+        "MiDRASH_Gen_01": "עד הערב וכל ריקרב ביה מסאבא יהי ⟦מש'⟧",
+        "rediscover_codex_biblia_ft": "עד הערב וכל ריקרב ביה מסאבא יהי [מש']",
+        "BiblIA_01": "עד הערב וכל ריקרב ביה מסאבא יהי [מש']"
+      },
+      "context_bbox": [
+        2665,
+        4266,
+        4678,
+        4919
+      ],
+      "target_rel": {
+        "y": 0.3277,
+        "h": 0.317
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L024",
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "bbox": [
+        2738,
+        4650,
+        4586,
+        4867
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.931,
+      "candidates": {
+        "MiDRASH_Gen_01": "מסאב ואנש דיקרב ביה יהי מסאב עד ומשג",
+        "rediscover_codex_biblia_ft": "מסאב ואנש דיקרב ביה יהי מסאב עד ומשג ˙",
+        "BiblIA_01": "מסאב ואוש איקרב ביה יהי מסאב עד ומשו"
+      },
+      "context_bbox": [
+        2664,
+        4426,
+        4670,
+        5253
+      ],
+      "target_rel": {
+        "y": 0.2709,
+        "h": 0.2624
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L025",
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "bbox": [
+        2747,
+        4954,
+        3937,
+        5199
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.5517,
+      "candidates": {
+        "MiDRASH_Gen_01": "לכל העדה מרב רצן בחדש",
+        "rediscover_codex_biblia_ft": "כל העדה קדבר צן בחדש",
+        "BiblIA_01": "כל העדה חדבר צן בחדש"
+      },
+      "context_bbox": [
+        2690,
+        4589,
+        4634,
+        5449
+      ],
+      "target_rel": {
+        "y": 0.4244,
+        "h": 0.2849
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L026",
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "bbox": [
+        2766,
+        5143,
+        4056,
+        5388
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.6296,
+      "candidates": {
+        "MiDRASH_Gen_01": "בהעם בקדש ותסת שם מרים",
+        "rediscover_codex_biblia_ft": "ברעם בקרש ותמת שם מרים",
+        "BiblIA_01": "ברעם בקדש ותמת שם מרים"
+      },
+      "context_bbox": [
+        2695,
+        4893,
+        4108,
+        5731
+      ],
+      "target_rel": {
+        "y": 0.2983,
+        "h": 0.2924
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L027",
+      "reading_order": 27,
+      "column": 2,
+      "line_in_column": 1,
+      "bbox": [
+        549,
+        807,
+        2438,
+        1014
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "ותקבר שם ואתו בני ישר כל כנשתא למדבר",
+        "rediscover_codex_biblia_ft": "ותקבר שם : ואתו בני ישר' כל כנשתא למרברא",
+        "BiblIA_01": "ותקבר שם : ואתו בני ישר כל כנשתא למרברא"
+      },
+      "context_bbox": [
+        463,
+        517,
+        2514,
+        1241
+      ],
+      "target_rel": {
+        "y": 0.4006,
+        "h": 0.2859
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L028",
+      "reading_order": 28,
+      "column": 2,
+      "line_in_column": 2,
+      "bbox": [
+        539,
+        977,
+        2425,
+        1189
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9677,
+      "candidates": {
+        "MiDRASH_Gen_01": "רצין בירחא קדמאה ויתיב עמא ברקם ומיתת",
+        "rediscover_codex_biblia_ft": "רצין בירחא קדמאה ויתם עמא ברקם ומיתת",
+        "BiblIA_01": "רצין בילחא קדמאה ויתם עמא בלקם ומיתת"
+      },
+      "context_bbox": [
+        464,
+        754,
+        2513,
+        1403
+      ],
+      "target_rel": {
+        "y": 0.3436,
+        "h": 0.3267
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L029",
+      "reading_order": 29,
+      "column": 2,
+      "line_in_column": 3,
+      "bbox": [
+        553,
+        1129,
+        2434,
+        1350
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "תמן מלים ואתקברת תמן ולא היה מים לעדה",
+        "rediscover_codex_biblia_ft": "תמן מרים ואתקברת תמן ולא היהמים לעדה",
+        "BiblIA_01": "תמן מרים ואתקברת תמן : ולא היה מים לעדה"
+      },
+      "context_bbox": [
+        464,
+        922,
+        2509,
+        1576
+      ],
+      "target_rel": {
+        "y": 0.3165,
+        "h": 0.3379
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L030",
+      "reading_order": 30,
+      "column": 2,
+      "line_in_column": 4,
+      "bbox": [
+        585,
+        1290,
+        2434,
+        1521
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9655,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לש⟧",
+        "rediscover_codex_biblia_ft": "ויקהלו על משה ועל אהרן ולא הו היא [לש']",
+        "BiblIA_01": "ויקהלו על משה ועל אהרן ולא הו מיא [לש]"
+      },
+      "context_bbox": [
+        479,
+        1071,
+        2508,
+        1740
+      ],
+      "target_rel": {
+        "y": 0.3274,
+        "h": 0.3453
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L031",
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 5,
+      "bbox": [
+        604,
+        1475,
+        2434,
+        1682
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.963,
+      "candidates": {
+        "MiDRASH_Gen_01": "לכנשתא ואת כנישו על משה ועל אהרן ⟦ש⟧",
+        "rediscover_codex_biblia_ft": "לכנשתא ואת כגישו על משה ועל אהרן [/]",
+        "BiblIA_01": "לכנשתא ואת )נגישו על משה ועל אהרן [ש]"
+      },
+      "context_bbox": [
+        512,
+        1238,
+        2507,
+        1914
+      ],
+      "target_rel": {
+        "y": 0.3506,
+        "h": 0.3062
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L032",
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 6,
+      "bbox": [
+        585,
+        1627,
+        2434,
+        1862
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9667,
+      "candidates": {
+        "MiDRASH_Gen_01": "ונקב העם עם משה ויאמרו לא מר ולו גוענו",
+        "rediscover_codex_biblia_ft": "ונכב העם עם משה ויאמרו לאמק ולו גוענו",
+        "BiblIA_01": "וירב העם עם משה ויאמרו לאמר זלו גוענו"
+      },
+      "context_bbox": [
+        507,
+        1416,
+        2508,
+        2082
+      ],
+      "target_rel": {
+        "y": 0.3168,
+        "h": 0.3529
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L033",
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 7,
+      "bbox": [
+        581,
+        1807,
+        2425,
+        2023
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בגוע אחינו לפני יהוה . ונצא עמא עם משה",
+        "rediscover_codex_biblia_ft": "בגוע אחינו לפני יהוה ˙ ונצא עמא עם משה",
+        "BiblIA_01": "בגוע אחינו לפני יהוה : ונצא עמ עם משה"
+      },
+      "context_bbox": [
+        507,
+        1573,
+        2508,
+        2229
+      ],
+      "target_rel": {
+        "y": 0.3567,
+        "h": 0.3293
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L034",
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 8,
+      "bbox": [
+        585,
+        1968,
+        2429,
+        2175
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואמר למימר לוי דמיתנא במותא דאחנא",
+        "rediscover_codex_biblia_ft": "ואמר למימר לוי דמיתנא במותא דאחנא",
+        "BiblIA_01": "ואמר למימר לוי דמיתנא במותא דאחנא"
+      },
+      "context_bbox": [
+        507,
+        1755,
+        2503,
+        2402
+      ],
+      "target_rel": {
+        "y": 0.3292,
+        "h": 0.3199
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L035",
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 9,
+      "bbox": [
+        599,
+        2125,
+        2420,
+        2350
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9286,
+      "candidates": {
+        "MiDRASH_Gen_01": "קדם יוי ולמה הבאתם את קהל יהוה אלה ⟦ש⟧",
+        "rediscover_codex_biblia_ft": "קדם יוי ולמה הבאתם את קרל יהוה אלה/]",
+        "BiblIA_01": "קדם יוי ולמה הבאתם את קדל יהוה אלה/]"
+      },
+      "context_bbox": [
+        508,
+        1912,
+        2502,
+        2572
+      ],
+      "target_rel": {
+        "y": 0.3227,
+        "h": 0.3409
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L036",
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 10,
+      "bbox": [
+        581,
+        2295,
+        2429,
+        2516
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "המדבר הזה לקות שם אנהנו ובעירנו ולמא",
+        "rediscover_codex_biblia_ft": "המדבר הזה למות שם אנחנו ובעירנו ולמא",
+        "BiblIA_01": "המדבר הזה למות שם אנחנו ובעירנו : ולמא"
+      },
+      "context_bbox": [
+        507,
+        2070,
+        2503,
+        2719
+      ],
+      "target_rel": {
+        "y": 0.3467,
+        "h": 0.3405
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L037",
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 11,
+      "bbox": [
+        581,
+        2456,
+        2425,
+        2664
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8667,
+      "candidates": {
+        "MiDRASH_Gen_01": "לא אתיתון יתקה לא ריון למרבלא הדין ⟦לש⟧",
+        "rediscover_codex_biblia_ft": "לא אתיתון ית קהלא ריוו למדברא הורין [לש]",
+        "BiblIA_01": "לא אתיתין ית קהלא דיוי למרברא הדין [לש]"
+      },
+      "context_bbox": [
+        475,
+        2243,
+        2503,
+        2891
+      ],
+      "target_rel": {
+        "y": 0.3287,
+        "h": 0.321
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L038",
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 12,
+      "bbox": [
+        549,
+        2613,
+        2429,
+        2839
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9062,
+      "candidates": {
+        "MiDRASH_Gen_01": "ליממת תכין אנחנא ובעילנא ולמה העליתנו",
+        "rediscover_codex_biblia_ft": "ליממת תמן אבחנא ובעירנא : ולמה דעליתכו",
+        "BiblIA_01": "ליממת תכמן אנחנא ובעירנא : ולמד דעליתנו"
+      },
+      "context_bbox": [
+        469,
+        2400,
+        2504,
+        3056
+      ],
+      "target_rel": {
+        "y": 0.3247,
+        "h": 0.3445
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L039",
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 13,
+      "bbox": [
+        544,
+        2793,
+        2429,
+        3000
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9643,
+      "candidates": {
+        "MiDRASH_Gen_01": "ממצרים להביא אתנו אל המקום הלעהזה",
+        "rediscover_codex_biblia_ft": "מקצרים להביא אתנו אל המקום הדעהזה",
+        "BiblIA_01": "מחצרים להביא אתנו אל המרום הדע הזה"
+      },
+      "context_bbox": [
+        469,
+        2561,
+        2518,
+        3232
+      ],
+      "target_rel": {
+        "y": 0.3458,
+        "h": 0.3085
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L040",
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 14,
+      "bbox": [
+        572,
+        2963,
+        2443,
+        3180
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9667,
+      "candidates": {
+        "MiDRASH_Gen_01": "לא מקום זרץ ותאנה וגפן ורמון ומים אין ⟦/⟧",
+        "rediscover_codex_biblia_ft": "לא קקום זרע ותאנה וגפן ורמון ומים אין [/]",
+        "BiblIA_01": "לא קקום זרע ותאנה וגפן ורמון ומיס אין []"
+      },
+      "context_bbox": [
+        469,
+        2739,
+        2518,
+        3386
+      ],
+      "target_rel": {
+        "y": 0.3462,
+        "h": 0.3354
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L041",
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 15,
+      "bbox": [
+        544,
+        3129,
+        2438,
+        3332
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "לשתות . ולמא אסיקתונא ממצלים לאיתאה",
+        "rediscover_codex_biblia_ft": "לשתות ולמא אסיקתו נא ממצרים לאיתאה",
+        "BiblIA_01": "לשתות ולמא אסיקתונא ממצרים לא יתאה"
+      },
+      "context_bbox": [
+        468,
+        2912,
+        2519,
+        3558
+      ],
+      "target_rel": {
+        "y": 0.3359,
+        "h": 0.3142
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L042",
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 16,
+      "bbox": [
+        572,
+        3300,
+        2443,
+        3507
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.96,
+      "candidates": {
+        "MiDRASH_Gen_01": "יתנא לאתרא בישא הדין לא אתל כשר",
+        "rediscover_codex_biblia_ft": "יתנא לאתרא בישא הרין לא אתר כשר",
+        "BiblIA_01": "יתנא לאתרא בישא הרין לא אתל כשר"
+      },
+      "context_bbox": [
+        469,
+        3077,
+        2518,
+        3734
+      ],
+      "target_rel": {
+        "y": 0.3394,
+        "h": 0.3151
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L043",
+      "reading_order": 43,
+      "column": 2,
+      "line_in_column": 17,
+      "bbox": [
+        544,
+        3470,
+        2443,
+        3682
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9429,
+      "candidates": {
+        "MiDRASH_Gen_01": "לבית זרע ואף לא תינין ומפנין ורמונין ומיא",
+        "rediscover_codex_biblia_ft": "לבית זרע ואף לא תינין ומפנין ורמונין [ומיא]",
+        "BiblIA_01": "לבית ז]דע ואף לא תינין ומפנין ירמונין ומיא"
+      },
+      "context_bbox": [
+        468,
+        3247,
+        2519,
+        3901
+      ],
+      "target_rel": {
+        "y": 0.341,
+        "h": 0.3242
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L044",
+      "reading_order": 44,
+      "column": 2,
+      "line_in_column": 18,
+      "bbox": [
+        572,
+        3632,
+        2443,
+        3848
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "לית למשתי ויבא משה ואהרן מפני הקהל",
+        "rediscover_codex_biblia_ft": "לית למשתי ויבא משה ואהכן מפני הק'הל",
+        "BiblIA_01": "ליתלמשתי ויבא משה ואהכן מפני הקהל"
+      },
+      "context_bbox": [
+        469,
+        3416,
+        2518,
+        4077
+      ],
+      "target_rel": {
+        "y": 0.3268,
+        "h": 0.3268
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L045",
+      "reading_order": 45,
+      "column": 2,
+      "line_in_column": 19,
+      "bbox": [
+        572,
+        3802,
+        2443,
+        4023
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אלפתח אהל מועד ויפלו על פניהם וירא",
+        "rediscover_codex_biblia_ft": "אל פתח אהל מועד ויפלו על פניהם וירא",
+        "BiblIA_01": "אל פתח אהל מוער ויפלו על פניהם וידא"
+      },
+      "context_bbox": [
+        497,
+        3577,
+        2518,
+        4240
+      ],
+      "target_rel": {
+        "y": 0.3394,
+        "h": 0.3333
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L046",
+      "reading_order": 46,
+      "column": 2,
+      "line_in_column": 20,
+      "bbox": [
+        599,
+        3973,
+        2443,
+        4185
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "כבוד יהוה אליהם . ועל משה ואהלן מן",
+        "rediscover_codex_biblia_ft": "כבוד יהוה אליהם ועל משה ואהרן מן",
+        "BiblIA_01": "כבוד יהוה אליהם ועל משה ואהרן מן"
+      },
+      "context_bbox": [
+        498,
+        3749,
+        2517,
+        4427
+      ],
+      "target_rel": {
+        "y": 0.3304,
+        "h": 0.3127
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L047",
+      "reading_order": 47,
+      "column": 2,
+      "line_in_column": 21,
+      "bbox": [
+        595,
+        4143,
+        2443,
+        4374
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "קדם קהלא לתרע משכן זמנא ונפלו על",
+        "rediscover_codex_biblia_ft": "קדם קהלא לתרע משכן זסנא ונפלו על",
+        "BiblIA_01": "קדם קהלא לתרע משכן זנא ונפלו על"
+      },
+      "context_bbox": [
+        521,
+        3915,
+        2526,
+        4588
+      ],
+      "target_rel": {
+        "y": 0.3388,
+        "h": 0.3432
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L048",
+      "reading_order": 48,
+      "column": 2,
+      "line_in_column": 22,
+      "bbox": [
+        595,
+        4295,
+        2452,
+        4530
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אפיהון ואתגלי יקרא ריוו להון",
+        "rediscover_codex_biblia_ft": "אפיהון ואתגלי יקרא ריו להון",
+        "BiblIA_01": "אפיהון ואתגלי יקרא דיי להון :"
+      },
+      "context_bbox": [
+        488,
+        4084,
+        2531,
+        4926
+      ],
+      "target_rel": {
+        "y": 0.2506,
+        "h": 0.2791
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L049",
+      "reading_order": 49,
+      "column": 2,
+      "line_in_column": 23,
+      "bbox": [
+        562,
+        4623,
+        2457,
+        4867
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9259,
+      "candidates": {
+        "MiDRASH_Gen_01": "וידבר יהוה אל קשה לאמר ומלל קה את",
+        "rediscover_codex_biblia_ft": "וידבר יתוה אל חשה לאמר : ומלל קה את",
+        "BiblIA_01": "וידבר יהוה אל קשה לאמר : ומלל קח את"
+      },
+      "context_bbox": [
+        468,
+        4234,
+        2533,
+        5094
+      ],
+      "target_rel": {
+        "y": 0.4523,
+        "h": 0.2837
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L050",
+      "reading_order": 50,
+      "column": 2,
+      "line_in_column": 24,
+      "bbox": [
+        544,
+        4802,
+        2452,
+        5033
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "המטה והקהל את העדה אתה ואהרן אחיך",
+        "rediscover_codex_biblia_ft": "המטה והקהל את העדה אתה ואהלן אהיף",
+        "BiblIA_01": "המטה והקהל את העדה אתה ואהלן אהיך"
+      },
+      "context_bbox": [
+        468,
+        4565,
+        2547,
+        5247
+      ],
+      "target_rel": {
+        "y": 0.3475,
+        "h": 0.3387
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L051",
+      "reading_order": 51,
+      "column": 2,
+      "line_in_column": 25,
+      "bbox": [
+        585,
+        4977,
+        2471,
+        5189
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ⟦/⟧",
+        "rediscover_codex_biblia_ft": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו[צ]",
+        "BiblIA_01": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו ]"
+      },
+      "context_bbox": [
+        469,
+        4749,
+        2546,
+        5445
+      ],
+      "target_rel": {
+        "y": 0.3276,
+        "h": 0.3046
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L052",
+      "reading_order": 52,
+      "column": 2,
+      "line_in_column": 26,
+      "bbox": [
+        590,
+        5139,
+        2471,
+        5392
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "והוצאת להם מים מן הסלע והשקית את",
+        "rediscover_codex_biblia_ft": "והוצאת להם לים מן הקלע והשקית את",
+        "BiblIA_01": "והיצאת להם לים מן הקלע והשקית את"
+      },
+      "context_bbox": [
+        510,
+        4914,
+        2546,
+        5746
+      ],
+      "target_rel": {
+        "y": 0.2704,
+        "h": 0.3041
+      },
+      "crop_url": ""
+    }
+  ]
+}

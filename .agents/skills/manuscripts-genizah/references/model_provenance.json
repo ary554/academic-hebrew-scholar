@@ -199,7 +199,11 @@
       "audited_external_portals": ["midrash_zenodo_17734473", "mssearch_midrash_eu"],
       "training_tradition_subsets": [],
       "potential_overlap_collections": ["Cairo Genizah", "CUDL", "PGP", "JTS/ENA", "Bodleian"],
-      "notes": "Finetuned on Cairo Genizah documentary (HTR4PGP) and literary texts (Tannaitic, Talmud, Judeo-Arabic). Live audit (2026-12-30) against Zenodo 17734473 and mssearch.midrash.eu/data/library.json confirmed 0 BSB Munich and 0 British Library manuscripts indexed (17/18 GT folios 100% absent). BAV Vat.ebr.30 IS indexed on mssearch.midrash.eu (automatic-HTR portal, doc_id='Vat.ebr.30') and is documented in datasets.mssearch_midrash_eu. CUDL/PGP Genizah items remain conservatively flagged potential_overlap."
+      "clean_genizah_evaluation_policy": {
+        "track_a_midrash_train_list_request": "Request exact train/val shelfmark list of MiDRASH_Gen_01 from ERC MiDRASH team before drafting NAGiD/PGP Genizah evaluation folios.",
+        "track_b_non_genizah_plus_scoped_exclusion": "Prioritize non-Genizah Oriental/Judeo-Arabic codices (e.g., BL Or 2525) to measure MiDRASH_Gen_01 cleanly, and mark any selected CUDL/PGP Genizah fragments as seen_for_midrash_only so they evaluate non-Genizah models cleanly without contaminating MiDRASH_Gen_01."
+      },
+      "notes": "Finetuned on Cairo Genizah documentary (HTR4PGP) and literary texts (Tannaitic, Talmud, Judeo-Arabic). Live audit (2026-12-30) against Zenodo 17734473 and mssearch.midrash.eu/data/library.json confirmed 0 BSB Munich and 0 British Library manuscripts indexed (17/18 GT folios 100% absent). BAV Vat.ebr.30 IS indexed on mssearch.midrash.eu (automatic-HTR portal, doc_id='Vat.ebr.30') and is documented in datasets.mssearch_midrash_eu. CUDL/PGP Genizah items remain conservatively flagged potential_overlap (seen_for_midrash_only unless cleared via Track A)."
     },
     "rediscover_genizah_ft": {
       "filename": "hebrew_genizah_ft.mlmodel",

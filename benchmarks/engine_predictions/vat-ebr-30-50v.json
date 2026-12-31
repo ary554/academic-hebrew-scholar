@@ -1,0 +1,805 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "vat-ebr-30-50v",
+  "manuscript_id": "BAV_Vat.ebr.30",
+  "shelfmark": "Vat.ebr.30 f. 51r",
+  "tradition": "oriental_genizah_yemenite",
+  "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+  "crop_delivery_mode": "iiif_region",
+  "image_dimensions": [
+    1695,
+    2089
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 27,
+  "gt_lines_total": 26,
+  "matched_lines": 26,
+  "mean_match_similarity": 0.9754,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        410,
+        320,
+        1459,
+        399
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "פרעו לנו טובות אלא פרעו לנו רעות הה' וישלח מלאכים אל בלעם בן בעור",
+        "rediscover_codex_biblia_ft": "פרעו לנו טובות אלא פרעו לנו רעות הה' וישלחמלאכים אל בלעם בן בעור",
+        "BiblIA_01": "פרעי לנו טובות אלא פרעו לנו רעות הה וישלחמלא כים אל בלעם בן בעור [/]"
+      },
+      "context_bbox": [
+        368,
+        209,
+        1511,
+        474
+      ],
+      "target_rel": {
+        "y": 0.4189,
+        "h": 0.2981
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,209,1143,265/1143,/0/default.jpg"
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        429,
+        381,
+        1469,
+        454
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ועתה לכה נאארה לי את הע' הז' כי עצום . ויאסוף אליו את בני עמין ועמל'",
+        "rediscover_codex_biblia_ft": "ועתה לכה נאארה לי את הע הז כי עצום : ויאסוף אליו את בני עמון ועמל",
+        "BiblIA_01": "ועתה לכה נאארה לי את הע הז כי עצום : ויאסוף אליו את בני עמון ועמל"
+      },
+      "context_bbox": [
+        368,
+        302,
+        1513,
+        520
+      ],
+      "target_rel": {
+        "y": 0.3624,
+        "h": 0.3349
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,302,1145,218/1145,/0/default.jpg"
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        426,
+        442,
+        1471,
+        502
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.963,
+      "candidates": {
+        "MiDRASH_Gen_01": "וילךויך את יש' וירש. ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמת",
+        "rediscover_codex_biblia_ft": "וילדויך את יש' וירש ˙ ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמות'",
+        "BiblIA_01": "וילדויך את יש' וידש ˙ ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמת'"
+      },
+      "context_bbox": [
+        384,
+        365,
+        1513,
+        565
+      ],
+      "target_rel": {
+        "y": 0.385,
+        "h": 0.3
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/384,365,1129,200/1129,/0/default.jpg"
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        447,
+        483,
+        1467,
+        549
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9783,
+      "candidates": {
+        "MiDRASH_Gen_01": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
+        "rediscover_codex_biblia_ft": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
+        "BiblIA_01": "על יחושפט וחדין ידו פרש צר על כל מחמדיה ˙ ונכתבח חטייה שלהם"
+      },
+      "context_bbox": [
+        385,
+        426,
+        1512,
+        613
+      ],
+      "target_rel": {
+        "y": 0.3048,
+        "h": 0.3529
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/385,426,1127,187/1127,/0/default.jpg"
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        429,
+        530,
+        1469,
+        597
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9804,
+      "candidates": {
+        "MiDRASH_Gen_01": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי . על דבר אשר לא קידמו",
+        "rediscover_codex_biblia_ft": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי˙ על דבר אשר לא קודמו ˙",
+        "BiblIA_01": "בארבעה מקומות לא יבוא עמוני ומואבו בקהל ייי על דבר אשר לא קידמו ˙"
+      },
+      "context_bbox": [
+        387,
+        466,
+        1513,
+        671
+      ],
+      "target_rel": {
+        "y": 0.3122,
+        "h": 0.3268
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,466,1126,205/1126,/0/default.jpg"
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        439,
+        584,
+        1471,
+        654
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.902,
+      "candidates": {
+        "MiDRASH_Gen_01": "וכי לא קידמו ↑ יש בלחם ובמים . עמי זכר נא מה יעץ . למען דעת צדקות",
+        "rediscover_codex_biblia_ft": "וכי לאקידמו יש' בלחם ובמים עמי זכר נא מה יעו ˙ למעז דעת צדקות",
+        "BiblIA_01": "וכי לאקידמו יש' בלחם ובמים עמי זכר נא מהיעץו ˙ למען דעת צדקות"
+      },
+      "context_bbox": [
+        388,
+        512,
+        1512,
+        719
+      ],
+      "target_rel": {
+        "y": 0.3478,
+        "h": 0.3382
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,512,1124,207/1124,/0/default.jpg"
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        433,
+        634,
+        1467,
+        701
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.963,
+      "candidates": {
+        "MiDRASH_Gen_01": "ייי . וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואילו הן ישעיה וירמיה",
+        "rediscover_codex_biblia_ft": "ייי˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואולו הן ישעיה וירמיה",
+        "BiblIA_01": "ייי ˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה"
+      },
+      "context_bbox": [
+        392,
+        567,
+        1512,
+        768
+      ],
+      "target_rel": {
+        "y": 0.3333,
+        "h": 0.3333
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,567,1120,201/1120,/0/default.jpg"
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        441,
+        686,
+        1471,
+        751
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "יחזק א' וצפניה . ישעיה אמ' משא מואב כי בליל שורד עד מואב . ירמיה",
+        "rediscover_codex_biblia_ft": "יחזקאו' וצפניה ישעיה אמ' משא מואב כי בליל שודד ער מואב ˙ ירמיה",
+        "BiblIA_01": "יחזקא' וצפניה ישעיה אמ' משא מואב כי בליל שודד ער מואב : ירמיה"
+      },
+      "context_bbox": [
+        367,
+        618,
+        1513,
+        817
+      ],
+      "target_rel": {
+        "y": 0.3417,
+        "h": 0.3266
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,618,1146,199/1146,/0/default.jpg"
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        408,
+        731,
+        1472,
+        801
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9811,
+      "candidates": {
+        "MiDRASH_Gen_01": "אמ' הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ' והי תל' תל'",
+        "rediscover_codex_biblia_ft": "אמ' הנה ימים באים נאםייי והשמעתי על רבת בני עמון תרוע מלחמ והיתל [תל']",
+        "BiblIA_01": "אמ' הנה ימים באים יאפיי והשמעתי על רבת בני עמון תרוע מלחמ והיתל תל']"
+      },
+      "context_bbox": [
+        365,
+        668,
+        1515,
+        872
+      ],
+      "target_rel": {
+        "y": 0.3088,
+        "h": 0.3431
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/365,668,1150,204/1150,/0/default.jpg"
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        450,
+        778,
+        1472,
+        854
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8519,
+      "candidates": {
+        "MiDRASH_Gen_01": "שממ' ובנ' בא' תצ' . יחזק א' אמ' לבני קדם לבני עמון נת' למור' למען לא ⟦ישבנ⟧",
+        "rediscover_codex_biblia_ft": "שממ' ובנ' בא תצ' ˙ יחזקא' אמ' לבני קדם לבני עמון נת' למור' למען לא יש'בנ']",
+        "BiblIA_01": "שממ ובנ' בא תצ' ˙ יחזקא' אמ לבני קדם לבני עמוןצת' למוד למעז לא ישבנ"
+      },
+      "context_bbox": [
+        367,
+        712,
+        1521,
+        923
+      ],
+      "target_rel": {
+        "y": 0.3128,
+        "h": 0.3602
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,712,1154,211/1154,/0/default.jpg"
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        431,
+        833,
+        1480,
+        904
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9444,
+      "candidates": {
+        "MiDRASH_Gen_01": "נעמון ⟦עיד⟧ בגוים ובמואב אעשה שפט' וידעו גוים כי אני ייי צפניה אמ' לכן",
+        "rediscover_codex_biblia_ft": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניח אמלכן",
+        "BiblIA_01": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי ˙ צפניה אמלכן"
+      },
+      "context_bbox": [
+        387,
+        760,
+        1522,
+        969
+      ],
+      "target_rel": {
+        "y": 0.3493,
+        "h": 0.3397
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,760,1135,209/1135,/0/default.jpg"
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        429,
+        881,
+        1475,
+        951
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9623,
+      "candidates": {
+        "MiDRASH_Gen_01": "חי אני נאם ייי צבאות אי' יש' כי מואב כסדוס תהיה ובני עמון כעמורה ממשק",
+        "rediscover_codex_biblia_ft": "חי אני נאם ייי צבאות אי יש' כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
+        "BiblIA_01": "חי אני נאם ייי צבאות אי יש' כי מואב כסדום תהיה ובני עמון כעמורה ממשק"
+      },
+      "context_bbox": [
+        387,
+        815,
+        1522,
+        1014
+      ],
+      "target_rel": {
+        "y": 0.3317,
+        "h": 0.3518
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,815,1135,199/1135,/0/default.jpg"
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        442,
+        927,
+        1475,
+        996
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "חרול ומכרה מלח ושממה עד עולם . היה צאן ובקר ואהלים ר' טוביה בר'",
+        "rediscover_codex_biblia_ft": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים רטוביה בר'",
+        "BiblIA_01": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים ר' טוביח בר"
+      },
+      "context_bbox": [
+        388,
+        864,
+        1516,
+        1057
+      ],
+      "target_rel": {
+        "y": 0.3264,
+        "h": 0.3575
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,864,1128,193/1128,/0/default.jpg"
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        442,
+        975,
+        1472,
+        1040
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "יצחק אמ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את",
+        "rediscover_codex_biblia_ft": "יצחק אמ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח [את]",
+        "BiblIA_01": "יצחק אמ שני אהלים רות המואביח ונעמה העמונית ודכוותה קום קח את"
+      },
+      "context_bbox": [
+        401,
+        911,
+        1516,
+        1106
+      ],
+      "target_rel": {
+        "y": 0.3282,
+        "h": 0.3333
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,911,1115,195/1115,/0/default.jpg"
+    },
+    {
+      "line_id": "L015",
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "bbox": [
+        446,
+        1024,
+        1469,
+        1090
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9796,
+      "candidates": {
+        "MiDRASH_Gen_01": "שתי בנותיך הנמצ'ר' טוביה בר' יצחק שתי מציאות רות המואכיה ונעמה",
+        "rediscover_codex_biblia_ft": "שתי בנותיך הנמצ' ר' טוביה בר יצחק שתי מציאות רות המואביה ונעמה",
+        "BiblIA_01": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואמיה ונעמה"
+      },
+      "context_bbox": [
+        401,
+        959,
+        1516,
+        1154
+      ],
+      "target_rel": {
+        "y": 0.3333,
+        "h": 0.3385
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,959,1115,195/1115,/0/default.jpg"
+    },
+    {
+      "line_id": "L016",
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "bbox": [
+        465,
+        1067,
+        1475,
+        1138
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "העמונית אמ' ר' יצחק מצאתי דוד עבדי איכן מצאתו אתו בסדום",
+        "rediscover_codex_biblia_ft": "העמונית אמר' יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום",
+        "BiblIA_01": "העמונית אמר' יצחק מצאותי דוד עבדי איכן מצאתי אתו בסדום"
+      },
+      "context_bbox": [
+        406,
+        1006,
+        1515,
+        1206
+      ],
+      "target_rel": {
+        "y": 0.305,
+        "h": 0.355
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/406,1006,1109,200/1109,/0/default.jpg"
+    },
+    {
+      "line_id": "L017",
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "bbox": [
+        446,
+        1127,
+        1469,
+        1188
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש' ר' יודן בר",
+        "rediscover_codex_biblia_ft": "ויהיריב בון רעי מקנח אברם ובין רעי מקנה לוט רברכיה בש' ר יודן בר",
+        "BiblIA_01": "ויהידיב בין רעי מקנח אברס ובין רעי מקנה לוט דברכיה בש' ריודן בר"
+      },
+      "context_bbox": [
+        398,
+        1051,
+        1516,
+        1264
+      ],
+      "target_rel": {
+        "y": 0.3568,
+        "h": 0.2864
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1051,1118,213/1118,/0/default.jpg"
+    },
+    {
+      "line_id": "L018",
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "bbox": [
+        439,
+        1175,
+        1475,
+        1248
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9592,
+      "candidates": {
+        "MiDRASH_Gen_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוט לא",
+        "rediscover_codex_biblia_ft": "סימון בהמתו שלאבינו אברהם היתח יוצאה זמומה ובהמתו שללוטלא",
+        "BiblIA_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוטלא"
+      },
+      "context_bbox": [
+        398,
+        1109,
+        1516,
+        1313
+      ],
+      "target_rel": {
+        "y": 0.3235,
+        "h": 0.3578
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1109,1118,204/1118,/0/default.jpg"
+    },
+    {
+      "line_id": "L019",
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "bbox": [
+        442,
+        1225,
+        1472,
+        1295
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9792,
+      "candidates": {
+        "MiDRASH_Gen_01": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ' להם רועי ⟦א⟧",
+        "rediscover_codex_biblia_ft": "היתה יוצאה זמומה אמרו להם רועי אברחם הותר הגזל אמ להם רועי [א']",
+        "BiblIA_01": "היתה יוצאה זמומן אמרו להם רועי אברחם הותר הגזל אמ להם דועי [א']"
+      },
+      "context_bbox": [
+        396,
+        1157,
+        1516,
+        1358
+      ],
+      "target_rel": {
+        "y": 0.3383,
+        "h": 0.3483
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1157,1120,201/1120,/0/default.jpg"
+    },
+    {
+      "line_id": "L020",
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "bbox": [
+        437,
+        1280,
+        1471,
+        1340
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9773,
+      "candidates": {
+        "MiDRASH_Gen_01": "לוט כך אמ' הק'ב'ה' לאברהם לזרעד אתן את הארץ הזא ואברהם פרדה",
+        "rediscover_codex_biblia_ft": "לוט כך אמ' הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה",
+        "BiblIA_01": "לוט כךי אמ' הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
+      },
+      "context_bbox": [
+        396,
+        1209,
+        1513,
+        1403
+      ],
+      "target_rel": {
+        "y": 0.366,
+        "h": 0.3093
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1209,1117,194/1117,/0/default.jpg"
+    },
+    {
+      "line_id": "L021",
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "bbox": [
+        446,
+        1324,
+        1471,
+        1387
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ⟦/⟧",
+        "rediscover_codex_biblia_ft": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן [א']",
+        "BiblIA_01": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן [א']"
+      },
+      "context_bbox": [
+        393,
+        1264,
+        1512,
+        1451
+      ],
+      "target_rel": {
+        "y": 0.3209,
+        "h": 0.3369
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/393,1264,1119,187/1119,/0/default.jpg"
+    },
+    {
+      "line_id": "L022",
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "bbox": [
+        434,
+        1364,
+        1469,
+        1435
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9592,
+      "candidates": {
+        "MiDRASH_Gen_01": "דידהון הינון אכלין אמ' להן הק'ב'ה' כך אמרתי לזרעד אתן את האר' הזאת",
+        "rediscover_codex_biblia_ft": "דידהון הינון אכלין אמ' להן הקבה כך אמרתי לזרעד אתן את האר הזאת",
+        "BiblIA_01": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרעד אתן את האר הזאת"
+      },
+      "context_bbox": [
+        392,
+        1306,
+        1512,
+        1503
+      ],
+      "target_rel": {
+        "y": 0.2944,
+        "h": 0.3604
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1306,1120,197/1120,/0/default.jpg"
+    },
+    {
+      "line_id": "L023",
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "bbox": [
+        433,
+        1419,
+        1463,
+        1485
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.98,
+      "candidates": {
+        "MiDRASH_Gen_01": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
+        "rediscover_codex_biblia_ft": "אמתי לכשיעקרו שבעת עממים מתוכח והכנעני והפרזי אזיושב בארץ",
+        "BiblIA_01": "אמתי לכשיעקרו שבעת עממים מתוכח וחכנעני והפרזי אזיושב בארץ"
+      },
+      "context_bbox": [
+        392,
+        1348,
+        1510,
+        1551
+      ],
+      "target_rel": {
+        "y": 0.3498,
+        "h": 0.3251
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1348,1118,203/1118,/0/default.jpg"
+    },
+    {
+      "line_id": "L024",
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "bbox": [
+        444,
+        1469,
+        1463,
+        1535
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברם אל לוט אל נא תהי",
+        "rediscover_codex_biblia_ft": "עד עכשיו מתבקש להם זכות בארץ ˙ ויאמר אברם אל לוט אל נא תהי",
+        "BiblIA_01": "עד עכשיו מתבקש להם זכות בארץ ˙ ויאמר אברס אל לוט אל נא תהי"
+      },
+      "context_bbox": [
+        392,
+        1403,
+        1508,
+        1598
+      ],
+      "target_rel": {
+        "y": 0.3385,
+        "h": 0.3385
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1403,1116,195/1116,/0/default.jpg"
+    },
+    {
+      "line_id": "L025",
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "bbox": [
+        457,
+        1516,
+        1467,
+        1582
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "מריבה ביני וביניך ר' עזריה משם ר' יהודה בר' סימון כשם שהיה ריב בין",
+        "rediscover_codex_biblia_ft": "מריבה ביני וביניך רעזריה משם רי הודח בר' סימון כשם שהיה ריב בין",
+        "BiblIA_01": "מריבה ביני וביניך דעזריה משם ריהודח בר סימון כשם שהיהריב בין"
+      },
+      "context_bbox": [
+        404,
+        1453,
+        1507,
+        1656
+      ],
+      "target_rel": {
+        "y": 0.3103,
+        "h": 0.3251
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/404,1453,1103,203/1103,/0/default.jpg"
+    },
+    {
+      "line_id": "L026",
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "bbox": [
+        446,
+        1564,
+        1467,
+        1640
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה'ה' ויאמר",
+        "rediscover_codex_biblia_ft": "רועי אברחם ובין רועי לוט כך היח ריב בין אברחס ולוטו הה' ויאמר",
+        "BiblIA_01": "רועי אברחם ובין רועי לוט כד היח ריב בין אברחם ולוט הה' ויאמר"
+      },
+      "context_bbox": [
+        405,
+        1497,
+        1508,
+        1746
+      ],
+      "target_rel": {
+        "y": 0.2691,
+        "h": 0.3052
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/405,1497,1103,249/1103,/0/default.jpg"
+    }
+  ]
+}

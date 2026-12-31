@@ -1,126 +1,68 @@
 {
   "audit_rate": 0.1,
   "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "disagreement_items_total": 15,
+  "disagreement_only_items": 14,
+  "engines_count": 3,
   "folio_id": "bl-add-15250-198r",
   "full_line_audit_items": 10,
+  "full_line_audit_only_items": 9,
+  "full_line_audit_with_disagreement_items": 1,
   "gt_status": "draft_agent_gt",
   "items": [
     {
-      "crop_url": "",
+      "column": 3,
+      "crop_region": {
+        "h": 496,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3266,
+        "target_y_rel": 0.3508,
+        "w": 980,
+        "x": 1170,
+        "y": 4261
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=1170,4261,980,496",
       "folio_id": "bl-add-15250-198r",
-      "line_id": "L002",
+      "line_id": "L091",
+      "line_in_column": 29,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "בימי אסא אביו בער מן"
-        }
-      ],
-      "review_id": "rev_00001",
-      "review_mode": "full_line_audit",
-      "tradition": "sephardi"
-    },
-    {
-      "crop_url": "",
-      "folio_id": "bl-add-15250-198r",
-      "line_id": "L027",
-      "options": [
+          "text": "תיקר נא נפשי ונפש"
+        },
         {
-          "option_id": "opt_a",
-          "text": "אשר עשה אביו ויפשע"
+          "option_id": "opt_b",
+          "text": "תיקד נא נפשי ונפש"
         }
       ],
-      "review_id": "rev_00026",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00090",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3266,
+        "y": 0.3508
+      },
       "tradition": "sephardi"
     },
     {
-      "crop_url": "",
-      "folio_id": "bl-add-15250-198r",
-      "line_id": "L043",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אמר יהוה המטה אשר"
-        }
-      ],
-      "review_id": "rev_00042",
-      "review_mode": "full_line_audit",
-      "tradition": "sephardi"
-    },
-    {
-      "crop_url": "",
-      "folio_id": "bl-add-15250-198r",
-      "line_id": "L067",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ההר וידבר אליו איש"
-        }
-      ],
-      "review_id": "rev_00066",
-      "review_mode": "full_line_audit",
-      "tradition": "sephardi"
-    },
-    {
-      "crop_url": "",
-      "folio_id": "bl-add-15250-198r",
-      "line_id": "L016",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "מלך על ישראל בשמרון"
-        }
-      ],
-      "review_id": "rev_00015",
-      "review_mode": "full_line_audit",
-      "tradition": "sephardi"
-    },
-    {
-      "crop_url": "",
-      "folio_id": "bl-add-15250-198r",
-      "line_id": "L062",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "בעל שער ואזור עור אזור"
-        }
-      ],
-      "review_id": "rev_00061",
-      "review_mode": "full_line_audit",
-      "tradition": "sephardi"
-    },
-    {
-      "crop_url": "",
-      "folio_id": "bl-add-15250-198r",
-      "line_id": "L061",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "האלה ויאמרו אליו איש"
-        }
-      ],
-      "review_id": "rev_00060",
-      "review_mode": "full_line_audit",
-      "tradition": "sephardi"
-    },
-    {
-      "crop_url": "",
-      "folio_id": "bl-add-15250-198r",
-      "line_id": "L011",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ולא אבה יהושפט וישכב"
-        }
-      ],
-      "review_id": "rev_00010",
-      "review_mode": "full_line_audit",
-      "tradition": "sephardi"
-    },
-    {
-      "crop_url": "",
+      "column": 2,
+      "crop_region": {
+        "h": 562,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3488,
+        "target_y_rel": 0.3256,
+        "w": 967,
+        "x": 2298,
+        "y": 731
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2298,731,967,562",
       "folio_id": "bl-add-15250-198r",
       "line_id": "L033",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -129,30 +71,787 @@
       ],
       "review_id": "rev_00032",
       "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.3488,
+        "y": 0.3256
+      },
       "tradition": "sephardi"
     },
     {
-      "crop_url": "",
+      "column": 2,
+      "crop_region": {
+        "h": 499,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3547,
+        "target_y_rel": 0.3186,
+        "w": 977,
+        "x": 2298,
+        "y": 1286
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2298,1286,977,499",
       "folio_id": "bl-add-15250-198r",
-      "line_id": "L045",
+      "line_id": "L037",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
       "options": [
         {
           "option_id": "opt_a",
+          "text": "אל אליה התשבי קום"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אל אליה התטבי קום"
+        }
+      ],
+      "review_id": "rev_00036",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3547,
+        "y": 0.3186
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 490,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.302,
+        "target_y_rel": 0.3388,
+        "w": 1002,
+        "x": 2288,
+        "y": 1805
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2288,1805,1002,490",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L041",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הלכים לדרש בבעל זכוב"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "הלכים לדרש בבעל זבוב"
+        }
+      ],
+      "review_id": "rev_00040",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.302,
+        "y": 0.3388
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 470,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3468,
+        "target_y_rel": 0.3319,
+        "w": 985,
+        "x": 1146,
+        "y": 1188
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=1146,1188,985,470",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L067",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ההר וידבר אליו איש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ההר וידכר אליו איש"
+        }
+      ],
+      "review_id": "rev_00066",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3468,
+        "y": 0.3319
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 511,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3366,
+        "target_y_rel": 0.3268,
+        "w": 985,
+        "x": 1165,
+        "y": 3349
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=1165,3349,985,511",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L084",
+      "line_in_column": 22,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "השמים ותאבל אתו ואת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "השמים ותאכל אתו ואת"
+        }
+      ],
+      "review_id": "rev_00083",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3366,
+        "y": 0.3268
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 524,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.2844,
+        "target_y_rel": 0.3721,
+        "w": 957,
+        "x": 3490,
+        "y": 3981
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=3490,3981,957,524",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L027",
+      "line_in_column": 27,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשר עשה אביו : ויפשע"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אשר עשה אביו ויפשע"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2844,
+        "y": 0.3721
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 496,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3367,
+        "target_y_rel": 0.3266,
+        "w": 992,
+        "x": 1145,
+        "y": 1814
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=1145,1814,992,496",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L072",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ותאכל אתך ואת חמשיך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ותאבל אתך ואת חמשיך"
+        }
+      ],
+      "review_id": "rev_00071",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3367,
+        "y": 0.3266
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 470,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.2745,
+        "target_y_rel": 0.3532,
+        "w": 1007,
+        "x": 2302,
+        "y": 4403
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2302,4403,1007,470",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L061",
+      "line_in_column": 30,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "האלה : ויאמרו אליו איש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "האלה ויאמרו אליו איש"
+        }
+      ],
+      "review_id": "rev_00060",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2745,
+        "y": 0.3532
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 504,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.2937,
+        "target_y_rel": 0.3869,
+        "w": 997,
+        "x": 3455,
+        "y": 1403
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=3455,1403,997,504",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כי נשברה אניות בעציון"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כי נשכרה אניות בעציון ."
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2937,
+        "y": 0.3869
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 476,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3109,
+        "target_y_rel": 0.3487,
+        "w": 988,
+        "x": 2288,
+        "y": 1561
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2288,1561,988,476",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L039",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שמרון ודבר אלהם המבלי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "שמרון ודבר אלהם המכלי"
+        }
+      ],
+      "review_id": "rev_00038",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3109,
+        "y": 0.3487
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 529,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3157,
+        "target_y_rel": 0.3592,
+        "w": 991,
+        "x": 3456,
+        "y": 738
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=3456,738,991,529",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בימי אסא אביו בער מן"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.3157,
+        "y": 0.3592
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 485,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3237,
+        "target_y_rel": 0.3278,
+        "w": 1002,
+        "x": 2293,
+        "y": 3238
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2293,3238,1002,485",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L052",
+      "line_in_column": 21,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אליו כה אמר יהוה המבלי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אליו כה אמר יהוה המכלי"
+        }
+      ],
+      "review_id": "rev_00051",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3237,
+        "y": 0.3278
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 524,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3378,
+        "target_y_rel": 0.3225,
+        "w": 997,
+        "x": 1159,
+        "y": 3864
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=1159,3864,997,524",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L088",
+      "line_in_column": 26,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "השלישי ויכרע על ברכיו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "השלישי :יכדע על בדכיו"
+        }
+      ],
+      "review_id": "rev_00087",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3378,
+        "y": 0.3225
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 543,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3094,
+        "target_y_rel": 0.3757,
+        "w": 962,
+        "x": 2303,
+        "y": 872
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2303,872,962,543",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L034",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "זבוב אלהי עקרון אם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "זכיב אלהי עקרון אם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "זכוב אלהי עקרון אם"
+        }
+      ],
+      "review_id": "rev_00033",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3094,
+        "y": 0.3757
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 512,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.2793,
+        "target_y_rel": 0.3887,
+        "w": 1002,
+        "x": 2293,
+        "y": 3078
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2293,3078,1002,512",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L051",
+      "line_in_column": 20,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשר שלח אתכם ודברתט"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אשר שלח אתכם ודברתם"
+        }
+      ],
+      "review_id": "rev_00050",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2793,
+        "y": 0.3887
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 556,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3094,
+        "target_y_rel": 0.2572,
+        "w": 997,
+        "x": 2312,
+        "y": 4526
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2312,4526,997,556",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L062",
+      "line_in_column": 31,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בעל שער ואזור עור אזור"
+        }
+      ],
+      "review_id": "rev_00061",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.3094,
+        "y": 0.2572
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 509,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.2908,
+        "target_y_rel": 0.3831,
+        "w": 991,
+        "x": 2298,
+        "y": 2044
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2298,2044,991,509",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L043",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אמר יהוה המטה אשר"
+        }
+      ],
+      "review_id": "rev_00042",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2908,
+        "y": 0.3831
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 466,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3176,
+        "target_y_rel": 0.3455,
+        "w": 995,
+        "x": 3456,
+        "y": 1561
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=3456,1561,995,466",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "גבר : אז אמר אחזיהו כן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "גבר י אז אמר אחזיהו בן"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "גבר : או אמר אחזיהו בן"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "גבר אז אמר אחזיהו בן"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3176,
+        "y": 0.3455
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 497,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3078,
+        "target_y_rel": 0.3461,
+        "w": 1003,
+        "x": 2297,
+        "y": 2325
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=2297,2325,1003,497",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L045",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כי מות תמות וילך אליה :"
+        },
+        {
+          "option_id": "opt_b",
           "text": "כי מות תמות וילך אליה"
         }
       ],
       "review_id": "rev_00044",
       "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.3078,
+        "y": 0.3461
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 519,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3218,
+        "target_y_rel": 0.3295,
+        "w": 957,
+        "x": 3490,
+        "y": 3728
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=3490,3728,957,519",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L025",
+      "line_in_column": 25,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וישתחוה לו ויכעס את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וישתחוה לו ויכעם את"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3218,
+        "y": 0.3295
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 507,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.3018,
+        "target_y_rel": 0.359,
+        "w": 996,
+        "x": 1150,
+        "y": 2966
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=1150,2966,996,507",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L081",
+      "line_in_column": 19,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אני תרד אש מן השמים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אני תדר אש מן השמים"
+        }
+      ],
+      "review_id": "rev_00080",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3018,
+        "y": 0.359
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 494,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.33,
+        "target_y_rel": 0.3158,
+        "w": 981,
+        "x": 3490,
+        "y": 2585
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=3490,2585,981,494",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מלך על ישראל בשמרון"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.33,
+        "y": 0.3158
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 500,
+        "img_h": 6329,
+        "img_w": 5023,
+        "target_h_rel": 0.334,
+        "target_y_rel": 0.314,
+        "w": 980,
+        "x": 3471,
+        "y": 1929
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15250%2Fdata%2Fmaster%2F9950_0400.jpg#xywh=3471,1929,980,500",
+      "folio_id": "bl-add-15250-198r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולא אבה יהושפט : וישכב"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ולא אבה יהושפט וישכב"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.334,
+        "y": 0.314
+      },
       "tradition": "sephardi"
     }
   ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15250/data/master/9950_0400.jpg",
   "review_minutes": null,
   "schema_version": "5.1",
   "seed": 42,
   "shelfmark": "BL Add MS 15250 f. 198r",
   "source_labels_exposed": false,
   "total_input_lines": 93,
-  "total_review_items": 10,
+  "total_review_items": 24,
   "verified_by": null,
   "verified_date": null
 }

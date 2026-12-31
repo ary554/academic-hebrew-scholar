@@ -17,7 +17,8 @@
     --warn-soft: #fdf2e6;
     --ok: #1f6b3b;
     --ok-soft: #e8f6ed;
-    --diff: #fff0b3;
+    --diff: #ffe484;
+    --diff-border: #d99b00;
   }
   * { box-sizing: border-box; }
   body {
@@ -45,10 +46,10 @@
   .meta-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--muted);
   }
   .stat {
@@ -59,7 +60,7 @@
   }
   .stat strong { color: var(--ink); }
   main {
-    max-width: 1020px;
+    max-width: 1060px;
     margin: 22px auto;
     padding: 0 18px 40px;
   }
@@ -73,8 +74,8 @@
   }
   button, .file-label {
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.88rem;
-    padding: 8px 14px;
+    font-size: 0.86rem;
+    padding: 7px 13px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--paper);
@@ -85,6 +86,12 @@
     background: var(--accent);
     color: #fff;
     border-color: var(--accent);
+  }
+  button.active-toggle {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
   }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   input[type="file"] { display: none; }
@@ -105,6 +112,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
   }
   .mode-disagreement {
     background: var(--accent-soft);
@@ -116,37 +124,88 @@
     color: var(--warn);
     border: 1px solid #f0cfa9;
   }
-  .crop-frame {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #1a1917;
-    padding: 10px;
-    margin-bottom: 16px;
-    text-align: center;
-    overflow: auto;
-    min-height: 92px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .crop-frame img {
-    max-width: 100%;
-    height: auto;
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
-  .crop-placeholder {
-    color: #bdb6aa;
-    font-family: system-ui, sans-serif;
-    font-size: 0.88rem;
-  }
   .crop-controls {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-family: system-ui, sans-serif;
     font-size: 0.8rem;
     color: var(--muted);
     align-items: center;
+  }
+  .crop-caption {
+    margin-inline-start: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .crop-frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #1a1917;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow: auto;
+    min-height: 140px;
+    max-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .crop-stage-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    transform-origin: center top;
+    transition: transform 0.15s ease;
+  }
+  .crop-stage-wrap img,
+  .crop-stage-wrap canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.15s ease;
+  }
+  .target-guide-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed rgba(255, 212, 71, 0.88);
+    border-bottom: 2px dashed rgba(255, 212, 71, 0.88);
+    background: rgba(255, 224, 102, 0.08);
+    pointer-events: none;
+  }
+  .target-guide-tag {
+    position: absolute;
+    right: 6px;
+    top: -19px;
+    background: rgba(29, 77, 79, 0.92);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .css-crop-viewport {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+    margin: 0 auto;
+  }
+  .css-crop-viewport img {
+    position: absolute;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  .crop-placeholder {
+    color: #d6cfc2;
+    font-family: system-ui, sans-serif;
+    font-size: 0.86rem;
+    padding: 16px;
   }
   .option-list {
     display: grid;
@@ -174,7 +233,8 @@
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--muted);
-    min-width: 68px;
+    min-width: 78px;
+    flex-shrink: 0;
   }
   .hebrew-line {
     font-size: 1.55rem;
@@ -186,7 +246,8 @@
   }
   mark.diff-char {
     background: var(--diff);
-    color: inherit;
+    color: #2b1d00;
+    border-bottom: 2px solid var(--diff-border);
     padding: 0 2px;
     border-radius: 3px;
   }
@@ -233,7 +294,7 @@
   }
   .approval-status {
     font-family: system-ui, sans-serif;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     padding: 6px 12px;
     border-radius: 6px;
   }
@@ -258,7 +319,8 @@
   <h1>בדיקת מחלוקות עיוורת — Vat.ebr.30 f. 51r (draft_agent_gt)</h1>
   <div class="meta-bar">
     <span class="stat">התקדמות: <strong id="statProgress">0 / 0</strong></span>
-    <span class="stat">ביקורת שורה מלאה (10%): <strong id="statAudit">0</strong></span>
+    <span class="stat">מחלוקות: <strong id="statDisagree">0</strong></span>
+    <span class="stat">ביקורת מלאה (10%): <strong id="statAudit">0</strong></span>
     <span class="stat">זמן עבודה: <strong id="statTimer">00:00</strong></span>
     <span id="approvalBadge" class="approval-status approval-pending">טרם נטען קובץ</span>
   </div>
@@ -268,6 +330,8 @@
   <div class="toolbar">
     <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
     <input id="packFile" type="file" accept=".json,application/json" />
+    <label class="file-label" for="localMasterFile" title="אופציונלי לעבודה לא-מקוונת (file://) עם דפי OPenn">טען תמונת master מקומית</label>
+    <input id="localMasterFile" type="file" accept="image/*" />
     <input id="scholarName" type="text" placeholder="שם החוקר/ת לאימות (verified_by)" style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:system-ui,sans-serif;font-size:0.86rem;min-width:210px;" />
     <button id="btnExport" disabled>ייצא תעתיק מאומת (JSON)</button>
     <button id="btnJumpUnresolved" disabled>עבור למחלוקת הבאה שטרם נפתרה</button>
@@ -275,34 +339,41 @@
 
   <div id="stage" class="card">
     <div class="empty-state">
-      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-review-pack</code>.</p>
-      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; דף מסומן כמאושר רק לאחר פתרון כל הסימונים.</p>
+      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-folio-reviews</code>.</p>
+      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; מפתחות הפענוח נשמרים בנפרד ב-<code>benchmarks/review_keys/</code>.</p>
     </div>
   </div>
 </main>
 
-<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "seed": 42, "audit_rate": 0.1, "total_input_lines": 26, "total_review_items": 5, "full_line_audit_items": 3, "items": [{"review_id": "rev_00009", "folio_id": "vat-ebr-30-50v", "line_id": "L010", "tradition": "oriental_genizah_yemenite", "crop_url": "", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "שממ׳ ובנ׳ בא׳ תיצ׳ יחזקא׳ אמ׳ לבני קדם על בני עמון את׳ למור׳ למען לא <תזכר> {ישבו}"}]}, {"review_id": "rev_00012", "folio_id": "vat-ebr-30-50v", "line_id": "L013", "tradition": "oriental_genizah_yemenite", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר׳ טוביה בר"}]}, {"review_id": "rev_00005", "folio_id": "vat-ebr-30-50v", "line_id": "L006", "tradition": "oriental_genizah_yemenite", "crop_url": "", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "וכי לא קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות"}]}, {"review_id": "rev_00010", "folio_id": "vat-ebr-30-50v", "line_id": "L011", "tradition": "oriental_genizah_yemenite", "crop_url": "", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני יי צפניה אמ׳ לכן"}]}, {"review_id": "rev_00016", "folio_id": "vat-ebr-30-50v", "line_id": "L017", "tradition": "oriental_genizah_yemenite", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר׳ ברכיה בש׳ ר׳ יודן בר"}]}], "folio_id": "vat-ebr-30-50v", "shelfmark": "Vat.ebr.30 f. 51r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null};</script>
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "seed": 42, "audit_rate": 0.1, "total_input_lines": 26, "total_review_items": 26, "disagreement_only_items": 23, "full_line_audit_with_disagreement_items": 3, "full_line_audit_only_items": 0, "disagreement_items_total": 26, "full_line_audit_items": 3, "items": [{"review_id": "rev_00004", "folio_id": "vat-ebr-30-50v", "line_id": "L005", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,466,1126,205/1126,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי . על דבר אשר לא קידמו"}, {"option_id": "opt_b", "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לא קידמו"}, {"option_id": "opt_c", "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי˙ על דבר אשר לא קודמו ˙"}, {"option_id": "opt_d", "text": "בארבעה מקומות לא יבוא עמוני ומואבו בקהל ייי על דבר אשר לא קידמו ˙"}], "column": 1, "line_in_column": 5, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 387, "y": 466, "w": 1126, "h": 205, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3122, "target_h_rel": 0.3268}, "target_rel": {"y": 0.3122, "h": 0.3268}}, {"review_id": "rev_00022", "folio_id": "vat-ebr-30-50v", "line_id": "L023", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1348,1118,203/1118,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אימתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"}, {"option_id": "opt_b", "text": "אמתי לכשיעקרו שבעת עממים מתוכח וחכנעני והפרזי אזיושב בארץ"}, {"option_id": "opt_c", "text": "אמתי לכשיעקרו שבעת עממים מתוכח והכנעני והפרזי אזיושב בארץ"}, {"option_id": "opt_d", "text": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"}], "column": 1, "line_in_column": 23, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 392, "y": 1348, "w": 1118, "h": 203, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3498, "target_h_rel": 0.3251}, "target_rel": {"y": 0.3498, "h": 0.3251}}, {"review_id": "rev_00009", "folio_id": "vat-ebr-30-50v", "line_id": "L010", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,712,1154,211/1154,/0/default.jpg", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "שממ׳ ובנ׳ בא׳ תצ׳ . יחזק א׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא ⟦ישבנ⟧"}, {"option_id": "opt_b", "text": "שממ ובנ׳ בא תצ׳ ˙ יחזקא׳ אמ לבני קדם לבני עמוןצת׳ למוד למעז לא ישבנ"}, {"option_id": "opt_c", "text": "שממ׳ ובנ׳ בא׳ תיצ׳ יחזקא׳ אמ׳ לבני קדם על בני עמון את׳ למור׳ למען לא <תזכר> {ישבו}"}, {"option_id": "opt_d", "text": "שממ׳ ובנ׳ בא תצ׳ ˙ יחזקא׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא יש׳בנ׳]"}], "column": 1, "line_in_column": 10, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 367, "y": 712, "w": 1154, "h": 211, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3128, "target_h_rel": 0.3602}, "target_rel": {"y": 0.3128, "h": 0.3602}}, {"review_id": "rev_00010", "folio_id": "vat-ebr-30-50v", "line_id": "L011", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,760,1135,209/1135,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי ˙ צפניה אמלכן"}, {"option_id": "opt_b", "text": "נעמון ⟦עיד⟧ בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני ייי צפניה אמ׳ לכן"}, {"option_id": "opt_c", "text": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניח אמלכן"}, {"option_id": "opt_d", "text": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני יי צפניה אמ׳ לכן"}], "column": 1, "line_in_column": 11, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 387, "y": 760, "w": 1135, "h": 209, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3493, "target_h_rel": 0.3397}, "target_rel": {"y": 0.3493, "h": 0.3397}}, {"review_id": "rev_00003", "folio_id": "vat-ebr-30-50v", "line_id": "L004", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/385,426,1127,187/1127,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "על יחושפט וחדין ידו פרש צר על כל מחמדיה ˙ ונכתבח חטייה שלהם"}, {"option_id": "opt_b", "text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם"}, {"option_id": "opt_c", "text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם"}], "column": 1, "line_in_column": 4, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 385, "y": 426, "w": 1127, "h": 187, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3048, "target_h_rel": 0.3529}, "target_rel": {"y": 0.3048, "h": 0.3529}}, {"review_id": "rev_00005", "folio_id": "vat-ebr-30-50v", "line_id": "L006", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,512,1124,207/1124,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "וכי לאקידמו יש׳ בלחם ובמים עמי זכר נא מהיעץו ˙ למען דעת צדקות"}, {"option_id": "opt_b", "text": "וכי לאקידמו יש׳ בלחם ובמים עמי זכר נא מה יעו ˙ למעז דעת צדקות"}, {"option_id": "opt_c", "text": "וכי לא קידמו ↑ יש בלחם ובמים . עמי זכר נא מה יעץ . למען דעת צדקות"}, {"option_id": "opt_d", "text": "וכי לא קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות"}], "column": 1, "line_in_column": 6, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 388, "y": 512, "w": 1124, "h": 207, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3478, "target_h_rel": 0.3382}, "target_rel": {"y": 0.3478, "h": 0.3382}}, {"review_id": "rev_00006", "folio_id": "vat-ebr-30-50v", "line_id": "L007", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,567,1120,201/1120,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ייי˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואולו הן ישעיה וירמיה"}, {"option_id": "opt_b", "text": "ייי . וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואילו הן ישעיה וירמיה"}, {"option_id": "opt_c", "text": "יי וכנגדן עמדו ארבעה נביאים וחותמו גזר דינם ואלו הן ישעיה וירמיה"}, {"option_id": "opt_d", "text": "ייי ˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה"}], "column": 1, "line_in_column": 7, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 392, "y": 567, "w": 1120, "h": 201, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3333, "target_h_rel": 0.3333}, "target_rel": {"y": 0.3333, "h": 0.3333}}, {"review_id": "rev_00019", "folio_id": "vat-ebr-30-50v", "line_id": "L020", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1209,1117,194/1117,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "לוט כך אמ׳ הקב״ה לאברהם לזרעך אתן את הארץ הזא׳ ואברהם פרדה"}, {"option_id": "opt_b", "text": "לוט כךי אמ׳ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"}, {"option_id": "opt_c", "text": "לוט כך אמ׳ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"}, {"option_id": "opt_d", "text": "לוט כך אמ׳ הק׳ב׳ה׳ לאברהם לזרעד אתן את הארץ הזא ואברהם פרדה"}], "column": 1, "line_in_column": 20, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 396, "y": 1209, "w": 1117, "h": 194, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.366, "target_h_rel": 0.3093}, "target_rel": {"y": 0.366, "h": 0.3093}}, {"review_id": "rev_00014", "folio_id": "vat-ebr-30-50v", "line_id": "L015", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,959,1115,195/1115,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואמיה ונעמה"}, {"option_id": "opt_b", "text": "שתי בנותיך הנמצ׳ר׳ טוביה בר׳ יצחק שתי מציאות רות המואכיה ונעמה"}, {"option_id": "opt_c", "text": "שתי בנתיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה"}, {"option_id": "opt_d", "text": "שתי בנותיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה"}], "column": 1, "line_in_column": 15, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 401, "y": 959, "w": 1115, "h": 195, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3333, "target_h_rel": 0.3385}, "target_rel": {"y": 0.3333, "h": 0.3385}}, {"review_id": "rev_00016", "folio_id": "vat-ebr-30-50v", "line_id": "L017", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1051,1118,213/1118,/0/default.jpg", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר׳ ברכיה בש׳ ר׳ יודן בר"}, {"option_id": "opt_b", "text": "ויהיריב בון רעי מקנח אברם ובין רעי מקנה לוט רברכיה בש׳ ר יודן בר"}, {"option_id": "opt_c", "text": "ויהידיב בין רעי מקנח אברס ובין רעי מקנה לוט דברכיה בש׳ ריודן בר"}, {"option_id": "opt_d", "text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש׳ ר׳ יודן בר"}], "column": 1, "line_in_column": 17, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 398, "y": 1051, "w": 1118, "h": 213, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3568, "target_h_rel": 0.2864}, "target_rel": {"y": 0.3568, "h": 0.2864}}, {"review_id": "rev_00000", "folio_id": "vat-ebr-30-50v", "line_id": "L001", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,209,1143,265/1143,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "פרעו לנו טובות אלא פרעו לנו רעות הה׳ וישלחמלאכים אל בלעם בן בעור"}, {"option_id": "opt_b", "text": "פרעי לנו טובות אלא פרעו לנו רעות הה וישלחמלא כים אל בלעם בן בעור [/]"}, {"option_id": "opt_c", "text": "פרעו לנו טובות אלא פרעו לנו רעות הה׳ וישלח מלאכים אל בלעם בן בעור"}, {"option_id": "opt_d", "text": "פרעו לנו טובות אלא פרעו לנו רעות ה״ה וישלח מלאכים אל בלעם בן בעור"}], "column": 1, "line_in_column": 1, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 368, "y": 209, "w": 1143, "h": 265, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.4189, "target_h_rel": 0.2981}, "target_rel": {"y": 0.4189, "h": 0.2981}}, {"review_id": "rev_00001", "folio_id": "vat-ebr-30-50v", "line_id": "L002", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,302,1145,218/1145,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ועתה לכה נא ארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳"}, {"option_id": "opt_b", "text": "ועתה לכה נאארה לי את הע הז כי עצום : ויאסוף אליו את בני עמון ועמל"}, {"option_id": "opt_c", "text": "ועתה לכה נאארה לי את הע׳ הז׳ כי עצום . ויאסוף אליו את בני עמין ועמל׳"}], "column": 1, "line_in_column": 2, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 368, "y": 302, "w": 1145, "h": 218, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3624, "target_h_rel": 0.3349}, "target_rel": {"y": 0.3624, "h": 0.3349}}, {"review_id": "rev_00015", "folio_id": "vat-ebr-30-50v", "line_id": "L016", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/406,1006,1109,200/1109,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "העמונית אמר יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום"}, {"option_id": "opt_b", "text": "העמונית אמ׳ ר׳ יצחק מצאתי דוד עבדי איכן מצאתו אתו בסדום"}, {"option_id": "opt_c", "text": "העמונית אמר׳ יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום"}, {"option_id": "opt_d", "text": "העמונית אמר׳ יצחק מצאותי דוד עבדי איכן מצאתי אתו בסדום"}], "column": 1, "line_in_column": 16, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 406, "y": 1006, "w": 1109, "h": 200, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.305, "target_h_rel": 0.355}, "target_rel": {"y": 0.305, "h": 0.355}}, {"review_id": "rev_00021", "folio_id": "vat-ebr-30-50v", "line_id": "L022", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1306,1120,197/1120,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "דידהון הינון אכלין אמ׳ להן הק׳ב׳ה׳ כך אמרתי לזרעד אתן את האר׳ הזאת"}, {"option_id": "opt_b", "text": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרעד אתן את האר הזאת"}, {"option_id": "opt_c", "text": "דידהון הינון אכלין אמ׳ להן הקבה כך אמרתי לזרעד אתן את האר הזאת"}, {"option_id": "opt_d", "text": "דידהון הינין אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת"}], "column": 1, "line_in_column": 22, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 392, "y": 1306, "w": 1120, "h": 197, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.2944, "target_h_rel": 0.3604}, "target_rel": {"y": 0.2944, "h": 0.3604}}, {"review_id": "rev_00002", "folio_id": "vat-ebr-30-50v", "line_id": "L003", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/384,365,1129,200/1129,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "וילךויך את יש׳ וירש. ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמת"}, {"option_id": "opt_b", "text": "וילדויך את יש׳ וידש ˙ ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמת׳"}, {"option_id": "opt_c", "text": "וילדויך את יש׳ וירש ˙ ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמות׳"}, {"option_id": "opt_d", "text": "וילך ויך את יש׳ וירש ויהי אחרי כן באו בני מואב ובני עמון ועמהם מהעמונ׳"}], "column": 1, "line_in_column": 3, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 384, "y": 365, "w": 1129, "h": 200, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.385, "target_h_rel": 0.3}, "target_rel": {"y": 0.385, "h": 0.3}}, {"review_id": "rev_00025", "folio_id": "vat-ebr-30-50v", "line_id": "L026", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/405,1497,1103,249/1103,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "רועי אברחם ובין רועי לוט כד היח ריב בין אברחם ולוט הה׳ ויאמר"}, {"option_id": "opt_b", "text": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה׳ה׳ ויאמר"}, {"option_id": "opt_c", "text": "רועי אברחם ובין רועי לוט כך היח ריב בין אברחס ולוטו הה׳ ויאמר"}, {"option_id": "opt_d", "text": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה״ה ויאמר"}], "column": 1, "line_in_column": 26, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 405, "y": 1497, "w": 1103, "h": 249, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.2691, "target_h_rel": 0.3052}, "target_rel": {"y": 0.2691, "h": 0.3052}}, {"review_id": "rev_00011", "folio_id": "vat-ebr-30-50v", "line_id": "L012", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,815,1135,199/1135,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "חי אני נאם ייי צבאות אי׳ יש׳ כי מואב כסדוס תהיה ובני עמון כעמורה ממשק"}, {"option_id": "opt_b", "text": "חי אני נאם יי צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק"}, {"option_id": "opt_c", "text": "חי אני נאם ייי צבאות אי יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק"}], "column": 1, "line_in_column": 12, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 387, "y": 815, "w": 1135, "h": 199, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3317, "target_h_rel": 0.3518}, "target_rel": {"y": 0.3317, "h": 0.3518}}, {"review_id": "rev_00012", "folio_id": "vat-ebr-30-50v", "line_id": "L013", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,864,1128,193/1128,/0/default.jpg", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים ר׳ טוביח בר"}, {"option_id": "opt_b", "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר׳ טוביה בר"}, {"option_id": "opt_c", "text": "חרול ומכרה מלח ושממה עד עולם . היה צאן ובקר ואהלים ר׳ טוביה בר׳"}, {"option_id": "opt_d", "text": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים רטוביה בר׳"}], "column": 1, "line_in_column": 13, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 388, "y": 864, "w": 1128, "h": 193, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3264, "target_h_rel": 0.3575}, "target_rel": {"y": 0.3264, "h": 0.3575}}, {"review_id": "rev_00020", "folio_id": "vat-ebr-30-50v", "line_id": "L021", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/393,1264,1119,187/1119,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ⟦/⟧"}, {"option_id": "opt_b", "text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ~"}, {"option_id": "opt_c", "text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן [א׳]"}], "column": 1, "line_in_column": 21, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 393, "y": 1264, "w": 1119, "h": 187, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3209, "target_h_rel": 0.3369}, "target_rel": {"y": 0.3209, "h": 0.3369}}, {"review_id": "rev_00013", "folio_id": "vat-ebr-30-50v", "line_id": "L014", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,911,1115,195/1115,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "יצחק אמ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח [את]"}, {"option_id": "opt_b", "text": "יצחק אמ׳ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את"}, {"option_id": "opt_c", "text": "יצחק אמ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את"}, {"option_id": "opt_d", "text": "יצחק אמ שני אהלים רות המואביח ונעמה העמונית ודכוותה קום קח את"}], "column": 1, "line_in_column": 14, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 401, "y": 911, "w": 1115, "h": 195, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3282, "target_h_rel": 0.3333}, "target_rel": {"y": 0.3282, "h": 0.3333}}, {"review_id": "rev_00018", "folio_id": "vat-ebr-30-50v", "line_id": "L019", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1157,1120,201/1120,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "היתה יוצאה זמומה אמרו להם רועי אברחם הותר הגזל אמ להם רועי [א׳]"}, {"option_id": "opt_b", "text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ~"}, {"option_id": "opt_c", "text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ⟦א⟧"}, {"option_id": "opt_d", "text": "היתה יוצאה זמומן אמרו להם רועי אברחם הותר הגזל אמ להם דועי [א׳]"}], "column": 1, "line_in_column": 19, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 396, "y": 1157, "w": 1120, "h": 201, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3383, "target_h_rel": 0.3483}, "target_rel": {"y": 0.3383, "h": 0.3483}}, {"review_id": "rev_00008", "folio_id": "vat-ebr-30-50v", "line_id": "L009", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/365,668,1150,204/1150,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אמ׳ הנה ימים באים יאפיי והשמעתי על רבת בני עמון תרוע מלחמ והיתל תל׳]"}, {"option_id": "opt_b", "text": "אמ׳ הנה ימים באים נאם יי והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל"}, {"option_id": "opt_c", "text": "אמ׳ הנה ימים באים נאםייי והשמעתי על רבת בני עמון תרוע מלחמ והיתל [תל׳]"}, {"option_id": "opt_d", "text": "אמ׳ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ׳ והי תל׳ תל׳"}], "column": 1, "line_in_column": 9, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 365, "y": 668, "w": 1150, "h": 204, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3088, "target_h_rel": 0.3431}, "target_rel": {"y": 0.3088, "h": 0.3431}}, {"review_id": "rev_00024", "folio_id": "vat-ebr-30-50v", "line_id": "L025", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/404,1453,1103,203/1103,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "מריבה ביני וביניך דעזריה משם ריהודח בר סימון כשם שהיהריב בין"}, {"option_id": "opt_b", "text": "מריבה ביני וביניך רעזריה משם רי הודח בר׳ סימון כשם שהיה ריב בין"}, {"option_id": "opt_c", "text": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר סימון כשם שהיה ריב בין"}, {"option_id": "opt_d", "text": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר׳ סימון כשם שהיה ריב בין"}], "column": 1, "line_in_column": 25, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 404, "y": 1453, "w": 1103, "h": 203, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3103, "target_h_rel": 0.3251}, "target_rel": {"y": 0.3103, "h": 0.3251}}, {"review_id": "rev_00017", "folio_id": "vat-ebr-30-50v", "line_id": "L018", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1109,1118,204/1118,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוטלא"}, {"option_id": "opt_b", "text": "סימון בהמתו שלאבינו אברהם היתח יוצאה זמומה ובהמתו שללוטלא"}, {"option_id": "opt_c", "text": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמות של לוט לא"}, {"option_id": "opt_d", "text": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוט לא"}], "column": 1, "line_in_column": 18, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 398, "y": 1109, "w": 1118, "h": 204, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3235, "target_h_rel": 0.3578}, "target_rel": {"y": 0.3235, "h": 0.3578}}, {"review_id": "rev_00023", "folio_id": "vat-ebr-30-50v", "line_id": "L024", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1403,1116,195/1116,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברם אל לוט אל נא תהי"}, {"option_id": "opt_b", "text": "עד עכשיו מתבקש להם זכות בארץ ˙ ויאמר אברס אל לוט אל נא תהי"}, {"option_id": "opt_c", "text": "עד עכשיו מתבקש להם זכות בארץ ˙ ויאמר אברם אל לוט אל נא תהי"}], "column": 1, "line_in_column": 24, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 392, "y": 1403, "w": 1116, "h": 195, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3385, "target_h_rel": 0.3385}, "target_rel": {"y": 0.3385, "h": 0.3385}}, {"review_id": "rev_00007", "folio_id": "vat-ebr-30-50v", "line_id": "L008", "tradition": "oriental_genizah_yemenite", "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,618,1146,199/1146,/0/default.jpg", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב : ירמיה"}, {"option_id": "opt_b", "text": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ירמיה"}, {"option_id": "opt_c", "text": "יחזקאו׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ˙ ירמיה"}, {"option_id": "opt_d", "text": "יחזק א׳ וצפניה . ישעיה אמ׳ משא מואב כי בליל שורד עד מואב . ירמיה"}], "column": 1, "line_in_column": 8, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_region": {"x": 367, "y": 618, "w": 1146, "h": 199, "img_w": 1695, "img_h": 2089, "target_y_rel": 0.3417, "target_h_rel": 0.3266}, "target_rel": {"y": 0.3417, "h": 0.3266}}], "folio_id": "vat-ebr-30-50v", "shelfmark": "Vat.ebr.30 f. 51r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null, "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg", "crop_delivery_mode": "iiif_region", "engines_count": 3};</script>
 <script>
 (function () {
   "use strict";
 
   const HEBREW_LABELS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ז׳", "ח׳", "ט׳"];
+  const FINAL_FOLD = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+
   const state = {
     pack: null,
     index: 0,
-    decisions: {},       // review_id -> { chosen_option_id, final_text, edited, resolved_at_sec }
+    decisions: {},
     zoom: 1.0,
     invert: false,
     highContrast: false,
+    showTargetGuide: true,
     startedAtMs: null,
     timerHandle: null,
+    localMasterUrl: null,
+    masterImgCache: {}, // url -> Promise<HTMLImageElement>
   };
 
   const elStage = document.getElementById("stage");
   const elPackFile = document.getElementById("packFile");
+  const elLocalMasterFile = document.getElementById("localMasterFile");
   const elBtnExport = document.getElementById("btnExport");
   const elBtnJump = document.getElementById("btnJumpUnresolved");
   const elStatProgress = document.getElementById("statProgress");
+  const elStatDisagree = document.getElementById("statDisagree");
   const elStatAudit = document.getElementById("statAudit");
   const elStatTimer = document.getElementById("statTimer");
   const elApprovalBadge = document.getElementById("approvalBadge");
@@ -326,17 +397,119 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isSafeImageSrc(url) {
+    if (!url || typeof url !== "string") return false;
+    return (
+      url.startsWith("https://") ||
+      url.startsWith("/api/v5/image-proxy?") ||
+      url.startsWith("blob:")
+    );
+  }
+
+  function normDiffChar(ch) {
+    return FINAL_FOLD[ch] || ch;
+  }
+
+  /**
+   * Align char array `a` against char array `b` using Levenshtein DP and return
+   * a boolean mask marking every index in `a` that does NOT align to an equal char in `b`.
+   */
+  function diffMaskAgainst(a, b) {
+    const m = a.length;
+    const n = b.length;
+    const dp = new Array(m + 1);
+    for (let i = 0; i <= m; i++) {
+      dp[i] = new Int32Array(n + 1);
+      dp[i][0] = i;
+    }
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= m; i++) {
+      const ca = normDiffChar(a[i - 1]);
+      for (let j = 1; j <= n; j++) {
+        const cost = ca === normDiffChar(b[j - 1]) ? 0 : 1;
+        let best = dp[i - 1][j - 1] + cost;
+        const del = dp[i - 1][j] + 1;
+        const ins = dp[i][j - 1] + 1;
+        if (del < best) best = del;
+        if (ins < best) best = ins;
+        dp[i][j] = best;
+      }
+    }
+
+    const mask = new Array(m).fill(true);
+    let i = m;
+    let j = n;
+    while (i > 0 && j > 0) {
+      const ca = normDiffChar(a[i - 1]);
+      const cb = normDiffChar(b[j - 1]);
+      if (ca === cb && dp[i][j] === dp[i - 1][j - 1]) {
+        mask[i - 1] = false;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j - 1] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+      } else {
+        j -= 1;
+      }
+    }
+    return mask;
+  }
+
+  /**
+   * True DP alignment diff highlighter: highlights ONLY characters that differ
+   * from at least one competing reading (insertions/deletions never shift the rest of the line).
+   */
   function highlightDiffs(text, allTexts) {
     if (!allTexts || allTexts.length <= 1) return escapeHtml(text);
     const chars = Array.from(text);
-    const others = allTexts.map((t) => Array.from(t));
-    return chars
-      .map((ch, idx) => {
-        const differs = others.some((arr) => arr[idx] !== ch);
-        const safe = escapeHtml(ch);
-        return differs ? '<mark class="diff-char">' + safe + "</mark>" : safe;
-      })
-      .join("");
+    const differs = new Array(chars.length).fill(false);
+
+    for (let k = 0; k < allTexts.length; k++) {
+      if (allTexts[k] === text) continue;
+      const other = Array.from(allTexts[k] || "");
+      const mask = diffMaskAgainst(chars, other);
+      for (let i = 0; i < chars.length; i++) {
+        if (mask[i]) differs[i] = true;
+      }
+    }
+
+    let html = "";
+    let inMark = false;
+    for (let i = 0; i < chars.length; i++) {
+      const safe = escapeHtml(chars[i]);
+      if (differs[i] && !inMark) {
+        html += '<mark class="diff-char">';
+        inMark = true;
+      } else if (!differs[i] && inMark) {
+        html += "</mark>";
+        inMark = false;
+      }
+      html += safe;
+    }
+    if (inMark) html += "</mark>";
+    return html;
+  }
+
+  function loadImageCached(src) {
+    if (!state.masterImgCache[src]) {
+      state.masterImgCache[src] = new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = (e) => {
+          delete state.masterImgCache[src];
+          reject(e);
+        };
+        img.src = src;
+      });
+    }
+    return state.masterImgCache[src];
   }
 
   function resolvedCount() {
@@ -354,8 +527,12 @@
     const auditCount = state.pack.items.filter((it) =>
       String(it.review_mode || "").includes("full_line_audit")
     ).length;
+    const disagreeCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("disagreement")
+    ).length;
 
     elStatProgress.textContent = done + " / " + total;
+    elStatDisagree.textContent = String(disagreeCount);
     elStatAudit.textContent = String(auditCount);
     elStatTimer.textContent = formatTimer(elapsedSeconds());
     elBtnExport.disabled = total === 0;
@@ -370,6 +547,159 @@
     }
   }
 
+  function buildTargetGuideHtml(targetRel) {
+    if (!state.showTargetGuide || !targetRel) return "";
+    const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+    const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+    return (
+      '<div class="target-guide-band" style="top:' +
+      topPct.toFixed(2) +
+      "%;height:" +
+      hPct.toFixed(2) +
+      '%;"><span class="target-guide-tag">השורה לבדיקה</span></div>'
+    );
+  }
+
+  function renderCssFallbackCrop(container, imgSrc, region, targetRel, filterCss) {
+    const viewW = Math.min(920, Math.max(460, container.clientWidth - 28 || 820));
+    const scale = viewW / Math.max(1, region.w);
+    const viewH = Math.max(90, Math.round(region.h * scale));
+    const fullW = Math.round(region.img_w * scale);
+    const fullH = Math.round(region.img_h * scale);
+    const offX = -Math.round(region.x * scale);
+    const offY = -Math.round(region.y * scale);
+    container.innerHTML =
+      '<div class="crop-stage-wrap" style="transform:scale(' +
+      state.zoom +
+      ');">' +
+      '<div class="css-crop-viewport" style="width:' +
+      viewW +
+      "px;height:" +
+      viewH +
+      'px;">' +
+      '<img src="' +
+      escapeHtml(imgSrc) +
+      '" alt="חיתוך 3 שורות מכתב היד" style="left:' +
+      offX +
+      "px;top:" +
+      offY +
+      "px;width:" +
+      fullW +
+      "px;height:" +
+      fullH +
+      "px;filter:" +
+      filterCss +
+      ';" />' +
+      buildTargetGuideHtml(targetRel) +
+      "</div></div>";
+  }
+
+  function mountCropView(item, filterCss) {
+    const frame = document.getElementById("cropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.crop_url || "");
+    const region = item.crop_region || null;
+    const targetRel = item.target_rel || (region ? { y: region.target_y_rel, h: region.target_h_rel } : null);
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    // Case 1: Direct IIIF region image URL (BSB Munich / BAV Vatican)
+    if (cropUrl.startsWith("https://") && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<div class="crop-stage-wrap" style="transform:scale(' +
+        state.zoom +
+        ');">' +
+        '<img id="cropImg" src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך 3 שורות מכתב היד (IIIF)" style="filter:' +
+        filterCss +
+        ';" />' +
+        buildTargetGuideHtml(targetRel) +
+        "</div>";
+      return;
+    }
+
+    // Case 2: OPenn / master image with crop_region (on-the-fly canvas crop or CSS fallback)
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך מוגדל (3 שורות הקשר)...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            const outW = Math.min(1200, Math.max(rw, 720));
+            const outH = Math.max(60, Math.round((rh / Math.max(1, rw)) * outW));
+
+            const wrap = document.createElement("div");
+            wrap.className = "crop-stage-wrap";
+            wrap.style.transform = "scale(" + state.zoom + ")";
+
+            const canvas = document.createElement("canvas");
+            canvas.id = "cropCanvas";
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            wrap.appendChild(canvas);
+
+            if (state.showTargetGuide && targetRel) {
+              const band = document.createElement("div");
+              band.className = "target-guide-band";
+              const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+              const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+              band.style.top = topPct.toFixed(2) + "%";
+              band.style.height = hPct.toFixed(2) + "%";
+              const tag = document.createElement("span");
+              tag.className = "target-guide-tag";
+              tag.textContent = "השורה לבדיקה";
+              band.appendChild(tag);
+              wrap.appendChild(band);
+            }
+            frame.innerHTML = "";
+            frame.appendChild(wrap);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+            } else {
+              frame.innerHTML =
+                '<span class="crop-placeholder">לא ניתן לטעון את תמונת המקור מהשרת. ניתן לטעון תמונת master מקומית דרך כפתור "טען תמונת master מקומית".</span>';
+            }
+          });
+        return;
+      }
+
+      // Direct offline file:// fallback using pure CSS viewport clipping (no CORS needed)
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+        return;
+      }
+    }
+
+    frame.innerHTML =
+      '<span class="crop-placeholder">אין קישור תמונה או קואורדינטות חיתוך לפריט זה (' +
+      escapeHtml(item.folio_id || "") +
+      " · " +
+      escapeHtml(item.line_id || "") +
+      ")</span>";
+  }
+
   function renderCurrent() {
     updateHeader();
     if (!state.pack || !state.pack.items.length) {
@@ -380,6 +710,7 @@
     const item = state.pack.items[state.index];
     const dec = state.decisions[item.review_id] || null;
     const isAudit = String(item.review_mode || "").includes("full_line_audit");
+    const hasDisagreement = String(item.review_mode || "").includes("disagreement");
     const allTexts = (item.options || []).map((o) => o.text || "");
     const editorVal = dec ? dec.final_text : (allTexts[0] || "");
 
@@ -389,22 +720,14 @@
 
     const bannerClass = isAudit ? "mode-banner mode-audit" : "mode-banner mode-disagreement";
     const bannerLabel = isAudit
-      ? "ביקורת שורה מלאה (מדגם 10%): יש לאמת את השורה כולה אות-באות מול הצילום"
-      : "בדיקת מחלוקת עיוורת: בחר את הקריאה המדויקת או תקן ידנית (מקור הקריאות מוסתר)";
+      ? (hasDisagreement
+          ? "ביקורת שורה מלאה (מדגם 10%) + מחלוקת מנועים: אמת את כל השורה מול הצילום"
+          : "ביקורת שורה מלאה (מדגם 10%): אמת את השורה כולה אות-באות מול הצילום")
+      : "בדיקת מחלוקת עיוורת: השווה בין הקריאות המוצעות (האותיות השונות מודגשות) או תקן ידנית";
 
-    const cropHtml = item.crop_url
-      ? '<img id="cropImg" src="' +
-        escapeHtml(item.crop_url) +
-        '" alt="חיתוך שורה מכתב היד" style="transform:scale(' +
-        state.zoom +
-        ");filter:" +
-        filterCss +
-        '" />'
-      : '<span class="crop-placeholder">אין קישור תמונה מצורף לפריט זה (' +
-        escapeHtml(item.folio_id || "") +
-        " · " +
-        escapeHtml(item.line_id || "") +
-        ")</span>";
+    const locParts = [escapeHtml(item.folio_id || ""), escapeHtml(item.line_id || "")];
+    if (item.column) locParts.push("טור " + escapeHtml(String(item.column)));
+    if (item.line_in_column) locParts.push("שורה " + escapeHtml(String(item.line_in_column)));
 
     const optionsHtml = (item.options || [])
       .map((opt, i) => {
@@ -440,19 +763,23 @@
       " מתוך " +
       state.pack.items.length +
       " · " +
-      escapeHtml(item.folio_id || "") +
-      " / " +
-      escapeHtml(item.line_id || "") +
+      locParts.join(" / ") +
       "</span></div>" +
       '<div class="crop-controls">' +
       '<button type="button" id="btnZoomIn">הגדל +</button>' +
       '<button type="button" id="btnZoomOut">הקטן −</button>' +
-      '<button type="button" id="btnInvert">הפוך צבעים</button>' +
-      '<button type="button" id="btnContrast">ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnInvert"' +
+      (state.invert ? ' class="active-toggle"' : "") +
+      '>הפוך צבעים</button>' +
+      '<button type="button" id="btnContrast"' +
+      (state.highContrast ? ' class="active-toggle"' : "") +
+      '>ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnGuide"' +
+      (state.showTargetGuide ? ' class="active-toggle"' : "") +
+      '>מסגרת שורה</button>' +
+      '<span class="crop-caption">חיתוך הקשר: שורה מעל + שורת מטרה + שורה מתחת</span>' +
       "</div>" +
-      '<div class="crop-frame">' +
-      cropHtml +
-      "</div>" +
+      '<div id="cropFrame" class="crop-frame"></div>' +
       '<div class="option-list">' +
       optionsHtml +
       "</div>" +
@@ -480,7 +807,8 @@
       "</div>" +
       '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
 
-    // Bind handlers
+    mountCropView(item, filterCss);
+
     document.getElementById("btnZoomIn").onclick = () => {
       state.zoom = Math.min(2.6, +(state.zoom + 0.2).toFixed(2));
       renderCurrent();
@@ -495,6 +823,10 @@
     };
     document.getElementById("btnContrast").onclick = () => {
       state.highContrast = !state.highContrast;
+      renderCurrent();
+    };
+    document.getElementById("btnGuide").onclick = () => {
+      state.showTargetGuide = !state.showTargetGuide;
       renderCurrent();
     };
 
@@ -589,6 +921,16 @@
     reader.readAsText(f, "utf-8");
   });
 
+  if (elLocalMasterFile) {
+    elLocalMasterFile.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      if (state.localMasterUrl) URL.revokeObjectURL(state.localMasterUrl);
+      state.localMasterUrl = URL.createObjectURL(f);
+      renderCurrent();
+    });
+  }
+
   elBtnJump.addEventListener("click", () => {
     if (!state.pack) return;
     const idx = state.pack.items.findIndex((it) => !state.decisions[it.review_id]);
@@ -652,9 +994,10 @@
   document.addEventListener("keydown", (ev) => {
     if (!state.pack || !state.pack.items.length) return;
     const active = document.activeElement;
-    const isEditing = active && active.id === "customReading";
+    const isEditing = active && (active.id === "customReading" || active.id === "scholarName");
 
     if (ev.key === "Enter" && !ev.shiftKey) {
+      if (active && active.id === "scholarName") return;
       const inp = document.getElementById("customReading");
       if (inp) {
         ev.preventDefault();

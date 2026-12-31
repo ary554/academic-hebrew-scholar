@@ -17,7 +17,8 @@
     --warn-soft: #fdf2e6;
     --ok: #1f6b3b;
     --ok-soft: #e8f6ed;
-    --diff: #fff0b3;
+    --diff: #ffe484;
+    --diff-border: #d99b00;
   }
   * { box-sizing: border-box; }
   body {
@@ -45,10 +46,10 @@
   .meta-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--muted);
   }
   .stat {
@@ -59,7 +60,7 @@
   }
   .stat strong { color: var(--ink); }
   main {
-    max-width: 1020px;
+    max-width: 1060px;
     margin: 22px auto;
     padding: 0 18px 40px;
   }
@@ -73,8 +74,8 @@
   }
   button, .file-label {
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.88rem;
-    padding: 8px 14px;
+    font-size: 0.86rem;
+    padding: 7px 13px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--paper);
@@ -85,6 +86,12 @@
     background: var(--accent);
     color: #fff;
     border-color: var(--accent);
+  }
+  button.active-toggle {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
   }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   input[type="file"] { display: none; }
@@ -105,6 +112,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
   }
   .mode-disagreement {
     background: var(--accent-soft);
@@ -116,37 +124,88 @@
     color: var(--warn);
     border: 1px solid #f0cfa9;
   }
-  .crop-frame {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #1a1917;
-    padding: 10px;
-    margin-bottom: 16px;
-    text-align: center;
-    overflow: auto;
-    min-height: 92px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .crop-frame img {
-    max-width: 100%;
-    height: auto;
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
-  .crop-placeholder {
-    color: #bdb6aa;
-    font-family: system-ui, sans-serif;
-    font-size: 0.88rem;
-  }
   .crop-controls {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-family: system-ui, sans-serif;
     font-size: 0.8rem;
     color: var(--muted);
     align-items: center;
+  }
+  .crop-caption {
+    margin-inline-start: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .crop-frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #1a1917;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow: auto;
+    min-height: 140px;
+    max-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .crop-stage-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    transform-origin: center top;
+    transition: transform 0.15s ease;
+  }
+  .crop-stage-wrap img,
+  .crop-stage-wrap canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.15s ease;
+  }
+  .target-guide-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed rgba(255, 212, 71, 0.88);
+    border-bottom: 2px dashed rgba(255, 212, 71, 0.88);
+    background: rgba(255, 224, 102, 0.08);
+    pointer-events: none;
+  }
+  .target-guide-tag {
+    position: absolute;
+    right: 6px;
+    top: -19px;
+    background: rgba(29, 77, 79, 0.92);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .css-crop-viewport {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+    margin: 0 auto;
+  }
+  .css-crop-viewport img {
+    position: absolute;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  .crop-placeholder {
+    color: #d6cfc2;
+    font-family: system-ui, sans-serif;
+    font-size: 0.86rem;
+    padding: 16px;
   }
   .option-list {
     display: grid;
@@ -174,7 +233,8 @@
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--muted);
-    min-width: 68px;
+    min-width: 78px;
+    flex-shrink: 0;
   }
   .hebrew-line {
     font-size: 1.55rem;
@@ -186,7 +246,8 @@
   }
   mark.diff-char {
     background: var(--diff);
-    color: inherit;
+    color: #2b1d00;
+    border-bottom: 2px solid var(--diff-border);
     padding: 0 2px;
     border-radius: 3px;
   }
@@ -233,7 +294,7 @@
   }
   .approval-status {
     font-family: system-ui, sans-serif;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     padding: 6px 12px;
     border-radius: 6px;
   }
@@ -258,7 +319,8 @@
   <h1>בדיקת מחלוקות עיוורת — BL Add MS 15423 f. 22r (draft_agent_gt)</h1>
   <div class="meta-bar">
     <span class="stat">התקדמות: <strong id="statProgress">0 / 0</strong></span>
-    <span class="stat">ביקורת שורה מלאה (10%): <strong id="statAudit">0</strong></span>
+    <span class="stat">מחלוקות: <strong id="statDisagree">0</strong></span>
+    <span class="stat">ביקורת מלאה (10%): <strong id="statAudit">0</strong></span>
     <span class="stat">זמן עבודה: <strong id="statTimer">00:00</strong></span>
     <span id="approvalBadge" class="approval-status approval-pending">טרם נטען קובץ</span>
   </div>
@@ -268,6 +330,8 @@
   <div class="toolbar">
     <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
     <input id="packFile" type="file" accept=".json,application/json" />
+    <label class="file-label" for="localMasterFile" title="אופציונלי לעבודה לא-מקוונת (file://) עם דפי OPenn">טען תמונת master מקומית</label>
+    <input id="localMasterFile" type="file" accept="image/*" />
     <input id="scholarName" type="text" placeholder="שם החוקר/ת לאימות (verified_by)" style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:system-ui,sans-serif;font-size:0.86rem;min-width:210px;" />
     <button id="btnExport" disabled>ייצא תעתיק מאומת (JSON)</button>
     <button id="btnJumpUnresolved" disabled>עבור למחלוקת הבאה שטרם נפתרה</button>
@@ -275,34 +339,41 @@
 
   <div id="stage" class="card">
     <div class="empty-state">
-      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-review-pack</code>.</p>
-      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; דף מסומן כמאושר רק לאחר פתרון כל הסימונים.</p>
+      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-folio-reviews</code>.</p>
+      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; מפתחות הפענוח נשמרים בנפרד ב-<code>benchmarks/review_keys/</code>.</p>
     </div>
   </div>
 </main>
 
-<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "seed": 42, "audit_rate": 0.1, "total_input_lines": 27, "total_review_items": 3, "full_line_audit_items": 3, "items": [{"review_id": "rev_00009", "folio_id": "bl-add-15423-22r", "line_id": "L010", "tradition": "italian", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ"}]}, {"review_id": "rev_00012", "folio_id": "bl-add-15423-22r", "line_id": "L013", "tradition": "italian", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו"}]}, {"review_id": "rev_00016", "folio_id": "bl-add-15423-22r", "line_id": "L017", "tradition": "italian", "crop_url": "", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש"}]}], "folio_id": "bl-add-15423-22r", "shelfmark": "BL Add MS 15423 f. 22r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null};</script>
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "seed": 42, "audit_rate": 0.1, "total_input_lines": 27, "total_review_items": 24, "disagreement_only_items": 21, "full_line_audit_with_disagreement_items": 3, "full_line_audit_only_items": 0, "disagreement_items_total": 24, "full_line_audit_items": 3, "items": [{"review_id": "rev_00000", "folio_id": "bl-add-15423-22r", "line_id": "L001", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,591,2748,652", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויגע בכף ירבו ותקע כף ירך יעקב בהאבקו עמו : ויאמר שלחני"}, {"option_id": "opt_b", "text": "ויגע בכף ירבו ותקע כף ירך יעקב בהאכקו עמו : ויאמר שלחני"}, {"option_id": "opt_c", "text": "ויגע בכף ירכו ותקע כף ירך יעקב בהאבקו עמו ויאמר שלחני"}], "column": 1, "line_in_column": 1, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 591, "w": 2748, "h": 652, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.4156, "target_h_rel": 0.2975}, "target_rel": {"y": 0.4156, "h": 0.2975}}, {"review_id": "rev_00021", "folio_id": "bl-add-15423-22r", "line_id": "L022", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,3810,2762,563", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "נאא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר"}, {"option_id": "opt_b", "text": "נא את ברכתי אשר הבאת לך כי חפני אלהים ום יש לי כל ויפיר"}, {"option_id": "opt_c", "text": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר"}], "column": 1, "line_in_column": 22, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 3810, "w": 2762, "h": 563, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3162, "target_h_rel": 0.3357}, "target_rel": {"y": 0.3162, "h": 0.3357}}, {"review_id": "rev_00020", "folio_id": "bl-add-15423-22r", "line_id": "L021", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,3646,2757,571", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "מטזתי שקי כי על שן ראיתי פניך כראת פני אלהים ותרימני : קח"}, {"option_id": "opt_b", "text": "מנזתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני : קח"}, {"option_id": "opt_c", "text": "מנחתי מידו כי על כן ראיתי פניך כראת פני אלהים ותרצני : קח"}, {"option_id": "opt_d", "text": "מנחתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני קח"}], "column": 1, "line_in_column": 21, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 3646, "w": 2757, "h": 571, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3695, "target_h_rel": 0.2837}, "target_rel": {"y": 0.3695, "h": 0.2837}}, {"review_id": "rev_00005", "folio_id": "bl-add-15423-22r", "line_id": "L006", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1391,1413,2761,571", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שם : ויקרא יעקב שם המקום פניול כי דמיתי מלהים פנים מל"}, {"option_id": "opt_b", "text": "שם ויקרא יעקב שם המקום פניאל כי ראיתי אלהים פנים אל"}, {"option_id": "opt_c", "text": "שם : ויקרא יעקב שם המקום פטוזל כי ראיתי אלהים פנים אל"}], "column": 1, "line_in_column": 6, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1391, "y": 1413, "w": 2761, "h": 571, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3538, "target_h_rel": 0.3082}, "target_rel": {"y": 0.3538, "h": 0.3082}}, {"review_id": "rev_00019", "folio_id": "bl-add-15423-22r", "line_id": "L020", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,3508,2757,558", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אשר לך ויאמר יעקב אל נא אם נא מצאתי חן בעיניך ולקחת"}, {"option_id": "opt_b", "text": "אשר לך : ויאמר יערב אל נו אם שא מצאתי חן בעיניך ולקחת"}, {"option_id": "opt_c", "text": "אשר לך : ויאמר יעקב מל נא אם נא מצמתי חן בעיניך ולקחת"}, {"option_id": "opt_d", "text": "אשר לך : ויאמר יעדב מל נ אם נא מצאתי חן בעיניך ולקחת"}], "column": 1, "line_in_column": 20, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 3508, "w": 2757, "h": 558, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.319, "target_h_rel": 0.3387}, "target_rel": {"y": 0.319, "h": 0.3387}}, {"review_id": "rev_00018", "folio_id": "bl-add-15423-22r", "line_id": "L019", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,3349,2766,569", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויאמר למצא חן בעיני אדני ויאמר עשו יש לי רב אחי יהי לך"}, {"option_id": "opt_b", "text": "ליאמר למינא חן בעיני אדני : ויאמר עשו יש לי רב אחי יהי לך"}, {"option_id": "opt_c", "text": "ויאמר למיכא רון בעיני אדני : ויאמר עשו ישלי רב אחי יהי לך"}, {"option_id": "opt_d", "text": "ייאמר למיכא רון בעיני אדני : ויאמר עשו ישלי רב אחי יהי לן"}], "column": 1, "line_in_column": 19, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 3349, "w": 2766, "h": 569, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.362, "target_h_rel": 0.3005}, "target_rel": {"y": 0.362, "h": 0.3005}}, {"review_id": "rev_00022", "folio_id": "bl-add-15423-22r", "line_id": "L023", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,3943,2762,577", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בו ויקח ויאמר נסעה ונלכה ואלכה לנגדך ויאמר אליו אדני"}, {"option_id": "opt_b", "text": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו אדני"}, {"option_id": "opt_c", "text": "בו ויקח : ויאמר נסעה ונלכה ואלכה לנגדך : ויאמר אליו מדני"}], "column": 1, "line_in_column": 23, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 3943, "w": 2762, "h": 577, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3518, "target_h_rel": 0.312}, "target_rel": {"y": 0.3518, "h": 0.312}}, {"review_id": "rev_00016", "folio_id": "bl-add-15423-22r", "line_id": "L017", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1376,3044,2791,588", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחוו ואחר נגש"}, {"option_id": "opt_b", "text": "הנה וילדיהן ותשתחוין : ותגש גם לאה וילדיה וישתחו ואחר נגש"}, {"option_id": "opt_c", "text": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש"}], "column": 1, "line_in_column": 17, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1376, "y": 3044, "w": 2791, "h": 588, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3469, "target_h_rel": 0.3146}, "target_rel": {"y": 0.3469, "h": 0.3146}}, {"review_id": "rev_00007", "folio_id": "bl-add-15423-22r", "line_id": "L008", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1382,1702,2770,588", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "יצלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על"}, {"option_id": "opt_b", "text": "צלע על ירכו על כן לא יאכלו בני ישראל את גיד הנשה אשר על"}, {"option_id": "opt_c", "text": "צלע על ירכו : על כן לא יאכלו בני ישראל את גיד הנשה אשר על"}], "column": 1, "line_in_column": 8, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1382, "y": 1702, "w": 2770, "h": 588, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.335, "target_h_rel": 0.3231}, "target_rel": {"y": 0.335, "h": 0.3231}}, {"review_id": "rev_00023", "folio_id": "bl-add-15423-22r", "line_id": "L024", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1373,4100,2784,565", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ידע כי הילדים רכים והיכאן והבקר עלות עלי ודפקום יום אחר"}, {"option_id": "opt_b", "text": "ידם כי הולדים רכים והצאן והבקר עלות עלי ודפקום יום אחד"}, {"option_id": "opt_c", "text": "ירע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד"}, {"option_id": "opt_d", "text": "ידע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד"}], "column": 1, "line_in_column": 24, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1373, "y": 4100, "w": 2784, "h": 565, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3363, "target_h_rel": 0.3274}, "target_rel": {"y": 0.3363, "h": 0.3274}}, {"review_id": "rev_00017", "folio_id": "bl-add-15423-22r", "line_id": "L018", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,3200,2771,574", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר פגשתי"}, {"option_id": "opt_b", "text": "יוסף ורחל וישתחוו ויאמר מי לך כל המחנה הזה אשר פגשתי"}, {"option_id": "opt_c", "text": "יוסף ורחל וישתחוו : ויאמר מי לך כל המחנה הזה אשר כגשתי"}], "column": 1, "line_in_column": 18, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 3200, "w": 2771, "h": 574, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3345, "target_h_rel": 0.338}, "target_rel": {"y": 0.3345, "h": 0.338}}, {"review_id": "rev_00006", "folio_id": "bl-add-15423-22r", "line_id": "L007", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1391,1567,2761,570", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "פנים ותנצל נפשי : ויזרח לו השמש כאשר עבר את פנואל והוא"}, {"option_id": "opt_b", "text": "פנים ותנכל נפשי : ויזרח לו השמש כאשר עבד את פנואל והוא"}, {"option_id": "opt_c", "text": "פנים ותניכל נפשי : ויזרח לו השמש כאשר ענד את פטואל והוא"}, {"option_id": "opt_d", "text": "פנים ותנצל נפשי ויזרח לו השמש כאשר עבר את פנואל והוא"}], "column": 1, "line_in_column": 7, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1391, "y": 1567, "w": 2761, "h": 570, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3211, "target_h_rel": 0.3333}, "target_rel": {"y": 0.3211, "h": 0.3333}}, {"review_id": "rev_00014", "folio_id": "bl-add-15423-22r", "line_id": "L015", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1376,2750,2786,576", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויבכו : וישא את עיניו וירא את הנשים ואת הילד ויאמר מי"}, {"option_id": "opt_b", "text": "ויבכו : וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי"}, {"option_id": "opt_c", "text": "ויבכו וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי"}], "column": 1, "line_in_column": 15, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1376, "y": 2750, "w": 2786, "h": 576, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3715, "target_h_rel": 0.2899}, "target_rel": {"y": 0.3715, "h": 0.2899}}, {"review_id": "rev_00012", "folio_id": "bl-add-15423-22r", "line_id": "L013", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1386,2457,2775,567", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו"}, {"option_id": "opt_b", "text": "אחרנים : והוא עבד לפניהם וישתחו ארצה שבע כעמים עד גשתו"}, {"option_id": "opt_c", "text": "אחרנים : והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו"}], "column": 1, "line_in_column": 13, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1386, "y": 2457, "w": 2775, "h": 567, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3686, "target_h_rel": 0.2945}, "target_rel": {"y": 0.3686, "h": 0.2945}}, {"review_id": "rev_00004", "folio_id": "bl-add-15423-22r", "line_id": "L005", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1395,1289,2753,548", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויאמר הגירה נוי שמך ליאמר למה זה תשאל לשמי ויברך אתו"}, {"option_id": "opt_b", "text": "מאמר הגידה נא שמך ליאמר למה זה תשאל לשמי ויברך אתי"}, {"option_id": "opt_c", "text": "ויאמר הגידה כא שמך ויאמר למה זה תשאל לשמי ויברך אתי"}, {"option_id": "opt_d", "text": "ויאמר הגידה נא שמך ויאמר למה זה תשאל לשמי ויברך אתו"}], "column": 1, "line_in_column": 5, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1395, "y": 1289, "w": 2753, "h": 548, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3066, "target_h_rel": 0.3376}, "target_rel": {"y": 0.3066, "h": 0.3376}}, {"review_id": "rev_00003", "folio_id": "bl-add-15423-22r", "line_id": "L004", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1382,1153,2770,527", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ישראל כי שרית עם אלהים ועם אנשים ותוכל וישאל יעקב"}, {"option_id": "opt_b", "text": "ישרול כי שרית עם אלהים ועם אנשים ותוכל : וישאל יעקב"}, {"option_id": "opt_c", "text": "ישראל כי שרית עם מלהים ועם אנשים ותוכל : וישאל יעקב"}, {"option_id": "opt_d", "text": "ישרמל כי שרית עם אלהים ועם אנשים ותוכל : וישאל יעקב"}], "column": 1, "line_in_column": 4, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1382, "y": 1153, "w": 2770, "h": 527, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3454, "target_h_rel": 0.2922}, "target_rel": {"y": 0.3454, "h": 0.2922}}, {"review_id": "rev_00009", "folio_id": "bl-add-15423-22r", "line_id": "L010", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1373,2026,2784,549", "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחין"}, {"option_id": "opt_b", "text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאוה איש ויחץ"}, {"option_id": "opt_c", "text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ"}], "column": 1, "line_in_column": 10, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1373, "y": 2026, "w": 2784, "h": 549, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3443, "target_h_rel": 0.2878}, "target_rel": {"y": 0.3443, "h": 0.2878}}, {"review_id": "rev_00015", "folio_id": "bl-add-15423-22r", "line_id": "L016", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1376,2916,2791,565", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותגשן השפחות"}, {"option_id": "opt_b", "text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך : ותבשן השפחות"}, {"option_id": "opt_c", "text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות"}], "column": 1, "line_in_column": 16, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1376, "y": 2916, "w": 2791, "h": 565, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.308, "target_h_rel": 0.3434}, "target_rel": {"y": 0.308, "h": 0.3434}}, {"review_id": "rev_00025", "folio_id": "bl-add-15423-22r", "line_id": "L026", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1372,4379,2786,634", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה"}, {"option_id": "opt_b", "text": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל מדני שעירה :"}, {"option_id": "opt_c", "text": "המלאכה ושר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה :"}, {"option_id": "opt_d", "text": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה :"}], "column": 1, "line_in_column": 26, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1372, "y": 4379, "w": 2786, "h": 634, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3218, "target_h_rel": 0.2918}, "target_rel": {"y": 0.3218, "h": 0.2918}}, {"review_id": "rev_00026", "folio_id": "bl-add-15423-22r", "line_id": "L027", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1373,4528,2784,748", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויאמר עשו אציגה נא עמך מן העם אשר אתי ויאמר למה זה"}, {"option_id": "opt_b", "text": "ויאמר עשו אצגה נוי עמך מן העם אשר אתי ויאמר למה זה"}, {"option_id": "opt_c", "text": "ויאמר עשו מיציגה נאו עמך מן העם וישר ויתי ויממר למה זה"}, {"option_id": "opt_d", "text": "ויאמר עשו אצנה נא עמך מן העם אשר אתי ואמר למה זה"}], "column": 1, "line_in_column": 27, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1373, "y": 4528, "w": 2784, "h": 748, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.2914, "target_h_rel": 0.2955}, "target_rel": {"y": 0.2914, "h": 0.2955}}, {"review_id": "rev_00008", "folio_id": "bl-add-15423-22r", "line_id": "L009", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1382,1855,2770,562", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כף הירך עד היום הזה כי נגע בסף ירך יעקב בגיד הנשה : וישא"}, {"option_id": "opt_b", "text": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה וישא"}, {"option_id": "opt_c", "text": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה : וישא"}], "column": 1, "line_in_column": 9, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1382, "y": 1855, "w": 2770, "h": 562, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3754, "target_h_rel": 0.3132}, "target_rel": {"y": 0.3754, "h": 0.3132}}, {"review_id": "rev_00002", "folio_id": "bl-add-15423-22r", "line_id": "L003", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1381,975,2772,554", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "מה שמך ויאמר יעקב ויאמר לא יעקב יאמר עוד שמך כי אם"}, {"option_id": "opt_b", "text": "מה שמך ויוומר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם"}, {"option_id": "opt_c", "text": "מה שמך ויאמר יעקב : ויאמר לא יעקב יאמר עוד שמך כי אם"}], "column": 1, "line_in_column": 3, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1381, "y": 975, "w": 2772, "h": 554, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3899, "target_h_rel": 0.2852}, "target_rel": {"y": 0.3899, "h": 0.2852}}, {"review_id": "rev_00013", "folio_id": "bl-add-15423-22r", "line_id": "L014", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1386,2618,2775,561", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "עד אהיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו"}, {"option_id": "opt_b", "text": "עד אחיו : וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו"}, {"option_id": "opt_c", "text": "עד אחיו וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו"}], "column": 1, "line_in_column": 14, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1386, "y": 2618, "w": 2775, "h": 561, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3102, "target_h_rel": 0.3387}, "target_rel": {"y": 0.3102, "h": 0.3387}}, {"review_id": "rev_00024", "folio_id": "bl-add-15423-22r", "line_id": "L025", "tradition": "italian", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0048.jpg#xywh=1372,4242,2786,574", "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ומתו כל הצוין : יעבר נא אדני לפני עבדו ואני אתנהלה לאטי להגל"}, {"option_id": "opt_b", "text": "ומתו כל הצאן : יעכר נא ארני לפני עבדו ומני אתנהלה למטי לרגל"}, {"option_id": "opt_c", "text": "ומתו כל הצוין : יעבר נא אדני לפנ עבדו ואני אתנהלה לאטי להגל"}, {"option_id": "opt_d", "text": "ומתו כל הצאן יעבר נא אדני לפני עבדו ואני אתנהלה לאטי לרגל"}], "column": 1, "line_in_column": 25, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_region": {"x": 1372, "y": 4242, "w": 2786, "h": 574, "img_w": 4736, "img_h": 6911, "target_y_rel": 0.3188, "target_h_rel": 0.338}, "target_rel": {"y": 0.3188, "h": 0.338}}], "folio_id": "bl-add-15423-22r", "shelfmark": "BL Add MS 15423 f. 22r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0048.jpg", "crop_delivery_mode": "openn_master_crop", "engines_count": 3};</script>
 <script>
 (function () {
   "use strict";
 
   const HEBREW_LABELS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ז׳", "ח׳", "ט׳"];
+  const FINAL_FOLD = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+
   const state = {
     pack: null,
     index: 0,
-    decisions: {},       // review_id -> { chosen_option_id, final_text, edited, resolved_at_sec }
+    decisions: {},
     zoom: 1.0,
     invert: false,
     highContrast: false,
+    showTargetGuide: true,
     startedAtMs: null,
     timerHandle: null,
+    localMasterUrl: null,
+    masterImgCache: {}, // url -> Promise<HTMLImageElement>
   };
 
   const elStage = document.getElementById("stage");
   const elPackFile = document.getElementById("packFile");
+  const elLocalMasterFile = document.getElementById("localMasterFile");
   const elBtnExport = document.getElementById("btnExport");
   const elBtnJump = document.getElementById("btnJumpUnresolved");
   const elStatProgress = document.getElementById("statProgress");
+  const elStatDisagree = document.getElementById("statDisagree");
   const elStatAudit = document.getElementById("statAudit");
   const elStatTimer = document.getElementById("statTimer");
   const elApprovalBadge = document.getElementById("approvalBadge");
@@ -326,17 +397,119 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isSafeImageSrc(url) {
+    if (!url || typeof url !== "string") return false;
+    return (
+      url.startsWith("https://") ||
+      url.startsWith("/api/v5/image-proxy?") ||
+      url.startsWith("blob:")
+    );
+  }
+
+  function normDiffChar(ch) {
+    return FINAL_FOLD[ch] || ch;
+  }
+
+  /**
+   * Align char array `a` against char array `b` using Levenshtein DP and return
+   * a boolean mask marking every index in `a` that does NOT align to an equal char in `b`.
+   */
+  function diffMaskAgainst(a, b) {
+    const m = a.length;
+    const n = b.length;
+    const dp = new Array(m + 1);
+    for (let i = 0; i <= m; i++) {
+      dp[i] = new Int32Array(n + 1);
+      dp[i][0] = i;
+    }
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= m; i++) {
+      const ca = normDiffChar(a[i - 1]);
+      for (let j = 1; j <= n; j++) {
+        const cost = ca === normDiffChar(b[j - 1]) ? 0 : 1;
+        let best = dp[i - 1][j - 1] + cost;
+        const del = dp[i - 1][j] + 1;
+        const ins = dp[i][j - 1] + 1;
+        if (del < best) best = del;
+        if (ins < best) best = ins;
+        dp[i][j] = best;
+      }
+    }
+
+    const mask = new Array(m).fill(true);
+    let i = m;
+    let j = n;
+    while (i > 0 && j > 0) {
+      const ca = normDiffChar(a[i - 1]);
+      const cb = normDiffChar(b[j - 1]);
+      if (ca === cb && dp[i][j] === dp[i - 1][j - 1]) {
+        mask[i - 1] = false;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j - 1] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+      } else {
+        j -= 1;
+      }
+    }
+    return mask;
+  }
+
+  /**
+   * True DP alignment diff highlighter: highlights ONLY characters that differ
+   * from at least one competing reading (insertions/deletions never shift the rest of the line).
+   */
   function highlightDiffs(text, allTexts) {
     if (!allTexts || allTexts.length <= 1) return escapeHtml(text);
     const chars = Array.from(text);
-    const others = allTexts.map((t) => Array.from(t));
-    return chars
-      .map((ch, idx) => {
-        const differs = others.some((arr) => arr[idx] !== ch);
-        const safe = escapeHtml(ch);
-        return differs ? '<mark class="diff-char">' + safe + "</mark>" : safe;
-      })
-      .join("");
+    const differs = new Array(chars.length).fill(false);
+
+    for (let k = 0; k < allTexts.length; k++) {
+      if (allTexts[k] === text) continue;
+      const other = Array.from(allTexts[k] || "");
+      const mask = diffMaskAgainst(chars, other);
+      for (let i = 0; i < chars.length; i++) {
+        if (mask[i]) differs[i] = true;
+      }
+    }
+
+    let html = "";
+    let inMark = false;
+    for (let i = 0; i < chars.length; i++) {
+      const safe = escapeHtml(chars[i]);
+      if (differs[i] && !inMark) {
+        html += '<mark class="diff-char">';
+        inMark = true;
+      } else if (!differs[i] && inMark) {
+        html += "</mark>";
+        inMark = false;
+      }
+      html += safe;
+    }
+    if (inMark) html += "</mark>";
+    return html;
+  }
+
+  function loadImageCached(src) {
+    if (!state.masterImgCache[src]) {
+      state.masterImgCache[src] = new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = (e) => {
+          delete state.masterImgCache[src];
+          reject(e);
+        };
+        img.src = src;
+      });
+    }
+    return state.masterImgCache[src];
   }
 
   function resolvedCount() {
@@ -354,8 +527,12 @@
     const auditCount = state.pack.items.filter((it) =>
       String(it.review_mode || "").includes("full_line_audit")
     ).length;
+    const disagreeCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("disagreement")
+    ).length;
 
     elStatProgress.textContent = done + " / " + total;
+    elStatDisagree.textContent = String(disagreeCount);
     elStatAudit.textContent = String(auditCount);
     elStatTimer.textContent = formatTimer(elapsedSeconds());
     elBtnExport.disabled = total === 0;
@@ -370,6 +547,159 @@
     }
   }
 
+  function buildTargetGuideHtml(targetRel) {
+    if (!state.showTargetGuide || !targetRel) return "";
+    const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+    const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+    return (
+      '<div class="target-guide-band" style="top:' +
+      topPct.toFixed(2) +
+      "%;height:" +
+      hPct.toFixed(2) +
+      '%;"><span class="target-guide-tag">השורה לבדיקה</span></div>'
+    );
+  }
+
+  function renderCssFallbackCrop(container, imgSrc, region, targetRel, filterCss) {
+    const viewW = Math.min(920, Math.max(460, container.clientWidth - 28 || 820));
+    const scale = viewW / Math.max(1, region.w);
+    const viewH = Math.max(90, Math.round(region.h * scale));
+    const fullW = Math.round(region.img_w * scale);
+    const fullH = Math.round(region.img_h * scale);
+    const offX = -Math.round(region.x * scale);
+    const offY = -Math.round(region.y * scale);
+    container.innerHTML =
+      '<div class="crop-stage-wrap" style="transform:scale(' +
+      state.zoom +
+      ');">' +
+      '<div class="css-crop-viewport" style="width:' +
+      viewW +
+      "px;height:" +
+      viewH +
+      'px;">' +
+      '<img src="' +
+      escapeHtml(imgSrc) +
+      '" alt="חיתוך 3 שורות מכתב היד" style="left:' +
+      offX +
+      "px;top:" +
+      offY +
+      "px;width:" +
+      fullW +
+      "px;height:" +
+      fullH +
+      "px;filter:" +
+      filterCss +
+      ';" />' +
+      buildTargetGuideHtml(targetRel) +
+      "</div></div>";
+  }
+
+  function mountCropView(item, filterCss) {
+    const frame = document.getElementById("cropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.crop_url || "");
+    const region = item.crop_region || null;
+    const targetRel = item.target_rel || (region ? { y: region.target_y_rel, h: region.target_h_rel } : null);
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    // Case 1: Direct IIIF region image URL (BSB Munich / BAV Vatican)
+    if (cropUrl.startsWith("https://") && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<div class="crop-stage-wrap" style="transform:scale(' +
+        state.zoom +
+        ');">' +
+        '<img id="cropImg" src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך 3 שורות מכתב היד (IIIF)" style="filter:' +
+        filterCss +
+        ';" />' +
+        buildTargetGuideHtml(targetRel) +
+        "</div>";
+      return;
+    }
+
+    // Case 2: OPenn / master image with crop_region (on-the-fly canvas crop or CSS fallback)
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך מוגדל (3 שורות הקשר)...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            const outW = Math.min(1200, Math.max(rw, 720));
+            const outH = Math.max(60, Math.round((rh / Math.max(1, rw)) * outW));
+
+            const wrap = document.createElement("div");
+            wrap.className = "crop-stage-wrap";
+            wrap.style.transform = "scale(" + state.zoom + ")";
+
+            const canvas = document.createElement("canvas");
+            canvas.id = "cropCanvas";
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            wrap.appendChild(canvas);
+
+            if (state.showTargetGuide && targetRel) {
+              const band = document.createElement("div");
+              band.className = "target-guide-band";
+              const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+              const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+              band.style.top = topPct.toFixed(2) + "%";
+              band.style.height = hPct.toFixed(2) + "%";
+              const tag = document.createElement("span");
+              tag.className = "target-guide-tag";
+              tag.textContent = "השורה לבדיקה";
+              band.appendChild(tag);
+              wrap.appendChild(band);
+            }
+            frame.innerHTML = "";
+            frame.appendChild(wrap);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+            } else {
+              frame.innerHTML =
+                '<span class="crop-placeholder">לא ניתן לטעון את תמונת המקור מהשרת. ניתן לטעון תמונת master מקומית דרך כפתור "טען תמונת master מקומית".</span>';
+            }
+          });
+        return;
+      }
+
+      // Direct offline file:// fallback using pure CSS viewport clipping (no CORS needed)
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+        return;
+      }
+    }
+
+    frame.innerHTML =
+      '<span class="crop-placeholder">אין קישור תמונה או קואורדינטות חיתוך לפריט זה (' +
+      escapeHtml(item.folio_id || "") +
+      " · " +
+      escapeHtml(item.line_id || "") +
+      ")</span>";
+  }
+
   function renderCurrent() {
     updateHeader();
     if (!state.pack || !state.pack.items.length) {
@@ -380,6 +710,7 @@
     const item = state.pack.items[state.index];
     const dec = state.decisions[item.review_id] || null;
     const isAudit = String(item.review_mode || "").includes("full_line_audit");
+    const hasDisagreement = String(item.review_mode || "").includes("disagreement");
     const allTexts = (item.options || []).map((o) => o.text || "");
     const editorVal = dec ? dec.final_text : (allTexts[0] || "");
 
@@ -389,22 +720,14 @@
 
     const bannerClass = isAudit ? "mode-banner mode-audit" : "mode-banner mode-disagreement";
     const bannerLabel = isAudit
-      ? "ביקורת שורה מלאה (מדגם 10%): יש לאמת את השורה כולה אות-באות מול הצילום"
-      : "בדיקת מחלוקת עיוורת: בחר את הקריאה המדויקת או תקן ידנית (מקור הקריאות מוסתר)";
+      ? (hasDisagreement
+          ? "ביקורת שורה מלאה (מדגם 10%) + מחלוקת מנועים: אמת את כל השורה מול הצילום"
+          : "ביקורת שורה מלאה (מדגם 10%): אמת את השורה כולה אות-באות מול הצילום")
+      : "בדיקת מחלוקת עיוורת: השווה בין הקריאות המוצעות (האותיות השונות מודגשות) או תקן ידנית";
 
-    const cropHtml = item.crop_url
-      ? '<img id="cropImg" src="' +
-        escapeHtml(item.crop_url) +
-        '" alt="חיתוך שורה מכתב היד" style="transform:scale(' +
-        state.zoom +
-        ");filter:" +
-        filterCss +
-        '" />'
-      : '<span class="crop-placeholder">אין קישור תמונה מצורף לפריט זה (' +
-        escapeHtml(item.folio_id || "") +
-        " · " +
-        escapeHtml(item.line_id || "") +
-        ")</span>";
+    const locParts = [escapeHtml(item.folio_id || ""), escapeHtml(item.line_id || "")];
+    if (item.column) locParts.push("טור " + escapeHtml(String(item.column)));
+    if (item.line_in_column) locParts.push("שורה " + escapeHtml(String(item.line_in_column)));
 
     const optionsHtml = (item.options || [])
       .map((opt, i) => {
@@ -440,19 +763,23 @@
       " מתוך " +
       state.pack.items.length +
       " · " +
-      escapeHtml(item.folio_id || "") +
-      " / " +
-      escapeHtml(item.line_id || "") +
+      locParts.join(" / ") +
       "</span></div>" +
       '<div class="crop-controls">' +
       '<button type="button" id="btnZoomIn">הגדל +</button>' +
       '<button type="button" id="btnZoomOut">הקטן −</button>' +
-      '<button type="button" id="btnInvert">הפוך צבעים</button>' +
-      '<button type="button" id="btnContrast">ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnInvert"' +
+      (state.invert ? ' class="active-toggle"' : "") +
+      '>הפוך צבעים</button>' +
+      '<button type="button" id="btnContrast"' +
+      (state.highContrast ? ' class="active-toggle"' : "") +
+      '>ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnGuide"' +
+      (state.showTargetGuide ? ' class="active-toggle"' : "") +
+      '>מסגרת שורה</button>' +
+      '<span class="crop-caption">חיתוך הקשר: שורה מעל + שורת מטרה + שורה מתחת</span>' +
       "</div>" +
-      '<div class="crop-frame">' +
-      cropHtml +
-      "</div>" +
+      '<div id="cropFrame" class="crop-frame"></div>' +
       '<div class="option-list">' +
       optionsHtml +
       "</div>" +
@@ -480,7 +807,8 @@
       "</div>" +
       '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
 
-    // Bind handlers
+    mountCropView(item, filterCss);
+
     document.getElementById("btnZoomIn").onclick = () => {
       state.zoom = Math.min(2.6, +(state.zoom + 0.2).toFixed(2));
       renderCurrent();
@@ -495,6 +823,10 @@
     };
     document.getElementById("btnContrast").onclick = () => {
       state.highContrast = !state.highContrast;
+      renderCurrent();
+    };
+    document.getElementById("btnGuide").onclick = () => {
+      state.showTargetGuide = !state.showTargetGuide;
       renderCurrent();
     };
 
@@ -589,6 +921,16 @@
     reader.readAsText(f, "utf-8");
   });
 
+  if (elLocalMasterFile) {
+    elLocalMasterFile.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      if (state.localMasterUrl) URL.revokeObjectURL(state.localMasterUrl);
+      state.localMasterUrl = URL.createObjectURL(f);
+      renderCurrent();
+    });
+  }
+
   elBtnJump.addEventListener("click", () => {
     if (!state.pack) return;
     const idx = state.pack.items.findIndex((it) => !state.decisions[it.review_id]);
@@ -652,9 +994,10 @@
   document.addEventListener("keydown", (ev) => {
     if (!state.pack || !state.pack.items.length) return;
     const active = document.activeElement;
-    const isEditing = active && active.id === "customReading";
+    const isEditing = active && (active.id === "customReading" || active.id === "scholarName");
 
     if (ev.key === "Enter" && !ev.shiftKey) {
+      if (active && active.id === "scholarName") return;
       const inp = document.getElementById("customReading");
       if (inp) {
         ev.preventDefault();

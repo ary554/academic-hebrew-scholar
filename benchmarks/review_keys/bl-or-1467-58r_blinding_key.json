@@ -1,0 +1,972 @@
+{
+  "folio_id": "bl-or-1467-58r",
+  "items": {
+    "rev_00000": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L001",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00001": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L002",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00002": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L003",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00003": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L004",
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01",
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00004": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L005",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00005": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L006",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00007": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L008",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00008": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L009",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01",
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00009": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L010",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00010": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L011",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00011": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L012",
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00012": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L013",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00013": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L014",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00014": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L015",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00015": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L016",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00016": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L017",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00017": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L018",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00018": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L019",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00019": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L020",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00020": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L021",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00021": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L022",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00022": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L023",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00023": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L024",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00024": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L025",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00025": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L026",
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00026": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L027",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00027": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L028",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00028": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L029",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00029": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L030",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00030": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L031",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00031": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L032",
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00032": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L033",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00034": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L035",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00035": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L036",
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00036": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L037",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00037": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L038",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00038": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L039",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00039": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L040",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00040": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L041",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00041": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L042",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00042": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L043",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00043": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L044",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00044": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L045",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00045": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L046",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01",
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00046": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L047",
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00047": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L048",
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00048": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L049",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "BiblIA_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00049": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L050",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00050": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L051",
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00051": {
+      "folio_id": "bl-or-1467-58r",
+      "has_letter_disagreement": true,
+      "line_id": "L052",
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ]
+      },
+      "review_mode": "disagreement_only"
+    }
+  },
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "seed": 42,
+  "shelfmark": "BL Or. 1467 f. 58r"
+}

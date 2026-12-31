@@ -1,158 +1,2753 @@
 {
   "audit_rate": 0.1,
   "blinded": true,
+  "crop_delivery_mode": "iiif_region",
+  "disagreement_items_total": 67,
+  "disagreement_only_items": 59,
+  "engines_count": 3,
   "folio_id": "bsb-cod-hebr-2-98r",
   "full_line_audit_items": 9,
+  "full_line_audit_only_items": 1,
+  "full_line_audit_with_disagreement_items": 8,
   "gt_status": "draft_agent_gt",
   "items": [
     {
-      "crop_url": "",
+      "column": 3,
+      "crop_region": {
+        "h": 666,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2973,
+        "target_y_rel": 0.3589,
+        "w": 998,
+        "x": 383,
+        "y": 2963
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/383,2963,998,666/998,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L002",
+      "line_id": "L077",
+      "line_in_column": 17,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "וסמיכיהון תלתא ול ~"
+          "text": "עם כל חכימי לבא דאש ~"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עם כל חכמי לבא [דא/]"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עם כל חכימי לכא דאף"
         }
       ],
-      "review_id": "rev_00001",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00076",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2973,
+        "y": 0.3589
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 2,
+      "crop_region": {
+        "h": 614,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3306,
+        "target_y_rel": 0.3388,
+        "w": 1134,
+        "x": 1492,
+        "y": 4445
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1492,4445,1134,614/1134,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L027",
+      "line_id": "L056",
+      "line_in_column": 26,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "ורומא חמיש אמין ~"
+          "text": "עלם לדריהון מן בני ~"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עלם לדריחון מן בני ⟦/⟧"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עלם לדריהון מן בני [/]"
         }
       ],
-      "review_id": "rev_00026",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00055",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3306,
+        "y": 0.3388
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 622,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2958,
+        "target_y_rel": 0.3553,
+        "w": 1105,
+        "x": 2764,
+        "y": 4791
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2764,4791,1105,622/1105,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L041",
+      "line_id": "L028",
+      "line_in_column": 28,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "תפקד ית בני ישר׳ ויסבון"
+          "text": "דבוץ שזיר וסמיכיהון"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דבוץ שזיר וסמכיהון"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "דברן שזיר וסמכיהון"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "דבין שזיר וסמכיהון"
         }
       ],
-      "review_id": "rev_00040",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00027",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2958,
+        "y": 0.3553
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 3,
+      "crop_region": {
+        "h": 578,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.263,
+        "target_y_rel": 0.3927,
+        "w": 966,
+        "x": 415,
+        "y": 2196
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/415,2196,966,578/966,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L073",
+      "line_id": "L072",
+      "line_in_column": 12,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "אל כל חכמי לב אשר"
+          "text": "ולתשבחו : ואתה תדבר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ולתשבחן : ואתה תדבר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ולהשכחן : ואתה תדבר"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ולתשבחן ואתה תדבר"
         }
       ],
-      "review_id": "rev_00072",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00071",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.263,
+        "y": 0.3927
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 589,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3277,
+        "target_y_rel": 0.348,
+        "w": 1118,
+        "x": 2751,
+        "y": 4158
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2751,4158,1118,589/1118,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L016",
+      "line_id": "L024",
+      "line_in_column": 24,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "כסף ואדניהם נחשת"
+          "text": "ואדניהם נחשת : ארכ"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואדניהם נחשת : ארב"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואדניהם נחשת וארכ׳"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ואדניהם נחשת : ארכ׳"
         }
       ],
-      "review_id": "rev_00015",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00023",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3277,
+        "y": 0.348
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 619,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3053,
+        "target_y_rel": 0.3506,
+        "w": 1134,
+        "x": 2750,
+        "y": 3666
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2750,3666,1134,619/1134,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L067",
+      "line_id": "L021",
+      "line_in_column": 21,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "אלעזר ואיתמר בני אהר׳"
+          "text": "באמה ורחב חמשים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כאמה ורחב חמשים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "באמה ורחם חמשים"
         }
       ],
-      "review_id": "rev_00066",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00020",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3053,
+        "y": 0.3506
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 657,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3014,
+        "target_y_rel": 0.3501,
+        "w": 1180,
+        "x": 2722,
+        "y": 3161
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2722,3161,1180,657/1180,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L059",
+      "line_id": "L018",
+      "line_in_column": 18,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "אחיך ואת בניו אתו"
+          "text": "מכבשין כסף וייהון"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מכבשין כסף וריהון"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מכבשין כשף וריהון"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מיכבשין כסף וויהון"
         }
       ],
-      "review_id": "rev_00058",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00017",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3014,
+        "y": 0.3501
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 3,
+      "crop_region": {
+        "h": 674,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3353,
+        "target_y_rel": 0.3145,
+        "w": 979,
+        "x": 402,
+        "y": 4740
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/402,4740,979,674/979,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L088",
+      "line_in_column": 28,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואפורא ומעילא וכתונן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואפודא ומעילא וכתונין"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואפורא ומשלא וכתונין"
+        }
+      ],
+      "review_id": "rev_00087",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3353,
+        "y": 0.3145
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 610,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3098,
+        "target_y_rel": 0.341,
+        "w": 1164,
+        "x": 2767,
+        "y": 2040
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2767,2040,1164,610/1164,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
       "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
+          "text": "וצבע זהורי וכוץ שזיר"
+        },
+        {
+          "option_id": "opt_b",
           "text": "וצבע זהורי ובוץ שזיר"
         }
       ],
       "review_id": "rev_00010",
-      "review_mode": "full_line_audit",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3098,
+        "y": 0.341
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 2,
+      "crop_region": {
+        "h": 629,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3148,
+        "target_y_rel": 0.3355,
+        "w": 1150,
+        "x": 1505,
+        "y": 1678
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1505,1678,1150,629/1150,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L040",
+      "line_id": "L039",
+      "line_in_column": 9,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
+          "text": "שמן זית זד כתית למאור"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "שמן זית זד בתית למאור"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "שמן זית זך כתית למאור"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "שמג זית זך כתית למאור"
+        }
+      ],
+      "review_id": "rev_00038",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3148,
+        "y": 0.3355
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 632,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3354,
+        "target_y_rel": 0.3244,
+        "w": 1137,
+        "x": 2774,
+        "y": 2683
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2774,2683,1137,632/1137,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L015",
+      "line_in_column": 15,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מוחשקים כסף וויהם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מחשקים כסף וויהם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מתשקים כסף וויהם"
+        }
+      ],
+      "review_id": "rev_00014",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3354,
+        "y": 0.3244
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 634,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3265,
+        "target_y_rel": 0.3438,
+        "w": 1041,
+        "x": 343,
+        "y": 1528
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/343,1528,1041,634/1041,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L068",
+      "line_in_column": 8,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ועשית בגרי קדש לאהרן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ועשית בגדי קדש לאהרן"
+        }
+      ],
+      "review_id": "rev_00067",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3265,
+        "y": 0.3438
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 628,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3583,
+        "target_y_rel": 0.3312,
+        "w": 1114,
+        "x": 291,
+        "y": 594
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/291,594,1114,628/1114,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L062",
+      "line_in_column": 2,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אלעזר ואיתמר בני אהרן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אלעזר ואיתמר בני אהון :"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אלעזר ואיתמר בני אהרן :"
+        }
+      ],
+      "review_id": "rev_00061",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3583,
+        "y": 0.3312
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 643,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3219,
+        "target_y_rel": 0.325,
+        "w": 1037,
+        "x": 345,
+        "y": 1694
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/345,1694,1037,643/1037,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L069",
+      "line_in_column": 9,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אחיך לכבוד ולתפאות :"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אחיך לכבוד ולתפארת"
+        }
+      ],
+      "review_id": "rev_00068",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3219,
+        "y": 0.325
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 629,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3434,
+        "target_y_rel": 0.3211,
+        "w": 1164,
+        "x": 2767,
+        "y": 2355
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2767,2355,1164,629/1164,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ארבעה וסמיכיהון ארב׳"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ארבעה וסמכיהון ארב׳"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ארבעה וסמכיהון ארב :]"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ארבעה וסמכיהון [ארב /]"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3434,
+        "y": 0.3211
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 661,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2708,
+        "target_y_rel": 0.3192,
+        "w": 1131,
+        "x": 1514,
+        "y": 1070
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1514,1070,1131,661/1131,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L035",
+      "line_in_column": 5,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דנחשא פ"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דנחשא : פ׳"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "תחשא : פ׳ ˙"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "דנחשא : פ׳ ˙"
+        }
+      ],
+      "review_id": "rev_00034",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2708,
+        "y": 0.3192
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 631,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2916,
+        "target_y_rel": 0.3439,
+        "w": 1130,
+        "x": 1501,
+        "y": 2658
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,2658,1130,631/1130,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L045",
+      "line_in_column": 15,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תדירא : באהל מועד"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "תדירא באהל מועד"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "תרירא : באהל מועד"
+        }
+      ],
+      "review_id": "rev_00044",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2916,
+        "y": 0.3439
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 602,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3289,
+        "target_y_rel": 0.3439,
+        "w": 1125,
+        "x": 1524,
+        "y": 908
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1524,908,1125,602/1125,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L034",
+      "line_in_column": 4,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וכל סכוהי וכל סכי דרת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וכל סכוהי וכל סכי דרה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וכל סכוהי וכל סכי דרת׳"
+        }
+      ],
+      "review_id": "rev_00033",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3289,
+        "y": 0.3439
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 635,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3118,
+        "target_y_rel": 0.3543,
+        "w": 1165,
+        "x": 1470,
+        "y": 4925
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1470,4925,1165,635/1165,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L059",
+      "line_in_column": 29,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אחיך ואת בניו אתו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אחין ואת נניו אתו :"
+        }
+      ],
+      "review_id": "rev_00058",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3118,
+        "y": 0.3543
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 631,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.336,
+        "target_y_rel": 0.3312,
+        "w": 1130,
+        "x": 1501,
+        "y": 2822
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,2822,1130,631/1130,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L046",
+      "line_in_column": 16,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מחרץ לפרכת אשר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מחוץ לפרכת אשר"
+        }
+      ],
+      "review_id": "rev_00045",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.336,
+        "y": 0.3312
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 600,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2683,
+        "target_y_rel": 0.3433,
+        "w": 1033,
+        "x": 368,
+        "y": 923
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/368,923,1033,600/1033,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L064",
+      "line_in_column": 4,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אחוד וית בניהי עמיח"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אחוך וית בניהי עמיה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אחוך וית בנוהי עמיה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אחוד וית בנוהי עמיה"
+        }
+      ],
+      "review_id": "rev_00063",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2683,
+        "y": 0.3433
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 639,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3036,
+        "target_y_rel": 0.3552,
+        "w": 1146,
+        "x": 2769,
+        "y": 2509
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2769,2509,1146,639/1146,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כל עמדי החצר סביב"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כל עמודי החצר סביב"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3036,
+        "y": 0.3552
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 741,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2982,
+        "target_y_rel": 0.2848,
+        "w": 989,
+        "x": 388,
+        "y": 5091
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/388,5091,989,741/989,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L090",
+      "line_in_column": 30,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויעבלון לבושי קרשא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויעברון לבושי קדשא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויעבדון לבושי קדשא"
+        }
+      ],
+      "review_id": "rev_00089",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2982,
+        "y": 0.2848
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 648,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3056,
+        "target_y_rel": 0.3333,
+        "w": 979,
+        "x": 402,
+        "y": 4580
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/402,4580,979,648/979,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L087",
+      "line_in_column": 27,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לבושיא דעבדון חשנא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לכושיא דיעבדון חשנא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לבושיא דיעבדון השנא"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לבושיא דיעבדון חשנא"
+        }
+      ],
+      "review_id": "rev_00086",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3056,
+        "y": 0.3333
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 738,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2927,
+        "target_y_rel": 0.4092,
+        "w": 1094,
+        "x": 1563,
+        "y": 343
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1563,343,1094,738/1094,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L031",
+      "line_in_column": 1,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וכל יתדתיו וכל יתות"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וכל יתדתו וכל יתוה :"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וכל יתדתיו וכל יתרת"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וכל יתדתיו וכל יתדת"
+        }
+      ],
+      "review_id": "rev_00030",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2927,
+        "y": 0.4092
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 629,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3307,
+        "target_y_rel": 0.3307,
+        "w": 1130,
+        "x": 1492,
+        "y": 2003
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1492,2003,1130,629/1130,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L041",
+      "line_in_column": 11,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תפקריית פני ישר׳ ויסכון"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "תפקד ית בני ישר ויסבון"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "תפקד ית פני ישר ויסבון"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "תפקד ית בני ישר׳ ויסבון"
+        }
+      ],
+      "review_id": "rev_00040",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3307,
+        "y": 0.3307
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 621,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3124,
+        "target_y_rel": 0.3366,
+        "w": 1162,
+        "x": 2768,
+        "y": 2200
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2768,2200,1162,621/1162,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עבד ציר עמודיהון ~"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עבד ציור עמדיהון [/]"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עבד ציור עמריהון ⟦/⟧"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3124,
+        "y": 0.3366
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 639,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3459,
+        "target_y_rel": 0.338,
+        "w": 1014,
+        "x": 364,
+        "y": 1848
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/364,1848,1014,639/1014,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L070",
+      "line_in_column": 10,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ותעבד לבושי קדשא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ותעבד לבושי קרשא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ותעבד לבושי הרשא"
+        }
+      ],
+      "review_id": "rev_00069",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3459,
+        "y": 0.338
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 610,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3541,
+        "target_y_rel": 0.3082,
+        "w": 1149,
+        "x": 2786,
+        "y": 1093
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2786,1093,1149,610/1149,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וארגמן ותולעת שנית"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וארגמן ותולעת שני ~"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וארגמן ותולעת שני [/]"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3541,
+        "y": 0.3082
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 604,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2897,
+        "target_y_rel": 0.3543,
+        "w": 1016,
+        "x": 365,
+        "y": 2665
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/365,2665,1016,604/1016,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L075",
+      "line_in_column": 15,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את כגדי אחרן לקדשו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "את כגדי אהרן לקדשו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "את בגדי אהרן לקדשו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "את כגד אהרן לקדשו"
+        }
+      ],
+      "review_id": "rev_00074",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2897,
+        "y": 0.3543
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 580,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3328,
+        "target_y_rel": 0.3534,
+        "w": 1104,
+        "x": 2811,
+        "y": 795
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2811,795,1104,580/1104,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולשער החצר מסך :"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ולשער החצר מסך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ולשער החצר מסך ˙"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ולשער החצר מסד ."
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3328,
+        "y": 0.3534
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 631,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.336,
+        "target_y_rel": 0.3471,
+        "w": 1039,
+        "x": 349,
+        "y": 3319
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/349,3319,1039,631/1039,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L079",
+      "line_in_column": 19,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חכמה ויעבדון ית לבושי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "הכמה ויעברון ית לכושי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "חכמה ויעברון ית לבושי"
+        }
+      ],
+      "review_id": "rev_00078",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.336,
+        "y": 0.3471
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 633,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3412,
+        "target_y_rel": 0.3191,
+        "w": 1109,
+        "x": 1516,
+        "y": 2332
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1516,2332,1109,633/1109,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L043",
+      "line_in_column": 13,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כתישא לאנהרא לאד ~"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "פתישא לאנהרוא [לאו/]"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "כתישא לאנהרא לאח"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "כתישא לאנהרא [לא/]"
+        }
+      ],
+      "review_id": "rev_00042",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3412,
+        "y": 0.3191
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 612,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3007,
+        "target_y_rel": 0.3382,
+        "w": 1123,
+        "x": 1493,
+        "y": 4142
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1493,4142,1123,612/1123,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L054",
+      "line_in_column": 24,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אהרן ובוהי מרמשא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אהרן ובנוהי מרמשא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אהרן ובזוהי מרמשא:"
+        }
+      ],
+      "review_id": "rev_00053",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3007,
+        "y": 0.3382
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 627,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3381,
+        "target_y_rel": 0.3413,
+        "w": 1110,
+        "x": 1502,
+        "y": 3798
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1502,3798,1110,627/1110,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L052",
+      "line_in_column": 22,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מברא לפרכתא דעל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מכרא לפרכתא דעל"
+        }
+      ],
+      "review_id": "rev_00051",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3381,
+        "y": 0.3413
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 646,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.356,
+        "target_y_rel": 0.3251,
+        "w": 1096,
+        "x": 1562,
+        "y": 587
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1562,587,1096,646/1096,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L032",
+      "line_in_column": 2,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "החצר נחשת : לכל [מני]"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "הדצר נחשת : לכל מני"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "החצר נחשת לכל מני"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "החצר נחשת : לכל ⟦מנ׳⟧"
+        }
+      ],
+      "review_id": "rev_00031",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.356,
+        "y": 0.3251
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 613,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3458,
+        "target_y_rel": 0.3263,
+        "w": 1132,
+        "x": 1493,
+        "y": 4296
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1493,4296,1132,613/1132,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L055",
+      "line_in_column": 25,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ועד צפרא ק׳ יי קים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ועד צפרא ק׳ קים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ועד צפרא קת קים"
+        }
+      ],
+      "review_id": "rev_00054",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3458,
+        "y": 0.3263
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 655,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3099,
+        "target_y_rel": 0.3313,
+        "w": 1130,
+        "x": 1501,
+        "y": 2980
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,2980,1130,655/1130,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L047",
+      "line_in_column": 17,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "על העדת יערד אתו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "על הפדת יערך אתו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "על העדת יערך אתו"
+        }
+      ],
+      "review_id": "rev_00046",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3099,
+        "y": 0.3313
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 613,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3002,
+        "target_y_rel": 0.3622,
+        "w": 1119,
+        "x": 1493,
+        "y": 3966
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1493,3966,1119,613/1119,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L053",
+      "line_in_column": 23,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בהדותא . סדר יתיה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ההדותא יסהי יתיה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "כהדותא יסדר יתיה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "סהדותא יסדר יתיה"
+        }
+      ],
+      "review_id": "rev_00052",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3002,
+        "y": 0.3622
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 625,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3312,
+        "target_y_rel": 0.3264,
+        "w": 1039,
+        "x": 349,
+        "y": 3486
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/349,3486,1039,625/1039,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L080",
+      "line_in_column": 20,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אהרן לקרשותיה לשמש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אהרן לקדשותיה לשמש׳"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אהרן לקדשוהיה לשמש׳"
+        }
+      ],
+      "review_id": "rev_00079",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3312,
+        "y": 0.3264
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 630,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3079,
+        "target_y_rel": 0.354,
+        "w": 1171,
+        "x": 2722,
+        "y": 3490
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2722,3490,1171,630/1171,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L020",
+      "line_in_column": 20,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ארד החצר מאה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ארך החצר מאה"
+        }
+      ],
+      "review_id": "rev_00019",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3079,
+        "y": 0.354
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 677,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3131,
+        "target_y_rel": 0.3648,
+        "w": 993,
+        "x": 388,
+        "y": 4899
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/388,4899,993,677/993,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L089",
+      "line_in_column": 29,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מרמנן מצנפן והמינין"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מרמצו מצנפן והמצין"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מרמנן מצנפן והמיצין"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מירמצן מיצנפן והמינין"
+        }
+      ],
+      "review_id": "rev_00088",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3131,
+        "y": 0.3648
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 632,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3639,
+        "target_y_rel": 0.3244,
+        "w": 1182,
+        "x": 2721,
+        "y": 3333
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2721,3333,1182,632/1182,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L019",
+      "line_in_column": 19,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דככף וסמכיהון דנחש :"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דככף וכמכיהון דנחש :"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "דכסף וסמיכיהון דנחש׳"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "דכסף וסמכיהון דנחשו"
+        }
+      ],
+      "review_id": "rev_00018",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3639,
+        "y": 0.3244
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 631,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3074,
+        "target_y_rel": 0.3613,
+        "w": 1171,
+        "x": 2736,
+        "y": 2840
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2736,2840,1171,631/1171,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כסף ואדניהם נחשת :"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כסף וארניהם נחשת :"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "כסף ואדניהם נחשת"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "כסף וארניהם נחשת"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3074,
+        "y": 0.3613
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 629,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3291,
+        "target_y_rel": 0.3529,
+        "w": 1121,
+        "x": 1503,
+        "y": 2482
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1503,2482,1121,629/1121,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L044",
+      "line_in_column": 14,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לאדלקא ביצינהא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לאדלקא בוצינא"
+        }
+      ],
+      "review_id": "rev_00043",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3291,
+        "y": 0.3529
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 710,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.2986,
+        "target_y_rel": 0.2831,
+        "w": 1169,
+        "x": 1468,
+        "y": 5097
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1468,5097,1169,710/1169,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L060",
+      "line_in_column": 30,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מתוך בי ישראל לכהו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מתוך כני ישראל לכהן"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מתוך בני ישראל לכהנו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מתוך בב ישראל לכהנ"
+        }
+      ],
+      "review_id": "rev_00059",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2986,
+        "y": 0.2831
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 639,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3459,
+        "target_y_rel": 0.3302,
+        "w": 1123,
+        "x": 1502,
+        "y": 3640
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1502,3640,1123,639/1123,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L051",
+      "line_in_column": 21,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ישראל במשכן זמנא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ישראל : במשכן ומנא׳"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ישראל במשכן ומנא"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ישראל : במשכן זמנא"
+        }
+      ],
+      "review_id": "rev_00050",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3459,
+        "y": 0.3302
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 616,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3214,
+        "target_y_rel": 0.3133,
+        "w": 1039,
+        "x": 344,
+        "y": 1387
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/344,1387,1039,616/1039,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L067",
+      "line_in_column": 7,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אלעזר ואיתמר בני אהר׳"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אלעזר ואיתמר בני אהר׳:"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אלעזר ואיתמר בני אהר :"
+        }
+      ],
+      "review_id": "rev_00066",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.3214,
+        "y": 0.3133
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 590,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3441,
+        "target_y_rel": 0.3593,
+        "w": 1108,
+        "x": 294,
+        "y": 751
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/294,751,1108,590/1108,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L063",
+      "line_in_column": 3,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואת קת לותך ית אהרן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואת קרב לותך ית אהרן"
+        }
+      ],
+      "review_id": "rev_00062",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3441,
+        "y": 0.3593
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 600,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3383,
+        "target_y_rel": 0.3383,
+        "w": 943,
+        "x": 434,
+        "y": 4127
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/434,4127,943,600/943,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L084",
+      "line_in_column": 24,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מיצנפת ואבנט ועשו ~"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מצנפת ואבנט ועשר ⟦/⟧"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מצנפת ואבנט ועשו [/]"
+        }
+      ],
+      "review_id": "rev_00083",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3383,
+        "y": 0.3383
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 633,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.357,
+        "target_y_rel": 0.2923,
+        "w": 1123,
+        "x": 2751,
+        "y": 4956
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2751,4956,1123,633/1123,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L029",
+      "line_in_column": 29,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "רנחשא : לכל כלי [המ/]"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דנחשא לכל כלי המ ~"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "דנחשא : לכל כלי ⟦המז⟧"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "דנחשא : לכל כלי [המ/]"
+        }
+      ],
+      "review_id": "rev_00028",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.357,
+        "y": 0.2923
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 635,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3055,
+        "target_y_rel": 0.3512,
+        "w": 1130,
+        "x": 1494,
+        "y": 2163
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1494,2163,1130,635/1130,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L042",
+      "line_in_column": 12,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לך משח זיתא דכיא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לך משה זיתא דביא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לך משח זיתא דביא"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לך משה זירא דביא"
+        }
+      ],
+      "review_id": "rev_00041",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3055,
+        "y": 0.3512
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 619,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3053,
+        "target_y_rel": 0.3667,
+        "w": 1016,
+        "x": 363,
+        "y": 2482
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/363,2482,1016,619/1016,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L074",
+      "line_in_column": 14,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מילאתיו רוח חכמה ועשו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מלאתיו ווח חכמה ועשי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מלאתיו רוח חכמה ועשו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מלאתיו ווח חכמה ועש"
+        }
+      ],
+      "review_id": "rev_00073",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3053,
+        "y": 0.3667
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 611,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3241,
+        "target_y_rel": 0.3601,
+        "w": 998,
+        "x": 383,
+        "y": 2014
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/383,2014,998,611/998,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L071",
+      "line_in_column": 11,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לאהרן אחוד ליקר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לאהרן אחוך ליקר"
+        }
+      ],
+      "review_id": "rev_00070",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3241,
+        "y": 0.3601
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 642,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.338,
+        "target_y_rel": 0.3567,
+        "w": 1117,
+        "x": 2747,
+        "y": 4608
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2747,4608,1117,642/1117,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L027",
+      "line_in_column": 27,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ורומא חמש אמין [/]"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ורומא חמיש אמין ~"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ורומא חמש אמין ⟦/⟧"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.338,
+        "y": 0.3567
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 636,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3333,
+        "target_y_rel": 0.3302,
+        "w": 1026,
+        "x": 351,
+        "y": 3637
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/351,3637,1026,636/1026,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L081",
+      "line_in_column": 21,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קדמי ואלה הבגדים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "קרמי : ואלה הכגדים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "קדמי : ואלה הבגרים"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "קרמי : ואלה הבגדים"
+        }
+      ],
+      "review_id": "rev_00080",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3333,
+        "y": 0.3302
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 596,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3171,
+        "target_y_rel": 0.3339,
+        "w": 1102,
+        "x": 2812,
+        "y": 644
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2812,644,1102,596/1102,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וסמיכיהון תלתא ול ~"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וסמכיהון תלתא : ⟦ולא⟧"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וסמכיהון תלתא : [ול/]"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3171,
+        "y": 0.3339
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 625,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.4128,
+        "target_y_rel": 0.3376,
+        "w": 1131,
+        "x": 1512,
+        "y": 1217
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1512,1217,1131,625/1131,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L036",
+      "line_in_column": 6,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לאתף תצוהאה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואף תצוהאה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואתה תצוה את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אותך . תצוחאת"
+        }
+      ],
+      "review_id": "rev_00035",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.4128,
+        "y": 0.3376
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 627,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3381,
+        "target_y_rel": 0.3126,
+        "w": 1173,
+        "x": 2735,
+        "y": 3015
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2735,3015,1173,627/1173,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כל עמודי דרתא [סחס/']"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כל עמודי דרתא סחסה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "כל עמודי דלתא סחכח"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "כל עמודי דרתא סחסח׳"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3381,
+        "y": 0.3126
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 605,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3124,
+        "target_y_rel": 0.3669,
+        "w": 1171,
+        "x": 2768,
+        "y": 1713
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2768,1713,1171,605/1171,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דרתא פרסא עסרו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דרתא פרסא עסרץ"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "דרתא פרסא עסרין"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3124,
+        "y": 0.3669
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 652,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3175,
+        "target_y_rel": 0.3405,
+        "w": 1012,
+        "x": 374,
+        "y": 3150
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/374,3150,1012,652/1012,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L078",
+      "line_in_column": 18,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ראש למית עמיה רות"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דאשלמית עמיה רוח"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ראש למית עמיה רוח"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ראשלמית עמיה רוח"
+        }
+      ],
+      "review_id": "rev_00077",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3175,
+        "y": 0.3405
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 606,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3416,
+        "target_y_rel": 0.3218,
+        "w": 1146,
+        "x": 1507,
+        "y": 1533
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1507,1533,1146,606/1146,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L038",
+      "line_in_column": 8,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ישראל דקחו אליך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ישראל ויקחו אליך"
+        }
+      ],
+      "review_id": "rev_00037",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3416,
+        "y": 0.3218
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 627,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3381,
+        "target_y_rel": 0.2982,
+        "w": 1000,
+        "x": 382,
+        "y": 2826
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/382,2826,1000,627/1000,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L076",
+      "line_in_column": 16,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לכהנו לי ואת תמליל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לכהני לי ואת המליל"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לכהני לי: ואת המליל"
+        }
+      ],
+      "review_id": "rev_00075",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3381,
+        "y": 0.2982
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 630,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3206,
+        "target_y_rel": 0.3429,
+        "w": 1158,
+        "x": 1494,
+        "y": 1839
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1494,1839,1158,630/1158,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L040",
+      "line_in_column": 10,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "להעלות נר תמיד : ואת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "להעלתנר תמיד : ואת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "להעל: צר תמיד : ואת"
+        },
+        {
+          "option_id": "opt_d",
           "text": "להעלת נר תמיד וא<נ>ת"
         }
       ],
       "review_id": "rev_00039",
       "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3206,
+        "y": 0.3429
+      },
       "tradition": "ashkenazi"
     },
     {
-      "crop_url": "",
+      "column": 3,
+      "crop_region": {
+        "h": 647,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3354,
+        "target_y_rel": 0.3246,
+        "w": 966,
+        "x": 411,
+        "y": 3793
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/411,3793,966,647/966,/0/default.jpg",
       "folio_id": "bsb-cod-hebr-2-98r",
-      "line_id": "L043",
+      "line_id": "L082",
+      "line_in_column": 22,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "כתישא לאנהרא לאד ~"
+          "text": "אשר יעשו חשן ואפיה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אשר יעשו חשן ואפיר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אשר יעשו חשן ואפוד"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אשר יעשו חשן ואפור"
         }
       ],
-      "review_id": "rev_00042",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00081",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3354,
+        "y": 0.3246
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 634,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3281,
+        "target_y_rel": 0.358,
+        "w": 966,
+        "x": 411,
+        "y": 3951
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/411,3951,966,634/966,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L083",
+      "line_in_column": 23,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ומעל ובתנת תשבן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ומעיל וכתנה תשבין"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ומעל וכתנת תשבין"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ומעיל וכתנת תשבץ"
+        }
+      ],
+      "review_id": "rev_00082",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3281,
+        "y": 0.358
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 579,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3575,
+        "target_y_rel": 0.2729,
+        "w": 1016,
+        "x": 365,
+        "y": 2371
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/365,2371,1016,579/1016,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L073",
+      "line_in_column": 13,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אל כל חכמי לב אשר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אל כל חכמי לכ אשר"
+        }
+      ],
+      "review_id": "rev_00072",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3575,
+        "y": 0.2729
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 624,
+        "img_h": 6560,
+        "img_w": 4837,
+        "target_h_rel": 0.3478,
+        "target_y_rel": 0.3446,
+        "w": 1131,
+        "x": 1526,
+        "y": 743
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1526,743,1131,624/1131,/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "line_id": "L033",
+      "line_in_column": 3,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "משכנא בכל פלחניה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "משכנא בכל פלחכה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "משכנא בכל פלחמה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מישכנא בכל פלחניה"
+        }
+      ],
+      "review_id": "rev_00032",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3478,
+        "y": 0.3446
+      },
       "tradition": "ashkenazi"
     }
   ],
+  "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
   "review_minutes": null,
   "schema_version": "5.1",
   "seed": 42,
   "shelfmark": "BSB Cod.hebr.2 f. 98r",
   "source_labels_exposed": false,
   "total_input_lines": 90,
-  "total_review_items": 10,
+  "total_review_items": 68,
   "verified_by": null,
   "verified_date": null
 }

@@ -1,0 +1,445 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-26938-16r",
+  "manuscript_id": "BL_Add_MS_26938",
+  "shelfmark": "BL Add MS 26938 f. 16r",
+  "tradition": "italian",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4313,
+    6702
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 14,
+  "gt_lines_total": 14,
+  "matched_lines": 14,
+  "mean_match_similarity": 0.9436,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        1273,
+        1294,
+        3664,
+        1532
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9375,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויהיו בני נח היינאים מן התבה שם וחם ויפת",
+        "rediscover_codex_biblia_ft": "ויהיו בני גח הינאים מן התבה שם וחם ויפת",
+        "BiblIA_01": "ויהיי בני גח הינאים מן התבה נום ירם ויפת"
+      },
+      "context_bbox": [
+        1177,
+        960,
+        3768,
+        1855
+      ],
+      "target_rel": {
+        "y": 0.3732,
+        "h": 0.2659
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        1306,
+        1552,
+        3672,
+        1795
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.96,
+      "candidates": {
+        "MiDRASH_Gen_01": "ולם הוא אבי כנען שלשה אלה בני נח",
+        "rediscover_codex_biblia_ft": "וים הוא אב ˙ כנען : שלשה אלה בני נח",
+        "BiblIA_01": "וים הוא אב ˙ כנען שלשוה אלה בני נח"
+      },
+      "context_bbox": [
+        1088,
+        1233,
+        3767,
+        2094
+      ],
+      "target_rel": {
+        "y": 0.3705,
+        "h": 0.2822
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        1183,
+        1795,
+        3660,
+        2033
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "ומאלה נפצה כל הארץ ייחל נח איש האדנוה",
+        "rediscover_codex_biblia_ft": "ומאלה נפצה כל הארץ : ויחל נח איש האדנוה",
+        "BiblIA_01": "ומאלה נפעה כל הארץ : ויחל נח איש האדנוה"
+      },
+      "context_bbox": [
+        1084,
+        1492,
+        3771,
+        2364
+      ],
+      "target_rel": {
+        "y": 0.3475,
+        "h": 0.2729
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        1249,
+        2045,
+        3672,
+        2304
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויטע כרם וישת מן היין וישכר ויתגל בתוך",
+        "rediscover_codex_biblia_ft": "וינע כרף : וישת מין הין וישכר ויתול בתיך",
+        "BiblIA_01": "וינע כרף וישת מין היין וישכר ייתגל בתיך"
+      },
+      "context_bbox": [
+        1086,
+        1730,
+        3769,
+        2615
+      ],
+      "target_rel": {
+        "y": 0.3559,
+        "h": 0.2927
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        1282,
+        2291,
+        3668,
+        2550
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9259,
+      "candidates": {
+        "MiDRASH_Gen_01": "אהלה וירא הם אבי כגען את ערות אביו",
+        "rediscover_codex_biblia_ft": "אהלה : וירא הם אבי כגען את ערות אביו",
+        "BiblIA_01": "אהלה : יירא הם אבי כנען את ערית אביו"
+      },
+      "context_bbox": [
+        1154,
+        1980,
+        3788,
+        2853
+      ],
+      "target_rel": {
+        "y": 0.3562,
+        "h": 0.2967
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        1323,
+        2554,
+        3693,
+        2788
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8966,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויגר לשני אחיו בחוץ וויקה שם ויפת את",
+        "rediscover_codex_biblia_ft": "וצד לשני אחיו בחוץ : ויקה שם ויפת את",
+        "BiblIA_01": "וצד לשני אחיו בחיץ : ויקף שם ויפת את"
+      },
+      "context_bbox": [
+        1076,
+        2233,
+        3788,
+        3101
+      ],
+      "target_rel": {
+        "y": 0.3698,
+        "h": 0.2696
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        1171,
+        2801,
+        3689,
+        3043
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9688,
+      "candidates": {
+        "MiDRASH_Gen_01": "השמלה וישימו על שכם שניהם וילכל אחרנית",
+        "rediscover_codex_biblia_ft": "השמלה וישציו על נכם שניהם וילכו אחרנית",
+        "BiblIA_01": "השמלה וישיצוי על שכם שניהם וילכו אחרנית"
+      },
+      "context_bbox": [
+        1070,
+        2494,
+        3798,
+        3337
+      ],
+      "target_rel": {
+        "y": 0.3642,
+        "h": 0.2871
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        1290,
+        3055,
+        3697,
+        3277
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.931,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויכסו את ערות אוניהם ופניהם אחרנית",
+        "rediscover_codex_biblia_ft": "ויכסו את ערות אגניהם ופניהם אחרני",
+        "BiblIA_01": "ויכסו את ערית אניהם ופניהם אחרנית"
+      },
+      "context_bbox": [
+        1075,
+        2745,
+        3801,
+        3604
+      ],
+      "target_rel": {
+        "y": 0.3609,
+        "h": 0.2584
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        1290,
+        3318,
+        3705,
+        3548
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9032,
+      "candidates": {
+        "MiDRASH_Gen_01": "וערות אביהם לא ראו וייקין נח נוינו וידע",
+        "rediscover_codex_biblia_ft": "וערות אביהם לא ראו : וייקץ נח מצו וידע",
+        "BiblIA_01": "וערות אביהם לא ראו וייקץ נח מצו וידע"
+      },
+      "context_bbox": [
+        1119,
+        2997,
+        3802,
+        3865
+      ],
+      "target_rel": {
+        "y": 0.3698,
+        "h": 0.265
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        1216,
+        3548,
+        3701,
+        3807
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9286,
+      "candidates": {
+        "MiDRASH_Gen_01": "את כל אשר עשה לו בגי הקטן : ויאמר ארור",
+        "rediscover_codex_biblia_ft": "את כל אשר עשה לי בנו הקנון : ויאמר ארור",
+        "BiblIA_01": "את כל אשר עשה לי בני הקנון : ויאמר ארור"
+      },
+      "context_bbox": [
+        1117,
+        3253,
+        3804,
+        4122
+      ],
+      "target_rel": {
+        "y": 0.3395,
+        "h": 0.298
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        1277,
+        3815,
+        3701,
+        4057
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "בגען עבד עברים יהיה לאחיו וויאמר ברוך",
+        "rediscover_codex_biblia_ft": "כגען עבד עברים יהיה לאחיו : ויאמר ברוך",
+        "BiblIA_01": "בגען עבד עברים יהיה לאחיו : ויאמר ברוך"
+      },
+      "context_bbox": [
+        1119,
+        3488,
+        3810,
+        4384
+      ],
+      "target_rel": {
+        "y": 0.365,
+        "h": 0.2701
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        1351,
+        4094,
+        3713,
+        4324
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "יהוה אלהי שם ויהי כנען עבד למו יפת",
+        "rediscover_codex_biblia_ft": "יהוה אלהי שם ויהי כנען עבד למו : יפת",
+        "BiblIA_01": "יהוה אלהי שם ויהי כנען עבד למו : יפת"
+      },
+      "context_bbox": [
+        1183,
+        3757,
+        3824,
+        4625
+      ],
+      "target_rel": {
+        "y": 0.3882,
+        "h": 0.265
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        1356,
+        4341,
+        3730,
+        4567
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+        "rediscover_codex_biblia_ft": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+        "BiblIA_01": "אלהים ליפת וישכן באהלי שם ויהי כנען"
+      },
+      "context_bbox": [
+        1219,
+        4038,
+        3841,
+        4922
+      ],
+      "target_rel": {
+        "y": 0.3428,
+        "h": 0.2557
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        1314,
+        4575,
+        3746,
+        4866
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8929,
+      "candidates": {
+        "MiDRASH_Gen_01": "עבד למו : ויחצח אחר המביל שלש מאות",
+        "rediscover_codex_biblia_ft": "עבד למו : ויחי גח אחר הניבול שלש מאות",
+        "BiblIA_01": "עבד לביו : ויחי גח אחר הנבול שלש מאת"
+      },
+      "context_bbox": [
+        1217,
+        4268,
+        3843,
+        5274
+      ],
+      "target_rel": {
+        "y": 0.3052,
+        "h": 0.2893
+      },
+      "crop_url": ""
+    }
+  ]
+}

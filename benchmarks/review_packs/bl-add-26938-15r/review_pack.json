@@ -1,46 +1,611 @@
 {
   "audit_rate": 0.1,
   "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "disagreement_items_total": 14,
+  "disagreement_only_items": 12,
+  "engines_count": 3,
   "folio_id": "bl-add-26938-15r",
   "full_line_audit_items": 2,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 2,
   "gt_status": "draft_agent_gt",
   "items": [
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 867,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2837,
+        "target_y_rel": 0.3749,
+        "w": 2662,
+        "x": 1185,
+        "y": 2702
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1185,2702,2662,867",
       "folio_id": "bl-add-26938-15r",
-      "line_id": "L013",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "יצאי התבה לכל חית הארץ והקמתי את"
+          "text": "ואתם פרו ורבו שרצו בארין ורבו בה : [ס]"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואתם פרו ורבו שריגו בארץ ורברבה : ⟦ס׳⟧"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואתם פרו ורבו שרצו בארץ ורבו בה ס"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ואתם פרו ורבו שרעו בארין ורבו בה : [ס׳]"
         }
       ],
-      "review_id": "rev_00012",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2837,
+        "y": 0.3749
+      },
       "tradition": "italian"
     },
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 826,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2785,
+        "target_y_rel": 0.3535,
+        "w": 2660,
+        "x": 1184,
+        "y": 1466
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1184,1466,2660,826",
       "folio_id": "bl-add-26938-15r",
-      "line_id": "L009",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
       "options": [
         {
           "option_id": "opt_a",
+          "text": "עשב נתת ˙ לכם את כל : אך בשר בנפשו דמו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עשב נתתי לכם את כל אך בשר בנפשו דמו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עשב נתת. לכם את כל אך בשר בנפשו דמו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "עשב נתת : לכנז את כל אד בשר בנתשו דנו"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2785,
+        "y": 0.3535
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 881,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2758,
+        "target_y_rel": 0.3712,
+        "w": 2728,
+        "x": 1121,
+        "y": 2194
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1121,2194,2728,881",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אחיו אדרש את נפש האדם שפך דם האדם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אחיו אדרש את נפש האדם : שכך דם האדם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אחיו אררש את נפנן האדם : שפך דם הארם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אחיו אד רש את נפנן האדם : שפך ים הארם"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2758,
+        "y": 0.3712
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 842,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2969,
+        "target_y_rel": 0.3468,
+        "w": 2665,
+        "x": 1208,
+        "y": 2965
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1208,2965,2665,842",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ייאמר אלהים אל נרן ואל בניו אתו לאמר :"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לאמר אלהים אל נח ואל בניו אתו לאמר :"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויאמר אלהים אל נרן ואל בניו אתו לאמר :"
+        },
+        {
+          "option_id": "opt_d",
           "text": "ויאמר אלהים אל נח ואל בניו אתו לאמר"
         }
       ],
       "review_id": "rev_00008",
-      "review_mode": "full_line_audit",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2969,
+        "y": 0.3468
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 876,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2854,
+        "target_y_rel": 0.3482,
+        "w": 2677,
+        "x": 1171,
+        "y": 2459
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1171,2459,2677,876",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בארם רניו ישפך כי בצלם עשה את הארם :"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "באדם דמו ישפך כי בצלם עשה את האדם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "באדם דניו ישפך כי בצלם עשה את האדם :"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "בארם דניו ישפך כי בצלם עשה את האדם :"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2854,
+        "y": 0.3482
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 941,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2657,
+        "target_y_rel": 0.3539,
+        "w": 2628,
+        "x": 1243,
+        "y": 3429
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1243,3429,2628,941",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אחריכם ואת כל נפש החיה אשר אתכם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אחריכם : ואת כל נפנן החיה אשר אתכם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אחריכם : ואת כל נפש החיה אשר אתכם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אחריכם : ואת כל נפנו החיה אשר אתכם"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2657,
+        "y": 0.3539
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 1104,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2908,
+        "target_y_rel": 0.3025,
+        "w": 2609,
+        "x": 1259,
+        "y": 4187
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1259,4187,2609,1104",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ברית : אתכם ולא יכרת כל בשר עוד [ממ/]"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בריתי אתכם ולא יכרת כל בשר עוד ממי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בריתי אתכם ולא יכרת כל כשר עוד ממ."
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2908,
+        "y": 0.3025
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 882,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2506,
+        "target_y_rel": 0.3605,
+        "w": 2732,
+        "x": 1119,
+        "y": 1937
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1119,1937,2732,882",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מיד כל חיה אדרשנו ומיד האדם מיד איש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מיד כל חיה אררשנו ונייד הארם מיל איש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מיר כל חיה אררשנו ונייד הארם מיד איש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "מיד כל חיה אררשנו וגייד האדם מיל איש"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2506,
+        "y": 0.3605
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 955,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2963,
+        "target_y_rel": 0.3236,
+        "w": 2624,
+        "x": 1247,
+        "y": 3958
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1247,3958,2624,955",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יצאי התבה לכל חית הארץ והקמתי את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "יצא . התכה לכל חית הארץ והקנית . את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "יעאי ההכה לכל חית הארץ : והקמת : את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "יצאי התכה לכל חית הארץ : והקמת ˙ את"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2963,
+        "y": 0.3236
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 929,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.282,
+        "target_y_rel": 0.395,
+        "w": 2728,
+        "x": 1115,
+        "y": 886
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1115,886,2728,929",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תרמש האדמה ובכל דגי הים בידכם נתנו כל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "תרמש האדמה ובכל רג˙ הים בירכם נתנו : כל"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "תרמש האדמה ובכל רגי הים בירכם נתנו : כל"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "תדמש האדמה ובכל דגי הים בידכם נתנו כל"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.282,
+        "y": 0.395
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 847,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2656,
+        "target_y_rel": 0.3861,
+        "w": 2724,
+        "x": 1119,
+        "y": 1197
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1119,1197,2724,847",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "רמש אשר הוא ח לכם יהיה לאכלה כי רם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "רמש אשר הוא חי לכם יהיה לאכלה כירק"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "למש אשר הוא ר לכח יהיה לאכלה כי רק"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2656,
+        "y": 0.3861
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 928,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.3006,
+        "target_y_rel": 0.3631,
+        "w": 2626,
+        "x": 1246,
+        "y": 3692
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1246,3692,2626,928",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בעוף בבהנה ובכל חית הארץ אתכם מכל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בעוף בבהמה ובכל חית הארץ אתכם מכל"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בעיף בבהמה ובכל חית הארץ אתכם מכל"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3006,
+        "y": 0.3631
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 838,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2888,
+        "target_y_rel": 0.3508,
+        "w": 2728,
+        "x": 1121,
+        "y": 1698
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1121,1698,2728,838",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L004",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לא תאכלו : ואך את דמכם לנפשתיכם אדרש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לא תאכלו : ואר את דמכם לנפשתיכם אדרש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לא תאכלו ואך את דמכם לנפשתיכם אדרש"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2888,
+        "y": 0.3508
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 883,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2877,
+        "target_y_rel": 0.3375,
+        "w": 2663,
+        "x": 1209,
+        "y": 3193
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0036.jpg#xywh=1209,3193,2663,883",
+      "folio_id": "bl-add-26938-15r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואני הנג ˙ מקים את כייתי אתכם ואת זרעכם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואנ׳ הנו ˙ מקים את בייתי אתכם ואת ורעכנםה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואני הנני מקים את בריתי אתכם ואת זרעכם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ואני הנני מקים את כריתי אתכם ואת ורעכם"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2877,
+        "y": 0.3375
+      },
       "tradition": "italian"
     }
   ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
   "review_minutes": null,
   "schema_version": "5.1",
   "seed": 42,
   "shelfmark": "BL Add MS 26938 f. 15r",
   "source_labels_exposed": false,
   "total_input_lines": 14,
-  "total_review_items": 2,
+  "total_review_items": 14,
   "verified_by": null,
   "verified_date": null
 }

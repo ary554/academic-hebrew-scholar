@@ -1,0 +1,2725 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bsb-cod-hebr-2-98r",
+  "manuscript_id": "BSB_Cod.hebr.2",
+  "shelfmark": "BSB Cod.hebr.2 f. 98r",
+  "tradition": "ashkenazi",
+  "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/full/full/0/default.jpg",
+  "crop_delivery_mode": "iiif_region",
+  "image_dimensions": [
+    4837,
+    6560
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 90,
+  "gt_lines_total": 90,
+  "matched_lines": 90,
+  "mean_match_similarity": 0.9595,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        2852,
+        691,
+        3865,
+        861
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "סרדין עמודיהון תלתא",
+        "rediscover_codex_biblia_ft": "סרדין עמודיהון תלתא",
+        "BiblIA_01": "סרדין עמודיהון תלתא"
+      },
+      "context_bbox": [
+        2811,
+        454,
+        3915,
+        1074
+      ],
+      "target_rel": {
+        "y": 0.3823,
+        "h": 0.2742
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2811,454,1104,620/1104,/0/default.jpg"
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        2870,
+        843,
+        3874,
+        1032
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "וסמכיהון תלתא : ⟦ולא⟧",
+        "rediscover_codex_biblia_ft": "וסמכיהון תלתא : [ול/]",
+        "BiblIA_01": "וסמכיהון תלתא : [ול/]"
+      },
+      "context_bbox": [
+        2812,
+        644,
+        3914,
+        1240
+      ],
+      "target_rel": {
+        "y": 0.3339,
+        "h": 0.3171
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2812,644,1102,596/1102,/0/default.jpg"
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        2852,
+        1000,
+        3870,
+        1193
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ולשער החצר מסד .",
+        "rediscover_codex_biblia_ft": "ולשער החצר מסך ˙",
+        "BiblIA_01": "ולשער החצר מסך :"
+      },
+      "context_bbox": [
+        2811,
+        795,
+        3915,
+        1375
+      ],
+      "target_rel": {
+        "y": 0.3534,
+        "h": 0.3328
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2811,795,1104,580/1104,/0/default.jpg"
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        2861,
+        1147,
+        3870,
+        1327
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "עשרים אמה תכלת",
+        "rediscover_codex_biblia_ft": "עשרים אמה תכלת",
+        "BiblIA_01": "עשרים אמה תכלת"
+      },
+      "context_bbox": [
+        2788,
+        955,
+        3928,
+        1542
+      ],
+      "target_rel": {
+        "y": 0.3271,
+        "h": 0.3066
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2788,955,1140,587/1140,/0/default.jpg"
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        2828,
+        1281,
+        3888,
+        1497
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "וארגמן ותולעת שנית",
+        "rediscover_codex_biblia_ft": "וארגמן ותולעת שני [/]",
+        "BiblIA_01": "וארגמן ותולעת שני [/]"
+      },
+      "context_bbox": [
+        2786,
+        1093,
+        3935,
+        1703
+      ],
+      "target_rel": {
+        "y": 0.3082,
+        "h": 0.3541
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2786,1093,1149,610/1149,/0/default.jpg"
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        2852,
+        1470,
+        3893,
+        1649
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ושש משזר מעשה",
+        "rediscover_codex_biblia_ft": "ושש משזר מעשה",
+        "BiblIA_01": "ושש משזר מעשה"
+      },
+      "context_bbox": [
+        2786,
+        1236,
+        3935,
+        1860
+      ],
+      "target_rel": {
+        "y": 0.375,
+        "h": 0.2869
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2786,1236,1149,624/1149,/0/default.jpg"
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        2861,
+        1622,
+        3893,
+        1815
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "רקם עמדיהם ארבעה",
+        "rediscover_codex_biblia_ft": "רקם עמדיהם ארבעה",
+        "BiblIA_01": "רקם עמדיהם ארבעה"
+      },
+      "context_bbox": [
+        2801,
+        1422,
+        3934,
+        2020
+      ],
+      "target_rel": {
+        "y": 0.3344,
+        "h": 0.3227
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2801,1422,1133,598/1133,/0/default.jpg"
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        2842,
+        1760,
+        3893,
+        1972
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואדניהם ארבעה : ולתר",
+        "rediscover_codex_biblia_ft": "ואדניהם ארבעה : ולתר",
+        "BiblIA_01": "ואדניהם ארבעה : ולתר"
+      },
+      "context_bbox": [
+        2800,
+        1569,
+        3939,
+        2177
+      ],
+      "target_rel": {
+        "y": 0.3141,
+        "h": 0.3487
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2800,1569,1139,608/1139,/0/default.jpg"
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        2856,
+        1935,
+        3897,
+        2124
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8462,
+      "candidates": {
+        "MiDRASH_Gen_01": "דרתא פרסא עסרו",
+        "rediscover_codex_biblia_ft": "דרתא פרסא עסרץ",
+        "BiblIA_01": "דרתא פרסא עסרץ"
+      },
+      "context_bbox": [
+        2768,
+        1713,
+        3939,
+        2318
+      ],
+      "target_rel": {
+        "y": 0.3669,
+        "h": 0.3124
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2768,1713,1171,605/1171,/0/default.jpg"
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        2810,
+        2087,
+        3883,
+        2271
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אמין דתכלא וארגונא",
+        "rediscover_codex_biblia_ft": "אמין דתכלא וארגונא",
+        "BiblIA_01": "אמין דתכלא וארגונא"
+      },
+      "context_bbox": [
+        2767,
+        1889,
+        3940,
+        2483
+      ],
+      "target_rel": {
+        "y": 0.3333,
+        "h": 0.3098
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2767,1889,1173,594/1173,/0/default.jpg"
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        2815,
+        2248,
+        3888,
+        2437
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "וצבע זהורי וכוץ שזיר",
+        "rediscover_codex_biblia_ft": "וצבע זהורי ובוץ שזיר",
+        "BiblIA_01": "וצבע זהורי ובוץ שזיר"
+      },
+      "context_bbox": [
+        2767,
+        2040,
+        3931,
+        2650
+      ],
+      "target_rel": {
+        "y": 0.341,
+        "h": 0.3098
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2767,2040,1164,610/1164,/0/default.jpg"
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        2842,
+        2409,
+        3888,
+        2603
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8571,
+      "candidates": {
+        "MiDRASH_Gen_01": "עבד ציור עמריהון ⟦/⟧",
+        "rediscover_codex_biblia_ft": "עבד ציור עמדיהון [/]",
+        "BiblIA_01": "עבד ציור עמדיהון [/]"
+      },
+      "context_bbox": [
+        2768,
+        2200,
+        3930,
+        2821
+      ],
+      "target_rel": {
+        "y": 0.3366,
+        "h": 0.3124
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2768,2200,1162,621/1162,/0/default.jpg"
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        2810,
+        2557,
+        3874,
+        2773
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9412,
+      "candidates": {
+        "MiDRASH_Gen_01": "ארבעה וסמכיהון ארב'",
+        "rediscover_codex_biblia_ft": "ארבעה וסמכיהון [ארב /]",
+        "BiblIA_01": "ארבעה וסמכיהון ארב :]"
+      },
+      "context_bbox": [
+        2767,
+        2355,
+        3931,
+        2984
+      ],
+      "target_rel": {
+        "y": 0.3211,
+        "h": 0.3434
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2767,2355,1164,629/1164,/0/default.jpg"
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        2838,
+        2736,
+        3870,
+        2930
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "כל עמדי החצר סביב",
+        "rediscover_codex_biblia_ft": "כל עמדי החצר סביב",
+        "BiblIA_01": "כל עמדי החצר סביב"
+      },
+      "context_bbox": [
+        2769,
+        2509,
+        3915,
+        3148
+      ],
+      "target_rel": {
+        "y": 0.3552,
+        "h": 0.3036
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2769,2509,1146,639/1146,/0/default.jpg"
+    },
+    {
+      "line_id": "L015",
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "bbox": [
+        2833,
+        2888,
+        3856,
+        3100
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "מחשקים כסף וויהם",
+        "rediscover_codex_biblia_ft": "מחשקים כסף וויהם",
+        "BiblIA_01": "מתשקים כסף וויהם"
+      },
+      "context_bbox": [
+        2774,
+        2683,
+        3911,
+        3315
+      ],
+      "target_rel": {
+        "y": 0.3244,
+        "h": 0.3354
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2774,2683,1137,632/1137,/0/default.jpg"
+    },
+    {
+      "line_id": "L016",
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "bbox": [
+        2815,
+        3068,
+        3865,
+        3262
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "כסף וארניהם נחשת",
+        "rediscover_codex_biblia_ft": "כסף ואדניהם נחשת :",
+        "BiblIA_01": "כסף וארניהם נחשת :"
+      },
+      "context_bbox": [
+        2736,
+        2840,
+        3907,
+        3471
+      ],
+      "target_rel": {
+        "y": 0.3613,
+        "h": 0.3074
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2736,2840,1171,631/1171,/0/default.jpg"
+    },
+    {
+      "line_id": "L017",
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "bbox": [
+        2778,
+        3211,
+        3860,
+        3423
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "כל עמודי דרתא סחסה",
+        "rediscover_codex_biblia_ft": "כל עמודי דרתא [סחס/']",
+        "BiblIA_01": "כל עמודי דלתא סחכח"
+      },
+      "context_bbox": [
+        2735,
+        3015,
+        3908,
+        3642
+      ],
+      "target_rel": {
+        "y": 0.3126,
+        "h": 0.3381
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2735,3015,1173,627/1173,/0/default.jpg"
+    },
+    {
+      "line_id": "L018",
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "bbox": [
+        2810,
+        3391,
+        3860,
+        3589
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.875,
+      "candidates": {
+        "MiDRASH_Gen_01": "מכבשין כסף וריהון",
+        "rediscover_codex_biblia_ft": "מכבשין כסף וייהון",
+        "BiblIA_01": "מכבשין כשף וריהון"
+      },
+      "context_bbox": [
+        2722,
+        3161,
+        3902,
+        3818
+      ],
+      "target_rel": {
+        "y": 0.3501,
+        "h": 0.3014
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2722,3161,1180,657/1180,/0/default.jpg"
+    },
+    {
+      "line_id": "L019",
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "bbox": [
+        2764,
+        3538,
+        3851,
+        3768
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8824,
+      "candidates": {
+        "MiDRASH_Gen_01": "דכסף וסמכיהון דנחשו",
+        "rediscover_codex_biblia_ft": "דככף וסמכיהון דנחש :",
+        "BiblIA_01": "דככף וכמכיהון דנחש :"
+      },
+      "context_bbox": [
+        2721,
+        3333,
+        3903,
+        3965
+      ],
+      "target_rel": {
+        "y": 0.3244,
+        "h": 0.3639
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2721,3333,1182,632/1182,/0/default.jpg"
+    },
+    {
+      "line_id": "L020",
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "bbox": [
+        2792,
+        3713,
+        3842,
+        3907
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ארד החצר מאה",
+        "rediscover_codex_biblia_ft": "ארך החצר מאה",
+        "BiblIA_01": "ארך החצר מאה"
+      },
+      "context_bbox": [
+        2722,
+        3490,
+        3893,
+        4120
+      ],
+      "target_rel": {
+        "y": 0.354,
+        "h": 0.3079
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2722,3490,1171,630/1171,/0/default.jpg"
+    },
+    {
+      "line_id": "L021",
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "bbox": [
+        2796,
+        3883,
+        3842,
+        4072
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "באמה ורחם חמשים",
+        "rediscover_codex_biblia_ft": "כאמה ורחב חמשים",
+        "BiblIA_01": "באמה ורחב חמשים"
+      },
+      "context_bbox": [
+        2750,
+        3666,
+        3884,
+        4285
+      ],
+      "target_rel": {
+        "y": 0.3506,
+        "h": 0.3053
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2750,3666,1134,619/1134,/0/default.jpg"
+    },
+    {
+      "line_id": "L022",
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "bbox": [
+        2801,
+        4031,
+        3837,
+        4238
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בחמשים וקמה חמש",
+        "rediscover_codex_biblia_ft": "בחמשים וקמה חמש",
+        "BiblIA_01": "בחמשים וקמה חמש"
+      },
+      "context_bbox": [
+        2755,
+        3831,
+        3883,
+        4447
+      ],
+      "target_rel": {
+        "y": 0.3247,
+        "h": 0.336
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2755,3831,1128,616/1128,/0/default.jpg"
+    },
+    {
+      "line_id": "L023",
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "bbox": [
+        2796,
+        4206,
+        3819,
+        4395
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אמות שש משזר",
+        "rediscover_codex_biblia_ft": "אמות שש משזר",
+        "BiblIA_01": "אמות שש משזר"
+      },
+      "context_bbox": [
+        2755,
+        3984,
+        3878,
+        4603
+      ],
+      "target_rel": {
+        "y": 0.3586,
+        "h": 0.3053
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2755,3984,1123,619/1123,/0/default.jpg"
+    },
+    {
+      "line_id": "L024",
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "bbox": [
+        2801,
+        4363,
+        3828,
+        4556
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואדניהם נחשת : ארכ'",
+        "rediscover_codex_biblia_ft": "ואדניהם נחשת : ארב",
+        "BiblIA_01": "ואדניהם נחשת : ארכ"
+      },
+      "context_bbox": [
+        2751,
+        4158,
+        3869,
+        4747
+      ],
+      "target_rel": {
+        "y": 0.348,
+        "h": 0.3277
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2751,4158,1118,589/1118,/0/default.jpg"
+    },
+    {
+      "line_id": "L025",
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "bbox": [
+        2792,
+        4533,
+        3828,
+        4699
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "דדרתא מאה באמין ⟦/⟧",
+        "rediscover_codex_biblia_ft": "דדרתא מאה באמין [/]",
+        "BiblIA_01": "דדרתא מאה באמין [/]"
+      },
+      "context_bbox": [
+        2746,
+        4321,
+        3869,
+        4911
+      ],
+      "target_rel": {
+        "y": 0.3593,
+        "h": 0.2814
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2746,4321,1123,590/1123,/0/default.jpg"
+    },
+    {
+      "line_id": "L026",
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "bbox": [
+        2787,
+        4662,
+        3814,
+        4869
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ופתיא חמשין בחמש",
+        "rediscover_codex_biblia_ft": "ופתיא חמשין בחמש",
+        "BiblIA_01": "ופתיא חמשין בחמש"
+      },
+      "context_bbox": [
+        2746,
+        4481,
+        3869,
+        5106
+      ],
+      "target_rel": {
+        "y": 0.2896,
+        "h": 0.3312
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2746,4481,1123,625/1123,/0/default.jpg"
+    },
+    {
+      "line_id": "L027",
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "bbox": [
+        2805,
+        4837,
+        3810,
+        5054
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9231,
+      "candidates": {
+        "MiDRASH_Gen_01": "ורומא חמש אמין ⟦/⟧",
+        "rediscover_codex_biblia_ft": "ורומא חמש אמין [/]",
+        "BiblIA_01": "ורומא חמש אמין [/]"
+      },
+      "context_bbox": [
+        2747,
+        4608,
+        3864,
+        5250
+      ],
+      "target_rel": {
+        "y": 0.3567,
+        "h": 0.338
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2747,4608,1117,642/1117,/0/default.jpg"
+    },
+    {
+      "line_id": "L028",
+      "reading_order": 28,
+      "column": 1,
+      "line_in_column": 28,
+      "bbox": [
+        2810,
+        5012,
+        3824,
+        5196
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9412,
+      "candidates": {
+        "MiDRASH_Gen_01": "דברן שזיר וסמכיהון",
+        "rediscover_codex_biblia_ft": "דבוץ שזיר וסמכיהון",
+        "BiblIA_01": "דבין שזיר וסמכיהון"
+      },
+      "context_bbox": [
+        2764,
+        4791,
+        3869,
+        5413
+      ],
+      "target_rel": {
+        "y": 0.3553,
+        "h": 0.2958
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2764,4791,1105,622/1105,/0/default.jpg"
+    },
+    {
+      "line_id": "L029",
+      "reading_order": 29,
+      "column": 1,
+      "line_in_column": 29,
+      "bbox": [
+        2805,
+        5141,
+        3828,
+        5367
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "דנחשא : לכל כלי ⟦המז⟧",
+        "rediscover_codex_biblia_ft": "דנחשא : לכל כלי [המ/]",
+        "BiblIA_01": "רנחשא : לכל כלי [המ/]"
+      },
+      "context_bbox": [
+        2751,
+        4956,
+        3874,
+        5589
+      ],
+      "target_rel": {
+        "y": 0.2923,
+        "h": 0.357
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2751,4956,1123,633/1123,/0/default.jpg"
+    },
+    {
+      "line_id": "L030",
+      "reading_order": 30,
+      "column": 1,
+      "line_in_column": 30,
+      "bbox": [
+        2792,
+        5298,
+        3833,
+        5533
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "המשכן בכל עבדתו",
+        "rediscover_codex_biblia_ft": "המשכן בכל עבדתו",
+        "BiblIA_01": "המשכן בכל עבדתו"
+      },
+      "context_bbox": [
+        2750,
+        5082,
+        3875,
+        5862
+      ],
+      "target_rel": {
+        "y": 0.2769,
+        "h": 0.3013
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/2750,5082,1125,780/1125,/0/default.jpg"
+    },
+    {
+      "line_id": "L031",
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 1,
+      "bbox": [
+        1603,
+        645,
+        2603,
+        861
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9375,
+      "candidates": {
+        "MiDRASH_Gen_01": "וכל יתדתיו וכל יתרת",
+        "rediscover_codex_biblia_ft": "וכל יתדתיו וכל יתות",
+        "BiblIA_01": "וכל יתדתו וכל יתוה :"
+      },
+      "context_bbox": [
+        1563,
+        343,
+        2657,
+        1081
+      ],
+      "target_rel": {
+        "y": 0.4092,
+        "h": 0.2927
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1563,343,1094,738/1094,/0/default.jpg"
+    },
+    {
+      "line_id": "L032",
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 2,
+      "bbox": [
+        1603,
+        797,
+        2617,
+        1027
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "החצר נחשת : לכל ⟦מנ'⟧",
+        "rediscover_codex_biblia_ft": "החצר נחשת : לכל [מני]",
+        "BiblIA_01": "הדצר נחשת : לכל מני"
+      },
+      "context_bbox": [
+        1562,
+        587,
+        2658,
+        1233
+      ],
+      "target_rel": {
+        "y": 0.3251,
+        "h": 0.356
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1562,587,1096,646/1096,/0/default.jpg"
+    },
+    {
+      "line_id": "L033",
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 3,
+      "bbox": [
+        1603,
+        958,
+        2607,
+        1175
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "משכנא בכל פלחכה",
+        "rediscover_codex_biblia_ft": "משכנא בכל פלחניה",
+        "BiblIA_01": "משכנא בכל פלחמה"
+      },
+      "context_bbox": [
+        1526,
+        743,
+        2657,
+        1367
+      ],
+      "target_rel": {
+        "y": 0.3446,
+        "h": 0.3478
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1526,743,1131,624/1131,/0/default.jpg"
+    },
+    {
+      "line_id": "L034",
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 4,
+      "bbox": [
+        1566,
+        1115,
+        2607,
+        1313
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "וכל סכוהי וכל סכי דרה",
+        "rediscover_codex_biblia_ft": "וכל סכוהי וכל סכי דרת",
+        "BiblIA_01": "וכל סכוהי וכל סכי דרת"
+      },
+      "context_bbox": [
+        1524,
+        908,
+        2649,
+        1510
+      ],
+      "target_rel": {
+        "y": 0.3439,
+        "h": 0.3289
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1524,908,1125,602/1125,/0/default.jpg"
+    },
+    {
+      "line_id": "L035",
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 5,
+      "bbox": [
+        1658,
+        1281,
+        2603,
+        1460
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "דנחשא : פ'",
+        "rediscover_codex_biblia_ft": "דנחשא : פ' ˙",
+        "BiblIA_01": "תחשא : פ' ˙"
+      },
+      "context_bbox": [
+        1514,
+        1070,
+        2645,
+        1731
+      ],
+      "target_rel": {
+        "y": 0.3192,
+        "h": 0.2708
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1514,1070,1131,661/1131,/0/default.jpg"
+    },
+    {
+      "line_id": "L036",
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 6,
+      "bbox": [
+        1552,
+        1428,
+        2547,
+        1686
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.7,
+      "candidates": {
+        "MiDRASH_Gen_01": "אותך . תצוחאת",
+        "rediscover_codex_biblia_ft": "לאתף תצוהאה",
+        "BiblIA_01": "ואף תצוהאה"
+      },
+      "context_bbox": [
+        1512,
+        1217,
+        2643,
+        1842
+      ],
+      "target_rel": {
+        "y": 0.3376,
+        "h": 0.4128
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1512,1217,1131,625/1131,/0/default.jpg"
+    },
+    {
+      "line_id": "L037",
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 7,
+      "bbox": [
+        1571,
+        1585,
+        2036,
+        1778
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בני יש",
+        "rediscover_codex_biblia_ft": "בני [יש/]",
+        "BiblIA_01": "בני [יש/]"
+      },
+      "context_bbox": [
+        1516,
+        1380,
+        2620,
+        1983
+      ],
+      "target_rel": {
+        "y": 0.34,
+        "h": 0.3201
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1516,1380,1104,603/1104,/0/default.jpg"
+    },
+    {
+      "line_id": "L038",
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 8,
+      "bbox": [
+        1571,
+        1728,
+        2584,
+        1935
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ישראל דקחו אליך",
+        "rediscover_codex_biblia_ft": "ישראל ויקחו אליך",
+        "BiblIA_01": "ישראל ויקחו אליך"
+      },
+      "context_bbox": [
+        1507,
+        1533,
+        2653,
+        2139
+      ],
+      "target_rel": {
+        "y": 0.3218,
+        "h": 0.3416
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1507,1533,1146,606/1146,/0/default.jpg"
+    },
+    {
+      "line_id": "L039",
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 9,
+      "bbox": [
+        1548,
+        1889,
+        2612,
+        2087
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9412,
+      "candidates": {
+        "MiDRASH_Gen_01": "שמן זית זד כתית למאור",
+        "rediscover_codex_biblia_ft": "שמג זית זך כתית למאור",
+        "BiblIA_01": "שמן זית זד בתית למאור"
+      },
+      "context_bbox": [
+        1505,
+        1678,
+        2655,
+        2307
+      ],
+      "target_rel": {
+        "y": 0.3355,
+        "h": 0.3148
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1505,1678,1150,629/1150,/0/default.jpg"
+    },
+    {
+      "line_id": "L040",
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 10,
+      "bbox": [
+        1562,
+        2055,
+        2566,
+        2257
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "להעלות נר תמיד : ואת",
+        "rediscover_codex_biblia_ft": "להעלתנר תמיד : ואת",
+        "BiblIA_01": "להעל: צר תמיד : ואת"
+      },
+      "context_bbox": [
+        1494,
+        1839,
+        2652,
+        2469
+      ],
+      "target_rel": {
+        "y": 0.3429,
+        "h": 0.3206
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1494,1839,1158,630/1158,/0/default.jpg"
+    },
+    {
+      "line_id": "L041",
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 11,
+      "bbox": [
+        1534,
+        2211,
+        2580,
+        2419
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "תפקריית פני ישר' ויסכון",
+        "rediscover_codex_biblia_ft": "תפקד ית בני ישר ויסבון",
+        "BiblIA_01": "תפקד ית פני ישר ויסבון"
+      },
+      "context_bbox": [
+        1492,
+        2003,
+        2622,
+        2632
+      ],
+      "target_rel": {
+        "y": 0.3307,
+        "h": 0.3307
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1492,2003,1130,629/1130,/0/default.jpg"
+    },
+    {
+      "line_id": "L042",
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 12,
+      "bbox": [
+        1575,
+        2386,
+        2575,
+        2580
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9231,
+      "candidates": {
+        "MiDRASH_Gen_01": "לך משה זירא דביא",
+        "rediscover_codex_biblia_ft": "לך משה זיתא דביא",
+        "BiblIA_01": "לך משח זיתא דביא"
+      },
+      "context_bbox": [
+        1494,
+        2163,
+        2624,
+        2798
+      ],
+      "target_rel": {
+        "y": 0.3512,
+        "h": 0.3055
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1494,2163,1130,635/1130,/0/default.jpg"
+    },
+    {
+      "line_id": "L043",
+      "reading_order": 43,
+      "column": 2,
+      "line_in_column": 13,
+      "bbox": [
+        1557,
+        2534,
+        2584,
+        2750
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9286,
+      "candidates": {
+        "MiDRASH_Gen_01": "כתישא לאנהרא לאח",
+        "rediscover_codex_biblia_ft": "כתישא לאנהרא [לא/]",
+        "BiblIA_01": "פתישא לאנהרוא [לאו/]"
+      },
+      "context_bbox": [
+        1516,
+        2332,
+        2625,
+        2965
+      ],
+      "target_rel": {
+        "y": 0.3191,
+        "h": 0.3412
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1516,2332,1109,633/1109,/0/default.jpg"
+    },
+    {
+      "line_id": "L044",
+      "reading_order": 44,
+      "column": 2,
+      "line_in_column": 14,
+      "bbox": [
+        1557,
+        2704,
+        2561,
+        2911
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8462,
+      "candidates": {
+        "MiDRASH_Gen_01": "לאדלקא ביצינהא",
+        "rediscover_codex_biblia_ft": "לאדלקא ביצינהא",
+        "BiblIA_01": "לאדלקא ביצינהא"
+      },
+      "context_bbox": [
+        1503,
+        2482,
+        2624,
+        3111
+      ],
+      "target_rel": {
+        "y": 0.3529,
+        "h": 0.3291
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1503,2482,1121,629/1121,/0/default.jpg"
+    },
+    {
+      "line_id": "L045",
+      "reading_order": 45,
+      "column": 2,
+      "line_in_column": 15,
+      "bbox": [
+        1543,
+        2875,
+        2584,
+        3059
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "תרירא : באהל מועד",
+        "rediscover_codex_biblia_ft": "תדירא : באהל מועד",
+        "BiblIA_01": "תדירא : באהל מועד"
+      },
+      "context_bbox": [
+        1501,
+        2658,
+        2631,
+        3289
+      ],
+      "target_rel": {
+        "y": 0.3439,
+        "h": 0.2916
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,2658,1130,631/1130,/0/default.jpg"
+    },
+    {
+      "line_id": "L046",
+      "reading_order": 46,
+      "column": 2,
+      "line_in_column": 16,
+      "bbox": [
+        1543,
+        3031,
+        2589,
+        3243
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "מחרץ לפרכת אשר",
+        "rediscover_codex_biblia_ft": "מחרץ לפרכת אשר",
+        "BiblIA_01": "מחוץ לפרכת אשר"
+      },
+      "context_bbox": [
+        1501,
+        2822,
+        2631,
+        3453
+      ],
+      "target_rel": {
+        "y": 0.3312,
+        "h": 0.336
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,2822,1130,631/1130,/0/default.jpg"
+    },
+    {
+      "line_id": "L047",
+      "reading_order": 47,
+      "column": 2,
+      "line_in_column": 17,
+      "bbox": [
+        1548,
+        3197,
+        2589,
+        3400
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "על העדת יערד אתו",
+        "rediscover_codex_biblia_ft": "על העדת יערך אתו",
+        "BiblIA_01": "על הפדת יערך אתו"
+      },
+      "context_bbox": [
+        1501,
+        2980,
+        2631,
+        3635
+      ],
+      "target_rel": {
+        "y": 0.3313,
+        "h": 0.3099
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,2980,1130,655/1130,/0/default.jpg"
+    },
+    {
+      "line_id": "L048",
+      "reading_order": 48,
+      "column": 2,
+      "line_in_column": 18,
+      "bbox": [
+        1543,
+        3377,
+        2584,
+        3584
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אהרן ובניו מערב עד",
+        "rediscover_codex_biblia_ft": "אהרן ובניו מערב עד",
+        "BiblIA_01": "אהרן ובניו מערב עד"
+      },
+      "context_bbox": [
+        1501,
+        3145,
+        2631,
+        3793
+      ],
+      "target_rel": {
+        "y": 0.358,
+        "h": 0.3194
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,3145,1130,648/1130,/0/default.jpg"
+    },
+    {
+      "line_id": "L049",
+      "reading_order": 49,
+      "column": 2,
+      "line_in_column": 19,
+      "bbox": [
+        1548,
+        3547,
+        2571,
+        3741
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בקר לפני יהוה חקת",
+        "rediscover_codex_biblia_ft": "בקר לפני יהוה חקת",
+        "BiblIA_01": "בקר לפני יהוה חקת"
+      },
+      "context_bbox": [
+        1502,
+        3329,
+        2625,
+        3955
+      ],
+      "target_rel": {
+        "y": 0.3482,
+        "h": 0.3099
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1502,3329,1123,626/1123,/0/default.jpg"
+    },
+    {
+      "line_id": "L050",
+      "reading_order": 50,
+      "column": 2,
+      "line_in_column": 20,
+      "bbox": [
+        1543,
+        3695,
+        2584,
+        3907
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "עולם לדרתם מאת בני",
+        "rediscover_codex_biblia_ft": "עולם לדרתם מאת בני",
+        "BiblIA_01": "עולם לדרתם מאת בני"
+      },
+      "context_bbox": [
+        1501,
+        3494,
+        2626,
+        4125
+      ],
+      "target_rel": {
+        "y": 0.3185,
+        "h": 0.336
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1501,3494,1125,631/1125,/0/default.jpg"
+    },
+    {
+      "line_id": "L051",
+      "reading_order": 51,
+      "column": 2,
+      "line_in_column": 21,
+      "bbox": [
+        1552,
+        3851,
+        2566,
+        4072
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ישראל במשכן ומנא",
+        "rediscover_codex_biblia_ft": "ישראל : במשכן ומנא'",
+        "BiblIA_01": "ישראל : במשכן זמנא"
+      },
+      "context_bbox": [
+        1502,
+        3640,
+        2625,
+        4279
+      ],
+      "target_rel": {
+        "y": 0.3302,
+        "h": 0.3459
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1502,3640,1123,639/1123,/0/default.jpg"
+    },
+    {
+      "line_id": "L052",
+      "reading_order": 52,
+      "column": 2,
+      "line_in_column": 22,
+      "bbox": [
+        1543,
+        4012,
+        2571,
+        4224
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "מכרא לפרכתא דעל",
+        "rediscover_codex_biblia_ft": "מברא לפרכתא דעל",
+        "BiblIA_01": "מברא לפרכתא דעל"
+      },
+      "context_bbox": [
+        1502,
+        3798,
+        2612,
+        4425
+      ],
+      "target_rel": {
+        "y": 0.3413,
+        "h": 0.3381
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1502,3798,1110,627/1110,/0/default.jpg"
+    },
+    {
+      "line_id": "L053",
+      "reading_order": 53,
+      "column": 2,
+      "line_in_column": 23,
+      "bbox": [
+        1548,
+        4188,
+        2561,
+        4372
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9286,
+      "candidates": {
+        "MiDRASH_Gen_01": "בהדותא . סדר יתיה",
+        "rediscover_codex_biblia_ft": "כהדותא יסדר יתיה",
+        "BiblIA_01": "ההדותא יסהי יתיה"
+      },
+      "context_bbox": [
+        1493,
+        3966,
+        2612,
+        4579
+      ],
+      "target_rel": {
+        "y": 0.3622,
+        "h": 0.3002
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1493,3966,1119,613/1119,/0/default.jpg"
+    },
+    {
+      "line_id": "L054",
+      "reading_order": 54,
+      "column": 2,
+      "line_in_column": 24,
+      "bbox": [
+        1534,
+        4349,
+        2561,
+        4533
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אהרן ובוהי מרמשא",
+        "rediscover_codex_biblia_ft": "אהרן ובזוהי מרמשא:",
+        "BiblIA_01": "אהרן ובנוהי מרמשא"
+      },
+      "context_bbox": [
+        1493,
+        4142,
+        2616,
+        4754
+      ],
+      "target_rel": {
+        "y": 0.3382,
+        "h": 0.3007
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1493,4142,1123,612/1123,/0/default.jpg"
+    },
+    {
+      "line_id": "L055",
+      "reading_order": 55,
+      "column": 2,
+      "line_in_column": 25,
+      "bbox": [
+        1552,
+        4496,
+        2575,
+        4708
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8462,
+      "candidates": {
+        "MiDRASH_Gen_01": "ועד צפרא קת קים",
+        "rediscover_codex_biblia_ft": "ועד צפרא ק'  קים",
+        "BiblIA_01": "ועד צפרא ק'  קים"
+      },
+      "context_bbox": [
+        1493,
+        4296,
+        2625,
+        4909
+      ],
+      "target_rel": {
+        "y": 0.3263,
+        "h": 0.3458
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1493,4296,1132,613/1132,/0/default.jpg"
+    },
+    {
+      "line_id": "L056",
+      "reading_order": 56,
+      "column": 2,
+      "line_in_column": 26,
+      "bbox": [
+        1539,
+        4653,
+        2584,
+        4856
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "עלם לדריחון מן בני ⟦/⟧",
+        "rediscover_codex_biblia_ft": "עלם לדריהון מן בני [/]",
+        "BiblIA_01": "עלם לדריהון מן בני [/]"
+      },
+      "context_bbox": [
+        1492,
+        4445,
+        2626,
+        5059
+      ],
+      "target_rel": {
+        "y": 0.3388,
+        "h": 0.3306
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1492,4445,1134,614/1134,/0/default.jpg"
+    },
+    {
+      "line_id": "L057",
+      "reading_order": 57,
+      "column": 2,
+      "line_in_column": 27,
+      "bbox": [
+        1534,
+        4828,
+        2584,
+        5008
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ישר' : ואתה",
+        "rediscover_codex_biblia_ft": "ישר : ואתה",
+        "BiblIA_01": "ישר : ואתה :"
+      },
+      "context_bbox": [
+        1492,
+        4608,
+        2626,
+        5228
+      ],
+      "target_rel": {
+        "y": 0.3548,
+        "h": 0.2903
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1492,4608,1134,620/1134,/0/default.jpg"
+    },
+    {
+      "line_id": "L058",
+      "reading_order": 58,
+      "column": 2,
+      "line_in_column": 28,
+      "bbox": [
+        1548,
+        4975,
+        2584,
+        5183
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "הקרב אליך את אהרן",
+        "rediscover_codex_biblia_ft": "הקרב אליך את אהרן",
+        "BiblIA_01": "הקרב אליך את אהרן"
+      },
+      "context_bbox": [
+        1493,
+        4776,
+        2625,
+        5400
+      ],
+      "target_rel": {
+        "y": 0.3189,
+        "h": 0.3333
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1493,4776,1132,624/1132,/0/default.jpg"
+    },
+    {
+      "line_id": "L059",
+      "reading_order": 59,
+      "column": 2,
+      "line_in_column": 29,
+      "bbox": [
+        1534,
+        5150,
+        2571,
+        5348
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אחיך ואת בניו אתו",
+        "rediscover_codex_biblia_ft": "אחיך ואת בניו אתו",
+        "BiblIA_01": "אחין ואת נניו אתו :"
+      },
+      "context_bbox": [
+        1470,
+        4925,
+        2635,
+        5560
+      ],
+      "target_rel": {
+        "y": 0.3543,
+        "h": 0.3118
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1470,4925,1165,635/1165,/0/default.jpg"
+    },
+    {
+      "line_id": "L060",
+      "reading_order": 60,
+      "column": 2,
+      "line_in_column": 30,
+      "bbox": [
+        1511,
+        5298,
+        2594,
+        5510
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8824,
+      "candidates": {
+        "MiDRASH_Gen_01": "מתוך כני ישראל לכהן",
+        "rediscover_codex_biblia_ft": "מתוך בב ישראל לכהנ",
+        "BiblIA_01": "מתוך בי ישראל לכהו"
+      },
+      "context_bbox": [
+        1468,
+        5097,
+        2637,
+        5807
+      ],
+      "target_rel": {
+        "y": 0.2831,
+        "h": 0.2986
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/1468,5097,1169,710/1169,/0/default.jpg"
+    },
+    {
+      "line_id": "L061",
+      "reading_order": 61,
+      "column": 3,
+      "line_in_column": 1,
+      "bbox": [
+        401,
+        650,
+        1345,
+        857
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "לי אהרן נדב ואביהוא",
+        "rediscover_codex_biblia_ft": "לי אהרן נדב ואביהוא",
+        "BiblIA_01": "לי אהרן נדב ואביהוא"
+      },
+      "context_bbox": [
+        294,
+        360,
+        1388,
+        1079
+      ],
+      "target_rel": {
+        "y": 0.4033,
+        "h": 0.2879
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/294,360,1094,719/1094,/0/default.jpg"
+    },
+    {
+      "line_id": "L062",
+      "reading_order": 62,
+      "column": 3,
+      "line_in_column": 2,
+      "bbox": [
+        332,
+        802,
+        1350,
+        1027
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אלעזר ואיתמר בני אהרן :",
+        "rediscover_codex_biblia_ft": "אלעזר ואיתמר בני אהרן :",
+        "BiblIA_01": "אלעזר ואיתמר בני אהון :"
+      },
+      "context_bbox": [
+        291,
+        594,
+        1405,
+        1222
+      ],
+      "target_rel": {
+        "y": 0.3312,
+        "h": 0.3583
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/291,594,1114,628/1114,/0/default.jpg"
+    },
+    {
+      "line_id": "L063",
+      "reading_order": 63,
+      "column": 3,
+      "line_in_column": 3,
+      "bbox": [
+        405,
+        963,
+        1364,
+        1166
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואת קרב לותך ית אהרן",
+        "rediscover_codex_biblia_ft": "ואת קת לותך ית אהרן",
+        "BiblIA_01": "ואת קת לותך ית אהרן"
+      },
+      "context_bbox": [
+        294,
+        751,
+        1402,
+        1341
+      ],
+      "target_rel": {
+        "y": 0.3593,
+        "h": 0.3441
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/294,751,1108,590/1108,/0/default.jpg"
+    },
+    {
+      "line_id": "L064",
+      "reading_order": 64,
+      "column": 3,
+      "line_in_column": 4,
+      "bbox": [
+        419,
+        1129,
+        1345,
+        1290
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9375,
+      "candidates": {
+        "MiDRASH_Gen_01": "אחוד וית בנוהי עמיה",
+        "rediscover_codex_biblia_ft": "אחוך וית בניהי עמיה",
+        "BiblIA_01": "אחוד וית בניהי עמיח"
+      },
+      "context_bbox": [
+        368,
+        923,
+        1401,
+        1523
+      ],
+      "target_rel": {
+        "y": 0.3433,
+        "h": 0.2683
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/368,923,1033,600/1033,/0/default.jpg"
+    },
+    {
+      "line_id": "L065",
+      "reading_order": 65,
+      "column": 3,
+      "line_in_column": 5,
+      "bbox": [
+        415,
+        1271,
+        1350,
+        1483
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "מגו בני ישר' לשמשא",
+        "rediscover_codex_biblia_ft": "מגו בני ישר לשמשא",
+        "BiblIA_01": "מגו בני ישר לשמשא"
+      },
+      "context_bbox": [
+        378,
+        1076,
+        1387,
+        1698
+      ],
+      "target_rel": {
+        "y": 0.3135,
+        "h": 0.3408
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/378,1076,1009,622/1009,/0/default.jpg"
+    },
+    {
+      "line_id": "L066",
+      "reading_order": 66,
+      "column": 3,
+      "line_in_column": 6,
+      "bbox": [
+        424,
+        1437,
+        1341,
+        1645
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "קדמי אהרן נדב ואביהו",
+        "rediscover_codex_biblia_ft": "קדמי אהרן נדב ואביהו",
+        "BiblIA_01": "קדמי אהרן נדב ואביהו"
+      },
+      "context_bbox": [
+        345,
+        1219,
+        1387,
+        1830
+      ],
+      "target_rel": {
+        "y": 0.3568,
+        "h": 0.3404
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/345,1219,1042,611/1042,/0/default.jpg"
+    },
+    {
+      "line_id": "L067",
+      "reading_order": 67,
+      "column": 3,
+      "line_in_column": 7,
+      "bbox": [
+        382,
+        1580,
+        1341,
+        1778
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אלעזר ואיתמר בני אהר':",
+        "rediscover_codex_biblia_ft": "אלעזר ואיתמר בני אהר :",
+        "BiblIA_01": "אלעזר ואיתמר בני אהר :"
+      },
+      "context_bbox": [
+        344,
+        1387,
+        1383,
+        2003
+      ],
+      "target_rel": {
+        "y": 0.3133,
+        "h": 0.3214
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/344,1387,1039,616/1039,/0/default.jpg"
+    },
+    {
+      "line_id": "L068",
+      "reading_order": 68,
+      "column": 3,
+      "line_in_column": 8,
+      "bbox": [
+        382,
+        1746,
+        1345,
+        1953
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ועשית בגרי קדש לאהרן",
+        "rediscover_codex_biblia_ft": "ועשית בגדי קדש לאהרן",
+        "BiblIA_01": "ועשית בגדי קדש לאהרן"
+      },
+      "context_bbox": [
+        343,
+        1528,
+        1384,
+        2162
+      ],
+      "target_rel": {
+        "y": 0.3438,
+        "h": 0.3265
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/343,1528,1041,634/1041,/0/default.jpg"
+    },
+    {
+      "line_id": "L069",
+      "reading_order": 69,
+      "column": 3,
+      "line_in_column": 9,
+      "bbox": [
+        401,
+        1903,
+        1336,
+        2110
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אחיך לכבוד ולתפארת",
+        "rediscover_codex_biblia_ft": "אחיך לכבוד ולתפאות :",
+        "BiblIA_01": "אחיך לכבוד ולתפאות :"
+      },
+      "context_bbox": [
+        345,
+        1694,
+        1382,
+        2337
+      ],
+      "target_rel": {
+        "y": 0.325,
+        "h": 0.3219
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/345,1694,1037,643/1037,/0/default.jpg"
+    },
+    {
+      "line_id": "L070",
+      "reading_order": 70,
+      "column": 3,
+      "line_in_column": 10,
+      "bbox": [
+        419,
+        2064,
+        1341,
+        2285
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ותעבד לבושי קרשא",
+        "rediscover_codex_biblia_ft": "ותעבד לבושי קדשא",
+        "BiblIA_01": "ותעבד לבושי הרשא"
+      },
+      "context_bbox": [
+        364,
+        1848,
+        1378,
+        2487
+      ],
+      "target_rel": {
+        "y": 0.338,
+        "h": 0.3459
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/364,1848,1014,639/1014,/0/default.jpg"
+    },
+    {
+      "line_id": "L071",
+      "reading_order": 71,
+      "column": 3,
+      "line_in_column": 11,
+      "bbox": [
+        451,
+        2234,
+        1341,
+        2432
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "לאהרן אחוד ליקר",
+        "rediscover_codex_biblia_ft": "לאהרן אחוך ליקר",
+        "BiblIA_01": "לאהרן אחוך ליקר"
+      },
+      "context_bbox": [
+        383,
+        2014,
+        1381,
+        2625
+      ],
+      "target_rel": {
+        "y": 0.3601,
+        "h": 0.3241
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/383,2014,998,611/998,/0/default.jpg"
+    },
+    {
+      "line_id": "L072",
+      "reading_order": 72,
+      "column": 3,
+      "line_in_column": 12,
+      "bbox": [
+        451,
+        2423,
+        1345,
+        2575
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ולתשבחו : ואתה תדבר",
+        "rediscover_codex_biblia_ft": "ולתשבחן : ואתה תדבר",
+        "BiblIA_01": "ולהשכחן : ואתה תדבר"
+      },
+      "context_bbox": [
+        415,
+        2196,
+        1381,
+        2774
+      ],
+      "target_rel": {
+        "y": 0.3927,
+        "h": 0.263
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/415,2196,966,578/966,/0/default.jpg"
+    },
+    {
+      "line_id": "L073",
+      "reading_order": 73,
+      "column": 3,
+      "line_in_column": 13,
+      "bbox": [
+        451,
+        2529,
+        1331,
+        2736
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "אל כל חכמי לכ אשר",
+        "rediscover_codex_biblia_ft": "אל כל חכמי לב אשר",
+        "BiblIA_01": "אל כל חכמי לב אשר"
+      },
+      "context_bbox": [
+        365,
+        2371,
+        1381,
+        2950
+      ],
+      "target_rel": {
+        "y": 0.2729,
+        "h": 0.3575
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/365,2371,1016,579/1016,/0/default.jpg"
+    },
+    {
+      "line_id": "L074",
+      "reading_order": 74,
+      "column": 3,
+      "line_in_column": 14,
+      "bbox": [
+        401,
+        2709,
+        1341,
+        2898
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9444,
+      "candidates": {
+        "MiDRASH_Gen_01": "מלאתיו רוח חכמה ועשו",
+        "rediscover_codex_biblia_ft": "מלאתיו ווח חכמה ועשי",
+        "BiblIA_01": "מלאתיו ווח חכמה ועש"
+      },
+      "context_bbox": [
+        363,
+        2482,
+        1379,
+        3101
+      ],
+      "target_rel": {
+        "y": 0.3667,
+        "h": 0.3053
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/363,2482,1016,619/1016,/0/default.jpg"
+    },
+    {
+      "line_id": "L075",
+      "reading_order": 75,
+      "column": 3,
+      "line_in_column": 15,
+      "bbox": [
+        428,
+        2879,
+        1331,
+        3054
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "את כגד אהרן לקדשו",
+        "rediscover_codex_biblia_ft": "את כגדי אחרן לקדשו",
+        "BiblIA_01": "את כגדי אהרן לקדשו"
+      },
+      "context_bbox": [
+        365,
+        2665,
+        1381,
+        3269
+      ],
+      "target_rel": {
+        "y": 0.3543,
+        "h": 0.2897
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/365,2665,1016,604/1016,/0/default.jpg"
+    },
+    {
+      "line_id": "L076",
+      "reading_order": 76,
+      "column": 3,
+      "line_in_column": 16,
+      "bbox": [
+        419,
+        3013,
+        1345,
+        3225
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8667,
+      "candidates": {
+        "MiDRASH_Gen_01": "לכהני לי ואת המליל",
+        "rediscover_codex_biblia_ft": "לכהני לי: ואת המליל",
+        "BiblIA_01": "לכהני לי: ואת המליל"
+      },
+      "context_bbox": [
+        382,
+        2826,
+        1382,
+        3453
+      ],
+      "target_rel": {
+        "y": 0.2982,
+        "h": 0.3381
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/382,2826,1000,627/1000,/0/default.jpg"
+    },
+    {
+      "line_id": "L077",
+      "reading_order": 77,
+      "column": 3,
+      "line_in_column": 17,
+      "bbox": [
+        438,
+        3202,
+        1336,
+        3400
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8667,
+      "candidates": {
+        "MiDRASH_Gen_01": "עם כל חכימי לכא דאף",
+        "rediscover_codex_biblia_ft": "עם כל חכמי לבא [דא/]",
+        "BiblIA_01": "עם כל חכמי לבא [דא/]"
+      },
+      "context_bbox": [
+        383,
+        2963,
+        1381,
+        3629
+      ],
+      "target_rel": {
+        "y": 0.3589,
+        "h": 0.2973
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/383,2963,998,666/998,/0/default.jpg"
+    },
+    {
+      "line_id": "L078",
+      "reading_order": 78,
+      "column": 3,
+      "line_in_column": 18,
+      "bbox": [
+        428,
+        3372,
+        1336,
+        3579
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9286,
+      "candidates": {
+        "MiDRASH_Gen_01": "ראש למית עמיה רוח",
+        "rediscover_codex_biblia_ft": "ראש למית עמיה רות",
+        "BiblIA_01": "ראשלמית עמיה רוח"
+      },
+      "context_bbox": [
+        374,
+        3150,
+        1386,
+        3802
+      ],
+      "target_rel": {
+        "y": 0.3405,
+        "h": 0.3175
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/374,3150,1012,652/1012,/0/default.jpg"
+    },
+    {
+      "line_id": "L079",
+      "reading_order": 79,
+      "column": 3,
+      "line_in_column": 19,
+      "bbox": [
+        410,
+        3538,
+        1350,
+        3750
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "חכמה ויעבדון ית לבושי",
+        "rediscover_codex_biblia_ft": "חכמה ויעברון ית לבושי",
+        "BiblIA_01": "הכמה ויעברון ית לכושי"
+      },
+      "context_bbox": [
+        349,
+        3319,
+        1388,
+        3950
+      ],
+      "target_rel": {
+        "y": 0.3471,
+        "h": 0.336
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/349,3319,1039,631/1039,/0/default.jpg"
+    },
+    {
+      "line_id": "L080",
+      "reading_order": 80,
+      "column": 3,
+      "line_in_column": 20,
+      "bbox": [
+        387,
+        3690,
+        1341,
+        3897
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9375,
+      "candidates": {
+        "MiDRASH_Gen_01": "אהרן לקדשוהיה לשמש'",
+        "rediscover_codex_biblia_ft": "אהרן לקרשותיה לשמש",
+        "BiblIA_01": "אהרן לקרשותיה לשמש"
+      },
+      "context_bbox": [
+        349,
+        3486,
+        1388,
+        4111
+      ],
+      "target_rel": {
+        "y": 0.3264,
+        "h": 0.3312
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/349,3486,1039,625/1039,/0/default.jpg"
+    },
+    {
+      "line_id": "L081",
+      "reading_order": 81,
+      "column": 3,
+      "line_in_column": 21,
+      "bbox": [
+        456,
+        3847,
+        1336,
+        4059
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9286,
+      "candidates": {
+        "MiDRASH_Gen_01": "קרמי : ואלה הכגדים",
+        "rediscover_codex_biblia_ft": "קרמי : ואלה הבגדים",
+        "BiblIA_01": "קדמי : ואלה הבגרים"
+      },
+      "context_bbox": [
+        351,
+        3637,
+        1377,
+        4273
+      ],
+      "target_rel": {
+        "y": 0.3302,
+        "h": 0.3333
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/351,3637,1026,636/1026,/0/default.jpg"
+    },
+    {
+      "line_id": "L082",
+      "reading_order": 82,
+      "column": 3,
+      "line_in_column": 22,
+      "bbox": [
+        447,
+        4003,
+        1336,
+        4220
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "אשר יעשו חשן ואפור",
+        "rediscover_codex_biblia_ft": "אשר יעשו חשן ואפיה",
+        "BiblIA_01": "אשר יעשו חשן ואפיר"
+      },
+      "context_bbox": [
+        411,
+        3793,
+        1377,
+        4440
+      ],
+      "target_rel": {
+        "y": 0.3246,
+        "h": 0.3354
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/411,3793,966,647/966,/0/default.jpg"
+    },
+    {
+      "line_id": "L083",
+      "reading_order": 83,
+      "column": 3,
+      "line_in_column": 23,
+      "bbox": [
+        484,
+        4178,
+        1341,
+        4386
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8,
+      "candidates": {
+        "MiDRASH_Gen_01": "ומעיל וכתנה תשבין",
+        "rediscover_codex_biblia_ft": "ומעל ובתנת תשבן",
+        "BiblIA_01": "ומעל וכתנת תשבין"
+      },
+      "context_bbox": [
+        411,
+        3951,
+        1377,
+        4585
+      ],
+      "target_rel": {
+        "y": 0.358,
+        "h": 0.3281
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/411,3951,966,634/966,/0/default.jpg"
+    },
+    {
+      "line_id": "L084",
+      "reading_order": 84,
+      "column": 3,
+      "line_in_column": 24,
+      "bbox": [
+        479,
+        4330,
+        1341,
+        4533
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9333,
+      "candidates": {
+        "MiDRASH_Gen_01": "מצנפת ואבנט ועשר ⟦/⟧",
+        "rediscover_codex_biblia_ft": "מצנפת ואבנט ועשו [/]",
+        "BiblIA_01": "מצנפת ואבנט ועשו [/]"
+      },
+      "context_bbox": [
+        434,
+        4127,
+        1377,
+        4727
+      ],
+      "target_rel": {
+        "y": 0.3383,
+        "h": 0.3383
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/434,4127,943,600/943,/0/default.jpg"
+    },
+    {
+      "line_id": "L085",
+      "reading_order": 85,
+      "column": 3,
+      "line_in_column": 25,
+      "bbox": [
+        470,
+        4496,
+        1341,
+        4676
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "בגדי קדש לאהרן אחיך",
+        "rediscover_codex_biblia_ft": "בגדי קדש לאהרן אחיך",
+        "BiblIA_01": "בגדי קדש לאהרן אחיך"
+      },
+      "context_bbox": [
+        434,
+        4285,
+        1377,
+        4891
+      ],
+      "target_rel": {
+        "y": 0.3482,
+        "h": 0.297
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/434,4285,943,606/943,/0/default.jpg"
+    },
+    {
+      "line_id": "L086",
+      "reading_order": 86,
+      "column": 3,
+      "line_in_column": 26,
+      "bbox": [
+        502,
+        4630,
+        1341,
+        4846
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ולבניו לכהנו לי ואלין",
+        "rediscover_codex_biblia_ft": "ולבניו לכהנו לי : ואלין",
+        "BiblIA_01": "ולבניו לכהנו לי : ואלין"
+      },
+      "context_bbox": [
+        434,
+        4442,
+        1377,
+        5048
+      ],
+      "target_rel": {
+        "y": 0.3102,
+        "h": 0.3564
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/434,4442,943,606/943,/0/default.jpg"
+    },
+    {
+      "line_id": "L087",
+      "reading_order": 87,
+      "column": 3,
+      "line_in_column": 27,
+      "bbox": [
+        470,
+        4796,
+        1341,
+        4994
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9412,
+      "candidates": {
+        "MiDRASH_Gen_01": "לבושיא דיעבדון השנא",
+        "rediscover_codex_biblia_ft": "לבושיא דעבדון חשנא",
+        "BiblIA_01": "לכושיא דיעבדון חשנא"
+      },
+      "context_bbox": [
+        402,
+        4580,
+        1381,
+        5228
+      ],
+      "target_rel": {
+        "y": 0.3333,
+        "h": 0.3056
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/402,4580,979,648/979,/0/default.jpg"
+    },
+    {
+      "line_id": "L088",
+      "reading_order": 88,
+      "column": 3,
+      "line_in_column": 28,
+      "bbox": [
+        438,
+        4952,
+        1345,
+        5178
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8947,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואפורא ומשלא וכתונין",
+        "rediscover_codex_biblia_ft": "ואפורא ומעילא וכתונן",
+        "BiblIA_01": "ואפורא ומעילא וכתונן"
+      },
+      "context_bbox": [
+        402,
+        4740,
+        1381,
+        5414
+      ],
+      "target_rel": {
+        "y": 0.3145,
+        "h": 0.3353
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/402,4740,979,674/979,/0/default.jpg"
+    },
+    {
+      "line_id": "L089",
+      "reading_order": 89,
+      "column": 3,
+      "line_in_column": 29,
+      "bbox": [
+        451,
+        5146,
+        1341,
+        5358
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8421,
+      "candidates": {
+        "MiDRASH_Gen_01": "מרמצו מצנפן והמצין",
+        "rediscover_codex_biblia_ft": "מרמנן מצנפן והמינין",
+        "BiblIA_01": "מרמנן מצנפן והמיצין"
+      },
+      "context_bbox": [
+        388,
+        4899,
+        1381,
+        5576
+      ],
+      "target_rel": {
+        "y": 0.3648,
+        "h": 0.3131
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/388,4899,993,677/993,/0/default.jpg"
+    },
+    {
+      "line_id": "L090",
+      "reading_order": 90,
+      "column": 3,
+      "line_in_column": 30,
+      "bbox": [
+        424,
+        5302,
+        1331,
+        5523
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9375,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויעבלון לבושי קרשא",
+        "rediscover_codex_biblia_ft": "ויעברון לבושי קדשא",
+        "BiblIA_01": "ויעברון לבושי קדשא"
+      },
+      "context_bbox": [
+        388,
+        5091,
+        1377,
+        5832
+      ],
+      "target_rel": {
+        "y": 0.2848,
+        "h": 0.2982
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036307_00202/388,5091,989,741/989,/0/default.jpg"
+    }
+  ]
+}

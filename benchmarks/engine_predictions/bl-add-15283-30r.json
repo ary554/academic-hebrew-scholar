@@ -1,0 +1,1285 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bl-add-15283-30r",
+  "manuscript_id": "BL_Add_MS_15283",
+  "shelfmark": "BL Add MS 15283 f. 30r",
+  "tradition": "sephardi",
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+  "crop_delivery_mode": "openn_master_crop",
+  "image_dimensions": [
+    4606,
+    6662
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 42,
+  "gt_lines_total": 42,
+  "matched_lines": 42,
+  "mean_match_similarity": 0.8847,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        2764,
+        996,
+        3987,
+        1254
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9091,
+      "candidates": {
+        "MiDRASH_Gen_01": "חלי שוכ' לארצך ולמולדדך ⟦ואין",
+        "rediscover_codex_biblia_ft": "חלישוב אחרנך ולמולדכך [וחי/]",
+        "BiblIA_01": "חלי שוב ל ארצך ולמולדתך [וחי"
+      },
+      "context_bbox": [
+        2715,
+        635,
+        4041,
+        1494
+      ],
+      "target_rel": {
+        "y": 0.4203,
+        "h": 0.3003
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        2772,
+        1210,
+        3992,
+        1430
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9444,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואיטיבה עמך : קשנתי מכל",
+        "rediscover_codex_biblia_ft": "וחיטיכה עמך : קטנת י מכל",
+        "BiblIA_01": "וחיטיכה עמך : קטוכי מכל"
+      },
+      "context_bbox": [
+        2710,
+        941,
+        4050,
+        1651
+      ],
+      "target_rel": {
+        "y": 0.3789,
+        "h": 0.3099
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        2759,
+        1382,
+        4001,
+        1596
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9048,
+      "candidates": {
+        "MiDRASH_Gen_01": "החסדים ומכל החחת אשר עשית",
+        "rediscover_codex_biblia_ft": "קחסדים ומכל קחחד חשר עשית",
+        "BiblIA_01": "קחסדים ומכל קחחד חשר עשים"
+      },
+      "context_bbox": [
+        2709,
+        1156,
+        4055,
+        1848
+      ],
+      "target_rel": {
+        "y": 0.3266,
+        "h": 0.3092
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        2777,
+        1553,
+        4005,
+        1794
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9,
+      "candidates": {
+        "MiDRASH_Gen_01": "את עבדך כי כמקלי עבדתי את",
+        "rediscover_codex_biblia_ft": "את ענכדך כ כמקלי עכדתי חת",
+        "BiblIA_01": "את עכדך שי במקל עכדתי חת"
+      },
+      "context_bbox": [
+        2710,
+        1322,
+        4063,
+        2029
+      ],
+      "target_rel": {
+        "y": 0.3267,
+        "h": 0.3409
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        2781,
+        1741,
+        4014,
+        1969
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9048,
+      "candidates": {
+        "MiDRASH_Gen_01": "קירדן הזה ועדה הייתי לשני",
+        "rediscover_codex_biblia_ft": "קירדן קזה ועתה קייתי לטני",
+        "BiblIA_01": "קירדן קזה ועלה קייתי לשני"
+      },
+      "context_bbox": [
+        2719,
+        1496,
+        4063,
+        2215
+      ],
+      "target_rel": {
+        "y": 0.3408,
+        "h": 0.3171
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        2768,
+        1943,
+        4014,
+        2158
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.7727,
+      "candidates": {
+        "MiDRASH_Gen_01": "מחנות . הנירני נחמיר אחימיו",
+        "rediscover_codex_biblia_ft": "אחנות : קני לני נחמיד חחימיך",
+        "BiblIA_01": "מחטר : קשלנ נחמיד חחימיך"
+      },
+      "context_bbox": [
+        2718,
+        1687,
+        4064,
+        2383
+      ],
+      "target_rel": {
+        "y": 0.3678,
+        "h": 0.3089
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        2781,
+        2110,
+        4009,
+        2329
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8571,
+      "candidates": {
+        "MiDRASH_Gen_01": "עשוכי ירח אנכי חתו כן יבוא",
+        "rediscover_codex_biblia_ft": "נשוכי ירח חנבי חתו פן יכוח",
+        "BiblIA_01": "נישוכי ידח חנבי חתי פן יכוח"
+      },
+      "context_bbox": [
+        2719,
+        1888,
+        4063,
+        2577
+      ],
+      "target_rel": {
+        "y": 0.3222,
+        "h": 0.3179
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        2772,
+        2289,
+        4009,
+        2522
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8571,
+      "candidates": {
+        "MiDRASH_Gen_01": "והכני חס על בנים : ואת ה חמרת",
+        "rediscover_codex_biblia_ft": "וקכני חם על כנים : וחתהחמרם",
+        "BiblIA_01": "וקכני חם על בנים : וחדק חחרת"
+      },
+      "context_bbox": [
+        2723,
+        2052,
+        4058,
+        2764
+      ],
+      "target_rel": {
+        "y": 0.3329,
+        "h": 0.3272
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        2781,
+        2478,
+        4005,
+        2706
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8947,
+      "candidates": {
+        "MiDRASH_Gen_01": "היטב חיטיבעמך ושמתי חת",
+        "rediscover_codex_biblia_ft": "קיטב חיטים עמך ושמתי חת",
+        "BiblIA_01": "היטב חיטיב עמך ושמדי חד"
+      },
+      "context_bbox": [
+        2723,
+        2232,
+        4058,
+        2934
+      ],
+      "target_rel": {
+        "y": 0.3504,
+        "h": 0.3248
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        2781,
+        2645,
+        4001,
+        2877
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9,
+      "candidates": {
+        "MiDRASH_Gen_01": "זרעך כחול הים אשר לח יספך",
+        "rediscover_codex_biblia_ft": "ורעך כחול הים חשר לח יספר",
+        "BiblIA_01": "זרעך בחול הים חשל ל חיפפר"
+      },
+      "context_bbox": [
+        2723,
+        2420,
+        4054,
+        3124
+      ],
+      "target_rel": {
+        "y": 0.3196,
+        "h": 0.3295
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        2772,
+        2829,
+        4005,
+        3066
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8636,
+      "candidates": {
+        "MiDRASH_Gen_01": "מרב : וידן שם כלילה ההוח ויקח",
+        "rediscover_codex_biblia_ft": "מדם : וילןשם בנילה קקוק ויקח",
+        "BiblIA_01": "מדך : וילן שם בני הקקוח ויקח"
+      },
+      "context_bbox": [
+        2719,
+        2586,
+        4058,
+        3304
+      ],
+      "target_rel": {
+        "y": 0.3384,
+        "h": 0.3301
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        2768,
+        3017,
+        4009,
+        3245
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8095,
+      "candidates": {
+        "MiDRASH_Gen_01": "מן הכח כידו מנחה לעשו חחיו .",
+        "rediscover_codex_biblia_ft": "מן קבח כי דומנחה לעושו חחיו :",
+        "BiblIA_01": "מן קבח כידו מנחה לעשו חחיו :"
+      },
+      "context_bbox": [
+        2718,
+        2772,
+        4059,
+        3478
+      ],
+      "target_rel": {
+        "y": 0.347,
+        "h": 0.3229
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        2777,
+        3210,
+        4009,
+        3421
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9,
+      "candidates": {
+        "MiDRASH_Gen_01": "עזים מחתים והישים עשרים",
+        "rediscover_codex_biblia_ft": "עזים מחתים וביטים עשרים",
+        "BiblIA_01": "עוזים מחרים ורישים נשרים"
+      },
+      "context_bbox": [
+        2719,
+        2964,
+        4058,
+        3654
+      ],
+      "target_rel": {
+        "y": 0.3565,
+        "h": 0.3058
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        2772,
+        3373,
+        4009,
+        3601
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9048,
+      "candidates": {
+        "MiDRASH_Gen_01": "רחלים מחתים וחילים עשרים :",
+        "rediscover_codex_biblia_ft": "רחלים מחרים וחילים נושרים :",
+        "BiblIA_01": "רחלים מחריסוחילים וושרים :"
+      },
+      "context_bbox": [
+        2723,
+        3153,
+        4058,
+        3842
+      ],
+      "target_rel": {
+        "y": 0.3193,
+        "h": 0.3309
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L015",
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "bbox": [
+        2777,
+        3557,
+        4001,
+        3785
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "גמלים מיניקות ובניהם שלשים",
+        "rediscover_codex_biblia_ft": "גמלים מישקות ובניקם שנשים",
+        "BiblIA_01": "ומלים מישקוד וכניקם שנשים"
+      },
+      "context_bbox": [
+        2723,
+        3316,
+        4058,
+        4026
+      ],
+      "target_rel": {
+        "y": 0.3394,
+        "h": 0.3211
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L016",
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "bbox": [
+        2790,
+        3745,
+        3996,
+        3969
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "פרות ארבעים ופרים עשרה",
+        "rediscover_codex_biblia_ft": "פרות חרבשים ופרים עשרק",
+        "BiblIA_01": "פרוד חרבעים ופרים עשרה"
+      },
+      "context_bbox": [
+        2729,
+        3501,
+        4049,
+        4205
+      ],
+      "target_rel": {
+        "y": 0.3466,
+        "h": 0.3182
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L017",
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "bbox": [
+        2786,
+        3938,
+        3987,
+        4149
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8889,
+      "candidates": {
+        "MiDRASH_Gen_01": "חהנת עשרים ועירם עשרה .",
+        "rediscover_codex_biblia_ft": "חהנת עשרים ונירסם נשרה :",
+        "BiblIA_01": "חהנת נשרים ועירם נישרה :"
+      },
+      "context_bbox": [
+        2738,
+        3692,
+        4044,
+        4391
+      ],
+      "target_rel": {
+        "y": 0.3519,
+        "h": 0.3019
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L018",
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "bbox": [
+        2786,
+        4101,
+        3987,
+        4338
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9091,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויכן ביד עבדיו עדר עדר ובדו",
+        "rediscover_codex_biblia_ft": "ויתן טיר עבדיו עדר עדל כדו",
+        "BiblIA_01": "ויתן ביד ויבדיו עדר עדר בדו"
+      },
+      "context_bbox": [
+        2738,
+        3879,
+        4035,
+        4568
+      ],
+      "target_rel": {
+        "y": 0.3222,
+        "h": 0.344
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L019",
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "bbox": [
+        2799,
+        4276,
+        3987,
+        4509
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.95,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויאמר חל עבדיו עברו לפני",
+        "rediscover_codex_biblia_ft": "ויחמר חלעבדיו נכרו לפני",
+        "BiblIA_01": "ויחמר חלעכדיו עכרו לפני"
+      },
+      "context_bbox": [
+        2724,
+        4043,
+        4035,
+        4751
+      ],
+      "target_rel": {
+        "y": 0.3291,
+        "h": 0.3291
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L020",
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "bbox": [
+        2772,
+        4465,
+        3987,
+        4693
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "ורוח תשימו בין עדרובין עדר :",
+        "rediscover_codex_biblia_ft": "ורוח תשימו בין עדר וכין עדר :",
+        "BiblIA_01": "ורוח רשימו בין עדר וכין ערר :"
+      },
+      "context_bbox": [
+        2723,
+        4219,
+        4036,
+        4969
+      ],
+      "target_rel": {
+        "y": 0.328,
+        "h": 0.304
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L021",
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "bbox": [
+        2781,
+        4636,
+        3983,
+        4912
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.6957,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויציחת הראשון לחמר פי י)טאו",
+        "rediscover_codex_biblia_ft": "ויצוחת קרחשון לחחד כי יפנשך",
+        "BiblIA_01": "ועיחת קרחשון חחד כי יכישן"
+      },
+      "context_bbox": [
+        2724,
+        4396,
+        4035,
+        5298
+      ],
+      "target_rel": {
+        "y": 0.2661,
+        "h": 0.306
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L022",
+      "reading_order": 22,
+      "column": 2,
+      "line_in_column": 1,
+      "bbox": [
+        1224,
+        943,
+        2522,
+        1250
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8571,
+      "candidates": {
+        "MiDRASH_Gen_01": "עשו אחי ושחלך לחמר למיחתה",
+        "rediscover_codex_biblia_ft": "עשו חחי ושקלך לקמר למי חגה",
+        "BiblIA_01": "עשו חחי ושחלך קתר ומיחנו"
+      },
+      "context_bbox": [
+        1159,
+        513,
+        2579,
+        1520
+      ],
+      "target_rel": {
+        "y": 0.427,
+        "h": 0.3049
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L023",
+      "reading_order": 23,
+      "column": 2,
+      "line_in_column": 2,
+      "bbox": [
+        1211,
+        1197,
+        2527,
+        1443
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.875,
+      "candidates": {
+        "MiDRASH_Gen_01": "וחנה תרך ולמי אלה לפניך ואמרב",
+        "rediscover_codex_biblia_ft": "וחנהתלך ולמי חלה לפניך : וומרב",
+        "BiblIA_01": "וחנקתלך ולמי חלה לדניך : ואול"
+      },
+      "context_bbox": [
+        1158,
+        881,
+        2580,
+        1672
+      ],
+      "target_rel": {
+        "y": 0.3995,
+        "h": 0.311
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L024",
+      "reading_order": 24,
+      "column": 2,
+      "line_in_column": 3,
+      "bbox": [
+        1228,
+        1382,
+        2514,
+        1610
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "לעבדך ליעקב מנחה הוא שלוחה",
+        "rediscover_codex_biblia_ft": "לעוכדך ליעקב מנחה קוח שליחה",
+        "BiblIA_01": "לעיבדך שעקב מנחה קוח שניחה"
+      },
+      "context_bbox": [
+        1160,
+        1140,
+        2578,
+        1846
+      ],
+      "target_rel": {
+        "y": 0.3428,
+        "h": 0.3229
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L025",
+      "reading_order": 25,
+      "column": 2,
+      "line_in_column": 4,
+      "bbox": [
+        1211,
+        1561,
+        2518,
+        1789
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9167,
+      "candidates": {
+        "MiDRASH_Gen_01": "לחדני לעשו והנהנם הוא אחרינו :",
+        "rediscover_codex_biblia_ft": "לארני לעשו וקנה נס קוח חחרצו :",
+        "BiblIA_01": "לחדש לעשו וקנה נם הוח חחרצו :"
+      },
+      "context_bbox": [
+        1159,
+        1325,
+        2574,
+        2022
+      ],
+      "target_rel": {
+        "y": 0.3386,
+        "h": 0.3271
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L026",
+      "reading_order": 26,
+      "column": 2,
+      "line_in_column": 5,
+      "bbox": [
+        1233,
+        1746,
+        2522,
+        1965
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.7727,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויעגם חת השנינם חת השלישי",
+        "rediscover_codex_biblia_ft": "ויני גס חת הסני נסחת קשלישי",
+        "BiblIA_01": "ויני גם חד השני נס חד קשלישי"
+      },
+      "context_bbox": [
+        1154,
+        1506,
+        2574,
+        2208
+      ],
+      "target_rel": {
+        "y": 0.3419,
+        "h": 0.312
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L027",
+      "reading_order": 27,
+      "column": 2,
+      "line_in_column": 6,
+      "bbox": [
+        1206,
+        1930,
+        2522,
+        2153
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9545,
+      "candidates": {
+        "MiDRASH_Gen_01": "גם את כל ההלכים אחרי העורים",
+        "rediscover_codex_biblia_ft": "גם חתכל הקלכים חחרי העדהם",
+        "BiblIA_01": "גס חתכל קקלכים חחרי העיהם"
+      },
+      "context_bbox": [
+        1153,
+        1690,
+        2575,
+        2398
+      ],
+      "target_rel": {
+        "y": 0.339,
+        "h": 0.315
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L028",
+      "reading_order": 28,
+      "column": 2,
+      "line_in_column": 7,
+      "bbox": [
+        1233,
+        2110,
+        2522,
+        2342
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "לאמר כדבר הזה תדברון אל",
+        "rediscover_codex_biblia_ft": "לחמר כדכך קזק תדכרון חל",
+        "BiblIA_01": "לחמר כדכר הזה תיכרון חל"
+      },
+      "context_bbox": [
+        1154,
+        1872,
+        2587,
+        2575
+      ],
+      "target_rel": {
+        "y": 0.3385,
+        "h": 0.33
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L029",
+      "reading_order": 29,
+      "column": 2,
+      "line_in_column": 8,
+      "bbox": [
+        1237,
+        2289,
+        2535,
+        2517
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.7778,
+      "candidates": {
+        "MiDRASH_Gen_01": "עשו במנחככרתו . ואמרתם",
+        "rediscover_codex_biblia_ft": "עשו בינחכם רתו : וחמרתם",
+        "BiblIA_01": "עשו בינ כם רדי : וחמרדם"
+      },
+      "context_bbox": [
+        1167,
+        2053,
+        2587,
+        2767
+      ],
+      "target_rel": {
+        "y": 0.3305,
+        "h": 0.3193
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L030",
+      "reading_order": 30,
+      "column": 2,
+      "line_in_column": 9,
+      "bbox": [
+        1219,
+        2487,
+        2535,
+        2710
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9048,
+      "candidates": {
+        "MiDRASH_Gen_01": "נסהנה עבדך יעקב אחרינו כי",
+        "rediscover_codex_biblia_ft": "נסקנה עבדך יעקם חחרינו כי",
+        "BiblIA_01": "נסקנה עבדך יעקם חקרינו כי"
+      },
+      "context_bbox": [
+        1166,
+        2233,
+        2588,
+        2937
+      ],
+      "target_rel": {
+        "y": 0.3608,
+        "h": 0.3168
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L031",
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 10,
+      "bbox": [
+        1246,
+        2667,
+        2514,
+        2881
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8824,
+      "candidates": {
+        "MiDRASH_Gen_01": "אמר חכפרה פניו כמנחה",
+        "rediscover_codex_biblia_ft": "חאר חכפרה פניו כמנחה",
+        "BiblIA_01": "חאר חכפרק פשו כמנחק"
+      },
+      "context_bbox": [
+        1168,
+        2433,
+        2586,
+        3111
+      ],
+      "target_rel": {
+        "y": 0.3451,
+        "h": 0.3156
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L032",
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 11,
+      "bbox": [
+        1250,
+        2842,
+        2509,
+        3057
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.95,
+      "candidates": {
+        "MiDRASH_Gen_01": "ההלכת לפני ואחרי כן חראה",
+        "rediscover_codex_biblia_ft": "ההנכת לפנ וחחרי כן חרחה",
+        "BiblIA_01": "קקלבת לפנ וחחדי כן חרחה"
+      },
+      "context_bbox": [
+        1152,
+        2613,
+        2564,
+        3308
+      ],
+      "target_rel": {
+        "y": 0.3295,
+        "h": 0.3094
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L033",
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 12,
+      "bbox": [
+        1202,
+        3022,
+        2514,
+        3254
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.6154,
+      "candidates": {
+        "MiDRASH_Gen_01": "פניו חולי ישחפני ו ותנובד קמשהן",
+        "rediscover_codex_biblia_ft": "פשו חוש ישח פני : וכעכר קמשה",
+        "BiblIA_01": "פשו חוש ישח בי : ורעכ המניה"
+      },
+      "context_bbox": [
+        1150,
+        2784,
+        2566,
+        3479
+      ],
+      "target_rel": {
+        "y": 0.3424,
+        "h": 0.3338
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L034",
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 13,
+      "bbox": [
+        1233,
+        3197,
+        2514,
+        3421
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8571,
+      "candidates": {
+        "MiDRASH_Gen_01": "ערפניו והוא לן בעלה ההוא",
+        "rediscover_codex_biblia_ft": "עלפניו וקוחלן בלגלה קקוח",
+        "BiblIA_01": "עלפניו וקוחלן בלילה קקוח"
+      },
+      "context_bbox": [
+        1151,
+        2966,
+        2565,
+        3665
+      ],
+      "target_rel": {
+        "y": 0.3305,
+        "h": 0.3205
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L035",
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 14,
+      "bbox": [
+        1233,
+        3390,
+        2505,
+        3609
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9048,
+      "candidates": {
+        "MiDRASH_Gen_01": "במחנה : ויקם כלילההוח ויקח",
+        "rediscover_codex_biblia_ft": "באחנה : ויקם כניל הקוח ויקח",
+        "BiblIA_01": "באחנה : ויקם כנלהקוח ויהח"
+      },
+      "context_bbox": [
+        1177,
+        3142,
+        2565,
+        3844
+      ],
+      "target_rel": {
+        "y": 0.3533,
+        "h": 0.312
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L036",
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 15,
+      "bbox": [
+        1228,
+        3566,
+        2500,
+        3789
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8095,
+      "candidates": {
+        "MiDRASH_Gen_01": "חת שתי נשיו ואתשכי שפחו",
+        "rediscover_codex_biblia_ft": "חתשתי נשיו וחתשכי שפחשו",
+        "BiblIA_01": "חת רי נשיו וחת שכי שפחר"
+      },
+      "context_bbox": [
+        1177,
+        3334,
+        2569,
+        4038
+      ],
+      "target_rel": {
+        "y": 0.3295,
+        "h": 0.3168
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L037",
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 16,
+      "bbox": [
+        1246,
+        3759,
+        2518,
+        3982
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9474,
+      "candidates": {
+        "MiDRASH_Gen_01": "ואת אחד עשר י לדיו ויעכר",
+        "rediscover_codex_biblia_ft": "וחת חחד עשר ילריו ויעובר",
+        "BiblIA_01": "וחתחחד עשר ילדיו ויעוכר"
+      },
+      "context_bbox": [
+        1164,
+        3510,
+        2569,
+        4209
+      ],
+      "target_rel": {
+        "y": 0.3562,
+        "h": 0.319
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L038",
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 17,
+      "bbox": [
+        1215,
+        3938,
+        2509,
+        4153
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.85,
+      "candidates": {
+        "MiDRASH_Gen_01": "את מעבר ירה : ויקחם ויעבום",
+        "rediscover_codex_biblia_ft": "חת מעבר ידק : ויקחס ויעבים",
+        "BiblIA_01": "חד מעבר ידה : ויקחם ויעיבום"
+      },
+      "context_bbox": [
+        1163,
+        3705,
+        2570,
+        4396
+      ],
+      "target_rel": {
+        "y": 0.3372,
+        "h": 0.3111
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L039",
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 18,
+      "bbox": [
+        1224,
+        4127,
+        2505,
+        4342
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8889,
+      "candidates": {
+        "MiDRASH_Gen_01": "חת קנחל ויעבר את אשר לו :",
+        "rediscover_codex_biblia_ft": "חת קנחל ויעכר חת חשר לו :",
+        "BiblIA_01": "חר קנחל ויעכר חת חשר לו :"
+      },
+      "context_bbox": [
+        1164,
+        3884,
+        2560,
+        4576
+      ],
+      "target_rel": {
+        "y": 0.3512,
+        "h": 0.3107
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L040",
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 19,
+      "bbox": [
+        1228,
+        4307,
+        2509,
+        4522
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9048,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויותר יעקב לבדו ויחכק איש",
+        "rediscover_codex_biblia_ft": "ויותר יעקם לכדו ויקבר חיש",
+        "BiblIA_01": "ויודר יויקם לכדו ויחכק חיש"
+      },
+      "context_bbox": [
+        1173,
+        4073,
+        2560,
+        4751
+      ],
+      "target_rel": {
+        "y": 0.3451,
+        "h": 0.3171
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L041",
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 20,
+      "bbox": [
+        1237,
+        4487,
+        2505,
+        4697
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8947,
+      "candidates": {
+        "MiDRASH_Gen_01": "עמו עד ערות השחר : וילא כי",
+        "rediscover_codex_biblia_ft": "עמו עד עלות השחר : וילחכי",
+        "BiblIA_01": "עמו עיד עלות קשחר : וילחכי"
+      },
+      "context_bbox": [
+        1155,
+        4255,
+        2560,
+        4982
+      ],
+      "target_rel": {
+        "y": 0.3191,
+        "h": 0.2889
+      },
+      "crop_url": ""
+    },
+    {
+      "line_id": "L042",
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 21,
+      "bbox": [
+        1206,
+        4636,
+        2505,
+        4930
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8261,
+      "candidates": {
+        "MiDRASH_Gen_01": "לא יכור לו ויגע ככף ירבו ותקנ",
+        "rediscover_codex_biblia_ft": "לח יכול לו ויצע בכף ירכו ותקש",
+        "BiblIA_01": "לח יכול לו ויגע בכף ירכו ולקש"
+      },
+      "context_bbox": [
+        1154,
+        4413,
+        2557,
+        5342
+      ],
+      "target_rel": {
+        "y": 0.24,
+        "h": 0.3165
+      },
+      "crop_url": ""
+    }
+  ]
+}

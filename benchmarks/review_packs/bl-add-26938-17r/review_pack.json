@@ -1,46 +1,619 @@
 {
   "audit_rate": 0.1,
   "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "disagreement_items_total": 14,
+  "disagreement_only_items": 12,
+  "engines_count": 3,
   "folio_id": "bl-add-26938-17r",
   "full_line_audit_items": 2,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 2,
   "gt_status": "draft_agent_gt",
   "items": [
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 996,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2841,
+        "target_y_rel": 0.3976,
+        "w": 2689,
+        "x": 1079,
+        "y": 820
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1079,820,2689,996",
       "folio_id": "bl-add-26938-17r",
-      "line_id": "L013",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "וצבים עד לשע אלה בני חם למשפחתם"
+          "text": "בארין שנער : מן הארץ ההיא יצא אשור ויבן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בארין שנער : מן תארץ ההיא ייצא אשור ויבן"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בארץ שנער ומן הארץ ההוא יצא אשור ויבן"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "בארין שנער : כן הארץ ההוא ייצא אשור ויכן"
         }
       ],
-      "review_id": "rev_00012",
-      "review_mode": "full_line_audit",
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2841,
+        "y": 0.3976
+      },
       "tradition": "italian"
     },
     {
-      "crop_url": "",
+      "column": 1,
+      "crop_region": {
+        "h": 872,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2741,
+        "target_y_rel": 0.3796,
+        "w": 2638,
+        "x": 1156,
+        "y": 2650
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1156,2650,2638,872",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "היבוסי ואת האמרי ואת הגרגשי ואת החוי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "היבוסי ואת האמרי ואת הגרגשי : ואת החוי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "היכוסי ואת האמרי ואת הגרגשי : ואת החוי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "היבוסי ואת האמרי ואת הגרגשי : ואת [החו/"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2741,
+        "y": 0.3796
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 827,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2588,
+        "target_y_rel": 0.3881,
+        "w": 2654,
+        "x": 1158,
+        "y": 2927
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1158,2927,2654,827",
       "folio_id": "bl-add-26938-17r",
       "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
       "options": [
         {
           "option_id": "opt_a",
           "text": "ואת הערקי ואת הסיני ואת הארודי ואת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואת הערקי ואת הסיני : ואת הארורי ואת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואת הערקי ואת הסיני : ואת הארוד : ואת"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ואת הערם : ואת הסיני : ואת הארור : ואת"
         }
       ],
       "review_id": "rev_00008",
-      "review_mode": "full_line_audit",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2588,
+        "y": 0.3881
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 878,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2426,
+        "target_y_rel": 0.3326,
+        "w": 2679,
+        "x": 1133,
+        "y": 3195
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1133,3195,2679,878",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הצמרי ואת החמתי ואחר נפצו משפחות"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "הצמר ˙ ואת החמתי ואחר נפינו משפחת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "הצמר . ואת החמתי ואחר נפינו משפחה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "הצמר ˙ ואת החמתי ואחר נפנו משפחת"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2426,
+        "y": 0.3326
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 879,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2753,
+        "target_y_rel": 0.3481,
+        "w": 2697,
+        "x": 1073,
+        "y": 1394
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1073,1394,2697,879",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בין בנוה ובין כלח היא העיר הגדלה : ⟦ס׳⟧"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בין ננוה ובין כלח היא העיר הגדלה ס"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בין ננוה ובו כלח היא העיר הגדלך : [ק׳]"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "בין ניצוה ובו כלח היא העיר הגדלד : ס"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2753,
+        "y": 0.3481
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 897,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2609,
+        "target_y_rel": 0.3668,
+        "w": 2655,
+        "x": 1139,
+        "y": 2151
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1139,2151,2655,897",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשר יצאו משם פלשתים ואת כפתרים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אשר ינאו משם פלשתים ואת כפתריבן :"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אשר יצאו משם פלשתים ואת כפת ריבו ."
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אשר יצאו משם פלשתים ואת כפתריבך :"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2609,
+        "y": 0.3668
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 907,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.3252,
+        "target_y_rel": 0.344,
+        "w": 2687,
+        "x": 1129,
+        "y": 3413
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1129,3413,2687,907",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הכעני : ויהי גבול הכנעני מצידן באכה זדיה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "המעני : ויהי גבול הכנעני מצידן באכה זדרה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "הכנעני ויהי גבול הכנעני מצידן באכה גררה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "הכנענו : ויהי גבול הכנעני מצידן באכה גררה"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3252,
+        "y": 0.344
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 1088,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2904,
+        "target_y_rel": 0.3033,
+        "w": 2599,
+        "x": 1231,
+        "y": 4171
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1231,4171,2599,1088",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ללשנתם בארצתם בגויהם : ולשם . לדגם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ללשנתם בארצתם בגויהם : ולשם ילד גם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ללשנתם בארצתם בגויהם ולשם ילד גם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ללשנתם בארנתם בגויהם : ולשם ילד גם"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2904,
+        "y": 0.3033
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 880,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.3182,
+        "target_y_rel": 0.3409,
+        "w": 2651,
+        "x": 1141,
+        "y": 2410
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1141,2410,2651,880",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וכנען ילד את צידן בכרו ואת חת ואת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וכנען . לד את צידן בכלו ואת חת : ואת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ובנען ילד את צידן בכרו ואת חת : ואת"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3182,
+        "y": 0.3409
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 900,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2556,
+        "target_y_rel": 0.3878,
+        "w": 2692,
+        "x": 1133,
+        "y": 3667
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1133,3667,2692,900",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עד עזה באכה סדמה ועמרה ואדמה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עד עזר באבה סדמה ועמרה וארמר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עד עזר באכה קדמה ועמרה וארמר"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2556,
+        "y": 0.3878
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 900,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.3189,
+        "target_y_rel": 0.3311,
+        "w": 2709,
+        "x": 1067,
+        "y": 1628
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1067,1628,2709,900",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L004",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ומצרים ילד את לודים ואת ענמים ואת להבם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ומצרים ילד את לידים ואת ענמים ואת להנם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ומצרים ילד את לידים ואת ענניים ואת להכם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ומצרים ילד את לידים ואת ענמים ואת להכם"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3189,
+        "y": 0.3311
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 872,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.3337,
+        "target_y_rel": 0.3567,
+        "w": 2691,
+        "x": 1080,
+        "y": 1143
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1080,1143,2691,872",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את ננוה ואת רחבת עיר ואת כלף : ואת רסן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "את ננוה ואת רחבת עיר ואת כלח ואת רסן"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "את גגוה ואת רחבת עיר ואת כלח : ואת רסן"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "את ננוה ואת רחבת עיר ואה כלח : ואת רסן"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3337,
+        "y": 0.3567
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 912,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2708,
+        "target_y_rel": 0.3783,
+        "w": 2705,
+        "x": 1069,
+        "y": 1864
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1069,1864,2705,912",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואת נפתחים ואת פתרסים ואת כסלחים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואת נפתחים : ואת כתרסים ואת כסלחים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ואת נפתחים וואת בתרסים ואת כסלחים"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ואת נפתחים : ואת בתרסים ואת כסלחים"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2708,
+        "y": 0.3783
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 931,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2782,
+        "target_y_rel": 0.3212,
+        "w": 2597,
+        "x": 1232,
+        "y": 3951
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0040.jpg#xywh=1232,3951,2597,931",
+      "folio_id": "bl-add-26938-17r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וצבים עד לשע : אלה בניחם למשפחתם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וצבים עד לשע : אלה בני חם למשפחתם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וצבים עד לשע ואלה בני חם למשפחתם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וצבים עד לשע אלה בני חם למשפחתם"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2782,
+        "y": 0.3212
+      },
       "tradition": "italian"
     }
   ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
   "review_minutes": null,
   "schema_version": "5.1",
   "seed": 42,
   "shelfmark": "BL Add MS 26938 f. 17r",
   "source_labels_exposed": false,
   "total_input_lines": 14,
-  "total_review_items": 2,
+  "total_review_items": 14,
   "verified_by": null,
   "verified_date": null
 }

@@ -1269,8 +1269,8 @@
   "verified_by": null,
   "verified_date": null,
   "review_minutes": null,
-  "scholar_partial_fixes": [
-    "L001: מרדדין -> ומרדדין (scholar audit against BSB scan)",
-    "L005: ארג -> ארגמ׳ (scholar audit against BSB scan; full folio verification still pending)"
+  "external_agent_audit_fixes": [
+    "L001: מרדדין -> ומרדדין (external AI reviewer agent 'Hark' audit against BSB scan; NOT human scholar approval)",
+    "L005: ארג -> ארגמ׳ (external AI reviewer agent 'Hark' audit against BSB scan; NOT human scholar approval; full human scholar verification still pending)"
   ]
 }
