@@ -1,0 +1,188 @@
+{
+  "folio_id": "bl-add-15282-181r",
+  "items": {
+    "rev_00001": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עשרים שנה ומעל׳"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "עשרים שנה ומעל׳"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00010": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יששכר ארבעה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "יששכר ארבעה"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00015": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "וארבעה אלפין ⟦וא⟧"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "וארבעה אלפין ⟦וא⟧"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00026": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L027",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "שנין ולעיל כל דנפי׳"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "שנין ולעיל כל דנפי׳"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00040": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L041",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "תולדתהון לזרעיתהו׳"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "תולדתהון לזרעיתהו׳"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00042": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L043",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "שמהן מבר עשרין"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "שמהן מבר עשרין"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00058": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L059",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "שמהן מבר עשרין"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "שמהן מבר עשרין"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00066": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L067",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ומאתן"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ומאתן"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00072": {
+      "folio_id": "bl-add-15282-181r",
+      "has_letter_disagreement": false,
+      "line_id": "L073",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לבני בנימן תולדתהו׳"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "לבני בנימן תולדתהו׳"
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "BL Add MS 15282 f. 181r"
+}

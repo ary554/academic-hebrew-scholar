@@ -1,0 +1,108 @@
+{
+  "folio_id": "bsb-cod-hebr-342-50v",
+  "items": {
+    "rev_00000": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": false,
+      "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00002": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": false,
+      "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00007": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": false,
+      "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00015": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": false,
+      "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00016": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": false,
+      "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧"
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "BSB Cod.hebr.342 f. 50v"
+}

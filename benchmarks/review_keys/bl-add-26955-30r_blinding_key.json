@@ -1,0 +1,68 @@
+{
+  "folio_id": "bl-add-26955-30r",
+  "items": {
+    "rev_00007": {
+      "folio_id": "bl-add-26955-30r",
+      "has_letter_disagreement": false,
+      "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "דננא ומשוך קצנא וכדו מטא זמננא דאתקין"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "דננא ומשוך קצנא וכדו מטא זמננא דאתקין"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00008": {
+      "folio_id": "bl-add-26955-30r",
+      "has_letter_disagreement": false,
+      "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "מרנא למפתח ספרנא כתב חושבנ<נ>א דיתא"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "מרנא למפתח ספרנא כתב חושבנ<נ>א דיתא"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00009": {
+      "folio_id": "bl-add-26955-30r",
+      "has_letter_disagreement": false,
+      "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "קומתננא ותבר לבנא מה ידעיננא דלית מששא"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "קומתננא ותבר לבנא מה ידעיננא דלית מששא"
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "BL Add MS 26955 f. 30r"
+}

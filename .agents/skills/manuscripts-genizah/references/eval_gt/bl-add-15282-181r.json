@@ -1,0 +1,1399 @@
+{
+  "folio_id": "bl-add-15282-181r",
+  "manuscript_id": "BL_Add_MS_15282",
+  "folio": "181r",
+  "folio_verification_note": "Verified line-by-line against OPenn full-resolution master 9953_0366.jpg (5538x7818, Duke of Sussex Ashkenazi Pentateuch + Targum Onkelos). Frozen clean_holdout folio. Preserves authentic scribal error 'לבני בנימן תולדתם' in col 2 L21 (marginally corrected to מנשה), Ashkenazi line-end abbreviations (ומעל׳, לזרעיתה׳, במני׳, עשרי׳, דנפי׳, למט׳, וחמשי׳, חמשי׳, לזרעיתהו׳, מנינהו׳, תולדתהו׳, פקדיה׳, תולדת׳), anticipation letters (⟦פקד⟧, ⟦יש⟧, ⟦וא⟧, ⟦מנ⟧, ⟦שמ⟧, ⟦ומ⟧, ⟦ש⟧), double-yod במניין (col 1 L6), and plene/defective שמת vs שמות & תלדתם vs תולדתם.",
+  "tradition": "ashkenazi",
+  "script_style": "ashkenazi_square_pentateuch",
+  "passage": "Numbers 1:27-38 Hebrew + Targum Onkelos (Duke of Sussex Pentateuch)",
+  "columns": 3,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+  "source_master_sha256": "0632d240d8b98c0774a9b64d0841d064c85e9bfdb8eeceef375db99620c665c1",
+  "image_dimensions": [
+    5538,
+    7818
+  ],
+  "schema_version": "5.1",
+  "gt_status": "draft_agent_gt",
+  "verified_by": null,
+  "verified_date": null,
+  "review_minutes": null,
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 90,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        1260,
+        4690,
+        1396
+      ],
+      "gt_text": "במספר שמת מבן",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        1414,
+        4690,
+        1550
+      ],
+      "gt_text": "עשרים שנה ומעל׳",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        1568,
+        4690,
+        1704
+      ],
+      "gt_text": "כל יצא צבא לבני",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        1722,
+        4690,
+        1858
+      ],
+      "gt_text": "יששכר תולדתהון",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        1876,
+        4690,
+        2012
+      ],
+      "gt_text": "לזרעיתהון לבית",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        2030,
+        4690,
+        2166
+      ],
+      "gt_text": "אבהתהון במניין",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        2184,
+        4690,
+        2320
+      ],
+      "gt_text": "שמהן מבר עשרין",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        2338,
+        4690,
+        2474
+      ],
+      "gt_text": "שנין ולעילא כל",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        2492,
+        4690,
+        2628
+      ],
+      "gt_text": "דנפיק חילא ⟦פקד⟧",
+      "letters_len": 10,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        2646,
+        4690,
+        2782
+      ],
+      "gt_text": "פקדיהם למטה ⟦יש⟧",
+      "letters_len": 11,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        2800,
+        4690,
+        2936
+      ],
+      "gt_text": "יששכר ארבעה",
+      "letters_len": 11,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        2954,
+        4690,
+        3090
+      ],
+      "gt_text": "וחמשים אלף ⟦וא⟧",
+      "letters_len": 10,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        3108,
+        4690,
+        3244
+      ],
+      "gt_text": "וארבע מאות ⟦מנ⟧",
+      "letters_len": 10,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        3262,
+        4690,
+        3398
+      ],
+      "gt_text": "מנינהון לשבטא",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        3416,
+        4690,
+        3552
+      ],
+      "gt_text": "דיששכר חמשין",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        3570,
+        4690,
+        3706
+      ],
+      "gt_text": "וארבעה אלפין ⟦וא⟧",
+      "letters_len": 12,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        3724,
+        4690,
+        3860
+      ],
+      "gt_text": "וארבע מאה",
+      "letters_len": 9,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        3878,
+        4690,
+        4014
+      ],
+      "gt_text": "לבני זבולן",
+      "letters_len": 10,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        4032,
+        4690,
+        4168
+      ],
+      "gt_text": "תלדתם למשפחתם",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        4186,
+        4690,
+        4322
+      ],
+      "gt_text": "לבית אבתם במספר",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        4340,
+        4690,
+        4476
+      ],
+      "gt_text": "שמת מבן עשרים",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        4494,
+        4690,
+        4630
+      ],
+      "gt_text": "שנה ומעלה כל יצא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        4648,
+        4690,
+        4784
+      ],
+      "gt_text": "צבא לבני זבולן",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        4802,
+        4690,
+        4938
+      ],
+      "gt_text": "תולדתהון לזרעיתה׳",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 1,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        4956,
+        4690,
+        5092
+      ],
+      "gt_text": "לבית אבהתהון במני׳",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 1,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        5110,
+        4690,
+        5246
+      ],
+      "gt_text": "שמהן מבר עשרי׳",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 1,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        5264,
+        4690,
+        5400
+      ],
+      "gt_text": "שנין ולעיל כל דנפי׳",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 28,
+      "column": 1,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        5418,
+        4690,
+        5554
+      ],
+      "gt_text": "חילא פקדיהם למט׳",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 29,
+      "column": 1,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        5572,
+        4690,
+        5708
+      ],
+      "gt_text": "זבולן שבעה וחמשי׳",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 30,
+      "column": 1,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "bbox": [
+        3780,
+        5726,
+        4690,
+        5862
+      ],
+      "gt_text": "אלף וארבע מאות",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        1260,
+        3570,
+        1396
+      ],
+      "gt_text": "מנינהון לשבטא",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        1414,
+        3570,
+        1550
+      ],
+      "gt_text": "דזבולן חמשי׳ ושבע",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        1568,
+        3570,
+        1704
+      ],
+      "gt_text": "אלפין וארבע מאה",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        1722,
+        3570,
+        1858
+      ],
+      "gt_text": "לבני יוסף",
+      "letters_len": 9,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        1876,
+        3570,
+        2012
+      ],
+      "gt_text": "לבני אפרים תולדתם",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        2030,
+        3570,
+        2166
+      ],
+      "gt_text": "למשפחתם לבית",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        2184,
+        3570,
+        2320
+      ],
+      "gt_text": "אבתם במספר שמת",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        2338,
+        3570,
+        2474
+      ],
+      "gt_text": "מבן עשרים שנה",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        2492,
+        3570,
+        2628
+      ],
+      "gt_text": "ומעלה כל יצא צבא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        2646,
+        3570,
+        2782
+      ],
+      "gt_text": "לבני יוסף לבני אפרים",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        2800,
+        3570,
+        2936
+      ],
+      "gt_text": "תולדתהון לזרעיתהו׳",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        2954,
+        3570,
+        3090
+      ],
+      "gt_text": "לבית אבהתהון במנין",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 43,
+      "column": 2,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        3108,
+        3570,
+        3244
+      ],
+      "gt_text": "שמהן מבר עשרין",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 44,
+      "column": 2,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        3262,
+        3570,
+        3398
+      ],
+      "gt_text": "שנין ולעילא כל דנפי׳",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 45,
+      "column": 2,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        3416,
+        3570,
+        3552
+      ],
+      "gt_text": "חילא פקדיהם למט׳",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 46,
+      "column": 2,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        3570,
+        3570,
+        3706
+      ],
+      "gt_text": "אפרים ארבעים אלף",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 47,
+      "column": 2,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        3724,
+        3570,
+        3860
+      ],
+      "gt_text": "וחמש מאות מנינהו׳",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 48,
+      "column": 2,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        3878,
+        3570,
+        4014
+      ],
+      "gt_text": "לשבטא דאפרים",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 49,
+      "column": 2,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        4032,
+        3570,
+        4168
+      ],
+      "gt_text": "ארבעין אלפין וחמש",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 50,
+      "column": 2,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        4186,
+        3570,
+        4322
+      ],
+      "gt_text": "מאה",
+      "letters_len": 3,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 51,
+      "column": 2,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        4340,
+        3570,
+        4476
+      ],
+      "gt_text": "לבני בנימן תולדתם",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 52,
+      "column": 2,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        4494,
+        3570,
+        4630
+      ],
+      "gt_text": "למשפחתם לבית",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 53,
+      "column": 2,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        4648,
+        3570,
+        4784
+      ],
+      "gt_text": "אבתם במספר שמות",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 54,
+      "column": 2,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        4802,
+        3570,
+        4938
+      ],
+      "gt_text": "מבן עשרים שנה",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 55,
+      "column": 2,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        4956,
+        3570,
+        5092
+      ],
+      "gt_text": "ומעלה כל יצא צבא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 56,
+      "column": 2,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        5110,
+        3570,
+        5246
+      ],
+      "gt_text": "לבני מנשה תולדתהון",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 57,
+      "column": 2,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        5264,
+        3570,
+        5400
+      ],
+      "gt_text": "לזרעיתהון לבית",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 58,
+      "column": 2,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        5418,
+        3570,
+        5554
+      ],
+      "gt_text": "אבהתהון במנין ⟦שמ⟧",
+      "letters_len": 13,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 59,
+      "column": 2,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        5572,
+        3570,
+        5708
+      ],
+      "gt_text": "שמהן מבר עשרין",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 60,
+      "column": 2,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "bbox": [
+        2600,
+        5726,
+        3570,
+        5862
+      ],
+      "gt_text": "שנין ולעילא כל",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 61,
+      "column": 3,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        1260,
+        2410,
+        1396
+      ],
+      "gt_text": "דנפיק חילא פקדיהם",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 62,
+      "column": 3,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        1414,
+        2410,
+        1550
+      ],
+      "gt_text": "למטה מנשה שנים",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 63,
+      "column": 3,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        1568,
+        2410,
+        1704
+      ],
+      "gt_text": "ושלשים אלף ⟦ומ⟧",
+      "letters_len": 10,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 64,
+      "column": 3,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        1722,
+        2410,
+        1858
+      ],
+      "gt_text": "ומאתים מנינהון ~",
+      "letters_len": 14,
+      "diplomatic_marks": [
+        "LINEFILLER"
+      ]
+    },
+    {
+      "reading_order": 65,
+      "column": 3,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        1876,
+        2410,
+        2012
+      ],
+      "gt_text": "לשבטא דמנשה",
+      "letters_len": 11,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 66,
+      "column": 3,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        2030,
+        2410,
+        2166
+      ],
+      "gt_text": "תלתין ותרין אלפין",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 67,
+      "column": 3,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        2184,
+        2410,
+        2320
+      ],
+      "gt_text": "ומאתן",
+      "letters_len": 5,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 68,
+      "column": 3,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        2338,
+        2410,
+        2474
+      ],
+      "gt_text": "לבני בנימן תולדתם",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 69,
+      "column": 3,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        2492,
+        2410,
+        2628
+      ],
+      "gt_text": "למשפחתם לבית",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 70,
+      "column": 3,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        2646,
+        2410,
+        2782
+      ],
+      "gt_text": "אבתם במספר שמת",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 71,
+      "column": 3,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        2800,
+        2410,
+        2936
+      ],
+      "gt_text": "מבן עשרים שנה",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 72,
+      "column": 3,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        2954,
+        2410,
+        3090
+      ],
+      "gt_text": "ומעלה כל יצא צבא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 73,
+      "column": 3,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        3108,
+        2410,
+        3244
+      ],
+      "gt_text": "לבני בנימן תולדתהו׳",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 74,
+      "column": 3,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        3262,
+        2410,
+        3398
+      ],
+      "gt_text": "לזרעיתהון לבית",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 75,
+      "column": 3,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        3416,
+        2410,
+        3552
+      ],
+      "gt_text": "אבהתהון במנין ⟦ש⟧",
+      "letters_len": 13,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 76,
+      "column": 3,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        3570,
+        2410,
+        3706
+      ],
+      "gt_text": "שמהן מבר עשרין",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 77,
+      "column": 3,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        3724,
+        2410,
+        3860
+      ],
+      "gt_text": "שנין ולעילא כל",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 78,
+      "column": 3,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        3878,
+        2410,
+        4014
+      ],
+      "gt_text": "דנפיק חילא פקדיה׳",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 79,
+      "column": 3,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        4032,
+        2410,
+        4168
+      ],
+      "gt_text": "למטה בנימן חמשה",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 80,
+      "column": 3,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        4186,
+        2410,
+        4322
+      ],
+      "gt_text": "ושלשים אלף ⟦וא⟧",
+      "letters_len": 10,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 81,
+      "column": 3,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        4340,
+        2410,
+        4476
+      ],
+      "gt_text": "וארבע מאות ⟦מנ⟧",
+      "letters_len": 10,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 82,
+      "column": 3,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        4494,
+        2410,
+        4630
+      ],
+      "gt_text": "מנינהון לשבטא",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 83,
+      "column": 3,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        4648,
+        2410,
+        4784
+      ],
+      "gt_text": "דבנימן תלתין וחמש",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 84,
+      "column": 3,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        4802,
+        2410,
+        4938
+      ],
+      "gt_text": "אלפין וארבע מאה",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 85,
+      "column": 3,
+      "line_in_column": 25,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        4956,
+        2410,
+        5092
+      ],
+      "gt_text": "לבני דן",
+      "letters_len": 7,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 86,
+      "column": 3,
+      "line_in_column": 26,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        5110,
+        2410,
+        5246
+      ],
+      "gt_text": "תולדתם למשפחתם",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 87,
+      "column": 3,
+      "line_in_column": 27,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        5264,
+        2410,
+        5400
+      ],
+      "gt_text": "לבית אבתם במספר",
+      "letters_len": 15,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 88,
+      "column": 3,
+      "line_in_column": 28,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        5418,
+        2410,
+        5554
+      ],
+      "gt_text": "שמת מבן עשרים",
+      "letters_len": 13,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 89,
+      "column": 3,
+      "line_in_column": 29,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        5572,
+        2410,
+        5708
+      ],
+      "gt_text": "שנה ומעלה כל יצא",
+      "letters_len": 16,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 90,
+      "column": 3,
+      "line_in_column": 30,
+      "region_type": "Main",
+      "bbox": [
+        1430,
+        5726,
+        2410,
+        5862
+      ],
+      "gt_text": "צבא לבני דן תולדת׳",
+      "letters_len": 17,
+      "diplomatic_marks": []
+    }
+  ]
+}

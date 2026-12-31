@@ -1,0 +1,328 @@
+{
+  "folio_id": "bl-or-2525-72v",
+  "items": {
+    "rev_00000": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "בה ואן כאן טומאה כפיפה תסקט מן אלראס פאן <כאן>"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "בה ואן כאן טומאה כפיפה תסקט מן אלראס פאן <כאן>"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00003": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "וקאל פי אלמא אן טומאה בה יוגבו עליה אטמאו [?] למן עינה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "וקאל פי אלמא אן טומאה בה יוגבו עליה אטמאו [?] למן עינה"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00004": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "פאן לא תקבץ לטמא פמן יטמא פאפי עלי דלך ענד אלמרץ [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "פאן לא תקבץ לטמא פמן יטמא פאפי עלי דלך ענד אלמרץ [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00005": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "וא [?] אחתי אן בעצהם קאל אן עם פאלה לא תקע פי אנא פיה מא"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "וא [?] אחתי אן בעצהם קאל אן עם פאלה לא תקע פי אנא פיה מא"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00006": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ולא יתחייל לא ינגס ולא יחרם שרבה ואסרה על הש[?]ן"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ולא יתחייל לא ינגס ולא יחרם שרבה ואסרה על הש[?]ן"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00007": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אלקטן ואלצוף ואן כאנת עינהמא עינא לא תקבץ טמא <פאנה>"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אלקטן ואלצוף ואן כאנת עינהמא עינא לא תקבץ טמא <פאנה>"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00008": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אן צארא פי גבה או לחאף טמ[?]אן קאל ואן כאן עינה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אן צארא פי גבה או לחאף טמ[?]אן קאל ואן כאן עינה"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00009": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "טאהרא גיר מקבולא טומא מן אלגבה ואללחאף אלתי אן שבהנא [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "טאהרא גיר מקבולא טומא מן אלגבה ואללחאף אלתי אן שבהנא [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00010": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "תטאמאו קי[?]ם פמא תקולון פי דלך עלי מא הם נאס עליה מן"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "תטאמאו קי[?]ם פמא תקולון פי דלך עלי מא הם נאס עליה מן"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00011": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "הדא יטמא אטמא פאן קאלו עסא בתא[?]ק פי אעין אלקמחה ואן"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "הדא יטמא אטמא פאן קאלו עסא בתא[?]ק פי אעין אלקמחה ואן"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00012": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "קאלו לא יקול מא קאלוה פי אלקטן ואלצוף מן אנהמא אן צארא ג[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "קאלו לא יקול מא קאלוה פי אלקטן ואלצוף מן אנהמא אן צארא ג[?]"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00013": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "בין אר[?] וקאל ואן אל[?] פי תנור וכירים"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "בין אר[?] וקאל ואן אל[?] פי תנור וכירים"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00014": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אנה אתנור אלמצני [?] מיתאן ולדלך קאל אפרן אל[?]ילה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אנה אתנור אלמצני [?] מיתאן ולדלך קאל אפרן אל[?]ילה"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00015": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ויתצ[?] אסמים ואסויק וטאגן קאל אן קומהא בנים עון [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ויתצ[?] אסמים ואסויק וטאגן קאל אן קומהא בנים עון [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00016": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אלמצני ולא יטמון אתנור לאנה[?] מן אלטין תבץ אל[?]אי[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אלמצני ולא יטמון אתנור לאנה[?] מן אלטין תבץ אל[?]אי[?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00017": {
+      "folio_id": "bl-or-2525-72v",
+      "has_letter_disagreement": false,
+      "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "קאל הדא ואחוי במתע[?] אעניה אל[?] לא יטמון"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "קאל הדא ואחוי במתע[?] אעניה אל[?] לא יטמון"
+      },
+      "review_mode": "disagreement_only"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "BL Or. 2525 f. 72v"
+}

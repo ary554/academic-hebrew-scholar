@@ -1,0 +1,191 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 0,
+  "disagreement_only_items": 0,
+  "engines_count": 0,
+  "folio_id": "bl-or-2626-94r",
+  "full_line_audit_items": 5,
+  "full_line_audit_only_items": 5,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 476,
+        "img_h": 6289,
+        "img_w": 5128,
+        "target_h_rel": 0.2689,
+        "target_y_rel": 0.3655,
+        "w": 1554,
+        "x": 2843,
+        "y": 4191
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=2843,4191,1554,476",
+      "folio_id": "bl-or-2626-94r",
+      "line_id": "L019",
+      "line_in_column": 19,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
+      "next_line_id": "L020",
+      "next_line_start": "הבקר לפני יהוה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לו לכפר עליו ושחט את בן"
+        }
+      ],
+      "review_id": "rev_00018",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2689,
+        "y": 0.3655
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 460,
+        "img_h": 6289,
+        "img_w": 5128,
+        "target_h_rel": 0.2783,
+        "target_y_rel": 0.3609,
+        "w": 1566,
+        "x": 1042,
+        "y": 1901
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1901,1566,460",
+      "folio_id": "bl-or-2626-94r",
+      "line_id": "L029",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
+      "next_line_id": "L030",
+      "next_line_start": "וקרבו וכרעיו ירחץ",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשר על האש אשר על המזבח"
+        }
+      ],
+      "review_id": "rev_00028",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2783,
+        "y": 0.3609
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 319,
+        "img_h": 6289,
+        "img_w": 5128,
+        "target_h_rel": 0.4013,
+        "target_y_rel": 0.0784,
+        "w": 1566,
+        "x": 1042,
+        "y": 1055
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1055,1566,319",
+      "folio_id": "bl-or-2626-94r",
+      "line_id": "L022",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
+      "next_line_id": "L023",
+      "next_line_start": "פתח אהל מועד",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את הדם על המזבח סביב אשר"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.4013,
+        "y": 0.0784
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 460,
+        "img_h": 6289,
+        "img_w": 5128,
+        "target_h_rel": 0.2783,
+        "target_y_rel": 0.3609,
+        "w": 1566,
+        "x": 1042,
+        "y": 1196
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1196,1566,460",
+      "folio_id": "bl-or-2626-94r",
+      "line_id": "L024",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
+      "next_line_id": "L025",
+      "next_line_start": "בני אהרן הכהן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "העלה ונתח אתה לנתחיה ונתנו"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2783,
+        "y": 0.3609
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 476,
+        "img_h": 6289,
+        "img_w": 5128,
+        "target_h_rel": 0.2689,
+        "target_y_rel": 0.3655,
+        "w": 1554,
+        "x": 2843,
+        "y": 2999
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=2843,2999,1554,476",
+      "folio_id": "bl-or-2626-94r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
+      "next_line_id": "L012",
+      "next_line_start": "כי יקריב מכם",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בני ישראל ואמרת אלהם אדם"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2689,
+        "y": 0.3655
+      },
+      "tradition": "sephardi"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Or. 2626 f. 94r",
+  "source_labels_exposed": false,
+  "total_input_lines": 46,
+  "total_review_items": 5,
+  "verified_by": null,
+  "verified_date": null
+}

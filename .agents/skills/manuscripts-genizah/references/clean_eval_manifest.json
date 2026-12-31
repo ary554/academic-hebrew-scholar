@@ -1,6 +1,6 @@
 {
   "schema_version": "5.1",
-  "description": "Clean, manuscript-split-isolated evaluation manifest for manuscripts-genizah v5.1 Stage 1+. Contains ONLY non-BiblIA manuscripts (verified against BiblIA Zenodo 5167263). Zero raw images are stored in git; only metadata, verifiable IIIF/OPenn URLs, SHA-256 digests, and unverified draft_agent_gt JSON files under references/eval_gt/. Currently 760 draft_agent_gt lines exist across 18 folios and 11 manuscripts (Ashkenazi 216, Sephardi 195, Italian 175, Oriental/Yemenite 174), and human scholar verified_diplomatic_gt lines = 0 (all metrics remain labeled 'מול טיוטה' until human scholar verification via benchmarks/review_packs/).",
+  "description": "Clean manuscript-isolated evaluation & frozen holdout manifest for manuscripts-genizah v5.1. All 27 current GT files (22 clean_eval = 837 lines; 5 clean_holdout = 215 lines; total 1,052 lines) are draft_agent_gt pending human scholar sign-off (number of lines verified by a human scholar = 0). Step 4 completed ALL 4 frozen clean_holdout traditions (100% of queued holdout: Ashkenazi BL Add MS 15282 f.181r 90 lines, Sephardi BL Or 2626 f.94r 46 lines, Oriental/Yemenite BL Or 2348 f.80r 48 lines + Cairo Genizah Mishnah CUDL T-S E1.1 15 lines tagged seen_for_midrash_only, plus Italian BL Add MS 26955 f.30r 16 lines) and doubled non-Genizah Karaite Judeo-Arabic clean_eval coverage with BL Or 2525 f.62v (18 lines, clean for MiDRASH_Gen_01). Until human scholar sign-off, all metrics are reported as 'מול טיוטה (draft_agent_gt)'.",
   "target_lines_per_tradition": {
     "min": 150,
     "recommended": 200
@@ -108,16 +108,17 @@
       "expected_lines": 90,
       "columns": 3,
       "layout_class": "bible_3col_masora",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Ashkenazi Pentateuch (Duke of Sussex), frozen holdout manuscript.",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/bl-add-15282-181r.json",
+      "verified_gt_lines": 90,
+      "sha256": "0632d240d8b98c0774a9b64d0841d064c85e9bfdb8eeceef375db99620c665c1",
+      "notes": "Ashkenazi Pentateuch + Targum Onkelos (Duke of Sussex, 3 cols x 30 = 90 lines, Numbers 1:27-38; authentic scribal error 'לבני בנימן' marginally corrected to מנשה in col 2 L21, line-end abbreviations, anticipation letters). Frozen Ashkenazi clean_holdout draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "biblical",
-      "subgenre": "bible"
+      "subgenre": "bible_targum",
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg"
     },
     {
       "id": "bl-add-15250-198r",
@@ -161,16 +162,17 @@
       "expected_lines": 46,
       "columns": 2,
       "layout_class": "bible_2col_masora",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Lisbon Bible (1482, Sephardi), frozen holdout manuscript. Additional non-BiblIA Sephardi folios (e.g. BL Add MS 15250 f.199r / BL Or 2626 f.95r or OPenn Sephardi codices) needed to reach 150-200 verified lines in clean_eval.",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/bl-or-2626-94r.json",
+      "verified_gt_lines": 46,
+      "sha256": "bf7c0ba5f4742ce602bf2c80095ed7fc4ef6ad954491a20fc3beb77f8992d614",
+      "notes": "Lisbon Bible (1482, Sephardi square, 46 lines = 21 col 1 incl. illuminated ויקרא + 25 col 2, Exodus 40:35-38 & Leviticus 1:1-14; anticipation ⟦מ⟧, line-filler ~, verified plene/defective ניחוח/ניחח). Frozen Sephardi clean_holdout draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "biblical",
-      "subgenre": "bible"
+      "subgenre": "bible",
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg"
     },
     {
       "id": "bsb-cod-hebr-342-50v",
@@ -187,16 +189,17 @@
       "expected_lines": 23,
       "columns": 1,
       "layout_class": "codex_1col_microfilm",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Italian semi-cursive microfilm (23 lines + quire mark). Confirmed absent from BiblIA. Needs 6-8 additional non-BiblIA Italian folios (e.g., BSB Cod.hebr.342 / BL/NLI non-BAV Italian codices) to reach 150-200 verified lines.",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/bsb-cod-hebr-342-50v.json",
+      "verified_gt_lines": 23,
+      "sha256": "75fb7c9ff0f81092229eda3a9b165f81cc633fc51b59292fa5d9ba892edfe0a9",
+      "notes": "Italian semi-cursive philosophical prose (Musrei Ha-Filosofim / Dialogue of the Four Philosophers, BSB scan bsb00117580_00101 = f. 50v, 23 lines; anticipation letters & supralinear correction ⟨הדמיונים⟩). Agent draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "non_biblical",
-      "subgenre": "rabbinic_prose"
+      "subgenre": "rabbinic_prose",
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg"
     },
     {
       "id": "vat-ebr-30-50v",
@@ -322,17 +325,18 @@
       "expected_lines": 18,
       "columns": 1,
       "layout_class": "judeo_arabic_1col_bled",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Karaite Judeo-Arabic codex (Yefet ben Eli / bled paper ink). Same manuscript_id as f.72v -> kept in same split (clean_eval) to enforce zero manuscript leakage.",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/bl-or-2525-62v.json",
+      "verified_gt_lines": 18,
+      "sha256": "b0b99a042bb724eb4475ddbeff963a59d72df489b043b889400cd6a5a723e1ef",
+      "notes": "Karaite Judeo-Arabic codex (Al-Qirqisani, Kitab al-Anwar wal-Maraqib — Sukkot & Four Species, 18 main lines, bled paper ink with explicit [?] markers — zero copying from Nemoy). Non-Genizah Oriental: 100% clean for both MiDRASH_Gen_01 and BiblIA_01. Same manuscript_id as f.72v kept in clean_eval. Agent draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "non_biblical",
       "subgenre": "judeo_arabic",
-      "edition_reference": "Leon Nemoy (ed.), Kitab al-Anwar wal-Maraqib / Karaite Judeo-Arabic reference"
+      "edition_reference": "Leon Nemoy (ed.), Kitab al-Anwar wal-Maraqib / Karaite Judeo-Arabic reference",
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg"
     },
     {
       "id": "bl-or-2525-72v",
@@ -349,17 +353,18 @@
       "expected_lines": 18,
       "columns": 1,
       "layout_class": "judeo_arabic_1col_bled_marginalia",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Karaite Judeo-Arabic codex with vertical right-margin gloss. Same manuscript_id as f.62v -> same split (clean_eval). Brings Oriental/Yemenite/Judeo-Arabic non-Genizah clean_eval pool to 162 lines (>= 150 target).",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/bl-or-2525-72v.json",
+      "verified_gt_lines": 18,
+      "sha256": "538268b6f78a6de015fefbf0403c45f78f741dadcb59e7e13b3affa4c736329b",
+      "notes": "Karaite Judeo-Arabic codex (Al-Qirqisani, Kitab al-Anwar wal-Maraqib, 18 main lines, bled paper ink with explicit [?] markers — zero copying from Nemoy). Non-Genizah Oriental: 100% clean for both MiDRASH_Gen_01 and BiblIA_01. Agent draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "non_biblical",
       "subgenre": "judeo_arabic",
-      "edition_reference": "Leon Nemoy (ed.), Kitab al-Anwar wal-Maraqib / Karaite Judeo-Arabic reference"
+      "edition_reference": "Leon Nemoy (ed.), Kitab al-Anwar wal-Maraqib / Karaite Judeo-Arabic reference",
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg"
     },
     {
       "id": "bl-or-2348-80r",
@@ -376,16 +381,17 @@
       "expected_lines": 48,
       "columns": 2,
       "layout_class": "bible_2col_yemenite",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Yemenite Pentateuch (1469), frozen holdout manuscript.",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/bl-or-2348-80r.json",
+      "verified_gt_lines": 48,
+      "sha256": "20d5bf6f2c664601b5f1c32b3c233d2eebc6f064329a5387a744be584a311d21",
+      "notes": "Yemenite Pentateuch (1469, 2 cols x 24 = 48 lines, Exodus 21:26-22:14; water-abraded words honestly marked [...], verified plene/defective מתמל/מתמול & בור/בר). Non-Genizah Oriental/Yemenite frozen clean_holdout draft diplomatic GT (clean for both MiDRASH_Gen_01 and BiblIA_01; draft_agent_gt pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "biblical",
-      "subgenre": "bible"
+      "subgenre": "bible",
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg"
     },
     {
       "id": "ts-13j13-3",
@@ -397,22 +403,24 @@
       "split": "clean_eval",
       "dataset_tags": [
         "dev_v47",
-        "cairo_genizah"
+        "cairo_genizah",
+        "seen_for_midrash_only"
       ],
       "source_url": "https://cudl.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003",
       "expected_lines": 18,
       "columns": 1,
       "layout_class": "genizah_letter_marginalia",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Cairo Genizah Judeo-Arabic letter. Clean for BiblIA models; flagged potential_overlap for MiDRASH_Gen_01 and rediscover_genizah_ft.",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/ts-13j13-3.json",
+      "verified_gt_lines": 18,
+      "sha256": "fdcb83f4ece7e703dbacd2787ab9cd3d440582e2be125033db41b8291edbd14a",
+      "notes": "Cairo Genizah fluent cursive Hebrew/Judeo-Arabic letter (18 main lines). Explicitly tagged seen_for_midrash_only under two-track Clean Genizah policy: clean for BiblIA_01/non-Genizah engines, excluded from MiDRASH_Gen_01. Agent draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "non_biblical",
-      "subgenre": "genizah_letter"
+      "subgenre": "genizah_letter",
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg"
     },
     {
       "id": "ts-e1-1",
@@ -423,23 +431,25 @@
       "tradition": "oriental_genizah_yemenite",
       "split": "clean_holdout",
       "dataset_tags": [
-        "holdout_v47",
-        "cairo_genizah"
+        "external_holdout_v47",
+        "cairo_genizah",
+        "seen_for_midrash_only"
       ],
       "source_url": "https://cudl.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001",
       "expected_lines": 15,
       "columns": 1,
       "layout_class": "genizah_mishnah_1col",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
-      "sha256": null,
-      "notes": "Cairo Genizah Mishnah fragment (frozen holdout). Clean for BiblIA models; flagged potential_overlap for MiDRASH_Gen_01 and rediscover_genizah_ft.",
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/ts-e1-1.json",
+      "verified_gt_lines": 15,
+      "sha256": "209281eaa7d40113915ff1cce515ab88ef900e37623063320a4ec6616f7e9099",
+      "notes": "Cairo Genizah vocalized Mishnah Berakhot 1:1 (15 lines; authentic Mishnaic spellings לאכל/הראשנה/קרינו/מותרין/לקרות/ואברין, anticipation ⟦מ⟧/⟦הר⟧, physical tears [...]). Frozen clean_holdout explicitly tagged seen_for_midrash_only under two-track Clean Genizah policy: clean for BiblIA_01/non-Genizah engines, excluded from MiDRASH_Gen_01. Agent draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
       "genre": "non_biblical",
-      "subgenre": "genizah_mishnah"
+      "subgenre": "genizah_mishnah",
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg"
     },
     {
       "id": "bl-add-15252-50r",
@@ -754,11 +764,11 @@
       "expected_lines": 16,
       "columns": 1,
       "layout_class": "mahzor_1col_italian_square",
-      "gt_status": "pending_scholar_diplomatic_gt",
-      "gt_path": null,
-      "verified_gt_lines": 0,
+      "gt_status": "draft_agent_gt",
+      "gt_path": "eval_gt/bl-add-26955-30r.json",
+      "verified_gt_lines": 16,
       "sha256": "4b40ea1d77cf97c4823a3f501a574bf62144b65b39215ba3e35a912541795963",
-      "notes": "Italian square Mahzor (15c, 16 lines, Aramaic selichah). Frozen Italian clean_holdout manuscript.",
+      "notes": "Italian square Mahzor (15c, 16 lines, Aramaic selichah 'ונימא קדמי דמרנא', interlinear <נ> & abbreviation ונאמ׳). First frozen Italian clean_holdout draft diplomatic GT (draft_agent_gt; pending human scholar verification).",
       "verified_by": null,
       "verified_date": null,
       "review_minutes": null,
@@ -766,20 +776,27 @@
       "subgenre": "liturgy_mahzor"
     }
   ],
-  "gt_governance_note": "All 18 current GT files are marked draft_agent_gt until a human scholar signs off via benchmarks/review_packs/<folio_id>/review_disagreements.html (disagreements + 10% full-line audit). Until verified_by is populated, all CER/WER/Silent Error metrics are labeled 'מול טיוטה (draft_agent_gt)'.",
+  "gt_governance_note": "All 27 current GT files (22 clean_eval + 5 clean_holdout) are marked draft_agent_gt until a human scholar signs off via benchmarks/review_packs/<folio_id>/review_disagreements.html (disagreements + 10% full-line audit). Until verified_by is populated, all CER/WER/Silent Error metrics are labeled 'מול טיוטה (draft_agent_gt)'.",
   "non_biblical_expansion_targets": {
     "min_lines_per_category": 150,
     "current_draft_gt_split": {
-      "biblical_lines": 608,
-      "non_biblical_lines": 152,
-      "total_draft_lines": 760,
-      "biblical_share_pct": 80.0
+      "biblical_lines": 792,
+      "non_biblical_lines": 260,
+      "clean_eval_biblical_lines": 608,
+      "clean_eval_non_biblical_lines": 229,
+      "clean_holdout_biblical_lines": 184,
+      "clean_holdout_non_biblical_lines": 31,
+      "total_draft_lines": 1052,
+      "clean_eval_total_draft_lines": 837,
+      "clean_holdout_total_draft_lines": 215,
+      "biblical_share_pct": 75.3,
+      "clean_eval_biblical_share_pct": 72.6
     },
     "categories": {
       "rabbinic_non_biblical": {
         "target_min_lines": 150,
-        "current_draft_lines": 152,
-        "description": "Mishnah, Talmud, Midrash, Halakha & rabbinic commentary (currently BSB Cod.hebr.5(1) Rashi 126 lines + Vat.ebr.30 Bereshit Rabbah 26 lines; queued: BSB Cod.hebr.95 Talmud 60 lines).",
+        "current_draft_lines": 190,
+        "description": "Mishnah, Talmud, Midrash, Halakha, philosophical & rabbinic prose (currently BSB Cod.hebr.5(1) Rashi 126 + Vat.ebr.30 Bereshit Rabbah 26 + BSB Cod.hebr.342 f.50v Musrei Ha-Filosofim 23 + CUDL T-S E1.1 Mishnah 15 = 190 lines; queued: BSB Cod.hebr.95 Talmud 60 lines).",
         "queued_sources": [
           "BSB_Cod.hebr.95 (Talmud Bavli)",
           "Mishnah/Halakha non-BiblIA codices"
@@ -787,7 +804,7 @@
       },
       "genizah_diverse": {
         "target_min_lines": 150,
-        "current_draft_lines": 0,
+        "current_draft_lines": 33,
         "description": "Cairo Genizah poetry, letters, and legal/commercial documents.",
         "draft_alignment_source": "PGP transcriptions via NAGiD (Zenodo 10.5281/zenodo.23618169) as initial draft (subject to clean_genizah_policy_before_step3)",
         "clean_genizah_policy_before_step3": {
@@ -804,7 +821,7 @@
       },
       "judeo_arabic": {
         "target_min_lines": 150,
-        "current_draft_lines": 0,
+        "current_draft_lines": 36,
         "description": "Non-Genizah and Genizah Judeo-Arabic prose/commentary.",
         "draft_alignment_source": "BL Or. 2525 aligned against Leon Nemoy edition + visual master crop verification",
         "queued_sources": [
@@ -813,7 +830,7 @@
       },
       "fluent_cursive": {
         "target_min_lines": 150,
-        "current_draft_lines": 0,
+        "current_draft_lines": 18,
         "description": "Fluent Ashkenazi, Sephardi/Solitreo, Italian, and Oriental cursive hands.",
         "queued_sources": [
           "Fluent cursive correspondence, responsa, and Genizah letters"
@@ -821,10 +838,10 @@
       }
     },
     "open_coverage_gaps": {
-      "non_biblical_shortfall": "Currently 608/760 (80.0%) biblical vs 152/760 (20.0%) non-biblical; need >=150 lines each in Genizah diverse, Judeo-Arabic, fluent cursive, plus additional rabbinic non-biblical (Cod.hebr.95 Talmud).",
-      "genizah_and_judeo_arabic_policy": "Must follow two-track clean_genizah_policy_before_step3 (non-Genizah Oriental/Judeo-Arabic like BL Or 2525 for MiDRASH_Gen_01 clean measurement; CUDL/PGP fragments tagged seen_for_midrash_only unless cleared by ERC MiDRASH train list).",
-      "frozen_holdout_gt_lines": 0,
-      "frozen_holdout_status": "All 4 frozen clean_holdout folios currently have 0 transcribed diplomatic GT lines; human-verified diplomatic GT for at least 1 folio per tradition is required before Stage 6 final gating."
+      "non_biblical_shortfall": "Reduced clean_eval biblical share from 80.0% (608/760) to 72.6% (608/837; overall 75.3% across 1,052 lines including 184 biblical holdout lines); non-biblical lines rose from 152 to 260 (229 clean_eval + 31 clean_holdout). Still need additional lines to reach >=150 each in Genizah diverse (33/150), Judeo-Arabic (36/150), and fluent cursive (18/150), plus BSB Cod.hebr.95 Talmud.",
+      "genizah_and_judeo_arabic_policy": "Enforced two-track clean_genizah_policy_before_step3: BL Or 2525 f.62v & f.72v (36 non-Genizah Judeo-Arabic lines) + BL Or 2348 f.80r (48 Yemenite holdout lines) benchmark MiDRASH_Gen_01 cleanly, while CUDL T-S 13J13.3 (18 lines) & T-S E1.1 (15 holdout lines) are tagged seen_for_midrash_only until ERC MiDRASH publishes its training shelfmark list.",
+      "frozen_holdout_gt_lines": 215,
+      "frozen_holdout_status": "4 of 4 frozen clean_holdout traditions now have draft_agent_gt (215/215 queued lines = 100%: Ashkenazi BL Add MS 15282 f.181r 90 lines, Sephardi BL Or 2626 f.94r 46 lines, Italian BL Add MS 26955 f.30r 16 lines, Oriental/Yemenite BL Or 2348 f.80r 48 lines + Genizah T-S E1.1 15 lines); human scholar sign-off via review packs remains required before Stage 6 final gating."
     }
   }
 }

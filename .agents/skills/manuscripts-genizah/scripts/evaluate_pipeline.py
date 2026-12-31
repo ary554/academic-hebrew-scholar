@@ -1001,6 +1001,18 @@ def check_folio_contamination(
     entry_tags = {str(t).lower() for t in (entry.get("dataset_tags") or [])}
     entry_collection = str(entry.get("collection", "") or "").lower()
 
+    # 0) Explicit two-track Clean Genizah tag: `seen_for_midrash_only`
+    if "seen_for_midrash_only" in entry_tags and model_id == "MiDRASH_Gen_01":
+        return {
+            "status": "seen",
+            "seen": True,
+            "exclude_from_clean_avg": True,
+            "reason": (
+                "Tagged 'seen_for_midrash_only' under two-track Clean Genizah policy "
+                "(excluded from MiDRASH_Gen_01; clean for non-Genizah engines)"
+            ),
+        }
+
     # 1) Exact training dataset & manuscript ID match -> seen=True
     for ds_id in model_info.get("training_datasets") or []:
         if ds_id.lower() in entry_tags:
@@ -2559,6 +2571,39 @@ def generate_folio_review_html_packs(
                 crop_url = crop_url.replace("/1200,/0/", "/full/0/")
             ctx_box = ep_line.get("context_bbox")
             target_rel = ep_line.get("target_rel")
+            # Fallback to GT line bbox (with +/- 1 line context in same column) for newly drafted Step 3 folios
+            if not (isinstance(ctx_box, list) and len(ctx_box) == 4) and isinstance(gln.get("bbox"), list) and len(gln["bbox"]) == 4:
+                cur_b = [int(v) for v in gln["bbox"]]
+                col_val = gln.get("column")
+                ctx_boxes = [cur_b]
+                if idx >= 2:
+                    prev_ln = gt_lines_list[idx - 2]
+                    if prev_ln.get("column") == col_val and isinstance(prev_ln.get("bbox"), list) and len(prev_ln["bbox"]) == 4:
+                        ctx_boxes.append([int(v) for v in prev_ln["bbox"]])
+                if idx < len(gt_lines_list):
+                    next_ln = gt_lines_list[idx]
+                    if next_ln.get("column") == col_val and isinstance(next_ln.get("bbox"), list) and len(next_ln["bbox"]) == 4:
+                        ctx_boxes.append([int(v) for v in next_ln["bbox"]])
+                pad_x = max(20, int((cur_b[2] - cur_b[0]) * 0.04))
+                pad_y = max(12, int((cur_b[3] - cur_b[1]) * 0.20))
+                iw_lim = int(img_dims[0] or 0) or (max(b[2] for b in ctx_boxes) + pad_x)
+                ih_lim = int(img_dims[1] or 0) or (max(b[3] for b in ctx_boxes) + pad_y)
+                cx1 = max(0, min(b[0] for b in ctx_boxes) - pad_x)
+                cy1 = max(0, min(b[1] for b in ctx_boxes) - pad_y)
+                cx2 = min(iw_lim, max(b[2] for b in ctx_boxes) + pad_x)
+                cy2 = min(ih_lim, max(b[3] for b in ctx_boxes) + pad_y)
+                ctx_box = [cx1, cy1, cx2, cy2]
+                ch_tot = max(1, cy2 - cy1)
+                target_rel = {
+                    "y": round((cur_b[1] - cy1) / float(ch_tot), 4),
+                    "h": round(max(1, cur_b[3] - cur_b[1]) / float(ch_tot), 4),
+                }
+                if crop_delivery_mode == "none":
+                    if "/full/full/0/default.jpg" in master_url:
+                        crop_delivery_mode = "iiif_region"
+                    elif master_url.startswith("https://"):
+                        crop_delivery_mode = "openn_master_crop"
+
             crop_region: Optional[Dict[str, Any]] = None
             if isinstance(ctx_box, list) and len(ctx_box) == 4:
                 cx1, cy1, cx2, cy2 = [int(v) for v in ctx_box]
@@ -2575,7 +2620,12 @@ def generate_folio_review_html_packs(
                     "target_h_rel": float((target_rel or {}).get("h", 0.33)),
                 }
                 if not crop_url and master_url.startswith("https://"):
-                    crop_url = f"/api/v5/image-proxy?url={url_quote(master_url, safe='')}#xywh={cx1},{cy1},{cw},{ch}"
+                    if "/full/full/0/default.jpg" in master_url:
+                        iiif_base = master_url.split("/full/full/0/default.jpg")[0]
+                        size_seg = "2000," if "images.lib.cam.ac.uk" in iiif_base else "full"
+                        crop_url = f"{iiif_base}/{cx1},{cy1},{cw},{ch}/{size_seg}/0/default.jpg"
+                    else:
+                        crop_url = f"/api/v5/image-proxy?url={url_quote(master_url, safe='')}#xywh={cx1},{cy1},{cw},{ch}"
 
             if crop_url:
                 crops_ready += 1
@@ -2744,6 +2794,7 @@ _ALLOWED_BUNDLE_IMAGE_HOSTS = frozenset({
     "openn.library.upenn.edu",
     "api.digitale-sammlungen.de",
     "digi.vatlib.it",
+    "images.lib.cam.ac.uk",
 })
 _MAX_BUNDLE_IMAGE_BYTES = 25 * 1024 * 1024
 

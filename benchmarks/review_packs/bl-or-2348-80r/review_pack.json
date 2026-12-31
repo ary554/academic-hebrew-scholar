@@ -1,0 +1,189 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 0,
+  "disagreement_only_items": 0,
+  "engines_count": 0,
+  "folio_id": "bl-or-2348-80r",
+  "full_line_audit_items": 5,
+  "full_line_audit_only_items": 5,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 632,
+        "img_h": 7120,
+        "img_w": 4763,
+        "target_h_rel": 0.269,
+        "target_y_rel": 0.3655,
+        "w": 1684,
+        "x": 2758,
+        "y": 5015
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=2758,5015,1684,632",
+      "folio_id": "bl-or-2348-80r",
+      "line_id": "L022",
+      "line_in_column": 22,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+      "next_line_id": "L023",
+      "next_line_start": "והכה ומת אין",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "צאן תחת השה אם במחתרת ימצא הגנב"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.269,
+        "y": 0.3655
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 636,
+        "img_h": 7120,
+        "img_w": 4763,
+        "target_h_rel": 0.2673,
+        "target_y_rel": 0.3664,
+        "w": 1814,
+        "x": 773,
+        "y": 1632
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=773,1632,1814,636",
+      "folio_id": "bl-or-2348-80r",
+      "line_id": "L030",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+      "next_line_id": "L031",
+      "next_line_start": "שלם ישלם המבער",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ומצאה קצים ונאכל גדיש או הקמה או השדה"
+        }
+      ],
+      "review_id": "rev_00029",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2673,
+        "y": 0.3664
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 435,
+        "img_h": 7120,
+        "img_w": 4763,
+        "target_h_rel": 0.3908,
+        "target_y_rel": 0.531,
+        "w": 1684,
+        "x": 2758,
+        "y": 5409
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=2758,5409,1684,435",
+      "folio_id": "bl-or-2348-80r",
+      "line_id": "L024",
+      "line_in_column": 24,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דמים לו שלם ישלם אם אין לו ונמכר בגנבתו"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.3908,
+        "y": 0.531
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 437,
+        "img_h": 7120,
+        "img_w": 4763,
+        "target_h_rel": 0.389,
+        "target_y_rel": 0.0778,
+        "w": 1814,
+        "x": 773,
+        "y": 836
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=773,836,1814,437",
+      "folio_id": "bl-or-2348-80r",
+      "line_id": "L025",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+      "next_line_id": "L026",
+      "next_line_start": "עד שה חיים",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אם המצא תמצא בידו הגנבה משור עד חמור"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.389,
+        "y": 0.0778
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 632,
+        "img_h": 7120,
+        "img_w": 4763,
+        "target_h_rel": 0.269,
+        "target_y_rel": 0.3655,
+        "w": 1684,
+        "x": 2758,
+        "y": 2848
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=2758,2848,1684,632",
+      "folio_id": "bl-or-2348-80r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+      "next_line_id": "L012",
+      "next_line_start": "וכי יפתח איש",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כסף שלשים שקלים יתן לאדניו והשור יסקל"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.269,
+        "y": 0.3655
+      },
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Or. 2348 f. 80r",
+  "source_labels_exposed": false,
+  "total_input_lines": 48,
+  "total_review_items": 5,
+  "verified_by": null,
+  "verified_date": null
+}

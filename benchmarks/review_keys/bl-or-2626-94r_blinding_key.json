@@ -1,0 +1,108 @@
+{
+  "folio_id": "bl-or-2626-94r",
+  "items": {
+    "rev_00010": {
+      "folio_id": "bl-or-2626-94r",
+      "has_letter_disagreement": false,
+      "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "בני ישראל ואמרת אלהם אדם"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "בני ישראל ואמרת אלהם אדם"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00018": {
+      "folio_id": "bl-or-2626-94r",
+      "has_letter_disagreement": false,
+      "line_id": "L019",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לו לכפר עליו ושחט את בן"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "לו לכפר עליו ושחט את בן"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00021": {
+      "folio_id": "bl-or-2626-94r",
+      "has_letter_disagreement": false,
+      "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "את הדם על המזבח סביב אשר"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "את הדם על המזבח סביב אשר"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00023": {
+      "folio_id": "bl-or-2626-94r",
+      "has_letter_disagreement": false,
+      "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "העלה ונתח אתה לנתחיה ונתנו"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "העלה ונתח אתה לנתחיה ונתנו"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00028": {
+      "folio_id": "bl-or-2626-94r",
+      "has_letter_disagreement": false,
+      "line_id": "L029",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אשר על האש אשר על המזבח"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אשר על האש אשר על המזבח"
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "BL Or. 2626 f. 94r"
+}

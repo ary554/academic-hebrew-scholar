@@ -1,0 +1,191 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "iiif_region",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 2,
+  "disagreement_only_items": 2,
+  "engines_count": 0,
+  "folio_id": "bsb-cod-hebr-342-50v",
+  "full_line_audit_items": 3,
+  "full_line_audit_only_items": 3,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 408,
+        "img_h": 4317,
+        "img_w": 3322,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3676,
+        "w": 2418,
+        "x": 331,
+        "y": 1231
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/331,1231,2418,408/full/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+      "next_line_id": "L009",
+      "next_line_start": "הדיעות אמר השיני",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הידוע בכח הרעיונים ובהתאחדות הרעיונים הדמיונים ובהתחברת"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3676
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 407,
+        "img_h": 4317,
+        "img_w": 3322,
+        "target_h_rel": 0.2654,
+        "target_y_rel": 0.3661,
+        "w": 2418,
+        "x": 331,
+        "y": 588
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/331,588,2418,407/full/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+      "next_line_id": "L004",
+      "next_line_start": "חלאה וכשתהיינה זכות",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2654,
+        "y": 0.3661
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 279,
+        "img_h": 4317,
+        "img_w": 3322,
+        "target_h_rel": 0.3871,
+        "target_y_rel": 0.0753,
+        "w": 2418,
+        "x": 331,
+        "y": 459
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/331,459,2418,279/full/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+      "next_line_id": "L002",
+      "next_line_start": "הרוחני ויעלו במלכות",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "במע נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3871,
+        "y": 0.0753
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 407,
+        "img_h": 4317,
+        "img_w": 3322,
+        "target_h_rel": 0.2654,
+        "target_y_rel": 0.3661,
+        "w": 2418,
+        "x": 331,
+        "y": 2261
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/331,2261,2418,407/full/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+      "next_line_id": "L017",
+      "next_line_start": "יסודיהם אמר השלישי",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בדקות כח האויר והשקיפו על היכליהם מאפסי יסוד"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2654,
+        "y": 0.3661
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 408,
+        "img_h": 4317,
+        "img_w": 3322,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3676,
+        "w": 2418,
+        "x": 331,
+        "y": 2389
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/331,2389,2418,408/full/0/default.jpg",
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+      "next_line_id": "L018",
+      "next_line_start": "יביאו הרעיונים בשאון",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יסודיהם אמר השלישי קיבול עידות היסודות יב"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3676
+      },
+      "tradition": "italian"
+    }
+  ],
+  "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BSB Cod.hebr.342 f. 50v",
+  "source_labels_exposed": false,
+  "total_input_lines": 23,
+  "total_review_items": 5,
+  "verified_by": null,
+  "verified_date": null
+}

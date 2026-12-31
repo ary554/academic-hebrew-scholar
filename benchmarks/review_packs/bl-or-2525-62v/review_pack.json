@@ -1,0 +1,585 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 17,
+  "disagreement_only_items": 15,
+  "engines_count": 0,
+  "folio_id": "bl-or-2525-62v",
+  "full_line_audit_items": 2,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 2,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 3218
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,3218,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L014",
+      "next_line_start": "אנואע כתירה מן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "באן אן ערבי נחל וקאל אן ערבי נחל הי אשיא"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 3968
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,3968,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L017",
+      "next_line_start": "מא חד בה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואלאס ועץ שמן קאל אן פי אצל עץ"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 2968
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,2968,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L013",
+      "next_line_start": "באן אן ערבי",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תמרים ועץ עבת קולהם וקאל אכר"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 2468
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,2468,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L011",
+      "next_line_start": "ואן קולתך למעלה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואמא כפת פאנה אלי אשגר כדא"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 4218
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,4218,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L018",
+      "next_line_start": "יכון אשיא ואמא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מא חד בה פי עץ או דון גירה"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 468
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,468,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L003",
+      "next_line_start": "ינועה פי קולה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עבת ואמא אלאס או קאל בעץ"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 3468
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,3468,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L015",
+      "next_line_start": "עץ ליס הו",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אנואע כתירה מן פרי עץ שמן ואן"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 1718
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,1718,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L008",
+      "next_line_start": "ואיצא פי פרי",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וגירהם קאל אנה עריש לקו והו"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 544,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.386,
+        "target_y_rel": 0.5368,
+        "w": 4168,
+        "x": 106,
+        "y": 4468
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,4468,4168,544",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L018",
+      "line_in_column": 18,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יכון אשיא ואמא מא"
+        }
+      ],
+      "review_id": "rev_00017",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.386,
+        "y": 0.5368
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 718
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,718,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L004",
+      "next_line_start": "ענהאן וקאל אן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ינועה פי קולה שמים אן יגוז יוכד וחמל"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 544,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.386,
+        "target_y_rel": 0.0772,
+        "w": 4168,
+        "x": 106,
+        "y": 468
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,468,4168,544",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L002",
+      "next_line_start": "עבת ואמא אלאס",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עץ שמן ועצי הדס ועצי תמרים ואלאס ועצי"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.386,
+        "y": 0.0772
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 1468
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,1468,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L007",
+      "next_line_start": "וגירהם קאל אנה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קאל מנה אלא לאן ליס פי אתמר אבהי מנה"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 2718
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,2718,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L012",
+      "next_line_start": "תמרים ועץ עבת",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואן קולתך למעלה ואמר על כפות"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 2218
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,2218,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L010",
+      "next_line_start": "ואמא כפת פאנה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עריש רבץ אן פיה ולכן ותמר קאל"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 1218
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,1218,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L006",
+      "next_line_start": "קאל מנה אלא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "פיגוז אן יכון אי אלתמר ואי אשגר"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 3718
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,3718,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L015",
+      "line_in_column": 15,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L016",
+      "next_line_start": "ואלאס ועץ שמן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עץ ליס הו שמן ואמא מענה עריש"
+        }
+      ],
+      "review_id": "rev_00014",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 794,
+        "img_h": 6076,
+        "img_w": 4584,
+        "target_h_rel": 0.2645,
+        "target_y_rel": 0.3678,
+        "w": 4168,
+        "x": 106,
+        "y": 1968
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=106,1968,4168,794",
+      "folio_id": "bl-or-2525-62v",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "next_line_id": "L009",
+      "next_line_start": "עריש רבץ אן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואיצא פי פרי וקאל אן לכל מן עריש"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2645,
+        "y": 0.3678
+      },
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Or. 2525 f. 62v",
+  "source_labels_exposed": false,
+  "total_input_lines": 18,
+  "total_review_items": 17,
+  "verified_by": null,
+  "verified_date": null
+}

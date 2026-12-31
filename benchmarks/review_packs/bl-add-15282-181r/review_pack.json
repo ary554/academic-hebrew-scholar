@@ -1,0 +1,323 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 0,
+  "disagreement_only_items": 0,
+  "engines_count": 0,
+  "folio_id": "bl-add-15282-181r",
+  "full_line_audit_items": 9,
+  "full_line_audit_only_items": 9,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 982,
+        "x": 3744,
+        "y": 5083
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,5083,982,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L027",
+      "line_in_column": 27,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L028",
+      "next_line_start": "חילא פקדיהם למט",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שנין ולעיל כל דנפי"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 1046,
+        "x": 2562,
+        "y": 2927
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,2927,1046,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L043",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L044",
+      "next_line_start": "שנין ולעילא כל",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שמהן מבר עשרין"
+        }
+      ],
+      "review_id": "rev_00042",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 1058,
+        "x": 1391,
+        "y": 2927
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1391,2927,1058,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L073",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L074",
+      "next_line_start": "לזרעיתהון לבית",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לבני בנימן תולדתהו"
+        }
+      ],
+      "review_id": "rev_00072",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 982,
+        "x": 3744,
+        "y": 3389
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,3389,982,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L017",
+      "next_line_start": "וארבע מאה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וארבעה אלפין וא"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 3,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 1058,
+        "x": 1391,
+        "y": 2003
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1391,2003,1058,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L067",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L068",
+      "next_line_start": "לבני בנימן תולדתם",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ומאתן"
+        }
+      ],
+      "review_id": "rev_00066",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 982,
+        "x": 3744,
+        "y": 2619
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,2619,982,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L012",
+      "next_line_start": "וחמשים אלף וא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יששכר ארבעה"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 982,
+        "x": 3744,
+        "y": 1233
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,1233,982,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L003",
+      "next_line_start": "כל יצא צבא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עשרים שנה ומעל"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 1046,
+        "x": 2562,
+        "y": 2619
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,2619,1046,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L041",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L042",
+      "next_line_start": "לבית אבהתהון במנין",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תולדתהון לזרעיתהו"
+        }
+      ],
+      "review_id": "rev_00040",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 498,
+        "img_h": 7818,
+        "img_w": 5538,
+        "target_h_rel": 0.2731,
+        "target_y_rel": 0.3635,
+        "w": 1046,
+        "x": 2562,
+        "y": 5391
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,5391,1046,498",
+      "folio_id": "bl-add-15282-181r",
+      "line_id": "L059",
+      "line_in_column": 29,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "next_line_id": "L060",
+      "next_line_start": "שנין ולעילא כל",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "שמהן מבר עשרין"
+        }
+      ],
+      "review_id": "rev_00058",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2731,
+        "y": 0.3635
+      },
+      "tradition": "ashkenazi"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 15282 f. 181r",
+  "source_labels_exposed": false,
+  "total_input_lines": 90,
+  "total_review_items": 9,
+  "verified_by": null,
+  "verified_date": null
+}

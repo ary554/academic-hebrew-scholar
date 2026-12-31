@@ -1331,6 +1331,7 @@ async function createServer() {
     'openn.library.upenn.edu',
     'api.digitale-sammlungen.de',
     'digi.vatlib.it',
+    'images.lib.cam.ac.uk',
   ]);
   app.get('/api/v5/image-proxy', async (req, res) => {
     const rawUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';

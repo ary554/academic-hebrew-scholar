@@ -1,0 +1,552 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 16,
+  "disagreement_only_items": 14,
+  "engines_count": 0,
+  "folio_id": "bl-or-2525-72v",
+  "full_line_audit_items": 2,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 2,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3681,
+        "w": 4104,
+        "x": 168,
+        "y": 1917
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,1917,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L009",
+      "next_line_start": "אן צארא פי",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אלקטן ואלצוף ואן כאנת עינהמא עינא לא תקבץ טמא פאנה"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3681
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3681,
+        "w": 4104,
+        "x": 168,
+        "y": 1147
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,1147,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L006",
+      "next_line_start": "וא אחתי אן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "פאן לא תקבץ לטמא פמן יטמא פאפי עלי דלך ענד אלמרץ"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3681
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3669,
+        "w": 4104,
+        "x": 168,
+        "y": 3714
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,3714,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L015",
+      "line_in_column": 15,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L016",
+      "next_line_start": "ויתצ אסמים ואסויק",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אנה אתנור אלמצני מיתאן ולדלך קאל אפרן אל ילה"
+        }
+      ],
+      "review_id": "rev_00014",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3669,
+        "w": 4104,
+        "x": 168,
+        "y": 2944
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,2944,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L013",
+      "next_line_start": "קאלו לא יקול",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הדא יטמא אטמא פאן קאלו עסא בתא ק פי אעין אלקמחה ואן"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 816,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3676,
+        "w": 4104,
+        "x": 168,
+        "y": 890
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,890,4104,816",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L004",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L005",
+      "next_line_start": "פאן לא תקבץ",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וקאל פי אלמא אן טומאה בה יוגבו עליה אטמאו למן עינה"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 559,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.3864,
+        "target_y_rel": 0.0769,
+        "w": 4104,
+        "x": 168,
+        "y": 377
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,377,4104,559",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L002",
+      "next_line_start": "הדא אלקול אן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בה ואן כאן טומאה כפיפה תסקט מן אלראס פאן כאן"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3864,
+        "y": 0.0769
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 816,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3676,
+        "w": 4104,
+        "x": 168,
+        "y": 3970
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,3970,4104,816",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L017",
+      "next_line_start": "אלמצני ולא יטמון",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויתצ אסמים ואסויק וטאגן קאל אן קומהא בנים עון"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 816,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3676,
+        "w": 4104,
+        "x": 168,
+        "y": 1660
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,1660,4104,816",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L008",
+      "next_line_start": "אלקטן ואלצוף ואן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ולא יתחייל לא ינגס ולא יחרם שרבה ואסרה על הש ן"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 816,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3676,
+        "w": 4104,
+        "x": 168,
+        "y": 2430
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,2430,4104,816",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L011",
+      "next_line_start": "תטאמאו קי ם",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "טאהרא גיר מקבולא טומא מן אלגבה ואללחאף אלתי אן שבהנא"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3669,
+        "w": 4104,
+        "x": 168,
+        "y": 1404
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,1404,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L007",
+      "next_line_start": "ולא יתחייל לא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וא אחתי אן בעצהם קאל אן עם פאלה לא תקע פי אנא פיה מא"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 558,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.3871,
+        "target_y_rel": 0.5358,
+        "w": 4104,
+        "x": 168,
+        "y": 4484
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,4484,4104,558",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L018",
+      "line_in_column": 18,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קאל הדא ואחוי במתע אעניה אל לא יטמון"
+        }
+      ],
+      "review_id": "rev_00017",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3871,
+        "y": 0.5358
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3681,
+        "w": 4104,
+        "x": 168,
+        "y": 2687
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,2687,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L012",
+      "next_line_start": "הדא יטמא אטמא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תטאמאו קי ם פמא תקולון פי דלך עלי מא הם נאס עליה מן"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3681
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3681,
+        "w": 4104,
+        "x": 168,
+        "y": 4227
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,4227,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L018",
+      "next_line_start": "קאל הדא ואחוי",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אלמצני ולא יטמון אתנור לאנה מן אלטין תבץ אל אי"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3681
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 816,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.2647,
+        "target_y_rel": 0.3676,
+        "w": 4104,
+        "x": 168,
+        "y": 3200
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,3200,4104,816",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L014",
+      "next_line_start": "בין אר וקאל",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קאלו לא יקול מא קאלוה פי אלקטן ואלצוף מן אנהמא אן צארא ג"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2647,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3681,
+        "w": 4104,
+        "x": 168,
+        "y": 3457
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,3457,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L015",
+      "next_line_start": "אנה אתנור אלמצני",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בין אר וקאל ואן אל פי תנור וכירים"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3681
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 815,
+        "img_h": 6079,
+        "img_w": 4646,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3669,
+        "w": 4104,
+        "x": 168,
+        "y": 2174
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0149.jpg#xywh=168,2174,4104,815",
+      "folio_id": "bl-or-2525-72v",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "next_line_id": "L010",
+      "next_line_start": "טאהרא גיר מקבולא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אן צארא פי גבה או לחאף טמ אן קאל ואן כאן עינה"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Or. 2525 f. 72v",
+  "source_labels_exposed": false,
+  "total_input_lines": 18,
+  "total_review_items": 16,
+  "verified_by": null,
+  "verified_date": null
+}

@@ -1,0 +1,348 @@
+{
+  "folio_id": "bl-or-2525-62v",
+  "items": {
+    "rev_00000": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עץ שמן ועצי [ה]דס ועצי תמרים ואלאס[?] ועצי"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "עץ שמן ועצי [ה]דס ועצי תמרים ואלאס[?] ועצי"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00001": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עבת [?] ואמא אלאס או [?] קאל בעץ[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "עבת [?] ואמא אלאס או [?] קאל בעץ[?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00002": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ינועה[?] פי קולה שמים[?] [?] אן יגוז[?] יוכד וחמל[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ינועה[?] פי קולה שמים[?] [?] אן יגוז[?] יוכד וחמל[?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00004": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "פיגוז אן יכון [?] אי אלתמר[?] ואי אשגר [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "פיגוז אן יכון [?] אי אלתמר[?] ואי אשגר [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00005": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "קאל מנה [?] אלא לאן ליס פי אתמר אבהי מנה[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "קאל מנה [?] אלא לאן ליס פי אתמר אבהי מנה[?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00006": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "וגירהם קאל אנה עריש לקו׳ [?] והו [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "וגירהם קאל אנה עריש לקו׳ [?] והו [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00007": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ואיצא פי פרי [?] וקאל אן לכל[?] מן [?] עריש [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ואיצא פי פרי [?] וקאל אן לכל[?] מן [?] עריש [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00008": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עריש רבץ[?] אן [?] פיה ולכן[?] ותמר קאל"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "עריש רבץ[?] אן [?] פיה ולכן[?] ותמר קאל"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00009": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ואמא כפת[?] פאנה [?] אלי אשגר[?] כדא"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ואמא כפת[?] פאנה [?] אלי אשגר[?] כדא"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00010": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ואן קולתך[?] למעלה [?] ואמר על[?] [?] כפות"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ואן קולתך[?] למעלה [?] ואמר על[?] [?] כפות"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00011": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "תמרים ועץ עבת [?] קולהם וקאל אכר[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "תמרים ועץ עבת [?] קולהם וקאל אכר[?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00012": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "באן[?] אן ערבי נחל [?] וקאל אן ערבי נחל הי אשיא"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "באן[?] אן ערבי נחל [?] וקאל אן ערבי נחל הי אשיא"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00013": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אנואע כתירה מן פרי עץ שמן [?] ואן [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אנואע כתירה מן פרי עץ שמן [?] ואן [?]"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00014": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עץ [?] ליס הו שמן ואמא [?] מענה עריש"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "עץ [?] ליס הו שמן ואמא [?] מענה עריש"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00015": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ואלאס ועץ שמן קאל אן [?] פי אצל[?] עץ[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ואלאס ועץ שמן קאל אן [?] פי אצל[?] עץ[?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00016": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "[?] מא חד[?] בה [?] פי עץ או דון גירה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "[?] מא חד[?] בה [?] פי עץ או דון גירה"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00017": {
+      "folio_id": "bl-or-2525-62v",
+      "has_letter_disagreement": false,
+      "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יכון [?] אשיא [?] ואמא מא [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "יכון [?] אשיא [?] ואמא מא [?]"
+      },
+      "review_mode": "disagreement_only"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "BL Or. 2525 f. 62v"
+}

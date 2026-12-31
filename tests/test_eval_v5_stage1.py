@@ -246,8 +246,8 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         expected_gt = {
             "ashkenazi": 216,
             "sephardi": 195,
-            "italian": 175,
-            "oriental_genizah_yemenite": 174,
+            "italian": 198,
+            "oriental_genizah_yemenite": 228,
         }
         for trad, exp_lines in expected_gt.items():
             self.assertTrue(audit["traditions"][trad]["pool_meets_min_target"], msg=f"{trad} pool below 150")
@@ -273,7 +273,7 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             e for e in self.manifest["entries"]
             if e.get("gt_status") in ("draft_agent_gt", "verified_diplomatic_gt")
         ]
-        self.assertEqual(len(gt_entries), 18)
+        self.assertEqual(len(gt_entries), 27)
         totals = {
             "ashkenazi": 0,
             "sephardi": 0,
@@ -308,11 +308,11 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
                 self.assertTrue(gt_doc["lines"][0]["gt_text"].startswith("ומרדדין"))
                 self.assertIn("ארגמ׳", gt_doc["lines"][4]["gt_text"])
             totals[entry["tradition"]] += len(gt_doc["lines"])
-        self.assertEqual(totals["ashkenazi"], 216)
-        self.assertEqual(totals["sephardi"], 195)
-        self.assertEqual(totals["italian"], 175)
-        self.assertEqual(totals["oriental_genizah_yemenite"], 174)
-        self.assertEqual(sum(totals.values()), 760)
+        self.assertEqual(totals["ashkenazi"], 306)
+        self.assertEqual(totals["sephardi"], 241)
+        self.assertEqual(totals["italian"], 214)
+        self.assertEqual(totals["oriental_genizah_yemenite"], 291)
+        self.assertEqual(sum(totals.values()), 1052)
 
         # Markdown reports evaluated against draft_agent_gt MUST carry 'מול טיוטה' label
         smoke = ep.run_smoke_matrix(self.manifest, self.provenance, seed=42, n_resamples=100)
@@ -423,18 +423,18 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertNotIn("http://", html)
 
     def test_17_block_b_genre_holdout_masorah_vat30_midrash_and_polygons(self) -> None:
-        # Item 5: Manifest genre tags (608 biblical / 152 non-biblical) + by_genre_clean report
+        # Item 5: Manifest genre tags (608 biblical / 229 non-biblical on clean_eval) + by_genre_clean report
         val = ep.validate_manifest(self.manifest, self.provenance, references_dir=REFS_DIR)
         self.assertEqual(val["by_genre"]["biblical"]["clean_eval_gt_lines"], 608)
-        self.assertEqual(val["by_genre"]["non_biblical"]["clean_eval_gt_lines"], 152)
+        self.assertEqual(val["by_genre"]["non_biblical"]["clean_eval_gt_lines"], 229)
         res = ep.run_smoke_matrix(self.manifest, self.provenance, seed=42, n_resamples=200)
         self.assertIn("biblical", res["report"]["by_genre_clean"])
         self.assertIn("non_biblical", res["report"]["by_genre_clean"])
         self.assertIn("Results by Genre (Biblical vs. Non-Biblical)", res["markdown"])
 
-        # Item 6: Frozen holdout readiness explicitly flags 0-line holdouts
-        self.assertFalse(val["holdout_readiness"]["all_traditions_ready"])
-        self.assertTrue(val["holdout_readiness"]["warning"])
+        # Item 6: Frozen holdout readiness now 4/4 traditions populated (draft_agent_gt pending scholar sign-off)
+        self.assertTrue(val["holdout_readiness"]["all_traditions_ready"])
+        self.assertIsNone(val["holdout_readiness"]["warning"])
 
         # Item 7: BL Add MS 15250 f.198r records verified marginal_qere on L4 and L7
         add15250 = json.loads((REFS_DIR / "eval_gt" / "bl-add-15250-198r.json").read_text(encoding="utf-8"))
@@ -458,8 +458,9 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertEqual(ds["mssearch_midrash_eu"]["overlap_with_clean_eval_manifest"]["british_library_count_found"], 0)
         self.assertIn("Vat.ebr.30", ds["mssearch_midrash_eu"]["overlap_with_clean_eval_manifest"]["vatican_matches_found"])
 
-        # Item 10: Layout polygons audit explicitly reports missing polygons & Cod.hebr.95 status
-        self.assertEqual(val["layout_polygons_audit"]["total_gt_folios"], 18)
+        # Item 10: Layout polygons audit tracks GT folios & Cod.hebr.95 status
+        self.assertEqual(val["layout_polygons_audit"]["total_gt_folios"], 27)
+        self.assertEqual(val["layout_polygons_audit"]["folios_with_line_polygons"], 9)
         self.assertEqual(val["layout_polygons_audit"]["cod_hebr_95_status"], "pending_scholar_diplomatic_gt")
 
         # Item 11: Pairwise CI significance reports 'אין הכרעה' on overlapping intervals
@@ -510,10 +511,10 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertEqual(leaked_keys, [], msg=f"Blinding keys leaked inside review_packs: {leaked_keys}")
 
         key_files = sorted(keys_dir.glob("*_blinding_key.json"))
-        self.assertEqual(len(key_files), 18)
+        self.assertEqual(len(key_files), 27)
 
         idx_doc = json.loads((packs_dir / "review_index.json").read_text(encoding="utf-8"))
-        self.assertEqual(idx_doc["folios_generated"], 18)
+        self.assertEqual(idx_doc["folios_generated"], 27)
         self.assertEqual(idx_doc["totals"]["items_with_crop"], idx_doc["totals"]["review_items"])
         self.assertGreater(idx_doc["totals"]["disagreement_only_items"], 400)
 
@@ -581,7 +582,7 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         keys_dir = ROOT / "benchmarks" / "review_keys"
         forbidden_chars = set("⟦⟧~<>{}[]()/:.˙↑׳״")
         pack_files = sorted(packs_dir.glob("*/review_pack.json"))
-        self.assertEqual(len(pack_files), 18)
+        self.assertEqual(len(pack_files), 27)
         for pf in pack_files:
             pack = json.loads(pf.read_text(encoding="utf-8"))
             self.assertTrue(pack.get("diplomatic_markup_stripped"))
@@ -986,16 +987,139 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
 
         # 7. Open coverage gaps documented in clean_eval_manifest.json + benchmarks/agent_reviews/README.md exists
         nb_exp = self.manifest.get("non_biblical_expansion_targets") or {}
-        self.assertEqual((nb_exp.get("current_draft_gt_split") or {}).get("biblical_share_pct"), 80.0)
+        self.assertLess((nb_exp.get("current_draft_gt_split") or {}).get("clean_eval_biblical_share_pct", 100.0), 75.0)
         gaps = nb_exp.get("open_coverage_gaps") or {}
-        self.assertEqual(gaps.get("frozen_holdout_gt_lines"), 0)
-        self.assertIn("80.0%", gaps.get("non_biblical_shortfall", ""))
+        self.assertGreaterEqual(gaps.get("frozen_holdout_gt_lines", 0), 215)
         self.assertIn("clean_genizah_policy_before_step3", gaps.get("genizah_and_judeo_arabic_policy", ""))
         self.assertTrue((ROOT / "benchmarks" / "agent_reviews" / "README.md").is_file())
+
+    def test_21_step3_non_biblical_judeo_arabic_genizah_and_holdout_expansion(self) -> None:
+        """
+        Verify Step 3 non-biblical & holdout expansion:
+        - BSB Cod.hebr.342 f.50v (23 Italian philosophical prose lines, anticipation + supralinear correction)
+        - BL Or 2525 f.72v (18 non-Genizah Karaite Judeo-Arabic lines, CLEAN for MiDRASH_Gen_01 & BiblIA_01)
+        - CUDL T-S 13J13.3 (18 fluent cursive Cairo Genizah lines, tagged seen_for_midrash_only)
+        - BL Add MS 26955 f.30r (16 Italian square Mahzor lines, first frozen clean_holdout draft GT)
+        """
+        by_id = {e["id"]: e for e in self.manifest["entries"]}
+        packs_dir = ROOT / "benchmarks" / "review_packs"
+
+        # 1. Two-track Clean Genizah policy enforced programmatically on real manifest entries
+        ts_entry = by_id["ts-13j13-3"]
+        self.assertIn("seen_for_midrash_only", ts_entry["dataset_tags"])
+        ts_mid = ep.check_folio_contamination(ts_entry, "MiDRASH_Gen_01", self.provenance)
+        self.assertEqual(ts_mid["status"], "seen")
+        self.assertTrue(ts_mid["exclude_from_clean_avg"])
+        ts_bib = ep.check_folio_contamination(ts_entry, "BiblIA_01", self.provenance)
+        self.assertEqual(ts_bib["status"], "clean")
+
+        # 2. BL Or 2525 f.72v (non-Genizah Judeo-Arabic) is clean for BOTH MiDRASH_Gen_01 & BiblIA_01
+        or_entry = by_id["bl-or-2525-72v"]
+        self.assertEqual(ep.check_folio_contamination(or_entry, "MiDRASH_Gen_01", self.provenance)["status"], "clean")
+        self.assertEqual(ep.check_folio_contamination(or_entry, "BiblIA_01", self.provenance)["status"], "clean")
+
+        # 3. BSB Cod.hebr.342 f.50v preserves supralinear correction & anticipation in GT, stripped in blind pack
+        bsb342_gt = json.loads((REFS_DIR / "eval_gt" / "bsb-cod-hebr-342-50v.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(bsb342_gt["lines"]), 23)
+        self.assertIn("⟨הדמיונים⟩", bsb342_gt["lines"][7]["gt_text"])
+        self.assertIn("⟦וי⟧", bsb342_gt["lines"][4]["gt_text"])
+        bsb342_pack = json.loads((packs_dir / "bsb-cod-hebr-342-50v" / "review_pack.json").read_text(encoding="utf-8"))
+        for it in bsb342_pack["items"]:
+            self.assertTrue(it["crop_url"].startswith("https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/"))
+
+        # 4. First frozen clean_holdout GT (BL Add MS 26955 f.30r Italian Mahzor)
+        hold_entry = by_id["bl-add-26955-30r"]
+        self.assertEqual(hold_entry["split"], "clean_holdout")
+        self.assertEqual(hold_entry["gt_status"], "draft_agent_gt")
+        self.assertEqual(hold_entry["verified_gt_lines"], 16)
+        hold_gt = json.loads((REFS_DIR / "eval_gt" / "bl-add-26955-30r.json").read_text(encoding="utf-8"))
+        self.assertIn("חושבנ<נ>א", hold_gt["lines"][8]["gt_text"])
+        self.assertIn("ונאמ׳", hold_gt["lines"][12]["gt_text"])
+
+        # 5. All 4 new Step 3 folios have real per-line bbox geometry & working 3-line review crops
+        for fid in ("bsb-cod-hebr-342-50v", "bl-or-2525-72v", "ts-13j13-3", "bl-add-26955-30r"):
+            gdoc = json.loads((REFS_DIR / "eval_gt" / f"{fid}.json").read_text(encoding="utf-8"))
+            self.assertEqual(gdoc["gt_status"], "draft_agent_gt")
+            self.assertIsNone(gdoc["verified_by"])
+            for ln in gdoc["lines"]:
+                self.assertEqual(len(ln["bbox"]), 4)
+            pdoc = json.loads((packs_dir / fid / "review_pack.json").read_text(encoding="utf-8"))
+            self.assertGreater(len(pdoc["items"]), 0)
+            for it in pdoc["items"]:
+                self.assertTrue(bool(it["crop_url"]), msg=f"Missing crop_url in {fid}/{it['review_id']}")
+
+    def test_22_step4_frozen_holdout_4_of_4_and_judeo_arabic_expansion(self) -> None:
+        """
+        Verify Step 4 completion of ALL 4 frozen clean_holdout traditions (215 lines total)
+        plus second non-Genizah Karaite Judeo-Arabic folio (BL Or 2525 f.62v):
+        - bl-or-2525-62v (18 Judeo-Arabic clean_eval lines, clean for MiDRASH_Gen_01 & BiblIA_01)
+        - ts-e1-1 (15 Cairo Genizah Mishnah Berakhot 1:1 clean_holdout lines, seen_for_midrash_only)
+        - bl-or-2626-94r (46 Sephardi Lisbon Bible 1482 clean_holdout lines)
+        - bl-or-2348-80r (48 Yemenite Pentateuch 1469 clean_holdout lines, clean for MiDRASH_Gen_01)
+        - bl-add-15282-181r (90 Ashkenazi Pentateuch + Onkelos clean_holdout lines)
+        """
+        by_id = {e["id"]: e for e in self.manifest["entries"]}
+        packs_dir = ROOT / "benchmarks" / "review_packs"
+        val = ep.validate_manifest(self.manifest, self.provenance, references_dir=REFS_DIR)
+
+        # 1. All 4 frozen holdout traditions ready (215 lines), human-verified lines still strictly 0
+        self.assertTrue(val["holdout_readiness"]["all_traditions_ready"])
+        self.assertEqual(val["human_verified_gt_lines"], 0)
+        for trad, exp_hold in [
+            ("ashkenazi", 90),
+            ("sephardi", 46),
+            ("italian", 16),
+            ("oriental_genizah_yemenite", 63),
+        ]:
+            self.assertEqual(val["traditions"][trad]["clean_holdout_verified_gt_lines"], exp_hold)
+
+        # 2. Two-track Clean Genizah policy enforced on ts-e1-1 vs clean non-Genizah bl-or-2525-62v & bl-or-2348-80r
+        self.assertEqual(ep.check_folio_contamination(by_id["ts-e1-1"], "MiDRASH_Gen_01", self.provenance)["status"], "seen")
+        self.assertEqual(ep.check_folio_contamination(by_id["ts-e1-1"], "BiblIA_01", self.provenance)["status"], "clean")
+        for clean_fid in ("bl-or-2525-62v", "bl-or-2348-80r"):
+            self.assertEqual(ep.check_folio_contamination(by_id[clean_fid], "MiDRASH_Gen_01", self.provenance)["status"], "clean")
+            self.assertEqual(ep.check_folio_contamination(by_id[clean_fid], "BiblIA_01", self.provenance)["status"], "clean")
+
+        # 3. Diplomatic anti-normalization details preserved in GT files
+        tse1_gt = json.loads((REFS_DIR / "eval_gt" / "ts-e1-1.json").read_text(encoding="utf-8"))
+        self.assertIn("⟦מ⟧", tse1_gt["lines"][1]["gt_text"])
+        self.assertIn("קרינו", tse1_gt["lines"][8]["gt_text"])
+        self.assertIn("מותרין", tse1_gt["lines"][9]["gt_text"])
+        self.assertIn("ואברין", tse1_gt["lines"][12]["gt_text"])
+
+        add15282_gt = json.loads((REFS_DIR / "eval_gt" / "bl-add-15282-181r.json").read_text(encoding="utf-8"))
+        # Authentic scribal error in col 2 L21 (reading_order 51): בנימן instead of מנשה
+        self.assertIn("לבני בנימן תולדתם", add15282_gt["lines"][50]["gt_text"])
+        self.assertIn("⟦פקד⟧", add15282_gt["lines"][8]["gt_text"])
+
+        or2626_gt = json.loads((REFS_DIR / "eval_gt" / "bl-or-2626-94r.json").read_text(encoding="utf-8"))
+        self.assertEqual(or2626_gt["lines"][7]["gt_text"], "ויקרא")
+        self.assertIn("ניחוח", or2626_gt["lines"][31]["gt_text"])
+        self.assertIn("ניחח", or2626_gt["lines"][44]["gt_text"])
+
+        # 4. All 5 new Step 4 folios have per-line bbox geometry & 100% review crop URLs
+        for fid, exp_n in [
+            ("bl-or-2525-62v", 18),
+            ("ts-e1-1", 15),
+            ("bl-or-2626-94r", 46),
+            ("bl-or-2348-80r", 48),
+            ("bl-add-15282-181r", 90),
+        ]:
+            gdoc = json.loads((REFS_DIR / "eval_gt" / f"{fid}.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(gdoc["lines"]), exp_n)
+            self.assertEqual(gdoc["gt_status"], "draft_agent_gt")
+            self.assertIsNone(gdoc["verified_by"])
+            for ln in gdoc["lines"]:
+                self.assertEqual(len(ln["bbox"]), 4)
+            pdoc = json.loads((packs_dir / fid / "review_pack.json").read_text(encoding="utf-8"))
+            self.assertGreater(len(pdoc["items"]), 0)
+            for it in pdoc["items"]:
+                self.assertTrue(bool(it["crop_url"]), msg=f"Missing crop_url in {fid}/{it['review_id']}")
 
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
 

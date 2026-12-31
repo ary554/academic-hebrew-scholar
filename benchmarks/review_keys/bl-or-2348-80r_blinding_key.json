@@ -1,0 +1,108 @@
+{
+  "folio_id": "bl-or-2348-80r",
+  "items": {
+    "rev_00010": {
+      "folio_id": "bl-or-2348-80r",
+      "has_letter_disagreement": false,
+      "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "כסף שלשים שקלים יתן לאדניו והשור יסקל"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "כסף שלשים שקלים יתן לאדניו והשור יסקל"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00021": {
+      "folio_id": "bl-or-2348-80r",
+      "has_letter_disagreement": false,
+      "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "צאן תחת השה אם במחתרת ימצא הגנב"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "צאן תחת השה אם במחתרת ימצא הגנב"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00023": {
+      "folio_id": "bl-or-2348-80r",
+      "has_letter_disagreement": false,
+      "line_id": "L024",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "דמים לו שלם ישלם אם אין לו ונמכר בגנבתו"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "דמים לו שלם ישלם אם אין לו ונמכר בגנבתו"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00024": {
+      "folio_id": "bl-or-2348-80r",
+      "has_letter_disagreement": false,
+      "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אם המצא תמצא בידו הגנבה משור עד חמור"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אם המצא תמצא בידו הגנבה משור עד חמור"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00029": {
+      "folio_id": "bl-or-2348-80r",
+      "has_letter_disagreement": false,
+      "line_id": "L030",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ומצאה קצים ונאכל גדיש או הקמה או השדה"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ומצאה קצים ונאכל גדיש או הקמה או השדה"
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "BL Or. 2348 f. 80r"
+}

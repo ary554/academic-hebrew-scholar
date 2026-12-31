@@ -1,0 +1,747 @@
+{
+  "folio_id": "bl-or-2348-80r",
+  "manuscript_id": "BL_Or_2348",
+  "folio": "80r",
+  "folio_verification_note": "Verified line-by-line against OPenn full-resolution master 13058_0162.jpg (4763x7120, Yemenite Pentateuch 1469). Frozen clean_holdout folio (clean for both MiDRASH_Gen_01 and BiblIA_01). Water-abraded words honestly enclosed in [...] (col 1 L10/14/15; col 2 L19/20); visually verified plene/defective pairs (מתמל vs מתמול, בור vs בר, בעירה).",
+  "tradition": "oriental_genizah_yemenite",
+  "script_style": "yemenite_square_1469",
+  "passage": "Exodus 21:26-22:14 (Parashat Mishpatim, Yemenite Pentateuch 1469)",
+  "columns": 2,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+  "source_master_sha256": "20d5bf6f2c664601b5f1c32b3c233d2eebc6f064329a5387a744be584a311d21",
+  "image_dimensions": [
+    4763,
+    7120
+  ],
+  "schema_version": "5.1",
+  "gt_status": "draft_agent_gt",
+  "verified_by": null,
+  "verified_date": null,
+  "review_minutes": null,
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 48,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        870,
+        4380,
+        1040
+      ],
+      "gt_text": "וכי יכה איש את עין עבדו או את עין אמתו",
+      "letters_len": 38,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        1065,
+        4380,
+        1235
+      ],
+      "gt_text": "ושחתה לחפשי ישלחנו תחת עינו ואם שן עבדו",
+      "letters_len": 39,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        1260,
+        4380,
+        1430
+      ],
+      "gt_text": "או שן אמתו יפיל לחפשי ישלחנו תחת שנו",
+      "letters_len": 36,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        1700,
+        4380,
+        1870
+      ],
+      "gt_text": "וכי יגח שור את איש או את אשה ומת סקול יסקל",
+      "letters_len": 42,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        1897,
+        4380,
+        2067
+      ],
+      "gt_text": "השור ולא יאכל את בשרו ובעל השור נקי ואם",
+      "letters_len": 39,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        2094,
+        4380,
+        2264
+      ],
+      "gt_text": "שור נגח הוא מתמל שלשם והועד בבעליו ולא",
+      "letters_len": 38,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        2291,
+        4380,
+        2461
+      ],
+      "gt_text": "ישמרנו והמית איש או אשה השור יסקל וגם",
+      "letters_len": 37,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        2488,
+        4380,
+        2658
+      ],
+      "gt_text": "בעליו יומת אם כפר יושת עליו ונתן פדין נפשו",
+      "letters_len": 42,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        2685,
+        4380,
+        2855
+      ],
+      "gt_text": "ככל אשר יושת עליו או בן יגח או בת יגח כמשפט",
+      "letters_len": 43,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        2882,
+        4380,
+        3052
+      ],
+      "gt_text": "הזה יעשה לו [אם] עבד יגח השור או אמה",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        3079,
+        4380,
+        3249
+      ],
+      "gt_text": "כסף שלשים שקלים יתן לאדניו והשור יסקל",
+      "letters_len": 37,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        3276,
+        4380,
+        3446
+      ],
+      "gt_text": "וכי יפתח איש בור או כי",
+      "letters_len": 22,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        3473,
+        4380,
+        3643
+      ],
+      "gt_text": "יכרה איש בר ולא יכסנו ונפל שמה שור או חמור",
+      "letters_len": 42,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        3670,
+        4380,
+        3840
+      ],
+      "gt_text": "[בעל הבור ישלם] כסף ישיב לבעליו והמת יהיה",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        3867,
+        4380,
+        4037
+      ],
+      "gt_text": "[לו וכי יגף] שור איש את שור",
+      "letters_len": 14,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        4064,
+        4380,
+        4234
+      ],
+      "gt_text": "רעהו ומת ומכרו את השור החי וחצו את כספו",
+      "letters_len": 39,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        4261,
+        4380,
+        4431
+      ],
+      "gt_text": "וגם את המת יחצון או נודע כי שור נגח הוא",
+      "letters_len": 39,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        4458,
+        4380,
+        4628
+      ],
+      "gt_text": "מתמול שלשם ולא ישמרנו בעליו שלם ישלם",
+      "letters_len": 36,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        4655,
+        4380,
+        4825
+      ],
+      "gt_text": "שור תחת השור והמת יהיה לו",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        4852,
+        4380,
+        5022
+      ],
+      "gt_text": "כי יגנב איש שור או שה וטבחו או",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        5049,
+        4380,
+        5219
+      ],
+      "gt_text": "מכרו חמשה בקר ישלם תחת השור וארבע",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        5246,
+        4380,
+        5416
+      ],
+      "gt_text": "צאן תחת השה אם במחתרת ימצא הגנב",
+      "letters_len": 31,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        5443,
+        4380,
+        5613
+      ],
+      "gt_text": "והכה ומת אין לו דמים אם זרחה השמש עליו",
+      "letters_len": 38,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 24,
+      "column": 1,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "bbox": [
+        2820,
+        5640,
+        4380,
+        5810
+      ],
+      "gt_text": "דמים לו שלם ישלם אם אין לו ונמכר בגנבתו",
+      "letters_len": 39,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 25,
+      "column": 2,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        870,
+        2520,
+        1040
+      ],
+      "gt_text": "אם המצא תמצא בידו הגנבה משור עד חמור",
+      "letters_len": 36,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 26,
+      "column": 2,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        1069,
+        2520,
+        1239
+      ],
+      "gt_text": "עד שה חיים שנים ישלם",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 27,
+      "column": 2,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        1268,
+        2520,
+        1438
+      ],
+      "gt_text": "כי יבער איש שדה או כרם ושלח את",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 28,
+      "column": 2,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        1467,
+        2520,
+        1637
+      ],
+      "gt_text": "בעירה ובער בשדה אחר מיטב שדהו ומיטב",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 29,
+      "column": 2,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        1666,
+        2520,
+        1836
+      ],
+      "gt_text": "כרמו ישלם כי תצא אש",
+      "letters_len": 19,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 30,
+      "column": 2,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        1865,
+        2520,
+        2035
+      ],
+      "gt_text": "ומצאה קצים ונאכל גדיש או הקמה או השדה",
+      "letters_len": 37,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 31,
+      "column": 2,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        2064,
+        2520,
+        2234
+      ],
+      "gt_text": "שלם ישלם המבער את הבערה",
+      "letters_len": 23,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 32,
+      "column": 2,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        2263,
+        2520,
+        2433
+      ],
+      "gt_text": "כי יתן איש אל רעהו כסף או כלים",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 33,
+      "column": 2,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        2462,
+        2520,
+        2632
+      ],
+      "gt_text": "לשמר וגנב מבית האיש אם ימצא הגנב ישלם",
+      "letters_len": 37,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 34,
+      "column": 2,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        2661,
+        2520,
+        2831
+      ],
+      "gt_text": "שנים אם לא ימצא הגנב ונקרב בעל הבית",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 35,
+      "column": 2,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        2860,
+        2520,
+        3030
+      ],
+      "gt_text": "אל האלהים אם לא שלח ידו במלאכת רעהו",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 36,
+      "column": 2,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        3059,
+        2520,
+        3229
+      ],
+      "gt_text": "על כל דבר פשע על שור על חמור על שה",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 37,
+      "column": 2,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        3258,
+        2520,
+        3428
+      ],
+      "gt_text": "על שלמה על כל אבדה אשר יאמר כי הוא זה",
+      "letters_len": 37,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 38,
+      "column": 2,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        3457,
+        2520,
+        3627
+      ],
+      "gt_text": "עד האלהים יבא דבר שניהם אשר ירשיען",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 39,
+      "column": 2,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        3656,
+        2520,
+        3826
+      ],
+      "gt_text": "אלהים ישלם שנים לרעהו",
+      "letters_len": 21,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 40,
+      "column": 2,
+      "line_in_column": 16,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        3855,
+        2520,
+        4025
+      ],
+      "gt_text": "כי יתן איש אל רעהו חמור או שור או",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 41,
+      "column": 2,
+      "line_in_column": 17,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        4054,
+        2520,
+        4224
+      ],
+      "gt_text": "שה וכל בהמה לשמר ומת או נשבר או נשבה",
+      "letters_len": 36,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 42,
+      "column": 2,
+      "line_in_column": 18,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        4253,
+        2520,
+        4423
+      ],
+      "gt_text": "אין ראה שבעת יהוה תהיה בין שניהם אם",
+      "letters_len": 35,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 43,
+      "column": 2,
+      "line_in_column": 19,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        4452,
+        2520,
+        4622
+      ],
+      "gt_text": "[לא שלח ידו] במלאכת רעהו ולקח בעליו ולא",
+      "letters_len": 26,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 44,
+      "column": 2,
+      "line_in_column": 20,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        4651,
+        2520,
+        4821
+      ],
+      "gt_text": "[ישלם ואם] גנב יגנב מעמו ישלם לבעליו",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 45,
+      "column": 2,
+      "line_in_column": 21,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        4850,
+        2520,
+        5020
+      ],
+      "gt_text": "אם טרף יטרף יבאהו עד הטרפה לא ישלם",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 46,
+      "column": 2,
+      "line_in_column": 22,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        5270,
+        2520,
+        5440
+      ],
+      "gt_text": "וכי ישאל איש מעם רעהו ונשבר או מת בעליו",
+      "letters_len": 39,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 47,
+      "column": 2,
+      "line_in_column": 23,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        5465,
+        2520,
+        5635
+      ],
+      "gt_text": "אין עמו שלם ישלם אם בעליו עמו לא ישלם",
+      "letters_len": 37,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 48,
+      "column": 2,
+      "line_in_column": 24,
+      "region_type": "Main",
+      "bbox": [
+        840,
+        5660,
+        2520,
+        5830
+      ],
+      "gt_text": "אם שכיר הוא בא בשכרו",
+      "letters_len": 20,
+      "diplomatic_marks": []
+    }
+  ]
+}

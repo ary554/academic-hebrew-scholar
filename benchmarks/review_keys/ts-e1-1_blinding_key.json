@@ -1,0 +1,48 @@
+{
+  "folio_id": "ts-e1-1",
+  "items": {
+    "rev_00008": {
+      "folio_id": "ts-e1-1",
+      "has_letter_disagreement": false,
+      "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ואמרו לו לא קרינו את שמע אמר להם"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ואמרו לו לא קרינו את שמע אמר להם"
+      },
+      "review_mode": "full_line_audit"
+    },
+    "rev_00013": {
+      "folio_id": "ts-e1-1",
+      "has_letter_disagreement": false,
+      "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עד שיעלה עמוד השחר כל הנאכלין ליום"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "עד שיעלה עמוד השחר כל הנאכלין ליום"
+      },
+      "review_mode": "full_line_audit"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "T-S E1.1"
+}

@@ -1,0 +1,256 @@
+{
+  "folio_id": "ts-e1-1",
+  "manuscript_id": "CUDL_T-S_E1.1",
+  "folio": "recto",
+  "folio_verification_note": "Verified against native-resolution CUDL IIIF strips of MS-TS-E-00001-00001-000-00001.jp2 (4517x6195). Tagged seen_for_midrash_only per two-track Clean Genizah policy (clean for BiblIA_01 & non-Genizah engines, excluded from MiDRASH_Gen_01). Preserves authentic Mishnaic spellings (לאכל, הראשנה, קרינו, מותרין, לקרות, ואברין), anticipation letters ⟦מ⟧/⟦הר⟧, physical tear lacunae [ס]/[ר]/[יא], and elongated final ד in L15 עד.",
+  "tradition": "oriental_genizah_yemenite",
+  "script_style": "oriental_genizah_square_vocalized",
+  "passage": "Mishnah Berakhot 1:1 (Cairo Genizah vocalized parchment fragment)",
+  "columns": 1,
+  "vocalized_in_ms": true,
+  "source_master_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
+  "source_master_sha256": "209281eaa7d40113915ff1cce515ab88ef900e37623063320a4ec6616f7e9099",
+  "image_dimensions": [
+    4517,
+    6195
+  ],
+  "schema_version": "5.1",
+  "gt_status": "draft_agent_gt",
+  "verified_by": null,
+  "verified_date": null,
+  "review_minutes": null,
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "conventions_version": "5.1",
+  "verified_gt_lines": 15,
+  "lines": [
+    {
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        790,
+        3450,
+        1015
+      ],
+      "gt_text": "מ[ס]כת ברכות",
+      "letters_len": 10,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        1055,
+        3450,
+        1280
+      ],
+      "gt_text": "מאימתי קורין את שמע בערבין ⟦מ⟧",
+      "letters_len": 26,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        1320,
+        3450,
+        1545
+      ],
+      "gt_text": "משעה שהכהנים נכנסין לאכל",
+      "letters_len": 24,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        1585,
+        3450,
+        1810
+      ],
+      "gt_text": "בתרומתן עד סוף האשמורת ⟦הר⟧",
+      "letters_len": 22,
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ]
+    },
+    {
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        1850,
+        3450,
+        2075
+      ],
+      "gt_text": "הראשנה דברי רבי אליעזר וחכמים",
+      "letters_len": 29,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        2115,
+        3450,
+        2340
+      ],
+      "gt_text": "אומרין עד חצות [ר]בן גמל[יא]ל אומר",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        2380,
+        3450,
+        2605
+      ],
+      "gt_text": "עד שיעלה עמוד השחר",
+      "letters_len": 18,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        2645,
+        3450,
+        2870
+      ],
+      "gt_text": "מעשה שבאו בניו מבית המשתה",
+      "letters_len": 25,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        2910,
+        3450,
+        3135
+      ],
+      "gt_text": "ואמרו לו לא קרינו את שמע אמר להם",
+      "letters_len": 32,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        3175,
+        3450,
+        3400
+      ],
+      "gt_text": "אם לא עלה עמוד השחר מותרין אתם",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        3440,
+        3450,
+        3665
+      ],
+      "gt_text": "לקרות ולא זו בלבד אלא כל שאמרו",
+      "letters_len": 30,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        3705,
+        3450,
+        3930
+      ],
+      "gt_text": "חכמים עד חצות מצותן עד שיעלה",
+      "letters_len": 28,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        3970,
+        3450,
+        4195
+      ],
+      "gt_text": "עמוד השחר הקטר חלבים ואברין מצותן",
+      "letters_len": 33,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        4235,
+        3450,
+        4460
+      ],
+      "gt_text": "עד שיעלה עמוד השחר כל הנאכלין ליום",
+      "letters_len": 34,
+      "diplomatic_marks": []
+    },
+    {
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "region_type": "Main",
+      "bbox": [
+        800,
+        4500,
+        3450,
+        4725
+      ],
+      "gt_text": "אחד מצותן עד",
+      "letters_len": 12,
+      "diplomatic_marks": []
+    }
+  ]
+}

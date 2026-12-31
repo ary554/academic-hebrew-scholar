@@ -1,0 +1,308 @@
+{
+  "folio_id": "ts-13j13-3",
+  "items": {
+    "rev_00000": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L001",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לשמך [?] יי [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "לשמך [?] יי [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00001": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "תחינה ותפילה ורוח והצלה ופדות וגאולה ושנים <רבות>"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "תחינה ותפילה ורוח והצלה ופדות וגאולה ושנים <רבות>"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00002": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ושמחות וגילה מדו[?] אלי מעלה וא[?] <גאות>"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ושמחות וגילה מדו[?] אלי מעלה וא[?] <גאות>"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00004": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "והנעים תפארת הרבנן מחמד עין ההמון נו[?] התא[?] נפלאותיו"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "והנעים תפארת הרבנן מחמד עין ההמון נו[?] התא[?] נפלאותיו"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00006": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "מרי ור׳ צדקה של מנוחה החסיד בעודו ות[?] מנוחתו בגן עדן [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "מרי ור׳ צדקה של מנוחה החסיד בעודו ות[?] מנוחתו בגן עדן [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00007": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L008",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "עלי אל[?] ושם השר הנכבד התלמיד נט׳ רח׳ רוב <שלום>"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "עלי אל[?] ושם השר הנכבד התלמיד נט׳ רח׳ רוב <שלום>"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00008": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "משפח[?] מעל ל[?]ה תעות[?] במלואן ש[?] ומסתופף"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "משפח[?] מעל ל[?]ה תעות[?] במלואן ש[?] ומסתופף"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00010": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ישמע בעדו וי[?] תחינתו [?] תפילתו ויזכהו <לחיים>"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ישמע בעדו וי[?] תחינתו [?] תפילתו ויזכהו <לחיים>"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00011": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ורצון על מחילה וסליחה וימלא כל משאלות לבו לטובה [?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ורצון על מחילה וסליחה וימלא כל משאלות לבו לטובה [?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00012": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ואאות העתות טובה נופלת ל[?]ים כל כל מדות הה[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "ואאות העתות טובה נופלת ל[?]ים כל כל מדות הה[?]"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00013": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "מ[?]א נחתה ואד[?] אל המנה [?] א[?] וא[?] ל[?] אלי ה[?]ן"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "מ[?]א נחתה ואד[?] אל המנה [?] א[?] וא[?] ל[?] אלי ה[?]ן"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00014": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "לא תת[?] תורתת א[?] תוש[?] לנ[?] מחסנה א[?]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "לא תת[?] תורתת א[?] תוש[?] לנ[?] מחסנה א[?]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00015": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L016",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "מליצת עבד[?] אל[?] על[?] גמול מ[?] וחסד מ[?] ועד"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "מליצת עבד[?] אל[?] על[?] גמול מ[?] וחסד מ[?] ועד"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00016": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L017",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "אסל תפ[?] א[?] תפ[?] פנסה לנ[?] י[?]י[?] אל[?]ך"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "אסל תפ[?] א[?] תפ[?] פנסה לנ[?] י[?]י[?] אל[?]ך"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00017": {
+      "folio_id": "ts-13j13-3",
+      "has_letter_disagreement": false,
+      "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "א[?] מ[?]תסן רגם המש[?]י נ[?] ואל[?] ת[?] <שלום>"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "draft_agent_gt": "א[?] מ[?]תסן רגם המש[?]י נ[?] ואל[?] ת[?] <שלום>"
+      },
+      "review_mode": "disagreement_only"
+    }
+  },
+  "recognition_models": [],
+  "seed": 42,
+  "shelfmark": "T-S 13J13.3"
+}

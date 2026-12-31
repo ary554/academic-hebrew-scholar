@@ -1,0 +1,92 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "iiif_region",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 0,
+  "disagreement_only_items": 0,
+  "engines_count": 0,
+  "folio_id": "ts-e1-1",
+  "full_line_audit_items": 2,
+  "full_line_audit_only_items": 2,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 845,
+        "img_h": 6195,
+        "img_w": 4517,
+        "target_h_rel": 0.2663,
+        "target_y_rel": 0.3669,
+        "w": 2862,
+        "x": 694,
+        "y": 3925
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/694,3925,2862,845/2000,/0/default.jpg",
+      "folio_id": "ts-e1-1",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L015",
+      "next_line_start": "אחד מצותן עד",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עד שיעלה עמוד השחר כל הנאכלין ליום"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2663,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 845,
+        "img_h": 6195,
+        "img_w": 4517,
+        "target_h_rel": 0.2663,
+        "target_y_rel": 0.3669,
+        "w": 2862,
+        "x": 694,
+        "y": 2600
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/694,2600,2862,845/2000,/0/default.jpg",
+      "folio_id": "ts-e1-1",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L010",
+      "next_line_start": "אם לא עלה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואמרו לו לא קרינו את שמע אמר להם"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2663,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "T-S E1.1",
+  "source_labels_exposed": false,
+  "total_input_lines": 15,
+  "total_review_items": 2,
+  "verified_by": null,
+  "verified_date": null
+}

@@ -1,0 +1,519 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "iiif_region",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 15,
+  "disagreement_only_items": 13,
+  "engines_count": 0,
+  "folio_id": "ts-13j13-3",
+  "full_line_audit_items": 2,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 2,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 895,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2648,
+        "target_y_rel": 0.3676,
+        "w": 3920,
+        "x": 275,
+        "y": 4801
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,4801,3920,895/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L014",
+      "next_line_start": "מ א נחתה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואאות העתות טובה נופלת ל ים כל כל מדות הה"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2648,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 895,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2648,
+        "target_y_rel": 0.3676,
+        "w": 3920,
+        "x": 275,
+        "y": 5646
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,5646,3920,895/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L017",
+      "next_line_start": "אסל תפ א",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מליצת עבד אל על גמול מ וחסד מ ועד"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2648,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.368,
+        "w": 3920,
+        "x": 275,
+        "y": 3393
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,3393,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L009",
+      "next_line_start": "משפח מעל ל",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עלי אל ושם השר הנכבד התלמיד נט רח רוב שלום"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.368
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.368,
+        "w": 3920,
+        "x": 275,
+        "y": 1703
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,1703,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L003",
+      "next_line_start": "ושמחות וגילה מדו",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "תחינה ותפילה ורוח והצלה ופדות וגאולה ושנים רבות"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.368
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 613,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.3866,
+        "target_y_rel": 0.0767,
+        "w": 3920,
+        "x": 275,
+        "y": 1703
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,1703,3920,613/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L002",
+      "next_line_start": "תחינה ותפילה ורוח",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לשמך יי"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3866,
+        "y": 0.0767
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.3669,
+        "w": 3920,
+        "x": 275,
+        "y": 1985
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,1985,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L004",
+      "next_line_start": "מול אל נתנאל",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ושמחות וגילה מדו אלי מעלה וא גאות"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 895,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2648,
+        "target_y_rel": 0.3676,
+        "w": 3920,
+        "x": 275,
+        "y": 3111
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,3111,3920,895/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L008",
+      "next_line_start": "עלי אל ושם",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מרי ור צדקה של מנוחה החסיד בעודו ות מנוחתו בגן עדן"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2648,
+        "y": 0.3676
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.368,
+        "w": 3920,
+        "x": 275,
+        "y": 4238
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,4238,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L012",
+      "next_line_start": "ורצון על מחילה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ישמע בעדו וי תחינתו תפילתו ויזכהו לחיים"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.368
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.368,
+        "w": 3920,
+        "x": 275,
+        "y": 5928
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,5928,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L018",
+      "next_line_start": "א מ תסן",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אסל תפ א תפ פנסה לנ י י אל ך"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.368
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.3669,
+        "w": 3920,
+        "x": 275,
+        "y": 3675
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,3675,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L010",
+      "next_line_start": "המודה חסדו המתמיד",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "משפח מעל ל ה תעות במלואן ש ומסתופף"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 612,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.3873,
+        "target_y_rel": 0.5359,
+        "w": 3920,
+        "x": 275,
+        "y": 6210
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,6210,3920,612/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L018",
+      "line_in_column": 18,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "א מ תסן רגם המש י נ ואל ת שלום"
+        }
+      ],
+      "review_id": "rev_00017",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3873,
+        "y": 0.5359
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.368,
+        "w": 3920,
+        "x": 275,
+        "y": 5083
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,5083,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L015",
+      "next_line_start": "לא תת תורתת",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מ א נחתה ואד אל המנה א וא ל אלי ה ן"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.368
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.3669,
+        "w": 3920,
+        "x": 275,
+        "y": 5365
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,5365,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L015",
+      "line_in_column": 15,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L016",
+      "next_line_start": "מליצת עבד אל",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לא תת תורתת א תוש לנ מחסנה א"
+        }
+      ],
+      "review_id": "rev_00014",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.368,
+        "w": 3920,
+        "x": 275,
+        "y": 2548
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,2548,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L005",
+      "line_in_column": 5,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L006",
+      "next_line_start": "מן שמיא וארעא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "והנעים תפארת הרבנן מחמד עין ההמון נו התא נפלאותיו"
+        }
+      ],
+      "review_id": "rev_00004",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.368
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 894,
+        "img_h": 7688,
+        "img_w": 4988,
+        "target_h_rel": 0.2651,
+        "target_y_rel": 0.3669,
+        "w": 3920,
+        "x": 275,
+        "y": 4520
+      },
+      "crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/275,4520,3920,894/2000,/0/default.jpg",
+      "folio_id": "ts-13j13-3",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "next_line_id": "L013",
+      "next_line_start": "ואאות העתות טובה",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ורצון על מחילה וסליחה וימלא כל משאלות לבו לטובה"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2651,
+        "y": 0.3669
+      },
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "T-S 13J13.3",
+  "source_labels_exposed": false,
+  "total_input_lines": 18,
+  "total_review_items": 15,
+  "verified_by": null,
+  "verified_date": null
+}

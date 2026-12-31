@@ -1,0 +1,125 @@
+{
+  "audit_rate": 0.1,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 1,
+  "disagreement_only_items": 1,
+  "engines_count": 0,
+  "folio_id": "bl-add-26955-30r",
+  "full_line_audit_items": 2,
+  "full_line_audit_only_items": 2,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 718,
+        "img_h": 6088,
+        "img_w": 4443,
+        "target_h_rel": 0.2646,
+        "target_y_rel": 0.3677,
+        "w": 3628,
+        "x": 626,
+        "y": 2166
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26955%2Fdata%2Fmaster%2F12918_0060.jpg#xywh=626,2166,3628,718",
+      "folio_id": "bl-add-26955-30r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
+      "next_line_id": "L010",
+      "next_line_start": "קומתננא ותבר לבנא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מרנא למפתח ספרנא כתב חושבננא דיתא"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2646,
+        "y": 0.3677
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 718,
+        "img_h": 6088,
+        "img_w": 4443,
+        "target_h_rel": 0.2646,
+        "target_y_rel": 0.3677,
+        "w": 3628,
+        "x": 626,
+        "y": 2392
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26955%2Fdata%2Fmaster%2F12918_0060.jpg#xywh=626,2392,3628,718",
+      "folio_id": "bl-add-26955-30r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
+      "next_line_id": "L011",
+      "next_line_start": "בנא ואי בדינא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קומתננא ותבר לבנא מה ידעיננא דלית מששא"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2646,
+        "y": 0.3677
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 718,
+        "img_h": 6088,
+        "img_w": 4443,
+        "target_h_rel": 0.2646,
+        "target_y_rel": 0.3677,
+        "w": 3628,
+        "x": 626,
+        "y": 1940
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26955%2Fdata%2Fmaster%2F12918_0060.jpg#xywh=626,1940,3628,718",
+      "folio_id": "bl-add-26955-30r",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
+      "next_line_id": "L009",
+      "next_line_start": "מרנא למפתח ספרנא",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דננא ומשוך קצנא וכדו מטא זמננא דאתקין"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "full_line_audit",
+      "target_rel": {
+        "h": 0.2646,
+        "y": 0.3677
+      },
+      "tradition": "italian"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "seed": 42,
+  "shelfmark": "BL Add MS 26955 f. 30r",
+  "source_labels_exposed": false,
+  "total_input_lines": 16,
+  "total_review_items": 3,
+  "verified_by": null,
+  "verified_date": null
+}
