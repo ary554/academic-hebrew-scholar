@@ -1,0 +1,162 @@
+{
+  "folio_id": "bl-add-26938-17r",
+  "verified_by": "hark_agent_review",
+  "approved": false,
+  "total_items": 14,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": true,
+      "diplomatic_gt_text": "בארץ שנער מן הארץ ההיא יצא אשור ויבן",
+      "confidence": "high",
+      "note": "first word ends in final tsade (OCR split it as ין); otherwise matches opt_a"
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "את ננוה ואת רחבת עיר ואת כלח ואת רסן",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "בין ננוה ובין כלח היא העיר הגדלה ס",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ומצרים ילד את לודים ואת ענמים ואת להבם",
+      "confidence": "low",
+      "note": "last word unclear (להבם/להבים, crowded at line end); לודים vs לידים also uncertain"
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ואת נפתחים ואת פתרסים ואת כסלחים",
+      "confidence": "low",
+      "note": "vertical stroke between נפתחים and ואת (paseq-like mark or extra vav, cf. opt_c); first letter of פתרסים read as פ with dagesh, ב not excluded"
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אשר יצאו משם פלשתים ואת כפתרים",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "וכנען ילד את צידן בכרו ואת חת ואת",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "היבוסי ואת האמרי ואת הגרגשי ואת החוי",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ואת הערקי ואת הסיני ואת הארודי ואת",
+      "confidence": "low",
+      "note": "הארודי: ד vs ר in fourth letter not certain"
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": true,
+      "diplomatic_gt_text": "הצמרי ואת החמתי ואחר נפצו משפחת",
+      "confidence": "high",
+      "note": "written defectively משפחת (no vav), with yod in הצמרי; no option combines both"
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
+      "confidence": "low",
+      "note": "line-end word גררה cramped; first letter ג/ו unclear"
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "עד עזה באכה סדמה ועמרה ואדמה",
+      "confidence": "low",
+      "note": "last word looks like וארמה (ר not ד), also סדמה ס/ק; none certain"
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "וצבים עד לשע אלה בני חם למשפחתם",
+      "confidence": "high",
+      "note": "separator stroke after לשע is punctuation; no vav before אלה"
+    },
+    {
+      "review_id": "rev_00013",
+      "line_id": "L014",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ללשנתם בארצתם בגויהם ולשם ילד גם",
+      "confidence": "high",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "folio_id": "bl-add-26973-21r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": true,
+      "diplomatic_gt_text": "לדוד אליך [שם:יי] אקרא צורי",
+      "confidence": "low",
+      "note": "Divine name: two yods, circle above, stroke below = [שם:יי]. Unclear: לדוד - dalet and resh identical rounded forms in this hand; read by context."
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אל תחרש ממני פן תחשה ממני ונמשל",
+      "confidence": "low",
+      "note": "Unclear: first ממני - nun and yod written as a ligature on one base (two strokes, tsade-like); second ממני separate. ונמשל: nun, not gimel."
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": true,
+      "diplomatic_gt_text": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
+      "confidence": "low",
+      "note": "Unclear word: יבינו - first two letters written as a ligature (yod + cursive bet on one base) that looks like tsade/ayin (same ligature habit as ני in ממני, 21r L003); then yod, nun, vav. Isolated stroke after להם = verse divider, omitted. Final פ = anticipation of פעלת (next line opens פעלת) = ⟦פ⟧."
+    }
+  ]
+}

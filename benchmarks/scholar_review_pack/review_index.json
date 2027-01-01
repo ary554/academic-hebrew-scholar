@@ -1,0 +1,192 @@
+{
+  "agent_decisions_excluded": true,
+  "approved_items_excluded": 26,
+  "blinded": true,
+  "combined_html_path": "benchmarks/scholar_review_pack/all_185_review_disagreements.html",
+  "combined_pack_path": "benchmarks/scholar_review_pack/all_185_review_pack.json",
+  "folios": [
+    {
+      "crop_delivery_mode": "iiif_region",
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bsb-cod-hebr-2-98r/review_disagreements.html",
+      "items_with_crop": 51,
+      "pack_path": "bsb-cod-hebr-2-98r/review_pack.json",
+      "review_items": 51,
+      "shelfmark": "BSB Cod.hebr.2 f. 98r",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_delivery_mode": "iiif_region",
+      "folio_id": "bsb-cod-hebr-5-1-72r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bsb-cod-hebr-5-1-72r/review_disagreements.html",
+      "items_with_crop": 44,
+      "pack_path": "bsb-cod-hebr-5-1-72r/review_pack.json",
+      "review_items": 44,
+      "shelfmark": "BSB Cod.hebr.5(1) f. 72r",
+      "tradition": "ashkenazi"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-15250-198r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-15250-198r/review_disagreements.html",
+      "items_with_crop": 5,
+      "pack_path": "bl-add-15250-198r/review_pack.json",
+      "review_items": 5,
+      "shelfmark": "BL Add MS 15250 f. 198r",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_delivery_mode": "iiif_region",
+      "folio_id": "vat-ebr-30-50v",
+      "gt_status": "draft_agent_gt",
+      "html_path": "vat-ebr-30-50v/review_disagreements.html",
+      "items_with_crop": 13,
+      "pack_path": "vat-ebr-30-50v/review_pack.json",
+      "review_items": 13,
+      "shelfmark": "Vat.ebr.30 f. 51r",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-or-2211-148r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-or-2211-148r/review_disagreements.html",
+      "items_with_crop": 10,
+      "pack_path": "bl-or-2211-148r/review_pack.json",
+      "review_items": 10,
+      "shelfmark": "BL Or. 2211 f. 148r",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-or-2211-149r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-or-2211-149r/review_disagreements.html",
+      "items_with_crop": 4,
+      "pack_path": "bl-or-2211-149r/review_pack.json",
+      "review_items": 4,
+      "shelfmark": "BL Or. 2211 f. 149r",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-or-1467-58r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-or-1467-58r/review_disagreements.html",
+      "items_with_crop": 14,
+      "pack_path": "bl-or-1467-58r/review_pack.json",
+      "review_items": 14,
+      "shelfmark": "BL Or. 1467 f. 58r",
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-15252-50r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-15252-50r/review_disagreements.html",
+      "items_with_crop": 4,
+      "pack_path": "bl-add-15252-50r/review_pack.json",
+      "review_items": 4,
+      "shelfmark": "BL Add MS 15252 f. 50r",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-15283-30r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-15283-30r/review_disagreements.html",
+      "items_with_crop": 6,
+      "pack_path": "bl-add-15283-30r/review_pack.json",
+      "review_items": 6,
+      "shelfmark": "BL Add MS 15283 f. 30r",
+      "tradition": "sephardi"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-15423-20r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-15423-20r/review_disagreements.html",
+      "items_with_crop": 6,
+      "pack_path": "bl-add-15423-20r/review_pack.json",
+      "review_items": 6,
+      "shelfmark": "BL Add MS 15423 f. 20r",
+      "tradition": "italian"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-15423-21r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-15423-21r/review_disagreements.html",
+      "items_with_crop": 3,
+      "pack_path": "bl-add-15423-21r/review_pack.json",
+      "review_items": 3,
+      "shelfmark": "BL Add MS 15423 f. 21r",
+      "tradition": "italian"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-15423-23r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-15423-23r/review_disagreements.html",
+      "items_with_crop": 3,
+      "pack_path": "bl-add-15423-23r/review_pack.json",
+      "review_items": 3,
+      "shelfmark": "BL Add MS 15423 f. 23r",
+      "tradition": "italian"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-26938-16r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-26938-16r/review_disagreements.html",
+      "items_with_crop": 5,
+      "pack_path": "bl-add-26938-16r/review_pack.json",
+      "review_items": 5,
+      "shelfmark": "BL Add MS 26938 f. 16r",
+      "tradition": "italian"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-26938-17r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-26938-17r/review_disagreements.html",
+      "items_with_crop": 5,
+      "pack_path": "bl-add-26938-17r/review_pack.json",
+      "review_items": 5,
+      "shelfmark": "BL Add MS 26938 f. 17r",
+      "tradition": "italian"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-26973-20r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-26973-20r/review_disagreements.html",
+      "items_with_crop": 9,
+      "pack_path": "bl-add-26973-20r/review_pack.json",
+      "review_items": 9,
+      "shelfmark": "BL Add MS 26973 f. 20r",
+      "tradition": "italian"
+    },
+    {
+      "crop_delivery_mode": "openn_master_crop",
+      "folio_id": "bl-add-26973-21r",
+      "gt_status": "draft_agent_gt",
+      "html_path": "bl-add-26973-21r/review_disagreements.html",
+      "items_with_crop": 3,
+      "pack_path": "bl-add-26973-21r/review_pack.json",
+      "review_items": 3,
+      "shelfmark": "BL Add MS 26973 f. 21r",
+      "tradition": "italian"
+    }
+  ],
+  "folios_count": 16,
+  "index_html_path": "benchmarks/scholar_review_pack/index.html",
+  "out_dir": "benchmarks/scholar_review_pack",
+  "pack_kind": "scholar_escalation_blind_only",
+  "schema_version": "5.1",
+  "source_labels_exposed": false,
+  "total_review_items": 185
+}

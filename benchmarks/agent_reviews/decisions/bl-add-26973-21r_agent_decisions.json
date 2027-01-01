@@ -1,0 +1,151 @@
+{
+  "folio_id": "bl-add-26973-21r",
+  "verified_by": "hark_agent_review",
+  "approved": false,
+  "total_items": 13,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "יי חזק ויאמץ לבך וקוה אל יי",
+      "confidence": "high",
+      "note": "second letter of חזק has the ז flag; final stroke after יי is a verse divider"
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "לדוד אליך יי אקרא צורי",
+      "confidence": "high",
+      "note": "ד and ר look alike in this hand, but opt_c is the only option otherwise matching (יי written as two yods plus ornament)"
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": true,
+      "diplomatic_gt_text": "אל תחרש ממנו פן תחשה ממני ונמשל",
+      "confidence": "low",
+      "note": "first ממנו ends in a long stroke (ו, not י); last word reads ונמשל (נ like the נ in ממני), not וגמשל; ו/י not certain"
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "ונמשלתי עם יורדי בור שמע קול תחנו",
+      "confidence": "high",
+      "note": "stroke after בור is the verse divider"
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "תחנוני בשועי אליך בנשאי ידי אל דביר",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "קדשך אל תמשכני עם רשעים ועם פ",
+      "confidence": "high",
+      "note": "last letter פ; colon after קדשך is the verse divider"
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "פועלי און דברי שלום עם רעיהם ורעה",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "בלבבם תן להם כפעולם וכרוע מע",
+      "confidence": "high",
+      "note": "colon-like mark after בלבבם is the verse divider, not a vav; כפעולם and וכרוע written with כ"
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "מעלליהם כמעשה ידיהם תן להם הש",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "השב גמולם להם כי לא יבינו אל פ",
+      "confidence": "low",
+      "note": "stroke after להם is the verse divider; יבינו: first two letters run together and look like צ"
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "פעלת יי ואל מעשה ידיו יהרסם ולא י",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": true,
+      "diplomatic_gt_text": "יבינם ברוך יי כי שמע קול תחנוני",
+      "confidence": "high",
+      "note": "reads יבינם (with yod); stroke after it is the verse divider, not a vav"
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "יי עזי ומגני בו בטח לבי ונעזרתי ויעל",
+      "confidence": "high",
+      "note": ""
+    }
+  ]
+}

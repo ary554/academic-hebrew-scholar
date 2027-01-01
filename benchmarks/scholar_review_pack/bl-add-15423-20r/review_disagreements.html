@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>review_disagreements.html — בדיקת מחלוקות עיוורת (v5.1)</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --paper: #ffffff;
+    --ink: #1d1b18;
+    --muted: #5c564c;
+    --border: #dcd5c9;
+    --accent: #1d4d4f;
+    --accent-soft: #e6f0f0;
+    --warn: #8c4a14;
+    --warn-soft: #fdf2e6;
+    --ok: #1f6b3b;
+    --ok-soft: #e8f6ed;
+    --diff: #ffe484;
+    --diff-border: #d99b00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .stat strong { color: var(--ink); }
+  main {
+    max-width: 1060px;
+    margin: 22px auto;
+    padding: 0 18px 40px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  button, .file-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.86rem;
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button.primary, .file-label.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.active-toggle {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  input[type="file"] { display: none; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .mode-banner {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mode-disagreement {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfd7d8;
+  }
+  .mode-audit {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid #f0cfa9;
+  }
+  .crop-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    align-items: center;
+  }
+  .crop-caption {
+    margin-inline-start: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .crop-frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #1a1917;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow: auto;
+    min-height: 140px;
+    max-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .crop-stage-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    transform-origin: center top;
+    transition: transform 0.15s ease;
+  }
+  .crop-stage-wrap img,
+  .crop-stage-wrap canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.15s ease;
+  }
+  .target-guide-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed rgba(255, 212, 71, 0.88);
+    border-bottom: 2px dashed rgba(255, 212, 71, 0.88);
+    background: rgba(255, 224, 102, 0.08);
+    pointer-events: none;
+  }
+  .target-guide-tag {
+    position: absolute;
+    right: 6px;
+    top: -19px;
+    background: rgba(29, 77, 79, 0.92);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .css-crop-viewport {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+    margin: 0 auto;
+  }
+  .css-crop-viewport img {
+    position: absolute;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  .crop-placeholder {
+    color: #d6cfc2;
+    font-family: system-ui, sans-serif;
+    font-size: 0.86rem;
+    padding: 16px;
+  }
+  .next-line-preview {
+    background: #f5efe4;
+    border: 1px solid #dfd6c7;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.82rem;
+    color: #463f35;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .next-line-crop-frame {
+    background: #1a1917;
+    border-radius: 5px;
+    padding: 6px;
+    min-height: 44px;
+    max-height: 140px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .next-line-crop-frame img,
+  .next-line-crop-frame canvas {
+    max-height: 112px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+  }
+  .flag-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .flag-btn {
+    border: 1.5px solid var(--border);
+    background: #faf8f4;
+    font-weight: 600;
+    padding: 6px 12px;
+  }
+  .flag-btn.flagged-on {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+  .option-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .option-btn {
+    text-align: right;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--paper);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+  }
+  .option-btn:hover { border-color: var(--accent); }
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .option-key {
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 78px;
+    flex-shrink: 0;
+  }
+  .hebrew-line {
+    font-size: 1.55rem;
+    letter-spacing: 0.01em;
+    word-spacing: 0.08em;
+    direction: rtl;
+    unicode-bidi: plaintext;
+    flex: 1;
+  }
+  mark.diff-char {
+    background: var(--diff);
+    color: #2b1d00;
+    border-bottom: 2px solid var(--diff-border);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .editor-box {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 6px;
+  }
+  .editor-box label {
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .editor-input {
+    width: 100%;
+    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", serif;
+    font-size: 1.55rem;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    direction: rtl;
+  }
+  .quick-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .quick-marks button {
+    padding: 4px 9px;
+    font-size: 0.82rem;
+  }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .approval-status {
+    font-family: system-ui, sans-serif;
+    font-size: 0.84rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+  .approval-pending { background: var(--warn-soft); color: var(--warn); }
+  .approval-ready { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+  .empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    color: var(--muted);
+    font-family: system-ui, sans-serif;
+  }
+  .shortcuts {
+    margin-top: 12px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>חבילת חוקר עיוורת (הסלמה בלבד) — BL Add MS 15423 f. 20r (6 פריטים)</h1>
+  <div class="meta-bar">
+    <span class="stat">התקדמות: <strong id="statProgress">0 / 0</strong></span>
+    <span class="stat">מחלוקות: <strong id="statDisagree">0</strong></span>
+    <span class="stat">ביקורת מלאה (10%): <strong id="statAudit">0</strong></span>
+    <span class="stat">זמן עבודה: <strong id="statTimer">00:00</strong></span>
+    <span id="approvalBadge" class="approval-status approval-pending">טרם נטען קובץ</span>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <a href="../index.html" class="file-label" style="text-decoration:none;">← לכל הדפים (אינדקס)</a>
+    <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
+    <input id="packFile" type="file" accept=".json,application/json" />
+    <label class="file-label" for="localMasterFile" title="אופציונלי לעבודה לא-מקוונת (file://) עם דפי OPenn">טען תמונת master מקומית</label>
+    <input id="localMasterFile" type="file" accept="image/*" />
+    <input id="scholarName" type="text" placeholder="שם החוקר/ת לאימות (verified_by)" style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:system-ui,sans-serif;font-size:0.86rem;min-width:210px;" />
+    <button id="btnExport" disabled>ייצא תעתיק מאומת (JSON)</button>
+    <button id="btnJumpUnresolved" disabled>עבור למחלוקת הבאה שטרם נפתרה</button>
+  </div>
+
+  <div id="stage" class="card">
+    <div class="empty-state">
+      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-folio-reviews</code>.</p>
+      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; מפתחות הפענוח נשמרים בנפרד ב-<code>benchmarks/review_keys/</code>.</p>
+    </div>
+  </div>
+</main>
+
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "pack_kind": "scholar_escalation_blind_only", "blinded": true, "source_labels_exposed": false, "agent_decisions_excluded": true, "diplomatic_markup_stripped": true, "folio_id": "bl-add-15423-20r", "shelfmark": "BL Add MS 15423 f. 20r", "tradition": "italian", "gt_status": "draft_agent_gt", "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg", "crop_delivery_mode": "openn_master_crop", "engines_count": 3, "total_input_lines": 27, "total_review_items": 6, "disagreement_only_items": 6, "full_line_audit_with_disagreement_items": 0, "full_line_audit_only_items": 0, "disagreement_items_total": 6, "full_line_audit_items": 0, "items": [{"review_id": "rev_00013", "line_id": "L014", "folio_id": "bl-add-15423-20r", "tradition": "italian", "column": 1, "line_in_column": 14, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת"}, {"option_id": "opt_b", "text": "עשה את כל הכבר הזה וירא יעקב אתפט לבן והנה איננו עמו כת"}, {"option_id": "opt_c", "text": "עשה את כל הכבר הזה וירא יעקב מתפני לבו והנה איננו עמו כת"}, {"option_id": "opt_d", "text": "עשה את כל הכבר הזה וירא יעקב אתפט לבן והנה אינכו עמו כת"}], "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1450,2577,2761,588", "crop_region": {"h": 588, "img_h": 6911, "img_w": 4736, "target_h_rel": 0.3231, "target_y_rel": 0.3503, "w": 2761, "x": 1450, "y": 2577}, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg", "target_rel": {"h": 0.3231, "y": 0.3503}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=2779,2881,1432,283", "next_line_start_crop_region": {"h": 283, "img_h": 6911, "img_w": 4736, "w": 1432, "x": 2779, "y": 2881}, "next_line_id": "L015"}, {"review_id": "rev_00017", "line_id": "L018", "folio_id": "bl-add-15423-20r", "tradition": "italian", "column": 1, "line_in_column": 18, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שלשם ואלהי אבי היה עמדי ואתנה יועתן כי בכל כחי עבדתי את"}, {"option_id": "opt_b", "text": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את"}, {"option_id": "opt_c", "text": "שלשם ואלהי אבי היה עמרי ואתנה ידעתן כי בכל כחי עבדתי את"}], "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1435,3173,2773,588", "crop_region": {"h": 588, "img_h": 6911, "img_w": 4736, "target_h_rel": 0.3231, "target_y_rel": 0.3418, "w": 2773, "x": 1435, "y": 3173}, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg", "target_rel": {"h": 0.3231, "y": 0.3418}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=2777,3476,1430,284", "next_line_start_crop_region": {"h": 284, "img_h": 6911, "img_w": 4736, "w": 1430, "x": 2777, "y": 3476}, "next_line_id": "L019"}, {"review_id": "rev_00020", "line_id": "L021", "folio_id": "bl-add-15423-20r", "tradition": "italian", "column": 1, "line_in_column": 21, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הכמן עקדים"}, {"option_id": "opt_b", "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילד כל הצאן עקדים"}, {"option_id": "opt_c", "text": "נקדים ואם כה יאמר עקרים יהיה שכרך וילח כל הצמן עקרים"}, {"option_id": "opt_d", "text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים"}], "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1427,3626,2775,575", "crop_region": {"h": 575, "img_h": 6911, "img_w": 4736, "target_h_rel": 0.3217, "target_y_rel": 0.3617, "w": 2775, "x": 1427, "y": 3626}, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg", "target_rel": {"h": 0.3217, "y": 0.3617}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=2763,3935,1439,264", "next_line_start_crop_region": {"h": 264, "img_h": 6911, "img_w": 4736, "w": 1439, "x": 2763, "y": 3935}, "next_line_id": "L022"}, {"review_id": "rev_00021", "line_id": "L022", "folio_id": "bl-add-15423-20r", "tradition": "italian", "column": 1, "line_in_column": 22, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ויכל אלהים את מקנה אביכם ויתן לי ויהי בעת וחס הצאן ואשא עיני"}, {"option_id": "opt_b", "text": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני"}, {"option_id": "opt_c", "text": "וייכל אלהים את מקנה אביכם ויתן לי ויהי בעת יהם הצאן ואשרו עיני"}, {"option_id": "opt_d", "text": "ויכל אלהים את מקנה אביכם ויתן לי ויהי בעת רחם הצאן ואשא עיני"}], "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,3790,2777,567", "crop_region": {"h": 567, "img_h": 6911, "img_w": 4736, "target_h_rel": 0.3104, "target_y_rel": 0.3333, "w": 2777, "x": 1426, "y": 3790}, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg", "target_rel": {"h": 0.3104, "y": 0.3333}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=2768,4082,1434,277", "next_line_start_crop_region": {"h": 277, "img_h": 6911, "img_w": 4736, "w": 1434, "x": 2768, "y": 4082}, "next_line_id": "L023"}, {"review_id": "rev_00022", "line_id": "L023", "folio_id": "bl-add-15423-20r", "tradition": "italian", "column": 1, "line_in_column": 23, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ומרא בחלום והנה העתרים העלים על הימן עקרים נקדים וברדים"}, {"option_id": "opt_b", "text": "וארא בחלום והנה העתרים העלים על היצאן עקדים נקדים וברדים"}, {"option_id": "opt_c", "text": "וארא בחלום והנה העתרים העלים על היסאון עקדים נקדים וברדים"}, {"option_id": "opt_d", "text": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים"}], "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1427,3933,2775,574", "crop_region": {"h": 574, "img_h": 6911, "img_w": 4736, "target_h_rel": 0.3223, "target_y_rel": 0.3397, "w": 2775, "x": 1427, "y": 3933}, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg", "target_rel": {"h": 0.3223, "y": 0.3397}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=2761,4231,1437,276", "next_line_start_crop_region": {"h": 276, "img_h": 6911, "img_w": 4736, "w": 1437, "x": 2761, "y": 4231}, "next_line_id": "L024"}, {"review_id": "rev_00024", "line_id": "L025", "folio_id": "bl-add-15423-20r", "tradition": "italian", "column": 1, "line_in_column": 25, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "וראה כל העתרים העלים על הצמן עקרים נקדים וברדים כי ראיתי את"}, {"option_id": "opt_b", "text": "וראה כל העתרים העלים על היכאן עקדים נקדים וברדים כי ראיתי את"}, {"option_id": "opt_c", "text": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את"}, {"option_id": "opt_d", "text": "וראה כל העתרים העלים על היצון עקדים נקדים וברדים כי ראיתי את"}], "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=1426,4232,2782,577", "crop_region": {"h": 577, "img_h": 6911, "img_w": 4736, "target_h_rel": 0.312, "target_y_rel": 0.3432, "w": 2782, "x": 1426, "y": 4232}, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg", "target_rel": {"h": 0.312, "y": 0.3432}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0044.jpg#xywh=2772,4516,1430,297", "next_line_start_crop_region": {"h": 297, "img_h": 6911, "img_w": 4736, "w": 1430, "x": 2772, "y": 4516}, "next_line_id": "L026"}]};</script>
+<script>
+(function () {
+  "use strict";
+
+  const HEBREW_LABELS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ז׳", "ח׳", "ט׳"];
+  const FINAL_FOLD = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+
+  const state = {
+    pack: null,
+    index: 0,
+    decisions: {},
+    zoom: 1.0,
+    invert: false,
+    highContrast: false,
+    showTargetGuide: true,
+    startedAtMs: null,
+    timerHandle: null,
+    localMasterUrl: null,
+    masterImgCache: {}, // url -> Promise<HTMLImageElement>
+  };
+
+  const elStage = document.getElementById("stage");
+  const elPackFile = document.getElementById("packFile");
+  const elLocalMasterFile = document.getElementById("localMasterFile");
+  const elBtnExport = document.getElementById("btnExport");
+  const elBtnJump = document.getElementById("btnJumpUnresolved");
+  const elStatProgress = document.getElementById("statProgress");
+  const elStatDisagree = document.getElementById("statDisagree");
+  const elStatAudit = document.getElementById("statAudit");
+  const elStatTimer = document.getElementById("statTimer");
+  const elApprovalBadge = document.getElementById("approvalBadge");
+
+  function elapsedSeconds() {
+    if (!state.startedAtMs) return 0;
+    return Math.max(0, Math.floor((Date.now() - state.startedAtMs) / 1000));
+  }
+
+  function formatTimer(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return m + ":" + s;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function isLocalCropPath(url) {
+    return typeof url === "string" && /^crops\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(url);
+  }
+
+  function isSafeImageSrc(url) {
+    if (!url || typeof url !== "string") return false;
+    return (
+      url.startsWith("https://") ||
+      url.startsWith("/api/v5/image-proxy?") ||
+      url.startsWith("blob:") ||
+      isLocalCropPath(url)
+    );
+  }
+
+  function normDiffChar(ch) {
+    return FINAL_FOLD[ch] || ch;
+  }
+
+  /**
+   * Align char array `a` against char array `b` using Levenshtein DP and return
+   * a boolean mask marking every index in `a` that does NOT align to an equal char in `b`.
+   */
+  function diffMaskAgainst(a, b) {
+    const m = a.length;
+    const n = b.length;
+    const dp = new Array(m + 1);
+    for (let i = 0; i <= m; i++) {
+      dp[i] = new Int32Array(n + 1);
+      dp[i][0] = i;
+    }
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= m; i++) {
+      const ca = normDiffChar(a[i - 1]);
+      for (let j = 1; j <= n; j++) {
+        const cost = ca === normDiffChar(b[j - 1]) ? 0 : 1;
+        let best = dp[i - 1][j - 1] + cost;
+        const del = dp[i - 1][j] + 1;
+        const ins = dp[i][j - 1] + 1;
+        if (del < best) best = del;
+        if (ins < best) best = ins;
+        dp[i][j] = best;
+      }
+    }
+
+    const mask = new Array(m).fill(true);
+    let i = m;
+    let j = n;
+    while (i > 0 && j > 0) {
+      const ca = normDiffChar(a[i - 1]);
+      const cb = normDiffChar(b[j - 1]);
+      if (ca === cb && dp[i][j] === dp[i - 1][j - 1]) {
+        mask[i - 1] = false;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j - 1] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+      } else {
+        j -= 1;
+      }
+    }
+    return mask;
+  }
+
+  /**
+   * True DP alignment diff highlighter: highlights ONLY characters that differ
+   * from at least one competing reading (insertions/deletions never shift the rest of the line).
+   */
+  function highlightDiffs(text, allTexts) {
+    if (!allTexts || allTexts.length <= 1) return escapeHtml(text);
+    const chars = Array.from(text);
+    const differs = new Array(chars.length).fill(false);
+
+    for (let k = 0; k < allTexts.length; k++) {
+      if (allTexts[k] === text) continue;
+      const other = Array.from(allTexts[k] || "");
+      const mask = diffMaskAgainst(chars, other);
+      for (let i = 0; i < chars.length; i++) {
+        if (mask[i]) differs[i] = true;
+      }
+    }
+
+    let html = "";
+    let inMark = false;
+    for (let i = 0; i < chars.length; i++) {
+      const safe = escapeHtml(chars[i]);
+      if (differs[i] && !inMark) {
+        html += '<mark class="diff-char">';
+        inMark = true;
+      } else if (!differs[i] && inMark) {
+        html += "</mark>";
+        inMark = false;
+      }
+      html += safe;
+    }
+    if (inMark) html += "</mark>";
+    return html;
+  }
+
+  function loadImageCached(src) {
+    if (!state.masterImgCache[src]) {
+      state.masterImgCache[src] = new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = (e) => {
+          delete state.masterImgCache[src];
+          reject(e);
+        };
+        img.src = src;
+      });
+    }
+    return state.masterImgCache[src];
+  }
+
+  function resolvedCount() {
+    if (!state.pack) return 0;
+    return state.pack.items.filter((it) => {
+      const d = state.decisions[it.review_id];
+      return d && typeof d.final_text === "string" && d.final_text.trim().length > 0;
+    }).length;
+  }
+
+  function updateHeader() {
+    if (!state.pack) return;
+    const total = state.pack.items.length;
+    const done = resolvedCount();
+    const auditCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("full_line_audit")
+    ).length;
+    const disagreeCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("disagreement")
+    ).length;
+
+    elStatProgress.textContent = done + " / " + total;
+    elStatDisagree.textContent = String(disagreeCount);
+    elStatAudit.textContent = String(auditCount);
+    elStatTimer.textContent = formatTimer(elapsedSeconds());
+    elBtnExport.disabled = total === 0;
+    elBtnJump.disabled = done >= total;
+
+    if (total > 0 && done === total) {
+      elApprovalBadge.textContent = "מאושר (0 סימונים פתוחים)";
+      elApprovalBadge.className = "approval-status approval-ready";
+    } else {
+      elApprovalBadge.textContent = "ממתין לאישור (" + (total - done) + " פתוחים)";
+      elApprovalBadge.className = "approval-status approval-pending";
+    }
+  }
+
+  function buildTargetGuideHtml(targetRel) {
+    if (!state.showTargetGuide || !targetRel) return "";
+    const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+    const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+    return (
+      '<div class="target-guide-band" style="top:' +
+      topPct.toFixed(2) +
+      "%;height:" +
+      hPct.toFixed(2) +
+      '%;"><span class="target-guide-tag">השורה לבדיקה</span></div>'
+    );
+  }
+
+  function renderCssFallbackCrop(container, imgSrc, region, targetRel, filterCss) {
+    const viewW = Math.min(920, Math.max(460, container.clientWidth - 28 || 820));
+    const scale = viewW / Math.max(1, region.w);
+    const viewH = Math.max(90, Math.round(region.h * scale));
+    const fullW = Math.round(region.img_w * scale);
+    const fullH = Math.round(region.img_h * scale);
+    const offX = -Math.round(region.x * scale);
+    const offY = -Math.round(region.y * scale);
+    container.innerHTML =
+      '<div class="crop-stage-wrap" style="transform:scale(' +
+      state.zoom +
+      ');">' +
+      '<div class="css-crop-viewport" style="width:' +
+      viewW +
+      "px;height:" +
+      viewH +
+      'px;">' +
+      '<img src="' +
+      escapeHtml(imgSrc) +
+      '" alt="חיתוך 3 שורות מכתב היד" style="left:' +
+      offX +
+      "px;top:" +
+      offY +
+      "px;width:" +
+      fullW +
+      "px;height:" +
+      fullH +
+      "px;filter:" +
+      filterCss +
+      ';" />' +
+      buildTargetGuideHtml(targetRel) +
+      "</div></div>";
+  }
+
+  function mountCropView(item, filterCss) {
+    const frame = document.getElementById("cropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.crop_url || "");
+    const region = item.crop_region || null;
+    const targetRel = item.target_rel || (region ? { y: region.target_y_rel, h: region.target_h_rel } : null);
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    // Case 1: Direct IIIF region URL OR local offline bundle JPEG (crops/rev_XXXXX.jpg)
+    if ((cropUrl.startsWith("https://") || isLocalCropPath(cropUrl)) && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<div class="crop-stage-wrap" style="transform:scale(' +
+        state.zoom +
+        ');">' +
+        '<img id="cropImg" src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך 3 שורות מכתב היד" style="filter:' +
+        filterCss +
+        ';" />' +
+        buildTargetGuideHtml(targetRel) +
+        "</div>";
+      return;
+    }
+
+    // Case 2: OPenn / master image with crop_region (on-the-fly canvas crop or CSS fallback)
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך מוגדל (3 שורות הקשר)...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            // 2x-3x master magnification (up to 2800px) so fine strokes like ד/ר and ב/כ remain crisp
+            const outW = Math.min(2800, Math.max(Math.round(rw * 2), 1600));
+            const outH = Math.max(90, Math.round((rh / Math.max(1, rw)) * outW));
+
+            const wrap = document.createElement("div");
+            wrap.className = "crop-stage-wrap";
+            wrap.style.transform = "scale(" + state.zoom + ")";
+
+            const canvas = document.createElement("canvas");
+            canvas.id = "cropCanvas";
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            wrap.appendChild(canvas);
+
+            if (state.showTargetGuide && targetRel) {
+              const band = document.createElement("div");
+              band.className = "target-guide-band";
+              const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+              const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+              band.style.top = topPct.toFixed(2) + "%";
+              band.style.height = hPct.toFixed(2) + "%";
+              const tag = document.createElement("span");
+              tag.className = "target-guide-tag";
+              tag.textContent = "השורה לבדיקה";
+              band.appendChild(tag);
+              wrap.appendChild(band);
+            }
+            frame.innerHTML = "";
+            frame.appendChild(wrap);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+            } else {
+              frame.innerHTML =
+                '<span class="crop-placeholder">לא ניתן לטעון את תמונת המקור מהשרת. ניתן לטעון תמונת master מקומית דרך כפתור "טען תמונת master מקומית".</span>';
+            }
+          });
+        return;
+      }
+
+      // Direct offline file:// fallback using pure CSS viewport clipping (no CORS needed)
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+        return;
+      }
+    }
+
+    frame.innerHTML =
+      '<span class="crop-placeholder">אין קישור תמונה או קואורדינטות חיתוך לפריט זה (' +
+      escapeHtml(item.folio_id || "") +
+      " · " +
+      escapeHtml(item.line_id || "") +
+      ")</span>";
+  }
+
+  function mountNextLineStartCrop(item, filterCss) {
+    const frame = document.getElementById("nextLineCropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.next_line_start_crop_url || "");
+    const region = item.next_line_start_crop_region || null;
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    if ((cropUrl.startsWith("https://") || isLocalCropPath(cropUrl)) && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<img src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט)" style="filter:' +
+        filterCss +
+        ';" />';
+      return;
+    }
+
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך תחילת השורה הבאה...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            const outW = Math.min(1200, Math.max(Math.round(rw * 2), 600));
+            const outH = Math.max(48, Math.round((rh / Math.max(1, rw)) * outW));
+            const canvas = document.createElement("canvas");
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            frame.innerHTML = "";
+            frame.appendChild(canvas);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+            } else {
+              frame.innerHTML = '<span class="crop-placeholder">לא ניתן לטעון חיתוך של תחילת השורה הבאה.</span>';
+            }
+          });
+        return;
+      }
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+        return;
+      }
+    }
+    frame.innerHTML = '<span class="crop-placeholder">אין חיתוך תמונה לתחילת השורה הבאה.</span>';
+  }
+
+  function renderCurrent() {
+    updateHeader();
+    if (!state.pack || !state.pack.items.length) {
+      elStage.innerHTML = '<div class="empty-state">אין פריטים לבדיקה בחבילה זו.</div>';
+      return;
+    }
+
+    const item = state.pack.items[state.index];
+    const dec = state.decisions[item.review_id] || null;
+    const isAudit = String(item.review_mode || "").includes("full_line_audit");
+    const hasDisagreement = String(item.review_mode || "").includes("disagreement");
+    const allTexts = (item.options || []).map((o) => o.text || "");
+    const editorVal = dec ? dec.final_text : (allTexts[0] || "");
+
+    const filterCss =
+      (state.invert ? "invert(1) " : "") +
+      (state.highContrast ? "contrast(1.45) " : "");
+
+    const bannerClass = isAudit ? "mode-banner mode-audit" : "mode-banner mode-disagreement";
+    const bannerLabel = isAudit
+      ? (hasDisagreement
+          ? "ביקורת שורה מלאה (מדגם 10%) + מחלוקת מנועים: אמת את כל השורה מול הצילום"
+          : "ביקורת שורה מלאה (מדגם 10%): אמת את השורה כולה אות-באות מול הצילום")
+      : "בדיקת מחלוקת עיוורת: השווה בין הקריאות המוצעות (האותיות השונות מודגשות) או תקן ידנית";
+
+    const locParts = [escapeHtml(item.folio_id || ""), escapeHtml(item.line_id || "")];
+    if (item.column) locParts.push("טור " + escapeHtml(String(item.column)));
+    if (item.line_in_column) locParts.push("שורה " + escapeHtml(String(item.line_in_column)));
+
+    const optionsHtml = (item.options || [])
+      .map((opt, i) => {
+        const label = "אפשרות " + (HEBREW_LABELS[i] || String(i + 1));
+        const isSel = dec && dec.chosen_option_id === opt.option_id && !dec.edited;
+        return (
+          '<button type="button" class="option-btn' +
+          (isSel ? " selected" : "") +
+          '" data-opt-id="' +
+          escapeHtml(opt.option_id) +
+          '" data-opt-idx="' +
+          i +
+          '">' +
+          '<span class="option-key">[' +
+          (i + 1) +
+          "] " +
+          label +
+          "</span>" +
+          '<span class="hebrew-line">' +
+          highlightDiffs(opt.text || "", allTexts) +
+          "</span></button>"
+        );
+      })
+      .join("");
+
+    const curFlags = (dec && Array.isArray(dec.diplomatic_flags)) ? dec.diplomatic_flags : [];
+    const hasNextCrop = Boolean(item.next_line_start_crop_url || item.next_line_start_crop_region);
+    const nextLineHtml = hasNextCrop
+      ? '<div class="next-line-preview"><span>חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט — לזיהוי ראשית מילה ⟦⟧ בסוף שורה' +
+        (item.next_line_id ? " · " + escapeHtml(item.next_line_id) : "") +
+        '):</span><div id="nextLineCropFrame" class="next-line-crop-frame"></div></div>'
+      : "";
+
+    elStage.innerHTML =
+      '<div class="' +
+      bannerClass +
+      '"><span>' +
+      bannerLabel +
+      "</span><span>פריט " +
+      (state.index + 1) +
+      " מתוך " +
+      state.pack.items.length +
+      " · " +
+      locParts.join(" / ") +
+      "</span></div>" +
+      '<div class="crop-controls">' +
+      '<button type="button" id="btnZoomIn">הגדל +</button>' +
+      '<button type="button" id="btnZoomOut">הקטן −</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 1.0 ? ' active-toggle' : '') + '" data-zoom="1">1×</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 2.0 ? ' active-toggle' : '') + '" data-zoom="2">2×</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 3.0 ? ' active-toggle' : '') + '" data-zoom="3">3×</button>' +
+      '<button type="button" id="btnInvert"' +
+      (state.invert ? ' class="active-toggle"' : "") +
+      '>הפוך צבעים</button>' +
+      '<button type="button" id="btnContrast"' +
+      (state.highContrast ? ' class="active-toggle"' : "") +
+      '>ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnGuide"' +
+      (state.showTargetGuide ? ' class="active-toggle"' : "") +
+      '>מסגרת שורה</button>' +
+      '<span class="crop-caption">חיתוך הקשר בהגדלה (שורה מעל + שורת מטרה + שורה מתחת · זום ' + state.zoom.toFixed(1) + '×)</span>' +
+      "</div>" +
+      '<div id="cropFrame" class="crop-frame"></div>' +
+      nextLineHtml +
+      '<div class="option-list">' +
+      optionsHtml +
+      "</div>" +
+      '<div class="editor-box">' +
+      '<label for="customReading">תעתיק דיפלומטי סופי לאישור (שכבה דיפלומטית בלבד — ללא נרמול וללא פתיחת ראשי תיבות):</label>' +
+      '<input id="customReading" class="editor-input" type="text" value="' +
+      escapeHtml(editorVal) +
+      '" />' +
+      '<div class="flag-bar">' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("anticipation") ? ' flagged-on' : '') + '" data-flag="anticipation" data-ins=" ⟦⟧">ראשית מילה (⟦⟧)</button>' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("linefiller") ? ' flagged-on' : '') + '" data-flag="linefiller" data-ins=" ~">מילוי (~)</button>' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("uncertain") ? ' flagged-on' : '') + '" data-flag="uncertain" data-ins="[?]">לא ודאי ([?])</button>' +
+      "</div>" +
+      '<div class="quick-marks">' +
+      '<button type="button" data-ins="[שם:יי]">[שם:יי] סימן השם</button>' +
+      '<button type="button" data-ins="[שם:משולש]">[שם:משולש] משולש</button>' +
+      '<button type="button" data-ins="‿">‿ מילים מחוברות</button>' +
+      '<button type="button" data-ins="<>">&lt;&gt; תוספת בין השיטים</button>' +
+      '<button type="button" data-ins="⟨⟩">⟨⟩ תיקון מעל השורה</button>' +
+      '<button type="button" data-ins="̅">̅ קיצור בקו</button>' +
+      '<button type="button" data-ins="׳">׳ גרש</button>' +
+      '<button type="button" data-ins="״">״ גרשיים</button>' +
+      '<button type="button" data-ins="{}">{} מחיקה</button>' +
+      '<button type="button" data-ins="[...]">[...] נזק</button>' +
+      "</div></div>" +
+      '<div class="nav-footer">' +
+      '<div><button type="button" id="btnPrev"' +
+      (state.index === 0 ? " disabled" : "") +
+      '>הקודם</button> <button type="button" id="btnNext"' +
+      (state.index >= state.pack.items.length - 1 ? " disabled" : "") +
+      ">הבא</button></div>" +
+      '<button type="button" id="btnConfirm" class="primary">אשר שורה זו ועבור לבאה (Enter)</button>' +
+      "</div>" +
+      '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
+
+    mountCropView(item, filterCss);
+    mountNextLineStartCrop(item, filterCss);
+
+    document.getElementById("btnZoomIn").onclick = () => {
+      state.zoom = Math.min(4.0, +(state.zoom + 0.25).toFixed(2));
+      renderCurrent();
+    };
+    document.getElementById("btnZoomOut").onclick = () => {
+      state.zoom = Math.max(0.75, +(state.zoom - 0.25).toFixed(2));
+      renderCurrent();
+    };
+    elStage.querySelectorAll(".zoom-preset").forEach((btn) => {
+      btn.onclick = () => {
+        state.zoom = Number(btn.getAttribute("data-zoom") || 1);
+        renderCurrent();
+      };
+    });
+    document.getElementById("btnInvert").onclick = () => {
+      state.invert = !state.invert;
+      renderCurrent();
+    };
+    document.getElementById("btnContrast").onclick = () => {
+      state.highContrast = !state.highContrast;
+      renderCurrent();
+    };
+    document.getElementById("btnGuide").onclick = () => {
+      state.showTargetGuide = !state.showTargetGuide;
+      renderCurrent();
+    };
+
+    const elInput = document.getElementById("customReading");
+    elStage.querySelectorAll(".option-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute("data-opt-idx"));
+        const opt = item.options[idx];
+        elInput.value = opt.text || "";
+        const prevFlags = (state.decisions[item.review_id] && state.decisions[item.review_id].diplomatic_flags) || [];
+        state.decisions[item.review_id] = {
+          chosen_option_id: opt.option_id,
+          final_text: opt.text || "",
+          edited: false,
+          diplomatic_flags: prevFlags,
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        renderCurrent();
+      };
+    });
+
+    elStage.querySelectorAll(".flag-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const flagName = btn.getAttribute("data-flag") || "";
+        const tok = btn.getAttribute("data-ins") || "";
+        const cur = state.decisions[item.review_id] || {
+          chosen_option_id: "custom_edit",
+          final_text: elInput.value,
+          edited: true,
+          diplomatic_flags: [],
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        const flags = new Set(Array.isArray(cur.diplomatic_flags) ? cur.diplomatic_flags : []);
+        if (flags.has(flagName)) {
+          flags.delete(flagName);
+        } else {
+          flags.add(flagName);
+          const pos = elInput.selectionStart ?? elInput.value.length;
+          const end = elInput.selectionEnd ?? pos;
+          if (flagName === "anticipation" && end > pos) {
+            elInput.value = elInput.value.slice(0, pos) + "⟦" + elInput.value.slice(pos, end) + "⟧" + elInput.value.slice(end);
+          } else if (tok && !elInput.value.includes(tok.trim())) {
+            elInput.value = elInput.value.slice(0, pos) + tok + elInput.value.slice(end);
+          }
+        }
+        cur.final_text = elInput.value;
+        cur.diplomatic_flags = Array.from(flags);
+        cur.edited = true;
+        state.decisions[item.review_id] = cur;
+        renderCurrent();
+      };
+    });
+
+    elStage.querySelectorAll(".quick-marks button").forEach((btn) => {
+      btn.onclick = () => {
+        const tok = btn.getAttribute("data-ins") || "";
+        const pos = elInput.selectionStart ?? elInput.value.length;
+        const end = elInput.selectionEnd ?? pos;
+        elInput.value = elInput.value.slice(0, pos) + tok + elInput.value.slice(end);
+        elInput.focus();
+      };
+    });
+
+    document.getElementById("btnPrev").onclick = () => {
+      if (state.index > 0) {
+        state.index -= 1;
+        renderCurrent();
+      }
+    };
+    document.getElementById("btnNext").onclick = () => {
+      if (state.index < state.pack.items.length - 1) {
+        state.index += 1;
+        renderCurrent();
+      }
+    };
+    document.getElementById("btnConfirm").onclick = () => confirmAndAdvance(elInput.value);
+  }
+
+  function confirmAndAdvance(textValue) {
+    if (!state.pack || !state.pack.items.length) return;
+    const item = state.pack.items[state.index];
+    const trimmed = String(textValue || "").trim();
+    if (!trimmed) return;
+    const matchedOpt = (item.options || []).find((o) => (o.text || "").trim() === trimmed);
+    const prevFlags = (state.decisions[item.review_id] && state.decisions[item.review_id].diplomatic_flags) || [];
+    state.decisions[item.review_id] = {
+      chosen_option_id: matchedOpt ? matchedOpt.option_id : "custom_edit",
+      final_text: trimmed,
+      edited: !matchedOpt,
+      diplomatic_flags: prevFlags,
+      review_mode: item.review_mode,
+      resolved_at_sec: elapsedSeconds(),
+    };
+    if (state.index < state.pack.items.length - 1) {
+      state.index += 1;
+    }
+    renderCurrent();
+  }
+
+  function loadPack(jsonObj) {
+    if (!jsonObj || !Array.isArray(jsonObj.items)) {
+      elStage.innerHTML = '<div class="empty-state">מבנה קובץ לא תקין: נדרש מערך items.</div>';
+      return;
+    }
+    state.pack = jsonObj;
+    state.index = 0;
+    state.decisions = {};
+    state.startedAtMs = Date.now();
+    if (state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(() => {
+      elStatTimer.textContent = formatTimer(elapsedSeconds());
+    }, 1000);
+    renderCurrent();
+  }
+
+  elPackFile.addEventListener("change", (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        loadPack(JSON.parse(String(reader.result || "{}")));
+      } catch (_err) {
+        elStage.innerHTML = '<div class="empty-state">שגיאה בפענוח קובץ ה-JSON.</div>';
+      }
+    };
+    reader.readAsText(f, "utf-8");
+  });
+
+  if (elLocalMasterFile) {
+    elLocalMasterFile.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      if (state.localMasterUrl) URL.revokeObjectURL(state.localMasterUrl);
+      state.localMasterUrl = URL.createObjectURL(f);
+      renderCurrent();
+    });
+  }
+
+  elBtnJump.addEventListener("click", () => {
+    if (!state.pack) return;
+    const idx = state.pack.items.findIndex((it) => !state.decisions[it.review_id]);
+    if (idx >= 0) {
+      state.index = idx;
+      renderCurrent();
+    }
+  });
+
+  elBtnExport.addEventListener("click", () => {
+    if (!state.pack) return;
+    const total = state.pack.items.length;
+    const done = resolvedCount();
+    const totalSec = elapsedSeconds();
+    const uniqueFolios = new Set(state.pack.items.map((it) => it.folio_id || ""));
+    const pagesCount = Math.max(1, uniqueFolios.size);
+    const elScholar = document.getElementById("scholarName");
+    const verifiedBy = elScholar ? String(elScholar.value || "").trim() || null : null;
+    const verifiedDate = new Date().toISOString().slice(0, 10);
+    const out = {
+      schema_version: "5.1",
+      blinded_review: true,
+      folio_id: state.pack.folio_id || null,
+      gt_status_before: state.pack.gt_status || "draft_agent_gt",
+      gt_status_after: (total > 0 && done === total && verifiedBy) ? "verified_diplomatic_gt" : "draft_agent_gt",
+      verified_by: verifiedBy,
+      verified_date: verifiedBy ? verifiedDate : null,
+      seed: state.pack.seed,
+      total_items: total,
+      resolved_items: done,
+      unresolved_flags: total - done,
+      approved: total > 0 && done === total,
+      elapsed_seconds: totalSec,
+      review_minutes_per_page: +(totalSec / 60.0 / pagesCount).toFixed(3),
+      decisions: state.pack.items.map((it) => {
+        const d = state.decisions[it.review_id] || null;
+        return {
+          review_id: it.review_id,
+          folio_id: it.folio_id,
+          line_id: it.line_id,
+          tradition: it.tradition,
+          review_mode: it.review_mode,
+          resolved: Boolean(d),
+          chosen_option_id: d ? d.chosen_option_id : null,
+          edited: d ? d.edited : false,
+          diplomatic_flags: d && Array.isArray(d.diplomatic_flags) ? d.diplomatic_flags : [],
+          diplomatic_gt_text: d ? d.final_text : null,
+        };
+      }),
+    };
+    const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    const fidSafe = state.pack.folio_id ? String(state.pack.folio_id).replace(/[^A-Za-z0-9._-]/g, "_") + "_" : "";
+    a.download = fidSafe + "verified_diplomatic_decisions.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    if (!state.pack || !state.pack.items.length) return;
+    const active = document.activeElement;
+    const isEditing = active && (active.id === "customReading" || active.id === "scholarName");
+
+    if (ev.key === "Enter" && !ev.shiftKey) {
+      if (active && active.id === "scholarName") return;
+      const inp = document.getElementById("customReading");
+      if (inp) {
+        ev.preventDefault();
+        confirmAndAdvance(inp.value);
+      }
+      return;
+    }
+    if (isEditing) return;
+
+    if (ev.key >= "1" && ev.key <= "9") {
+      const idx = Number(ev.key) - 1;
+      const item = state.pack.items[state.index];
+      if (item.options && item.options[idx]) {
+        const inp = document.getElementById("customReading");
+        if (inp) inp.value = item.options[idx].text || "";
+        state.decisions[item.review_id] = {
+          chosen_option_id: item.options[idx].option_id,
+          final_text: item.options[idx].text || "",
+          edited: false,
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        renderCurrent();
+      }
+    } else if (ev.key === "ArrowLeft" && state.index < state.pack.items.length - 1) {
+      state.index += 1;
+      renderCurrent();
+    } else if (ev.key === "ArrowRight" && state.index > 0) {
+      state.index -= 1;
+      renderCurrent();
+    }
+  });
+  if (window.__EMBEDDED_REVIEW_PACK__) {
+    loadPack(window.__EMBEDDED_REVIEW_PACK__);
+  }
+})();
+</script>
+</body>
+</html>

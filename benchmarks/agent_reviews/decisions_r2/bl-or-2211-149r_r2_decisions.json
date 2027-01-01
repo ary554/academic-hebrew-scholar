@@ -1,0 +1,84 @@
+{
+  "folio_id": "bl-or-2211-149r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00040",
+      "line_id": "L041",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "לתרעי דרתאגויתא לבושי בוצא",
+      "confidence": "high",
+      "note": "Read in earlier pass from master: דרתא and גויתא written with no space (fused, kept joined); ר in דרתא (rounded), ו in גויתא, ב in בוצא."
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ונשאו עונם חלף דהוו משמשין יתהון",
+      "confidence": "high",
+      "note": "עונם with clear ו; יתהון ends with final nun."
+    },
+    {
+      "review_id": "rev_00024",
+      "line_id": "L025",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "לשרתני ועמדו לפני להקריב לי",
+      "confidence": "high",
+      "note": "להקריב: clear yod between ר and ב."
+    },
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ביתא ומשמשין ית ביתא אנון יכסון",
+      "confidence": "high",
+      "note": "Line begins ביתא; אנון with two nuns; יכסון ends with final nun."
+    },
+    {
+      "review_id": "rev_00031",
+      "line_id": "L032",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "[שם:ייי] אלהים המה יבאו אל מקדשי והמה",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, psi-shape) = three strokes, written [שם:ייי]. אלהים begins with an alef-lamed ligature; the sign's lower left nearly touches it, treated as separate words (same as 148r). אל and מקדשי are tight: the lamed foot touches the mem roof, but the ו-א gap before אל is word-sized; kept as options space it."
+    },
+    {
+      "review_id": "rev_00030",
+      "line_id": "L031",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "קדמי תרב ודם נכסת קודשין אמר",
+      "confidence": "low",
+      "note": "Unclear: תרב and ודם. The 2nd letter of תרב and the 1st letter after ו in ודם both have a square corner with no kotz, like the ד of קדמי, while the ר of אמר is clearly rounded. Read תרב ודם from context of shapes (ל ruled out: no tall ascender, only a supralinear vowel mark), but ר/ד not certain in either."
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "עליהון אמר [שם:ייי] אלהים ויקבלון חוביהון",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, psi-shape) = three strokes, written [שם:ייי]. אלהים begins with an alef-lamed ligature. חוביהון ends with a clear final nun (options a/b/d drop it)."
+    }
+  ]
+}

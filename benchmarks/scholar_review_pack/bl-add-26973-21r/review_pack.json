@@ -1,0 +1,183 @@
+{
+  "agent_decisions_excluded": true,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 3,
+  "disagreement_only_items": 3,
+  "engines_count": 3,
+  "folio_id": "bl-add-26973-21r",
+  "full_line_audit_items": 0,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 947,
+        "img_h": 5685,
+        "img_w": 4013,
+        "target_h_rel": 0.2228,
+        "target_y_rel": 0.3865,
+        "w": 2567,
+        "x": 918,
+        "y": 731
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0042.jpg#xywh=918,731,2567,947",
+      "folio_id": "bl-add-26973-21r",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0042.jpg",
+      "next_line_id": "L003",
+      "next_line_start_crop_region": {
+        "h": 361,
+        "img_h": 5685,
+        "img_w": 4013,
+        "w": 1335,
+        "x": 2154,
+        "y": 1324
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0042.jpg#xywh=2154,1324,1335,361",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לרור אליך ייי אקרא צורי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לרוך אליר יי אהרא אורי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לדוד אליך יי אקרא צורי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לדור אלר ייי אהרא אזר"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2228,
+        "y": 0.3865
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 961,
+        "img_h": 5685,
+        "img_w": 4013,
+        "target_h_rel": 0.2508,
+        "target_y_rel": 0.3611,
+        "w": 2605,
+        "x": 891,
+        "y": 1037
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0042.jpg#xywh=891,1037,2605,961",
+      "folio_id": "bl-add-26973-21r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0042.jpg",
+      "next_line_id": "L004",
+      "next_line_start_crop_region": {
+        "h": 343,
+        "img_h": 5685,
+        "img_w": 4013,
+        "w": 1352,
+        "x": 2145,
+        "y": 1652
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0042.jpg#xywh=2145,1652,1352,343",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אל תחרש ממנ פן תחשה ממני זנמשל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אל תחרש ממני פן תחשה ממני ונמשל"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אל תחרש ממני פן תחשה ממני וגמשל"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אל תחרש ממנו פן תחשה ממני וגמשל"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2508,
+        "y": 0.3611
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 963,
+        "img_h": 5685,
+        "img_w": 4013,
+        "target_h_rel": 0.2544,
+        "target_y_rel": 0.3967,
+        "w": 2569,
+        "x": 917,
+        "y": 3093
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0042.jpg#xywh=917,3093,2569,963",
+      "folio_id": "bl-add-26973-21r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0042.jpg",
+      "next_line_id": "L011",
+      "next_line_start_crop_region": {
+        "h": 384,
+        "img_h": 5685,
+        "img_w": 4013,
+        "w": 1324,
+        "x": 2145,
+        "y": 3675
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0042.jpg#xywh=2145,3675,1324,384",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "השב גמולם להם ו כי לא צצו אל פ"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "השב גמולם להם וכי לא ציו אל כ"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "השב גמולם להם כי לא יבינו אל פ"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "השב גמולם להם כי לא בצו אל פ"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2544,
+        "y": 0.3967
+      },
+      "tradition": "italian"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0042.jpg",
+  "pack_kind": "scholar_escalation_blind_only",
+  "schema_version": "5.1",
+  "shelfmark": "BL Add MS 26973 f. 21r",
+  "source_labels_exposed": false,
+  "total_input_lines": 13,
+  "total_review_items": 3,
+  "tradition": "italian"
+}

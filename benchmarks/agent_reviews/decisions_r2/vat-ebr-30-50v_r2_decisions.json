@@ -1,0 +1,150 @@
+{
+  "folio_id": "vat-ebr-30-50v",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "שממ׳ ובנ׳ בא תצ׳ יחזקא׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא ישבנ׳",
+      "confidence": "low",
+      "note": "Unclear: the word before בני עמון — a lamed with an extra arm in darker ink (possibly corrected to an alef-lamed ligature = אל, or על); read לבני. Also ישבנ׳ is partly overwritten. Interlinear תזכר above ישבנ׳ left out (opt_a includes it). Many abbreviation strokes kept."
+    },
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "פרעו לנוטובות אלא פרעו לנו רעות הה׳ וישלחמלאכים אל בלעם בן בעור ~",
+      "confidence": "low",
+      "note": "Unclear: spacing of לנוטובות (no word gap between לנו and טובות, kept joined) and the tick over the second ה of הה׳ (read as abbreviation mark). וישלחמלאכים clearly fused. Short horizontal stroke after בעור at line end = filler (~)."
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "וכי לאקידמו יש׳ בלחם ובמים עמי זכר נא מה יעץ׳ למען דעת צדקות",
+      "confidence": "low",
+      "note": "Unclear: יעץ׳ (final tsadi plus a stroke, which some readings took as ו) and spacing in זכר נא מה יעץ׳ (very tight; kept spaced). לאקידמו joined. Interlinear addition את בני above the line (darker ink) left out; opt_c includes it."
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "ועתה לכה נאארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳",
+      "confidence": "high",
+      "note": "נאארה written joined. Abbreviation strokes over ע of הע׳ and ז of הז׳; ועמל׳ ends with a mark over ל (abbreviation for ועמלק), not a partial anticipation. עמון with clear ו. Sof pasuq after עצום ignored. Spacing in את הע׳ הז׳ is tight but kept as the options space it."
+    },
+    {
+      "review_id": "rev_00021",
+      "line_id": "L022",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "דידהון הינון אכלין אמ׳ להן הקב׳ה כך אמרתי לזרע אתן את האר׳ הזאת",
+      "confidence": "low",
+      "note": "לזרע has no final letter (ל ז ר ע, then אתן), like the same phrase two lines up; both options add ך/ד. הינון with ו. Unclear: the mark in הקב׳ה (single stroke) and on האר׳."
+    },
+    {
+      "review_id": "rev_00016",
+      "line_id": "L017",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "ויהיריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש׳ ר יודן בר",
+      "confidence": "low",
+      "note": "Unclear: ה vs ח in מקנה (both). ויהיריב written with no word gap. No marks visible over either ר (rabbi); abbreviation stroke on ש of בש׳. The ר of בר is drawn out to fill the line (dilated letter, not a separate filler)."
+    },
+    {
+      "review_id": "rev_00022",
+      "line_id": "L023",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אזיושב בארץ",
+      "confidence": "low",
+      "note": "אמתי without yod after alef. Unclear: ה vs ח in מתוכה/והכנעני; אז and יושב nearly touch, kept joined."
+    },
+    {
+      "review_id": "rev_00019",
+      "line_id": "L020",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "לוט כך אמ׳ הקב׳ה לאברהם לזרע אתן את הארץ הזא ואברהם פרדה",
+      "confidence": "low",
+      "note": "לזרע has no final kaf/dalet: ע is followed directly by אתן (all options add ך/ד). Unclear: single abbreviation stroke in הקב׳ה (could be ״); ה vs ח in הזא; את/הארץ very tight."
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם",
+      "confidence": "low",
+      "note": "Unclear: ה vs ח throughout (יהושפט, והדין, ונכתבה) — this scribe's ה and ח look alike at this resolution; read ה by word. חטויה has ו, not י. A dot between פרש and צר (separator, ignored)."
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:ייי] על דבר אשר לאקידמו",
+      "confidence": "high",
+      "note": "Divine name: two yods on the line plus a third short stroke raised above (three strokes, not a closed triangle), written [שם:ייי]; could alternatively be coded [שם:משולש]. לאקידמו written joined; sof pasuq ignored. Interlinear addition את בני (darker ink, with caret) below this line belongs to the next line; left out."
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני [שם:ייי] צפניה אמ׳לכן",
+      "confidence": "low",
+      "note": "Divine name: two yods on the line plus a third short stroke raised above (three strokes, not a closed triangle), written [שם:ייי]; could alternatively be coded [שם:משולש]. בנ׳ written small in darker ink in the right margin before עמון = marginal addition, left out (options read it as נ or as בני). Unclear: עוד is partly covered by a dark blue-black blot (ע clear). צפניה final ה/ח not distinct. אמ׳לכן written joined."
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "וילךויך את יש׳ וירש ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמונ ~",
+      "confidence": "low",
+      "note": "Unclear: 4th letter of וילךויך (descends a little below ו but much less than a normal final kaf: ך or ד); last word מהעמונ vs מהעמות (final glyph looks like a single stem with base = נ, but in the next item's crop it resembles ת). יש׳ has an abbreviation stroke. בני/מואב gap narrow, kept spaced. Long horizontal stroke after the last word = filler (~)."
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "אמ׳ הנה ימים באים נאם [שם:ייי] והשמעתי על רבת בני עמון תרוע מלחמ׳ והיתל תל",
+      "confidence": "low",
+      "note": "Divine name: two yods on the line plus a third short stroke raised above (three strokes, not a closed triangle), written [שם:ייי]; could alternatively be coded [שם:משולש]. Unclear: whether תרוע and והיתל carry abbreviation marks (faint ticks). והיתל written joined; תל is written past the left margin at full size (kept, it is the full word, not a partial). Long horizontal stroke below באים is interlinear, ignored."
+    }
+  ]
+}

@@ -1437,6 +1437,9 @@ async function createServer() {
   };
   app.use('/benchmarks/review_packs', guardBlindingKey, express.static(reviewPacksDir, { index: 'index.html' }));
   app.use('/review-packs', guardBlindingKey, express.static(reviewPacksDir, { index: 'index.html' }));
+  const scholarReviewPackDir = path.resolve(process.cwd(), 'benchmarks', 'scholar_review_pack');
+  app.use('/benchmarks/scholar_review_pack', guardBlindingKey, express.static(scholarReviewPackDir, { index: 'index.html' }));
+  app.use('/scholar-review-pack', guardBlindingKey, express.static(scholarReviewPackDir, { index: 'index.html' }));
 
   app.get('/health', (_req, res) => {
     res.status(200).json({ ok: true });

@@ -1,0 +1,821 @@
+[
+  {
+    "folio": "bl-add-15252-50r",
+    "review_id": "rev_00009",
+    "r1": "אהל מועד וכל עבדתו ולבגדי הקדש",
+    "r2": "אהל מועד ולכל עבדתו ולבגדי הקדש",
+    "r1_high": true,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-15252-50r",
+    "review_id": "rev_00012",
+    "r1": "כלי זהב וכל איש אשר הניף תנופת",
+    "r2": "כלי זהב יוכל איש אשר הניף תנופת",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-15283-30r",
+    "review_id": "rev_00000",
+    "r1": "אלי שוב לארצך ולמולדתך ואי",
+    "r2": "אלי שוב לארצך ולמולדתך",
+    "r1_high": true,
+    "r2_high": true,
+    "lev": 4
+  },
+  {
+    "folio": "bl-add-15283-30r",
+    "review_id": "rev_00026",
+    "r1": "גם את כל ההלכים אחרי העדרים",
+    "r2": "גם אתכל ההלכים אחרי העדרים",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-15423-20r",
+    "review_id": "rev_00013",
+    "r1": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת",
+    "r2": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bl-add-15423-23r",
+    "review_id": "rev_00011",
+    "r1": "בעיר ואת אשר בשדה לקחו ואת כל חילם ואת כל טפם ואת נשיהם",
+    "r2": "בעיר ואת אשר בשדה לקחו ואתכל חילם ואתכל טפם ואת נשיהם",
+    "r1_high": true,
+    "r2_high": false,
+    "lev": 2
+  },
+  {
+    "folio": "bl-add-26938-16r",
+    "review_id": "rev_00008",
+    "r1": "וערות אביהם לא ראו וייקץ נח מיינו וידע",
+    "r2": "וערות אביהם לא ראו וייקץ נח מינו וידע",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-26938-16r",
+    "review_id": "rev_00010",
+    "r1": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך",
+    "r2": "בגען עבד עברים יהיה לאחיו ויאמר ברוך",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bl-add-26938-17r",
+    "review_id": "rev_00003",
+    "r1": "ומצרים ילד את לודים ואת ענמים ואת להבם",
+    "r2": "ומצרים ילד את לודים ואת ענמים ואת להכם",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-26973-20r",
+    "review_id": "rev_00000",
+    "r1": "תאסוף עם חטאים נפשי ועם אנשי דמ",
+    "r2": "תאסוף עם חטאים נפשי ועם אנשי",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bl-add-26973-20r",
+    "review_id": "rev_00001",
+    "r1": "רמים חייו אשר ביריהם זמה וימינם מלא",
+    "r2": "דמים חייו אשר בידיהם זמה וימינם מלא",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 2
+  },
+  {
+    "folio": "bl-add-26973-20r",
+    "review_id": "rev_00004",
+    "r1": "לדוד יי אורי וישעי ממי א",
+    "r2": "לדוד יי אורי וישעי ממי",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 2
+  },
+  {
+    "folio": "bl-add-26973-20r",
+    "review_id": "rev_00005",
+    "r1": "אירא יי מעוז חיי ממי אפחד בקרוב עלי",
+    "r2": "אירא יי מעז חיי ממי אפחד בקרוב עלי",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-26973-20r",
+    "review_id": "rev_00011",
+    "r1": "לחזות בנועם יי ולבקר בהכלו כי יצפ",
+    "r2": "לחזות בנועם יי ולבקר בהכלו כי",
+    "r1_high": true,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bl-add-26973-20r",
+    "review_id": "rev_00012",
+    "r1": "יצפנני בסכה ביום רעה יסתיריני בסתר",
+    "r2": "יצפנני בנכה ביום רעה יסתיריני בסתר",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-26973-21r",
+    "review_id": "rev_00002",
+    "r1": "אל תחרש ממנו פן תחשה ממני ונמשל",
+    "r2": "אל תחרש ממני פן תחשה ממני ונמשל",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-add-26973-21r",
+    "review_id": "rev_00009",
+    "r1": "השב גמולם להם כי לא יבינו אל פ",
+    "r2": "השב גמולם להם כי לא יבינו אל",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 2
+  },
+  {
+    "folio": "bl-or-1467-58r",
+    "review_id": "rev_00022",
+    "r1": "עד הערב וכל דיקרב ביה מסאבא יהי מש",
+    "r2": "עד הערב וכל דיקרב ביה מסאבא יהי",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 3
+  },
+  {
+    "folio": "bl-or-1467-58r",
+    "review_id": "rev_00018",
+    "r1": "יטמא עד הערב ותהי להון לקים עלם ודמדי",
+    "r2": "יטמא עד העלב ותהי להון לקים עלם ודמדי",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-or-1467-58r",
+    "review_id": "rev_00014",
+    "r1": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ",
+    "r2": "וישתיצי אנשא ההוא מגו קהלא ארי ית",
+    "r1_high": true,
+    "r2_high": true,
+    "lev": 2
+  },
+  {
+    "folio": "bl-or-1467-58r",
+    "review_id": "rev_00044",
+    "r1": "אל פתח אהל מועד ויפלו על פניהם וירא",
+    "r2": "אלפתח אהל מועד ויפלו על פניהם וירא",
+    "r1_high": true,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-or-1467-58r",
+    "review_id": "rev_00048",
+    "r1": "וידבר יהוה אל משה לאמר ומליל קח את",
+    "r2": "וידבר יהוה אל משה לאמר ומלל קח את",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-or-1467-58r",
+    "review_id": "rev_00036",
+    "r1": "לא אתיתון ית קהלא דיוי למדברא הדין לש",
+    "r2": "לא אתיתון ית קהלא דיוי למדברא הדין",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bl-or-1467-58r",
+    "review_id": "rev_00050",
+    "r1": "ודברתם אל הסלע לעיניהם ונתן מימיו והוצ",
+    "r2": "ודברתם אל הסלע לעיניהם ונתן מימיו",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 5
+  },
+  {
+    "folio": "bl-or-2211-148r",
+    "review_id": "rev_00047",
+    "r1": "ואעלני באורח תרע צפונא דקדם",
+    "r2": "ואעלני באורחתרע צפונא דקדם",
+    "r1_high": true,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bl-or-2211-148r",
+    "review_id": "rev_00006",
+    "r1": "תקריב פר בן בקר תמים ואיל מן",
+    "r2": "תקריב פרבן בקר תמים ואיל מן",
+    "r1_high": true,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bl-or-2211-149r",
+    "review_id": "rev_00040",
+    "r1": "לתרעי דרתא גויתא לבושי בוצא",
+    "r2": "לתרעי דרתאגויתא לבושי בוצא",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00002",
+    "r1": "ולשער החצר מסד",
+    "r2": "ולשער החצר מסך",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00011",
+    "r1": "עבד ציר עמודיהון",
+    "r2": "עבד ציור עמדיהון",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 2
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00014",
+    "r1": "מוחשקים כסף וויהם",
+    "r2": "מחשקים כסף וויהם",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00017",
+    "r1": "מיכבשין כסף וריהון",
+    "r2": "מכבשין כסף וויהון",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 2
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00019",
+    "r1": "ארד החצר מאה",
+    "r2": "ארך החצר מאה",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00028",
+    "r1": "דנחשא לכל כלי המז",
+    "r2": "דנחשא לכל כלי",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00030",
+    "r1": "וכל יתדתיו וכל יתדת",
+    "r2": "וכל יתדתו וכל יתדת",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00038",
+    "r1": "שמן זית זד כתית למאור",
+    "r2": "שמן זית זך כתית למאור",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00042",
+    "r1": "כתישא לאנהרא לאד",
+    "r2": "כתישא לאנהרא",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00043",
+    "r1": "לאדלקא ביצינהא",
+    "r2": "לאדלקא בצינהא",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00059",
+    "r1": "מתוך בני ישראל לכהנו",
+    "r2": "מתוך בני ישראל לכהנ",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00063",
+    "r1": "אחוד וית בנוהי עמיה",
+    "r2": "אחוך וית בנוהי עמיה",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00071",
+    "r1": "ולתשבחו ואתה תדבר",
+    "r2": "ולתשבחן ואתה תדבר",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00073",
+    "r1": "מילאתיו רוח חכמה ועשו",
+    "r2": "מלאתיו רוח חכמה ועשו",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00075",
+    "r1": "לכהני לי ואת המליל",
+    "r2": "לכהנו לי ואת תמליל",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 2
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00076",
+    "r1": "עם כל חכימי לבא דאש",
+    "r2": "עם כל חכימי לבא",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00081",
+    "r1": "אשר יעשו חשן ואפוד",
+    "r2": "אשר יעשו חשן ואפור",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00082",
+    "r1": "ומעיל וכתנה תשבץ",
+    "r2": "ומעיל וכתנת תשבץ",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00083",
+    "r1": "מצנפת ואבנט ועשו",
+    "r2": "מיצנפת ואבנט ועשו",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-2-98r",
+    "review_id": "rev_00088",
+    "r1": "מירמצן מיצנפן והמינין",
+    "r2": "מירמצן מיצנפן והמינן",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00010",
+    "r1": "פחי הזהב וקיצץ פתילים לע",
+    "r2": "פחי הזהב וקצץ פתילים לע",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00102",
+    "r1": "לטרת אלא כאותן שעשין",
+    "r2": "לטרת אלא כאותן שעושין",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00058",
+    "r1": "ארוג ולא יארגנו ול לבד ויח",
+    "r2": "ארוג ולא יארגנו ול לבד ויס",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00031",
+    "r1": "כמו שמפורש בעיניין היו זס",
+    "r2": "כמו שמפורש בעיניין היו",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00109",
+    "r1": "ונתת את שרשרות של עב",
+    "r2": "ונתת את שרשרות של עבו",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00027",
+    "r1": "כתפותיו עד שנקפוות לפניו",
+    "r2": "כתפותיו עד שנקפלות לפניו",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00078",
+    "r1": "בעיזקן חרוצות האותיות",
+    "r2": "בעזקן חרוצות האותיות",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00036",
+    "r1": "קצותיו אל שתי ק",
+    "r2": "קצותיו אל שתי",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 2
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00063",
+    "r1": "זבולון יוסף ובנימין מלא שז",
+    "r2": "זבולון יוסף ובנימין מלא",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00012",
+    "r1": "בתוך התכלת ובתוך הארגון",
+    "r2": "בתוך התכלת ובתוך הארגמן",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00060",
+    "r1": "שנולדו ראובן שמעון לוי ויה",
+    "r2": "שנולדו ראובן שמעון לוי",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00116",
+    "r1": "להודיע מקצת צורך המש",
+    "r2": "להודיע מקצת צורך",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00024",
+    "r1": "שתי חתיכות כמין שתי רצו",
+    "r2": "שתי חתיכות כמין שתי",
+    "r1_high": true,
+    "r2_high": true,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00065",
+    "r1": "תולדתו עשרים וחמשה או",
+    "r2": "תולדתו עשרים וחמשה",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00101",
+    "r1": "וכפילים כאותן שעושין לבו",
+    "r2": "וכפילים כאותן שעושין",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00001",
+    "r1": "דקין וקוצצין מהן פתילים וטו",
+    "r2": "דקין וקוצצין מהן פתילים",
+    "r1_high": true,
+    "r2_high": true,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00083",
+    "r1": "משבצות זהב מוקפות במשב",
+    "r2": "משבצות זהב מוקפות",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 5
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00119",
+    "r1": "לומר המשבצות הללו יזקקו",
+    "r2": "לומר המשבצת הללו יזקקו",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00064",
+    "r1": "שכך הוא כתוב במקום תול",
+    "r2": "שכך הוא כתוב במקום",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00122",
+    "r1": "שני משבצות הללו חשן מש",
+    "r2": "שני משבצות הללו חשן",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00103",
+    "r1": "לערדקסיאות שקורין אינצ",
+    "r2": "לערדקסיאות שקורין",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 5
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00081",
+    "r1": "כתב נכר ומפורש על שמות",
+    "r2": "כתב ניכר ומפורש על שמות",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00104",
+    "r1": "אינצינשיירש בלשון לעז",
+    "r2": "אינצינשיירש בלשון לע",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00120",
+    "r1": "לך לכשתעשה שרשרות מו",
+    "r2": "לך לכשתעשה שרשרות",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00003",
+    "r1": "חוטין של תכלת וחוט של ז",
+    "r2": "חוטין של תכלת וחוט של",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 2
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00100",
+    "r1": "חוטין ולא מעשה נקבים וכפ",
+    "r2": "חוטין ולא מעשה נקבים",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00023",
+    "r1": "כהן היו מחוברות בחשב ש",
+    "r2": "כהן היו מחוברות בחשב",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 2
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00056",
+    "r1": "מעשה חשב ומחמשת מי",
+    "r2": "מעשה חשב ומחמשת",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00076",
+    "r1": "ופתוחים פתוחי חותם כת",
+    "r2": "ופתוחים פתוחי חותם",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00016",
+    "r1": "אריגת שתי קירות שאין צו",
+    "r2": "אריגת שתי קירות שאין",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00029",
+    "r1": "לטבעות החשן נאחזין מלפ",
+    "r2": "לטבעות החשן נאחזין",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00042",
+    "r1": "במקום זיעה לא למעלה מא",
+    "r2": "במקום זיעה לא למעלה",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00005",
+    "r1": "ארגון וכן בתולעת שני וכן",
+    "r2": "ארגמן וכן בתולעת שני וכן",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00021",
+    "r1": "צמודה לו מלמעלה דוגמת סי",
+    "r2": "צמודה לו מלמעלה דוגמת",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 3
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00075",
+    "r1": "מעצד כל אלה דבוקים ופת",
+    "r2": "מעצר כל אלה דבוקים",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 5
+  },
+  {
+    "folio": "bsb-cod-hebr-5-1-72r",
+    "review_id": "rev_00004",
+    "r1": "זהב עם שש חוטין של ארגו",
+    "r2": "זהב עם שש חוטין של",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 5
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00000",
+    "r1": "פרעו לנו טובות אלא פרעו לנו רעות הה וישלחמלאכים אל בלעם בן בעור",
+    "r2": "פרעו לנוטובות אלא פרעו לנו רעות הה וישלחמלאכים אל בלעם בן בעור",
+    "r1_high": true,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00005",
+    "r1": "וכי לא קידמו יש בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
+    "r2": "וכי לאקידמו יש בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00001",
+    "r1": "ועתה לכה נא ארה לי את הע הז כי עצום ויאסוף אליו את בני עמון ועמל",
+    "r2": "ועתה לכה נאארה לי את הע הז כי עצום ויאסוף אליו את בני עמון ועמל",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00016",
+    "r1": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש ר יודן בר",
+    "r2": "ויהיריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש ר יודן בר",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00022",
+    "r1": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
+    "r2": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אזיושב בארץ",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 1
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00004",
+    "r1": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לא קידמו",
+    "r2": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לאקידמו",
+    "r1_high": false,
+    "r2_high": true,
+    "lev": 1
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00010",
+    "r1": "בנ עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני יי צפניה אמ לכן",
+    "r2": "עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני יי צפניה אמלכן",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 4
+  },
+  {
+    "folio": "vat-ebr-30-50v",
+    "review_id": "rev_00002",
+    "r1": "וילדויך את יש וירש ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמות",
+    "r2": "וילךויך את יש וירש ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמונ",
+    "r1_high": false,
+    "r2_high": false,
+    "lev": 2
+  }
+]

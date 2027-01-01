@@ -1,166 +1,274 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bl-add-26973-20r",
-  "manuscript_id": "BL_Add_MS_26973",
-  "folio": "20r",
-  "tradition": "italian",
-  "script_style": "italian_semi_cursive",
-  "passage": "Psalms 26:9-27:5",
+  "agent_double_read_summary": {
+    "accepted_high_confidence_agreements": 0,
+    "agent_custom_edits": 0,
+    "changed_chars_count": 0,
+    "changed_lines_count": 0,
+    "custom_edits_by_reviewer": {},
+    "escalated_to_scholar": [
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L001",
+        "read_a": "תאסוף עם חטאים נפשי ועם אנשי ⟦דמ⟧",
+        "read_b": "תאסוף עם חטאים נפשי ועם אנשי דמ",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00000"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L002",
+        "read_a": "דמים חייו אשר בידיהם זמה וימינם מלא",
+        "read_b": "רמים חייו אשר ביריהם זמה וימינם מלא",
+        "reason": "double_read_disagreement",
+        "review_id": "rev_00001"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L003",
+        "read_a": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+        "read_b": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00002"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L004",
+        "read_a": "רגלי עמדה במישור במקהלים אברך [שם:יי]",
+        "read_b": "רגלי עמדה במישור במקהלים אברך יי",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00003"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L005",
+        "read_a": "לדוד [שם:יי] אורי וישעי ממי ⟦א⟧",
+        "read_b": "לדוד יי אורי וישעי ממי א",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00004"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L006",
+        "read_a": "אירא [שם:יי] מעז חיי ממי אפחד בקרוב עלי",
+        "read_b": "אירא יי מעוז חיי ממי אפחד בקרוב עלי",
+        "reason": "double_read_disagreement",
+        "review_id": "rev_00005"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L007",
+        "read_a": "מרעים לאכול את בשרי צרי ואויבי לי",
+        "read_b": "מרעים לאכול את בשרי צרי ואויבי לי",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00006"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "high",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L012",
+        "read_a": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
+        "read_b": "לחזות בנועם יי ולבקר בהכלו כי יצפ",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00011"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26973-20r",
+        "line_id": "L013",
+        "read_a": "יצפנני בנכה ביום רעה יסתיריני בסתר",
+        "read_b": "יצפנני בסכה ביום רעה יסתיריני בסתר",
+        "reason": "double_read_disagreement",
+        "review_id": "rev_00012"
+      }
+    ],
+    "escalated_to_scholar_count": 9,
+    "gt_status_after": "draft_agent_gt",
+    "mode": "agent_double_read",
+    "reviewers": [
+      "hark_agent_r2",
+      "hark_agent_review"
+    ],
+    "scholar_custom_edits": 0,
+    "unblinded_source_selections": {}
+  },
   "columns": 1,
-  "vocalized_in_ms": false,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
-  "source_master_sha256": "c2d1149569309755765c653ef671a0076d9378fddf96e4eba6bb91ab23dacd14",
+  "conventions_version": "5.1.1",
+  "folio": "20r",
+  "folio_id": "bl-add-26973-20r",
+  "genre": "biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4051,
     5623
   ],
-  "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 13,
   "lines": [
     {
-      "reading_order": 1,
       "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ],
       "gt_text": "תאסוף עם חטאים נפשי ועם אנשי ⟦דמ⟧",
       "letters_len": 28,
-      "diplomatic_marks": [
-        "ANTICIPATION"
-      ]
+      "line_in_column": 1,
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
       "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ],
       "gt_text": "דמים חיי אשר בידיהם זמה וימינם ⟦מלא⟧",
       "letters_len": 30,
-      "diplomatic_marks": [
-        "ANTICIPATION"
-      ]
+      "line_in_column": 2,
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
       "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "מלאה שוחד ואני בתמי אלך פדני וחנני",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 3,
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
       "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ],
       "gt_text": "רגלי עמדה במישור במקהלים אברך [שם:יי]",
       "letters_len": 29,
-      "diplomatic_marks": [
-        "DIVINE_NAME:יי"
-      ]
+      "line_in_column": 4,
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
       "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי",
+        "ANTICIPATION"
+      ],
       "gt_text": "לדוד [שם:יי] אורי וישעי ממי ⟦א⟧",
       "letters_len": 19,
-      "diplomatic_marks": [
-        "DIVINE_NAME:יי",
-        "ANTICIPATION"
-      ]
+      "line_in_column": 5,
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
       "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ],
       "gt_text": "אירא [שם:יי] מעוז חיי ממי אפחד בקרוב עלי",
       "letters_len": 32,
-      "diplomatic_marks": [
-        "DIVINE_NAME:יי"
-      ]
+      "line_in_column": 6,
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
       "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "מרעים לאכול את בשרי צרי ואיבי לי",
       "letters_len": 32,
-      "diplomatic_marks": []
+      "line_in_column": 7,
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
       "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "המה כשלו ונפלו אם תחנה עלי מחנה",
       "letters_len": 31,
-      "diplomatic_marks": []
+      "line_in_column": 8,
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
       "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
-      "gt_text": "לא יירא לבי אם תקום עלי מלחמה ⟦בזא⟧",
-      "letters_len": 29,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "gt_text": "לא יירא לבי אם תקום עלי מלחמה ⟦בזא⟧",
+      "letters_len": 29,
+      "line_in_column": 9,
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
       "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ],
       "gt_text": "בזאת אני בוטח אחת שאלת מאת [שם:יי]",
       "letters_len": 26,
-      "diplomatic_marks": [
-        "DIVINE_NAME:יי"
-      ]
+      "line_in_column": 10,
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
       "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ],
       "gt_text": "אותה אבקש שבתי בבית [שם:יי] כל ימי חיי",
       "letters_len": 30,
-      "diplomatic_marks": [
-        "DIVINE_NAME:יי"
-      ]
+      "line_in_column": 11,
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
       "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
-      "gt_text": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
-      "letters_len": 26,
       "diplomatic_marks": [
         "DIVINE_NAME:יי",
         "ANTICIPATION"
-      ]
+      ],
+      "gt_text": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
+      "letters_len": 26,
+      "line_in_column": 12,
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
       "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "יצפנני בסכה ביום רעה יסתירני בסתר",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "line_in_column": 13,
+      "reading_order": 13,
+      "region_type": "Main"
     }
   ],
-  "gt_status": "draft_agent_gt",
+  "manuscript_id": "BL_Add_MS_26973",
+  "passage": "Psalms 26:9-27:5",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "italian_semi_cursive",
+  "source_master_sha256": "c2d1149569309755765c653ef671a0076d9378fddf96e4eba6bb91ab23dacd14",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
+  "split": "clean_eval",
+  "subgenre": "bible",
+  "tradition": "italian",
+  "verification_method": "visual_line_by_line_master_crop_inspection",
   "verified_by": null,
   "verified_date": null,
-  "review_minutes": null,
-  "genre": "biblical",
-  "subgenre": "bible",
-  "split": "clean_eval"
+  "verified_gt_lines": 13,
+  "vocalized_in_ms": false
 }

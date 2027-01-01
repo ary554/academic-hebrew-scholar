@@ -1,0 +1,73 @@
+{
+  "folio_id": "bl-add-26938-17r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "ומצרים ילד את לודים ואת ענמים ואת להכם",
+      "confidence": "low",
+      "note": "Line end cramped: להבים written without yod as ל-ה-?-ם; the 3rd letter is narrow with rounded corners (kaf-like; this hand's bet is squared), final mem closed. Unclear: להכם (bet vs kaf). לודים: vav clear (full height)."
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ואת נפתחים ואת פתרסים ואת כסלחים",
+      "confidence": "high",
+      "note": "פתרסים: pe with inner tongue (same as pe of נפתחים). Thin hairline after נפתחים is the verse-end mark; ואת has one vav."
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "היבוסי ואת האמרי ואת הגרגשי ואת החוי",
+      "confidence": "high",
+      "note": "היבוסי: squared bet. החוי: final yod present."
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ואת הערקי ואת הסיני ואת הארודי ואת",
+      "confidence": "high",
+      "note": "הערקי: qof with descending leg. הארודי: resh rounded, then vav, then dalet with squared corner, then yod."
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
+      "confidence": "low",
+      "note": "הכנעני: nun, ayin, nun, yod (yod short). Unclear: גררה - first letter's foot is a detached blob (gimel, not zayin); both following letters rounded = resh. Sof pasuq after הכנעני."
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": true,
+      "diplomatic_gt_text": "עד עזה באכה סדמה ועמרה ואדמה ~",
+      "confidence": "high",
+      "note": "עד־עזה with maqqef, written as two words. ואדמה and סדמה: dalets squared with projecting roof (unlike rounded resh of ועמרה). Separate long filler stroke at line end = ~."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "folio_id": "bl-add-15423-21r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך",
+      "confidence": "high",
+      "note": "את־כל and כל־כלי joined by maqqef strokes but with visible gaps; מצאת with this hand's tsade; ביתך ends in long final kaf."
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך",
+      "confidence": "low",
+      "note": "Unclear: לעד - final letter's corner squared with only a tiny projection, read dalet. אשר has shin with dot. ביני: yod drawn as a head on the nun (same habit throughout folio). Sof pasuq after ובינך."
+    },
+    {
+      "review_id": "rev_00016",
+      "line_id": "L017",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": true,
+      "diplomatic_gt_text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר ~",
+      "confidence": "low",
+      "note": "Unclear: ביני - yod fused to the top-left of the nun; עד - dalet roof runs into the ayin. המצבה with tsade (yod-like right arm). Separate long horizontal filler after אשר at line end = ~."
+    },
+    {
+      "review_id": "rev_00025",
+      "line_id": "L026",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "שדה אדום ויצו אתם לאמר כה תאמרון לאדני",
+      "confidence": "high",
+      "note": "Right part of the line is taken by a decorated panel (parashah display word in blue with purple penwork) - not part of the text line, omitted. אדום: squared dalet with holam vav. לאדני: dalet dilated into a long horizontal line-filler, then nun+yod; written as one word."
+    }
+  ]
+}

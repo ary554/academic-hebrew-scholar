@@ -1,0 +1,73 @@
+{
+  "folio_id": "bl-add-26938-16r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ויהיו בני נח היצאים מן התבה שם וחם ויפת",
+      "confidence": "low",
+      "note": "Unclear: היצאים - after ה a yod, then a nun-like body with a detached yod-like stroke at its top right (tsade with detached right arm?); could also be read הינאים/היינאים. Rest clear."
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "ומאלה נפצה כל הארץ ויחל נח איש האדמה",
+      "confidence": "high",
+      "note": "האדמה: this hand's mem is a nun-like body plus a separate left stroke (same form as in ומאלה) - not נו. Thin hairline after הארץ is the verse-end mark, not a vav; ויחל has one vav."
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "ויגד לשני אחיו בחוץ ויקח שם ויפת את",
+      "confidence": "low",
+      "note": "Unclear: ויגד - last letter has a squared top corner but its leg nearly touches the gimel's foot; read dalet. ויקח: het. Verse-end mark after בחוץ; hooked marks above are Masoretic circles."
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "השמלה וישימו על שכם שניהם וילכו אחרנית",
+      "confidence": "high",
+      "note": "וישימו: shin, yod, then mem (body + separate left stroke), vav. אחרנית ends in tav with a foot."
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "וערות אביהם לא ראו וייקץ נח מינו וידע",
+      "confidence": "low",
+      "note": "Scribe wrote מינו with ONE yod: mem (body + left stroke with a yod-sized head), then one yod, nun, vav. Unclear: whether the mem's left stroke is a second yod (מיינו). וייקץ has two yods; thin mark after ראו is an accent."
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "בגען עבד עברים יהיה לאחיו ויאמר ברוך",
+      "confidence": "low",
+      "note": "Unclear: first word - first letter has a squared bottom-right corner (bet-like, cf. kaf of כל which is rounded), second letter has a short foot (gimel-like) = בגען. עברים: third letter rounded = resh (unlike the squared dalet of עבד). Thin hairline after לאחיו is the verse-end mark; ויאמר has one vav."
+    }
+  ]
+}

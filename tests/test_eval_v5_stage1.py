@@ -1508,7 +1508,8 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         ita_nb = lomo["by_tradition_genre"]["italian::non_biblical"]
         self.assertEqual(ita_nb["total_gt_lines"], 39)
         self.assertGreater(ita_nb["total_gt_chars"], 500)
-        self.assertEqual(ita_nb["readability_status"], "pending_engine_predictions")
+        self.assertGreater(ita_nb["total_pred_chars"], 1000)
+        self.assertIn(ita_nb["readability_status"], ("readable", "unsupported_burden_over_50pct"))
 
         # 3. Genre labels synced across ALL 27 GT files & empty-group failure enforcement
         val = ep.validate_manifest(self.manifest, self.provenance, references_dir=REFS_DIR)
@@ -1613,14 +1614,23 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             self.assertIn("italian::non_biblical", md_txt)
 
         # 5. Stage 6 fine-tuning corpus gate: ONLY double-read or human-verified lines, ZERO holdout leakage
-        s6_current = ep.build_stage6_finetune_corpus(self.manifest, REFS_DIR)
-        self.assertFalse(s6_current["ready_for_stage6"])
-        self.assertEqual(s6_current["admitted_lines_count"], 0)
-        self.assertEqual(len(s6_current["rejected_holdout_folios"]), 5)
+        unapproved_overrides = {}
+        for fid_k, gdoc_k in gt_by_folio.items():
+            clean_g = copy.deepcopy(gdoc_k)
+            clean_g["gt_status"] = "draft_agent_gt"
+            for ln_k in clean_g.get("lines") or []:
+                ln_k.pop("double_read_approved", None)
+                ln_k.pop("double_read_reviewers", None)
+            unapproved_overrides[fid_k] = clean_g
+
+        s6_unapproved = ep.build_stage6_finetune_corpus(self.manifest, REFS_DIR, gt_overrides=unapproved_overrides)
+        self.assertFalse(s6_unapproved["ready_for_stage6"])
+        self.assertEqual(s6_unapproved["admitted_lines_count"], 0)
+        self.assertEqual(len(s6_unapproved["rejected_holdout_folios"]), 5)
 
         # Simulate: 1 non-holdout double-read line (via merge_agent_double_read) + 1 human-verified non-holdout folio
         # + 1 artificially human-verified clean_holdout folio (MUST STILL BE REJECTED!)
-        bsb_gt = copy.deepcopy(gt_by_folio["bsb-cod-hebr-5-1-72r"])
+        bsb_gt = copy.deepcopy(unapproved_overrides["bsb-cod-hebr-5-1-72r"])
         bsb_key = json.loads((ROOT / "benchmarks" / "review_keys" / "bsb-cod-hebr-5-1-72r_blinding_key.json").read_text(encoding="utf-8"))
         merged_dr = ep.merge_agent_double_read(
             bsb_gt,
@@ -1628,22 +1638,24 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             second_decisions_doc={**dec_r2_no_field, "verified_by": "hark_agent_r2"},
             blinding_key=bsb_key,
         )
-        human_ok_folio = copy.deepcopy(gt_by_folio["vat-ebr-30-50v"])
+        human_ok_folio = copy.deepcopy(unapproved_overrides["vat-ebr-30-50v"])
         human_ok_folio["gt_status"] = "verified_diplomatic_gt"
         human_ok_folio["verified_by"] = "Prof. D. Scholar"
 
-        fake_verified_holdout = copy.deepcopy(gt_by_folio["bl-add-15282-181r"])
+        fake_verified_holdout = copy.deepcopy(unapproved_overrides["bl-add-15282-181r"])
         fake_verified_holdout["gt_status"] = "verified_diplomatic_gt"
         fake_verified_holdout["verified_by"] = "Prof. D. Scholar"
 
+        mixed_overrides = {
+            **unapproved_overrides,
+            "bsb-cod-hebr-5-1-72r": merged_dr,
+            "vat-ebr-30-50v": human_ok_folio,
+            "bl-add-15282-181r": fake_verified_holdout,
+        }
         s6_mixed = ep.build_stage6_finetune_corpus(
             self.manifest,
             REFS_DIR,
-            gt_overrides={
-                "bsb-cod-hebr-5-1-72r": merged_dr,
-                "vat-ebr-30-50v": human_ok_folio,
-                "bl-add-15282-181r": fake_verified_holdout,
-            },
+            gt_overrides=mixed_overrides,
         )
         self.assertTrue(s6_mixed["ready_for_stage6"])
         self.assertEqual(s6_mixed["admitted_by_source"]["agent_double_read"], 1)
@@ -1654,6 +1666,112 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertNotIn("bl-add-15282-181r", admitted_fids)
         for he in [e["id"] for e in self.manifest["entries"] if e.get("split") == "clean_holdout"]:
             self.assertNotIn(he, admitted_fids)
+
+    def test_25_r1_r2_double_read_scholar_185_and_bsb342_engines(self) -> None:
+        """
+        Verify Hark R1+R2 blind double-read integration, 185-item blind scholar pack,
+        and real 3-engine HTR predictions on BSB Cod.hebr.342 50v:
+        1. `benchmarks/agent_reviews/` has 18 R1 files in `decisions/`, 18 R2 files in `decisions_r2/`,
+           and `r1_r2_disagreements.json`.
+        2. Recomputed comparison report records 36 decision files, 2 readers
+           (`hark_agent_r2`, `hark_agent_review`), 26 approved lines, 185 escalated to scholar,
+           and `gt_status == "draft_agent_gt"` across the report and ALL 27 GT files.
+        3. `build_stage6_finetune_corpus()` admits exactly 26 `agent_double_read` lines (0 holdout).
+        4. `benchmarks/scholar_review_pack/` contains ONLY the 185 unapproved blind items across 16 folios
+           (both per-folio and `all_185_review_pack.json`), with ZERO agent decisions, agent notes,
+           reader IDs, blinding keys, `next_line_start` text, or diplomatic bracket leaks.
+        5. `benchmarks/engine_predictions/bsb-cod-hebr-342-50v.json` contains real 3-engine predictions
+           (`MiDRASH_Gen_01`, `rediscover_codex_biblia_ft`, `BiblIA_01`) for all 23 lines and `/full/` URLs.
+        """
+        import re
+
+        ar_root = ROOT / "benchmarks" / "agent_reviews"
+        self.assertEqual(len(list((ar_root / "decisions").glob("*.json"))), 18)
+        self.assertEqual(len(list((ar_root / "decisions_r2").glob("*.json"))), 18)
+        self.assertTrue((ar_root / "r1_r2_disagreements.json").is_file())
+
+        comp = json.loads(
+            (ROOT / "benchmarks" / "results" / "agent_review_recomputed_comparison.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(comp["imported_decision_files"], 36)
+        self.assertEqual(comp["total_stored_decision_files"], 36)
+        self.assertEqual(comp["distinct_reviewers_detected"], ["hark_agent_r2", "hark_agent_review"])
+        self.assertEqual(comp["gt_status"], "draft_agent_gt")
+        self.assertEqual(comp["double_read_gate_summary"]["accepted_high_confidence_agreements"], 26)
+        self.assertEqual(comp["double_read_gate_summary"]["escalated_to_scholar_count"], 185)
+
+        eval_gt_dir = REFS_DIR / "eval_gt"
+        gt_approved_count = 0
+        for gf in sorted(eval_gt_dir.glob("*.json")):
+            gdoc = json.loads(gf.read_text(encoding="utf-8"))
+            self.assertEqual(gdoc.get("gt_status"), "draft_agent_gt", msg=f"{gf.name} must remain draft_agent_gt")
+            gt_approved_count += sum(1 for ln in gdoc.get("lines") or [] if ln.get("double_read_approved") is True)
+        self.assertEqual(gt_approved_count, 26)
+
+        # Stage 6 corpus admits exactly the 26 double-read non-holdout lines and ZERO holdout lines
+        s6_real = ep.build_stage6_finetune_corpus(self.manifest, REFS_DIR)
+        self.assertTrue(s6_real["ready_for_stage6"])
+        self.assertEqual(s6_real["admitted_lines_count"], 26)
+        self.assertEqual(s6_real["admitted_by_source"]["agent_double_read"], 26)
+        self.assertEqual(s6_real["admitted_by_source"]["human_scholar"], 0)
+        self.assertEqual(len(s6_real["rejected_holdout_folios"]), 5)
+        holdout_ids = {e["id"] for e in self.manifest["entries"] if e.get("split") == "clean_holdout"}
+        for ln in s6_real["admitted_lines"]:
+            self.assertNotIn(ln["folio_id"], holdout_ids)
+
+        # Blind 185-item scholar escalation review pack
+        sr_root = ROOT / "benchmarks" / "scholar_review_pack"
+        sr_idx = json.loads((sr_root / "review_index.json").read_text(encoding="utf-8"))
+        sr_all = json.loads((sr_root / "all_185_review_pack.json").read_text(encoding="utf-8"))
+        self.assertTrue(sr_idx["blinded"])
+        self.assertTrue(sr_idx["agent_decisions_excluded"])
+        self.assertFalse(sr_idx["source_labels_exposed"])
+        self.assertEqual(sr_idx["total_review_items"], 185)
+        self.assertEqual(sr_idx["approved_items_excluded"], 26)
+        self.assertEqual(len(sr_all["items"]), 185)
+        per_folio_total = sum(
+            len(json.loads(p.read_text(encoding="utf-8"))["items"])
+            for p in sorted(sr_root.glob("*/review_pack.json"))
+        )
+        self.assertEqual(per_folio_total, 185)
+        self.assertTrue((sr_root / "index.html").is_file())
+        self.assertTrue((sr_root / "all_185_review_disagreements.html").is_file())
+
+        forbidden_markers = (
+            "hark_agent", "read_a", "read_b", "confidence_a", "confidence_b",
+            "double_read_disagreement", "low_or_uncertain_confidence", "single_read_only",
+            "option_sources", "blinding_key", "MiDRASH_Gen_01", "rediscover_codex_biblia_ft",
+            "BiblIA_01", "draft_agent_gt", "⟦", "⟧", "[שם:",
+        )
+        for jf in [sr_root / "all_185_review_pack.json", *sorted(sr_root.glob("*/review_pack.json"))]:
+            doc = json.loads(jf.read_text(encoding="utf-8"))
+            items_blob = json.dumps(doc["items"], ensure_ascii=False)
+            for marker in forbidden_markers:
+                self.assertNotIn(marker, items_blob, msg=f"Blindness leak {marker!r} inside {jf}")
+            for it in doc["items"]:
+                for bad_key in ("next_line_start", "read_a", "read_b", "reason", "verified_by", "note", "agent_decisions"):
+                    self.assertNotIn(bad_key, it, msg=f"Forbidden key {bad_key!r} inside {jf}")
+
+        # Real 3-engine predictions for BSB Cod.hebr.342 50v
+        bsb342_ep_path = ROOT / "benchmarks" / "engine_predictions" / "bsb-cod-hebr-342-50v.json"
+        self.assertTrue(bsb342_ep_path.is_file())
+        bsb342_ep = json.loads(bsb342_ep_path.read_text(encoding="utf-8"))
+        self.assertEqual(bsb342_ep["folio_id"], "bsb-cod-hebr-342-50v")
+        self.assertEqual(
+            bsb342_ep["recognition_models"],
+            ["MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"],
+        )
+        self.assertEqual(len(bsb342_ep["lines"]), 23)
+        self.assertEqual(bsb342_ep["matched_lines"], 23)
+        bsb_numeric_re = re.compile(r"api\.digitale-sammlungen\.de/.+/\d+,/0/default\.jpg$")
+        for ln in bsb342_ep["lines"]:
+            cands = ln.get("candidates") or {}
+            for m in ("MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"):
+                self.assertTrue(bool(str(cands.get(m) or "").strip()), msg=f"Empty {m} on {ln['line_id']}")
+            self.assertIsNone(bsb_numeric_re.search(str(ln.get("crop_url") or "")))
+        # Italian non-biblical bucket now has real predicted chars (> 1000) in LOMO summary
+        it_nb = comp["side_by_side"]["revised_draft_gt_after_double_read"]["stage3_consensus"]["lomo_out_of_sample"]["by_tradition_genre"]["italian::non_biblical"]
+        self.assertGreater(it_nb["total_pred_chars"], 1000)
 
 
 if __name__ == "__main__":

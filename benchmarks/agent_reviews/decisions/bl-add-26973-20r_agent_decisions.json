@@ -1,0 +1,151 @@
+{
+  "folio_id": "bl-add-26973-20r",
+  "verified_by": "hark_agent_review",
+  "approved": false,
+  "total_items": 13,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "תאסוף עם חטאים נפשי ועם אנשי דמ",
+      "confidence": "low",
+      "note": "last letters (דמ/רמ) at line end: ד and ר look alike in this hand"
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "רמים חייו אשר ביריהם זמה וימינם מלא",
+      "confidence": "low",
+      "note": "letters read as ר in רמים / ביריהם; this hand's ד and ר look alike, so דמים/בידיהם can't be ruled out"
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+      "confidence": "low",
+      "note": "שוחד/שוחר and פדני/פרני: ד vs ר can't be told apart; stroke after שוחד is a verse divider"
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "רגלי עמדה במישור במקהלים אברך יי",
+      "confidence": "low",
+      "note": "עמדה/עמרה ד vs ר unclear; mark before רגלי is a verse divider, not vav; divine name written as yy plus ornament"
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "לדוד יי אורי וישעי ממי א",
+      "confidence": "low",
+      "note": "לדוד: both letters look like ר (identical glyphs); otherwise matches opt_c"
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "אירא יי מעוז חיי ממי אפחד בקרוב עלי",
+      "confidence": "low",
+      "note": "מעוז: ו and ז run together like ח; אפחד ד/ר unclear; stroke before בקרוב is a verse divider"
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": true,
+      "diplomatic_gt_text": "מרעים לאכול את בשרי צרי ואויבי לי",
+      "confidence": "low",
+      "note": "reads ואויבי (ו or ז in third letter unclear); no option has both בשרי צרי and ואויבי"
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "המה כשלו ונפלו אם תחנה עלי מחנה",
+      "confidence": "high",
+      "note": "stroke after ונפלו is the verse divider used throughout this page, not a vav"
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "לא יירא לבי אם תקום עלי מלחמה בוא",
+      "confidence": "high",
+      "note": "line-end catchword בוא (ו, not ז; compare ז in בזאת on next line)"
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "בזאת אני בוטח אחת שאלת מאת יי",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "אותה אבקש שבתי בבית יי כל ימי חיי",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "לחזות בנועם יי ולבקר בהכלו כי יצפ",
+      "confidence": "high",
+      "note": "stroke after בהכלו is a verse divider"
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": true,
+      "diplomatic_gt_text": "יצפנני בסכה ביום רעה יסתיריני בסתר",
+      "confidence": "low",
+      "note": "reads יסתיריני (extra yod); second letter of בסכה looks open like כ"
+    }
+  ]
+}

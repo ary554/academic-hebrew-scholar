@@ -1,0 +1,151 @@
+{
+  "folio_id": "bl-add-26938-16r",
+  "verified_by": "hark_agent_review",
+  "approved": false,
+  "total_items": 13,
+  "decisions": [
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "ומאלה נפצה כל הארץ ויחל נח איש האדמה",
+      "confidence": "low",
+      "note": "נפצה: צ vs ע unclear; האדמה: mem drawn like נו"
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אלהים ליפת וישכן באהלי שם ויהי כנען",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ויכסו את ערות אביהם ופניהם אחרנית",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "וחם הוא אבי כנען שלשה אלה בני נח",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "השמלה וישימו על שכם שניהם וילכו אחרנית",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ויהיו בני נח היצאים מן התבה שם וחם ויפת",
+      "confidence": "low",
+      "note": "היצאים: the letter after י looks like plain נ (היינאים/הינאים possible); tsadi arm not clear"
+    },
+    {
+      "review_id": "rev_00013",
+      "line_id": "L014",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "עבד למו ויחי נח אחר המבול שלש מאות",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "ויטע כרם וישת מן היין וישכר ויתגל בתוך",
+      "confidence": "high",
+      "note": "scribe's mem looks like כו in מן"
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "ויגד לשני אחיו בחוץ ויקח שם ויפת את",
+      "confidence": "low",
+      "note": "ויגד: final letter looks rounded like ר"
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "את כל אשר עשה לו בנו הקטן ויאמר ארור",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך",
+      "confidence": "low",
+      "note": "עבדים: ד/ר unclear, looks closer to ר"
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אהלה וירא חם אבי כנען את ערות אביו",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "וערות אביהם לא ראו וייקץ נח מיינו וידע",
+      "confidence": "low",
+      "note": "מיינו: second yod faint/uncertain"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "folio_id": "bl-add-15423-22r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
+      "confidence": "high",
+      "note": "עבר: final letter rounded, no projecting corner = resh (scribe's עבר). פעמים: pe with dagesh, not kaf. Sof pasuq after אחרנים."
+    },
+    {
+      "review_id": "rev_00015",
+      "line_id": "L016",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות",
+      "confidence": "high",
+      "note": "ותגשן: third letter gimel (foot to the left), not bet. Sof pasuq after עבדך."
+    }
+  ]
+}

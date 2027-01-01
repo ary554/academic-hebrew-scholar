@@ -1,0 +1,214 @@
+{
+  "agent_decisions_excluded": true,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 4,
+  "disagreement_only_items": 4,
+  "engines_count": 3,
+  "folio_id": "bl-add-15252-50r",
+  "full_line_audit_items": 0,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 0,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 622,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.336,
+        "target_y_rel": 0.3248,
+        "w": 1527,
+        "x": 2916,
+        "y": 1926
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2916,1926,1527,622",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L011",
+      "next_line_start_crop_region": {
+        "h": 285,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 772,
+        "x": 3666,
+        "y": 2258
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3666,2258,772,285",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אהל מועד וכל עבדתו ולבגדי הכדש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אהל מועד ובל עבדתו ולבגדי הקדש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אהל מועד ולכל עבדתו ולבגדי הקדש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אהל מועד ובל עבדתו ולבגחי הקדש"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.336,
+        "y": 0.3248
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 594,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3502,
+        "target_y_rel": 0.3401,
+        "w": 1513,
+        "x": 2939,
+        "y": 2380
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2380,1513,594",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L014",
+      "next_line_start_crop_region": {
+        "h": 285,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 766,
+        "x": 3680,
+        "y": 2684
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3680,2684,766,285",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כלי זהב יוכל איש אשר הניף תנופת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כלי זהב וכל איש אשר הניף תנופת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בלי זהב וכל איש אשר הנית תנופת"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3502,
+        "y": 0.3401
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 590,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.339,
+        "target_y_rel": 0.3237,
+        "w": 1475,
+        "x": 2949,
+        "y": 4446
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2949,4446,1475,590",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L027",
+      "line_in_column": 27,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L028",
+      "next_line_start_crop_region": {
+        "h": 278,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 754,
+        "x": 3664,
+        "y": 4754
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3664,4754,754,278",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לאפוד ולחשן ואת הכשם ואת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לאפוד ולחשן ואת הבשם ואת"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.339,
+        "y": 0.3237
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 716,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3101,
+        "target_y_rel": 0.2556,
+        "w": 1478,
+        "x": 2945,
+        "y": 4885
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2945,4885,1478,716",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L030",
+      "line_in_column": 30,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשר גרב לכם אתם להביא לכל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אשר נרב לבם אתם להביא לכל"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אשר נדב לבם אתם להביא לכל"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אשר נרב לכם אתם להביא לכל"
+        }
+      ],
+      "review_id": "rev_00029",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3101,
+        "y": 0.2556
+      },
+      "tradition": "sephardi"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+  "pack_kind": "scholar_escalation_blind_only",
+  "schema_version": "5.1",
+  "shelfmark": "BL Add MS 15252 f. 50r",
+  "source_labels_exposed": false,
+  "total_input_lines": 60,
+  "total_review_items": 4,
+  "tradition": "sephardi"
+}

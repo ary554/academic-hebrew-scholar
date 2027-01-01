@@ -1,0 +1,84 @@
+{
+  "folio_id": "bl-add-15250-198r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00015",
+      "line_id": "L016",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "מלך על ישראל בשמרון",
+      "confidence": "high",
+      "note": "Clear; divine-name not on this line."
+    },
+    {
+      "review_id": "rev_00033",
+      "line_id": "L034",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "זבוב אלהי עקרון אם",
+      "confidence": "high",
+      "note": "זבוב: 2nd and 4th letters have the squared top-right corner of this hand's bet (same form as בבעל in L041); kaf here is rounded (cf. הלכים). Dagesh dot in final bet."
+    },
+    {
+      "review_id": "rev_00038",
+      "line_id": "L039",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "שמרון ודבר אלהם המבלי",
+      "confidence": "low",
+      "note": "Unclear word: המבלי - bet/kaf; letter has dagesh and a slightly rounded top-right corner; read bet by comparison with this hand's bets."
+    },
+    {
+      "review_id": "rev_00040",
+      "line_id": "L041",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "הלכים לדרש בבעל זבוב",
+      "confidence": "high",
+      "note": "זבוב: both bets same squared form as the two bets of בבעל in this line."
+    },
+    {
+      "review_id": "rev_00042",
+      "line_id": "L043",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אמר יהוה המטה אשר",
+      "confidence": "high",
+      "note": "Divine name written in full יהוה."
+    },
+    {
+      "review_id": "rev_00051",
+      "line_id": "L052",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אליו כה אמר יהוה המבלי",
+      "confidence": "high",
+      "note": "המבלי: squared bet with dagesh, as elsewhere in this hand."
+    },
+    {
+      "review_id": "rev_00090",
+      "line_id": "L091",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "תיקר נא נפשי ונפש",
+      "confidence": "high",
+      "note": "תיקר: final letter has no projecting top-right corner -> resh."
+    }
+  ]
+}

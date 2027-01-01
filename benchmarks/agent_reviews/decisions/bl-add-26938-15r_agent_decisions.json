@@ -1,0 +1,162 @@
+{
+  "folio_id": "bl-add-26938-15r",
+  "verified_by": "hark_agent_review",
+  "approved": false,
+  "total_items": 14,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "תרמש האדמה ובכל דגי הים בידכם נתנו כל",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
+      "confidence": "high",
+      "note": "כירק written as one word; final letter is ק with descender"
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "עשב נתתי לכם את כל אך בשר בנפשו דמו",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "לא תאכלו ואך את דמכם לנפשתיכם אדרש",
+      "confidence": "high",
+      "note": "ואך with long final kaf"
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "מיד כל חיה אדרשנו ומיד האדם מיד איש",
+      "confidence": "high",
+      "note": "מ of ומיד written narrow with dagesh (looks like נ/ג), same scribal form as in דמו/בבהמה"
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "אחיו אדרש את נפש האדם שפך דם האדם",
+      "confidence": "high",
+      "note": "שפך with dagesh-pe; דם partly stained but legible"
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "באדם דמו ישפך כי בצלם עשה את האדם",
+      "confidence": "high",
+      "note": "מ of דמו narrow dagesh form"
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ואתם פרו ורבו שרצו בארץ ורבו בה ס",
+      "confidence": "high",
+      "note": "שרצו: tsadi with flat base (not ayin); final ץ in בארץ"
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "ויאמר אלהים אל נח ואל בניו אתו לאמר",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ואני הנני מקים את בריתי אתכם ואת זרעכם",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "אחריכם ואת כל נפש החיה אשר אתכם",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "יצאי התבה לכל חית הארץ והקמתי את",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00013",
+      "line_id": "L014",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
+      "confidence": "high",
+      "note": ""
+    }
+  ]
+}

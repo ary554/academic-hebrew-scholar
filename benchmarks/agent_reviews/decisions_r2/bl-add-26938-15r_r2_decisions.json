@@ -1,0 +1,18 @@
+{
+  "folio_id": "bl-add-26938-15r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "ויאמר אלהים אל נח ואל בניו אתו לאמר",
+      "confidence": "high",
+      "note": "All letters clear: ויאמר (vav), נח (nun + het)."
+    }
+  ]
+}

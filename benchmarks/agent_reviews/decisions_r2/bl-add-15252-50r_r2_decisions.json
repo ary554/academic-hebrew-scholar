@@ -1,0 +1,73 @@
+{
+  "folio_id": "bl-add-15252-50r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "הביאו את תרומת יהוה למלאכת",
+      "confidence": "high",
+      "note": "למלאכת: kaf clearly rounded. הביאו and את closely spaced but separate."
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "אהל מועד ו⟨ל⟩כל עבדתו ולבגדי הקדש",
+      "confidence": "low",
+      "note": "Main line has וכל; a small lamed is written above between vav and kaf (supralinear correction to ולכל), tagged ⟨ל⟩. Unclear: kaf vs bet in וכל (rounded top-right, read kaf). ולבגדי and הקדש clear."
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "כלי זהב יוכל איש אשר הניף תנופת",
+      "confidence": "low",
+      "note": "Unclear: a short yod-sized stroke at letter height between זהב and וכל, same size/shape as the yod of כלי; transcribed as yod (יוכל), but it may be a stray mark/accent. הניף has a long descender = final pe. Rest clear."
+    },
+    {
+      "review_id": "rev_00026",
+      "line_id": "L027",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "לאפוד ולחשן ואת הבשם ואת",
+      "confidence": "high",
+      "note": "הבשם: squared bet with dagesh. Last ואת stretched (dilated tav)."
+    },
+    {
+      "review_id": "rev_00029",
+      "line_id": "L030",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": true,
+      "diplomatic_gt_text": "אשר נדב לבם אתם להביא לכל ~",
+      "confidence": "low",
+      "note": "Unclear: נדב - middle letter shows a small projecting top-right corner, read dalet; לבם bet with dagesh, lamed ascender has decorative curl. Separate long filler stroke after לכל at line end = ~."
+    },
+    {
+      "review_id": "rev_00038",
+      "line_id": "L039",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "לעשת בזהב ובכסף ובנחשת ובחרשת",
+      "confidence": "high",
+      "note": "בזהב with squared bet + dagesh; ובחרשת clear."
+    }
+  ]
+}

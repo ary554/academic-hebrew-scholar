@@ -1,0 +1,179 @@
+{
+  "agent_decisions_excluded": true,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 3,
+  "disagreement_only_items": 2,
+  "engines_count": 3,
+  "folio_id": "bl-add-15423-21r",
+  "full_line_audit_items": 1,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 1,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 657,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.2892,
+        "target_y_rel": 0.4049,
+        "w": 2756,
+        "x": 1414,
+        "y": 600
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1414,600,2756,657",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "next_line_id": "L002",
+      "next_line_start_crop_region": {
+        "h": 264,
+        "img_h": 6911,
+        "img_w": 4736,
+        "w": 1429,
+        "x": 2741,
+        "y": 989
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=2741,989,1429,264",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חטאתו כי דלקת אחרי כי מששת את כלכרי מה מימאת מכל כלי ביתו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "חטאתי פי דלקת אחרי כי משנית את כל כלי מה מימות מכל כלי ביתך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "חטאתו כי דלקת אחדי כי מששת את כל כוי מה מימאת מכל הלי ביהו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2892,
+        "y": 0.4049
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 597,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.325,
+        "target_y_rel": 0.3384,
+        "w": 2761,
+        "x": 1423,
+        "y": 2153
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1423,2153,2761,597",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "next_line_id": "L012",
+      "next_line_start_crop_region": {
+        "h": 277,
+        "img_h": 6911,
+        "img_w": 4736,
+        "w": 1429,
+        "x": 2750,
+        "y": 2471
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=2750,2471,1429,277",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אסר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לער ביני ובינך"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.325,
+        "y": 0.3384
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 579,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3195,
+        "target_y_rel": 0.3437,
+        "w": 2771,
+        "x": 1404,
+        "y": 3049
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=1404,3049,2771,579",
+      "folio_id": "bl-add-15423-21r",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+      "next_line_id": "L018",
+      "next_line_start_crop_region": {
+        "h": 284,
+        "img_h": 6911,
+        "img_w": 4736,
+        "w": 1437,
+        "x": 2738,
+        "y": 3345
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0046.jpg#xywh=2738,3345,1437,284",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ער ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ער בינ ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצכה אשר"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3195,
+        "y": 0.3437
+      },
+      "tradition": "italian"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0046.jpg",
+  "pack_kind": "scholar_escalation_blind_only",
+  "schema_version": "5.1",
+  "shelfmark": "BL Add MS 15423 f. 21r",
+  "source_labels_exposed": false,
+  "total_input_lines": 26,
+  "total_review_items": 3,
+  "tradition": "italian"
+}

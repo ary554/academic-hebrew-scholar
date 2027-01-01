@@ -1,0 +1,128 @@
+{
+  "folio_id": "bl-or-2211-148r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00013",
+      "line_id": "L014",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "יתהון עלתא קדם ייי שבעת ימים",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, ψ-shape) = three strokes, written ייי per convention. A short vertical stroke after the sign is a separator mark, left out."
+    },
+    {
+      "review_id": "rev_00016",
+      "line_id": "L017",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "שבעה יומין תעביד צפירא דחטתא",
+      "confidence": "low",
+      "note": "שבעה: the 2nd letter has a base extending past the stem, so ב. תעביד: the last letter has a small overhang (kotz), so ד. דחטתא: no alef after ט. In this hand ד and ר look almost the same (compare ר in צפירא). Unclear words: תעביד, דחטתא (ד vs ר)."
+    },
+    {
+      "review_id": "rev_00026",
+      "line_id": "L027",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "יומיא ויהי ביומא תמינאה ולהלאה",
+      "confidence": "high",
+      "note": "יומיא: clear yod between mem and alef. ביומא: ב with dagesh, base extends right."
+    },
+    {
+      "review_id": "rev_00029",
+      "line_id": "L030",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "ברעוא קדמי אמר ייי אלהים וישב",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, ψ-shape) = three strokes, written ייי per convention. אלהים begins with an alef-lamed ligature right after the sign. Narrow but real space between ברעוא and קדמי."
+    },
+    {
+      "review_id": "rev_00030",
+      "line_id": "L031",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אתי דרך שער המקדש החיצון",
+      "confidence": "high",
+      "note": "דרך: square ד, then a rounder ר, then final kaf."
+    },
+    {
+      "review_id": "rev_00038",
+      "line_id": "L039",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "ביה ארי ייי אלהא דישראל אתגלי עלוהי",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, ψ-shape) = three strokes, written ייי per convention. Both אלהא and ישראל have the alef-lamed ligature. The sign nearly touches אלהא; ישראל and אתגלי are separate."
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "אותם עלה ליהוה ותקריבנון קדם ייי",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, ψ-shape) = three strokes, written ייי per convention. (line end). ליהוה is written out in full."
+    },
+    {
+      "review_id": "rev_00043",
+      "line_id": "L044",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "קדם ייי מאורח אולמא דתרעא ייעול",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, ψ-shape) = three strokes, written ייי per convention. ייעול has two separate yods before the ayin."
+    },
+    {
+      "review_id": "rev_00047",
+      "line_id": "L048",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ואעלני באורחתרע צפונא דקדם",
+      "confidence": "high",
+      "note": "No word space between באורח and תרע (the gap is the same as between letters), so באורחתרע. The mark above the ר of תרע is a vowel or accent, not a lamed ascender."
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "תקריב פרבן בקר תמים ואיל מן",
+      "confidence": "low",
+      "note": "פרבן: the gap between ר and ב is no wider than gaps inside words, so written joined. But תקריב and פר also nearly touch, and the options split them. Unclear: word spacing in תקריב פרבן."
+    },
+    {
+      "review_id": "rev_00036",
+      "line_id": "L037",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "בו והיה סגור ואמר לי ייי תרעא הדין",
+      "confidence": "high",
+      "note": "Divine name is the trident sign (three prongs joined on a base with a stem down, ψ-shape) = three strokes, written ייי per convention. The right prong stands close to the yod of לי."
+    }
+  ]
+}

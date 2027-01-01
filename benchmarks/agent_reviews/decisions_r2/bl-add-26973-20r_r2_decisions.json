@@ -1,0 +1,106 @@
+{
+  "folio_id": "bl-add-26973-20r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": true,
+      "diplomatic_gt_text": "תאסוף עם חטאים נפשי ועם אנשי ⟦דמ⟧",
+      "confidence": "low",
+      "note": "Line ends with דמ, a partial anticipation of דמים, which opens the next line = ⟦דמ⟧. נפשי: nun + pe (not gimel/bet). Unclear: dalet of ⟦דמ⟧ - dalet and resh have the same rounded form in this hand."
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "דמים חייו אשר בידיהם זמה וימינם מלא",
+      "confidence": "low",
+      "note": "חייו with final vav; וימינם ends in closed final mem (not he). Unclear: דמים and בידיהם - dalet and resh are identical rounded forms in this hand (cf. resh of אשר), read by context."
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+      "confidence": "low",
+      "note": "Unclear: שוחד and פדני - the letter is the rounded form this hand uses for both dalet and resh (options split ד/ר). ואני with yod; פדני with pe. Isolated vertical stroke after שוחד is the verse divider, omitted."
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": true,
+      "diplomatic_gt_text": "רגלי עמדה במישור במקהלים אברך [שם:יי]",
+      "confidence": "low",
+      "note": "Divine name: two yods with a circle above and a stroke below = [שם:יי]. Vertical strokes at both ends of the line (in the ruled margin) are verse dividers, not vav/yod. Unclear: עמדה - dalet/resh same form in this hand."
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": true,
+      "diplomatic_gt_text": "לדוד [שם:יי] אורי וישעי ממי ⟦א⟧",
+      "confidence": "low",
+      "note": "Psalm heading line. Divine name: two yods, circle above, stroke below = [שם:יי]. Final א is a partial anticipation of אירא (next line) = ⟦א⟧. Unclear: לדוד - both dalets have the same rounded form as the resh of אורי; read by context."
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "אירא [שם:יי] מעז חיי ממי אפחד בקרוב עלי",
+      "confidence": "low",
+      "note": "Divine name: two yods, circle above, stroke below. Unclear word: מעז - after ayin only one letter, a broad-headed zayin with a centred leg (no separate vav; its head touches the ayin). Isolated stroke after אפחד is the verse divider, omitted. אפחד dalet/resh ambiguous as elsewhere in this hand."
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "מרעים לאכול את בשרי צרי ואויבי לי",
+      "confidence": "low",
+      "note": "ואויבי: vav, alef, vav, yod, bet, yod (no zayin). Unclear: word division בשרי צרי vs בשר יצרי - gaps equal; tsade has a yod-like right arm. Kaf and nun very similar in this hand."
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": true,
+      "diplomatic_gt_text": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
+      "confidence": "low",
+      "note": "Divine name: two yods, circle above, stroke below. Isolated stroke before כי is the verse divider, omitted. יצפ at line end = anticipation of יצפנני (next line) = ⟦יצפ⟧. Unclear: ולבקר (bet vs nun; resh vs dalet not distinguished in this hand)."
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "יצפנני בנכה ביום רעה יסתיריני בסתר",
+      "confidence": "low",
+      "note": "יסתיריני with yod after resh (י-ס-ת-י-ר-י-נ-י). Unclear word: בנכה (expected בסכה) - 2nd letter has this hand's nun form, 3rd an open kaf; neither is closed like the samekh of יסתיריני/בסתר. Nun/kaf/bet are close in this hand."
+    }
+  ]
+}

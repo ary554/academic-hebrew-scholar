@@ -4311,10 +4311,11 @@ def import_and_recompute_agent_reviews(
     and recomputes Stage 2 CER & Stage 3 LOMO 3-tuple metrics side-by-side.
     """
     agent_reviews_dir.mkdir(parents=True, exist_ok=True)
+    agent_reviews_root = agent_reviews_dir.resolve()
     imported_files: List[Path] = []
     skipped_non_decision_files: List[str] = []
 
-    def _try_ingest_bytes(rel: Path, raw_bytes: bytes) -> None:
+    def _try_ingest_bytes(rel: Path, raw_bytes: bytes, *, source_path: Optional[Path] = None) -> None:
         if not _is_valid_agent_decision_filename(rel):
             skipped_non_decision_files.append(str(rel))
             return
@@ -4326,6 +4327,13 @@ def import_and_recompute_agent_reviews(
         if not _is_valid_agent_decision_doc(parsed):
             skipped_non_decision_files.append(str(rel))
             return
+        # If source_path is already persisted inside agent_reviews_dir (e.g. decisions/ or decisions_r2/),
+        # keep it in place rather than writing duplicate top-level copies.
+        if source_path is not None:
+            resolved_src = source_path.resolve()
+            if str(resolved_src).startswith(str(agent_reviews_root) + os.sep):
+                imported_files.append(resolved_src)
+                return
         # Preserve reader suffix if filename collides across distinct verified_by passes
         inferred_reader = _infer_agent_reader_id(parsed, rel.name)
         reader_slug = re.sub(
@@ -4341,7 +4349,7 @@ def import_and_recompute_agent_reviews(
             skipped_non_decision_files.append(str(rel))
             return
         dest = (agent_reviews_dir / safe_name).resolve()
-        if not str(dest).startswith(str(agent_reviews_dir.resolve()) + os.sep):
+        if not str(dest).startswith(str(agent_reviews_root) + os.sep):
             skipped_non_decision_files.append(str(rel))
             return
         dest.write_bytes(raw_bytes)
@@ -4361,26 +4369,27 @@ def import_and_recompute_agent_reviews(
     if decisions_dir is not None and decisions_dir.is_dir():
         for p in sorted(decisions_dir.rglob("*.json")):
             rel = p.relative_to(decisions_dir)
-            _try_ingest_bytes(rel, p.read_bytes())
+            _try_ingest_bytes(rel, p.read_bytes(), source_path=p)
 
-    # Always scan ALL valid decision files stored in `agent_reviews_dir` so sequential
-    # r1 + r2 imports pair seamlessly!
+    # Always scan ALL valid decision files stored in `agent_reviews_dir` (including subdirectories
+    # such as `decisions/` and `decisions_r2/`) so sequential r1 + r2 imports pair seamlessly!
     all_stored_files: List[Path] = []
-    for p in sorted(agent_reviews_dir.glob("*.json")):
+    for p in sorted(agent_reviews_dir.rglob("*.json")):
+        rel_name = str(p.relative_to(agent_reviews_dir))
         if not _is_valid_agent_decision_filename(Path(p.name)):
             if zip_path is None and decisions_dir is None:
-                skipped_non_decision_files.append(p.name)
+                skipped_non_decision_files.append(rel_name)
             continue
         try:
             doc = _load_json(p)
         except Exception:
             if zip_path is None and decisions_dir is None:
-                skipped_non_decision_files.append(p.name)
+                skipped_non_decision_files.append(rel_name)
             continue
         if _is_valid_agent_decision_doc(doc):
             all_stored_files.append(p)
         elif zip_path is None and decisions_dir is None:
-            skipped_non_decision_files.append(p.name)
+            skipped_non_decision_files.append(rel_name)
 
     if not imported_files and zip_path is None and decisions_dir is None:
         imported_files = list(all_stored_files)
@@ -4683,6 +4692,250 @@ def build_stage6_finetune_corpus(
     return result
 
 
+_SAFE_BLIND_SCHOLAR_ITEM_KEYS = (
+    "review_id",
+    "line_id",
+    "folio_id",
+    "tradition",
+    "column",
+    "line_in_column",
+    "review_mode",
+    "options",
+    "crop_url",
+    "crop_region",
+    "master_image_url",
+    "target_rel",
+    "next_line_start_crop_url",
+    "next_line_start_crop_region",
+    "next_line_id",
+)
+
+
+def build_scholar_escalation_review_pack(
+    manifest: Dict[str, Any],
+    *,
+    references_dir: Path,
+    source_packs_dir: Path,
+    out_dir: Path,
+    template_html_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Build a strictly blinded Scholar Escalation Review Pack containing ONLY the
+    unapproved items escalated after `agent_double_read` (e.g. 185 items), with
+    ZERO agent decisions, ZERO agent notes, ZERO reader IDs, ZERO blinding keys,
+    and ZERO `next_line_start` text leaks.
+    """
+    import shutil
+
+    tpl_path = template_html_path or (Path(__file__).resolve().parent / "review_disagreements.html")
+    tpl_html = tpl_path.read_text(encoding="utf-8")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    active_fids: set[str] = set()
+    folio_summaries: List[Dict[str, Any]] = []
+    combined_items: List[Dict[str, Any]] = []
+    total_approved_excluded = 0
+
+    for entry in manifest.get("entries") or []:
+        gt_rel = entry.get("gt_path")
+        if not gt_rel:
+            continue
+        gt_file = references_dir / gt_rel
+        if not gt_file.is_file():
+            continue
+        gt_doc = _load_json(gt_file)
+        dr_summary = gt_doc.get("agent_double_read_summary") or {}
+        total_approved_excluded += int(dr_summary.get("accepted_high_confidence_agreements") or 0)
+        escalated = dr_summary.get("escalated_to_scholar") or []
+        if not escalated:
+            continue
+
+        fid = str(entry["id"])
+        src_pack_path = source_packs_dir / fid / "review_pack.json"
+        if not src_pack_path.is_file():
+            continue
+        src_pack = _load_json(src_pack_path)
+        src_items = src_pack.get("items") or []
+        by_rid = {str(it.get("review_id") or ""): it for it in src_items}
+        by_lid = {str(it.get("line_id") or ""): it for it in src_items}
+
+        # Extract ONLY the target (review_id, line_id) selectors — NEVER touch read_a/read_b/reason/confidence!
+        filtered_items: List[Dict[str, Any]] = []
+        seen_rids: set[str] = set()
+        for esc in escalated:
+            rid = str(esc.get("review_id") or "")
+            lid = str(esc.get("line_id") or "")
+            src_it = by_rid.get(rid) or by_lid.get(lid)
+            if not src_it:
+                continue
+            item_rid = str(src_it.get("review_id") or rid)
+            if item_rid in seen_rids:
+                continue
+            seen_rids.add(item_rid)
+
+            clean_opts: List[Dict[str, str]] = []
+            for opt in src_it.get("options") or []:
+                clean_opts.append({
+                    "option_id": str(opt.get("option_id") or ""),
+                    "text": normalize_for_blind_display(str(opt.get("text") or "")),
+                })
+
+            clean_item: Dict[str, Any] = {}
+            for k in _SAFE_BLIND_SCHOLAR_ITEM_KEYS:
+                if k == "options":
+                    clean_item["options"] = clean_opts
+                elif k in src_it:
+                    clean_item[k] = src_it[k]
+            filtered_items.append(clean_item)
+
+            combined_entry = dict(clean_item)
+            combined_entry["source_review_id"] = item_rid
+            combined_entry["review_id"] = f"{fid}__{item_rid}"
+            combined_entry["shelfmark"] = str(entry.get("shelfmark") or fid)
+            combined_items.append(combined_entry)
+
+        if not filtered_items:
+            continue
+
+        active_fids.add(fid)
+        dis_only = sum(1 for it in filtered_items if it.get("review_mode") == "disagreement_only")
+        audit_with_dis = sum(1 for it in filtered_items if it.get("review_mode") == "full_line_audit_with_disagreement")
+        audit_only = sum(1 for it in filtered_items if it.get("review_mode") == "full_line_audit_only")
+
+        folio_pack: Dict[str, Any] = {
+            "schema_version": SCHEMA_VERSION,
+            "pack_kind": "scholar_escalation_blind_only",
+            "blinded": True,
+            "source_labels_exposed": False,
+            "agent_decisions_excluded": True,
+            "diplomatic_markup_stripped": True,
+            "folio_id": fid,
+            "shelfmark": str(entry.get("shelfmark") or fid),
+            "tradition": str(entry.get("tradition") or "unknown"),
+            "gt_status": str(gt_doc.get("gt_status") or "draft_agent_gt"),
+            "master_image_url": src_pack.get("master_image_url") or "",
+            "crop_delivery_mode": src_pack.get("crop_delivery_mode") or "none",
+            "engines_count": int(src_pack.get("engines_count") or 0),
+            "total_input_lines": int(src_pack.get("total_input_lines") or len(gt_doc.get("lines") or [])),
+            "total_review_items": len(filtered_items),
+            "disagreement_only_items": dis_only,
+            "full_line_audit_with_disagreement_items": audit_with_dis,
+            "full_line_audit_only_items": audit_only,
+            "disagreement_items_total": dis_only + audit_with_dis,
+            "full_line_audit_items": audit_with_dis + audit_only,
+            "items": filtered_items,
+        }
+
+        fdir = out_dir / fid
+        fdir.mkdir(parents=True, exist_ok=True)
+        (fdir / "review_pack.json").write_text(_dump_deterministic_json(folio_pack), encoding="utf-8")
+
+        safe_json = json.dumps(folio_pack, ensure_ascii=False).replace("</", "<\\/")
+        embed_tag = f"<script>window.__EMBEDDED_REVIEW_PACK__ = {safe_json};</script>\n<script>"
+        folio_html = tpl_html.replace("<script>", embed_tag, 1)
+        folio_html = folio_html.replace(
+            "בדיקת מחלוקות עיוורת — תעתוק דיפלומטי (v5.1)",
+            f"חבילת חוקר עיוורת (הסלמה בלבד) — {folio_pack['shelfmark']} ({len(filtered_items)} פריטים)",
+            1,
+        )
+        (fdir / "review_disagreements.html").write_text(folio_html, encoding="utf-8")
+
+        folio_summaries.append({
+            "folio_id": fid,
+            "shelfmark": folio_pack["shelfmark"],
+            "tradition": folio_pack["tradition"],
+            "gt_status": folio_pack["gt_status"],
+            "review_items": len(filtered_items),
+            "items_with_crop": sum(1 for it in filtered_items if bool(it.get("crop_url"))),
+            "crop_delivery_mode": folio_pack["crop_delivery_mode"],
+            "html_path": f"{fid}/review_disagreements.html",
+            "pack_path": f"{fid}/review_pack.json",
+        })
+
+    # Clean up any stale subdirectories from previous runs
+    for child in list(out_dir.iterdir()):
+        if child.is_dir() and child.name not in active_fids:
+            shutil.rmtree(child)
+
+    combined_pack: Dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "pack_kind": "scholar_escalation_blind_only_combined",
+        "blinded": True,
+        "source_labels_exposed": False,
+        "agent_decisions_excluded": True,
+        "diplomatic_markup_stripped": True,
+        "folio_id": "all_escalated_scholar_items",
+        "shelfmark": f"חבילת חוקר מרוכזת — {len(combined_items)} פריטים שלא אושרו",
+        "gt_status": "draft_agent_gt",
+        "total_folios": len(folio_summaries),
+        "total_review_items": len(combined_items),
+        "items": combined_items,
+    }
+    (out_dir / "all_185_review_pack.json").write_text(_dump_deterministic_json(combined_pack), encoding="utf-8")
+
+    safe_all_json = json.dumps(combined_pack, ensure_ascii=False).replace("</", "<\\/")
+    embed_all_tag = f"<script>window.__EMBEDDED_REVIEW_PACK__ = {safe_all_json};</script>\n<script>"
+    all_html = tpl_html.replace("<script>", embed_all_tag, 1)
+    all_html = all_html.replace(
+        "בדיקת מחלוקות עיוורת — תעתוק דיפלומטי (v5.1)",
+        f"חבילת חוקר עיוורת מרוכזת — {len(combined_items)} פריטים שלא אושרו",
+        1,
+    )
+    (out_dir / "all_185_review_disagreements.html").write_text(all_html, encoding="utf-8")
+
+    tot_rev = len(combined_items)
+    tot_crops = sum(s["items_with_crop"] for s in folio_summaries)
+    rows_html = "\n".join(
+        f'<tr><td><a href="{s["html_path"]}">{s["shelfmark"]}</a></td>'
+        f'<td>{s["tradition"]}</td><td><code>{s["gt_status"]}</code></td>'
+        f'<td><strong>{s["review_items"]}</strong></td>'
+        f'<td>{s["items_with_crop"]}/{s["review_items"]} (<code>{s["crop_delivery_mode"]}</code>)</td></tr>'
+        for s in folio_summaries
+    )
+    rows_html += (
+        f'\n<tr style="background:#f5efe4;font-weight:700;">'
+        f'<td colspan="3">סה״כ ({len(folio_summaries)} דפים)</td>'
+        f'<td>{tot_rev}</td>'
+        f'<td>{tot_crops}/{tot_rev}</td></tr>'
+    )
+    index_html = (
+        '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8" />'
+        f'<title>חבילת חוקר עיוורת — {tot_rev} פריטים להכרעה</title>'
+        '<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:28px auto;padding:0 16px;background:#f6f4ef;color:#1d1b18;}'
+        'table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dcd5c9;font-size:0.93rem;}'
+        'th,td{padding:9px 11px;border-bottom:1px solid #e7e1d6;text-align:right;}th{background:#efeae0;}'
+        'a{color:#1d4d4f;font-weight:600;text-decoration:none;}a:hover{text-decoration:underline;}'
+        '.cta{display:inline-block;margin:10px 0 18px;padding:10px 16px;background:#1d4d4f;color:#fff;border-radius:8px;}</style>'
+        '</head><body>'
+        f'<h1>חבילת חוקר עיוורת — {tot_rev} פריטים להכרעה</h1>'
+        f'<p>חבילה זו כוללת <strong>רק את {tot_rev} הפריטים שלא אושרו</strong> בקריאה הכפולה (הוצאו {total_approved_excluded} שורות מאושרות), '
+        '<strong>ללא הכרעות הסוכנים וללא הערותיהם</strong>. כל האפשרויות מעורבבות בעיוורון מלא ללא חשיפת מקור, '
+        'ועם חיתוך תמונה של השורה ושל תחילת השורה הבאה.</p>'
+        f'<p><a class="cta" href="all_185_review_disagreements.html">פתח את כל {tot_rev} הפריטים ברצף אחד</a></p>'
+        '<table><thead><tr><th>דף</th><th>מסורת</th><th>סטטוס</th><th>פריטים להכרעה</th><th>חיתוכי תמונה</th></tr></thead>'
+        f'<tbody>{rows_html}</tbody></table></body></html>'
+    )
+    (out_dir / "index.html").write_text(index_html, encoding="utf-8")
+
+    summary = {
+        "schema_version": SCHEMA_VERSION,
+        "pack_kind": "scholar_escalation_blind_only",
+        "blinded": True,
+        "source_labels_exposed": False,
+        "agent_decisions_excluded": True,
+        "out_dir": str(out_dir),
+        "folios_count": len(folio_summaries),
+        "total_review_items": tot_rev,
+        "approved_items_excluded": total_approved_excluded,
+        "combined_pack_path": str(out_dir / "all_185_review_pack.json"),
+        "combined_html_path": str(out_dir / "all_185_review_disagreements.html"),
+        "index_html_path": str(out_dir / "index.html"),
+        "folios": folio_summaries,
+    }
+    (out_dir / "review_index.json").write_text(_dump_deterministic_json(summary), encoding="utf-8")
+    return summary
+
+
 # ---------------------------------------------------------------------------
 # 10. Built-in Reproducibility Smoke Matrix
 # ---------------------------------------------------------------------------
@@ -4928,6 +5181,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_s6.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
     p_s6.add_argument("--out-json", type=Path, default=None)
 
+    # 6f) build-scholar-review-pack
+    p_sr = sub.add_parser(
+        "build-scholar-review-pack",
+        help="Build strictly blinded scholar review pack containing ONLY unapproved escalated items without agent decisions",
+    )
+    p_sr.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_sr.add_argument("--source-packs-dir", type=Path, default=Path("benchmarks/review_packs"))
+    p_sr.add_argument("--out-dir", type=Path, default=Path("benchmarks/scholar_review_pack"))
+
     # 7) smoke-matrix
     p_sm = sub.add_parser("smoke-matrix", help="Verify deterministic 2-run reproducibility on synthetic fixture")
     p_sm.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
@@ -5076,6 +5338,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         if not args.out_json:
             sys.stdout.write(_dump_deterministic_json(res))
+        return 0
+
+    if args.cmd == "build-scholar-review-pack":
+        manifest = _load_json(args.manifest)
+        res = build_scholar_escalation_review_pack(
+            manifest,
+            references_dir=args.manifest.parent,
+            source_packs_dir=args.source_packs_dir,
+            out_dir=args.out_dir,
+        )
+        sys.stdout.write(_dump_deterministic_json(res))
         return 0
 
     if args.cmd == "smoke-matrix":

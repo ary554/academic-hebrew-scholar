@@ -1,155 +1,230 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bl-add-26938-16r",
-  "manuscript_id": "BL_Add_MS_26938",
-  "folio": "16r",
-  "tradition": "italian",
-  "script_style": "italian_square",
-  "passage": "Genesis 9:18-9:28",
+  "agent_double_read_summary": {
+    "accepted_high_confidence_agreements": 1,
+    "agent_custom_edits": 0,
+    "changed_chars_count": 0,
+    "changed_lines_count": 0,
+    "custom_edits_by_reviewer": {},
+    "escalated_to_scholar": [
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-16r",
+        "line_id": "L001",
+        "read_a": "ויהיו בני נח היצאים מן התבה שם וחם ויפת",
+        "read_b": "ויהיו בני נח היצאים מן התבה שם וחם ויפת",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00000"
+      },
+      {
+        "confidence_a": "high",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-16r",
+        "line_id": "L003",
+        "read_a": "ומאלה נפצה כל הארץ ויחל נח איש האדמה",
+        "read_b": "ומאלה נפצה כל הארץ ויחל נח איש האדמה",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00002"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-16r",
+        "line_id": "L006",
+        "read_a": "ויגד לשני אחיו בחוץ ויקח שם ויפת את",
+        "read_b": "ויגד לשני אחיו בחוץ ויקח שם ויפת את",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00005"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-16r",
+        "line_id": "L009",
+        "read_a": "וערות אביהם לא ראו וייקץ נח מינו וידע",
+        "read_b": "וערות אביהם לא ראו וייקץ נח מיינו וידע",
+        "reason": "double_read_disagreement",
+        "review_id": "rev_00008"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-16r",
+        "line_id": "L011",
+        "read_a": "בגען עבד עברים יהיה לאחיו ויאמר ברוך",
+        "read_b": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך",
+        "reason": "double_read_disagreement",
+        "review_id": "rev_00010"
+      }
+    ],
+    "escalated_to_scholar_count": 5,
+    "gt_status_after": "draft_agent_gt",
+    "mode": "agent_double_read",
+    "reviewers": [
+      "hark_agent_r2",
+      "hark_agent_review"
+    ],
+    "scholar_custom_edits": 0,
+    "unblinded_source_selections": {
+      "draft_agent_gt": 1
+    }
+  },
   "columns": 1,
-  "vocalized_in_ms": true,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
-  "source_master_sha256": "6e70cc9da0faaa011675f41f1a7a8498a23bb2c081f062a7408acc10cc76caef",
+  "conventions_version": "5.1.1",
+  "folio": "16r",
+  "folio_id": "bl-add-26938-16r",
+  "genre": "biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4313,
     6702
   ],
-  "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 14,
   "lines": [
     {
-      "reading_order": 1,
       "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויהיו בני נח היצאים מן התבה שם וחם ויפת",
       "letters_len": 39,
-      "diplomatic_marks": []
+      "line_in_column": 1,
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
       "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "וחם הוא אבי כנען שלשה אלה בני נח",
       "letters_len": 32,
-      "diplomatic_marks": []
+      "line_in_column": 2,
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
       "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ומאלה נפצה כל הארץ ויחל נח איש האדמה",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "line_in_column": 3,
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
       "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויטע כרם וישת מן היין וישכר ויתגל בתוך",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "line_in_column": 4,
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
       "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אהלה וירא חם אבי כנען את ערות אביו",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 5,
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
       "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויגד לשני אחיו בחוץ ויקח שם ויפת את",
       "letters_len": 35,
-      "diplomatic_marks": []
+      "line_in_column": 6,
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
       "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
+      "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_review"
+      ],
       "gt_text": "השמלה וישימו על שכם שניהם וילכו אחרנית",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "line_in_column": 7,
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
       "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויכסו את ערות אביהם ופניהם אחרנית",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "line_in_column": 8,
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
       "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "וערות אביהם לא ראו וייקץ נח מיינו וידע",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "line_in_column": 9,
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
       "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "את כל אשר עשה לו בנו הקטן ויאמר ארור",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "line_in_column": 10,
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
       "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "line_in_column": 11,
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
       "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "יהוה אלהי שם ויהי כנען עבד למו יפת",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 12,
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
       "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אלהים ליפת וישכן באהלי שם ויהי כנען",
       "letters_len": 35,
-      "diplomatic_marks": []
+      "line_in_column": 13,
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
       "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "עבד למו ויחי נח אחר המבול שלש מאות",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 14,
+      "reading_order": 14,
+      "region_type": "Main"
     }
   ],
-  "gt_status": "draft_agent_gt",
+  "manuscript_id": "BL_Add_MS_26938",
+  "passage": "Genesis 9:18-9:28",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "italian_square",
+  "source_master_sha256": "6e70cc9da0faaa011675f41f1a7a8498a23bb2c081f062a7408acc10cc76caef",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+  "split": "clean_eval",
+  "subgenre": "bible",
+  "tradition": "italian",
+  "verification_method": "visual_line_by_line_master_crop_inspection",
   "verified_by": null,
   "verified_date": null,
-  "review_minutes": null,
-  "genre": "biblical",
-  "subgenre": "bible",
-  "split": "clean_eval"
+  "verified_gt_lines": 14,
+  "vocalized_in_ms": true
 }

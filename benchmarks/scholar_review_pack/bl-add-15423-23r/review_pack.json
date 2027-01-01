@@ -1,0 +1,183 @@
+{
+  "agent_decisions_excluded": true,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 3,
+  "disagreement_only_items": 2,
+  "engines_count": 3,
+  "folio_id": "bl-add-15423-23r",
+  "full_line_audit_items": 1,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 1,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 565,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3274,
+        "target_y_rel": 0.3292,
+        "w": 2786,
+        "x": 1376,
+        "y": 1876
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0050.jpg#xywh=1376,1876,2786,565",
+      "folio_id": "bl-add-15423-23r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0050.jpg",
+      "next_line_id": "L010",
+      "next_line_start_crop_region": {
+        "h": 290,
+        "img_h": 6911,
+        "img_w": 4736,
+        "w": 1434,
+        "x": 2723,
+        "y": 2153
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0050.jpg#xywh=2723,2153,1434,290",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "פטח ויהרגל כל זכר ואת חמות ואת שכם בכו הרגו לכי חרב ויקרחו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בטח ויהרגו כל זכר ואת חמור ואת שכם בכו הרגו לפי חרב ויקרזו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "פטח ויההבו כל זכרו ומה חסור ואת שכם בנו הרגו לכי חרב ויקחו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3274,
+        "y": 0.3292
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 552,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3514,
+        "target_y_rel": 0.317,
+        "w": 2811,
+        "x": 1384,
+        "y": 2329
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0050.jpg#xywh=1384,2329,2811,552",
+      "folio_id": "bl-add-15423-23r",
+      "line_id": "L012",
+      "line_in_column": 12,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0050.jpg",
+      "next_line_id": "L013",
+      "next_line_start_crop_region": {
+        "h": 270,
+        "img_h": 6911,
+        "img_w": 4736,
+        "w": 1439,
+        "x": 2722,
+        "y": 2608
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0050.jpg#xywh=2722,2608,1439,270",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בעיר ואת השר בשדה לקחו ואתכל חילם ואה כל נופס ואת נשיהם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בעיר ואת השר בשבה לקחו ומת כל חילם ואת כל נפס ומת נשיהם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בעיר ואת אשר בשדה לקחו ואת כל חילם ואת כל טפם ואת נשיהם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ביר ואת הקקר בשדה לקחו ואתכלחילם ואת כל טפם ואת נשיהם"
+        }
+      ],
+      "review_id": "rev_00011",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3514,
+        "y": 0.317
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 570,
+        "img_h": 6911,
+        "img_w": 4736,
+        "target_h_rel": 0.3246,
+        "target_y_rel": 0.3333,
+        "w": 2793,
+        "x": 1373,
+        "y": 3058
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0050.jpg#xywh=1373,3058,2793,570",
+      "folio_id": "bl-add-15423-23r",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0050.jpg",
+      "next_line_id": "L018",
+      "next_line_start_crop_region": {
+        "h": 303,
+        "img_h": 6911,
+        "img_w": 4736,
+        "w": 1445,
+        "x": 2722,
+        "y": 3329
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15423%2Fdata%2Fmaster%2F9959_0050.jpg#xywh=2722,3329,1445,303",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אל ושב שק ועשתשם מזבח לאל הנראת אליך בברקך מפני ענשו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אל ושנ שם ועשיה שם מזבח לאל הנדמה מליך בברמך מפני עשו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אל ושב שק ועשת שם מזבח לאלהנדאת אליך בברחך מפני עע"
+        }
+      ],
+      "review_id": "rev_00016",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3246,
+        "y": 0.3333
+      },
+      "tradition": "italian"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0050.jpg",
+  "pack_kind": "scholar_escalation_blind_only",
+  "schema_version": "5.1",
+  "shelfmark": "BL Add MS 15423 f. 23r",
+  "source_labels_exposed": false,
+  "total_input_lines": 27,
+  "total_review_items": 3,
+  "tradition": "italian"
+}

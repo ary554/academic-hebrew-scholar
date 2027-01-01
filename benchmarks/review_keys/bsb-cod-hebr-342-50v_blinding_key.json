@@ -3,106 +3,873 @@
   "items": {
     "rev_00000": {
       "folio_id": "bsb-cod-hebr-342-50v",
-      "has_letter_disagreement": false,
+      "has_letter_disagreement": true,
       "line_id": "L001",
       "option_diplomatic_readings": {
         "opt_a": {
+          "rediscover_codex_biblia_ft": "כנפשום חנריבוה והרביונים הזכים יגיעו הלבבות אויר השכל"
+        },
+        "opt_b": {
+          "BiblIA_01": "כנפשוה חנריבות והרעיונים הזכים יגיעו הלבבות אויר השכל"
+        },
+        "opt_c": {
           "draft_agent_gt": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "כנפשות הנרזבוה והרעיונים הזכים יגיעו הלבבות אויר השכל"
         }
       },
       "option_sources": {
         "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
           "draft_agent_gt"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
-        "draft_agent_gt": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל"
+        "BiblIA_01": "כנפשוה חנריבות והרעיונים הזכים יגיעו הלבבות אויר השכל",
+        "MiDRASH_Gen_01": "כנפשות הנרזבוה והרעיונים הזכים יגיעו הלבבות אויר השכל",
+        "draft_agent_gt": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל",
+        "rediscover_codex_biblia_ft": "כנפשום חנריבוה והרביונים הזכים יגיעו הלבבות אויר השכל"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00001": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L002",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים",
+          "draft_agent_gt": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים"
+        },
+        "opt_b": {
+          "BiblIA_01": "הרוחני ויעלו במלמה האורה והגבורה הנעלמת מן העיניים",
+          "rediscover_codex_biblia_ft": "הרוחני ויעלו במלמה האורה והגבורה הנעלמת מן העיניים"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הרוחני ויעלו במלמה האורה והגבורה הנעלמת מן העיניים",
+        "MiDRASH_Gen_01": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים",
+        "draft_agent_gt": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים",
+        "rediscover_codex_biblia_ft": "הרוחני ויעלו במלמה האורה והגבורה הנעלמת מן העיניים"
       },
       "review_mode": "disagreement_only"
     },
     "rev_00002": {
       "folio_id": "bsb-cod-hebr-342-50v",
-      "has_letter_disagreement": false,
+      "has_letter_disagreement": true,
       "line_id": "L003",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל"
+          "BiblIA_01": "המקפת על האפסים ויטיילו בערוגות השכל הזכות מכל",
+          "MiDRASH_Gen_01": "המקפת על האפסים ויטיילו בערוגות השכל הזכות מכל"
+        },
+        "opt_b": {
+          "draft_agent_gt": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל",
+          "rediscover_codex_biblia_ft": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01",
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המקפת על האפסים ויטיילו בערוגות השכל הזכות מכל",
+        "MiDRASH_Gen_01": "המקפת על האפסים ויטיילו בערוגות השכל הזכות מכל",
+        "draft_agent_gt": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל",
+        "rediscover_codex_biblia_ft": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00003": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L004",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "חלאה . וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא",
+          "draft_agent_gt": "חלאה וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא"
+        },
+        "opt_b": {
+          "BiblIA_01": "חלאה : וכשתהיינה זבות יחייו הרוחות חיי עולם אשר לא",
+          "rediscover_codex_biblia_ft": "חלאה : וכשתהיינה זבות יחייו הרוחות חיי עולם אשר לא"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "חלאה : וכשתהיינה זבות יחייו הרוחות חיי עולם אשר לא",
+        "MiDRASH_Gen_01": "חלאה . וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא",
+        "draft_agent_gt": "חלאה וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא",
+        "rediscover_codex_biblia_ft": "חלאה : וכשתהיינה זבות יחייו הרוחות חיי עולם אשר לא"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00004": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L005",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "ישיגם הפסד ולא ישובו אפס ואז ידבק היסוד ביסוד ⟦וי⟧"
+        },
+        "opt_b": {
+          "BiblIA_01": "ישיגם הפסד ˙ ולא ישובו אפס ˙ ואן ידבק היסור ביסוד ˙ [וי]",
+          "rediscover_codex_biblia_ft": "ישיגם הפסד ˙ ולא ישובו אפס ˙ ואן ידבק היסור ביסוד ˙ [וי׳]"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ישיגם הפסר. ולא ישובו אפם. ואז ידבק היסור ביסוד"
         }
       },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
-        "draft_agent_gt": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל"
+        "BiblIA_01": "ישיגם הפסד ˙ ולא ישובו אפס ˙ ואן ידבק היסור ביסוד ˙ [וי]",
+        "MiDRASH_Gen_01": "ישיגם הפסר. ולא ישובו אפם. ואז ידבק היסור ביסוד",
+        "draft_agent_gt": "ישיגם הפסד ולא ישובו אפס ואז ידבק היסוד ביסוד ⟦וי⟧",
+        "rediscover_codex_biblia_ft": "ישיגם הפסד ˙ ולא ישובו אפס ˙ ואן ידבק היסור ביסוד ˙ [וי׳]"
       },
-      "review_mode": "full_line_audit"
+      "review_mode": "disagreement_only"
+    },
+    "rev_00005": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L006",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ויהאחר הזך בזך. וישקע העבור עם העבור. ואז יראו"
+        },
+        "opt_b": {
+          "draft_agent_gt": "ויתאחד הזך בזך וישקע העכור עם העכור ואז יראו ⟦ה⟧"
+        },
+        "opt_c": {
+          "BiblIA_01": "ויתאחד הזך בזך : וישקע העבוד עם העכור : ואז יראו [ה׳]",
+          "rediscover_codex_biblia_ft": "ויתאחד הזך בזך ˙: וישקע העבוד עם העכור : ואז יראו [ה׳]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "ויתאחד הזך בזך : וישקע העבוד עם העכור : ואז יראו [ה׳]",
+        "MiDRASH_Gen_01": "ויהאחר הזך בזך. וישקע העבור עם העבור. ואז יראו",
+        "draft_agent_gt": "ויתאחד הזך בזך וישקע העכור עם העכור ואז יראו ⟦ה⟧",
+        "rediscover_codex_biblia_ft": "ויתאחד הזך בזך ˙: וישקע העבוד עם העכור : ואז יראו [ה׳]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00006": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L007",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המרע"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "הלבבות סורות התעלומות ויבטחו במה שהשיגו מן המדע"
+        },
+        "opt_c": {
+          "draft_agent_gt": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע",
+          "rediscover_codex_biblia_ft": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המרע",
+        "MiDRASH_Gen_01": "הלבבות סורות התעלומות ויבטחו במה שהשיגו מן המדע",
+        "draft_agent_gt": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע",
+        "rediscover_codex_biblia_ft": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע"
+      },
+      "review_mode": "disagreement_only"
     },
     "rev_00007": {
       "folio_id": "bsb-cod-hebr-342-50v",
-      "has_letter_disagreement": false,
+      "has_letter_disagreement": true,
       "line_id": "L008",
       "option_diplomatic_readings": {
         "opt_a": {
           "draft_agent_gt": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת"
+        },
+        "opt_b": {
+          "BiblIA_01": "הידיע בכח הרעיונים ובהתאחדות העאנים ובהתרברת"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "הידוע בכח הרעיונים ובהתאחדות הרעויים ובהתחברת"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "הידוע בכח הרעיונים ובהתאחדות ↑ הרעיונים ובהתחברות"
         }
       },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הידיע בכח הרעיונים ובהתאחדות העאנים ובהתרברת",
+        "MiDRASH_Gen_01": "הידוע בכח הרעיונים ובהתאחדות ↑ הרעיונים ובהתחברות",
+        "draft_agent_gt": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת",
+        "rediscover_codex_biblia_ft": "הידוע בכח הרעיונים ובהתאחדות הרעויים ובהתחברת"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00008": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L009",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "הדיעות ˙ אמר השיני איך ישתוקקו הלבבות לדעב"
+        },
+        "opt_b": {
+          "BiblIA_01": "הדיעות ˙ אמר השיני איך ישתוקקו הלבבות לדעת",
+          "MiDRASH_Gen_01": "הדיעות . אמר השיני איך ישתוקקו הלבבות לדעת",
+          "draft_agent_gt": "הדיעות אמר השיני איך ישתוקקו הלבבות לדעת"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
-        "draft_agent_gt": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת"
+        "BiblIA_01": "הדיעות ˙ אמר השיני איך ישתוקקו הלבבות לדעת",
+        "MiDRASH_Gen_01": "הדיעות . אמר השיני איך ישתוקקו הלבבות לדעת",
+        "draft_agent_gt": "הדיעות אמר השיני איך ישתוקקו הלבבות לדעת",
+        "rediscover_codex_biblia_ft": "הדיעות ˙ אמר השיני איך ישתוקקו הלבבות לדעב"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00009": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L010",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "התעלומות וכבר נעלמה מהם מציאת האמת : ואיך [ית׳]",
+          "draft_agent_gt": "התעלומות וכבר נעלמה מהם מציאת האמת ואיך ⟦ית⟧",
+          "rediscover_codex_biblia_ft": "התעלומות וכבר נעלמה מהם מציאת האמת ˙ ואיך [ית׳]"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "התעלומות וכבר נעלמה מהם מציאת האמת. ואיך"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01",
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "התעלומות וכבר נעלמה מהם מציאת האמת : ואיך [ית׳]",
+        "MiDRASH_Gen_01": "התעלומות וכבר נעלמה מהם מציאת האמת. ואיך",
+        "draft_agent_gt": "התעלומות וכבר נעלמה מהם מציאת האמת ואיך ⟦ית⟧",
+        "rediscover_codex_biblia_ft": "התעלומות וכבר נעלמה מהם מציאת האמת ˙ ואיך [ית׳]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00010": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L011",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "יתבדר הזך מן העבור בלי יגיעת הרעיונים . ואיך ישיגו"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "יתברר הזך מן העכור בלי יגיעת הרעיונים ˙ ואיך ישינו"
+        },
+        "opt_c": {
+          "BiblIA_01": "יתבדר הזך מן העכור בלי יגיעת הרעיונים : ואיך ישינו"
+        },
+        "opt_d": {
+          "draft_agent_gt": "יתברר הזך מן העכור בלי יגיעת הרעיונים ואיך ישיגו"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יתבדר הזך מן העכור בלי יגיעת הרעיונים : ואיך ישינו",
+        "MiDRASH_Gen_01": "יתבדר הזך מן העבור בלי יגיעת הרעיונים . ואיך ישיגו",
+        "draft_agent_gt": "יתברר הזך מן העכור בלי יגיעת הרעיונים ואיך ישיגו",
+        "rediscover_codex_biblia_ft": "יתברר הזך מן העכור בלי יגיעת הרעיונים ˙ ואיך ישינו"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00011": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L012",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "המחשבות במעמקי הסודות : זהם צפונים בצפון השכלות"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "המחשבות במעמקי הסודות. והם צפונים בצפון השכלות",
+          "rediscover_codex_biblia_ft": "המחשבות במעמקי הסודות ˙: והם צפונים בצפון השכלות"
+        },
+        "opt_c": {
+          "draft_agent_gt": "המחשבות במעמקי הסודות והם צפונים ביפע השכלות"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המחשבות במעמקי הסודות : זהם צפונים בצפון השכלות",
+        "MiDRASH_Gen_01": "המחשבות במעמקי הסודות. והם צפונים בצפון השכלות",
+        "draft_agent_gt": "המחשבות במעמקי הסודות והם צפונים ביפע השכלות",
+        "rediscover_codex_biblia_ft": "המחשבות במעמקי הסודות ˙: והם צפונים בצפון השכלות"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00012": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L013",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "והגיעו התאות אל מקורם ומחצבם ˙: והכחזקו הרוחות [ב׳]",
+          "rediscover_codex_biblia_ft": "והגיעו התאות אל מקורם ומחצבם ˙ והכחזקו הרוחות [ב׳]"
+        },
+        "opt_b": {
+          "draft_agent_gt": "והגיעו התאוות אל מיקורם ומחצבם והתחזקו הרוחות ⟦ב⟧"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "והגיעו התאות אל מקורם ומחצבם. והתחזקו הרוחות]"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "והגיעו התאות אל מקורם ומחצבם ˙: והכחזקו הרוחות [ב׳]",
+        "MiDRASH_Gen_01": "והגיעו התאות אל מקורם ומחצבם. והתחזקו הרוחות]",
+        "draft_agent_gt": "והגיעו התאוות אל מיקורם ומחצבם והתחזקו הרוחות ⟦ב⟧",
+        "rediscover_codex_biblia_ft": "והגיעו התאות אל מקורם ומחצבם ˙ והכחזקו הרוחות [ב׳]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00013": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L014",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "במקומם ומוצאם וחזרו הרעיונום ליסודותם : ושבו תנועות"
+        },
+        "opt_b": {
+          "BiblIA_01": "במקומם ומוצאם וחזרו הרעיונים ליסודותם : ושבו תנועות",
+          "MiDRASH_Gen_01": "במקומם ומוצאם וחזרו הרעיונים ליסודותם. ושבו תנועות",
+          "draft_agent_gt": "במקומם ומוצאם וחזרו הרעיונים ליסודותם ושבו תנועות"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "במקומם ומוצאם וחזרו הרעיונים ליסודותם : ושבו תנועות",
+        "MiDRASH_Gen_01": "במקומם ומוצאם וחזרו הרעיונים ליסודותם. ושבו תנועות",
+        "draft_agent_gt": "במקומם ומוצאם וחזרו הרעיונים ליסודותם ושבו תנועות",
+        "rediscover_codex_biblia_ft": "במקומם ומוצאם וחזרו הרעיונום ליסודותם : ושבו תנועות"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00014": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L015",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "המחשבות אל מקום נוחס ˙ ונבדלו הדמינים מהדמיונים"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "המחשבות אל מקום נוחם. ונבדלו הדמיונים מהרמיונים"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "המחשבות אל מקום נוחס ˙ ונבדלו הדמיונים מהדמיונים"
+        },
+        "opt_d": {
+          "draft_agent_gt": "המחשבות אל מקום נוחם ונבדלו הדמיונים מהדמיונים"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המחשבות אל מקום נוחס ˙ ונבדלו הדמינים מהדמיונים",
+        "MiDRASH_Gen_01": "המחשבות אל מקום נוחם. ונבדלו הדמיונים מהרמיונים",
+        "draft_agent_gt": "המחשבות אל מקום נוחם ונבדלו הדמיונים מהדמיונים",
+        "rediscover_codex_biblia_ft": "המחשבות אל מקום נוחס ˙ ונבדלו הדמיונים מהדמיונים"
       },
       "review_mode": "disagreement_only"
     },
     "rev_00015": {
       "folio_id": "bsb-cod-hebr-342-50v",
-      "has_letter_disagreement": false,
+      "has_letter_disagreement": true,
       "line_id": "L016",
       "option_diplomatic_readings": {
         "opt_a": {
           "draft_agent_gt": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧"
+        },
+        "opt_b": {
+          "BiblIA_01": "ברקות כח האויר : והשקיפו על היכליהם מאפסי יסוד",
+          "rediscover_codex_biblia_ft": "ברקות כח האויר ˙ והשקיפו על היכליהם מאפסי יסוד"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ברקות כח האויר. והשקיפו על היכליהם מאפסי יסור"
         }
       },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
-        "draft_agent_gt": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧"
+        "BiblIA_01": "ברקות כח האויר : והשקיפו על היכליהם מאפסי יסוד",
+        "MiDRASH_Gen_01": "ברקות כח האויר. והשקיפו על היכליהם מאפסי יסור",
+        "draft_agent_gt": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧",
+        "rediscover_codex_biblia_ft": "ברקות כח האויר ˙ והשקיפו על היכליהם מאפסי יסוד"
       },
-      "review_mode": "full_line_audit"
+      "review_mode": "full_line_audit_with_disagreement"
     },
     "rev_00016": {
       "folio_id": "bsb-cod-hebr-342-50v",
-      "has_letter_disagreement": false,
+      "has_letter_disagreement": true,
       "line_id": "L017",
       "option_diplomatic_readings": {
         "opt_a": {
+          "BiblIA_01": "יסוריהם ˙ אמר השלישי קיבול עידות היסודות [יב׳]"
+        },
+        "opt_b": {
           "draft_agent_gt": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "יסוריהם ˙ אמר השלישי קיבול עידום היסודות [יב׳]"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "יסודיהם . אמר השלישי קיבול עידות היסורות [יב׳"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "יסוריהם ˙ אמר השלישי קיבול עידות היסודות [יב׳]",
+        "MiDRASH_Gen_01": "יסודיהם . אמר השלישי קיבול עידות היסורות [יב׳",
+        "draft_agent_gt": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧",
+        "rediscover_codex_biblia_ft": "יסוריהם ˙ אמר השלישי קיבול עידום היסודות [יב׳]"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00017": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L018",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "יביאו הרעיונים בשאון רגלי המחשבות ויגיעו אל האויר"
+        },
+        "opt_b": {
+          "BiblIA_01": "רביאו הרעמנים בשאון דגלי המחשבוה ויג יעואל האור"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "רביאו הרעיונים בשאאון רגלי המחשבוה ויגיעואל האויר"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "וביאו הרעאנים בשואן ר׳ גלי המחשבות ויגיעואל האויר"
         }
       },
       "option_sources": {
         "opt_a": [
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
-        "draft_agent_gt": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧"
+        "BiblIA_01": "רביאו הרעמנים בשאון דגלי המחשבוה ויג יעואל האור",
+        "MiDRASH_Gen_01": "וביאו הרעאנים בשואן ר׳ גלי המחשבות ויגיעואל האויר",
+        "draft_agent_gt": "יביאו הרעיונים בשאון רגלי המחשבות ויגיעו אל האויר",
+        "rediscover_codex_biblia_ft": "רביאו הרעיונים בשאאון רגלי המחשבוה ויגיעואל האויר"
       },
-      "review_mode": "full_line_audit"
+      "review_mode": "disagreement_only"
+    },
+    "rev_00018": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L019",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "המגיע לדיעת וללבבות : ויקבלו המויר המגיע אל הלב׳]"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "המגוע לדיעות וללבבות. ויקבלו המויר המגיע אל הלב"
+        },
+        "opt_c": {
+          "draft_agent_gt": "המגיע לדיעת וללבבות ויקבלו האויר המגיע אל ⟦הלב⟧",
+          "rediscover_codex_biblia_ft": "המגיע לדיעת וללבבות ˙: ויקבלו האויר המגיע אל הלב"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "המגיע לדיעת וללבבות : ויקבלו המויר המגיע אל הלב׳]",
+        "MiDRASH_Gen_01": "המגוע לדיעות וללבבות. ויקבלו המויר המגיע אל הלב",
+        "draft_agent_gt": "המגיע לדיעת וללבבות ויקבלו האויר המגיע אל ⟦הלב⟧",
+        "rediscover_codex_biblia_ft": "המגיע לדיעת וללבבות ˙: ויקבלו האויר המגיע אל הלב"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00019": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L020",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "הלבבות וירוצו במערכת להשיג תכונת התעלומות"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "הלבבות וירוצו במערכת להשיג תכונת התעלומות : [וי/]"
+        },
+        "opt_c": {
+          "BiblIA_01": "הלבבות וירוצו במעוכת להשיג תכונת התעלומות : [וי]"
+        },
+        "opt_d": {
+          "draft_agent_gt": "הלבבות וירוצו במערכה להשיג הכונה התעלומה ⟦וי⟧"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הלבבות וירוצו במעוכת להשיג תכונת התעלומות : [וי]",
+        "MiDRASH_Gen_01": "הלבבות וירוצו במערכת להשיג תכונת התעלומות",
+        "draft_agent_gt": "הלבבות וירוצו במערכה להשיג הכונה התעלומה ⟦וי⟧",
+        "rediscover_codex_biblia_ft": "הלבבות וירוצו במערכת להשיג תכונת התעלומות : [וי/]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00020": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L021",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "BiblIA_01": "וידבקו במלכות העליון אשר שם קיום הנפשוה בצל עינייני"
+        },
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "וידבקנ במלכות העליון אשר שם קיום הנפשוה בצל עינייני"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיניינו"
+        },
+        "opt_d": {
+          "draft_agent_gt": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיצינו"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וידבקו במלכות העליון אשר שם קיום הנפשוה בצל עינייני",
+        "MiDRASH_Gen_01": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיניינו",
+        "draft_agent_gt": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיצינו",
+        "rediscover_codex_biblia_ft": "וידבקנ במלכות העליון אשר שם קיום הנפשוה בצל עינייני"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00021": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L022",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "draft_agent_gt": "הכבוד אמר הרביעי ואיך יתחברו ההופכים ⟦ל⟧"
+        },
+        "opt_b": {
+          "BiblIA_01": "הכבוד ˙ אמר הרביעי איך יתחבת ההנפכים [ל׳]",
+          "rediscover_codex_biblia_ft": "הכבוד ˙ אמר הרביעי איך יתחבת ההנפכים [ל׳]"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "הכבוד . אמר הרביעי איך יתחבת ההופכים ⟦ל⟧"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "הכבוד ˙ אמר הרביעי איך יתחבת ההנפכים [ל׳]",
+        "MiDRASH_Gen_01": "הכבוד . אמר הרביעי איך יתחבת ההופכים ⟦ל⟧",
+        "draft_agent_gt": "הכבוד אמר הרביעי ואיך יתחברו ההופכים ⟦ל⟧",
+        "rediscover_codex_biblia_ft": "הכבוד ˙ אמר הרביעי איך יתחבת ההנפכים [ל׳]"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00022": {
+      "folio_id": "bsb-cod-hebr-342-50v",
+      "has_letter_disagreement": true,
+      "line_id": "L023",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "לרעת עידיות הכוחות הצפונות בדיעות הראות תעלומי"
+        },
+        "opt_b": {
+          "draft_agent_gt": "לדעת עידיות הכוחות הצפונות בדיעות הרואה העלומי"
+        },
+        "opt_c": {
+          "BiblIA_01": "לדעת עידיות הכוחות הצפונות בדיעות הראת תעלומי"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "לדעת עידיות הכוחות הצפונות בדיעות הרזאת תעלומי"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לדעת עידיות הכוחות הצפונות בדיעות הראת תעלומי",
+        "MiDRASH_Gen_01": "לרעת עידיות הכוחות הצפונות בדיעות הראות תעלומי",
+        "draft_agent_gt": "לדעת עידיות הכוחות הצפונות בדיעות הרואה העלומי",
+        "rediscover_codex_biblia_ft": "לדעת עידיות הכוחות הצפונות בדיעות הרזאת תעלומי"
+      },
+      "review_mode": "disagreement_only"
     }
   },
-  "recognition_models": [],
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
   "seed": 42,
   "shelfmark": "BSB Cod.hebr.342 f. 50v"
 }

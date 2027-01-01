@@ -1,0 +1,183 @@
+{
+  "folio_id": "bl-or-1467-58r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00047",
+      "line_id": "L048",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "אפיהון ואתגלי יקרא דיוי להון",
+      "confidence": "low",
+      "note": "Divine name written as ד + three strokes: short yod (sheva below), longer vav (dot above), yod (qamats below) = דיוי; the middle stroke is clearly longer than the yods. Unclear word: דיוי (stroke lengths; ד vs ר). No option has it."
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "במיא וידכי ברמשא ואיש אשר יטמא ולא",
+      "confidence": "high",
+      "note": "וידכי: the 3rd letter has a sharp square corner like this scribe's ד; ברמשא: no ascender on the ר (the line above it is a patach)."
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "והזה הטהל על הטמא ביום השלישי וביום",
+      "confidence": "high",
+      "note": "Scribal error: the final letter of הטהר has a clear lamed ascender, same shape as the ל of על next to it, so הטהל. First letter is a long vav (והזה)."
+    },
+    {
+      "review_id": "rev_00023",
+      "line_id": "L024",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא",
+      "confidence": "low",
+      "note": "Last word רמשא is squeezed at the margin; its final alef is compressed and looks like gimel + separate yod. Unclear word: רמשא (last letter). ואנש / דיקרב are clear."
+    },
+    {
+      "review_id": "rev_00022",
+      "line_id": "L023",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "עד הערב וכל דיקרב ביה מסאבא יהי",
+      "confidence": "high",
+      "note": "Line ends with a partial anticipation מ + an incomplete letter (ס/ש), anticipating מסאב that opens the next line (L024). Left out per convention. ד of דיקרב is square, unlike the rounded ר."
+    },
+    {
+      "review_id": "rev_00018",
+      "line_id": "L019",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "יטמא עד העלב ותהי להון לקים עלם ודמדי",
+      "confidence": "low",
+      "note": "The ר of הערב carries a lamed ascender on its left end (same as the הטהל error on L006), so the scribe wrote העלב. ודמדי: both ד in square form, matching Targum ודמדי. Unclear: העלב (ascender vs mark), ודמדי (2nd ד vs ר), spacing ותהי להון is tight."
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ביומא תליתאה וביומא שביעאה וידכיניה",
+      "confidence": "high",
+      "note": "ד of וידכיניה has a sharp square corner."
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
+      "confidence": "high",
+      "note": "תמן with closed mem; ועל דקרב with narrow ד. Spacing נפשתא דהוו is narrow but present."
+    },
+    {
+      "review_id": "rev_00042",
+      "line_id": "L043",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "לבית זרע ואף לא תינין וגופנין ורמונין ומיא",
+      "confidence": "high",
+      "note": "לא and תינין are written very close together (almost joined); וגופנין has a clear gimel."
+    },
+    {
+      "review_id": "rev_00026",
+      "line_id": "L027",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "ותקבר שם ואתו בני ישר כל כנשתא למדברא",
+      "confidence": "low",
+      "note": "ישר is abbreviated with a mark above the ר. Last word: ל מ ד(square) ב, then ר + alef crammed at the margin. No option fits exactly (one has למדבר, one has למרברא). Unclear word: למדברא (final רא)."
+    },
+    {
+      "review_id": "rev_00014",
+      "line_id": "L015",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "וישתיצי אנשא ההוא מגו קהלא ארי ית",
+      "confidence": "high",
+      "note": "Line ends with a partial letter (mem-like) anticipating מקדשא on the next line; left out. Space between ארי and ית is narrow but present."
+    },
+    {
+      "review_id": "rev_00044",
+      "line_id": "L045",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אלפתח אהל מועד ויפלו על פניהם וירא",
+      "confidence": "low",
+      "note": "אלפתח written joined (maqaf, no space). מועד: a short oblique stroke above the ד is an accent, not a lamed ascender. Unclear: וירא. Under the ר there is a vertical stroke below the baseline that could be read as a qof leg (ויקא); I take it as a vowel or ga'ya mark."
+    },
+    {
+      "review_id": "rev_00048",
+      "line_id": "L049",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "וידבר יהוה אל משה לאמר ומלל קח את",
+      "confidence": "low",
+      "note": "משה has a clear mem (no qof leg). קח: the left leg of the second letter joins at the top, so ח. ומלל: two lamed ascenders with no clear yod between them; a small stroke near the second ascender looks like part of it. Unclear word: ומלל vs ומליל."
+    },
+    {
+      "review_id": "rev_00036",
+      "line_id": "L037",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "לא אתיתון ית קהלא דיוי למדברא הדין",
+      "confidence": "low",
+      "note": "Divine name is ד + yod + longer vav + yod = דיוי, as on L048. הדין has a clear ד. The line ends with ל + a partial letter anticipating למימת (or לממת) at the start of L038; left out. The first word opens with an ornate alef-lamed shape and is read as לא as in all options. Unclear: דיוי stroke lengths, למדברא ד vs ר."
+    },
+    {
+      "review_id": "rev_00050",
+      "line_id": "L051",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "ודברתם אל הסלע לעיניהם ונתן מימיו",
+      "confidence": "high",
+      "note": "Line ends with והו + an incomplete letter (צ) anticipating והוצאת, which opens L052 (checked on the master). Left out per convention."
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "בגרמא או בקטילא או במיתא או בקברא",
+      "confidence": "high",
+      "note": "בגרמא: rounded ר without an ascender; ג has its foot."
+    }
+  ]
+}

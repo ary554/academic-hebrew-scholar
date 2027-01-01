@@ -1,280 +1,365 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bl-add-15423-20r",
-  "manuscript_id": "BL_Add_MS_15423",
-  "folio": "20r",
-  "tradition": "italian",
-  "script_style": "italian_semi_cursive",
-  "passage": "Genesis 30:35-31:13",
+  "agent_double_read_summary": {
+    "accepted_high_confidence_agreements": 1,
+    "agent_custom_edits": 0,
+    "changed_chars_count": 0,
+    "changed_lines_count": 0,
+    "custom_edits_by_reviewer": {},
+    "escalated_to_scholar": [
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-15423-20r",
+        "line_id": "L014",
+        "read_a": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו ⟦כת⟧",
+        "read_b": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00013"
+      },
+      {
+        "confidence_a": "high",
+        "confidence_b": "low",
+        "folio_id": "bl-add-15423-20r",
+        "line_id": "L018",
+        "read_a": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
+        "read_b": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00017"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "high",
+        "folio_id": "bl-add-15423-20r",
+        "line_id": "L021",
+        "read_a": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים",
+        "read_b": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00020"
+      },
+      {
+        "confidence_a": "high",
+        "confidence_b": "low",
+        "folio_id": "bl-add-15423-20r",
+        "line_id": "L022",
+        "read_a": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני",
+        "read_b": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00021"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-15423-20r",
+        "line_id": "L023",
+        "read_a": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים",
+        "read_b": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00022"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-15423-20r",
+        "line_id": "L025",
+        "read_a": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את",
+        "read_b": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00024"
+      }
+    ],
+    "escalated_to_scholar_count": 6,
+    "gt_status_after": "draft_agent_gt",
+    "mode": "agent_double_read",
+    "reviewers": [
+      "hark_agent_r2",
+      "hark_agent_review"
+    ],
+    "scholar_custom_edits": 0,
+    "unblinded_source_selections": {
+      "draft_agent_gt": 1
+    }
+  },
   "columns": 1,
-  "vocalized_in_ms": true,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
-  "source_master_sha256": "1a871a5e447bd55ea21af0cef653e173b10366771b95a878e80d63a99513184c",
+  "conventions_version": "5.1.1",
+  "folio": "20r",
+  "folio_id": "bl-add-15423-20r",
+  "genre": "biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4736,
     6911
   ],
-  "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 27,
   "lines": [
     {
-      "reading_order": 1,
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר)",
       "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאת כל אשר",
       "letters_len": 55,
-      "diplomatic_marks": [],
-      "anti_normalization_flagged": true,
-      "anti_normalization_note": "De-normalized against engine/audit evidence (was: התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר)"
+      "line_in_column": 1,
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
       "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "לבן בו וכל חום בכשבים ויתן ביד בניו וישם דרך שלשת ימים בינו ובין",
       "letters_len": 64,
-      "diplomatic_marks": []
+      "line_in_column": 2,
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
       "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "יעקב ויעקב רעה את צאן לבן הנותרת ויקח לו יעקב מקל לבנה לח",
       "letters_len": 57,
-      "diplomatic_marks": []
+      "line_in_column": 3,
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
       "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ולוז וערמון ויפצל בהן פצלות לבנות מחשף הלבן אשר על המקלות",
       "letters_len": 57,
-      "diplomatic_marks": []
+      "line_in_column": 4,
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
       "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויצג את המקלות אשר פצל ברהטים בשקתות המים אשר תבאן",
       "letters_len": 50,
-      "diplomatic_marks": []
+      "line_in_column": 5,
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
       "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "הצאן לשתות לנכח הצאן ויחמנה בבאן לשתות ויחמו הצאן אל",
       "letters_len": 52,
-      "diplomatic_marks": []
+      "line_in_column": 6,
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
       "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "המקלות ותלדן הצאן עקדים נקדים וטלאים והכשבים הפריד יעקב",
       "letters_len": 55,
-      "diplomatic_marks": []
+      "line_in_column": 7,
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
       "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויתן פני הצאן אל עקד וכל חום בצאן לבן וישת לו עדרים לבדו ולא",
       "letters_len": 60,
-      "diplomatic_marks": []
+      "line_in_column": 8,
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
       "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "שתם על צאן לבן והיה בכל יחם הצאן המקשרות ושם יעקב את",
       "letters_len": 52,
-      "diplomatic_marks": []
+      "line_in_column": 9,
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
       "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
+      "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_review"
+      ],
       "gt_text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן",
       "letters_len": 51,
-      "diplomatic_marks": []
+      "line_in_column": 10,
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
       "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "לא ישים והיה העטפים ללבן והקשרים ליעקב ויפרץ האיש מאד",
       "letters_len": 53,
-      "diplomatic_marks": []
+      "line_in_column": 11,
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
       "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "מאד ויהי לו צאן רבות ושפחות ועבדים וגמלים וחמרים וישמע את",
       "letters_len": 57,
-      "diplomatic_marks": []
+      "line_in_column": 12,
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
       "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו",
       "letters_len": 56,
-      "diplomatic_marks": []
+      "line_in_column": 13,
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
       "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ],
       "gt_text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו ⟦כת⟧",
       "letters_len": 54,
-      "diplomatic_marks": [
-        "ANTICIPATION"
-      ]
+      "line_in_column": 14,
+      "reading_order": 14,
+      "region_type": "Main"
     },
     {
-      "reading_order": 15,
       "column": 1,
-      "line_in_column": 15,
-      "region_type": "Main",
+      "diplomatic_marks": [
+        "ANTICIPATION"
+      ],
       "gt_text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ⟦ולמולד⟧",
       "letters_len": 48,
-      "diplomatic_marks": [
-        "ANTICIPATION"
-      ]
+      "line_in_column": 15,
+      "reading_order": 15,
+      "region_type": "Main"
     },
     {
-      "reading_order": 16,
       "column": 1,
-      "line_in_column": 16,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ולמולדתך ואהיה עמך וישלח יעקב ויקרא לרחל וללאה השדה אל",
       "letters_len": 54,
-      "diplomatic_marks": []
+      "line_in_column": 16,
+      "reading_order": 16,
+      "region_type": "Main"
     },
     {
-      "reading_order": 17,
       "column": 1,
-      "line_in_column": 17,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "צאנו ויאמר להן ראה אנכי את פני אביכן כי איננו אלי כתמל",
       "letters_len": 54,
-      "diplomatic_marks": []
+      "line_in_column": 17,
+      "reading_order": 17,
+      "region_type": "Main"
     },
     {
-      "reading_order": 18,
       "column": 1,
-      "line_in_column": 18,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
       "letters_len": 55,
-      "diplomatic_marks": []
+      "line_in_column": 18,
+      "reading_order": 18,
+      "region_type": "Main"
     },
     {
-      "reading_order": 19,
       "column": 1,
-      "line_in_column": 19,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אביכן ואביכן התל בי והחלף את משכרתי עשרת מנים ולא נתנו",
       "letters_len": 54,
-      "diplomatic_marks": []
+      "line_in_column": 19,
+      "reading_order": 19,
+      "region_type": "Main"
     },
     {
-      "reading_order": 20,
       "column": 1,
-      "line_in_column": 20,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אלהים להרע עמדי אם כה יאמר נקדים יהיה שכרך וילדו כל הצאן",
       "letters_len": 56,
-      "diplomatic_marks": []
+      "line_in_column": 20,
+      "reading_order": 20,
+      "region_type": "Main"
     },
     {
-      "reading_order": 21,
       "column": 1,
-      "line_in_column": 21,
-      "region_type": "Main",
-      "gt_text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים ~",
-      "letters_len": 53,
       "diplomatic_marks": [
         "LINEFILLER"
-      ]
+      ],
+      "gt_text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים ~",
+      "letters_len": 53,
+      "line_in_column": 21,
+      "reading_order": 21,
+      "region_type": "Main"
     },
     {
-      "reading_order": 22,
       "column": 1,
-      "line_in_column": 22,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני",
       "letters_len": 60,
-      "diplomatic_marks": []
+      "line_in_column": 22,
+      "reading_order": 22,
+      "region_type": "Main"
     },
     {
-      "reading_order": 23,
       "column": 1,
-      "line_in_column": 23,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים",
       "letters_len": 55,
-      "diplomatic_marks": []
+      "line_in_column": 23,
+      "reading_order": 23,
+      "region_type": "Main"
     },
     {
-      "reading_order": 24,
       "column": 1,
-      "line_in_column": 24,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ויאמר אלי מלאך האלהים בחלום יעקב ואמר הנני ויאמר שא נא עיניך",
       "letters_len": 60,
-      "diplomatic_marks": []
+      "line_in_column": 24,
+      "reading_order": 24,
+      "region_type": "Main"
     },
     {
-      "reading_order": 25,
       "column": 1,
-      "line_in_column": 25,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את",
       "letters_len": 59,
-      "diplomatic_marks": []
+      "line_in_column": 25,
+      "reading_order": 25,
+      "region_type": "Main"
     },
     {
-      "reading_order": 26,
       "column": 1,
-      "line_in_column": 26,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "כל אשר לבן עשה לך אנכי האל בית אל אשר משחת שם מצבה",
       "letters_len": 50,
-      "diplomatic_marks": []
+      "line_in_column": 26,
+      "reading_order": 26,
+      "region_type": "Main"
     },
     {
-      "reading_order": 27,
       "column": 1,
-      "line_in_column": 27,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אשר נדרת לי שם נדר עתה קום צא מן הארץ הזאת ושוב אל ארץ",
       "letters_len": 54,
-      "diplomatic_marks": []
+      "line_in_column": 27,
+      "reading_order": 27,
+      "region_type": "Main"
     }
   ],
-  "gt_status": "draft_agent_gt",
+  "manuscript_id": "BL_Add_MS_15423",
+  "passage": "Genesis 30:35-31:13",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "italian_semi_cursive",
+  "source_master_sha256": "1a871a5e447bd55ea21af0cef653e173b10366771b95a878e80d63a99513184c",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15423/data/master/9959_0044.jpg",
+  "split": "clean_eval",
+  "subgenre": "bible",
+  "tradition": "italian",
+  "verification_method": "visual_line_by_line_master_crop_inspection",
   "verified_by": null,
   "verified_date": null,
-  "review_minutes": null,
-  "genre": "biblical",
-  "subgenre": "bible",
-  "split": "clean_eval"
+  "verified_gt_lines": 27,
+  "vocalized_in_ms": true
 }

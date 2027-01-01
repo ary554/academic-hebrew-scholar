@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>review_disagreements.html — בדיקת מחלוקות עיוורת (v5.1)</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --paper: #ffffff;
+    --ink: #1d1b18;
+    --muted: #5c564c;
+    --border: #dcd5c9;
+    --accent: #1d4d4f;
+    --accent-soft: #e6f0f0;
+    --warn: #8c4a14;
+    --warn-soft: #fdf2e6;
+    --ok: #1f6b3b;
+    --ok-soft: #e8f6ed;
+    --diff: #ffe484;
+    --diff-border: #d99b00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .stat strong { color: var(--ink); }
+  main {
+    max-width: 1060px;
+    margin: 22px auto;
+    padding: 0 18px 40px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  button, .file-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.86rem;
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button.primary, .file-label.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.active-toggle {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  input[type="file"] { display: none; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .mode-banner {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mode-disagreement {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfd7d8;
+  }
+  .mode-audit {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid #f0cfa9;
+  }
+  .crop-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    align-items: center;
+  }
+  .crop-caption {
+    margin-inline-start: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .crop-frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #1a1917;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow: auto;
+    min-height: 140px;
+    max-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .crop-stage-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    transform-origin: center top;
+    transition: transform 0.15s ease;
+  }
+  .crop-stage-wrap img,
+  .crop-stage-wrap canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.15s ease;
+  }
+  .target-guide-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed rgba(255, 212, 71, 0.88);
+    border-bottom: 2px dashed rgba(255, 212, 71, 0.88);
+    background: rgba(255, 224, 102, 0.08);
+    pointer-events: none;
+  }
+  .target-guide-tag {
+    position: absolute;
+    right: 6px;
+    top: -19px;
+    background: rgba(29, 77, 79, 0.92);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .css-crop-viewport {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+    margin: 0 auto;
+  }
+  .css-crop-viewport img {
+    position: absolute;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  .crop-placeholder {
+    color: #d6cfc2;
+    font-family: system-ui, sans-serif;
+    font-size: 0.86rem;
+    padding: 16px;
+  }
+  .next-line-preview {
+    background: #f5efe4;
+    border: 1px solid #dfd6c7;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.82rem;
+    color: #463f35;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .next-line-crop-frame {
+    background: #1a1917;
+    border-radius: 5px;
+    padding: 6px;
+    min-height: 44px;
+    max-height: 140px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .next-line-crop-frame img,
+  .next-line-crop-frame canvas {
+    max-height: 112px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+  }
+  .flag-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .flag-btn {
+    border: 1.5px solid var(--border);
+    background: #faf8f4;
+    font-weight: 600;
+    padding: 6px 12px;
+  }
+  .flag-btn.flagged-on {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+  .option-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .option-btn {
+    text-align: right;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--paper);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+  }
+  .option-btn:hover { border-color: var(--accent); }
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .option-key {
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 78px;
+    flex-shrink: 0;
+  }
+  .hebrew-line {
+    font-size: 1.55rem;
+    letter-spacing: 0.01em;
+    word-spacing: 0.08em;
+    direction: rtl;
+    unicode-bidi: plaintext;
+    flex: 1;
+  }
+  mark.diff-char {
+    background: var(--diff);
+    color: #2b1d00;
+    border-bottom: 2px solid var(--diff-border);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .editor-box {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 6px;
+  }
+  .editor-box label {
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .editor-input {
+    width: 100%;
+    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", serif;
+    font-size: 1.55rem;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    direction: rtl;
+  }
+  .quick-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .quick-marks button {
+    padding: 4px 9px;
+    font-size: 0.82rem;
+  }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .approval-status {
+    font-family: system-ui, sans-serif;
+    font-size: 0.84rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+  .approval-pending { background: var(--warn-soft); color: var(--warn); }
+  .approval-ready { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+  .empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    color: var(--muted);
+    font-family: system-ui, sans-serif;
+  }
+  .shortcuts {
+    margin-top: 12px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>חבילת חוקר עיוורת (הסלמה בלבד) — BSB Cod.hebr.5(1) f. 72r (44 פריטים)</h1>
+  <div class="meta-bar">
+    <span class="stat">התקדמות: <strong id="statProgress">0 / 0</strong></span>
+    <span class="stat">מחלוקות: <strong id="statDisagree">0</strong></span>
+    <span class="stat">ביקורת מלאה (10%): <strong id="statAudit">0</strong></span>
+    <span class="stat">זמן עבודה: <strong id="statTimer">00:00</strong></span>
+    <span id="approvalBadge" class="approval-status approval-pending">טרם נטען קובץ</span>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <a href="../index.html" class="file-label" style="text-decoration:none;">← לכל הדפים (אינדקס)</a>
+    <label class="file-label primary" for="packFile">טען חבילת מחלוקות (JSON)</label>
+    <input id="packFile" type="file" accept=".json,application/json" />
+    <label class="file-label" for="localMasterFile" title="אופציונלי לעבודה לא-מקוונת (file://) עם דפי OPenn">טען תמונת master מקומית</label>
+    <input id="localMasterFile" type="file" accept="image/*" />
+    <input id="scholarName" type="text" placeholder="שם החוקר/ת לאימות (verified_by)" style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:system-ui,sans-serif;font-size:0.86rem;min-width:210px;" />
+    <button id="btnExport" disabled>ייצא תעתיק מאומת (JSON)</button>
+    <button id="btnJumpUnresolved" disabled>עבור למחלוקת הבאה שטרם נפתרה</button>
+  </div>
+
+  <div id="stage" class="card">
+    <div class="empty-state">
+      <p>טען חבילת בדיקה עיוורת שנוצרה באמצעות <code>evaluate_pipeline.py build-folio-reviews</code>.</p>
+      <p>הפריטים מוצגים בסדר אקראי וללא ציון מקור או שם מנוע; מפתחות הפענוח נשמרים בנפרד ב-<code>benchmarks/review_keys/</code>.</p>
+    </div>
+  </div>
+</main>
+
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "pack_kind": "scholar_escalation_blind_only", "blinded": true, "source_labels_exposed": false, "agent_decisions_excluded": true, "diplomatic_markup_stripped": true, "folio_id": "bsb-cod-hebr-5-1-72r", "shelfmark": "BSB Cod.hebr.5(1) f. 72r", "tradition": "ashkenazi", "gt_status": "draft_agent_gt", "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "crop_delivery_mode": "iiif_region", "engines_count": 3, "total_input_lines": 126, "total_review_items": 44, "disagreement_only_items": 37, "full_line_audit_with_disagreement_items": 6, "full_line_audit_only_items": 0, "disagreement_items_total": 43, "full_line_audit_items": 6, "items": [{"review_id": "rev_00010", "line_id": "L011", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 11, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "פחי הוהב וקצץ פתילים לע"}, {"option_id": "opt_b", "text": "פחי הזהב וקצץ פתילים לע"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1842,1001,406/full/0/default.jpg", "crop_region": {"h": 406, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.298, "target_y_rel": 0.3571, "w": 1001, "x": 2528, "y": 1842}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.298, "y": 0.3571}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3025,2036,495,218/full/0/default.jpg", "next_line_start_crop_region": {"h": 218, "img_h": 6516, "img_w": 4816, "w": 495, "x": 3025, "y": 2036}, "next_line_id": "L012"}, {"review_id": "rev_00102", "line_id": "L103", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 20, "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "לכורת אלא באותן שעוש"}, {"option_id": "opt_b", "text": "לבורת אלא כאותן שעשין"}, {"option_id": "opt_c", "text": "לכורת אלא כאותן שעוש"}, {"option_id": "opt_d", "text": "לטרת אלא כאותן שעוש"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2532,921,407/full/0/default.jpg", "crop_region": {"h": 407, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3857, "target_y_rel": 0.317, "w": 921, "x": 335, "y": 2532}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3857, "y": 0.317}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/801,2748,439,182/full/0/default.jpg", "next_line_start_crop_region": {"h": 182, "img_h": 6516, "img_w": 4816, "w": 439, "x": 801, "y": 2748}, "next_line_id": "L104"}, {"review_id": "rev_00058", "line_id": "L059", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 17, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ארוג ולא יארגנו ול לבד ויח"}, {"option_id": "opt_b", "text": "ירוג ולא יארגנו וללבד ויס"}, {"option_id": "opt_c", "text": "יורג וליו מורגנו ול לבד ויס"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2322,968,427/full/0/default.jpg", "crop_region": {"h": 427, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3255, "target_y_rel": 0.3255, "w": 968, "x": 1412, "y": 2322}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3255, "y": 0.3255}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1888,2541,486,207/full/0/default.jpg", "next_line_start_crop_region": {"h": 207, "img_h": 6516, "img_w": 4816, "w": 486, "x": 1888, "y": 2541}, "next_line_id": "L060"}, {"review_id": "rev_00031", "line_id": "L032", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 32, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כחו שוי פורש בעיניין היו זם"}, {"option_id": "opt_b", "text": "מו שמפורש בעיניין היוזם"}, {"option_id": "opt_c", "text": "כמו שמפורש בעיניין היו זס"}, {"option_id": "opt_d", "text": "כמו שמפורש בעינין היו זק"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3961,994,391/full/0/default.jpg", "crop_region": {"h": 391, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3376, "target_y_rel": 0.3504, "w": 994, "x": 2528, "y": 3961}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3376, "y": 0.3504}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2997,4186,491,159/full/0/default.jpg", "next_line_start_crop_region": {"h": 159, "img_h": 6516, "img_w": 4816, "w": 491, "x": 2997, "y": 4186}, "next_line_id": "L033"}, {"review_id": "rev_00117", "line_id": "L118", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 35, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "המשבצות שצוה לע"}, {"option_id": "opt_b", "text": "האשבעות שעוה לע"}, {"option_id": "opt_c", "text": "המשבעות שעוה לע"}, {"option_id": "opt_d", "text": "המשבצת שצוה לעשות"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,4035,924,414/full/0/default.jpg", "crop_region": {"h": 414, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3261, "target_y_rel": 0.3502, "w": 924, "x": 321, "y": 4035}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3261, "y": 0.3502}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/805,4242,385,207/full/0/default.jpg", "next_line_start_crop_region": {"h": 207, "img_h": 6516, "img_w": 4816, "w": 385, "x": 805, "y": 4242}, "next_line_id": "L119"}, {"review_id": "rev_00109", "line_id": "L110", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 27, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שרות של על"}, {"option_id": "opt_b", "text": "ארות של על"}, {"option_id": "opt_c", "text": "שרשרות ולא צוואת קביעתן"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2922,910,518/full/0/default.jpg", "crop_region": {"h": 518, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2471, "target_y_rel": 0.1081, "w": 910, "x": 335, "y": 2922}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2471, "y": 0.1081}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/685,3241,313,200/full/0/default.jpg", "next_line_start_crop_region": {"h": 200, "img_h": 6516, "img_w": 4816, "w": 313, "x": 685, "y": 3241}, "next_line_id": "L111"}, {"review_id": "rev_00027", "line_id": "L028", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 28, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כתפותיו עד שנקפלות לפניו"}, {"option_id": "opt_b", "text": "כתפותיו עד שנקפיות לפניו"}, {"option_id": "opt_c", "text": "כתפותיו עד שנקפוות לפניו"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3546,994,409/full/0/default.jpg", "crop_region": {"h": 409, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3399, "target_y_rel": 0.3301, "w": 994, "x": 2528, "y": 3546}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3399, "y": 0.3301}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2998,3742,497,213/full/0/default.jpg", "next_line_start_crop_region": {"h": 213, "img_h": 6516, "img_w": 4816, "w": 497, "x": 2998, "y": 3742}, "next_line_id": "L029"}, {"review_id": "rev_00078", "line_id": "L079", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 37, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בעיוקו חרועות היוותיו"}, {"option_id": "opt_b", "text": "בעיוקו חרועות היוותיות"}, {"option_id": "opt_c", "text": "בעיזקו חרוצות האותיות"}, {"option_id": "opt_d", "text": "בעיזקן חרוצת האותיות"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4589,964,384/full/0/default.jpg", "crop_region": {"h": 384, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3151, "target_y_rel": 0.3646, "w": 964, "x": 1412, "y": 4589}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3151, "y": 0.3646}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1884,4806,460,164/full/0/default.jpg", "next_line_start_crop_region": {"h": 164, "img_h": 6516, "img_w": 4816, "w": 460, "x": 1884, "y": 4806}, "next_line_id": "L080"}, {"review_id": "rev_00036", "line_id": "L037", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 37, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "קצותיו אל שתי ק"}, {"option_id": "opt_b", "text": "קצותיו אל שתי קצ"}, {"option_id": "opt_c", "text": "קצותיו אל שתי קס"}, {"option_id": "opt_d", "text": "קצותיו אול שתי קם"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4462,1005,416/full/0/default.jpg", "crop_region": {"h": 416, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3341, "target_y_rel": 0.3413, "w": 1005, "x": 2517, "y": 4462}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3341, "y": 0.3413}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2989,4687,507,187/full/0/default.jpg", "next_line_start_crop_region": {"h": 187, "img_h": 6516, "img_w": 4816, "w": 507, "x": 2989, "y": 4687}, "next_line_id": "L038"}, {"review_id": "rev_00063", "line_id": "L064", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 22, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ובולון יוסף ובניוין מלא ש"}, {"option_id": "opt_b", "text": "זבולון יוסף ובנימין מלא שז"}, {"option_id": "opt_c", "text": "זבולון יוסף ובניוין מלא שז"}, {"option_id": "opt_d", "text": "זבולון יוסף ובנימין מלא שכ"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2853,964,404/full/0/default.jpg", "crop_region": {"h": 404, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2896, "target_y_rel": 0.3366, "w": 964, "x": 1412, "y": 2853}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2896, "y": 0.3366}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1879,3055,485,207/full/0/default.jpg", "next_line_start_crop_region": {"h": 207, "img_h": 6516, "img_w": 4816, "w": 485, "x": 1879, "y": 3055}, "next_line_id": "L065"}, {"review_id": "rev_00012", "line_id": "L013", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 13, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "בתוך התמלת ובתוך היורגין"}, {"option_id": "opt_b", "text": "בתוך התכלת ובתוך היורגיין"}, {"option_id": "opt_c", "text": "בתוך התכלת ובתוך היורגיון"}, {"option_id": "opt_d", "text": "בתוך התכלת ובתוך הארגמן"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2039,994,387/full/0/default.jpg", "crop_region": {"h": 387, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3411, "target_y_rel": 0.3721, "w": 994, "x": 2528, "y": 2039}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3411, "y": 0.3721}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3016,2251,497,170/full/0/default.jpg", "next_line_start_crop_region": {"h": 170, "img_h": 6516, "img_w": 4816, "w": 497, "x": 3016, "y": 2251}, "next_line_id": "L014"}, {"review_id": "rev_00043", "line_id": "L044", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 2, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "מאציליהם ולא למטה ממתנ"}, {"option_id": "opt_b", "text": "איו ציליהב וליו למטה ומתא"}, {"option_id": "opt_c", "text": "מאציליהם ולא למטה ממתא"}, {"option_id": "opt_d", "text": "מאו עיליהם וליו למטה מאתא"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,697,975,408/full/0/default.jpg", "crop_region": {"h": 408, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3064, "target_y_rel": 0.3627, "w": 975, "x": 1412, "y": 697}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3064, "y": 0.3627}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1906,904,471,204/full/0/default.jpg", "next_line_start_crop_region": {"h": 204, "img_h": 6516, "img_w": 4816, "w": 471, "x": 1906, "y": 904}, "next_line_id": "L045"}, {"review_id": "rev_00071", "line_id": "L072", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 30, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "רבוק הויו לתיבה שליוחריו"}, {"option_id": "opt_b", "text": "רבוק הויו לתיבה שליוחדיו"}, {"option_id": "opt_c", "text": "דבוק הוא לתיבה שלאחריו"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3848,964,414/full/0/default.jpg", "crop_region": {"h": 414, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3527, "target_y_rel": 0.3019, "w": 964, "x": 1412, "y": 3848}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3527, "y": 0.3019}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1873,4066,483,192/full/0/default.jpg", "next_line_start_crop_region": {"h": 192, "img_h": 6516, "img_w": 4816, "w": 483, "x": 1873, "y": 4066}, "next_line_id": "L073"}, {"review_id": "rev_00060", "line_id": "L061", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 19, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שנולדו ריוובן שמעון לוי וס"}, {"option_id": "opt_b", "text": "שנולדו ראובן שוועון לוי וס"}, {"option_id": "opt_c", "text": "שנלדו ריובן שמעון לוי ום"}, {"option_id": "opt_d", "text": "שנולדו ראובן שמעון לוי ויה"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2541,964,414/full/0/default.jpg", "crop_region": {"h": 414, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3285, "target_y_rel": 0.3406, "w": 964, "x": 1412, "y": 2541}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3285, "y": 0.3406}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1884,2761,487,192/full/0/default.jpg", "next_line_start_crop_region": {"h": 192, "img_h": 6516, "img_w": 4816, "w": 487, "x": 1884, "y": 2761}, "next_line_id": "L062"}, {"review_id": "rev_00116", "line_id": "L117", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 34, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "להוריע מקצת צורך המשם"}, {"option_id": "opt_b", "text": "להודיע מקצת עורך המשס"}, {"option_id": "opt_c", "text": "להודיע מקיצת עורך המש"}, {"option_id": "opt_d", "text": "להודיע מקצת צורך המש"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,3938,924,409/full/0/default.jpg", "crop_region": {"h": 409, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3154, "target_y_rel": 0.3203, "w": 924, "x": 321, "y": 3938}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3154, "y": 0.3203}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/833,4147,355,201/full/0/default.jpg", "next_line_start_crop_region": {"h": 201, "img_h": 6516, "img_w": 4816, "w": 355, "x": 833, "y": 4147}, "next_line_id": "L118"}, {"review_id": "rev_00055", "line_id": "L056", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 14, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כמעשהו באריגת הסינר"}, {"option_id": "opt_b", "text": "כמעשהו כיריעת הסינר"}, {"option_id": "opt_c", "text": "כמועשהו כיו ויגת הסינר"}, {"option_id": "opt_d", "text": "כמועשהו כיוווגת הסינד"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2041,964,365/full/0/default.jpg", "crop_region": {"h": 365, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3397, "target_y_rel": 0.3014, "w": 964, "x": 1412, "y": 2041}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3397, "y": 0.3014}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1890,2238,481,164/full/0/default.jpg", "next_line_start_crop_region": {"h": 164, "img_h": 6516, "img_w": 4816, "w": 481, "x": 1890, "y": 2238}, "next_line_id": "L057"}, {"review_id": "rev_00035", "line_id": "L036", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 36, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "אלשתי קעותי"}, {"option_id": "opt_b", "text": "אל שתי קצותי"}, {"option_id": "opt_c", "text": "אל שתי קעותי"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4360,1015,420/full/0/default.jpg", "crop_region": {"h": 420, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.35, "target_y_rel": 0.3262, "w": 1015, "x": 2507, "y": 4360}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.35, "y": 0.3262}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2900,4570,396,207/full/0/default.jpg", "next_line_start_crop_region": {"h": 207, "img_h": 6516, "img_w": 4816, "w": 396, "x": 2900, "y": 4570}, "next_line_id": "L037"}, {"review_id": "rev_00065", "line_id": "L066", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 24, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "תולדתו עשרים וחמשה או"}, {"option_id": "opt_b", "text": "תולדתו עשרים וחמשה יום"}, {"option_id": "opt_c", "text": "תולדתו עשרים וחוושה יום"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3060,964,389/full/0/default.jpg", "crop_region": {"h": 389, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3008, "target_y_rel": 0.3676, "w": 964, "x": 1412, "y": 3060}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3008, "y": 0.3676}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1901,3252,453,201/full/0/default.jpg", "next_line_start_crop_region": {"h": 201, "img_h": 6516, "img_w": 4816, "w": 453, "x": 1901, "y": 3252}, "next_line_id": "L067"}, {"review_id": "rev_00101", "line_id": "L102", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 19, "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "וכפילים כאותן שעוש"}, {"option_id": "opt_b", "text": "וכפילים כאותן שעושין לבו"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2430,921,419/full/0/default.jpg", "crop_region": {"h": 419, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2983, "target_y_rel": 0.3365, "w": 921, "x": 335, "y": 2430}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2983, "y": 0.3365}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/814,2622,437,235/full/0/default.jpg", "next_line_start_crop_region": {"h": 235, "img_h": 6516, "img_w": 4816, "w": 437, "x": 814, "y": 2622}, "next_line_id": "L103"}, {"review_id": "rev_00001", "line_id": "L002", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 2, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "דקיו וקוצצץו מהו פתילים וטו"}, {"option_id": "opt_b", "text": "דקין וקוצציו ויהן פתילים וטו"}, {"option_id": "opt_c", "text": "דקין וקוצצין מהן פתילים וטו"}, {"option_id": "opt_d", "text": "דקיו וקוצען יהו פתילים וטו"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,682,1001,441/full/0/default.jpg", "crop_region": {"h": 441, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3152, "target_y_rel": 0.3855, "w": 1001, "x": 2528, "y": 682}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3152, "y": 0.3855}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3025,950,495,165/full/0/default.jpg", "next_line_start_crop_region": {"h": 165, "img_h": 6516, "img_w": 4816, "w": 495, "x": 3025, "y": 950}, "next_line_id": "L003"}, {"review_id": "rev_00083", "line_id": "L084", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 1, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שבצות זהב מוקפות בו"}, {"option_id": "opt_b", "text": "שבצות זתב מוקפות בי"}, {"option_id": "opt_c", "text": "שבעות ותב מוקפות בי"}, {"option_id": "opt_d", "text": "משבצות זהב מוקפות במשב"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,521,910,492/full/0/default.jpg", "crop_region": {"h": 492, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3049, "target_y_rel": 0.4268, "w": 910, "x": 335, "y": 521}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3049, "y": 0.4268}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/848,807,364,201/full/0/default.jpg", "next_line_start_crop_region": {"h": 201, "img_h": 6516, "img_w": 4816, "w": 364, "x": 848, "y": 807}, "next_line_id": "L085"}, {"review_id": "rev_00077", "line_id": "L078", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 36, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כתרגומו כתב מפרש כגלוף"}, {"option_id": "opt_b", "text": "נתרגואו כתב אפרש כגלות"}, {"option_id": "opt_c", "text": "כתרגמו כתב אפדש כגלוח ם"}, {"option_id": "opt_d", "text": "כתרגוחו כתב ופרש נגלוף ס"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4485,964,395/full/0/default.jpg", "crop_region": {"h": 395, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3063, "target_y_rel": 0.3392, "w": 964, "x": 1412, "y": 4485}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3063, "y": 0.3392}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1875,4699,478,181/full/0/default.jpg", "next_line_start_crop_region": {"h": 181, "img_h": 6516, "img_w": 4816, "w": 478, "x": 1875, "y": 4699}, "next_line_id": "L079"}, {"review_id": "rev_00119", "line_id": "L120", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 37, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "לומר המשבצת הללו יזקקו"}, {"option_id": "opt_b", "text": "לואד המש בעות הללו"}, {"option_id": "opt_c", "text": "לומר המשבעות הללו"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4240,910,425/full/0/default.jpg", "crop_region": {"h": 425, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3365, "target_y_rel": 0.3365, "w": 910, "x": 335, "y": 4240}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3365, "y": 0.3365}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/652,4464,195,198/full/0/default.jpg", "next_line_start_crop_region": {"h": 198, "img_h": 6516, "img_w": 4816, "w": 195, "x": 652, "y": 4464}, "next_line_id": "L121"}, {"review_id": "rev_00064", "line_id": "L065", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 23, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שכך הוא כתוב במקום תול"}, {"option_id": "opt_b", "text": "שכך הויו כתוב בקוב תול"}, {"option_id": "opt_c", "text": "שכך הוא כתוב במקום תולם"}, {"option_id": "opt_d", "text": "שכך הויו כתוב במקום תולם"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2954,964,401/full/0/default.jpg", "crop_region": {"h": 401, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3466, "target_y_rel": 0.3367, "w": 964, "x": 1412, "y": 2954}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3466, "y": 0.3367}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1883,3174,481,175/full/0/default.jpg", "next_line_start_crop_region": {"h": 175, "img_h": 6516, "img_w": 4816, "w": 481, "x": 1883, "y": 3174}, "next_line_id": "L066"}, {"review_id": "rev_00122", "line_id": "L123", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 40, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שני משבצות הללו חשן מש"}, {"option_id": "opt_b", "text": "הללו חש"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4563,942,403/full/0/default.jpg", "crop_region": {"h": 403, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3375, "target_y_rel": 0.3499, "w": 942, "x": 303, "y": 4563}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3375, "y": 0.3499}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/558,4746,256,223/full/0/default.jpg", "next_line_start_crop_region": {"h": 223, "img_h": 6516, "img_w": 4816, "w": 256, "x": 558, "y": 4746}, "next_line_id": "L124"}, {"review_id": "rev_00052", "line_id": "L053", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 11, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ידו הויו מיופרו ואתקנו לכהן"}, {"option_id": "opt_b", "text": "ידוהואו מיופרו ותקנו לכהו"}, {"option_id": "opt_c", "text": "ידו הוא מאפדו ומתקנו לכהן"}, {"option_id": "opt_d", "text": "ידו הוא מאפרו ומתקנו לכהן"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1727,964,391/full/0/default.jpg", "crop_region": {"h": 391, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2839, "target_y_rel": 0.3529, "w": 964, "x": 1412, "y": 1727}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2839, "y": 0.3529}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1891,1939,480,181/full/0/default.jpg", "next_line_start_crop_region": {"h": 181, "img_h": 6516, "img_w": 4816, "w": 480, "x": 1891, "y": 1939}, "next_line_id": "L054"}, {"review_id": "rev_00103", "line_id": "L104", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 21, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "לעדדקסיאות שקורין אינו"}, {"option_id": "opt_b", "text": "לערדקם ייות שקורין אינא"}, {"option_id": "opt_c", "text": "לערקסייות שקורין אינצ"}, {"option_id": "opt_d", "text": "לערדקם ייוות שקורין איני"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2631,921,406/full/0/default.jpg", "crop_region": {"h": 406, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3005, "target_y_rel": 0.3621, "w": 921, "x": 335, "y": 2631}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3005, "y": 0.3621}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/593,2837,226,204/full/0/default.jpg", "next_line_start_crop_region": {"h": 204, "img_h": 6516, "img_w": 4816, "w": 226, "x": 593, "y": 2837}, "next_line_id": "L105"}, {"review_id": "rev_00081", "line_id": "L082", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 40, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כתב ניכר ומפורש על שמות"}, {"option_id": "opt_b", "text": "כתב נבר ומפורש על שאות"}, {"option_id": "opt_c", "text": "כתב נבד ומפודש על שמות"}, {"option_id": "opt_d", "text": "כתב נצר ומפורש על שמות"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4900,989,428/full/0/default.jpg", "crop_region": {"h": 428, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2991, "target_y_rel": 0.285, "w": 989, "x": 1387, "y": 4900}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2991, "y": 0.285}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1861,5096,500,240/full/0/default.jpg", "next_line_start_crop_region": {"h": 240, "img_h": 6516, "img_w": 4816, "w": 500, "x": 1861, "y": 5096}, "next_line_id": "L083"}, {"review_id": "rev_00037", "line_id": "L038", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 38, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "קצות רחבו של אפוד שלא"}, {"option_id": "opt_b", "text": "קעות רחבו של יופור שלא"}, {"option_id": "opt_c", "text": "קצות רחבו של יופוד שלא"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4573,1005,405/full/0/default.jpg", "crop_region": {"h": 405, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3086, "target_y_rel": 0.358, "w": 1005, "x": 2517, "y": 4573}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3086, "y": 0.358}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2990,4774,502,207/full/0/default.jpg", "next_line_start_crop_region": {"h": 207, "img_h": 6516, "img_w": 4816, "w": 502, "x": 2990, "y": 4774}, "next_line_id": "L039"}, {"review_id": "rev_00104", "line_id": "L105", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 22, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "א בלשון לעו"}, {"option_id": "opt_b", "text": "ש בלשון לעו"}, {"option_id": "opt_c", "text": "שא בלשון לעז"}, {"option_id": "opt_d", "text": "אינצינשיירש בלשון לעז"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2744,910,317/full/0/default.jpg", "crop_region": {"h": 317, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.429, "target_y_rel": 0.4006, "w": 910, "x": 335, "y": 2744}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.429, "y": 0.4006}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/592,2859,221,201/full/0/default.jpg", "next_line_start_crop_region": {"h": 201, "img_h": 6516, "img_w": 4816, "w": 221, "x": 592, "y": 2859}, "next_line_id": "L106"}, {"review_id": "rev_00120", "line_id": "L121", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 38, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "שה שרשרו"}, {"option_id": "opt_b", "text": "שה שדשרו"}, {"option_id": "opt_c", "text": "לך לכשתעשה שרשרות מו"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/328,4350,917,416/full/0/default.jpg", "crop_region": {"h": 416, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3173, "target_y_rel": 0.3534, "w": 917, "x": 328, "y": 4350}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3173, "y": 0.3534}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/751,4563,451,204/full/0/default.jpg", "next_line_start_crop_region": {"h": 204, "img_h": 6516, "img_w": 4816, "w": 451, "x": 751, "y": 4563}, "next_line_id": "L122"}, {"review_id": "rev_00003", "line_id": "L004", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 4, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "חוטין של תכלת וחוט של וס"}, {"option_id": "opt_b", "text": "חוטין של תנלת וחוט של ו"}, {"option_id": "opt_c", "text": "חוטין של תכלת וחוט של זה"}, {"option_id": "opt_d", "text": "חוטין של תכלת וחוט של ז"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,947,998,374/full/0/default.jpg", "crop_region": {"h": 374, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3235, "target_y_rel": 0.2807, "w": 998, "x": 2528, "y": 947}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3235, "y": 0.2807}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3022,1135,495,187/full/0/default.jpg", "next_line_start_crop_region": {"h": 187, "img_h": 6516, "img_w": 4816, "w": 495, "x": 3022, "y": 1135}, "next_line_id": "L005"}, {"review_id": "rev_00100", "line_id": "L101", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 18, "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "חוטין ולא מעשה נקבים וכפ"}, {"option_id": "opt_b", "text": "חוטן וליו"}, {"option_id": "opt_c", "text": "חוטין וליו"}, {"option_id": "opt_d", "text": "חוטין ולא"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2326,914,404/full/0/default.jpg", "crop_region": {"h": 404, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3342, "target_y_rel": 0.3342, "w": 914, "x": 335, "y": 2326}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3342, "y": 0.3342}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/855,2540,381,187/full/0/default.jpg", "next_line_start_crop_region": {"h": 187, "img_h": 6516, "img_w": 4816, "w": 381, "x": 855, "y": 2540}, "next_line_id": "L102"}, {"review_id": "rev_00023", "line_id": "L024", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 24, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "כהן היו מחוברות בחשב שת"}, {"option_id": "opt_b", "text": "כהן היו מחוברות בחשב ש"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3174,994,361/full/0/default.jpg", "crop_region": {"h": 361, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3186, "target_y_rel": 0.3352, "w": 994, "x": 2528, "y": 3174}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3186, "y": 0.3352}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2990,3350,491,187/full/0/default.jpg", "next_line_start_crop_region": {"h": 187, "img_h": 6516, "img_w": 4816, "w": 491, "x": 2990, "y": 3350}, "next_line_id": "L025"}, {"review_id": "rev_00090", "line_id": "L091", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 3, "line_in_column": 8, "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "שיראה הק שבטים כתובים"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,1312,910,406/full/0/default.jpg", "crop_region": {"h": 406, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3325, "target_y_rel": 0.335, "w": 910, "x": 335, "y": 1312}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3325, "y": 0.335}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/935,1516,283,201/full/0/default.jpg", "next_line_start_crop_region": {"h": 201, "img_h": 6516, "img_w": 4816, "w": 283, "x": 935, "y": 1516}, "next_line_id": "L092"}, {"review_id": "rev_00056", "line_id": "L057", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 15, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "מעשה חשב ואחמשת וים"}, {"option_id": "opt_b", "text": "מעשה חשב ומחוישת וויס"}, {"option_id": "opt_c", "text": "מעשה חשב ומחמשת מינ"}, {"option_id": "opt_d", "text": "מעשה חשב ואחושת וים"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2123,964,384/full/0/default.jpg", "crop_region": {"h": 384, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2865, "target_y_rel": 0.3698, "w": 964, "x": 1412, "y": 2123}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2865, "y": 0.3698}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1886,2327,488,182/full/0/default.jpg", "next_line_start_crop_region": {"h": 182, "img_h": 6516, "img_w": 4816, "w": 488, "x": 1886, "y": 2327}, "next_line_id": "L058"}, {"review_id": "rev_00076", "line_id": "L077", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 35, "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "ופתוחים פתוחי חותם כתס"}, {"option_id": "opt_b", "text": "ופתוחים פתוחי חותם כתר"}, {"option_id": "opt_c", "text": "ופתוחים פתוחי חותם כתם"}, {"option_id": "opt_d", "text": "ופתוחינ פתוחי חותם כתס"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4372,964,401/full/0/default.jpg", "crop_region": {"h": 401, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3292, "target_y_rel": 0.3566, "w": 964, "x": 1412, "y": 4372}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3292, "y": 0.3566}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1866,4589,487,181/full/0/default.jpg", "next_line_start_crop_region": {"h": 181, "img_h": 6516, "img_w": 4816, "w": 487, "x": 1866, "y": 4589}, "next_line_id": "L078"}, {"review_id": "rev_00016", "line_id": "L017", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 17, "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "אריגת שתי קירות שיוץ עוד"}, {"option_id": "opt_b", "text": "אריגת שתי קירות שאין צור"}, {"option_id": "opt_c", "text": "אריגת שתי קירות שאיץ עוד"}, {"option_id": "opt_d", "text": "אריגת שתי קירות שאין צו"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2442,994,426/full/0/default.jpg", "crop_region": {"h": 426, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3099, "target_y_rel": 0.3451, "w": 994, "x": 2528, "y": 2442}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3099, "y": 0.3451}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3015,2670,491,198/full/0/default.jpg", "next_line_start_crop_region": {"h": 198, "img_h": 6516, "img_w": 4816, "w": 491, "x": 3015, "y": 2670}, "next_line_id": "L018"}, {"review_id": "rev_00029", "line_id": "L030", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 30, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "לטבעות החשן נאחזין מלם"}, {"option_id": "opt_b", "text": "לטבעות החשן נאחזין מלס"}, {"option_id": "opt_c", "text": "לטבעות החשן ניוחזין מלם"}, {"option_id": "opt_d", "text": "לטבעות החשן נאחזין מלפ"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3747,994,409/full/0/default.jpg", "crop_region": {"h": 409, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2885, "target_y_rel": 0.3521, "w": 994, "x": 2528, "y": 3747}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2885, "y": 0.3521}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2990,3961,495,198/full/0/default.jpg", "next_line_start_crop_region": {"h": 198, "img_h": 6516, "img_w": 4816, "w": 495, "x": 2990, "y": 3961}, "next_line_id": "L031"}, {"review_id": "rev_00042", "line_id": "L043", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 1, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "באקום ויעה ליו למעלה מיום"}, {"option_id": "opt_b", "text": "במקום ויעה ליו למעלה מיום"}, {"option_id": "opt_c", "text": "במקום זיעה לא למעלה מיום"}, {"option_id": "opt_d", "text": "במקום זיעה לא למעלה מאצ"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,514,975,494/full/0/default.jpg", "crop_region": {"h": 494, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3097, "target_y_rel": 0.4332, "w": 975, "x": 1412, "y": 514}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3097, "y": 0.4332}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1911,814,469,187/full/0/default.jpg", "next_line_start_crop_region": {"h": 187, "img_h": 6516, "img_w": 4816, "w": 469, "x": 1911, "y": 814}, "next_line_id": "L044"}, {"review_id": "rev_00005", "line_id": "L006", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 6, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "ארגמן וכן בתולעת שני וע"}, {"option_id": "opt_b", "text": "יורגוין וכן בתולעת שני וכוס"}, {"option_id": "opt_c", "text": "יורגוין וכן בתולעת שני וכן"}, {"option_id": "opt_d", "text": "יורגון וכן בתולעת שני וכן"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1132,994,400/full/0/default.jpg", "crop_region": {"h": 400, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3375, "target_y_rel": 0.3275, "w": 994, "x": 2528, "y": 1132}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3375, "y": 0.3275}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3021,1320,488,213/full/0/default.jpg", "next_line_start_crop_region": {"h": 213, "img_h": 6516, "img_w": 4816, "w": 488, "x": 3021, "y": 1320}, "next_line_id": "L007"}, {"review_id": "rev_00021", "line_id": "L022", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 22, "review_mode": "full_line_audit_with_disagreement", "options": [{"option_id": "opt_a", "text": "עאודה לו מלמעלה דוגות סי"}, {"option_id": "opt_b", "text": "צמודה לו מלמעלה דוגמת סי"}, {"option_id": "opt_c", "text": "עאודה לו מלמעלה דוגוות סי"}, {"option_id": "opt_d", "text": "צמודה לו מלמעלה רוגאת סי"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2969,994,375/full/0/default.jpg", "crop_region": {"h": 375, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.36, "target_y_rel": 0.3387, "w": 994, "x": 2528, "y": 2969}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.36, "y": 0.3387}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3099,3177,366,159/full/0/default.jpg", "next_line_start_crop_region": {"h": 159, "img_h": 6516, "img_w": 4816, "w": 366, "x": 3099, "y": 3177}, "next_line_id": "L023"}, {"review_id": "rev_00075", "line_id": "L076", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 2, "line_in_column": 34, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "מעצד כל אלה דבוקים ופתו"}, {"option_id": "opt_b", "text": "מעצר כל יולה דבוקים ופתס"}, {"option_id": "opt_c", "text": "מעצד כל יולה דבוקינ ופתם"}, {"option_id": "opt_d", "text": "ומעצר כל יולה דבוקים ופת"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4263,964,415/full/0/default.jpg", "crop_region": {"h": 415, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.2988, "target_y_rel": 0.3422, "w": 964, "x": 1412, "y": 4263}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.2988, "y": 0.3422}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1875,4482,485,198/full/0/default.jpg", "next_line_start_crop_region": {"h": 198, "img_h": 6516, "img_w": 4816, "w": 485, "x": 1875, "y": 4482}, "next_line_id": "L077"}, {"review_id": "rev_00004", "line_id": "L005", "folio_id": "bsb-cod-hebr-5-1-72r", "tradition": "ashkenazi", "column": 1, "line_in_column": 5, "review_mode": "disagreement_only", "options": [{"option_id": "opt_a", "text": "זהב עם שש חוטין של יורגוי"}, {"option_id": "opt_b", "text": "זהב עם שש חוטין של ארגמ"}, {"option_id": "opt_c", "text": "והב עם שש חוטץ של יורפו"}, {"option_id": "opt_d", "text": "והב עם שש חוטץ של יורגוי"}], "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1021,998,408/full/0/default.jpg", "crop_region": {"h": 408, "img_h": 6516, "img_w": 4816, "target_h_rel": 0.3064, "target_y_rel": 0.3554, "w": 998, "x": 2528, "y": 1021}, "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg", "target_rel": {"h": 0.3064, "y": 0.3554}, "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3022,1230,498,201/full/0/default.jpg", "next_line_start_crop_region": {"h": 201, "img_h": 6516, "img_w": 4816, "w": 498, "x": 3022, "y": 1230}, "next_line_id": "L006"}]};</script>
+<script>
+(function () {
+  "use strict";
+
+  const HEBREW_LABELS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ז׳", "ח׳", "ט׳"];
+  const FINAL_FOLD = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+
+  const state = {
+    pack: null,
+    index: 0,
+    decisions: {},
+    zoom: 1.0,
+    invert: false,
+    highContrast: false,
+    showTargetGuide: true,
+    startedAtMs: null,
+    timerHandle: null,
+    localMasterUrl: null,
+    masterImgCache: {}, // url -> Promise<HTMLImageElement>
+  };
+
+  const elStage = document.getElementById("stage");
+  const elPackFile = document.getElementById("packFile");
+  const elLocalMasterFile = document.getElementById("localMasterFile");
+  const elBtnExport = document.getElementById("btnExport");
+  const elBtnJump = document.getElementById("btnJumpUnresolved");
+  const elStatProgress = document.getElementById("statProgress");
+  const elStatDisagree = document.getElementById("statDisagree");
+  const elStatAudit = document.getElementById("statAudit");
+  const elStatTimer = document.getElementById("statTimer");
+  const elApprovalBadge = document.getElementById("approvalBadge");
+
+  function elapsedSeconds() {
+    if (!state.startedAtMs) return 0;
+    return Math.max(0, Math.floor((Date.now() - state.startedAtMs) / 1000));
+  }
+
+  function formatTimer(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return m + ":" + s;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function isLocalCropPath(url) {
+    return typeof url === "string" && /^crops\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(url);
+  }
+
+  function isSafeImageSrc(url) {
+    if (!url || typeof url !== "string") return false;
+    return (
+      url.startsWith("https://") ||
+      url.startsWith("/api/v5/image-proxy?") ||
+      url.startsWith("blob:") ||
+      isLocalCropPath(url)
+    );
+  }
+
+  function normDiffChar(ch) {
+    return FINAL_FOLD[ch] || ch;
+  }
+
+  /**
+   * Align char array `a` against char array `b` using Levenshtein DP and return
+   * a boolean mask marking every index in `a` that does NOT align to an equal char in `b`.
+   */
+  function diffMaskAgainst(a, b) {
+    const m = a.length;
+    const n = b.length;
+    const dp = new Array(m + 1);
+    for (let i = 0; i <= m; i++) {
+      dp[i] = new Int32Array(n + 1);
+      dp[i][0] = i;
+    }
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= m; i++) {
+      const ca = normDiffChar(a[i - 1]);
+      for (let j = 1; j <= n; j++) {
+        const cost = ca === normDiffChar(b[j - 1]) ? 0 : 1;
+        let best = dp[i - 1][j - 1] + cost;
+        const del = dp[i - 1][j] + 1;
+        const ins = dp[i][j - 1] + 1;
+        if (del < best) best = del;
+        if (ins < best) best = ins;
+        dp[i][j] = best;
+      }
+    }
+
+    const mask = new Array(m).fill(true);
+    let i = m;
+    let j = n;
+    while (i > 0 && j > 0) {
+      const ca = normDiffChar(a[i - 1]);
+      const cb = normDiffChar(b[j - 1]);
+      if (ca === cb && dp[i][j] === dp[i - 1][j - 1]) {
+        mask[i - 1] = false;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j - 1] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+        j -= 1;
+      } else if (dp[i][j] === dp[i - 1][j] + 1) {
+        mask[i - 1] = true;
+        i -= 1;
+      } else {
+        j -= 1;
+      }
+    }
+    return mask;
+  }
+
+  /**
+   * True DP alignment diff highlighter: highlights ONLY characters that differ
+   * from at least one competing reading (insertions/deletions never shift the rest of the line).
+   */
+  function highlightDiffs(text, allTexts) {
+    if (!allTexts || allTexts.length <= 1) return escapeHtml(text);
+    const chars = Array.from(text);
+    const differs = new Array(chars.length).fill(false);
+
+    for (let k = 0; k < allTexts.length; k++) {
+      if (allTexts[k] === text) continue;
+      const other = Array.from(allTexts[k] || "");
+      const mask = diffMaskAgainst(chars, other);
+      for (let i = 0; i < chars.length; i++) {
+        if (mask[i]) differs[i] = true;
+      }
+    }
+
+    let html = "";
+    let inMark = false;
+    for (let i = 0; i < chars.length; i++) {
+      const safe = escapeHtml(chars[i]);
+      if (differs[i] && !inMark) {
+        html += '<mark class="diff-char">';
+        inMark = true;
+      } else if (!differs[i] && inMark) {
+        html += "</mark>";
+        inMark = false;
+      }
+      html += safe;
+    }
+    if (inMark) html += "</mark>";
+    return html;
+  }
+
+  function loadImageCached(src) {
+    if (!state.masterImgCache[src]) {
+      state.masterImgCache[src] = new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = (e) => {
+          delete state.masterImgCache[src];
+          reject(e);
+        };
+        img.src = src;
+      });
+    }
+    return state.masterImgCache[src];
+  }
+
+  function resolvedCount() {
+    if (!state.pack) return 0;
+    return state.pack.items.filter((it) => {
+      const d = state.decisions[it.review_id];
+      return d && typeof d.final_text === "string" && d.final_text.trim().length > 0;
+    }).length;
+  }
+
+  function updateHeader() {
+    if (!state.pack) return;
+    const total = state.pack.items.length;
+    const done = resolvedCount();
+    const auditCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("full_line_audit")
+    ).length;
+    const disagreeCount = state.pack.items.filter((it) =>
+      String(it.review_mode || "").includes("disagreement")
+    ).length;
+
+    elStatProgress.textContent = done + " / " + total;
+    elStatDisagree.textContent = String(disagreeCount);
+    elStatAudit.textContent = String(auditCount);
+    elStatTimer.textContent = formatTimer(elapsedSeconds());
+    elBtnExport.disabled = total === 0;
+    elBtnJump.disabled = done >= total;
+
+    if (total > 0 && done === total) {
+      elApprovalBadge.textContent = "מאושר (0 סימונים פתוחים)";
+      elApprovalBadge.className = "approval-status approval-ready";
+    } else {
+      elApprovalBadge.textContent = "ממתין לאישור (" + (total - done) + " פתוחים)";
+      elApprovalBadge.className = "approval-status approval-pending";
+    }
+  }
+
+  function buildTargetGuideHtml(targetRel) {
+    if (!state.showTargetGuide || !targetRel) return "";
+    const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+    const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+    return (
+      '<div class="target-guide-band" style="top:' +
+      topPct.toFixed(2) +
+      "%;height:" +
+      hPct.toFixed(2) +
+      '%;"><span class="target-guide-tag">השורה לבדיקה</span></div>'
+    );
+  }
+
+  function renderCssFallbackCrop(container, imgSrc, region, targetRel, filterCss) {
+    const viewW = Math.min(920, Math.max(460, container.clientWidth - 28 || 820));
+    const scale = viewW / Math.max(1, region.w);
+    const viewH = Math.max(90, Math.round(region.h * scale));
+    const fullW = Math.round(region.img_w * scale);
+    const fullH = Math.round(region.img_h * scale);
+    const offX = -Math.round(region.x * scale);
+    const offY = -Math.round(region.y * scale);
+    container.innerHTML =
+      '<div class="crop-stage-wrap" style="transform:scale(' +
+      state.zoom +
+      ');">' +
+      '<div class="css-crop-viewport" style="width:' +
+      viewW +
+      "px;height:" +
+      viewH +
+      'px;">' +
+      '<img src="' +
+      escapeHtml(imgSrc) +
+      '" alt="חיתוך 3 שורות מכתב היד" style="left:' +
+      offX +
+      "px;top:" +
+      offY +
+      "px;width:" +
+      fullW +
+      "px;height:" +
+      fullH +
+      "px;filter:" +
+      filterCss +
+      ';" />' +
+      buildTargetGuideHtml(targetRel) +
+      "</div></div>";
+  }
+
+  function mountCropView(item, filterCss) {
+    const frame = document.getElementById("cropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.crop_url || "");
+    const region = item.crop_region || null;
+    const targetRel = item.target_rel || (region ? { y: region.target_y_rel, h: region.target_h_rel } : null);
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    // Case 1: Direct IIIF region URL OR local offline bundle JPEG (crops/rev_XXXXX.jpg)
+    if ((cropUrl.startsWith("https://") || isLocalCropPath(cropUrl)) && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<div class="crop-stage-wrap" style="transform:scale(' +
+        state.zoom +
+        ');">' +
+        '<img id="cropImg" src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך 3 שורות מכתב היד" style="filter:' +
+        filterCss +
+        ';" />' +
+        buildTargetGuideHtml(targetRel) +
+        "</div>";
+      return;
+    }
+
+    // Case 2: OPenn / master image with crop_region (on-the-fly canvas crop or CSS fallback)
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך מוגדל (3 שורות הקשר)...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            // 2x-3x master magnification (up to 2800px) so fine strokes like ד/ר and ב/כ remain crisp
+            const outW = Math.min(2800, Math.max(Math.round(rw * 2), 1600));
+            const outH = Math.max(90, Math.round((rh / Math.max(1, rw)) * outW));
+
+            const wrap = document.createElement("div");
+            wrap.className = "crop-stage-wrap";
+            wrap.style.transform = "scale(" + state.zoom + ")";
+
+            const canvas = document.createElement("canvas");
+            canvas.id = "cropCanvas";
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            wrap.appendChild(canvas);
+
+            if (state.showTargetGuide && targetRel) {
+              const band = document.createElement("div");
+              band.className = "target-guide-band";
+              const topPct = Math.max(0, Math.min(95, Number(targetRel.y || 0) * 100));
+              const hPct = Math.max(8, Math.min(100 - topPct, Number(targetRel.h || 0.33) * 100));
+              band.style.top = topPct.toFixed(2) + "%";
+              band.style.height = hPct.toFixed(2) + "%";
+              const tag = document.createElement("span");
+              tag.className = "target-guide-tag";
+              tag.textContent = "השורה לבדיקה";
+              band.appendChild(tag);
+              wrap.appendChild(band);
+            }
+            frame.innerHTML = "";
+            frame.appendChild(wrap);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+            } else {
+              frame.innerHTML =
+                '<span class="crop-placeholder">לא ניתן לטעון את תמונת המקור מהשרת. ניתן לטעון תמונת master מקומית דרך כפתור "טען תמונת master מקומית".</span>';
+            }
+          });
+        return;
+      }
+
+      // Direct offline file:// fallback using pure CSS viewport clipping (no CORS needed)
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, targetRel, filterCss);
+        return;
+      }
+    }
+
+    frame.innerHTML =
+      '<span class="crop-placeholder">אין קישור תמונה או קואורדינטות חיתוך לפריט זה (' +
+      escapeHtml(item.folio_id || "") +
+      " · " +
+      escapeHtml(item.line_id || "") +
+      ")</span>";
+  }
+
+  function mountNextLineStartCrop(item, filterCss) {
+    const frame = document.getElementById("nextLineCropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.next_line_start_crop_url || "");
+    const region = item.next_line_start_crop_region || null;
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    if ((cropUrl.startsWith("https://") || isLocalCropPath(cropUrl)) && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<img src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט)" style="filter:' +
+        filterCss +
+        ';" />';
+      return;
+    }
+
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך תחילת השורה הבאה...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            const outW = Math.min(1200, Math.max(Math.round(rw * 2), 600));
+            const outH = Math.max(48, Math.round((rh / Math.max(1, rw)) * outW));
+            const canvas = document.createElement("canvas");
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            frame.innerHTML = "";
+            frame.appendChild(canvas);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+            } else {
+              frame.innerHTML = '<span class="crop-placeholder">לא ניתן לטעון חיתוך של תחילת השורה הבאה.</span>';
+            }
+          });
+        return;
+      }
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+        return;
+      }
+    }
+    frame.innerHTML = '<span class="crop-placeholder">אין חיתוך תמונה לתחילת השורה הבאה.</span>';
+  }
+
+  function renderCurrent() {
+    updateHeader();
+    if (!state.pack || !state.pack.items.length) {
+      elStage.innerHTML = '<div class="empty-state">אין פריטים לבדיקה בחבילה זו.</div>';
+      return;
+    }
+
+    const item = state.pack.items[state.index];
+    const dec = state.decisions[item.review_id] || null;
+    const isAudit = String(item.review_mode || "").includes("full_line_audit");
+    const hasDisagreement = String(item.review_mode || "").includes("disagreement");
+    const allTexts = (item.options || []).map((o) => o.text || "");
+    const editorVal = dec ? dec.final_text : (allTexts[0] || "");
+
+    const filterCss =
+      (state.invert ? "invert(1) " : "") +
+      (state.highContrast ? "contrast(1.45) " : "");
+
+    const bannerClass = isAudit ? "mode-banner mode-audit" : "mode-banner mode-disagreement";
+    const bannerLabel = isAudit
+      ? (hasDisagreement
+          ? "ביקורת שורה מלאה (מדגם 10%) + מחלוקת מנועים: אמת את כל השורה מול הצילום"
+          : "ביקורת שורה מלאה (מדגם 10%): אמת את השורה כולה אות-באות מול הצילום")
+      : "בדיקת מחלוקת עיוורת: השווה בין הקריאות המוצעות (האותיות השונות מודגשות) או תקן ידנית";
+
+    const locParts = [escapeHtml(item.folio_id || ""), escapeHtml(item.line_id || "")];
+    if (item.column) locParts.push("טור " + escapeHtml(String(item.column)));
+    if (item.line_in_column) locParts.push("שורה " + escapeHtml(String(item.line_in_column)));
+
+    const optionsHtml = (item.options || [])
+      .map((opt, i) => {
+        const label = "אפשרות " + (HEBREW_LABELS[i] || String(i + 1));
+        const isSel = dec && dec.chosen_option_id === opt.option_id && !dec.edited;
+        return (
+          '<button type="button" class="option-btn' +
+          (isSel ? " selected" : "") +
+          '" data-opt-id="' +
+          escapeHtml(opt.option_id) +
+          '" data-opt-idx="' +
+          i +
+          '">' +
+          '<span class="option-key">[' +
+          (i + 1) +
+          "] " +
+          label +
+          "</span>" +
+          '<span class="hebrew-line">' +
+          highlightDiffs(opt.text || "", allTexts) +
+          "</span></button>"
+        );
+      })
+      .join("");
+
+    const curFlags = (dec && Array.isArray(dec.diplomatic_flags)) ? dec.diplomatic_flags : [];
+    const hasNextCrop = Boolean(item.next_line_start_crop_url || item.next_line_start_crop_region);
+    const nextLineHtml = hasNextCrop
+      ? '<div class="next-line-preview"><span>חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט — לזיהוי ראשית מילה ⟦⟧ בסוף שורה' +
+        (item.next_line_id ? " · " + escapeHtml(item.next_line_id) : "") +
+        '):</span><div id="nextLineCropFrame" class="next-line-crop-frame"></div></div>'
+      : "";
+
+    elStage.innerHTML =
+      '<div class="' +
+      bannerClass +
+      '"><span>' +
+      bannerLabel +
+      "</span><span>פריט " +
+      (state.index + 1) +
+      " מתוך " +
+      state.pack.items.length +
+      " · " +
+      locParts.join(" / ") +
+      "</span></div>" +
+      '<div class="crop-controls">' +
+      '<button type="button" id="btnZoomIn">הגדל +</button>' +
+      '<button type="button" id="btnZoomOut">הקטן −</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 1.0 ? ' active-toggle' : '') + '" data-zoom="1">1×</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 2.0 ? ' active-toggle' : '') + '" data-zoom="2">2×</button>' +
+      '<button type="button" class="zoom-preset' + (state.zoom === 3.0 ? ' active-toggle' : '') + '" data-zoom="3">3×</button>' +
+      '<button type="button" id="btnInvert"' +
+      (state.invert ? ' class="active-toggle"' : "") +
+      '>הפוך צבעים</button>' +
+      '<button type="button" id="btnContrast"' +
+      (state.highContrast ? ' class="active-toggle"' : "") +
+      '>ניגודיות גבוהה</button>' +
+      '<button type="button" id="btnGuide"' +
+      (state.showTargetGuide ? ' class="active-toggle"' : "") +
+      '>מסגרת שורה</button>' +
+      '<span class="crop-caption">חיתוך הקשר בהגדלה (שורה מעל + שורת מטרה + שורה מתחת · זום ' + state.zoom.toFixed(1) + '×)</span>' +
+      "</div>" +
+      '<div id="cropFrame" class="crop-frame"></div>' +
+      nextLineHtml +
+      '<div class="option-list">' +
+      optionsHtml +
+      "</div>" +
+      '<div class="editor-box">' +
+      '<label for="customReading">תעתיק דיפלומטי סופי לאישור (שכבה דיפלומטית בלבד — ללא נרמול וללא פתיחת ראשי תיבות):</label>' +
+      '<input id="customReading" class="editor-input" type="text" value="' +
+      escapeHtml(editorVal) +
+      '" />' +
+      '<div class="flag-bar">' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("anticipation") ? ' flagged-on' : '') + '" data-flag="anticipation" data-ins=" ⟦⟧">ראשית מילה (⟦⟧)</button>' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("linefiller") ? ' flagged-on' : '') + '" data-flag="linefiller" data-ins=" ~">מילוי (~)</button>' +
+      '<button type="button" class="flag-btn' + (curFlags.includes("uncertain") ? ' flagged-on' : '') + '" data-flag="uncertain" data-ins="[?]">לא ודאי ([?])</button>' +
+      "</div>" +
+      '<div class="quick-marks">' +
+      '<button type="button" data-ins="[שם:יי]">[שם:יי] סימן השם</button>' +
+      '<button type="button" data-ins="[שם:משולש]">[שם:משולש] משולש</button>' +
+      '<button type="button" data-ins="‿">‿ מילים מחוברות</button>' +
+      '<button type="button" data-ins="<>">&lt;&gt; תוספת בין השיטים</button>' +
+      '<button type="button" data-ins="⟨⟩">⟨⟩ תיקון מעל השורה</button>' +
+      '<button type="button" data-ins="̅">̅ קיצור בקו</button>' +
+      '<button type="button" data-ins="׳">׳ גרש</button>' +
+      '<button type="button" data-ins="״">״ גרשיים</button>' +
+      '<button type="button" data-ins="{}">{} מחיקה</button>' +
+      '<button type="button" data-ins="[...]">[...] נזק</button>' +
+      "</div></div>" +
+      '<div class="nav-footer">' +
+      '<div><button type="button" id="btnPrev"' +
+      (state.index === 0 ? " disabled" : "") +
+      '>הקודם</button> <button type="button" id="btnNext"' +
+      (state.index >= state.pack.items.length - 1 ? " disabled" : "") +
+      ">הבא</button></div>" +
+      '<button type="button" id="btnConfirm" class="primary">אשר שורה זו ועבור לבאה (Enter)</button>' +
+      "</div>" +
+      '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
+
+    mountCropView(item, filterCss);
+    mountNextLineStartCrop(item, filterCss);
+
+    document.getElementById("btnZoomIn").onclick = () => {
+      state.zoom = Math.min(4.0, +(state.zoom + 0.25).toFixed(2));
+      renderCurrent();
+    };
+    document.getElementById("btnZoomOut").onclick = () => {
+      state.zoom = Math.max(0.75, +(state.zoom - 0.25).toFixed(2));
+      renderCurrent();
+    };
+    elStage.querySelectorAll(".zoom-preset").forEach((btn) => {
+      btn.onclick = () => {
+        state.zoom = Number(btn.getAttribute("data-zoom") || 1);
+        renderCurrent();
+      };
+    });
+    document.getElementById("btnInvert").onclick = () => {
+      state.invert = !state.invert;
+      renderCurrent();
+    };
+    document.getElementById("btnContrast").onclick = () => {
+      state.highContrast = !state.highContrast;
+      renderCurrent();
+    };
+    document.getElementById("btnGuide").onclick = () => {
+      state.showTargetGuide = !state.showTargetGuide;
+      renderCurrent();
+    };
+
+    const elInput = document.getElementById("customReading");
+    elStage.querySelectorAll(".option-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute("data-opt-idx"));
+        const opt = item.options[idx];
+        elInput.value = opt.text || "";
+        const prevFlags = (state.decisions[item.review_id] && state.decisions[item.review_id].diplomatic_flags) || [];
+        state.decisions[item.review_id] = {
+          chosen_option_id: opt.option_id,
+          final_text: opt.text || "",
+          edited: false,
+          diplomatic_flags: prevFlags,
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        renderCurrent();
+      };
+    });
+
+    elStage.querySelectorAll(".flag-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const flagName = btn.getAttribute("data-flag") || "";
+        const tok = btn.getAttribute("data-ins") || "";
+        const cur = state.decisions[item.review_id] || {
+          chosen_option_id: "custom_edit",
+          final_text: elInput.value,
+          edited: true,
+          diplomatic_flags: [],
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        const flags = new Set(Array.isArray(cur.diplomatic_flags) ? cur.diplomatic_flags : []);
+        if (flags.has(flagName)) {
+          flags.delete(flagName);
+        } else {
+          flags.add(flagName);
+          const pos = elInput.selectionStart ?? elInput.value.length;
+          const end = elInput.selectionEnd ?? pos;
+          if (flagName === "anticipation" && end > pos) {
+            elInput.value = elInput.value.slice(0, pos) + "⟦" + elInput.value.slice(pos, end) + "⟧" + elInput.value.slice(end);
+          } else if (tok && !elInput.value.includes(tok.trim())) {
+            elInput.value = elInput.value.slice(0, pos) + tok + elInput.value.slice(end);
+          }
+        }
+        cur.final_text = elInput.value;
+        cur.diplomatic_flags = Array.from(flags);
+        cur.edited = true;
+        state.decisions[item.review_id] = cur;
+        renderCurrent();
+      };
+    });
+
+    elStage.querySelectorAll(".quick-marks button").forEach((btn) => {
+      btn.onclick = () => {
+        const tok = btn.getAttribute("data-ins") || "";
+        const pos = elInput.selectionStart ?? elInput.value.length;
+        const end = elInput.selectionEnd ?? pos;
+        elInput.value = elInput.value.slice(0, pos) + tok + elInput.value.slice(end);
+        elInput.focus();
+      };
+    });
+
+    document.getElementById("btnPrev").onclick = () => {
+      if (state.index > 0) {
+        state.index -= 1;
+        renderCurrent();
+      }
+    };
+    document.getElementById("btnNext").onclick = () => {
+      if (state.index < state.pack.items.length - 1) {
+        state.index += 1;
+        renderCurrent();
+      }
+    };
+    document.getElementById("btnConfirm").onclick = () => confirmAndAdvance(elInput.value);
+  }
+
+  function confirmAndAdvance(textValue) {
+    if (!state.pack || !state.pack.items.length) return;
+    const item = state.pack.items[state.index];
+    const trimmed = String(textValue || "").trim();
+    if (!trimmed) return;
+    const matchedOpt = (item.options || []).find((o) => (o.text || "").trim() === trimmed);
+    const prevFlags = (state.decisions[item.review_id] && state.decisions[item.review_id].diplomatic_flags) || [];
+    state.decisions[item.review_id] = {
+      chosen_option_id: matchedOpt ? matchedOpt.option_id : "custom_edit",
+      final_text: trimmed,
+      edited: !matchedOpt,
+      diplomatic_flags: prevFlags,
+      review_mode: item.review_mode,
+      resolved_at_sec: elapsedSeconds(),
+    };
+    if (state.index < state.pack.items.length - 1) {
+      state.index += 1;
+    }
+    renderCurrent();
+  }
+
+  function loadPack(jsonObj) {
+    if (!jsonObj || !Array.isArray(jsonObj.items)) {
+      elStage.innerHTML = '<div class="empty-state">מבנה קובץ לא תקין: נדרש מערך items.</div>';
+      return;
+    }
+    state.pack = jsonObj;
+    state.index = 0;
+    state.decisions = {};
+    state.startedAtMs = Date.now();
+    if (state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(() => {
+      elStatTimer.textContent = formatTimer(elapsedSeconds());
+    }, 1000);
+    renderCurrent();
+  }
+
+  elPackFile.addEventListener("change", (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        loadPack(JSON.parse(String(reader.result || "{}")));
+      } catch (_err) {
+        elStage.innerHTML = '<div class="empty-state">שגיאה בפענוח קובץ ה-JSON.</div>';
+      }
+    };
+    reader.readAsText(f, "utf-8");
+  });
+
+  if (elLocalMasterFile) {
+    elLocalMasterFile.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      if (state.localMasterUrl) URL.revokeObjectURL(state.localMasterUrl);
+      state.localMasterUrl = URL.createObjectURL(f);
+      renderCurrent();
+    });
+  }
+
+  elBtnJump.addEventListener("click", () => {
+    if (!state.pack) return;
+    const idx = state.pack.items.findIndex((it) => !state.decisions[it.review_id]);
+    if (idx >= 0) {
+      state.index = idx;
+      renderCurrent();
+    }
+  });
+
+  elBtnExport.addEventListener("click", () => {
+    if (!state.pack) return;
+    const total = state.pack.items.length;
+    const done = resolvedCount();
+    const totalSec = elapsedSeconds();
+    const uniqueFolios = new Set(state.pack.items.map((it) => it.folio_id || ""));
+    const pagesCount = Math.max(1, uniqueFolios.size);
+    const elScholar = document.getElementById("scholarName");
+    const verifiedBy = elScholar ? String(elScholar.value || "").trim() || null : null;
+    const verifiedDate = new Date().toISOString().slice(0, 10);
+    const out = {
+      schema_version: "5.1",
+      blinded_review: true,
+      folio_id: state.pack.folio_id || null,
+      gt_status_before: state.pack.gt_status || "draft_agent_gt",
+      gt_status_after: (total > 0 && done === total && verifiedBy) ? "verified_diplomatic_gt" : "draft_agent_gt",
+      verified_by: verifiedBy,
+      verified_date: verifiedBy ? verifiedDate : null,
+      seed: state.pack.seed,
+      total_items: total,
+      resolved_items: done,
+      unresolved_flags: total - done,
+      approved: total > 0 && done === total,
+      elapsed_seconds: totalSec,
+      review_minutes_per_page: +(totalSec / 60.0 / pagesCount).toFixed(3),
+      decisions: state.pack.items.map((it) => {
+        const d = state.decisions[it.review_id] || null;
+        return {
+          review_id: it.review_id,
+          folio_id: it.folio_id,
+          line_id: it.line_id,
+          tradition: it.tradition,
+          review_mode: it.review_mode,
+          resolved: Boolean(d),
+          chosen_option_id: d ? d.chosen_option_id : null,
+          edited: d ? d.edited : false,
+          diplomatic_flags: d && Array.isArray(d.diplomatic_flags) ? d.diplomatic_flags : [],
+          diplomatic_gt_text: d ? d.final_text : null,
+        };
+      }),
+    };
+    const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    const fidSafe = state.pack.folio_id ? String(state.pack.folio_id).replace(/[^A-Za-z0-9._-]/g, "_") + "_" : "";
+    a.download = fidSafe + "verified_diplomatic_decisions.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    if (!state.pack || !state.pack.items.length) return;
+    const active = document.activeElement;
+    const isEditing = active && (active.id === "customReading" || active.id === "scholarName");
+
+    if (ev.key === "Enter" && !ev.shiftKey) {
+      if (active && active.id === "scholarName") return;
+      const inp = document.getElementById("customReading");
+      if (inp) {
+        ev.preventDefault();
+        confirmAndAdvance(inp.value);
+      }
+      return;
+    }
+    if (isEditing) return;
+
+    if (ev.key >= "1" && ev.key <= "9") {
+      const idx = Number(ev.key) - 1;
+      const item = state.pack.items[state.index];
+      if (item.options && item.options[idx]) {
+        const inp = document.getElementById("customReading");
+        if (inp) inp.value = item.options[idx].text || "";
+        state.decisions[item.review_id] = {
+          chosen_option_id: item.options[idx].option_id,
+          final_text: item.options[idx].text || "",
+          edited: false,
+          review_mode: item.review_mode,
+          resolved_at_sec: elapsedSeconds(),
+        };
+        renderCurrent();
+      }
+    } else if (ev.key === "ArrowLeft" && state.index < state.pack.items.length - 1) {
+      state.index += 1;
+      renderCurrent();
+    } else if (ev.key === "ArrowRight" && state.index > 0) {
+      state.index -= 1;
+      renderCurrent();
+    }
+  });
+  if (window.__EMBEDDED_REVIEW_PACK__) {
+    loadPack(window.__EMBEDDED_REVIEW_PACK__);
+  }
+})();
+</script>
+</body>
+</html>

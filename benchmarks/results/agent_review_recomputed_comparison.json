@@ -1,0 +1,2476 @@
+{
+  "agent_reviews_dir": "benchmarks/agent_reviews",
+  "distinct_reviewers_detected": [
+    "hark_agent_r2",
+    "hark_agent_review"
+  ],
+  "double_read_gate_summary": {
+    "accepted_high_confidence_agreements": 26,
+    "changed_chars_count": 0,
+    "changed_lines_count": 0,
+    "draft_char_change_rate": 0.0,
+    "escalated_to_scholar_count": 185,
+    "total_draft_chars": 30452
+  },
+  "evaluation_basis_label": "השוואה זו-לצד-זו: טיוטה מקורית מול טיוטה מתוקנת (agent_double_read — עדיין draft_agent_gt עד חתימת חוקר)",
+  "folios_with_agent_reviews": [
+    "bl-add-15250-198r",
+    "bl-add-15252-50r",
+    "bl-add-15283-30r",
+    "bl-add-15423-20r",
+    "bl-add-15423-21r",
+    "bl-add-15423-22r",
+    "bl-add-15423-23r",
+    "bl-add-26938-15r",
+    "bl-add-26938-16r",
+    "bl-add-26938-17r",
+    "bl-add-26973-20r",
+    "bl-add-26973-21r",
+    "bl-or-1467-58r",
+    "bl-or-2211-148r",
+    "bl-or-2211-149r",
+    "bsb-cod-hebr-2-98r",
+    "bsb-cod-hebr-5-1-72r",
+    "vat-ebr-30-50v"
+  ],
+  "folios_with_two_independent_readers": [
+    "bl-add-15250-198r",
+    "bl-add-15252-50r",
+    "bl-add-15283-30r",
+    "bl-add-15423-20r",
+    "bl-add-15423-21r",
+    "bl-add-15423-22r",
+    "bl-add-15423-23r",
+    "bl-add-26938-15r",
+    "bl-add-26938-16r",
+    "bl-add-26938-17r",
+    "bl-add-26973-20r",
+    "bl-add-26973-21r",
+    "bl-or-1467-58r",
+    "bl-or-2211-148r",
+    "bl-or-2211-149r",
+    "bsb-cod-hebr-2-98r",
+    "bsb-cod-hebr-5-1-72r",
+    "vat-ebr-30-50v"
+  ],
+  "gt_status": "draft_agent_gt",
+  "imported_decision_files": 36,
+  "schema_version": "5.1",
+  "side_by_side": {
+    "original_draft_gt": {
+      "models": {
+        "BiblIA_01": {
+          "by_genre": {
+            "biblical": {
+              "errors": 1354,
+              "letters_cer": 0.073563,
+              "ref_chars": 18406
+            },
+            "non_biblical": {
+              "errors": 1102,
+              "letters_cer": 0.214022,
+              "ref_chars": 5149
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "errors": 1009,
+              "letters_cer": 0.250746,
+              "ref_chars": 4024
+            },
+            "italian": {
+              "errors": 772,
+              "letters_cer": 0.085125,
+              "ref_chars": 9069
+            },
+            "oriental_genizah_yemenite": {
+              "errors": 326,
+              "letters_cer": 0.053601,
+              "ref_chars": 6082
+            },
+            "sephardi": {
+              "errors": 349,
+              "letters_cer": 0.07968,
+              "ref_chars": 4380
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "errors": 85,
+              "letters_cer": 0.056818,
+              "ref_chars": 1496
+            },
+            "ashkenazi::non_biblical": {
+              "errors": 924,
+              "letters_cer": 0.365506,
+              "ref_chars": 2528
+            },
+            "italian::biblical": {
+              "errors": 693,
+              "letters_cer": 0.086291,
+              "ref_chars": 8031
+            },
+            "italian::non_biblical": {
+              "errors": 79,
+              "letters_cer": 0.076108,
+              "ref_chars": 1038
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "errors": 227,
+              "letters_cer": 0.050456,
+              "ref_chars": 4499
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "errors": 99,
+              "letters_cer": 0.062539,
+              "ref_chars": 1583
+            },
+            "sephardi::biblical": {
+              "errors": 349,
+              "letters_cer": 0.07968,
+              "ref_chars": 4380
+            }
+          },
+          "clean_folios_count": 19,
+          "errors": 2456,
+          "excluded_folios": [],
+          "letters_cer": 0.104267,
+          "ref_chars": 23555
+        },
+        "MiDRASH_Gen_01": {
+          "by_genre": {
+            "biblical": {
+              "errors": 1167,
+              "letters_cer": 0.063403,
+              "ref_chars": 18406
+            },
+            "non_biblical": {
+              "errors": 949,
+              "letters_cer": 0.184308,
+              "ref_chars": 5149
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "errors": 904,
+              "letters_cer": 0.224652,
+              "ref_chars": 4024
+            },
+            "italian": {
+              "errors": 788,
+              "letters_cer": 0.086889,
+              "ref_chars": 9069
+            },
+            "oriental_genizah_yemenite": {
+              "errors": 257,
+              "letters_cer": 0.042256,
+              "ref_chars": 6082
+            },
+            "sephardi": {
+              "errors": 167,
+              "letters_cer": 0.038128,
+              "ref_chars": 4380
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "errors": 102,
+              "letters_cer": 0.068182,
+              "ref_chars": 1496
+            },
+            "ashkenazi::non_biblical": {
+              "errors": 802,
+              "letters_cer": 0.317247,
+              "ref_chars": 2528
+            },
+            "italian::biblical": {
+              "errors": 713,
+              "letters_cer": 0.088781,
+              "ref_chars": 8031
+            },
+            "italian::non_biblical": {
+              "errors": 75,
+              "letters_cer": 0.072254,
+              "ref_chars": 1038
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "errors": 185,
+              "letters_cer": 0.04112,
+              "ref_chars": 4499
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "errors": 72,
+              "letters_cer": 0.045483,
+              "ref_chars": 1583
+            },
+            "sephardi::biblical": {
+              "errors": 167,
+              "letters_cer": 0.038128,
+              "ref_chars": 4380
+            }
+          },
+          "clean_folios_count": 19,
+          "errors": 2116,
+          "excluded_folios": [],
+          "letters_cer": 0.089832,
+          "ref_chars": 23555
+        },
+        "rediscover_codex_biblia_ft": {
+          "by_genre": {
+            "biblical": {
+              "errors": 1136,
+              "letters_cer": 0.061719,
+              "ref_chars": 18406
+            },
+            "non_biblical": {
+              "errors": 1037,
+              "letters_cer": 0.201398,
+              "ref_chars": 5149
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "errors": 954,
+              "letters_cer": 0.237078,
+              "ref_chars": 4024
+            },
+            "italian": {
+              "errors": 663,
+              "letters_cer": 0.073106,
+              "ref_chars": 9069
+            },
+            "oriental_genizah_yemenite": {
+              "errors": 278,
+              "letters_cer": 0.045709,
+              "ref_chars": 6082
+            },
+            "sephardi": {
+              "errors": 278,
+              "letters_cer": 0.06347,
+              "ref_chars": 4380
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "errors": 72,
+              "letters_cer": 0.048128,
+              "ref_chars": 1496
+            },
+            "ashkenazi::non_biblical": {
+              "errors": 882,
+              "letters_cer": 0.348892,
+              "ref_chars": 2528
+            },
+            "italian::biblical": {
+              "errors": 592,
+              "letters_cer": 0.073714,
+              "ref_chars": 8031
+            },
+            "italian::non_biblical": {
+              "errors": 71,
+              "letters_cer": 0.068401,
+              "ref_chars": 1038
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "errors": 194,
+              "letters_cer": 0.043121,
+              "ref_chars": 4499
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "errors": 84,
+              "letters_cer": 0.053064,
+              "ref_chars": 1583
+            },
+            "sephardi::biblical": {
+              "errors": 278,
+              "letters_cer": 0.06347,
+              "ref_chars": 4380
+            }
+          },
+          "clean_folios_count": 19,
+          "errors": 2173,
+          "excluded_folios": [],
+          "letters_cer": 0.092252,
+          "ref_chars": 23555
+        }
+      },
+      "stage3_consensus": {
+        "by_genre": {
+          "biblical": {
+            "flag_recall": 0.958869,
+            "flagged_chars": 9980,
+            "flagged_errors": 1119,
+            "lines_with_engine_predictions": 608,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.538906,
+            "silent_error_rate": 0.005621,
+            "silent_errors": 48,
+            "system_readable": false,
+            "total_errors": 1167,
+            "total_gt_chars": 22301,
+            "total_gt_lines": 792,
+            "total_pred_chars": 18519,
+            "verified_chars": 8539
+          },
+          "non_biblical": {
+            "flag_recall": 0.998946,
+            "flagged_chars": 4618,
+            "flagged_errors": 948,
+            "lines_with_engine_predictions": 175,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.976115,
+            "silent_error_rate": 0.00885,
+            "silent_errors": 1,
+            "system_readable": false,
+            "total_errors": 949,
+            "total_gt_chars": 8151,
+            "total_gt_lines": 260,
+            "total_pred_chars": 4731,
+            "verified_chars": 113
+          }
+        },
+        "by_tradition": {
+          "ashkenazi": {
+            "flag_recall": 0.990044,
+            "flagged_chars": 2765,
+            "flagged_errors": 895,
+            "lines_with_engine_predictions": 216,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.766353,
+            "silent_error_rate": 0.010676,
+            "silent_errors": 9,
+            "system_readable": false,
+            "total_errors": 904,
+            "total_gt_chars": 5273,
+            "total_gt_lines": 306,
+            "total_pred_chars": 3608,
+            "verified_chars": 843
+          },
+          "italian": {
+            "flag_recall": 0.983503,
+            "flagged_chars": 7674,
+            "flagged_errors": 775,
+            "lines_with_engine_predictions": 198,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.834856,
+            "silent_error_rate": 0.008564,
+            "silent_errors": 13,
+            "system_readable": false,
+            "total_errors": 788,
+            "total_gt_chars": 9655,
+            "total_gt_lines": 214,
+            "total_pred_chars": 9192,
+            "verified_chars": 1518
+          },
+          "oriental_genizah_yemenite": {
+            "flag_recall": 0.922179,
+            "flagged_chars": 2611,
+            "flagged_errors": 237,
+            "lines_with_engine_predictions": 174,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.429441,
+            "silent_error_rate": 0.005765,
+            "silent_errors": 20,
+            "system_readable": true,
+            "total_errors": 257,
+            "total_gt_chars": 10081,
+            "total_gt_lines": 291,
+            "total_pred_chars": 6080,
+            "verified_chars": 3469
+          },
+          "sephardi": {
+            "flag_recall": 0.958084,
+            "flagged_chars": 1548,
+            "flagged_errors": 160,
+            "lines_with_engine_predictions": 195,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.354233,
+            "silent_error_rate": 0.002481,
+            "silent_errors": 7,
+            "system_readable": true,
+            "total_errors": 167,
+            "total_gt_chars": 5443,
+            "total_gt_lines": 241,
+            "total_pred_chars": 4370,
+            "verified_chars": 2822
+          }
+        },
+        "by_tradition_genre": {
+          "ashkenazi::biblical": {
+            "flag_recall": 0.911765,
+            "flagged_chars": 651,
+            "flagged_errors": 93,
+            "lines_with_engine_predictions": 90,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.435743,
+            "silent_error_rate": 0.010676,
+            "silent_errors": 9,
+            "system_readable": true,
+            "total_errors": 102,
+            "total_gt_chars": 2745,
+            "total_gt_lines": 180,
+            "total_pred_chars": 1494,
+            "verified_chars": 843
+          },
+          "ashkenazi::non_biblical": {
+            "flag_recall": 1.0,
+            "flagged_chars": 2114,
+            "flagged_errors": 802,
+            "lines_with_engine_predictions": 126,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 1.0,
+            "silent_error_rate": null,
+            "silent_errors": 0,
+            "system_readable": false,
+            "total_errors": 802,
+            "total_gt_chars": 2528,
+            "total_gt_lines": 126,
+            "total_pred_chars": 2114,
+            "verified_chars": 0
+          },
+          "italian::biblical": {
+            "flag_recall": 0.981767,
+            "flagged_chars": 6632,
+            "flagged_errors": 700,
+            "lines_with_engine_predictions": 175,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.813742,
+            "silent_error_rate": 0.008564,
+            "silent_errors": 13,
+            "system_readable": false,
+            "total_errors": 713,
+            "total_gt_chars": 8031,
+            "total_gt_lines": 175,
+            "total_pred_chars": 8150,
+            "verified_chars": 1518
+          },
+          "italian::non_biblical": {
+            "flag_recall": 1.0,
+            "flagged_chars": 1042,
+            "flagged_errors": 75,
+            "lines_with_engine_predictions": 23,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 1.0,
+            "silent_error_rate": null,
+            "silent_errors": 0,
+            "system_readable": false,
+            "total_errors": 75,
+            "total_gt_chars": 1624,
+            "total_gt_lines": 39,
+            "total_pred_chars": 1042,
+            "verified_chars": 0
+          },
+          "oriental_genizah_yemenite::biblical": {
+            "flag_recall": 0.897297,
+            "flagged_chars": 1149,
+            "flagged_errors": 166,
+            "lines_with_engine_predictions": 148,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.25505,
+            "silent_error_rate": 0.005662,
+            "silent_errors": 19,
+            "system_readable": true,
+            "total_errors": 185,
+            "total_gt_chars": 6082,
+            "total_gt_lines": 196,
+            "total_pred_chars": 4505,
+            "verified_chars": 3356
+          },
+          "oriental_genizah_yemenite::non_biblical": {
+            "flag_recall": 0.986111,
+            "flagged_chars": 1462,
+            "flagged_errors": 71,
+            "lines_with_engine_predictions": 26,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.928254,
+            "silent_error_rate": 0.00885,
+            "silent_errors": 1,
+            "system_readable": false,
+            "total_errors": 72,
+            "total_gt_chars": 3999,
+            "total_gt_lines": 95,
+            "total_pred_chars": 1575,
+            "verified_chars": 113
+          },
+          "sephardi::biblical": {
+            "flag_recall": 0.958084,
+            "flagged_chars": 1548,
+            "flagged_errors": 160,
+            "lines_with_engine_predictions": 195,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.354233,
+            "silent_error_rate": 0.002481,
+            "silent_errors": 7,
+            "system_readable": true,
+            "total_errors": 167,
+            "total_gt_chars": 5443,
+            "total_gt_lines": 241,
+            "total_pred_chars": 4370,
+            "verified_chars": 2822
+          }
+        },
+        "calibration_profiles": {
+          "ashkenazi::biblical": {
+            "edge_pad": 1,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.12,
+            "max_line_disagree": 0.14,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "ashkenazi::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": true,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          },
+          "italian::biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.08,
+            "max_line_disagree": 0.06,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "italian::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": true,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          },
+          "oriental_genizah_yemenite::biblical": {
+            "edge_pad": 1,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.14,
+            "max_line_disagree": 0.16,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "oriental_genizah_yemenite::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          },
+          "sephardi::biblical": {
+            "edge_pad": 1,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.14,
+            "max_line_disagree": 0.16,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "sephardi::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          }
+        },
+        "excluded_folios": [],
+        "flag_recall": 0.976843,
+        "flagged_chars": 14598,
+        "flagged_errors": 2067,
+        "in_sample_static_profiles_warning": "Static STAGE3_DOUBT_GATE_PROFILES were tuned on clean_eval; always cite `lomo_out_of_sample` for unbiased manuscript-split calibration metrics.",
+        "lines_with_engine_predictions": 783,
+        "lomo_out_of_sample": {
+          "by_genre": {
+            "biblical": {
+              "flag_recall": 0.910883,
+              "flagged_chars": 10995,
+              "flagged_errors": 1063,
+              "lines_with_engine_predictions": 608,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.593715,
+              "silent_error_rate": 0.013822,
+              "silent_errors": 104,
+              "system_readable": false,
+              "total_errors": 1167,
+              "total_gt_chars": 22301,
+              "total_gt_lines": 792,
+              "total_pred_chars": 18519,
+              "verified_chars": 7524
+            },
+            "non_biblical": {
+              "flag_recall": 0.994731,
+              "flagged_chars": 4620,
+              "flagged_errors": 944,
+              "lines_with_engine_predictions": 175,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.976538,
+              "silent_error_rate": 0.045045,
+              "silent_errors": 5,
+              "system_readable": false,
+              "total_errors": 949,
+              "total_gt_chars": 8151,
+              "total_gt_lines": 260,
+              "total_pred_chars": 4731,
+              "verified_chars": 111
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "flag_recall": 0.983407,
+              "flagged_chars": 2578,
+              "flagged_errors": 889,
+              "lines_with_engine_predictions": 216,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.714523,
+              "silent_error_rate": 0.014563,
+              "silent_errors": 15,
+              "system_readable": false,
+              "total_errors": 904,
+              "total_gt_chars": 5273,
+              "total_gt_lines": 306,
+              "total_pred_chars": 3608,
+              "verified_chars": 1030
+            },
+            "italian": {
+              "flag_recall": 0.983503,
+              "flagged_chars": 7887,
+              "flagged_errors": 775,
+              "lines_with_engine_predictions": 198,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.858029,
+              "silent_error_rate": 0.009962,
+              "silent_errors": 13,
+              "system_readable": false,
+              "total_errors": 788,
+              "total_gt_chars": 9655,
+              "total_gt_lines": 214,
+              "total_pred_chars": 9192,
+              "verified_chars": 1305
+            },
+            "oriental_genizah_yemenite": {
+              "flag_recall": 0.856031,
+              "flagged_chars": 4472,
+              "flagged_errors": 220,
+              "lines_with_engine_predictions": 174,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.735526,
+              "silent_error_rate": 0.02301,
+              "silent_errors": 37,
+              "system_readable": false,
+              "total_errors": 257,
+              "total_gt_chars": 10081,
+              "total_gt_lines": 291,
+              "total_pred_chars": 6080,
+              "verified_chars": 1608
+            },
+            "sephardi": {
+              "flag_recall": 0.736527,
+              "flagged_chars": 678,
+              "flagged_errors": 123,
+              "lines_with_engine_predictions": 195,
+              "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+              "readability_status": "readable",
+              "review_burden_pct": 0.155149,
+              "silent_error_rate": 0.011918,
+              "silent_errors": 44,
+              "system_readable": true,
+              "total_errors": 167,
+              "total_gt_chars": 5443,
+              "total_gt_lines": 241,
+              "total_pred_chars": 4370,
+              "verified_chars": 3692
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "flag_recall": 0.901961,
+              "flagged_chars": 575,
+              "flagged_errors": 92,
+              "lines_with_engine_predictions": 90,
+              "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+              "readability_status": "readable",
+              "review_burden_pct": 0.384873,
+              "silent_error_rate": 0.010881,
+              "silent_errors": 10,
+              "system_readable": true,
+              "total_errors": 102,
+              "total_gt_chars": 2745,
+              "total_gt_lines": 180,
+              "total_pred_chars": 1494,
+              "verified_chars": 919
+            },
+            "ashkenazi::non_biblical": {
+              "flag_recall": 0.993766,
+              "flagged_chars": 2003,
+              "flagged_errors": 797,
+              "lines_with_engine_predictions": 126,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.947493,
+              "silent_error_rate": 0.045045,
+              "silent_errors": 5,
+              "system_readable": false,
+              "total_errors": 802,
+              "total_gt_chars": 2528,
+              "total_gt_lines": 126,
+              "total_pred_chars": 2114,
+              "verified_chars": 111
+            },
+            "italian::biblical": {
+              "flag_recall": 0.981767,
+              "flagged_chars": 6845,
+              "flagged_errors": 700,
+              "lines_with_engine_predictions": 175,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.839877,
+              "silent_error_rate": 0.009962,
+              "silent_errors": 13,
+              "system_readable": false,
+              "total_errors": 713,
+              "total_gt_chars": 8031,
+              "total_gt_lines": 175,
+              "total_pred_chars": 8150,
+              "verified_chars": 1305
+            },
+            "italian::non_biblical": {
+              "flag_recall": 1.0,
+              "flagged_chars": 1042,
+              "flagged_errors": 75,
+              "lines_with_engine_predictions": 23,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 1.0,
+              "silent_error_rate": null,
+              "silent_errors": 0,
+              "system_readable": false,
+              "total_errors": 75,
+              "total_gt_chars": 1624,
+              "total_gt_lines": 39,
+              "total_pred_chars": 1042,
+              "verified_chars": 0
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "flag_recall": 0.8,
+              "flagged_chars": 2897,
+              "flagged_errors": 148,
+              "lines_with_engine_predictions": 148,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.643063,
+              "silent_error_rate": 0.02301,
+              "silent_errors": 37,
+              "system_readable": false,
+              "total_errors": 185,
+              "total_gt_chars": 6082,
+              "total_gt_lines": 196,
+              "total_pred_chars": 4505,
+              "verified_chars": 1608
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "flag_recall": 1.0,
+              "flagged_chars": 1575,
+              "flagged_errors": 72,
+              "lines_with_engine_predictions": 26,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 1.0,
+              "silent_error_rate": null,
+              "silent_errors": 0,
+              "system_readable": false,
+              "total_errors": 72,
+              "total_gt_chars": 3999,
+              "total_gt_lines": 95,
+              "total_pred_chars": 1575,
+              "verified_chars": 0
+            },
+            "sephardi::biblical": {
+              "flag_recall": 0.736527,
+              "flagged_chars": 678,
+              "flagged_errors": 123,
+              "lines_with_engine_predictions": 195,
+              "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+              "readability_status": "readable",
+              "review_burden_pct": 0.155149,
+              "silent_error_rate": 0.011918,
+              "silent_errors": 44,
+              "system_readable": true,
+              "total_errors": 167,
+              "total_gt_chars": 5443,
+              "total_gt_lines": 241,
+              "total_pred_chars": 4370,
+              "verified_chars": 3692
+            }
+          },
+          "calibration_method": "leave_one_manuscript_out_zero_line_splitting",
+          "evaluated_manuscripts_count": 12,
+          "excluded_folios": [],
+          "flag_recall": 0.948488,
+          "flagged_chars": 15615,
+          "flagged_errors": 2007,
+          "lines_with_engine_predictions": 783,
+          "per_manuscript_folds": [
+            {
+              "calibration_manuscripts": [
+                "BSB_Cod.hebr.342",
+                "BSB_Cod.hebr.5(1)"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BAV_Vat.ebr.30",
+              "folios": [
+                "vat-ebr-30-50v"
+              ],
+              "genre": "non_biblical",
+              "metrics": {
+                "flag_recall": 1.0,
+                "flagged_chars": 1575,
+                "flagged_errors": 72,
+                "lines_with_engine_predictions": 26,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 1.0,
+                "silent_error_rate": null,
+                "silent_errors": 0,
+                "system_readable": false,
+                "total_errors": 72,
+                "total_gt_chars": 1583,
+                "total_gt_lines": 26,
+                "total_pred_chars": 1575,
+                "verified_chars": 0
+              },
+              "selected_profile": "g7_full_escalate",
+              "tradition": "oriental_genizah_yemenite",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15252",
+                "BL_Add_MS_15283"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15250",
+              "folios": [
+                "bl-add-15250-198r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.6,
+                "flagged_chars": 60,
+                "flagged_errors": 6,
+                "lines_with_engine_predictions": 93,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.034542,
+                "silent_error_rate": 0.002385,
+                "silent_errors": 4,
+                "system_readable": true,
+                "total_errors": 10,
+                "total_gt_chars": 1737,
+                "total_gt_lines": 93,
+                "total_pred_chars": 1737,
+                "verified_chars": 1677
+              },
+              "selected_profile": "g1_moderate",
+              "tradition": "sephardi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15250",
+                "BL_Add_MS_15283"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15252",
+              "folios": [
+                "bl-add-15252-50r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.9,
+                "flagged_chars": 185,
+                "flagged_errors": 27,
+                "lines_with_engine_predictions": 60,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.116352,
+                "silent_error_rate": 0.002135,
+                "silent_errors": 3,
+                "system_readable": true,
+                "total_errors": 30,
+                "total_gt_chars": 1587,
+                "total_gt_lines": 60,
+                "total_pred_chars": 1590,
+                "verified_chars": 1405
+              },
+              "selected_profile": "g1_moderate",
+              "tradition": "sephardi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15250",
+                "BL_Add_MS_15252"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15283",
+              "folios": [
+                "bl-add-15283-30r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.708661,
+                "flagged_chars": 433,
+                "flagged_errors": 90,
+                "lines_with_engine_predictions": 42,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.415149,
+                "silent_error_rate": 0.060656,
+                "silent_errors": 37,
+                "system_readable": true,
+                "total_errors": 127,
+                "total_gt_chars": 1056,
+                "total_gt_lines": 42,
+                "total_pred_chars": 1043,
+                "verified_chars": 610
+              },
+              "selected_profile": "g0_light",
+              "tradition": "sephardi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_26938",
+                "BL_Add_MS_26973"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15423",
+              "folios": [
+                "bl-add-15423-20r",
+                "bl-add-15423-21r",
+                "bl-add-15423-22r",
+                "bl-add-15423-23r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.981328,
+                "flagged_chars": 4800,
+                "flagged_errors": 473,
+                "lines_with_engine_predictions": 107,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.815772,
+                "silent_error_rate": 0.008303,
+                "silent_errors": 9,
+                "system_readable": false,
+                "total_errors": 482,
+                "total_gt_chars": 5855,
+                "total_gt_lines": 107,
+                "total_pred_chars": 5884,
+                "verified_chars": 1084
+              },
+              "selected_profile": "g5_very_tight",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15423",
+                "BL_Add_MS_26973"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_26938",
+              "folios": [
+                "bl-add-26938-15r",
+                "bl-add-26938-16r",
+                "bl-add-26938-17r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.978261,
+                "flagged_chars": 1272,
+                "flagged_errors": 90,
+                "lines_with_engine_predictions": 42,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.87906,
+                "silent_error_rate": 0.011429,
+                "silent_errors": 2,
+                "system_readable": false,
+                "total_errors": 92,
+                "total_gt_chars": 1447,
+                "total_gt_lines": 42,
+                "total_pred_chars": 1447,
+                "verified_chars": 175
+              },
+              "selected_profile": "g4_tight",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15423",
+                "BL_Add_MS_26938"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_26973",
+              "folios": [
+                "bl-add-26973-20r",
+                "bl-add-26973-21r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.985612,
+                "flagged_chars": 773,
+                "flagged_errors": 137,
+                "lines_with_engine_predictions": 26,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.943834,
+                "silent_error_rate": 0.043478,
+                "silent_errors": 2,
+                "system_readable": false,
+                "total_errors": 139,
+                "total_gt_chars": 729,
+                "total_gt_lines": 26,
+                "total_pred_chars": 819,
+                "verified_chars": 46
+              },
+              "selected_profile": "g4_tight",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Or_2211"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Or_1467",
+              "folios": [
+                "bl-or-1467-58r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.686441,
+                "flagged_chars": 171,
+                "flagged_errors": 81,
+                "lines_with_engine_predictions": 52,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.096121,
+                "silent_error_rate": 0.02301,
+                "silent_errors": 37,
+                "system_readable": true,
+                "total_errors": 118,
+                "total_gt_chars": 1788,
+                "total_gt_lines": 52,
+                "total_pred_chars": 1779,
+                "verified_chars": 1608
+              },
+              "selected_profile": "g0_light",
+              "tradition": "oriental_genizah_yemenite",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Or_1467"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Or_2211",
+              "folios": [
+                "bl-or-2211-148r",
+                "bl-or-2211-149r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 1.0,
+                "flagged_chars": 2726,
+                "flagged_errors": 67,
+                "lines_with_engine_predictions": 96,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 1.0,
+                "silent_error_rate": null,
+                "silent_errors": 0,
+                "system_readable": false,
+                "total_errors": 67,
+                "total_gt_chars": 2711,
+                "total_gt_lines": 96,
+                "total_pred_chars": 2726,
+                "verified_chars": 0
+              },
+              "selected_profile": "g7_full_escalate",
+              "tradition": "oriental_genizah_yemenite",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15250",
+                "BL_Add_MS_15252",
+                "BL_Add_MS_15283",
+                "BL_Add_MS_15423",
+                "BL_Add_MS_26938",
+                "BL_Add_MS_26973",
+                "BL_Or_1467",
+                "BL_Or_2211"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BSB_Cod.hebr.2",
+              "folios": [
+                "bsb-cod-hebr-2-98r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.901961,
+                "flagged_chars": 575,
+                "flagged_errors": 92,
+                "lines_with_engine_predictions": 90,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.384873,
+                "silent_error_rate": 0.010881,
+                "silent_errors": 10,
+                "system_readable": true,
+                "total_errors": 102,
+                "total_gt_chars": 1496,
+                "total_gt_lines": 90,
+                "total_pred_chars": 1494,
+                "verified_chars": 919
+              },
+              "selected_profile": "g2_balanced",
+              "tradition": "ashkenazi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BAV_Vat.ebr.30",
+                "BSB_Cod.hebr.5(1)"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BSB_Cod.hebr.342",
+              "folios": [
+                "bsb-cod-hebr-342-50v"
+              ],
+              "genre": "non_biblical",
+              "metrics": {
+                "flag_recall": 1.0,
+                "flagged_chars": 1042,
+                "flagged_errors": 75,
+                "lines_with_engine_predictions": 23,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 1.0,
+                "silent_error_rate": null,
+                "silent_errors": 0,
+                "system_readable": false,
+                "total_errors": 75,
+                "total_gt_chars": 1038,
+                "total_gt_lines": 23,
+                "total_pred_chars": 1042,
+                "verified_chars": 0
+              },
+              "selected_profile": "g7_full_escalate",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BAV_Vat.ebr.30",
+                "BSB_Cod.hebr.342"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BSB_Cod.hebr.5(1)",
+              "folios": [
+                "bsb-cod-hebr-5-1-72r"
+              ],
+              "genre": "non_biblical",
+              "metrics": {
+                "flag_recall": 0.993766,
+                "flagged_chars": 2003,
+                "flagged_errors": 797,
+                "lines_with_engine_predictions": 126,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.947493,
+                "silent_error_rate": 0.045045,
+                "silent_errors": 5,
+                "system_readable": false,
+                "total_errors": 802,
+                "total_gt_chars": 2528,
+                "total_gt_lines": 126,
+                "total_pred_chars": 2114,
+                "verified_chars": 111
+              },
+              "selected_profile": "g6_any_disagree",
+              "tradition": "ashkenazi",
+              "zero_manuscript_overlap": true
+            }
+          ],
+          "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+          "readability_status": "unsupported_burden_over_50pct",
+          "review_burden_pct": 0.671613,
+          "silent_error_rate": 0.014276,
+          "silent_errors": 109,
+          "system_readable": false,
+          "target_silent_error_rate": 0.01,
+          "total_errors": 2116,
+          "total_gt_chars": 30452,
+          "total_gt_lines": 1052,
+          "total_pred_chars": 23250,
+          "unsupported_burden_threshold": 0.5,
+          "verified_chars": 7635,
+          "zero_manuscript_overlap_verified": true
+        },
+        "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+        "readability_status": "unsupported_burden_over_50pct",
+        "review_burden_pct": 0.627871,
+        "silent_error_rate": 0.005663,
+        "silent_errors": 49,
+        "system_readable": false,
+        "total_errors": 2116,
+        "total_gt_chars": 30452,
+        "total_gt_lines": 1052,
+        "total_pred_chars": 23250,
+        "verified_chars": 8652
+      }
+    },
+    "revised_draft_gt_after_double_read": {
+      "models": {
+        "BiblIA_01": {
+          "by_genre": {
+            "biblical": {
+              "errors": 1354,
+              "letters_cer": 0.073563,
+              "ref_chars": 18406
+            },
+            "non_biblical": {
+              "errors": 1102,
+              "letters_cer": 0.214022,
+              "ref_chars": 5149
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "errors": 1009,
+              "letters_cer": 0.250746,
+              "ref_chars": 4024
+            },
+            "italian": {
+              "errors": 772,
+              "letters_cer": 0.085125,
+              "ref_chars": 9069
+            },
+            "oriental_genizah_yemenite": {
+              "errors": 326,
+              "letters_cer": 0.053601,
+              "ref_chars": 6082
+            },
+            "sephardi": {
+              "errors": 349,
+              "letters_cer": 0.07968,
+              "ref_chars": 4380
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "errors": 85,
+              "letters_cer": 0.056818,
+              "ref_chars": 1496
+            },
+            "ashkenazi::non_biblical": {
+              "errors": 924,
+              "letters_cer": 0.365506,
+              "ref_chars": 2528
+            },
+            "italian::biblical": {
+              "errors": 693,
+              "letters_cer": 0.086291,
+              "ref_chars": 8031
+            },
+            "italian::non_biblical": {
+              "errors": 79,
+              "letters_cer": 0.076108,
+              "ref_chars": 1038
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "errors": 227,
+              "letters_cer": 0.050456,
+              "ref_chars": 4499
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "errors": 99,
+              "letters_cer": 0.062539,
+              "ref_chars": 1583
+            },
+            "sephardi::biblical": {
+              "errors": 349,
+              "letters_cer": 0.07968,
+              "ref_chars": 4380
+            }
+          },
+          "clean_folios_count": 19,
+          "errors": 2456,
+          "excluded_folios": [],
+          "letters_cer": 0.104267,
+          "ref_chars": 23555
+        },
+        "MiDRASH_Gen_01": {
+          "by_genre": {
+            "biblical": {
+              "errors": 1167,
+              "letters_cer": 0.063403,
+              "ref_chars": 18406
+            },
+            "non_biblical": {
+              "errors": 949,
+              "letters_cer": 0.184308,
+              "ref_chars": 5149
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "errors": 904,
+              "letters_cer": 0.224652,
+              "ref_chars": 4024
+            },
+            "italian": {
+              "errors": 788,
+              "letters_cer": 0.086889,
+              "ref_chars": 9069
+            },
+            "oriental_genizah_yemenite": {
+              "errors": 257,
+              "letters_cer": 0.042256,
+              "ref_chars": 6082
+            },
+            "sephardi": {
+              "errors": 167,
+              "letters_cer": 0.038128,
+              "ref_chars": 4380
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "errors": 102,
+              "letters_cer": 0.068182,
+              "ref_chars": 1496
+            },
+            "ashkenazi::non_biblical": {
+              "errors": 802,
+              "letters_cer": 0.317247,
+              "ref_chars": 2528
+            },
+            "italian::biblical": {
+              "errors": 713,
+              "letters_cer": 0.088781,
+              "ref_chars": 8031
+            },
+            "italian::non_biblical": {
+              "errors": 75,
+              "letters_cer": 0.072254,
+              "ref_chars": 1038
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "errors": 185,
+              "letters_cer": 0.04112,
+              "ref_chars": 4499
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "errors": 72,
+              "letters_cer": 0.045483,
+              "ref_chars": 1583
+            },
+            "sephardi::biblical": {
+              "errors": 167,
+              "letters_cer": 0.038128,
+              "ref_chars": 4380
+            }
+          },
+          "clean_folios_count": 19,
+          "errors": 2116,
+          "excluded_folios": [],
+          "letters_cer": 0.089832,
+          "ref_chars": 23555
+        },
+        "rediscover_codex_biblia_ft": {
+          "by_genre": {
+            "biblical": {
+              "errors": 1136,
+              "letters_cer": 0.061719,
+              "ref_chars": 18406
+            },
+            "non_biblical": {
+              "errors": 1037,
+              "letters_cer": 0.201398,
+              "ref_chars": 5149
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "errors": 954,
+              "letters_cer": 0.237078,
+              "ref_chars": 4024
+            },
+            "italian": {
+              "errors": 663,
+              "letters_cer": 0.073106,
+              "ref_chars": 9069
+            },
+            "oriental_genizah_yemenite": {
+              "errors": 278,
+              "letters_cer": 0.045709,
+              "ref_chars": 6082
+            },
+            "sephardi": {
+              "errors": 278,
+              "letters_cer": 0.06347,
+              "ref_chars": 4380
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "errors": 72,
+              "letters_cer": 0.048128,
+              "ref_chars": 1496
+            },
+            "ashkenazi::non_biblical": {
+              "errors": 882,
+              "letters_cer": 0.348892,
+              "ref_chars": 2528
+            },
+            "italian::biblical": {
+              "errors": 592,
+              "letters_cer": 0.073714,
+              "ref_chars": 8031
+            },
+            "italian::non_biblical": {
+              "errors": 71,
+              "letters_cer": 0.068401,
+              "ref_chars": 1038
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "errors": 194,
+              "letters_cer": 0.043121,
+              "ref_chars": 4499
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "errors": 84,
+              "letters_cer": 0.053064,
+              "ref_chars": 1583
+            },
+            "sephardi::biblical": {
+              "errors": 278,
+              "letters_cer": 0.06347,
+              "ref_chars": 4380
+            }
+          },
+          "clean_folios_count": 19,
+          "errors": 2173,
+          "excluded_folios": [],
+          "letters_cer": 0.092252,
+          "ref_chars": 23555
+        }
+      },
+      "stage3_consensus": {
+        "by_genre": {
+          "biblical": {
+            "flag_recall": 0.958869,
+            "flagged_chars": 9980,
+            "flagged_errors": 1119,
+            "lines_with_engine_predictions": 608,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.538906,
+            "silent_error_rate": 0.005621,
+            "silent_errors": 48,
+            "system_readable": false,
+            "total_errors": 1167,
+            "total_gt_chars": 22301,
+            "total_gt_lines": 792,
+            "total_pred_chars": 18519,
+            "verified_chars": 8539
+          },
+          "non_biblical": {
+            "flag_recall": 0.998946,
+            "flagged_chars": 4618,
+            "flagged_errors": 948,
+            "lines_with_engine_predictions": 175,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.976115,
+            "silent_error_rate": 0.00885,
+            "silent_errors": 1,
+            "system_readable": false,
+            "total_errors": 949,
+            "total_gt_chars": 8151,
+            "total_gt_lines": 260,
+            "total_pred_chars": 4731,
+            "verified_chars": 113
+          }
+        },
+        "by_tradition": {
+          "ashkenazi": {
+            "flag_recall": 0.990044,
+            "flagged_chars": 2765,
+            "flagged_errors": 895,
+            "lines_with_engine_predictions": 216,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.766353,
+            "silent_error_rate": 0.010676,
+            "silent_errors": 9,
+            "system_readable": false,
+            "total_errors": 904,
+            "total_gt_chars": 5273,
+            "total_gt_lines": 306,
+            "total_pred_chars": 3608,
+            "verified_chars": 843
+          },
+          "italian": {
+            "flag_recall": 0.983503,
+            "flagged_chars": 7674,
+            "flagged_errors": 775,
+            "lines_with_engine_predictions": 198,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.834856,
+            "silent_error_rate": 0.008564,
+            "silent_errors": 13,
+            "system_readable": false,
+            "total_errors": 788,
+            "total_gt_chars": 9655,
+            "total_gt_lines": 214,
+            "total_pred_chars": 9192,
+            "verified_chars": 1518
+          },
+          "oriental_genizah_yemenite": {
+            "flag_recall": 0.922179,
+            "flagged_chars": 2611,
+            "flagged_errors": 237,
+            "lines_with_engine_predictions": 174,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.429441,
+            "silent_error_rate": 0.005765,
+            "silent_errors": 20,
+            "system_readable": true,
+            "total_errors": 257,
+            "total_gt_chars": 10081,
+            "total_gt_lines": 291,
+            "total_pred_chars": 6080,
+            "verified_chars": 3469
+          },
+          "sephardi": {
+            "flag_recall": 0.958084,
+            "flagged_chars": 1548,
+            "flagged_errors": 160,
+            "lines_with_engine_predictions": 195,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.354233,
+            "silent_error_rate": 0.002481,
+            "silent_errors": 7,
+            "system_readable": true,
+            "total_errors": 167,
+            "total_gt_chars": 5443,
+            "total_gt_lines": 241,
+            "total_pred_chars": 4370,
+            "verified_chars": 2822
+          }
+        },
+        "by_tradition_genre": {
+          "ashkenazi::biblical": {
+            "flag_recall": 0.911765,
+            "flagged_chars": 651,
+            "flagged_errors": 93,
+            "lines_with_engine_predictions": 90,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.435743,
+            "silent_error_rate": 0.010676,
+            "silent_errors": 9,
+            "system_readable": true,
+            "total_errors": 102,
+            "total_gt_chars": 2745,
+            "total_gt_lines": 180,
+            "total_pred_chars": 1494,
+            "verified_chars": 843
+          },
+          "ashkenazi::non_biblical": {
+            "flag_recall": 1.0,
+            "flagged_chars": 2114,
+            "flagged_errors": 802,
+            "lines_with_engine_predictions": 126,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 1.0,
+            "silent_error_rate": null,
+            "silent_errors": 0,
+            "system_readable": false,
+            "total_errors": 802,
+            "total_gt_chars": 2528,
+            "total_gt_lines": 126,
+            "total_pred_chars": 2114,
+            "verified_chars": 0
+          },
+          "italian::biblical": {
+            "flag_recall": 0.981767,
+            "flagged_chars": 6632,
+            "flagged_errors": 700,
+            "lines_with_engine_predictions": 175,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.813742,
+            "silent_error_rate": 0.008564,
+            "silent_errors": 13,
+            "system_readable": false,
+            "total_errors": 713,
+            "total_gt_chars": 8031,
+            "total_gt_lines": 175,
+            "total_pred_chars": 8150,
+            "verified_chars": 1518
+          },
+          "italian::non_biblical": {
+            "flag_recall": 1.0,
+            "flagged_chars": 1042,
+            "flagged_errors": 75,
+            "lines_with_engine_predictions": 23,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 1.0,
+            "silent_error_rate": null,
+            "silent_errors": 0,
+            "system_readable": false,
+            "total_errors": 75,
+            "total_gt_chars": 1624,
+            "total_gt_lines": 39,
+            "total_pred_chars": 1042,
+            "verified_chars": 0
+          },
+          "oriental_genizah_yemenite::biblical": {
+            "flag_recall": 0.897297,
+            "flagged_chars": 1149,
+            "flagged_errors": 166,
+            "lines_with_engine_predictions": 148,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.25505,
+            "silent_error_rate": 0.005662,
+            "silent_errors": 19,
+            "system_readable": true,
+            "total_errors": 185,
+            "total_gt_chars": 6082,
+            "total_gt_lines": 196,
+            "total_pred_chars": 4505,
+            "verified_chars": 3356
+          },
+          "oriental_genizah_yemenite::non_biblical": {
+            "flag_recall": 0.986111,
+            "flagged_chars": 1462,
+            "flagged_errors": 71,
+            "lines_with_engine_predictions": 26,
+            "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+            "readability_status": "unsupported_burden_over_50pct",
+            "review_burden_pct": 0.928254,
+            "silent_error_rate": 0.00885,
+            "silent_errors": 1,
+            "system_readable": false,
+            "total_errors": 72,
+            "total_gt_chars": 3999,
+            "total_gt_lines": 95,
+            "total_pred_chars": 1575,
+            "verified_chars": 113
+          },
+          "sephardi::biblical": {
+            "flag_recall": 0.958084,
+            "flagged_chars": 1548,
+            "flagged_errors": 160,
+            "lines_with_engine_predictions": 195,
+            "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+            "readability_status": "readable",
+            "review_burden_pct": 0.354233,
+            "silent_error_rate": 0.002481,
+            "silent_errors": 7,
+            "system_readable": true,
+            "total_errors": 167,
+            "total_gt_chars": 5443,
+            "total_gt_lines": 241,
+            "total_pred_chars": 4370,
+            "verified_chars": 2822
+          }
+        },
+        "calibration_profiles": {
+          "ashkenazi::biblical": {
+            "edge_pad": 1,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.12,
+            "max_line_disagree": 0.14,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "ashkenazi::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": true,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          },
+          "italian::biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.08,
+            "max_line_disagree": 0.06,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "italian::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": true,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          },
+          "oriental_genizah_yemenite::biblical": {
+            "edge_pad": 1,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.14,
+            "max_line_disagree": 0.16,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "oriental_genizah_yemenite::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          },
+          "sephardi::biblical": {
+            "edge_pad": 1,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": false,
+            "max_len_ratio": 0.14,
+            "max_line_disagree": 0.16,
+            "min_witnesses": 2,
+            "radius": 1
+          },
+          "sephardi::non_biblical": {
+            "edge_pad": 2,
+            "escalate_out_of_domain": false,
+            "full_line_on_any_disagree": true,
+            "max_len_ratio": 0.05,
+            "max_line_disagree": 0.0,
+            "min_witnesses": 2,
+            "radius": 2
+          }
+        },
+        "excluded_folios": [],
+        "flag_recall": 0.976843,
+        "flagged_chars": 14598,
+        "flagged_errors": 2067,
+        "in_sample_static_profiles_warning": "Static STAGE3_DOUBT_GATE_PROFILES were tuned on clean_eval; always cite `lomo_out_of_sample` for unbiased manuscript-split calibration metrics.",
+        "lines_with_engine_predictions": 783,
+        "lomo_out_of_sample": {
+          "by_genre": {
+            "biblical": {
+              "flag_recall": 0.910883,
+              "flagged_chars": 10995,
+              "flagged_errors": 1063,
+              "lines_with_engine_predictions": 608,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.593715,
+              "silent_error_rate": 0.013822,
+              "silent_errors": 104,
+              "system_readable": false,
+              "total_errors": 1167,
+              "total_gt_chars": 22301,
+              "total_gt_lines": 792,
+              "total_pred_chars": 18519,
+              "verified_chars": 7524
+            },
+            "non_biblical": {
+              "flag_recall": 0.994731,
+              "flagged_chars": 4620,
+              "flagged_errors": 944,
+              "lines_with_engine_predictions": 175,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.976538,
+              "silent_error_rate": 0.045045,
+              "silent_errors": 5,
+              "system_readable": false,
+              "total_errors": 949,
+              "total_gt_chars": 8151,
+              "total_gt_lines": 260,
+              "total_pred_chars": 4731,
+              "verified_chars": 111
+            }
+          },
+          "by_tradition": {
+            "ashkenazi": {
+              "flag_recall": 0.983407,
+              "flagged_chars": 2578,
+              "flagged_errors": 889,
+              "lines_with_engine_predictions": 216,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.714523,
+              "silent_error_rate": 0.014563,
+              "silent_errors": 15,
+              "system_readable": false,
+              "total_errors": 904,
+              "total_gt_chars": 5273,
+              "total_gt_lines": 306,
+              "total_pred_chars": 3608,
+              "verified_chars": 1030
+            },
+            "italian": {
+              "flag_recall": 0.983503,
+              "flagged_chars": 7887,
+              "flagged_errors": 775,
+              "lines_with_engine_predictions": 198,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.858029,
+              "silent_error_rate": 0.009962,
+              "silent_errors": 13,
+              "system_readable": false,
+              "total_errors": 788,
+              "total_gt_chars": 9655,
+              "total_gt_lines": 214,
+              "total_pred_chars": 9192,
+              "verified_chars": 1305
+            },
+            "oriental_genizah_yemenite": {
+              "flag_recall": 0.856031,
+              "flagged_chars": 4472,
+              "flagged_errors": 220,
+              "lines_with_engine_predictions": 174,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.735526,
+              "silent_error_rate": 0.02301,
+              "silent_errors": 37,
+              "system_readable": false,
+              "total_errors": 257,
+              "total_gt_chars": 10081,
+              "total_gt_lines": 291,
+              "total_pred_chars": 6080,
+              "verified_chars": 1608
+            },
+            "sephardi": {
+              "flag_recall": 0.736527,
+              "flagged_chars": 678,
+              "flagged_errors": 123,
+              "lines_with_engine_predictions": 195,
+              "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+              "readability_status": "readable",
+              "review_burden_pct": 0.155149,
+              "silent_error_rate": 0.011918,
+              "silent_errors": 44,
+              "system_readable": true,
+              "total_errors": 167,
+              "total_gt_chars": 5443,
+              "total_gt_lines": 241,
+              "total_pred_chars": 4370,
+              "verified_chars": 3692
+            }
+          },
+          "by_tradition_genre": {
+            "ashkenazi::biblical": {
+              "flag_recall": 0.901961,
+              "flagged_chars": 575,
+              "flagged_errors": 92,
+              "lines_with_engine_predictions": 90,
+              "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+              "readability_status": "readable",
+              "review_burden_pct": 0.384873,
+              "silent_error_rate": 0.010881,
+              "silent_errors": 10,
+              "system_readable": true,
+              "total_errors": 102,
+              "total_gt_chars": 2745,
+              "total_gt_lines": 180,
+              "total_pred_chars": 1494,
+              "verified_chars": 919
+            },
+            "ashkenazi::non_biblical": {
+              "flag_recall": 0.993766,
+              "flagged_chars": 2003,
+              "flagged_errors": 797,
+              "lines_with_engine_predictions": 126,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.947493,
+              "silent_error_rate": 0.045045,
+              "silent_errors": 5,
+              "system_readable": false,
+              "total_errors": 802,
+              "total_gt_chars": 2528,
+              "total_gt_lines": 126,
+              "total_pred_chars": 2114,
+              "verified_chars": 111
+            },
+            "italian::biblical": {
+              "flag_recall": 0.981767,
+              "flagged_chars": 6845,
+              "flagged_errors": 700,
+              "lines_with_engine_predictions": 175,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.839877,
+              "silent_error_rate": 0.009962,
+              "silent_errors": 13,
+              "system_readable": false,
+              "total_errors": 713,
+              "total_gt_chars": 8031,
+              "total_gt_lines": 175,
+              "total_pred_chars": 8150,
+              "verified_chars": 1305
+            },
+            "italian::non_biblical": {
+              "flag_recall": 1.0,
+              "flagged_chars": 1042,
+              "flagged_errors": 75,
+              "lines_with_engine_predictions": 23,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 1.0,
+              "silent_error_rate": null,
+              "silent_errors": 0,
+              "system_readable": false,
+              "total_errors": 75,
+              "total_gt_chars": 1624,
+              "total_gt_lines": 39,
+              "total_pred_chars": 1042,
+              "verified_chars": 0
+            },
+            "oriental_genizah_yemenite::biblical": {
+              "flag_recall": 0.8,
+              "flagged_chars": 2897,
+              "flagged_errors": 148,
+              "lines_with_engine_predictions": 148,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 0.643063,
+              "silent_error_rate": 0.02301,
+              "silent_errors": 37,
+              "system_readable": false,
+              "total_errors": 185,
+              "total_gt_chars": 6082,
+              "total_gt_lines": 196,
+              "total_pred_chars": 4505,
+              "verified_chars": 1608
+            },
+            "oriental_genizah_yemenite::non_biblical": {
+              "flag_recall": 1.0,
+              "flagged_chars": 1575,
+              "flagged_errors": 72,
+              "lines_with_engine_predictions": 26,
+              "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+              "readability_status": "unsupported_burden_over_50pct",
+              "review_burden_pct": 1.0,
+              "silent_error_rate": null,
+              "silent_errors": 0,
+              "system_readable": false,
+              "total_errors": 72,
+              "total_gt_chars": 3999,
+              "total_gt_lines": 95,
+              "total_pred_chars": 1575,
+              "verified_chars": 0
+            },
+            "sephardi::biblical": {
+              "flag_recall": 0.736527,
+              "flagged_chars": 678,
+              "flagged_errors": 123,
+              "lines_with_engine_predictions": 195,
+              "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+              "readability_status": "readable",
+              "review_burden_pct": 0.155149,
+              "silent_error_rate": 0.011918,
+              "silent_errors": 44,
+              "system_readable": true,
+              "total_errors": 167,
+              "total_gt_chars": 5443,
+              "total_gt_lines": 241,
+              "total_pred_chars": 4370,
+              "verified_chars": 3692
+            }
+          },
+          "calibration_method": "leave_one_manuscript_out_zero_line_splitting",
+          "evaluated_manuscripts_count": 12,
+          "excluded_folios": [],
+          "flag_recall": 0.948488,
+          "flagged_chars": 15615,
+          "flagged_errors": 2007,
+          "lines_with_engine_predictions": 783,
+          "per_manuscript_folds": [
+            {
+              "calibration_manuscripts": [
+                "BSB_Cod.hebr.342",
+                "BSB_Cod.hebr.5(1)"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BAV_Vat.ebr.30",
+              "folios": [
+                "vat-ebr-30-50v"
+              ],
+              "genre": "non_biblical",
+              "metrics": {
+                "flag_recall": 1.0,
+                "flagged_chars": 1575,
+                "flagged_errors": 72,
+                "lines_with_engine_predictions": 26,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 1.0,
+                "silent_error_rate": null,
+                "silent_errors": 0,
+                "system_readable": false,
+                "total_errors": 72,
+                "total_gt_chars": 1583,
+                "total_gt_lines": 26,
+                "total_pred_chars": 1575,
+                "verified_chars": 0
+              },
+              "selected_profile": "g7_full_escalate",
+              "tradition": "oriental_genizah_yemenite",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15252",
+                "BL_Add_MS_15283"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15250",
+              "folios": [
+                "bl-add-15250-198r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.6,
+                "flagged_chars": 60,
+                "flagged_errors": 6,
+                "lines_with_engine_predictions": 93,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.034542,
+                "silent_error_rate": 0.002385,
+                "silent_errors": 4,
+                "system_readable": true,
+                "total_errors": 10,
+                "total_gt_chars": 1737,
+                "total_gt_lines": 93,
+                "total_pred_chars": 1737,
+                "verified_chars": 1677
+              },
+              "selected_profile": "g1_moderate",
+              "tradition": "sephardi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15250",
+                "BL_Add_MS_15283"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15252",
+              "folios": [
+                "bl-add-15252-50r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.9,
+                "flagged_chars": 185,
+                "flagged_errors": 27,
+                "lines_with_engine_predictions": 60,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.116352,
+                "silent_error_rate": 0.002135,
+                "silent_errors": 3,
+                "system_readable": true,
+                "total_errors": 30,
+                "total_gt_chars": 1587,
+                "total_gt_lines": 60,
+                "total_pred_chars": 1590,
+                "verified_chars": 1405
+              },
+              "selected_profile": "g1_moderate",
+              "tradition": "sephardi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15250",
+                "BL_Add_MS_15252"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15283",
+              "folios": [
+                "bl-add-15283-30r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.708661,
+                "flagged_chars": 433,
+                "flagged_errors": 90,
+                "lines_with_engine_predictions": 42,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.415149,
+                "silent_error_rate": 0.060656,
+                "silent_errors": 37,
+                "system_readable": true,
+                "total_errors": 127,
+                "total_gt_chars": 1056,
+                "total_gt_lines": 42,
+                "total_pred_chars": 1043,
+                "verified_chars": 610
+              },
+              "selected_profile": "g0_light",
+              "tradition": "sephardi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_26938",
+                "BL_Add_MS_26973"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_15423",
+              "folios": [
+                "bl-add-15423-20r",
+                "bl-add-15423-21r",
+                "bl-add-15423-22r",
+                "bl-add-15423-23r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.981328,
+                "flagged_chars": 4800,
+                "flagged_errors": 473,
+                "lines_with_engine_predictions": 107,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.815772,
+                "silent_error_rate": 0.008303,
+                "silent_errors": 9,
+                "system_readable": false,
+                "total_errors": 482,
+                "total_gt_chars": 5855,
+                "total_gt_lines": 107,
+                "total_pred_chars": 5884,
+                "verified_chars": 1084
+              },
+              "selected_profile": "g5_very_tight",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15423",
+                "BL_Add_MS_26973"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_26938",
+              "folios": [
+                "bl-add-26938-15r",
+                "bl-add-26938-16r",
+                "bl-add-26938-17r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.978261,
+                "flagged_chars": 1272,
+                "flagged_errors": 90,
+                "lines_with_engine_predictions": 42,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.87906,
+                "silent_error_rate": 0.011429,
+                "silent_errors": 2,
+                "system_readable": false,
+                "total_errors": 92,
+                "total_gt_chars": 1447,
+                "total_gt_lines": 42,
+                "total_pred_chars": 1447,
+                "verified_chars": 175
+              },
+              "selected_profile": "g4_tight",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15423",
+                "BL_Add_MS_26938"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Add_MS_26973",
+              "folios": [
+                "bl-add-26973-20r",
+                "bl-add-26973-21r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.985612,
+                "flagged_chars": 773,
+                "flagged_errors": 137,
+                "lines_with_engine_predictions": 26,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.943834,
+                "silent_error_rate": 0.043478,
+                "silent_errors": 2,
+                "system_readable": false,
+                "total_errors": 139,
+                "total_gt_chars": 729,
+                "total_gt_lines": 26,
+                "total_pred_chars": 819,
+                "verified_chars": 46
+              },
+              "selected_profile": "g4_tight",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Or_2211"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Or_1467",
+              "folios": [
+                "bl-or-1467-58r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.686441,
+                "flagged_chars": 171,
+                "flagged_errors": 81,
+                "lines_with_engine_predictions": 52,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.096121,
+                "silent_error_rate": 0.02301,
+                "silent_errors": 37,
+                "system_readable": true,
+                "total_errors": 118,
+                "total_gt_chars": 1788,
+                "total_gt_lines": 52,
+                "total_pred_chars": 1779,
+                "verified_chars": 1608
+              },
+              "selected_profile": "g0_light",
+              "tradition": "oriental_genizah_yemenite",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Or_1467"
+              ],
+              "calibration_split_mode": "lomo_within_tradition_genre",
+              "evaluated_manuscript": "BL_Or_2211",
+              "folios": [
+                "bl-or-2211-148r",
+                "bl-or-2211-149r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 1.0,
+                "flagged_chars": 2726,
+                "flagged_errors": 67,
+                "lines_with_engine_predictions": 96,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 1.0,
+                "silent_error_rate": null,
+                "silent_errors": 0,
+                "system_readable": false,
+                "total_errors": 67,
+                "total_gt_chars": 2711,
+                "total_gt_lines": 96,
+                "total_pred_chars": 2726,
+                "verified_chars": 0
+              },
+              "selected_profile": "g7_full_escalate",
+              "tradition": "oriental_genizah_yemenite",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BL_Add_MS_15250",
+                "BL_Add_MS_15252",
+                "BL_Add_MS_15283",
+                "BL_Add_MS_15423",
+                "BL_Add_MS_26938",
+                "BL_Add_MS_26973",
+                "BL_Or_1467",
+                "BL_Or_2211"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BSB_Cod.hebr.2",
+              "folios": [
+                "bsb-cod-hebr-2-98r"
+              ],
+              "genre": "biblical",
+              "metrics": {
+                "flag_recall": 0.901961,
+                "flagged_chars": 575,
+                "flagged_errors": 92,
+                "lines_with_engine_predictions": 90,
+                "readability_note_he": "המערכת קוראת סוג זה (עומס ביקורת <= 50%)",
+                "readability_status": "readable",
+                "review_burden_pct": 0.384873,
+                "silent_error_rate": 0.010881,
+                "silent_errors": 10,
+                "system_readable": true,
+                "total_errors": 102,
+                "total_gt_chars": 1496,
+                "total_gt_lines": 90,
+                "total_pred_chars": 1494,
+                "verified_chars": 919
+              },
+              "selected_profile": "g2_balanced",
+              "tradition": "ashkenazi",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BAV_Vat.ebr.30",
+                "BSB_Cod.hebr.5(1)"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BSB_Cod.hebr.342",
+              "folios": [
+                "bsb-cod-hebr-342-50v"
+              ],
+              "genre": "non_biblical",
+              "metrics": {
+                "flag_recall": 1.0,
+                "flagged_chars": 1042,
+                "flagged_errors": 75,
+                "lines_with_engine_predictions": 23,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 1.0,
+                "silent_error_rate": null,
+                "silent_errors": 0,
+                "system_readable": false,
+                "total_errors": 75,
+                "total_gt_chars": 1038,
+                "total_gt_lines": 23,
+                "total_pred_chars": 1042,
+                "verified_chars": 0
+              },
+              "selected_profile": "g7_full_escalate",
+              "tradition": "italian",
+              "zero_manuscript_overlap": true
+            },
+            {
+              "calibration_manuscripts": [
+                "BAV_Vat.ebr.30",
+                "BSB_Cod.hebr.342"
+              ],
+              "calibration_split_mode": "lomo_same_genre_cross_tradition",
+              "evaluated_manuscript": "BSB_Cod.hebr.5(1)",
+              "folios": [
+                "bsb-cod-hebr-5-1-72r"
+              ],
+              "genre": "non_biblical",
+              "metrics": {
+                "flag_recall": 0.993766,
+                "flagged_chars": 2003,
+                "flagged_errors": 797,
+                "lines_with_engine_predictions": 126,
+                "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+                "readability_status": "unsupported_burden_over_50pct",
+                "review_burden_pct": 0.947493,
+                "silent_error_rate": 0.045045,
+                "silent_errors": 5,
+                "system_readable": false,
+                "total_errors": 802,
+                "total_gt_chars": 2528,
+                "total_gt_lines": 126,
+                "total_pred_chars": 2114,
+                "verified_chars": 111
+              },
+              "selected_profile": "g6_any_disagree",
+              "tradition": "ashkenazi",
+              "zero_manuscript_overlap": true
+            }
+          ],
+          "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+          "readability_status": "unsupported_burden_over_50pct",
+          "review_burden_pct": 0.671613,
+          "silent_error_rate": 0.014276,
+          "silent_errors": 109,
+          "system_readable": false,
+          "target_silent_error_rate": 0.01,
+          "total_errors": 2116,
+          "total_gt_chars": 30452,
+          "total_gt_lines": 1052,
+          "total_pred_chars": 23250,
+          "unsupported_burden_threshold": 0.5,
+          "verified_chars": 7635,
+          "zero_manuscript_overlap_verified": true
+        },
+        "readability_note_he": "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי",
+        "readability_status": "unsupported_burden_over_50pct",
+        "review_burden_pct": 0.627871,
+        "silent_error_rate": 0.005663,
+        "silent_errors": 49,
+        "system_readable": false,
+        "total_errors": 2116,
+        "total_gt_chars": 30452,
+        "total_gt_lines": 1052,
+        "total_pred_chars": 23250,
+        "verified_chars": 8652
+      }
+    }
+  },
+  "skipped_non_decision_files": [
+    "r1_r2_disagreements.json"
+  ],
+  "skipped_non_decision_files_count": 1,
+  "total_stored_decision_files": 36
+}

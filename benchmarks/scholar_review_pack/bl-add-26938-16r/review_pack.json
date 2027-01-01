@@ -1,0 +1,285 @@
+{
+  "agent_decisions_excluded": true,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 5,
+  "disagreement_only_items": 4,
+  "engines_count": 3,
+  "folio_id": "bl-add-26938-16r",
+  "full_line_audit_items": 1,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 1,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 895,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2659,
+        "target_y_rel": 0.3732,
+        "w": 2591,
+        "x": 1177,
+        "y": 960
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1177,960,2591,895",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "next_line_id": "L002",
+      "next_line_start_crop_region": {
+        "h": 363,
+        "img_h": 6702,
+        "img_w": 4313,
+        "w": 1324,
+        "x": 2442,
+        "y": 1492
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=2442,1492,1324,363",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויהיו בני נח היינאים מן התבה שם וחם ויפת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויהיו בני נח היצאים מן התבה שם וחם ויפת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויהיי בני גח הינאים מן התבה נום ירם ויפת"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויהיו בני גח הינאים מן התבה שם וחם ויפת"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2659,
+        "y": 0.3732
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 872,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2729,
+        "target_y_rel": 0.3475,
+        "w": 2687,
+        "x": 1084,
+        "y": 1492
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1084,1492,2687,872",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "next_line_id": "L004",
+      "next_line_start_crop_region": {
+        "h": 387,
+        "img_h": 6702,
+        "img_w": 4313,
+        "w": 1356,
+        "x": 2412,
+        "y": 1981
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=2412,1981,1356,387",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ומאלה נפעה כל הארץ ויחל נח איש האדנוה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ומאלה נפצה כל הארץ ייחל נח איש האדנוה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ומאלה נפצה כל הארץ ויחל נח איש האדנוה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ומאלה נפצה כל הארץ ויחל נח איש האדמה"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2729,
+        "y": 0.3475
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 868,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2696,
+        "target_y_rel": 0.3698,
+        "w": 2712,
+        "x": 1076,
+        "y": 2233
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1076,2233,2712,868",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "next_line_id": "L007",
+      "next_line_start_crop_region": {
+        "h": 362,
+        "img_h": 6702,
+        "img_w": 4313,
+        "w": 1409,
+        "x": 2380,
+        "y": 2741
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=2380,2741,1409,362",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וצד לשני אחיו בחוץ ויקה שם ויפת את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויגר לשני אחיו בחוץ וויקה שם ויפת את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וצד לשני אחיו בחיץ ויקף שם ויפת את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויגד לשני אחיו בחוץ ויקח שם ויפת את"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2696,
+        "y": 0.3698
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 868,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.265,
+        "target_y_rel": 0.3698,
+        "w": 2683,
+        "x": 1119,
+        "y": 2997
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1119,2997,2683,868",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "next_line_id": "L010",
+      "next_line_start_crop_region": {
+        "h": 387,
+        "img_h": 6702,
+        "img_w": 4313,
+        "w": 1391,
+        "x": 2409,
+        "y": 3484
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=2409,3484,1391,387",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וערות אביהם לא ראו וייקץ נח מצו וידע"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וערות אביהם לא ראו וייקץ נח מיינו וידע"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וערות אביהם לא ראו וייקין נח נוינו וידע"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.265,
+        "y": 0.3698
+      },
+      "tradition": "italian"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 896,
+        "img_h": 6702,
+        "img_w": 4313,
+        "target_h_rel": 0.2701,
+        "target_y_rel": 0.365,
+        "w": 2691,
+        "x": 1119,
+        "y": 3488
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=1119,3488,2691,896",
+      "folio_id": "bl-add-26938-16r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+      "next_line_id": "L012",
+      "next_line_start_crop_region": {
+        "h": 344,
+        "img_h": 6702,
+        "img_w": 4313,
+        "w": 1322,
+        "x": 2485,
+        "y": 4037
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26938%2Fdata%2Fmaster%2F12917_0038.jpg#xywh=2485,4037,1322,344",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "בגען עבד עברים יהיה לאחיו ויאמר ברוך"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בגען עבד עברים יהיה לאחיו וויאמר ברוך"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "כגען עבד עברים יהיה לאחיו ויאמר ברוך"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2701,
+        "y": 0.365
+      },
+      "tradition": "italian"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0038.jpg",
+  "pack_kind": "scholar_escalation_blind_only",
+  "schema_version": "5.1",
+  "shelfmark": "BL Add MS 26938 f. 16r",
+  "source_labels_exposed": false,
+  "total_input_lines": 14,
+  "total_review_items": 5,
+  "tradition": "italian"
+}

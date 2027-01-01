@@ -1,0 +1,272 @@
+{
+  "folio_id": "bl-add-15423-22r",
+  "verified_by": "hark_agent_review",
+  "approved": false,
+  "total_items": 24,
+  "decisions": [
+    {
+      "review_id": "rev_00015",
+      "line_id": "L016",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00014",
+      "line_id": "L015",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ויבכו וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00016",
+      "line_id": "L017",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש",
+      "confidence": "high",
+      "note": "וישתחוו with two final vavs"
+    },
+    {
+      "review_id": "rev_00012",
+      "line_id": "L013",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00026",
+      "line_id": "L027",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ויאמר עשו אציגה נא עמך מן העם אשר אתי ויאמר למה זה",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00017",
+      "line_id": "L018",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "יוסף ורחל וישתחוו ויאמר מי לך כל המחנה הזה אשר פגשתי",
+      "confidence": "high",
+      "note": "line-filler stroke inside פגשתי"
+    },
+    {
+      "review_id": "rev_00002",
+      "line_id": "L003",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "מה שמך ויאמר יעקב ויאמר לא יעקב יאמר עוד שמך כי אם",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "ויגע בכף ירכו ותקע כף ירך יעקב בהאבקו עמו ויאמר שלחני",
+      "confidence": "high",
+      "note": "ירכו with kaf, בהאבקו with bet"
+    },
+    {
+      "review_id": "rev_00018",
+      "line_id": "L019",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ויאמר למצא חן בעיני אדני ויאמר עשו יש לי רב אחי יהי לך",
+      "confidence": "high",
+      "note": "יש לי written close together"
+    },
+    {
+      "review_id": "rev_00004",
+      "line_id": "L005",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "ויאמר הגידה נא שמך ויאמר למה זה תשאל לשמי ויברך אתו",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00013",
+      "line_id": "L014",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "עד אחיו וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
+      "confidence": "high",
+      "note": "dots above וישקהו (puncta extraordinaria) not transcribed"
+    },
+    {
+      "review_id": "rev_00005",
+      "line_id": "L006",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "שם ויקרא יעקב שם המקום פניאל כי ראיתי אלהים פנים אל",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "צלע על ירכו על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
+      "confidence": "high",
+      "note": "first glyph is the scribe's tsadi (looks like יכ), no separate yod"
+    },
+    {
+      "review_id": "rev_00019",
+      "line_id": "L020",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "אשר לך ויאמר יעקב אל נא אם נא מצאתי חן בעיניך ולקחת",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00021",
+      "line_id": "L022",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה וישא",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00020",
+      "line_id": "L021",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "מנחתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני קח",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "פנים ותנצל נפשי ויזרח לו השמש כאשר עבר את פנואל והוא",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00022",
+      "line_id": "L023",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "בו ויקח ויאמר נסעה ונלכה ואלכה לנגדך ויאמר אליו אדני",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ישראל כי שרית עם אלהים ועם אנשים ותוכל וישאל יעקב",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00023",
+      "line_id": "L024",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ידע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00024",
+      "line_id": "L025",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ומתו כל הצאן יעבר נא אדני לפני עבדו ואני אתנהלה לאטי לרגל",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00025",
+      "line_id": "L026",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה",
+      "confidence": "high",
+      "note": ""
+    }
+  ]
+}

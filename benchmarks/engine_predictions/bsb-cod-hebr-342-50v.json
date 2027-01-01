@@ -1,0 +1,715 @@
+{
+  "schema_version": "5.1",
+  "folio_id": "bsb-cod-hebr-342-50v",
+  "manuscript_id": "BSB_Cod.hebr.342",
+  "shelfmark": "BSB Cod.hebr.342 f. 50v",
+  "tradition": "italian",
+  "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+  "crop_delivery_mode": "iiif_region",
+  "image_dimensions": [
+    3322,
+    4317
+  ],
+  "segmentation_model": "BiblIA_main_seg",
+  "recognition_models": [
+    "MiDRASH_Gen_01",
+    "rediscover_codex_biblia_ft",
+    "BiblIA_01"
+  ],
+  "segmented_lines_total": 24,
+  "gt_lines_total": 23,
+  "matched_lines": 23,
+  "mean_match_similarity": 0.9515,
+  "lines": [
+    {
+      "line_id": "L001",
+      "reading_order": 1,
+      "column": 1,
+      "line_in_column": 1,
+      "bbox": [
+        535,
+        475,
+        2411,
+        605
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8478,
+      "candidates": {
+        "MiDRASH_Gen_01": "כנפשות הנרזבוה והרעיונים הזכים יגיעו הלבבות אויר השכל",
+        "rediscover_codex_biblia_ft": "כנפשום חנריבוה והרביונים הזכים יגיעו הלבבות אויר השכל",
+        "BiblIA_01": "כנפשוה חנריבות והרעיונים הזכים יגיעו הלבבות אויר השכל"
+      },
+      "context_bbox": [
+        438,
+        293,
+        2536,
+        763
+      ],
+      "target_rel": {
+        "y": 0.3872,
+        "h": 0.2766
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,293,2098,470/full/0/default.jpg"
+    },
+    {
+      "line_id": "L002",
+      "reading_order": 2,
+      "column": 1,
+      "line_in_column": 2,
+      "bbox": [
+        535,
+        582,
+        2433,
+        731
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים",
+        "rediscover_codex_biblia_ft": "הרוחני ויעלו במלמה האורה והגבורה הנעלמת מן העיניים",
+        "BiblIA_01": "הרוחני ויעלו במלמה האורה והגבורה הנעלמת מן העיניים"
+      },
+      "context_bbox": [
+        438,
+        438,
+        2536,
+        876
+      ],
+      "target_rel": {
+        "y": 0.3288,
+        "h": 0.3402
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,438,2098,438/full/0/default.jpg"
+    },
+    {
+      "line_id": "L003",
+      "reading_order": 3,
+      "column": 1,
+      "line_in_column": 3,
+      "bbox": [
+        535,
+        703,
+        2442,
+        839
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "המקפת על האפסים ויטיילו בערוגות השכל הזכות מכל",
+        "rediscover_codex_biblia_ft": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל",
+        "BiblIA_01": "המקפת על האפסים ויטיילו בערוגות השכל הזכות מכל"
+      },
+      "context_bbox": [
+        438,
+        548,
+        2536,
+        1012
+      ],
+      "target_rel": {
+        "y": 0.3341,
+        "h": 0.2931
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,548,2098,464/full/0/default.jpg"
+    },
+    {
+      "line_id": "L004",
+      "reading_order": 4,
+      "column": 1,
+      "line_in_column": 4,
+      "bbox": [
+        544,
+        813,
+        2439,
+        978
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "חלאה . וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא",
+        "rediscover_codex_biblia_ft": "חלאה : וכשתהיינה זבות יחייו הרוחות חיי עולם אשר לא",
+        "BiblIA_01": "חלאה : וכשתהיינה זבות יחייו הרוחות חיי עולם אשר לא"
+      },
+      "context_bbox": [
+        438,
+        662,
+        2536,
+        1139
+      ],
+      "target_rel": {
+        "y": 0.3166,
+        "h": 0.3459
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,662,2098,477/full/0/default.jpg"
+    },
+    {
+      "line_id": "L005",
+      "reading_order": 5,
+      "column": 1,
+      "line_in_column": 5,
+      "bbox": [
+        532,
+        953,
+        2436,
+        1098
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9487,
+      "candidates": {
+        "MiDRASH_Gen_01": "ישיגם הפסר. ולא ישובו אפם. ואז ידבק היסור ביסוד",
+        "rediscover_codex_biblia_ft": "ישיגם הפסד ˙ ולא ישובו אפס ˙ ואן ידבק היסור ביסוד ˙ [וי']",
+        "BiblIA_01": "ישיגם הפסד ˙ ולא ישובו אפס ˙ ואן ידבק היסור ביסוד ˙ [וי]"
+      },
+      "context_bbox": [
+        438,
+        777,
+        2536,
+        1270
+      ],
+      "target_rel": {
+        "y": 0.357,
+        "h": 0.2941
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,777,2098,493/full/0/default.jpg"
+    },
+    {
+      "line_id": "L006",
+      "reading_order": 6,
+      "column": 1,
+      "line_in_column": 6,
+      "bbox": [
+        535,
+        1092,
+        2449,
+        1234
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9459,
+      "candidates": {
+        "MiDRASH_Gen_01": "ויהאחר הזך בזך. וישקע העבור עם העבור. ואז יראו",
+        "rediscover_codex_biblia_ft": "ויתאחד הזך בזך ˙: וישקע העבוד עם העכור : ואז יראו [ה']",
+        "BiblIA_01": "ויתאחד הזך בזך : וישקע העבוד עם העכור : ואז יראו [ה']"
+      },
+      "context_bbox": [
+        419,
+        917,
+        2536,
+        1403
+      ],
+      "target_rel": {
+        "y": 0.3601,
+        "h": 0.2922
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/419,917,2117,486/full/0/default.jpg"
+    },
+    {
+      "line_id": "L007",
+      "reading_order": 7,
+      "column": 1,
+      "line_in_column": 7,
+      "bbox": [
+        497,
+        1206,
+        2449,
+        1367
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "הלבבות סורות התעלומות ויבטחו במה שהשיגו מן המדע",
+        "rediscover_codex_biblia_ft": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע",
+        "BiblIA_01": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המרע"
+      },
+      "context_bbox": [
+        419,
+        1052,
+        2536,
+        1524
+      ],
+      "target_rel": {
+        "y": 0.3263,
+        "h": 0.3411
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/419,1052,2117,472/full/0/default.jpg"
+    },
+    {
+      "line_id": "L008",
+      "reading_order": 8,
+      "column": 1,
+      "line_in_column": 8,
+      "bbox": [
+        516,
+        1336,
+        2455,
+        1484
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8163,
+      "candidates": {
+        "MiDRASH_Gen_01": "הידוע בכח הרעיונים ובהתאחדות ↑ הרעיונים ובהתחברות",
+        "rediscover_codex_biblia_ft": "הידוע בכח הרעיונים ובהתאחדות הרעויים ובהתחברת",
+        "BiblIA_01": "הידיע בכח הרעיונים ובהתאחדות העאנים ובהתרברת"
+      },
+      "context_bbox": [
+        419,
+        1169,
+        2536,
+        1651
+      ],
+      "target_rel": {
+        "y": 0.3465,
+        "h": 0.3071
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/419,1169,2117,482/full/0/default.jpg"
+    },
+    {
+      "line_id": "L009",
+      "reading_order": 9,
+      "column": 1,
+      "line_in_column": 9,
+      "bbox": [
+        513,
+        1465,
+        2452,
+        1614
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "הדיעות . אמר השיני איך ישתוקקו הלבבות לדעת",
+        "rediscover_codex_biblia_ft": "הדיעות ˙ אמר השיני איך ישתוקקו הלבבות לדעב",
+        "BiblIA_01": "הדיעות ˙ אמר השיני איך ישתוקקו הלבבות לדעת"
+      },
+      "context_bbox": [
+        435,
+        1299,
+        2536,
+        1768
+      ],
+      "target_rel": {
+        "y": 0.3539,
+        "h": 0.3177
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/435,1299,2101,469/full/0/default.jpg"
+    },
+    {
+      "line_id": "L010",
+      "reading_order": 10,
+      "column": 1,
+      "line_in_column": 10,
+      "bbox": [
+        535,
+        1589,
+        2452,
+        1731
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "התעלומות וכבר נעלמה מהם מציאת האמת. ואיך",
+        "rediscover_codex_biblia_ft": "התעלומות וכבר נעלמה מהם מציאת האמת ˙ ואיך [ית']",
+        "BiblIA_01": "התעלומות וכבר נעלמה מהם מציאת האמת : ואיך [ית']"
+      },
+      "context_bbox": [
+        435,
+        1429,
+        2536,
+        1894
+      ],
+      "target_rel": {
+        "y": 0.3441,
+        "h": 0.3054
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/435,1429,2101,465/full/0/default.jpg"
+    },
+    {
+      "line_id": "L011",
+      "reading_order": 11,
+      "column": 1,
+      "line_in_column": 11,
+      "bbox": [
+        532,
+        1715,
+        2449,
+        1858
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.975,
+      "candidates": {
+        "MiDRASH_Gen_01": "יתבדר הזך מן העבור בלי יגיעת הרעיונים . ואיך ישיגו",
+        "rediscover_codex_biblia_ft": "יתברר הזך מן העכור בלי יגיעת הרעיונים ˙ ואיך ישינו",
+        "BiblIA_01": "יתבדר הזך מן העכור בלי יגיעת הרעיונים : ואיך ישינו"
+      },
+      "context_bbox": [
+        438,
+        1553,
+        2536,
+        2011
+      ],
+      "target_rel": {
+        "y": 0.3537,
+        "h": 0.3122
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,1553,2098,458/full/0/default.jpg"
+    },
+    {
+      "line_id": "L012",
+      "reading_order": 12,
+      "column": 1,
+      "line_in_column": 12,
+      "bbox": [
+        516,
+        1839,
+        2455,
+        1975
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9231,
+      "candidates": {
+        "MiDRASH_Gen_01": "המחשבות במעמקי הסודות. והם צפונים בצפון השכלות",
+        "rediscover_codex_biblia_ft": "המחשבות במעמקי הסודות ˙: והם צפונים בצפון השכלות",
+        "BiblIA_01": "המחשבות במעמקי הסודות : זהם צפונים בצפון השכלות"
+      },
+      "context_bbox": [
+        438,
+        1681,
+        2539,
+        2136
+      ],
+      "target_rel": {
+        "y": 0.3473,
+        "h": 0.2989
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,1681,2101,455/full/0/default.jpg"
+    },
+    {
+      "line_id": "L013",
+      "reading_order": 13,
+      "column": 1,
+      "line_in_column": 13,
+      "bbox": [
+        538,
+        1969,
+        2461,
+        2102
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.925,
+      "candidates": {
+        "MiDRASH_Gen_01": "והגיעו התאות אל מקורם ומחצבם. והתחזקו הרוחות]",
+        "rediscover_codex_biblia_ft": "והגיעו התאות אל מקורם ומחצבם ˙ והכחזקו הרוחות [ב']",
+        "BiblIA_01": "והגיעו התאות אל מקורם ומחצבם ˙: והכחזקו הרוחות [ב']"
+      },
+      "context_bbox": [
+        435,
+        1806,
+        2539,
+        2264
+      ],
+      "target_rel": {
+        "y": 0.3559,
+        "h": 0.2904
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/435,1806,2104,458/full/0/default.jpg"
+    },
+    {
+      "line_id": "L014",
+      "reading_order": 14,
+      "column": 1,
+      "line_in_column": 14,
+      "bbox": [
+        513,
+        2108,
+        2452,
+        2231
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "במקומם ומוצאם וחזרו הרעיונים ליסודותם. ושבו תנועות",
+        "rediscover_codex_biblia_ft": "במקומם ומוצאם וחזרו הרעיונום ליסודותם : ושבו תנועות",
+        "BiblIA_01": "במקומם ומוצאם וחזרו הרעיונים ליסודותם : ושבו תנועות"
+      },
+      "context_bbox": [
+        435,
+        1938,
+        2539,
+        2398
+      ],
+      "target_rel": {
+        "y": 0.3696,
+        "h": 0.2674
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/435,1938,2104,460/full/0/default.jpg"
+    },
+    {
+      "line_id": "L015",
+      "reading_order": 15,
+      "column": 1,
+      "line_in_column": 15,
+      "bbox": [
+        519,
+        2238,
+        2458,
+        2367
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.975,
+      "candidates": {
+        "MiDRASH_Gen_01": "המחשבות אל מקום נוחם. ונבדלו הדמיונים מהרמיונים",
+        "rediscover_codex_biblia_ft": "המחשבות אל מקום נוחס ˙ ונבדלו הדמיונים מהדמיונים",
+        "BiblIA_01": "המחשבות אל מקום נוחס ˙ ונבדלו הדמינים מהדמיונים"
+      },
+      "context_bbox": [
+        435,
+        2076,
+        2536,
+        2516
+      ],
+      "target_rel": {
+        "y": 0.3682,
+        "h": 0.2932
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/435,2076,2101,440/full/0/default.jpg"
+    },
+    {
+      "line_id": "L016",
+      "reading_order": 16,
+      "column": 1,
+      "line_in_column": 16,
+      "bbox": [
+        541,
+        2355,
+        2458,
+        2484
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.973,
+      "candidates": {
+        "MiDRASH_Gen_01": "ברקות כח האויר. והשקיפו על היכליהם מאפסי יסור",
+        "rediscover_codex_biblia_ft": "ברקות כח האויר ˙ והשקיפו על היכליהם מאפסי יסוד",
+        "BiblIA_01": "ברקות כח האויר : והשקיפו על היכליהם מאפסי יסוד"
+      },
+      "context_bbox": [
+        438,
+        2206,
+        2536,
+        2634
+      ],
+      "target_rel": {
+        "y": 0.3481,
+        "h": 0.3014
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2206,2098,428/full/0/default.jpg"
+    },
+    {
+      "line_id": "L017",
+      "reading_order": 17,
+      "column": 1,
+      "line_in_column": 17,
+      "bbox": [
+        528,
+        2478,
+        2449,
+        2602
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9714,
+      "candidates": {
+        "MiDRASH_Gen_01": "יסודיהם . אמר השלישי קיבול עידות היסורות [יב'",
+        "rediscover_codex_biblia_ft": "יסוריהם ˙ אמר השלישי קיבול עידום היסודות [יב']",
+        "BiblIA_01": "יסוריהם ˙ אמר השלישי קיבול עידות היסודות [יב']"
+      },
+      "context_bbox": [
+        438,
+        2324,
+        2536,
+        2747
+      ],
+      "target_rel": {
+        "y": 0.3641,
+        "h": 0.2931
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2324,2098,423/full/0/default.jpg"
+    },
+    {
+      "line_id": "L018",
+      "reading_order": 18,
+      "column": 1,
+      "line_in_column": 18,
+      "bbox": [
+        525,
+        2583,
+        2455,
+        2716
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9302,
+      "candidates": {
+        "MiDRASH_Gen_01": "וביאו הרעאנים בשואן ר' גלי המחשבות ויגיעואל האויר",
+        "rediscover_codex_biblia_ft": "רביאו הרעיונים בשאאון רגלי המחשבוה ויגיעואל האויר",
+        "BiblIA_01": "רביאו הרעמנים בשאון דגלי המחשבוה ויג יעואל האור"
+      },
+      "context_bbox": [
+        438,
+        2445,
+        2536,
+        2856
+      ],
+      "target_rel": {
+        "y": 0.3358,
+        "h": 0.3236
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2445,2098,411/full/0/default.jpg"
+    },
+    {
+      "line_id": "L019",
+      "reading_order": 19,
+      "column": 1,
+      "line_in_column": 19,
+      "bbox": [
+        541,
+        2687,
+        2458,
+        2823
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 1.0,
+      "candidates": {
+        "MiDRASH_Gen_01": "המגוע לדיעות וללבבות. ויקבלו המויר המגיע אל הלב",
+        "rediscover_codex_biblia_ft": "המגיע לדיעת וללבבות ˙: ויקבלו האויר המגיע אל הלב",
+        "BiblIA_01": "המגיע לדיעת וללבבות : ויקבלו המויר המגיע אל הלב']"
+      },
+      "context_bbox": [
+        438,
+        2549,
+        2536,
+        2965
+      ],
+      "target_rel": {
+        "y": 0.3317,
+        "h": 0.3269
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2549,2098,416/full/0/default.jpg"
+    },
+    {
+      "line_id": "L020",
+      "reading_order": 20,
+      "column": 1,
+      "line_in_column": 20,
+      "bbox": [
+        535,
+        2804,
+        2458,
+        2931
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.8684,
+      "candidates": {
+        "MiDRASH_Gen_01": "הלבבות וירוצו במערכת להשיג תכונת התעלומות",
+        "rediscover_codex_biblia_ft": "הלבבות וירוצו במערכת להשיג תכונת התעלומות : [וי/]",
+        "BiblIA_01": "הלבבות וירוצו במעוכת להשיג תכונת התעלומות : [וי]"
+      },
+      "context_bbox": [
+        438,
+        2655,
+        2543,
+        3080
+      ],
+      "target_rel": {
+        "y": 0.3506,
+        "h": 0.2988
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2655,2105,425/full/0/default.jpg"
+    },
+    {
+      "line_id": "L021",
+      "reading_order": 21,
+      "column": 1,
+      "line_in_column": 21,
+      "bbox": [
+        516,
+        2918,
+        2465,
+        3048
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9535,
+      "candidates": {
+        "MiDRASH_Gen_01": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיניינו",
+        "rediscover_codex_biblia_ft": "וידבקנ במלכות העליון אשר שם קיום הנפשוה בצל עינייני",
+        "BiblIA_01": "וידבקו במלכות העליון אשר שם קיום הנפשוה בצל עינייני"
+      },
+      "context_bbox": [
+        438,
+        2772,
+        2543,
+        3191
+      ],
+      "target_rel": {
+        "y": 0.3484,
+        "h": 0.3103
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2772,2105,419/full/0/default.jpg"
+    },
+    {
+      "line_id": "L022",
+      "reading_order": 22,
+      "column": 1,
+      "line_in_column": 22,
+      "bbox": [
+        535,
+        3029,
+        2461,
+        3159
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.9062,
+      "candidates": {
+        "MiDRASH_Gen_01": "הכבוד . אמר הרביעי איך יתחבת ההופכים ⟦ל⟧",
+        "rediscover_codex_biblia_ft": "הכבוד ˙ אמר הרביעי איך יתחבת ההנפכים [ל']",
+        "BiblIA_01": "הכבוד ˙ אמר הרביעי איך יתחבת ההנפכים [ל']"
+      },
+      "context_bbox": [
+        438,
+        2886,
+        2543,
+        3324
+      ],
+      "target_rel": {
+        "y": 0.3265,
+        "h": 0.2968
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2886,2105,438/full/0/default.jpg"
+    },
+    {
+      "line_id": "L023",
+      "reading_order": 23,
+      "column": 1,
+      "line_in_column": 23,
+      "bbox": [
+        516,
+        3152,
+        2458,
+        3292
+      ],
+      "bbox_interpolated": false,
+      "match_similarity": 0.925,
+      "candidates": {
+        "MiDRASH_Gen_01": "לרעת עידיות הכוחות הצפונות בדיעות הראות תעלומי",
+        "rediscover_codex_biblia_ft": "לדעת עידיות הכוחות הצפונות בדיעות הרזאת תעלומי",
+        "BiblIA_01": "לדעת עידיות הכוחות הצפונות בדיעות הראת תעלומי"
+      },
+      "context_bbox": [
+        438,
+        2994,
+        2539,
+        3488
+      ],
+      "target_rel": {
+        "y": 0.3198,
+        "h": 0.2834
+      },
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/438,2994,2101,494/full/0/default.jpg"
+    }
+  ]
+}

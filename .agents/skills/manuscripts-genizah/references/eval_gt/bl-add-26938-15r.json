@@ -1,155 +1,179 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bl-add-26938-15r",
-  "manuscript_id": "BL_Add_MS_26938",
-  "folio": "15r",
-  "tradition": "italian",
-  "script_style": "italian_square",
-  "passage": "Genesis 9:2-9:11",
+  "agent_double_read_summary": {
+    "accepted_high_confidence_agreements": 1,
+    "agent_custom_edits": 0,
+    "changed_chars_count": 0,
+    "changed_lines_count": 0,
+    "custom_edits_by_reviewer": {},
+    "escalated_to_scholar": [],
+    "escalated_to_scholar_count": 0,
+    "gt_status_after": "draft_agent_gt",
+    "mode": "agent_double_read",
+    "reviewers": [
+      "hark_agent_r2",
+      "hark_agent_review"
+    ],
+    "scholar_custom_edits": 0,
+    "unblinded_source_selections": {
+      "draft_agent_gt": 1
+    }
+  },
   "columns": 1,
-  "vocalized_in_ms": true,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
-  "source_master_sha256": "738feea1b2b2affe944f75481f7a9831f605c64aba7373d783e4ab90782c0f9b",
+  "conventions_version": "5.1.1",
+  "folio": "15r",
+  "folio_id": "bl-add-26938-15r",
+  "genre": "biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4313,
     6702
   ],
-  "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 14,
   "lines": [
     {
-      "reading_order": 1,
       "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "תרמש האדמה ובכל דגי הים בידכם נתנו כל",
       "letters_len": 37,
-      "diplomatic_marks": []
+      "line_in_column": 1,
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
       "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 2,
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
       "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "עשב נתתי לכם את כל אך בשר בנפשו דמו",
       "letters_len": 35,
-      "diplomatic_marks": []
+      "line_in_column": 3,
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
       "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "לא תאכלו ואך את דמכם לנפשתיכם אדרש",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 4,
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
       "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "מיד כל חיה אדרשנו ומיד האדם מיד איש",
       "letters_len": 35,
-      "diplomatic_marks": []
+      "line_in_column": 5,
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
       "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אחיו אדרש את נפש האדם שפך דם האדם",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "line_in_column": 6,
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
       "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "באדם דמו ישפך כי בצלם עשה את האדם",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "line_in_column": 7,
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
       "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ואתם פרו ורבו שרצו בארץ ורבו בה ס",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "line_in_column": 8,
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
       "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
+      "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_review"
+      ],
       "gt_text": "ויאמר אלהים אל נח ואל בניו אתו לאמר",
       "letters_len": 35,
-      "diplomatic_marks": []
+      "line_in_column": 9,
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
       "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ואני הנני מקים את בריתי אתכם ואת זרעכם",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "line_in_column": 10,
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
       "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אחריכם ואת כל נפש החיה אשר אתכם",
       "letters_len": 31,
-      "diplomatic_marks": []
+      "line_in_column": 11,
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
       "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "line_in_column": 12,
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
       "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "יצאי התבה לכל חית הארץ והקמתי את",
       "letters_len": 32,
-      "diplomatic_marks": []
+      "line_in_column": 13,
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
       "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 14,
+      "reading_order": 14,
+      "region_type": "Main"
     }
   ],
-  "gt_status": "draft_agent_gt",
+  "manuscript_id": "BL_Add_MS_26938",
+  "passage": "Genesis 9:2-9:11",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "italian_square",
+  "source_master_sha256": "738feea1b2b2affe944f75481f7a9831f605c64aba7373d783e4ab90782c0f9b",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0036.jpg",
+  "split": "clean_eval",
+  "subgenre": "bible",
+  "tradition": "italian",
+  "verification_method": "visual_line_by_line_master_crop_inspection",
   "verified_by": null,
   "verified_date": null,
-  "review_minutes": null,
-  "genre": "biblical",
-  "subgenre": "bible",
-  "split": "clean_eval"
+  "verified_gt_lines": 14,
+  "vocalized_in_ms": true
 }

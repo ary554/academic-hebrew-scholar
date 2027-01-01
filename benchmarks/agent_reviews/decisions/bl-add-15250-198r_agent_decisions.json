@@ -1,0 +1,272 @@
+{
+  "folio_id": "bl-add-15250-198r",
+  "verified_by": "hark_agent_review",
+  "approved": false,
+  "total_items": 24,
+  "decisions": [
+    {
+      "review_id": "rev_00040",
+      "line_id": "L041",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "הלכים לדרש בבעל זבוב",
+      "confidence": "low",
+      "note": "second letter of זבוב: square base suggests ב but ב/כ close in this hand"
+    },
+    {
+      "review_id": "rev_00083",
+      "line_id": "L084",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "השמים ותאכל אתו ואת",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00066",
+      "line_id": "L067",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ההר וידבר אליו איש",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00080",
+      "line_id": "L081",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אני תרד אש מן השמים",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00087",
+      "line_id": "L088",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "השלישי ויכרע על ברכיו",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00001",
+      "line_id": "L002",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "בימי אסא אביו בער מן",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00038",
+      "line_id": "L039",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "שמרון ודבר אלהם המבלי",
+      "confidence": "low",
+      "note": "ב/כ in המבלי ambiguous"
+    },
+    {
+      "review_id": "rev_00061",
+      "line_id": "L062",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "בעל שער ואזור עור אזור",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00033",
+      "line_id": "L034",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "זבוב אלהי עקרון אם",
+      "confidence": "low",
+      "note": "second letter ב/כ ambiguous"
+    },
+    {
+      "review_id": "rev_00032",
+      "line_id": "L033",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אלהם לכו דרשו בבעל",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00050",
+      "line_id": "L051",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אשר שלח אתכם ודברתם",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00042",
+      "line_id": "L043",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אמר יהוה המטה אשר",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00026",
+      "line_id": "L027",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "אשר עשה אביו ויפשע",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00071",
+      "line_id": "L072",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ותאכל אתך ואת חמשיך",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00036",
+      "line_id": "L037",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אל אליה התשבי קום",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00044",
+      "line_id": "L045",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "כי מות תמות וילך אליה",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00024",
+      "line_id": "L025",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "וישתחוה לו ויכעס את",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00090",
+      "line_id": "L091",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "תיקר נא נפשי ונפש",
+      "confidence": "low",
+      "note": "final ר/ד of תיקר not certain"
+    },
+    {
+      "review_id": "rev_00010",
+      "line_id": "L011",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ולא אבה יהושפט וישכב",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00006",
+      "line_id": "L007",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "כי נשברה אניות בעציון",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00007",
+      "line_id": "L008",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "גבר אז אמר אחזיהו בן",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00051",
+      "line_id": "L052",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "אליו כה אמר יהוה המבלי",
+      "confidence": "low",
+      "note": "ב/כ in המבלי ambiguous"
+    },
+    {
+      "review_id": "rev_00060",
+      "line_id": "L061",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "האלה ויאמרו אליו איש",
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "review_id": "rev_00015",
+      "line_id": "L016",
+      "review_mode": "full_line_audit",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "מלך על ישראל בשמרון",
+      "confidence": "high",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "folio_id": "bl-add-15423-20r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00009",
+      "line_id": "L010",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "המקלות לעיני הצאן ברהטים ליחמנה במקלות ובהעטיף הצאן",
+      "confidence": "high",
+      "note": "Sof pasuq after במקלות. הצאן (twice) uses this hand's tsade, whose right arm looks like a separate yod - read as tsade."
+    },
+    {
+      "review_id": "rev_00013",
+      "line_id": "L014",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו ⟦כת⟧",
+      "confidence": "low",
+      "note": "Line ends with כת, a partial anticipation of כתמול (written in full at the start of the next line) = ⟦כת⟧. Unclear: הכבד (dalet vs resh, small projecting corner read as dalet); פני - nun and yod fused into a tet-like form; את and פני very tightly spaced."
+    },
+    {
+      "review_id": "rev_00017",
+      "line_id": "L018",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
+      "confidence": "high",
+      "note": "עמדי: last-but-one letter has squared corner with bar projecting = dalet; ידעתן dalet broad, not vav."
+    },
+    {
+      "review_id": "rev_00020",
+      "line_id": "L021",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים",
+      "confidence": "low",
+      "note": "Unclear: וילדו - final vav fused to the left end of the dalet's roof. Line closes with a dilated final mem in עקדים (filler stretch, not a separate mark)."
+    },
+    {
+      "review_id": "rev_00021",
+      "line_id": "L022",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני",
+      "confidence": "high",
+      "note": "ויצל and הצאן: tsade of this hand with yod-like right arm. יחם clear (yod, het, final mem)."
+    },
+    {
+      "review_id": "rev_00022",
+      "line_id": "L023",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים",
+      "confidence": "low",
+      "note": "Unclear: העתדים - dalet/resh corner only slightly squared. Tsade in הצאן as elsewhere in this hand."
+    },
+    {
+      "review_id": "rev_00024",
+      "line_id": "L025",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את",
+      "confidence": "low",
+      "note": "Unclear: העתדים - same dalet/resh ambiguity as L023. A thin curved hairline from the next line crosses below עקדים (not ink of a letter)."
+    }
+  ]
+}

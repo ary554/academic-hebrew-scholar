@@ -1,0 +1,40 @@
+{
+  "folio_id": "bl-add-15423-23r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00008",
+      "line_id": "L009",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו",
+      "confidence": "low",
+      "note": "Heavy staining/show-through across the line. Unclear: בטח (bet), בנו (nun vs kaf), ויקחו at line end. Sof pasuq after זכר."
+    },
+    {
+      "review_id": "rev_00011",
+      "line_id": "L012",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "בעיר ואת אשר בשדה לקחו ואתכל חילם ואתכל טפם ואת נשיהם",
+      "confidence": "low",
+      "note": "את and כל written joined (maqqef, no space) twice - spacing kept as ואתכל. Staining; unclear: טפם (tet/pe ligature area), בשדה dalet."
+    },
+    {
+      "review_id": "rev_00016",
+      "line_id": "L017",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_c",
+      "edited": false,
+      "diplomatic_gt_text": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו",
+      "confidence": "low",
+      "note": "ועשה־שם joined by maqqef, transcribed as separate words. אליך written with alef-lamed ligature. Staining at line start; unclear: אל (first word, stained)."
+    }
+  ]
+}

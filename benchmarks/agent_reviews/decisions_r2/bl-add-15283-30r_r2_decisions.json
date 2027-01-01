@@ -1,0 +1,95 @@
+{
+  "folio_id": "bl-add-15283-30r",
+  "verified_by": "hark_agent_r2",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "rev_00000",
+      "line_id": "L001",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "אלי שוב לארצך ולמולדתך {ואי}",
+      "confidence": "high",
+      "note": "Alef in this hand looks like het. At line end the scribe wrote ואי (anticipation of ואיטיבה, which begins the next line) and cancelled it with two strokes above - kept as struck {ואי}."
+    },
+    {
+      "review_id": "rev_00003",
+      "line_id": "L004",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "את עבדך כי במקלי עברתי את",
+      "confidence": "low",
+      "note": "Unclear: במקלי - bet/kaf barely distinguished in this hand (bet read from small heel); עברתי read resh (no projection). Alef drawn het-like."
+    },
+    {
+      "review_id": "rev_00014",
+      "line_id": "L015",
+      "review_mode": "disagreement_only",
+      "resolved": true,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "גמלים מיניקות ובניהם שלשים",
+      "confidence": "high",
+      "note": "מיניקות written continuously; nun with yod head. All letters legible."
+    },
+    {
+      "review_id": "rev_00017",
+      "line_id": "L018",
+      "review_mode": "agent_audit_10pct",
+      "resolved": true,
+      "chosen_option_id": "opt_d",
+      "edited": false,
+      "diplomatic_gt_text": "ויתן ביד עבדיו עדר עדר לבדו",
+      "confidence": "high",
+      "note": "לבדו: lamed ascender with bet hanging from it, dalet, vav."
+    },
+    {
+      "review_id": "rev_00026",
+      "line_id": "L027",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": false,
+      "chosen_option_id": null,
+      "edited": true,
+      "diplomatic_gt_text": "גם אתכל ההלכים אחרי העדרים",
+      "confidence": "low",
+      "note": "את and כל written joined (no space, maqqef-style) - spacing kept. Unclear: העדרים - dalet and resh crammed over the long base of ayin, yod squeezed before final mem."
+    },
+    {
+      "review_id": "rev_00028",
+      "line_id": "L029",
+      "review_mode": "disagreement_only",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "עשו במצאכם אתו ואמרתם",
+      "confidence": "low",
+      "note": "Unclear: במצאכם - kaf and final mem written as a cramped ligature; tsade and alef in this hand's idiosyncratic forms. אתו and ואמרתם clear."
+    },
+    {
+      "review_id": "rev_00031",
+      "line_id": "L032",
+      "review_mode": "agent_audit_10pct",
+      "resolved": false,
+      "chosen_option_id": "opt_a",
+      "edited": false,
+      "diplomatic_gt_text": "ההלכת לפני ואחרי כן אראה",
+      "confidence": "low",
+      "note": "Unclear: לפני - yod is a small blob nestled at the top-left of the nun, could be read as nun head (לפנ). Rest clear."
+    },
+    {
+      "review_id": "rev_00037",
+      "line_id": "L038",
+      "review_mode": "full_line_audit_with_disagreement",
+      "resolved": true,
+      "chosen_option_id": "opt_b",
+      "edited": false,
+      "diplomatic_gt_text": "את מעבר יבק ויקחם ויעברם",
+      "confidence": "high",
+      "note": "יבק with dagesh in bet; ויעברם: bet and resh (with holam) after ayin, final mem."
+    }
+  ]
+}

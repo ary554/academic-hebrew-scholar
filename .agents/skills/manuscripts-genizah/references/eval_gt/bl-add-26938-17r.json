@@ -1,155 +1,231 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bl-add-26938-17r",
-  "manuscript_id": "BL_Add_MS_26938",
-  "folio": "17r",
-  "tradition": "italian",
-  "script_style": "italian_square",
-  "passage": "Genesis 10:10-10:21",
+  "agent_double_read_summary": {
+    "accepted_high_confidence_agreements": 1,
+    "agent_custom_edits": 0,
+    "changed_chars_count": 0,
+    "changed_lines_count": 0,
+    "custom_edits_by_reviewer": {},
+    "escalated_to_scholar": [
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-17r",
+        "line_id": "L004",
+        "read_a": "ומצרים ילד את לודים ואת ענמים ואת להכם",
+        "read_b": "ומצרים ילד את לודים ואת ענמים ואת להבם",
+        "reason": "double_read_disagreement",
+        "review_id": "rev_00003"
+      },
+      {
+        "confidence_a": "high",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-17r",
+        "line_id": "L005",
+        "read_a": "ואת נפתחים ואת פתרסים ואת כסלחים",
+        "read_b": "ואת נפתחים ואת פתרסים ואת כסלחים",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00004"
+      },
+      {
+        "confidence_a": "high",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-17r",
+        "line_id": "L009",
+        "read_a": "ואת הערקי ואת הסיני ואת הארודי ואת",
+        "read_b": "ואת הערקי ואת הסיני ואת הארודי ואת",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00008"
+      },
+      {
+        "confidence_a": "low",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-17r",
+        "line_id": "L011",
+        "read_a": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
+        "read_b": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00010"
+      },
+      {
+        "confidence_a": "high",
+        "confidence_b": "low",
+        "folio_id": "bl-add-26938-17r",
+        "line_id": "L012",
+        "read_a": "עד עזה באכה סדמה ועמרה ואדמה ~",
+        "read_b": "עד עזה באכה סדמה ועמרה ואדמה",
+        "reason": "low_or_uncertain_confidence",
+        "review_id": "rev_00011"
+      }
+    ],
+    "escalated_to_scholar_count": 5,
+    "gt_status_after": "draft_agent_gt",
+    "mode": "agent_double_read",
+    "reviewers": [
+      "hark_agent_r2",
+      "hark_agent_review"
+    ],
+    "scholar_custom_edits": 0,
+    "unblinded_source_selections": {
+      "BiblIA_01": 1,
+      "draft_agent_gt": 1
+    }
+  },
   "columns": 1,
-  "vocalized_in_ms": true,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
-  "source_master_sha256": "ef8ab4916c8746744022ff1e6c6e81764b30657e8795e4dc4d56b36795b40e7c",
+  "conventions_version": "5.1.1",
+  "folio": "17r",
+  "folio_id": "bl-add-26938-17r",
+  "genre": "biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4313,
     6702
   ],
-  "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 14,
   "lines": [
     {
-      "reading_order": 1,
       "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "בארץ שנער ומן הארץ ההוא יצא אשור ויבן",
       "letters_len": 37,
-      "diplomatic_marks": []
+      "line_in_column": 1,
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
       "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "את ננוה ואת רחבת עיר ואת כלח ואת רסן",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "line_in_column": 2,
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
       "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "בין ננוה ובין כלח היא העיר הגדלה ס",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 3,
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
       "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ומצרים ילד את לודים ואת ענמים ואת להבם",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "line_in_column": 4,
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
       "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ואת נפתחים ואת פתרסים ואת כסלחים",
       "letters_len": 32,
-      "diplomatic_marks": []
+      "line_in_column": 5,
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
       "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "אשר יצאו משם פלשתים ואת כפתרים",
       "letters_len": 30,
-      "diplomatic_marks": []
+      "line_in_column": 6,
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
       "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "וכנען ילד את צידן בכרו ואת חת ואת",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "line_in_column": 7,
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
       "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
+      "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_review"
+      ],
       "gt_text": "היבוסי ואת האמרי ואת הגרגשי ואת החוי",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "line_in_column": 8,
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
       "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ואת הערקי ואת הסיני ואת הארודי ואת",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "line_in_column": 9,
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
       "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "הצמרי ואת החמתי ואחר נפצו משפחות",
       "letters_len": 32,
-      "diplomatic_marks": []
+      "line_in_column": 10,
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
       "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
       "letters_len": 39,
-      "diplomatic_marks": []
+      "line_in_column": 11,
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
       "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "עד עזה באכה סדמה ועמרה ואדמה",
       "letters_len": 28,
-      "diplomatic_marks": []
+      "line_in_column": 12,
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
       "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "וצבים עד לשע אלה בני חם למשפחתם",
       "letters_len": 31,
-      "diplomatic_marks": []
+      "line_in_column": 13,
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
       "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
+      "diplomatic_marks": [],
       "gt_text": "ללשנתם בארצתם בגויהם ולשם ילד גם",
       "letters_len": 32,
-      "diplomatic_marks": []
+      "line_in_column": 14,
+      "reading_order": 14,
+      "region_type": "Main"
     }
   ],
-  "gt_status": "draft_agent_gt",
+  "manuscript_id": "BL_Add_MS_26938",
+  "passage": "Genesis 10:10-10:21",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "italian_square",
+  "source_master_sha256": "ef8ab4916c8746744022ff1e6c6e81764b30657e8795e4dc4d56b36795b40e7c",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26938/data/master/12917_0040.jpg",
+  "split": "clean_eval",
+  "subgenre": "bible",
+  "tradition": "italian",
+  "verification_method": "visual_line_by_line_master_crop_inspection",
   "verified_by": null,
   "verified_date": null,
-  "review_minutes": null,
-  "genre": "biblical",
-  "subgenre": "bible",
-  "split": "clean_eval"
+  "verified_gt_lines": 14,
+  "vocalized_in_ms": true
 }

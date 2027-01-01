@@ -1,0 +1,726 @@
+{
+  "agent_decisions_excluded": true,
+  "blinded": true,
+  "crop_delivery_mode": "openn_master_crop",
+  "diplomatic_markup_stripped": true,
+  "disagreement_items_total": 14,
+  "disagreement_only_items": 12,
+  "engines_count": 3,
+  "folio_id": "bl-or-1467-58r",
+  "full_line_audit_items": 2,
+  "full_line_audit_only_items": 0,
+  "full_line_audit_with_disagreement_items": 2,
+  "gt_status": "draft_agent_gt",
+  "items": [
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 842,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.2791,
+        "target_y_rel": 0.2506,
+        "w": 2043,
+        "x": 488,
+        "y": 4084
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=488,4084,2043,842",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L048",
+      "line_in_column": 22,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L049",
+      "next_line_start_crop_region": {
+        "h": 366,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1060,
+        "x": 1472,
+        "y": 4562
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=1472,4562,1060,366",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אפיהון ואתגלי יקרא ריוו להון"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אפיהון ואתגלי יקרא ריו להון"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אפיהון ואתגלי יקרא דיי להון"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אפיהון ואתגלי יקרא דיוי להון"
+        }
+      ],
+      "review_id": "rev_00047",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2791,
+        "y": 0.2506
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 649,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.2974,
+        "target_y_rel": 0.3374,
+        "w": 2016,
+        "x": 2645,
+        "y": 2270
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2645,2270,2016,649",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L012",
+      "next_line_start_crop_region": {
+        "h": 318,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1034,
+        "x": 3625,
+        "y": 2606
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3625,2606,1034,318",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "במיא וידכי בלמשא ואיש אשר יטמא ולא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "במיא וירכי בלמשא ואיש אשר יטמא ולא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "במיא וירכי ברמשא ואיש אשר יטמא ולא"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "במיא וידכי ברמשא ואיש אשר יטמא ולא"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2974,
+        "y": 0.3374
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 682,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.3519,
+        "target_y_rel": 0.324,
+        "w": 1976,
+        "x": 2656,
+        "y": 1424
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2656,1424,1976,682",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L006",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L007",
+      "next_line_start_crop_region": {
+        "h": 338,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1019,
+        "x": 3612,
+        "y": 1764
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3612,1764,1019,338",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "והזה הטהר על הטמא ביום השלישי וביום"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "יהזה הטהל על הטמא ביום השלישי וביום"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "והזה הטהל על הטמא ביום השלישי וביום"
+        }
+      ],
+      "review_id": "rev_00005",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3519,
+        "y": 0.324
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 827,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.2624,
+        "target_y_rel": 0.2709,
+        "w": 2006,
+        "x": 2664,
+        "y": 4426
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2664,4426,2006,827",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L024",
+      "line_in_column": 24,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L025",
+      "next_line_start_crop_region": {
+        "h": 367,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 666,
+        "x": 3318,
+        "y": 4893
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3318,4893,666,367",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מסאב ואוש איקרב ביה יהי מסאב עד ומשו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מסאב ואנש דיקרב ביה יהי מסאב עד ומשג"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2624,
+        "y": 0.2709
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 653,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.317,
+        "target_y_rel": 0.3277,
+        "w": 2013,
+        "x": 2665,
+        "y": 4266
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2665,4266,2013,653",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L023",
+      "line_in_column": 23,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L024",
+      "next_line_start_crop_region": {
+        "h": 325,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1034,
+        "x": 3625,
+        "y": 4596
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3625,4596,1034,325",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עד הערב וכל דיקרב ביה מסאבא יהי מס"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עד הערב וכל ריקרב ביה מסאבא יהי מש"
+        }
+      ],
+      "review_id": "rev_00022",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.317,
+        "y": 0.3277
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 634,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.3407,
+        "target_y_rel": 0.3186,
+        "w": 2036,
+        "x": 2649,
+        "y": 3605
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2649,3605,2036,634",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L019",
+      "line_in_column": 19,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L020",
+      "next_line_start_crop_region": {
+        "h": 303,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1042,
+        "x": 3637,
+        "y": 3932
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3637,3932,1042,303",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יטמאער הערב ותהי להון לקים עלם ודמרי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "יטמאעד הערב ותהילהון לקים עלם ורמרי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "יטמא ער העלב ותהילהון לקים עלם ודמרי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "יטמא עד הערב ותהי להון לקים עלם ודמדי"
+        }
+      ],
+      "review_id": "rev_00018",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3407,
+        "y": 0.3186
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 661,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.3283,
+        "target_y_rel": 0.3464,
+        "w": 2033,
+        "x": 2623,
+        "y": 1928
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2623,1928,2033,661",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L010",
+      "next_line_start_crop_region": {
+        "h": 325,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1032,
+        "x": 3623,
+        "y": 2264
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3623,2264,1032,325",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ביומא תליתאה וביומא שביעאה וידכיניה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ביומא תליתאה וביומא שביעאה וירסיניה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ביומא תליתאה וביומא שביעאה וירכיניה"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3283,
+        "y": 0.3464
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 706,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.3669,
+        "target_y_rel": 0.313,
+        "w": 1967,
+        "x": 2651,
+        "y": 1069
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2651,1069,1967,706",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L004",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L005",
+      "next_line_start_crop_region": {
+        "h": 338,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1014,
+        "x": 3603,
+        "y": 1428
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3603,1428,1014,338",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ועל כל מניא ועל נפשתא דהוו תסן ועל רקרב"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ועל כל מניא ועל נפשתארהוו תמן ועל רקרב"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3669,
+        "y": 0.313
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 724,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.2859,
+        "target_y_rel": 0.4006,
+        "w": 2051,
+        "x": 463,
+        "y": 517
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=463,517,2051,724",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L027",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L028",
+      "next_line_start_crop_region": {
+        "h": 318,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1056,
+        "x": 1444,
+        "y": 924
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=1444,924,1056,318",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ותקבר שם ואתו בני ישל כל כנשתא למדברא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ותקבר שם ואתו בני ישר כל כנשתא למדבר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ותקבר שם ואתו בני ישר כל כנשתא למרברא"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2859,
+        "y": 0.4006
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 615,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.3382,
+        "target_y_rel": 0.3236,
+        "w": 2043,
+        "x": 2641,
+        "y": 2944
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=2641,2944,2043,615",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L015",
+      "line_in_column": 15,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L016",
+      "next_line_start_crop_region": {
+        "h": 289,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1060,
+        "x": 3625,
+        "y": 3266
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=3625,3266,1060,289",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וישתיצי אנשא ההוא מגו קה לא אריית"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וישתיצי אנשא ההוא מגו קהלא אריית"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וישתיצי אנשא ההוא מגו קהלא ארי ית"
+        }
+      ],
+      "review_id": "rev_00014",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3382,
+        "y": 0.3236
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 663,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.3333,
+        "target_y_rel": 0.3394,
+        "w": 2021,
+        "x": 497,
+        "y": 3577
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=497,3577,2021,663",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L045",
+      "line_in_column": 19,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L046",
+      "next_line_start_crop_region": {
+        "h": 318,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1032,
+        "x": 1484,
+        "y": 3920
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=1484,3920,1032,318",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אל פתח אהל מוער ויפלו על פניהם וידא"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אלפתח אהל מועד ויפלו על פניהם וירא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אל פתח אהל מועד ויפלו על פניהם וירא"
+        }
+      ],
+      "review_id": "rev_00044",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3333,
+        "y": 0.3394
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 860,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.2837,
+        "target_y_rel": 0.4523,
+        "w": 2065,
+        "x": 468,
+        "y": 4234
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=468,4234,2065,860",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L049",
+      "line_in_column": 23,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L050",
+      "next_line_start_crop_region": {
+        "h": 345,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1068,
+        "x": 1460,
+        "y": 4745
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=1460,4745,1068,345",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וידבר יתוה אל חשה לאמר ומלל קה את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וידבר יהוה אל קשה לאמר ומלל קח את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וידבר יהוה אל משה לאמר ומלל קח את"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וידבר יהוה אל קשה לאמר ומלל קה את"
+        }
+      ],
+      "review_id": "rev_00048",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2837,
+        "y": 0.4523
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 648,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.321,
+        "target_y_rel": 0.3287,
+        "w": 2028,
+        "x": 475,
+        "y": 2243
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=475,2243,2028,648",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L037",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L038",
+      "next_line_start_crop_region": {
+        "h": 338,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1053,
+        "x": 1451,
+        "y": 2557
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=1451,2557,1053,338",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לא אתיתון ית קהלא ריוו למדברא הורין לש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לא אתיתין ית קהלא דיוי למרברא הדין לש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לא אתיתון יתקה לא ריון למרבלא הדין לש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לא אתיתון ית קהלא דיוי למדברא הדין לי"
+        }
+      ],
+      "review_id": "rev_00036",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.321,
+        "y": 0.3287
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 696,
+        "img_h": 6397,
+        "img_w": 4840,
+        "target_h_rel": 0.3046,
+        "target_y_rel": 0.3276,
+        "w": 2077,
+        "x": 469,
+        "y": 4749
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=469,4749,2077,696",
+      "folio_id": "bl-or-1467-58r",
+      "line_id": "L051",
+      "line_in_column": 25,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+      "next_line_id": "L052",
+      "next_line_start_crop_region": {
+        "h": 379,
+        "img_h": 6397,
+        "img_w": 4840,
+        "w": 1053,
+        "x": 1493,
+        "y": 5076
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_1467%2Fdata%2Fmaster%2F13022_0120.jpg#xywh=1493,5076,1053,379",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ודברתם אל הסלע לעיניהם ונתן מימיו והוצ"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ודברתם אל הסלע לעיניהם ונתן מימיו והו"
+        }
+      ],
+      "review_id": "rev_00050",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3046,
+        "y": 0.3276
+      },
+      "tradition": "oriental_genizah_yemenite"
+    }
+  ],
+  "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_1467/data/master/13022_0120.jpg",
+  "pack_kind": "scholar_escalation_blind_only",
+  "schema_version": "5.1",
+  "shelfmark": "BL Or. 1467 f. 58r",
+  "source_labels_exposed": false,
+  "total_input_lines": 52,
+  "total_review_items": 14,
+  "tradition": "oriental_genizah_yemenite"
+}
