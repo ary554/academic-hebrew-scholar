@@ -1290,11 +1290,72 @@ def validate_manifest(
         ),
     }
 
+    # Per-(tradition, genre) GT coverage & genre-label sync audit
+    by_tg_stats: Dict[str, Dict[str, Any]] = {}
+    gt_genre_mismatches: List[Dict[str, Any]] = []
+    for entry in entries:
+        fid = str(entry.get("id") or "")
+        trad = str(entry.get("tradition") or "unknown").strip()
+        genre = str(entry.get("genre") or "unspecified").strip()
+        split = str(entry.get("split") or "").strip()
+        gl = int(entry.get("verified_gt_lines", 0) or 0)
+        el = int(entry.get("expected_lines", 0) or 0)
+        tg_key = f"{trad}::{genre}"
+        if tg_key not in by_tg_stats:
+            by_tg_stats[tg_key] = {
+                "tradition": trad,
+                "genre": genre,
+                "total_folios": 0,
+                "gt_folios": 0,
+                "total_expected_lines": 0,
+                "total_gt_lines": 0,
+                "clean_eval_gt_lines": 0,
+                "clean_holdout_gt_lines": 0,
+                "total_gt_chars": 0,
+            }
+        by_tg_stats[tg_key]["total_folios"] += 1
+        by_tg_stats[tg_key]["total_expected_lines"] += el
+        if gl > 0:
+            by_tg_stats[tg_key]["gt_folios"] += 1
+            by_tg_stats[tg_key]["total_gt_lines"] += gl
+            if split == "clean_eval":
+                by_tg_stats[tg_key]["clean_eval_gt_lines"] += gl
+            elif split == "clean_holdout":
+                by_tg_stats[tg_key]["clean_holdout_gt_lines"] += gl
+        gt_rel = entry.get("gt_path")
+        if references_dir and gt_rel:
+            gt_fp = references_dir / gt_rel
+            if gt_fp.is_file():
+                try:
+                    gdoc = _load_json(gt_fp)
+                    g_genre = str(gdoc.get("genre") or "").strip()
+                    if g_genre != genre or genre not in ("biblical", "non_biblical"):
+                        gt_genre_mismatches.append({
+                            "folio_id": fid,
+                            "manifest_genre": genre,
+                            "gt_file_genre": gdoc.get("genre"),
+                        })
+                    g_chars = sum(
+                        len(extract_channels(str(ln.get("gt_text") or ""))["letters"])
+                        for ln in (gdoc.get("lines") or [])
+                    )
+                    by_tg_stats[tg_key]["total_gt_chars"] += g_chars
+                except Exception:
+                    pass
+
+    empty_tg_groups = sorted(
+        tg
+        for tg, st in by_tg_stats.items()
+        if st["total_gt_lines"] == 0 or (references_dir is not None and st["gt_folios"] > 0 and st["total_gt_chars"] == 0)
+    )
+
     passed = (
         len(split_leaks) == 0
         and len(duplicate_ids) == 0
         and len(biblia_leaks) == 0
         and len(stray_images) == 0
+        and len(gt_genre_mismatches) == 0
+        and len(empty_tg_groups) == 0
     )
     return {
         "schema_version": SCHEMA_VERSION,
@@ -1305,6 +1366,8 @@ def validate_manifest(
         "manuscript_split_leaks": split_leaks,
         "biblia_contamination_leaks": biblia_leaks,
         "stray_image_binaries": stray_images,
+        "gt_genre_mismatches": gt_genre_mismatches,
+        "empty_tradition_genre_groups": empty_tg_groups,
         "gt_status_counts": dict(gt_status_counts),
         "human_verified_gt_lines": human_verified_lines,
         "draft_agent_gt_lines": draft_agent_lines,
@@ -1314,6 +1377,7 @@ def validate_manifest(
             else "מול טיוטה (draft_agent_gt — טרם אומתה בידי חוקר)"
         ),
         "by_genre": genre_counts,
+        "by_tradition_genre": dict(sorted(by_tg_stats.items())),
         "subgenre_gt_lines": dict(subgenre_gt_lines),
         "non_biblical_expansion_targets": manifest.get("non_biblical_expansion_targets"),
         "holdout_readiness": {
@@ -2086,6 +2150,8 @@ def merge_agent_double_read(
             changed_chars += ed_dist
 
         lines_by_id[lid]["gt_text"] = final_gt_txt
+        lines_by_id[lid]["double_read_approved"] = True
+        lines_by_id[lid]["double_read_reviewers"] = sorted({agent1, agent2})
         if dec.get("diplomatic_flags"):
             lines_by_id[lid]["diplomatic_flags"] = list(dec["diplomatic_flags"])
 
@@ -3456,6 +3522,167 @@ def get_doubt_gate_profile(tradition: Optional[str] = None, genre: Optional[str]
     return dict(_DEFAULT_DOUBT_GATE_PROFILE)
 
 
+STAGE3_REVIEW_BURDEN_UNSUPPORTED_THRESHOLD: float = 0.50
+
+STAGE3_CALIBRATION_GRID: List[Dict[str, Any]] = [
+    {
+        "name": "g0_light",
+        "radius": 0,
+        "max_line_disagree": 0.40,
+        "max_len_ratio": 0.25,
+        "min_witnesses": 2,
+        "edge_pad": 0,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    {
+        "name": "g1_moderate",
+        "radius": 1,
+        "max_line_disagree": 0.25,
+        "max_len_ratio": 0.20,
+        "min_witnesses": 2,
+        "edge_pad": 0,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    {
+        "name": "g2_balanced",
+        "radius": 1,
+        "max_line_disagree": 0.16,
+        "max_len_ratio": 0.14,
+        "min_witnesses": 2,
+        "edge_pad": 1,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    {
+        "name": "g3_strict",
+        "radius": 1,
+        "max_line_disagree": 0.10,
+        "max_len_ratio": 0.10,
+        "min_witnesses": 2,
+        "edge_pad": 1,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    {
+        "name": "g4_tight",
+        "radius": 1,
+        "max_line_disagree": 0.06,
+        "max_len_ratio": 0.08,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    {
+        "name": "g5_very_tight",
+        "radius": 2,
+        "max_line_disagree": 0.04,
+        "max_len_ratio": 0.06,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    {
+        "name": "g6_any_disagree",
+        "radius": 2,
+        "max_line_disagree": 0.0,
+        "max_len_ratio": 0.05,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": True,
+        "escalate_out_of_domain": False,
+    },
+    {
+        "name": "g7_full_escalate",
+        "radius": 2,
+        "max_line_disagree": 0.0,
+        "max_len_ratio": 0.05,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": True,
+        "escalate_out_of_domain": True,
+    },
+]
+
+
+def _empty_stage3_bucket() -> Dict[str, int]:
+    return {
+        "silent_errors": 0,
+        "verified_chars": 0,
+        "flagged_errors": 0,
+        "total_errors": 0,
+        "flagged_chars": 0,
+        "total_pred_chars": 0,
+        "total_gt_lines": 0,
+        "total_gt_chars": 0,
+        "lines_with_engine_predictions": 0,
+    }
+
+
+def _format_stage3_bucket(
+    v: Dict[str, int],
+    *,
+    max_readable_burden: float = STAGE3_REVIEW_BURDEN_UNSUPPORTED_THRESHOLD,
+) -> Dict[str, Any]:
+    """
+    Format a Stage 3 bucket ALWAYS reporting the honest 3-tuple together:
+    (silent_error_rate, flag_recall, review_burden_pct), plus explicit GT/pred
+    counts and readability status.
+    - When `verified_chars == 0`, `silent_error_rate` is `None` (NEVER a deceptive 0.00% on 0/0).
+    - When `review_burden_pct > 0.50` (or `verified_chars == 0`), explicitly marks
+      `system_readable = False` and `readability_status = "unsupported_burden_over_50pct"`.
+    """
+    tot_pred = int(v.get("total_pred_chars", 0))
+    ver_chars = int(v.get("verified_chars", 0))
+    flag_chars = int(v.get("flagged_chars", 0))
+    sil_errs = int(v.get("silent_errors", 0))
+    flag_errs = int(v.get("flagged_errors", 0))
+    tot_errs = int(v.get("total_errors", 0))
+    gt_lines = int(v.get("total_gt_lines", 0))
+    gt_chars = int(v.get("total_gt_chars", 0))
+    pred_lines = int(v.get("lines_with_engine_predictions", 0))
+
+    ser: Optional[float] = round(sil_errs / float(ver_chars), 6) if ver_chars > 0 else None
+    if tot_pred == 0:
+        recall: Optional[float] = None
+        burden: Optional[float] = None
+        system_readable = False
+        readability_status = "pending_engine_predictions"
+        readability_note_he = "ממתין להרצת מנועי HTR על דפי קבוצה זו (קיים GT טיוטה, טרם הופקו תחזיות מנועים)"
+    else:
+        recall = round(flag_errs / float(tot_errs), 6) if tot_errs > 0 else 1.0
+        burden = round(flag_chars / float(tot_pred), 6)
+        if burden > max_readable_burden or ver_chars == 0:
+            system_readable = False
+            readability_status = "unsupported_burden_over_50pct"
+            readability_note_he = "עומס ביקורת מעל 50% — המערכת עדיין אינה קוראת סוג זה באופן עצמאי"
+        else:
+            system_readable = True
+            readability_status = "readable"
+            readability_note_he = "המערכת קוראת סוג זה (עומס ביקורת <= 50%)"
+
+    return {
+        "silent_error_rate": ser,
+        "flag_recall": recall,
+        "review_burden_pct": burden,
+        "silent_errors": sil_errs,
+        "verified_chars": ver_chars,
+        "flagged_errors": flag_errs,
+        "total_errors": tot_errs,
+        "flagged_chars": flag_chars,
+        "total_pred_chars": tot_pred,
+        "total_gt_lines": gt_lines,
+        "total_gt_chars": gt_chars,
+        "lines_with_engine_predictions": pred_lines,
+        "system_readable": system_readable,
+        "readability_status": readability_status,
+        "readability_note_he": readability_note_he,
+    }
+
+
 def _compute_consensus_flagged_indices(
     primary_txt: str,
     other_texts: Sequence[str],
@@ -3463,15 +3690,16 @@ def _compute_consensus_flagged_indices(
     tradition: Optional[str] = None,
     genre: Optional[str] = None,
     return_line_flagged: bool = False,
+    profile_override: Optional[Dict[str, Any]] = None,
 ) -> Any:
     """
     Compute character-level disagreement indices in `primary_txt` (letters channel)
     against secondary/sentinel engine outputs using calibrated per-(tradition, genre)
-    doubt-gate thresholds (`STAGE3_DOUBT_GATE_PROFILES`).
+    doubt-gate thresholds (`STAGE3_DOUBT_GATE_PROFILES` or `profile_override`).
     Flags deletion neighbors, escalates empty primary lines or lines exceeding
     disagreement/length-ratio thresholds, and guards out-of-domain non-biblical hands.
     """
-    profile = get_doubt_gate_profile(tradition, genre)
+    profile = dict(profile_override) if profile_override is not None else get_doubt_gate_profile(tradition, genre)
     p_letters = extract_channels(primary_txt)["letters"]
     n = len(p_letters)
     if n == 0:
@@ -3535,6 +3763,258 @@ def _compute_consensus_flagged_indices(
     return (out_idx, line_flagged) if return_line_flagged else out_idx
 
 
+def evaluate_stage3_lomo_manuscript_split(
+    manifest: Dict[str, Any],
+    gt_by_folio: Dict[str, Dict[str, Any]],
+    engine_preds_dir: Path,
+    *,
+    models: Sequence[str] = ("MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"),
+    provenance: Optional[Dict[str, Any]] = None,
+    target_ser: float = 0.01,
+    calibration_grid: Optional[Sequence[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """
+    Out-of-sample Leave-One-Manuscript-Out (LOMO) calibration & evaluation for Stage 3.
+    - Splits STRICTLY at `manuscript_id` level (never splitting lines of one manuscript).
+    - For each evaluated manuscript `M`, selects the lowest-burden profile from
+      `STAGE3_CALIBRATION_GRID` whose calibration Silent Error Rate <= `target_ser`
+      using ONLY OTHER manuscripts (`manuscript_id != M`, preferring same `(tradition, genre)`,
+      falling back to same `genre`, then all other manuscripts).
+    - Guarantees zero manuscript overlap between calibration and evaluation.
+    - Reports EVERY `(tradition, genre)` group present in manifest GT (including groups
+      still pending engine predictions) with the honest 3-tuple
+      `(silent_error_rate, flag_recall, review_burden_pct)` and explicit `unsupported`
+      marker whenever `review_burden_pct > 50%`.
+    """
+    prov = provenance
+    if prov is None:
+        prov_path = DEFAULT_REFERENCES_DIR / "model_provenance.json"
+        prov = _load_json(prov_path) if prov_path.is_file() else {"models": {}, "datasets": {}}
+
+    grid = list(calibration_grid) if calibration_grid is not None else list(STAGE3_CALIBRATION_GRID)
+
+    lomo_totals: Dict[str, Any] = {
+        **_empty_stage3_bucket(),
+        "by_tradition": defaultdict(_empty_stage3_bucket),
+        "by_genre": defaultdict(_empty_stage3_bucket),
+        "by_tradition_genre": defaultdict(_empty_stage3_bucket),
+    }
+
+    # Collect per-manuscript line tuples for clean engine predictions AND seed GT coverage for ALL manifest GT folios
+    ms_records: Dict[str, Dict[str, Any]] = {}
+    excluded_folios: List[Dict[str, Any]] = []
+
+    for entry in manifest.get("entries") or []:
+        fid = str(entry.get("id") or "")
+        if fid not in gt_by_folio:
+            continue
+        trad = str(entry.get("tradition") or "unknown")
+        genre = str(entry.get("genre") or "unknown")
+        tg_key = f"{trad}::{genre}"
+        ms_id = str(entry.get("manuscript_id") or fid).strip()
+
+        glines = gt_by_folio[fid].get("lines") or []
+        folio_gt_lines = len(glines)
+        folio_gt_chars = sum(len(extract_channels(str(ln.get("gt_text") or ""))["letters"]) for ln in glines)
+        for bucket in (
+            lomo_totals,
+            lomo_totals["by_tradition"][trad],
+            lomo_totals["by_genre"][genre],
+            lomo_totals["by_tradition_genre"][tg_key],
+        ):
+            bucket["total_gt_lines"] += folio_gt_lines
+            bucket["total_gt_chars"] += folio_gt_chars
+
+        ep_path = engine_preds_dir / f"{fid}.json"
+        if not ep_path.is_file():
+            continue
+
+        # Respect primary model contamination exclusion
+        primary_allowed = True
+        if models and models[0] in (prov.get("models") or {}):
+            chk = check_folio_contamination(entry, models[0], prov)
+            if chk["exclude_from_clean_avg"]:
+                primary_allowed = False
+                excluded_folios.append({
+                    "folio_id": fid,
+                    "split": entry.get("split"),
+                    "primary_model": models[0],
+                    "reason": chk["reason"],
+                })
+        if not primary_allowed:
+            continue
+
+        ep_data = _load_json(ep_path)
+        ep_by_lid = {
+            str(ln.get("line_id") or f"L{int(ln.get('reading_order', idx)):03d}"): ln
+            for idx, ln in enumerate(ep_data.get("lines") or [], start=1)
+        }
+        rec = ms_records.setdefault(
+            ms_id,
+            {
+                "manuscript_id": ms_id,
+                "tradition": trad,
+                "genre": genre,
+                "tg_key": tg_key,
+                "folios": [],
+                "lines": [],
+            },
+        )
+        rec["folios"].append(fid)
+        for idx, gln in enumerate(glines, start=1):
+            lid = f"L{int(gln.get('reading_order', idx)):03d}"
+            gt_txt = str(gln.get("gt_text") or "")
+            cands = (ep_by_lid.get(lid) or {}).get("candidates") or {}
+            prim_txt = str(cands.get(models[0]) or "")
+            witness_txts = [str(cands.get(m) or "") for m in models[1:] if cands.get(m)]
+            rec["lines"].append({
+                "folio_id": fid,
+                "line_id": lid,
+                "gt_text": gt_txt,
+                "prim_txt": prim_txt,
+                "witness_txts": witness_txts,
+            })
+
+    # Precompute per-(manuscript_id, profile_name) counts once for speed and determinism
+    def _eval_ms_under_profile(rec: Dict[str, Any], prof: Dict[str, Any]) -> Dict[str, int]:
+        agg = _empty_stage3_bucket()
+        for ln in rec["lines"]:
+            flagged_idx, line_flagged = _compute_consensus_flagged_indices(
+                ln["prim_txt"],
+                ln["witness_txts"],
+                tradition=rec["tradition"],
+                genre=rec["genre"],
+                return_line_flagged=True,
+                profile_override=prof,
+            )
+            sc = score_line(
+                ln["gt_text"],
+                {"text": ln["prim_txt"], "flagged_indices": flagged_idx, "line_flagged": line_flagged},
+            )
+            v = sc["verification"]
+            agg["silent_errors"] += int(v["silent_errors"])
+            agg["verified_chars"] += int(v["verified_chars"])
+            agg["flagged_errors"] += int(v["flagged_errors"])
+            agg["total_errors"] += int(v["total_errors"])
+            agg["flagged_chars"] += int(v["flagged_chars"])
+            agg["total_pred_chars"] += int(v["total_pred_chars"])
+            agg["lines_with_engine_predictions"] += 1
+            agg["total_gt_lines"] += 1
+            agg["total_gt_chars"] += len(extract_channels(ln["gt_text"])["letters"])
+        return agg
+
+    precomp: Dict[str, Dict[str, Dict[str, int]]] = {}
+    for ms_id, rec in sorted(ms_records.items()):
+        precomp[ms_id] = {prof["name"]: _eval_ms_under_profile(rec, prof) for prof in grid}
+
+    all_ms_ids = sorted(ms_records.keys())
+    per_manuscript_folds: List[Dict[str, Any]] = []
+
+    for ms_id in all_ms_ids:
+        rec = ms_records[ms_id]
+        same_tg = [m for m in all_ms_ids if m != ms_id and ms_records[m]["tg_key"] == rec["tg_key"]]
+        same_genre = [m for m in all_ms_ids if m != ms_id and ms_records[m]["genre"] == rec["genre"]]
+        any_other = [m for m in all_ms_ids if m != ms_id]
+
+        if same_tg:
+            cal_ms = same_tg
+            split_mode = "lomo_within_tradition_genre"
+        elif same_genre:
+            cal_ms = same_genre
+            split_mode = "lomo_same_genre_cross_tradition"
+        elif any_other:
+            cal_ms = any_other
+            split_mode = "lomo_cross_group"
+        else:
+            cal_ms = []
+            split_mode = "no_other_manuscript_fallback_default"
+
+        assert ms_id not in cal_ms, f"LOMO leakage detected: {ms_id} in calibration set"
+
+        # Choose lowest-burden profile achieving cal_ser <= target_ser on `cal_ms` ONLY
+        selected_prof = grid[-1]
+        if cal_ms:
+            best_feasible: Optional[Tuple[float, float, Dict[str, Any]]] = None
+            best_fallback: Optional[Tuple[float, float, Dict[str, Any]]] = None
+            for prof in grid:
+                pname = prof["name"]
+                c_sil = sum(precomp[m][pname]["silent_errors"] for m in cal_ms)
+                c_ver = sum(precomp[m][pname]["verified_chars"] for m in cal_ms)
+                c_flg = sum(precomp[m][pname]["flagged_chars"] for m in cal_ms)
+                c_tot = sum(precomp[m][pname]["total_pred_chars"] for m in cal_ms)
+                c_burden = c_flg / float(c_tot) if c_tot > 0 else 1.0
+                if c_ver > 0:
+                    c_ser = c_sil / float(c_ver)
+                    if c_ser <= target_ser:
+                        cand = (c_burden, c_ser, prof)
+                        if best_feasible is None or cand[:2] < best_feasible[:2]:
+                            best_feasible = cand
+                    fb = (c_ser, c_burden, prof)
+                    if best_fallback is None or fb[:2] < best_fallback[:2]:
+                        best_fallback = fb
+            if best_feasible is not None:
+                selected_prof = best_feasible[2]
+            elif best_fallback is not None:
+                # If no non-empty-verified profile meets target_ser on calibration manuscripts,
+                # escalate to strictest profile (g7_full_escalate) so silent errors stay bounded
+                selected_prof = grid[-1]
+        else:
+            selected_prof = grid[min(2, len(grid) - 1)]
+
+        eval_counts = precomp[ms_id][selected_prof["name"]]
+        trad = rec["tradition"]
+        genre = rec["genre"]
+        tg_key = rec["tg_key"]
+        for bucket in (
+            lomo_totals,
+            lomo_totals["by_tradition"][trad],
+            lomo_totals["by_genre"][genre],
+            lomo_totals["by_tradition_genre"][tg_key],
+        ):
+            for k in (
+                "silent_errors",
+                "verified_chars",
+                "flagged_errors",
+                "total_errors",
+                "flagged_chars",
+                "total_pred_chars",
+                "lines_with_engine_predictions",
+            ):
+                bucket[k] += eval_counts[k]
+
+        per_manuscript_folds.append({
+            "evaluated_manuscript": ms_id,
+            "folios": sorted(rec["folios"]),
+            "tradition": trad,
+            "genre": genre,
+            "calibration_split_mode": split_mode,
+            "calibration_manuscripts": sorted(cal_ms),
+            "zero_manuscript_overlap": (ms_id not in cal_ms),
+            "selected_profile": selected_prof["name"],
+            "metrics": _format_stage3_bucket(eval_counts),
+        })
+
+    return {
+        "calibration_method": "leave_one_manuscript_out_zero_line_splitting",
+        "target_silent_error_rate": target_ser,
+        "unsupported_burden_threshold": STAGE3_REVIEW_BURDEN_UNSUPPORTED_THRESHOLD,
+        "zero_manuscript_overlap_verified": all(f["zero_manuscript_overlap"] for f in per_manuscript_folds),
+        "evaluated_manuscripts_count": len(per_manuscript_folds),
+        "excluded_folios": excluded_folios,
+        **_format_stage3_bucket(lomo_totals),
+        "by_tradition": {
+            t: _format_stage3_bucket(v) for t, v in sorted(lomo_totals["by_tradition"].items())
+        },
+        "by_genre": {
+            g: _format_stage3_bucket(v) for g, v in sorted(lomo_totals["by_genre"].items())
+        },
+        "by_tradition_genre": {
+            tg: _format_stage3_bucket(v) for tg, v in sorted(lomo_totals["by_tradition_genre"].items())
+        },
+        "per_manuscript_folds": per_manuscript_folds,
+    }
+
+
 def _score_engine_suite_against_gt(
     manifest: Dict[str, Any],
     gt_by_folio: Dict[str, Dict[str, Any]],
@@ -3544,11 +4024,16 @@ def _score_engine_suite_against_gt(
     provenance: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
-    Compute Stage 2 per-engine Letters CER + Stage 3 calibrated consensus Silent Error
-    & Flag Recall broken down by tradition, genre, AND `(tradition, genre)`.
-    Enforces `check_folio_contamination()` per `(entry, model)` so folios tagged
-    `seen_for_midrash_only` (including `ts-e1-1` in `clean_holdout` and `ts-13j13-3`
-    in `clean_eval`) are STRICTLY excluded from `MiDRASH_Gen_01` scoring!
+    Compute Stage 2 per-engine Letters CER + Stage 3 consensus metrics (both static
+    profiles and unbiased manuscript-level Leave-One-Manuscript-Out calibration)
+    broken down by tradition, genre, AND `(tradition, genre)`.
+    - Always includes EVERY `(tradition, genre)` group present in manifest GT
+      (explicitly marking groups without engine predictions yet as
+      `pending_engine_predictions`, never dropping them).
+    - Always reports the 3-tuple `(silent_error_rate, flag_recall, review_burden_pct)`
+      and flags `review_burden_pct > 50%` as `unsupported_burden_over_50pct`.
+    - Enforces `check_folio_contamination()` per `(entry, model)` so `seen_for_midrash_only`
+      folios (including `ts-e1-1` and `ts-13j13-3`) are STRICTLY excluded from `MiDRASH_Gen_01`.
     """
     prov = provenance
     if prov is None:
@@ -3568,28 +4053,34 @@ def _score_engine_suite_against_gt(
         for m in models
     }
 
-    def _empty_cons_bucket() -> Dict[str, int]:
-        return {
-            "silent_errors": 0,
-            "verified_chars": 0,
-            "flagged_errors": 0,
-            "total_errors": 0,
-            "flagged_chars": 0,
-            "total_pred_chars": 0,
-        }
-
     consensus_totals: Dict[str, Any] = {
-        **_empty_cons_bucket(),
+        **_empty_stage3_bucket(),
         "excluded_folios": [],
-        "by_tradition": defaultdict(_empty_cons_bucket),
-        "by_genre": defaultdict(_empty_cons_bucket),
-        "by_tradition_genre": defaultdict(_empty_cons_bucket),
+        "by_tradition": defaultdict(_empty_stage3_bucket),
+        "by_genre": defaultdict(_empty_stage3_bucket),
+        "by_tradition_genre": defaultdict(_empty_stage3_bucket),
     }
 
     for entry in manifest.get("entries") or []:
         fid = str(entry.get("id") or "")
         if fid not in gt_by_folio:
             continue
+        trad = str(entry.get("tradition") or "unknown")
+        genre = str(entry.get("genre") or "unknown")
+        tg_key = f"{trad}::{genre}"
+
+        glines = gt_by_folio[fid].get("lines") or []
+        folio_gt_lines = len(glines)
+        folio_gt_chars = sum(len(extract_channels(str(ln.get("gt_text") or ""))["letters"]) for ln in glines)
+        for bucket in (
+            consensus_totals,
+            consensus_totals["by_tradition"][trad],
+            consensus_totals["by_genre"][genre],
+            consensus_totals["by_tradition_genre"][tg_key],
+        ):
+            bucket["total_gt_lines"] += folio_gt_lines
+            bucket["total_gt_chars"] += folio_gt_chars
+
         ep_path = engine_preds_dir / f"{fid}.json"
         if not ep_path.is_file():
             continue
@@ -3598,9 +4089,6 @@ def _score_engine_suite_against_gt(
             str(ln.get("line_id") or f"L{int(ln.get('reading_order', idx)):03d}"): ln
             for idx, ln in enumerate(ep_data.get("lines") or [], start=1)
         }
-        trad = str(entry.get("tradition") or "unknown")
-        genre = str(entry.get("genre") or "unknown")
-        tg_key = f"{trad}::{genre}"
 
         # Per-model contamination check (strictly excludes `seen_for_midrash_only` from MiDRASH_Gen_01)
         model_allowed: Dict[str, bool] = {}
@@ -3631,7 +4119,7 @@ def _score_engine_suite_against_gt(
                 "reason": "primary_model_contamination_excluded",
             })
 
-        for idx, gln in enumerate(gt_by_folio[fid].get("lines") or [], start=1):
+        for idx, gln in enumerate(glines, start=1):
             lid = f"L{int(gln.get('reading_order', idx)):03d}"
             gt_txt = str(gln.get("gt_text") or "")
             ep_ln = ep_by_lid.get(lid) or {}
@@ -3656,7 +4144,7 @@ def _score_engine_suite_against_gt(
             if not primary_allowed:
                 continue
 
-            # Stage 3 calibrated consensus silent error & flag recall
+            # Stage 3 static consensus profile metrics
             prim_txt = str(cands.get(models[0]) or "")
             witness_txts = [str(cands.get(m) or "") for m in models[1:] if cands.get(m)]
             flagged_idx, line_flagged = _compute_consensus_flagged_indices(
@@ -3683,20 +4171,10 @@ def _score_engine_suite_against_gt(
                 bucket["total_errors"] += int(v["total_errors"])
                 bucket["flagged_chars"] += int(v["flagged_chars"])
                 bucket["total_pred_chars"] += int(v["total_pred_chars"])
+                bucket["lines_with_engine_predictions"] += 1
 
     def _rate(num: int, den: int) -> float:
         return round(num / float(den), 6) if den > 0 else 0.0
-
-    def _fmt_cons_bucket(v: Dict[str, int]) -> Dict[str, Any]:
-        return {
-            "silent_error_rate": _rate(v["silent_errors"], v["verified_chars"]),
-            "flag_recall": _rate(v["flagged_errors"], v["total_errors"]) if v["total_errors"] > 0 else 1.0,
-            "review_burden_pct": _rate(v["flagged_chars"], v["total_pred_chars"]),
-            "silent_errors": v["silent_errors"],
-            "verified_chars": v["verified_chars"],
-            "flagged_errors": v["flagged_errors"],
-            "total_errors": v["total_errors"],
-        }
 
     models_out: Dict[str, Any] = {}
     for m, d in per_model_totals.items():
@@ -3720,35 +4198,63 @@ def _score_engine_suite_against_gt(
             },
         }
 
+    lomo_out = evaluate_stage3_lomo_manuscript_split(
+        manifest,
+        gt_by_folio,
+        engine_preds_dir,
+        models=models,
+        provenance=prov,
+    )
+
     cons_out = {
-        **_fmt_cons_bucket(consensus_totals),
+        **_format_stage3_bucket(consensus_totals),
+        "in_sample_static_profiles_warning": (
+            "Static STAGE3_DOUBT_GATE_PROFILES were tuned on clean_eval; "
+            "always cite `lomo_out_of_sample` for unbiased manuscript-split calibration metrics."
+        ),
         "excluded_folios": consensus_totals["excluded_folios"],
         "calibration_profiles": {
             f"{t}::{g}": prof for (t, g), prof in sorted(STAGE3_DOUBT_GATE_PROFILES.items())
         },
         "by_tradition": {
-            t: _fmt_cons_bucket(v) for t, v in sorted(consensus_totals["by_tradition"].items())
+            t: _format_stage3_bucket(v) for t, v in sorted(consensus_totals["by_tradition"].items())
         },
         "by_genre": {
-            g: _fmt_cons_bucket(v) for g, v in sorted(consensus_totals["by_genre"].items())
+            g: _format_stage3_bucket(v) for g, v in sorted(consensus_totals["by_genre"].items())
         },
         "by_tradition_genre": {
-            tg: _fmt_cons_bucket(v) for tg, v in sorted(consensus_totals["by_tradition_genre"].items())
+            tg: _format_stage3_bucket(v) for tg, v in sorted(consensus_totals["by_tradition_genre"].items())
         },
+        "lomo_out_of_sample": lomo_out,
     }
     return {"models": models_out, "stage3_consensus": cons_out}
 
 
 _AGENT_DECISION_FILENAME_RE = re.compile(
-    r"^[A-Za-z0-9._-]+(?:_agent_decisions|_decisions)\.json$",
+    r"^[A-Za-z0-9._-]+(?:_r\d+_decisions|_agent_decisions|_decisions)(?:__[A-Za-z0-9_-]+)?\.json$",
     re.IGNORECASE,
 )
+
+
+def _infer_agent_reader_id(doc: Dict[str, Any], filename: str = "") -> str:
+    """
+    Resolve reader identity from `verified_by` / `agent_id`, or infer `hark_agent_rN`
+    from filenames like `*_r2_decisions.json` / `*_r1_decisions.json` when omitted.
+    """
+    explicit = str(doc.get("verified_by") or doc.get("agent_id") or "").strip()
+    if explicit:
+        return explicit
+    m = re.search(r"(?:^|[_-])r(\d+)(?:[_.-]|$)", Path(filename).name, flags=re.IGNORECASE)
+    if m:
+        return f"hark_agent_r{m.group(1)}"
+    return "unspecified_agent"
 
 
 def _is_valid_agent_decision_filename(rel_path: Path) -> bool:
     """
     Accept ONLY real agent decision JSONs (e.g. `decisions/*_agent_decisions.json`,
-    `*_agent_decisions.json`, `*_decisions.json`) and skip summary/metadata/report JSONs.
+    `*_r2_decisions.json`, `*_r1_decisions.json`, `*_agent_decisions.json`,
+    `*_decisions.json`) and skip summary/metadata/report JSONs.
     """
     name = rel_path.name
     if not name.lower().endswith(".json"):
@@ -3796,12 +4302,13 @@ def import_and_recompute_agent_reviews(
     apply_to_drafts: bool = False,
 ) -> Dict[str, Any]:
     """
-    Import blind agent review decision JSONs (e.g., `decisions/*_agent_decisions.json`
-    inside `hark_agent_review.zip` or a local directory) into `benchmarks/agent_reviews/`,
-    strictly filtering by BOTH decision filename and decision schema, detect independent
-    second reads ONLY by distinct `verified_by` (e.g. `hark_agent_r1` vs `hark_agent_r2`),
-    apply `agent_double_read` gating (keeping `gt_status = "draft_agent_gt"`), and
-    recompute Stage 2 CER & Stage 3 silent error side-by-side.
+    Import blind agent review decision JSONs (e.g., `decisions/*_agent_decisions.json`,
+    `*_r2_decisions.json`, `*_decisions.json` inside a ZIP or local folder) into
+    `benchmarks/agent_reviews/`, strictly filtering by BOTH decision filename and schema.
+    After ingesting new files, scans ALL valid decision files persisted in
+    `agent_reviews_dir` so sequential Round-1 and Round-2 (`hark_agent_r2`) imports
+    automatically pair into `agent_double_read` (keeping `gt_status = "draft_agent_gt"`),
+    and recomputes Stage 2 CER & Stage 3 LOMO 3-tuple metrics side-by-side.
     """
     agent_reviews_dir.mkdir(parents=True, exist_ok=True)
     imported_files: List[Path] = []
@@ -3820,10 +4327,11 @@ def import_and_recompute_agent_reviews(
             skipped_non_decision_files.append(str(rel))
             return
         # Preserve reader suffix if filename collides across distinct verified_by passes
+        inferred_reader = _infer_agent_reader_id(parsed, rel.name)
         reader_slug = re.sub(
             r"[^A-Za-z0-9_-]+",
             "_",
-            str(parsed.get("verified_by") or parsed.get("agent_id") or "").strip(),
+            "" if inferred_reader == "unspecified_agent" else inferred_reader,
         ).strip("_")
         safe_name = rel.name
         if reader_slug and reader_slug.lower() not in safe_name.lower():
@@ -3855,24 +4363,31 @@ def import_and_recompute_agent_reviews(
             rel = p.relative_to(decisions_dir)
             _try_ingest_bytes(rel, p.read_bytes())
 
-    if not imported_files and zip_path is None and decisions_dir is None:
-        for p in sorted(agent_reviews_dir.glob("*.json")):
-            if not _is_valid_agent_decision_filename(Path(p.name)):
+    # Always scan ALL valid decision files stored in `agent_reviews_dir` so sequential
+    # r1 + r2 imports pair seamlessly!
+    all_stored_files: List[Path] = []
+    for p in sorted(agent_reviews_dir.glob("*.json")):
+        if not _is_valid_agent_decision_filename(Path(p.name)):
+            if zip_path is None and decisions_dir is None:
                 skipped_non_decision_files.append(p.name)
-                continue
-            try:
-                doc = _load_json(p)
-            except Exception:
+            continue
+        try:
+            doc = _load_json(p)
+        except Exception:
+            if zip_path is None and decisions_dir is None:
                 skipped_non_decision_files.append(p.name)
-                continue
-            if _is_valid_agent_decision_doc(doc):
-                imported_files.append(p)
-            else:
-                skipped_non_decision_files.append(p.name)
+            continue
+        if _is_valid_agent_decision_doc(doc):
+            all_stored_files.append(p)
+        elif zip_path is None and decisions_dir is None:
+            skipped_non_decision_files.append(p.name)
 
-    # Group valid decision files by (folio_id -> distinct normalized verified_by)
+    if not imported_files and zip_path is None and decisions_dir is None:
+        imported_files = list(all_stored_files)
+
+    # Group ALL stored valid decision files by (folio_id -> distinct normalized verified_by)
     decisions_by_folio_reader: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(dict)
-    for pf in imported_files:
+    for pf in all_stored_files:
         try:
             doc = _load_json(pf)
         except Exception:
@@ -3884,7 +4399,9 @@ def import_and_recompute_agent_reviews(
             fid = str(doc["decisions"][0].get("folio_id") or "")
         if not fid:
             continue
-        reader_id = str(doc.get("verified_by") or doc.get("agent_id") or "unspecified_agent").strip()
+        reader_id = _infer_agent_reader_id(doc, pf.name)
+        if not (doc.get("verified_by") or doc.get("agent_id")):
+            doc = {**doc, "verified_by": reader_id}
         reader_key = reader_id.lower()
         decisions_by_folio_reader[fid][reader_key] = doc
 
@@ -3953,6 +4470,7 @@ def import_and_recompute_agent_reviews(
         "gt_status": "draft_agent_gt",
         "agent_reviews_dir": str(agent_reviews_dir),
         "imported_decision_files": len(imported_files),
+        "total_stored_decision_files": len(all_stored_files),
         "skipped_non_decision_files_count": len(skipped_non_decision_files),
         "skipped_non_decision_files": skipped_non_decision_files[:30],
         "distinct_reviewers_detected": sorted(distinct_readers_seen),
@@ -3979,10 +4497,18 @@ def import_and_recompute_agent_reviews(
         out_json.write_text(_dump_deterministic_json(report), encoding="utf-8")
 
     if out_md is not None:
+        def _fmt_opt_pct(val: Optional[float], digits: int = 2) -> str:
+            return "N/A" if val is None else f"{val * 100.0:.{digits}f}%"
+
+        def _fmt_opt_diff(v0: Optional[float], v1: Optional[float]) -> str:
+            if v0 is None or v1 is None:
+                return "N/A"
+            return f"{(v1 - v0) * 100.0:+.2f}pp"
+
         lines_md = [
             "# השוואת מדדים: טיוטה מקורית מול טיוטה מתוקנת (`agent_double_read` — `draft_agent_gt`)",
             "",
-            f"- **קבצי החלטות תקינים שנטענו (`benchmarks/agent_reviews/`):** `{len(imported_files)}` (דולגו `{len(skipped_non_decision_files)}` קבצי מטא-דאטה/סיכום שאינם הכרעות)",
+            f"- **קבצי החלטות תקינים שנטענו (`benchmarks/agent_reviews/`):** `{len(imported_files)}` (סה״כ שמורים בתיקייה: `{len(all_stored_files)}`, דולגו `{len(skipped_non_decision_files)}` קבצים שאינם הכרעות)",
             f"- **קוראים נפרדים שזוהו (`verified_by`):** `{', '.join(sorted(distinct_readers_seen)) or 'none'}`",
             f"- **הסכמות דו-קריאה בודאות גבוהה שהתקבלו:** `{total_accepted}` | **הועברו לחוקר:** `{total_escalated}`",
             f"- **שורות שתוקנו:** `{total_changed_lines}` | **אותיות שתוקנו:** `{total_changed_chars}` / `{total_draft_chars}` ({report['double_read_gate_summary']['draft_char_change_rate']*100:.2f}%)",
@@ -3994,26 +4520,167 @@ def import_and_recompute_agent_reviews(
             c0 = orig_metrics["models"][m]["letters_cer"] * 100.0
             c1 = rev_metrics["models"][m]["letters_cer"] * 100.0
             lines_md.append(f"| `{m}` Letters CER | {c0:.2f}% | {c1:.2f}% | {c1 - c0:+.2f}pp |")
-        s0 = orig_metrics["stage3_consensus"]["silent_error_rate"] * 100.0
-        s1 = rev_metrics["stage3_consensus"]["silent_error_rate"] * 100.0
-        f0 = orig_metrics["stage3_consensus"]["flag_recall"] * 100.0
-        f1 = rev_metrics["stage3_consensus"]["flag_recall"] * 100.0
-        lines_md.append(f"| Stage 3 Consensus Silent Error | {s0:.2f}% | {s1:.2f}% | {s1 - s0:+.2f}pp |")
-        lines_md.append(f"| Stage 3 Consensus Flag Recall | {f0:.2f}% | {f1:.2f}% | {f1 - f0:+.2f}pp |")
+        lo0 = orig_metrics["stage3_consensus"]["lomo_out_of_sample"]
+        lo1 = rev_metrics["stage3_consensus"]["lomo_out_of_sample"]
+        lines_md.append(
+            f"| Stage 3 LOMO Silent Error | {_fmt_opt_pct(lo0['silent_error_rate'])} | {_fmt_opt_pct(lo1['silent_error_rate'])} | {_fmt_opt_diff(lo0['silent_error_rate'], lo1['silent_error_rate'])} |"
+        )
+        lines_md.append(
+            f"| Stage 3 LOMO Flag Recall | {_fmt_opt_pct(lo0['flag_recall'], 1)} | {_fmt_opt_pct(lo1['flag_recall'], 1)} | {_fmt_opt_diff(lo0['flag_recall'], lo1['flag_recall'])} |"
+        )
+        lines_md.append(
+            f"| Stage 3 LOMO Review Burden | {_fmt_opt_pct(lo0['review_burden_pct'], 1)} | {_fmt_opt_pct(lo1['review_burden_pct'], 1)} | {_fmt_opt_diff(lo0['review_burden_pct'], lo1['review_burden_pct'])} |"
+        )
         lines_md.append("")
-        lines_md.append("## פירוט שלב 3 לפי מסורת וסוג טקסט (שגיאה שקטה מכוילת < 1.0%)")
+        lines_md.append("## פירוט שלב 3 בכיול חוץ-מדגמי לפי כתב יד (Leave-One-Manuscript-Out)")
         lines_md.append("")
-        lines_md.append("| קבוצה (`tradition::genre`) | שגיאה שקטה | תפיסת שגיאות (Recall) | עומס ביקורת |")
-        lines_md.append("| :--- | :---: | :---: | :---: |")
-        for tg, bv in sorted(rev_metrics["stage3_consensus"]["by_tradition_genre"].items()):
+        lines_md.append("> **כלל שקיפות:** מדווחים תמיד שלושת המספרים יחד (שגיאה שקטה, תפיסה, עומס ביקורת). עומס מעל 50% משמעו שהמערכת עדיין אינה קוראת סוג זה באופן עצמאי.")
+        lines_md.append("")
+        lines_md.append("| קבוצה (`tradition::genre`) | אותיות GT | שגיאה שקטה | תפיסה (Recall) | עומס ביקורת | סטטוס קריאות |")
+        lines_md.append("| :--- | :---: | :---: | :---: | :---: | :--- |")
+        for tg, bv in sorted(lo1["by_tradition_genre"].items()):
+            ser_cell = (
+                f"{bv['silent_error_rate']*100:.2f}% ({bv['silent_errors']}/{bv['verified_chars']})"
+                if bv["silent_error_rate"] is not None
+                else f"N/A (0/{bv['total_pred_chars']} מאומתות)"
+            )
             lines_md.append(
-                f"| `{tg}` | {bv['silent_error_rate']*100:.2f}% ({bv['silent_errors']}/{bv['verified_chars']}) "
-                f"| {bv['flag_recall']*100:.1f}% | {bv['review_burden_pct']*100:.1f}% |"
+                f"| `{tg}` | {bv['total_gt_chars']} ({bv['total_gt_lines']} ש׳) | {ser_cell} "
+                f"| {_fmt_opt_pct(bv['flag_recall'], 1)} | {_fmt_opt_pct(bv['review_burden_pct'], 1)} | {bv['readability_note_he']} |"
             )
         out_md.parent.mkdir(parents=True, exist_ok=True)
         out_md.write_text("\n".join(lines_md) + "\n", encoding="utf-8")
 
     return report
+
+
+def _norm_ms_id(ms_id: Optional[str]) -> str:
+    return re.sub(r"[^a-z0-9]+", "", str(ms_id or "").lower())
+
+
+def build_stage6_finetune_corpus(
+    manifest: Dict[str, Any],
+    references_dir: Path,
+    *,
+    gt_overrides: Optional[Dict[str, Dict[str, Any]]] = None,
+    out_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Programmatic Stage 6 fine-tuning corpus eligibility gate:
+    1. HARD-REJECTS 100% of `clean_holdout` folios AND any folio sharing a
+       normalized `manuscript_id` with any `clean_holdout` folio (even if verified).
+    2. Admits ONLY lines that are EITHER:
+       - Human-scholar verified (`gt_status == "verified_diplomatic_gt"` with a
+         human `verified_by` classified as `"scholar"`), OR
+       - Approved by independent `agent_double_read` (`line["double_read_approved"] is True`
+         with >= 2 distinct non-empty `double_read_reviewers`).
+    3. Unapproved `draft_agent_gt` lines are NEVER admitted into Stage 6 fine-tuning.
+    """
+    entries = manifest.get("entries") or []
+    holdout_ms_ids: set[str] = set()
+    for e in entries:
+        if str(e.get("split") or "").strip() == "clean_holdout":
+            nid = _norm_ms_id(e.get("manuscript_id") or e.get("id"))
+            if nid:
+                holdout_ms_ids.add(nid)
+
+    admitted_lines: List[Dict[str, Any]] = []
+    admitted_by_source: Counter[str] = Counter()
+    admitted_folios: set[str] = set()
+    rejected_holdout_folios: List[Dict[str, Any]] = []
+    rejected_unapproved_lines_count = 0
+
+    for entry in entries:
+        fid = str(entry.get("id") or "")
+        ms_id = str(entry.get("manuscript_id") or fid)
+        split = str(entry.get("split") or "").strip()
+        norm_ms = _norm_ms_id(ms_id)
+
+        if split == "clean_holdout" or (norm_ms and norm_ms in holdout_ms_ids):
+            reason = "clean_holdout_split" if split == "clean_holdout" else "shares_manuscript_id_with_clean_holdout"
+            rejected_holdout_folios.append({
+                "folio_id": fid,
+                "manuscript_id": ms_id,
+                "split": split,
+                "reason": reason,
+            })
+            continue
+
+        gt_doc: Optional[Dict[str, Any]] = None
+        if gt_overrides is not None and fid in gt_overrides:
+            gt_doc = gt_overrides[fid]
+        else:
+            gt_rel = entry.get("gt_path")
+            if gt_rel and (references_dir / gt_rel).is_file():
+                gt_doc = _load_json(references_dir / gt_rel)
+        if not gt_doc:
+            continue
+
+        gt_status = str(gt_doc.get("gt_status") or entry.get("gt_status") or "").strip()
+        verified_by = str(gt_doc.get("verified_by") or entry.get("verified_by") or "").strip()
+        folio_human_verified = (
+            gt_status == "verified_diplomatic_gt"
+            and bool(verified_by)
+            and classify_reviewer_role(verified_by) == "scholar"
+        )
+
+        for idx, ln in enumerate(gt_doc.get("lines") or [], start=1):
+            lid = f"L{int(ln.get('reading_order', idx)):03d}"
+            gt_txt = str(ln.get("gt_text") or "").strip()
+            if not gt_txt:
+                continue
+
+            dr_reviewers = [
+                str(r).strip()
+                for r in (ln.get("double_read_reviewers") or [])
+                if str(r).strip()
+            ]
+            distinct_dr = sorted({r.lower(): r for r in dr_reviewers}.values())
+            line_double_read_ok = bool(ln.get("double_read_approved") is True and len(distinct_dr) >= 2)
+
+            if folio_human_verified:
+                approval_source = "human_scholar"
+                reviewers = [verified_by]
+            elif line_double_read_ok:
+                approval_source = "agent_double_read"
+                reviewers = distinct_dr
+            else:
+                rejected_unapproved_lines_count += 1
+                continue
+
+            admitted_by_source[approval_source] += 1
+            admitted_folios.add(fid)
+            admitted_lines.append({
+                "folio_id": fid,
+                "manuscript_id": ms_id,
+                "tradition": str(entry.get("tradition") or "unknown"),
+                "genre": str(entry.get("genre") or "unknown"),
+                "split": split,
+                "line_id": lid,
+                "gt_text": gt_txt,
+                "approval_source": approval_source,
+                "reviewers": reviewers,
+            })
+
+    result = {
+        "schema_version": SCHEMA_VERSION,
+        "ready_for_stage6": len(admitted_lines) > 0,
+        "policy": "ONLY human-scholar verified (verified_diplomatic_gt) OR independent agent_double_read (>=2 distinct readers, high confidence) lines strictly outside clean_holdout.",
+        "admitted_lines_count": len(admitted_lines),
+        "admitted_by_source": {
+            "human_scholar": int(admitted_by_source.get("human_scholar", 0)),
+            "agent_double_read": int(admitted_by_source.get("agent_double_read", 0)),
+        },
+        "admitted_folios": sorted(admitted_folios),
+        "rejected_unapproved_lines_count": rejected_unapproved_lines_count,
+        "rejected_holdout_folios": rejected_holdout_folios,
+        "holdout_manuscripts_blocked": sorted(holdout_ms_ids),
+        "admitted_lines": admitted_lines,
+    }
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(_dump_deterministic_json(result), encoding="utf-8")
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -4253,6 +4920,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_ar.add_argument("--out-md", type=Path, default=Path("benchmarks/results/agent_review_recomputed_comparison.md"))
     p_ar.add_argument("--apply-to-drafts", action="store_true", help="Apply high-confidence double-read fixes to draft GT files (keeps gt_status=draft_agent_gt)")
 
+    # 6e) build-stage6-corpus
+    p_s6 = sub.add_parser(
+        "build-stage6-corpus",
+        help="Build Stage 6 fine-tuning corpus strictly from human-verified or double-read approved non-holdout lines",
+    )
+    p_s6.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
+    p_s6.add_argument("--out-json", type=Path, default=None)
+
     # 7) smoke-matrix
     p_sm = sub.add_parser("smoke-matrix", help="Verify deterministic 2-run reproducibility on synthetic fixture")
     p_sm.add_argument("--manifest", type=Path, default=_default_ref_path("clean_eval_manifest.json"))
@@ -4390,6 +5065,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             apply_to_drafts=args.apply_to_drafts,
         )
         sys.stdout.write(_dump_deterministic_json(res))
+        return 0
+
+    if args.cmd == "build-stage6-corpus":
+        manifest = _load_json(args.manifest)
+        res = build_stage6_finetune_corpus(
+            manifest,
+            references_dir=args.manifest.parent,
+            out_path=args.out_json,
+        )
+        if not args.out_json:
+            sys.stdout.write(_dump_deterministic_json(res))
         return 0
 
     if args.cmd == "smoke-matrix":

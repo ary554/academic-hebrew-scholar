@@ -286,5 +286,8 @@
     }
   ],
   "layout_status": "estimated",
-  "bbox_source": "estimated_column_grid_for_review_crops_only"
+  "bbox_source": "estimated_column_grid_for_review_crops_only",
+  "genre": "non_biblical",
+  "subgenre": "liturgy_mahzor",
+  "split": "clean_holdout"
 }

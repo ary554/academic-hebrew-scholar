@@ -301,5 +301,8 @@
   "gt_status": "draft_agent_gt",
   "verified_by": null,
   "verified_date": null,
-  "review_minutes": null
+  "review_minutes": null,
+  "genre": "non_biblical",
+  "subgenre": "midrash",
+  "split": "clean_eval"
 }

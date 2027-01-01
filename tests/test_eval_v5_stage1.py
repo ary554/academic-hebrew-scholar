@@ -1344,7 +1344,7 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             self.assertEqual(rep2["double_read_gate_summary"]["accepted_high_confidence_agreements"], 1)
             self.assertEqual(rep2["gt_status"], "draft_agent_gt")
 
-        # 7. Stage 3 calibrated doubt gate: Silent Error Rate < 1.0% in EVERY (tradition, genre) group & overall
+        # 7. Stage 3 honest 3-tuple + manuscript-level LOMO calibration across ALL manifest (tradition, genre) groups
         gt_by_folio = {
             e["id"]: json.loads((REFS_DIR / e["gt_path"]).read_text(encoding="utf-8"))
             for e in self.manifest["entries"]
@@ -1352,14 +1352,16 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         }
         suite = ep._score_engine_suite_against_gt(self.manifest, gt_by_folio, preds_dir, provenance=self.provenance)
         s3 = suite["stage3_consensus"]
-        self.assertLess(s3["silent_error_rate"], 0.01, msg=f"Overall Stage 3 SER >= 1%: {s3}")
-        self.assertGreaterEqual(len(s3["by_tradition_genre"]), 6)
+        self.assertIn("lomo_out_of_sample", s3)
+        self.assertGreaterEqual(len(s3["by_tradition_genre"]), 7)
         for tg, bucket in s3["by_tradition_genre"].items():
-            self.assertLess(
-                bucket["silent_error_rate"],
-                0.01,
-                msg=f"Stage 3 SER >= 1.0% in group {tg}: {bucket}",
-            )
+            self.assertGreater(bucket["total_gt_lines"], 0, msg=f"Empty GT lines in {tg}")
+            self.assertGreater(bucket["total_gt_chars"], 0, msg=f"Empty GT chars in {tg}")
+            if bucket["verified_chars"] == 0:
+                self.assertIsNone(bucket["silent_error_rate"], msg=f"0 verified chars must report None SER in {tg}")
+            if bucket["review_burden_pct"] is not None and bucket["review_burden_pct"] > 0.50:
+                self.assertFalse(bucket["system_readable"])
+                self.assertEqual(bucket["readability_status"], "unsupported_burden_over_50pct")
 
         # 8. ts-e1-1 excluded from MiDRASH_Gen_01 scoring (even if predictions exist), clean for BiblIA_01,
         #    and all 5 clean_holdout entries carry holdout_selection_provenance
@@ -1399,6 +1401,259 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             self.assertEqual(hp.get("selection_timing"), "pre_run_before_holdout_eval")
         self.assertIn("holdout_governance", self.manifest)
         self.assertFalse(self.manifest["holdout_governance"]["holdout_evaluated_yet"])
+
+    def test_24_da09c82_audit_all_5_fixes(self) -> None:
+        """
+        Comprehensive enforcement of all 5 scientific-rigor fixes from the da09c82 audit:
+        1. Honest holdout dates & commit provenance: zero fabricated dates earlier than
+           project start 2026-12-27; real commit 6e66fc3 (2026-12-31) and explicit
+           `independent_selection: false` (agent-selected, NOT independent).
+        2. Manuscript-level Leave-One-Manuscript-Out (LOMO) Stage 3 calibration with
+           zero manuscript overlap, mandatory 3-tuple `(silent_error_rate, flag_recall,
+           review_burden_pct)` in every bucket, `silent_error_rate=None` when
+           `verified_chars == 0`, and explicit `unsupported_burden_over_50pct` whenever
+           `review_burden_pct > 50%`.
+        3. Canonical `genre` synced across ALL 27 `eval_gt/*.json` files & manifest;
+           `ashkenazi::non_biblical` (BSB 5(1) 72r) and `italian::non_biblical`
+           (BSB 342 50v + BL Add 26955 30r) present with real non-zero GT chars;
+           FAIL if any `(tradition, genre)` group is empty!
+        4. `import_and_recompute_agent_reviews` accepts `*_r2_decisions.json`, infers
+           `hark_agent_r2` when `verified_by` is omitted, and pairs sequential Round 1 +
+           Round 2 imports saved in the same `agent_reviews_dir` into `agent_double_read`.
+        5. `build_stage6_finetune_corpus()` admits ONLY human-scholar verified or
+           independent `agent_double_read` approved lines, and ALWAYS hard-rejects
+           100% of `clean_holdout` folios (even if artificially verified).
+        """
+        import copy
+        import re
+        import tempfile
+        import zipfile
+
+        eval_gt_dir = REFS_DIR / "eval_gt"
+        packs_dir = ROOT / "benchmarks" / "review_packs"
+        preds_dir = ROOT / "benchmarks" / "engine_predictions"
+
+        # 1. Zero fabricated dates (< 2026-12-27) in clean_eval_manifest.json + real 6e66fc3 / 2026-12-31 provenance
+        manifest_raw = (REFS_DIR / "clean_eval_manifest.json").read_text(encoding="utf-8")
+        iso_dates = re.findall(r"\b202\d-\d{2}-\d{2}\b", manifest_raw)
+        self.assertGreater(len(iso_dates), 0)
+        for d in iso_dates:
+            self.assertGreaterEqual(
+                d,
+                "2026-12-27",
+                msg=f"Fabricated date earlier than project start 2026-12-27 found in manifest: {d}",
+            )
+        hg = self.manifest["holdout_governance"]
+        self.assertEqual(hg["project_start_date"], "2026-12-27")
+        self.assertEqual(hg["holdout_added_date"], "2026-12-31")
+        self.assertEqual(hg["holdout_added_commit"], "6e66fc3")
+        self.assertFalse(hg["independent_selection"])
+        self.assertIn("agent", hg["selected_by"].lower())
+        for he in [e for e in self.manifest["entries"] if e.get("split") == "clean_holdout"]:
+            hp = he["holdout_selection_provenance"]
+            self.assertFalse(hp["independent_selection"])
+            self.assertEqual(hp["added_in_commit"], "6e66fc3")
+            self.assertEqual(hp["selected_date"], "2026-12-31")
+            self.assertEqual(hp["drafted_date"], "2026-12-31")
+            self.assertEqual(hp["project_start_date"], "2026-12-27")
+
+        # 2. Manuscript-level LOMO Stage 3 calibration: zero overlap + 3-tuple + >50% unsupported status
+        gt_by_folio = {
+            e["id"]: json.loads((REFS_DIR / e["gt_path"]).read_text(encoding="utf-8"))
+            for e in self.manifest["entries"]
+            if e.get("gt_path") and (REFS_DIR / e["gt_path"]).is_file()
+        }
+        lomo = ep.evaluate_stage3_lomo_manuscript_split(
+            self.manifest, gt_by_folio, preds_dir, provenance=self.provenance
+        )
+        self.assertEqual(lomo["calibration_method"], "leave_one_manuscript_out_zero_line_splitting")
+        self.assertTrue(lomo["zero_manuscript_overlap_verified"])
+        self.assertGreaterEqual(lomo["evaluated_manuscripts_count"], 11)
+        for fold in lomo["per_manuscript_folds"]:
+            self.assertTrue(fold["zero_manuscript_overlap"])
+            self.assertNotIn(fold["evaluated_manuscript"], fold["calibration_manuscripts"])
+            self.assertIn("silent_error_rate", fold["metrics"])
+            self.assertIn("flag_recall", fold["metrics"])
+            self.assertIn("review_burden_pct", fold["metrics"])
+
+        # Every bucket MUST carry 3-tuple and explicit unsupported status when burden > 50%
+        for tg, b in lomo["by_tradition_genre"].items():
+            for req_key in (
+                "silent_error_rate",
+                "flag_recall",
+                "review_burden_pct",
+                "total_gt_lines",
+                "total_gt_chars",
+                "system_readable",
+                "readability_status",
+                "readability_note_he",
+            ):
+                self.assertIn(req_key, b, msg=f"Missing {req_key} in LOMO bucket {tg}")
+            self.assertGreater(b["total_gt_lines"], 0, msg=f"Empty group {tg} in LOMO")
+            self.assertGreater(b["total_gt_chars"], 0, msg=f"Zero GT chars in {tg} in LOMO")
+            if b["verified_chars"] == 0:
+                self.assertIsNone(b["silent_error_rate"], msg=f"0 verified chars must NOT report 0.0 SER in {tg}")
+            if b["review_burden_pct"] is not None and b["review_burden_pct"] > 0.50:
+                self.assertFalse(b["system_readable"])
+                self.assertEqual(b["readability_status"], "unsupported_burden_over_50pct")
+                self.assertIn("50%", b["readability_note_he"])
+
+        # Specifically verify ashkenazi::non_biblical (BSB 5(1) 72r) & italian::non_biblical (BSB 342 50v + BL Add 26955 30r)
+        ash_nb = lomo["by_tradition_genre"]["ashkenazi::non_biblical"]
+        self.assertEqual(ash_nb["total_gt_lines"], 126)
+        self.assertGreater(ash_nb["total_gt_chars"], 2000)
+        self.assertFalse(ash_nb["system_readable"])
+        self.assertEqual(ash_nb["readability_status"], "unsupported_burden_over_50pct")
+
+        ita_nb = lomo["by_tradition_genre"]["italian::non_biblical"]
+        self.assertEqual(ita_nb["total_gt_lines"], 39)
+        self.assertGreater(ita_nb["total_gt_chars"], 500)
+        self.assertEqual(ita_nb["readability_status"], "pending_engine_predictions")
+
+        # 3. Genre labels synced across ALL 27 GT files & empty-group failure enforcement
+        val = ep.validate_manifest(self.manifest, self.provenance, references_dir=REFS_DIR)
+        self.assertTrue(val["valid"])
+        self.assertEqual(val["gt_genre_mismatches"], [])
+        self.assertEqual(val["empty_tradition_genre_groups"], [])
+        for tg, st in val["by_tradition_genre"].items():
+            self.assertGreater(st["total_gt_lines"], 0, msg=f"Empty group {tg} in validate_manifest")
+            self.assertGreater(st["total_gt_chars"], 0, msg=f"Zero GT chars in {tg} in validate_manifest")
+        for e in self.manifest["entries"]:
+            if not e.get("gt_path"):
+                continue
+            gdoc = json.loads((REFS_DIR / e["gt_path"]).read_text(encoding="utf-8"))
+            self.assertIn(gdoc.get("genre"), ("biblical", "non_biblical"), msg=f"Bad genre in {e['id']}")
+            self.assertEqual(gdoc.get("genre"), e["genre"], msg=f"Genre mismatch in {e['id']}")
+
+        # Negative test: injecting an empty (tradition, genre) group MUST fail validate_manifest()
+        bad_manifest = copy.deepcopy(self.manifest)
+        bad_manifest["entries"].append({
+            "id": "synthetic-empty-sephardi-nb",
+            "manuscript_id": "SYNTH_EMPTY_MS",
+            "tradition": "sephardi",
+            "genre": "non_biblical",
+            "split": "clean_eval",
+            "expected_lines": 10,
+            "verified_gt_lines": 0,
+            "gt_path": None,
+        })
+        bad_val = ep.validate_manifest(bad_manifest, self.provenance, references_dir=REFS_DIR)
+        self.assertFalse(bad_val["valid"])
+        self.assertIn("sephardi::non_biblical", bad_val["empty_tradition_genre_groups"])
+
+        # 4. `import_and_recompute_agent_reviews` accepts `*_r2_decisions.json` & pairs sequential r1 + r2 imports
+        self.assertTrue(ep._is_valid_agent_decision_filename(Path("bsb-cod-hebr-5-1-72r_r2_decisions.json")))
+        self.assertTrue(ep._is_valid_agent_decision_filename(Path("r2/bl-or-1467-58r_r2_decisions.json")))
+        bsb_pack = json.loads((packs_dir / "bsb-cod-hebr-5-1-72r" / "review_pack.json").read_text(encoding="utf-8"))
+        it0 = bsb_pack["items"][0]
+        dec_r1 = {
+            "folio_id": "bsb-cod-hebr-5-1-72r",
+            "verified_by": "hark_agent_r1",
+            "decisions": [{
+                "review_id": it0["review_id"],
+                "line_id": it0["line_id"],
+                "chosen_option_id": "custom_edit",
+                "edited": True,
+                "confidence": "high",
+                "diplomatic_gt_text": "קריאה כפולה מאושרת",
+            }],
+        }
+        # Omit `verified_by` in r2 file to test automatic filename inference (`*_r2_decisions.json` -> `hark_agent_r2`)
+        dec_r2_no_field = {
+            "folio_id": "bsb-cod-hebr-5-1-72r",
+            "decisions": [{
+                "review_id": it0["review_id"],
+                "line_id": it0["line_id"],
+                "chosen_option_id": "custom_edit",
+                "edited": True,
+                "confidence": 0.97,
+                "diplomatic_gt_text": "קריאה כפולה מאושרת",
+            }],
+        }
+        with tempfile.TemporaryDirectory(prefix="test_r2_seq_") as td:
+            tdp = Path(td)
+            ar_dir = tdp / "agent_reviews"
+            z_r1 = tdp / "round1.zip"
+            z_r2 = tdp / "round2.zip"
+            with zipfile.ZipFile(z_r1, "w") as zf:
+                zf.writestr("decisions/bsb-cod-hebr-5-1-72r_agent_decisions.json", json.dumps(dec_r1, ensure_ascii=False))
+            with zipfile.ZipFile(z_r2, "w") as zf:
+                zf.writestr("bsb-cod-hebr-5-1-72r_r2_decisions.json", json.dumps(dec_r2_no_field, ensure_ascii=False))
+
+            rep_r1 = ep.import_and_recompute_agent_reviews(
+                self.manifest,
+                references_dir=REFS_DIR,
+                keys_dir=ROOT / "benchmarks" / "review_keys",
+                engine_preds_dir=preds_dir,
+                agent_reviews_dir=ar_dir,
+                zip_path=z_r1,
+            )
+            self.assertEqual(rep_r1["double_read_gate_summary"]["accepted_high_confidence_agreements"], 0)
+            self.assertEqual(rep_r1["folios_with_two_independent_readers"], [])
+
+            out_md = tdp / "recomputed_r2.md"
+            rep_r2 = ep.import_and_recompute_agent_reviews(
+                self.manifest,
+                references_dir=REFS_DIR,
+                keys_dir=ROOT / "benchmarks" / "review_keys",
+                engine_preds_dir=preds_dir,
+                agent_reviews_dir=ar_dir,
+                zip_path=z_r2,
+                out_md=out_md,
+            )
+            self.assertEqual(rep_r2["imported_decision_files"], 1)
+            self.assertEqual(rep_r2["total_stored_decision_files"], 2)
+            self.assertEqual(rep_r2["distinct_reviewers_detected"], ["hark_agent_r1", "hark_agent_r2"])
+            self.assertEqual(rep_r2["folios_with_two_independent_readers"], ["bsb-cod-hebr-5-1-72r"])
+            self.assertEqual(rep_r2["double_read_gate_summary"]["accepted_high_confidence_agreements"], 1)
+            self.assertEqual(rep_r2["gt_status"], "draft_agent_gt")
+            md_txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("Leave-One-Manuscript-Out", md_txt)
+            self.assertIn("עומס ביקורת מעל 50%", md_txt)
+            self.assertIn("italian::non_biblical", md_txt)
+
+        # 5. Stage 6 fine-tuning corpus gate: ONLY double-read or human-verified lines, ZERO holdout leakage
+        s6_current = ep.build_stage6_finetune_corpus(self.manifest, REFS_DIR)
+        self.assertFalse(s6_current["ready_for_stage6"])
+        self.assertEqual(s6_current["admitted_lines_count"], 0)
+        self.assertEqual(len(s6_current["rejected_holdout_folios"]), 5)
+
+        # Simulate: 1 non-holdout double-read line (via merge_agent_double_read) + 1 human-verified non-holdout folio
+        # + 1 artificially human-verified clean_holdout folio (MUST STILL BE REJECTED!)
+        bsb_gt = copy.deepcopy(gt_by_folio["bsb-cod-hebr-5-1-72r"])
+        bsb_key = json.loads((ROOT / "benchmarks" / "review_keys" / "bsb-cod-hebr-5-1-72r_blinding_key.json").read_text(encoding="utf-8"))
+        merged_dr = ep.merge_agent_double_read(
+            bsb_gt,
+            dec_r1,
+            second_decisions_doc={**dec_r2_no_field, "verified_by": "hark_agent_r2"},
+            blinding_key=bsb_key,
+        )
+        human_ok_folio = copy.deepcopy(gt_by_folio["vat-ebr-30-50v"])
+        human_ok_folio["gt_status"] = "verified_diplomatic_gt"
+        human_ok_folio["verified_by"] = "Prof. D. Scholar"
+
+        fake_verified_holdout = copy.deepcopy(gt_by_folio["bl-add-15282-181r"])
+        fake_verified_holdout["gt_status"] = "verified_diplomatic_gt"
+        fake_verified_holdout["verified_by"] = "Prof. D. Scholar"
+
+        s6_mixed = ep.build_stage6_finetune_corpus(
+            self.manifest,
+            REFS_DIR,
+            gt_overrides={
+                "bsb-cod-hebr-5-1-72r": merged_dr,
+                "vat-ebr-30-50v": human_ok_folio,
+                "bl-add-15282-181r": fake_verified_holdout,
+            },
+        )
+        self.assertTrue(s6_mixed["ready_for_stage6"])
+        self.assertEqual(s6_mixed["admitted_by_source"]["agent_double_read"], 1)
+        self.assertEqual(s6_mixed["admitted_by_source"]["human_scholar"], len(human_ok_folio["lines"]))
+        self.assertEqual(s6_mixed["admitted_lines_count"], 1 + len(human_ok_folio["lines"]))
+        admitted_fids = {ln["folio_id"] for ln in s6_mixed["admitted_lines"]}
+        self.assertEqual(admitted_fids, {"bsb-cod-hebr-5-1-72r", "vat-ebr-30-50v"})
+        self.assertNotIn("bl-add-15282-181r", admitted_fids)
+        for he in [e["id"] for e in self.manifest["entries"] if e.get("split") == "clean_holdout"]:
+            self.assertNotIn(he, admitted_fids)
 
 
 if __name__ == "__main__":

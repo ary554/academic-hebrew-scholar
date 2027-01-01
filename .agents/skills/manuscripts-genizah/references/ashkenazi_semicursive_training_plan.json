@@ -64,8 +64,8 @@
       }
     ],
     "strict_preconditions": [
-      "Training lines MUST be human-scholar approved before Stage 6 fine-tuning.",
-      "Training manuscripts MUST remain strictly outside clean_eval and clean_holdout (enforced by check_training_contamination())."
+      "Training lines MUST be human-scholar approved (verified_diplomatic_gt) OR approved by independent agent_double_read (2 distinct verified_by readers at high confidence) before Stage 6 fine-tuning; unapproved draft_agent_gt lines are rejected programmatically by build_stage6_finetune_corpus().",
+      "clean_holdout folios and any manuscript sharing a manuscript_id with clean_holdout MUST NEVER be touched or admitted into Stage 6 fine-tuning (enforced by build_stage6_finetune_corpus() and check_training_contamination(), keeping training manuscripts strictly outside clean_eval and clean_holdout)."
     ]
   },
   "cli_workflow": [

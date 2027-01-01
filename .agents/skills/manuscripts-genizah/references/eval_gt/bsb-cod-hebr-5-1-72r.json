@@ -1278,5 +1278,8 @@
   "external_agent_audit_fixes": [
     "L001: מרדדין -> ומרדדין (external AI reviewer agent 'Hark' audit against BSB scan; NOT human scholar approval)",
     "L005: ארג -> ארגמ׳ (external AI reviewer agent 'Hark' audit against BSB scan; NOT human scholar approval; full human scholar verification still pending)"
-  ]
+  ],
+  "genre": "non_biblical",
+  "subgenre": "rabbinic_commentary",
+  "split": "clean_eval"
 }

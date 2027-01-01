@@ -121,12 +121,15 @@
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
       "layout_status": "estimated",
       "holdout_selection_provenance": {
-        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
-        "selected_date": "2026-04-12",
-        "drafted_date": "2026-04-18",
+        "selected_by": "automated_agent_non_independent",
+        "independent_selection": false,
+        "project_start_date": "2026-12-27",
+        "selected_date": "2026-12-31",
+        "drafted_date": "2026-12-31",
+        "added_in_commit": "6e66fc3",
         "selection_timing": "pre_run_before_holdout_eval",
         "holdout_evaluated_yet": false,
-        "selection_criteria": "Pre-registered Ashkenazi non-BiblIA manuscript from British Library OPenn 0047, isolated at manuscript_id level from clean_eval.",
+        "selection_criteria": "Selected by the automated coding agent (NOT independently by an external scholar/curator) from British Library OPenn 0047 and added in commit 6e66fc3 on 2026-12-31 before any holdout evaluation, isolated at manuscript_id level from clean_eval.",
         "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
       }
     },
@@ -185,12 +188,15 @@
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
       "layout_status": "estimated",
       "holdout_selection_provenance": {
-        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
-        "selected_date": "2026-04-12",
-        "drafted_date": "2026-04-18",
+        "selected_by": "automated_agent_non_independent",
+        "independent_selection": false,
+        "project_start_date": "2026-12-27",
+        "selected_date": "2026-12-31",
+        "drafted_date": "2026-12-31",
+        "added_in_commit": "6e66fc3",
         "selection_timing": "pre_run_before_holdout_eval",
         "holdout_evaluated_yet": false,
-        "selection_criteria": "Pre-registered Sephardi Lisbon Bible (1482) from British Library OPenn 0047, isolated at manuscript_id level from clean_eval.",
+        "selection_criteria": "Selected by the automated coding agent (NOT independently by an external scholar/curator) from British Library OPenn 0047 (Lisbon Bible 1482) and added in commit 6e66fc3 on 2026-12-31 before any holdout evaluation, isolated at manuscript_id level from clean_eval.",
         "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
       }
     },
@@ -218,7 +224,7 @@
       "verified_date": null,
       "review_minutes": null,
       "genre": "non_biblical",
-      "subgenre": "rabbinic_prose",
+      "subgenre": "philosophical_prose",
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
       "layout_status": "estimated"
     },
@@ -417,12 +423,15 @@
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
       "layout_status": "estimated",
       "holdout_selection_provenance": {
-        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
-        "selected_date": "2026-04-12",
-        "drafted_date": "2026-04-18",
+        "selected_by": "automated_agent_non_independent",
+        "independent_selection": false,
+        "project_start_date": "2026-12-27",
+        "selected_date": "2026-12-31",
+        "drafted_date": "2026-12-31",
+        "added_in_commit": "6e66fc3",
         "selection_timing": "pre_run_before_holdout_eval",
         "holdout_evaluated_yet": false,
-        "selection_criteria": "Pre-registered non-Genizah Yemenite Pentateuch (1469) from British Library OPenn 0047, isolated at manuscript_id level from clean_eval.",
+        "selection_criteria": "Selected by the automated coding agent (NOT independently by an external scholar/curator) from British Library OPenn 0047 (Yemenite Pentateuch 1469) and added in commit 6e66fc3 on 2026-12-31 before any holdout evaluation, isolated at manuscript_id level from clean_eval.",
         "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
       }
     },
@@ -486,12 +495,15 @@
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
       "layout_status": "estimated",
       "holdout_selection_provenance": {
-        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
-        "selected_date": "2026-04-12",
-        "drafted_date": "2026-04-18",
+        "selected_by": "automated_agent_non_independent",
+        "independent_selection": false,
+        "project_start_date": "2026-12-27",
+        "selected_date": "2026-12-31",
+        "drafted_date": "2026-12-31",
+        "added_in_commit": "6e66fc3",
         "selection_timing": "pre_run_before_holdout_eval",
         "holdout_evaluated_yet": false,
-        "selection_criteria": "Pre-registered CUDL Cairo Genizah vocalized Mishnah Berakhot fragment; kept in clean_holdout strictly under two-track Clean Genizah policy.",
+        "selection_criteria": "Selected by the automated coding agent (NOT independently by an external scholar/curator) from CUDL Cairo Genizah Mishnah Berakhot and added in commit 6e66fc3 on 2026-12-31 before any holdout evaluation; kept under two-track Clean Genizah policy.",
         "contamination_policy": "EXPLICITLY EXCLUDED from MiDRASH_Gen_01 clean_holdout averages (tagged seen_for_midrash_only); clean ONLY for non-Genizah engines (BiblIA_01, rediscover_codex_biblia_ft, etc.)."
       }
     },
@@ -820,12 +832,15 @@
       "subgenre": "liturgy_mahzor",
       "layout_status": "estimated",
       "holdout_selection_provenance": {
-        "selected_by": "manuscripts-genizah v5.1 Step 3 curation agent (selected from OPenn 0047 catalog before any holdout HTR inference or evaluation)",
-        "selected_date": "2026-04-18",
-        "drafted_date": "2026-04-18",
+        "selected_by": "automated_agent_non_independent",
+        "independent_selection": false,
+        "project_start_date": "2026-12-27",
+        "selected_date": "2026-12-31",
+        "drafted_date": "2026-12-31",
+        "added_in_commit": "6e66fc3",
         "selection_timing": "pre_run_before_holdout_eval",
         "holdout_evaluated_yet": false,
-        "selection_criteria": "Non-biblical Italian square Mahzor selected from BL OPenn 0047 to complete 4/4 tradition coverage in frozen clean_holdout while increasing non-biblical representation; isolated at manuscript_id level from clean_eval.",
+        "selection_criteria": "Selected by the automated coding agent (NOT independently by an external scholar/curator) from British Library OPenn 0047 (Italian square Mahzor) and added in commit 6e66fc3 on 2026-12-31 before any holdout evaluation, isolated at manuscript_id level from clean_eval.",
         "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
       }
     }
@@ -899,7 +914,12 @@
     }
   },
   "holdout_governance": {
-    "selection_policy": "All 5 clean_holdout folios were selected BEFORE any holdout model evaluation run (pre_run_before_holdout_eval). Four folios (bl-add-15282-181r, bl-or-2626-94r, bl-or-2348-80r, ts-e1-1) were pre-registered in Stage 1 on 2026-04-12; bl-add-26955-30r (Italian Mahzor) was added on 2026-04-18 prior to any holdout inference to complete 4/4 tradition coverage.",
+    "project_start_date": "2026-12-27",
+    "holdout_added_date": "2026-12-31",
+    "holdout_added_commit": "6e66fc3",
+    "selected_by": "automated_agent_non_independent",
+    "independent_selection": false,
+    "selection_policy": "All 5 clean_holdout draft GT folios (bl-add-15282-181r, bl-or-2626-94r, bl-or-2348-80r, ts-e1-1, bl-add-26955-30r) were added in commit 6e66fc3 on 2026-12-31 (project started 2026-12-27), prior to any holdout evaluation run (pre_run_before_holdout_eval). Selection was performed by the automated coding agent and NOT independently by an external scholar/curator.",
     "midrash_exclusion_rule": "ts-e1-1 is tagged seen_for_midrash_only and is programmatically excluded by check_folio_contamination() in BOTH evaluate_predictions() and _score_engine_suite_against_gt() for MiDRASH_Gen_01, while remaining clean for non-Genizah models (BiblIA_01, rediscover_codex_biblia_ft).",
     "holdout_evaluated_yet": false,
     "freeze_status": "frozen_pending_human_scholar_signoff_before_stage6_final_gate"
