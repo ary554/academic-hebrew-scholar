@@ -1,360 +1,396 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bl-or-2525-72v",
-  "manuscript_id": "BL_Or_2525",
-  "folio": "72v",
-  "folio_verification_note": "Verified against OPenn master 13238_0149.jpg (BL Or 2525 f. 72v, non-Genizah Karaite Judeo-Arabic codex — clean for both MiDRASH_Gen_01 and BiblIA_01). Bled-ink ambiguities explicitly marked [?] without copying from Nemoy edition.",
-  "tradition": "oriental_genizah_yemenite",
-  "script_style": "oriental_karaite_semicursive",
-  "passage": "Al-Qirqisani, Kitab al-Anwar wal-Maraqib — Laws of Ritual Impurity (textiles, vessels, oven & stove)",
+  "bbox_source": "estimated_column_grid_for_review_crops_only",
   "columns": 1,
-  "vocalized_in_ms": false,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
-  "source_master_sha256": "538268b6f78a6de015fefbf0403c45f78f741dadcb59e7e13b3affa4c736329b",
+  "conventions_version": "5.1.1",
+  "folio": "72v",
+  "folio_id": "bl-or-2525-72v",
+  "folio_verification_note": "Verified against OPenn master 13238_0149.jpg (BL Or 2525 f. 72v, non-Genizah Karaite Judeo-Arabic codex — clean for both MiDRASH_Gen_01 and BiblIA_01). Bled-ink ambiguities explicitly marked [?] without copying from Nemoy edition.",
+  "genre": "non_biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4646,
     6079
   ],
-  "gt_status": "draft_agent_gt",
-  "verified_by": null,
-  "verified_date": null,
-  "review_minutes": null,
-  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 18,
+  "layout_status": "estimated",
   "lines": [
     {
-      "reading_order": 1,
-      "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
       "bbox": [
         320,
         420,
         4120,
         636
       ],
-      "gt_text": "בה ואן כאן טומאה כפיפה תסקט מן אלראס פאן <כאן>",
-      "letters_len": 44,
+      "column": 1,
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "בה ואן כאן טומאה כפיפה תסקט מן אלראס פאן <כאן>",
+      "layout_status": "estimated",
+      "letters_len": 44,
+      "line_in_column": 1,
+      "original_draft_gt_text": "בה ואן כאן טומאה כפיפה תסקט מן אלראס פאן <כאן>",
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
-      "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
       "bbox": [
         320,
         677,
         4120,
         893
       ],
-      "gt_text": "הדא אלקול אן צח אנה אן כאן טומאה תקילה או כפיפה",
-      "letters_len": 47,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הדא אלקול אן צח אנה אן כאן טומאה תקילה או כפיפה",
+      "layout_status": "estimated",
+      "letters_len": 47,
+      "line_in_column": 2,
+      "original_draft_gt_text": "הדא אלקול אן צח אנה אן כאן טומאה תקילה או כפיפה",
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
-      "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
       "bbox": [
         320,
         933,
         4120,
         1149
       ],
-      "gt_text": "פלא יגוז לה אכל מן אלקדשים כי אם רחץ בשרו במים",
-      "letters_len": 46,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "פלא יגוז לה אכל מן אלקדשים כי אם רחץ בשרו במים",
+      "layout_status": "estimated",
+      "letters_len": 46,
+      "line_in_column": 3,
+      "original_draft_gt_text": "פלא יגוז לה אכל מן אלקדשים כי אם רחץ בשרו במים",
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
-      "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
       "bbox": [
         320,
         1190,
         4120,
         1406
       ],
-      "gt_text": "וקאל פי אלמא אן טומאה בה יוגבו עליה אטמאו [?] למן עינה",
-      "letters_len": 50,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "וקאל פי אלמא אן טומאה בה יוגבו עליה אטמאו [?] למן עינה",
+      "layout_status": "estimated",
+      "letters_len": 50,
+      "line_in_column": 4,
+      "original_draft_gt_text": "וקאל פי אלמא אן טומאה בה יוגבו עליה אטמאו [?] למן עינה",
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
-      "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
       "bbox": [
         320,
         1447,
         4120,
         1663
       ],
-      "gt_text": "פאן לא תקבץ לטמא פמן יטמא פאפי עלי דלך ענד אלמרץ [?]",
-      "letters_len": 48,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "פאן לא תקבץ לטמא פמן יטמא פאפי עלי דלך ענד אלמרץ [?]",
+      "layout_status": "estimated",
+      "letters_len": 48,
+      "line_in_column": 5,
+      "original_draft_gt_text": "פאן לא תקבץ לטמא פמן יטמא פאפי עלי דלך ענד אלמרץ [?]",
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
-      "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
       "bbox": [
         320,
         1703,
         4120,
         1919
       ],
-      "gt_text": "וא [?] אחתי אן בעצהם קאל אן עם פאלה לא תקע פי אנא פיה מא",
-      "letters_len": 52,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "וא [?] אחתי אן בעצהם קאל אן עם פאלה לא תקע פי אנא פיה מא",
+      "layout_status": "estimated",
+      "letters_len": 52,
+      "line_in_column": 6,
+      "original_draft_gt_text": "וא [?] אחתי אן בעצהם קאל אן עם פאלה לא תקע פי אנא פיה מא",
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
-      "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
       "bbox": [
         320,
         1960,
         4120,
         2176
       ],
-      "gt_text": "ולא יתחייל לא ינגס ולא יחרם שרבה ואסרה על הש[?]ן",
-      "letters_len": 45,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ולא יתחייל לא ינגס ולא יחרם שרבה ואסרה על הש[?]ן",
+      "layout_status": "estimated",
+      "letters_len": 45,
+      "line_in_column": 7,
+      "original_draft_gt_text": "ולא יתחייל לא ינגס ולא יחרם שרבה ואסרה על הש[?]ן",
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
-      "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
       "bbox": [
         320,
         2217,
         4120,
         2433
       ],
-      "gt_text": "אלקטן ואלצוף ואן כאנת עינהמא עינא לא תקבץ טמא <פאנה>",
-      "letters_len": 50,
+      "column": 1,
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "אלקטן ואלצוף ואן כאנת עינהמא עינא לא תקבץ טמא <פאנה>",
+      "layout_status": "estimated",
+      "letters_len": 50,
+      "line_in_column": 8,
+      "original_draft_gt_text": "אלקטן ואלצוף ואן כאנת עינהמא עינא לא תקבץ טמא <פאנה>",
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
-      "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
       "bbox": [
         320,
         2473,
         4120,
         2689
       ],
-      "gt_text": "אן צארא פי גבה או לחאף טמ[?]אן קאל ואן כאן עינה",
-      "letters_len": 44,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "אן צארא פי גבה או לחאף טמ[?]אן קאל ואן כאן עינה",
+      "layout_status": "estimated",
+      "letters_len": 44,
+      "line_in_column": 9,
+      "original_draft_gt_text": "אן צארא פי גבה או לחאף טמ[?]אן קאל ואן כאן עינה",
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
-      "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
       "bbox": [
         320,
         2730,
         4120,
         2946
       ],
-      "gt_text": "טאהרא גיר מקבולא טומא מן אלגבה ואללחאף אלתי אן שבהנא [?]",
-      "letters_len": 52,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "טאהרא גיר מקבולא טומא מן אלגבה ואללחאף אלתי אן שבהנא [?]",
+      "layout_status": "estimated",
+      "letters_len": 52,
+      "line_in_column": 10,
+      "original_draft_gt_text": "טאהרא גיר מקבולא טומא מן אלגבה ואללחאף אלתי אן שבהנא [?]",
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
-      "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
       "bbox": [
         320,
         2987,
         4120,
         3203
       ],
-      "gt_text": "תטאמאו קי[?]ם פמא תקולון פי דלך עלי מא הם נאס עליה מן",
-      "letters_len": 50,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "תטאמאו קי[?]ם פמא תקולון פי דלך עלי מא הם נאס עליה מן",
+      "layout_status": "estimated",
+      "letters_len": 50,
+      "line_in_column": 11,
+      "original_draft_gt_text": "תטאמאו קי[?]ם פמא תקולון פי דלך עלי מא הם נאס עליה מן",
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
-      "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
       "bbox": [
         320,
         3243,
         4120,
         3459
       ],
-      "gt_text": "הדא יטמא אטמא פאן קאלו עסא בתא[?]ק פי אעין אלקמחה ואן",
-      "letters_len": 50,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הדא יטמא אטמא פאן קאלו עסא בתא[?]ק פי אעין אלקמחה ואן",
+      "layout_status": "estimated",
+      "letters_len": 50,
+      "line_in_column": 12,
+      "original_draft_gt_text": "הדא יטמא אטמא פאן קאלו עסא בתא[?]ק פי אעין אלקמחה ואן",
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
-      "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
       "bbox": [
         320,
         3500,
         4120,
         3716
       ],
-      "gt_text": "קאלו לא יקול מא קאלוה פי אלקטן ואלצוף מן אנהמא אן צארא ג[?]",
-      "letters_len": 56,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "קאלו לא יקול מא קאלוה פי אלקטן ואלצוף מן אנהמא אן צארא ג[?]",
+      "layout_status": "estimated",
+      "letters_len": 56,
+      "line_in_column": 13,
+      "original_draft_gt_text": "קאלו לא יקול מא קאלוה פי אלקטן ואלצוף מן אנהמא אן צארא ג[?]",
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
-      "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
       "bbox": [
         320,
         3757,
         4120,
         3973
       ],
-      "gt_text": "בין אר[?] וקאל ואן אל[?] פי תנור וכירים",
-      "letters_len": 33,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "בין אר[?] וקאל ואן אל[?] פי תנור וכירים",
+      "layout_status": "estimated",
+      "letters_len": 33,
+      "line_in_column": 14,
+      "original_draft_gt_text": "בין אר[?] וקאל ואן אל[?] פי תנור וכירים",
+      "reading_order": 14,
+      "region_type": "Main"
     },
     {
-      "reading_order": 15,
-      "column": 1,
-      "line_in_column": 15,
-      "region_type": "Main",
       "bbox": [
         320,
         4013,
         4120,
         4229
       ],
-      "gt_text": "אנה אתנור אלמצני [?] מיתאן ולדלך קאל אפרן אל[?]ילה",
-      "letters_len": 43,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "אנה אתנור אלמצני [?] מיתאן ולדלך קאל אפרן אל[?]ילה",
+      "layout_status": "estimated",
+      "letters_len": 43,
+      "line_in_column": 15,
+      "original_draft_gt_text": "אנה אתנור אלמצני [?] מיתאן ולדלך קאל אפרן אל[?]ילה",
+      "reading_order": 15,
+      "region_type": "Main"
     },
     {
-      "reading_order": 16,
-      "column": 1,
-      "line_in_column": 16,
-      "region_type": "Main",
       "bbox": [
         320,
         4270,
         4120,
         4486
       ],
-      "gt_text": "ויתצ[?] אסמים ואסויק וטאגן קאל אן קומהא בנים עון [?]",
-      "letters_len": 45,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ויתצ[?] אסמים ואסויק וטאגן קאל אן קומהא בנים עון [?]",
+      "layout_status": "estimated",
+      "letters_len": 45,
+      "line_in_column": 16,
+      "original_draft_gt_text": "ויתצ[?] אסמים ואסויק וטאגן קאל אן קומהא בנים עון [?]",
+      "reading_order": 16,
+      "region_type": "Main"
     },
     {
-      "reading_order": 17,
-      "column": 1,
-      "line_in_column": 17,
-      "region_type": "Main",
       "bbox": [
         320,
         4527,
         4120,
         4743
       ],
-      "gt_text": "אלמצני ולא יטמון אתנור לאנה[?] מן אלטין תבץ אל[?]אי[?]",
-      "letters_len": 45,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "אלמצני ולא יטמון אתנור לאנה[?] מן אלטין תבץ אל[?]אי[?]",
+      "layout_status": "estimated",
+      "letters_len": 45,
+      "line_in_column": 17,
+      "original_draft_gt_text": "אלמצני ולא יטמון אתנור לאנה[?] מן אלטין תבץ אל[?]אי[?]",
+      "reading_order": 17,
+      "region_type": "Main"
     },
     {
-      "reading_order": 18,
-      "column": 1,
-      "line_in_column": 18,
-      "region_type": "Main",
       "bbox": [
         320,
         4783,
         4120,
         4999
       ],
-      "gt_text": "קאל הדא ואחוי במתע[?] אעניה אל[?] לא יטמון",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "קאל הדא ואחוי במתע[?] אעניה אל[?] לא יטמון",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 18,
+      "original_draft_gt_text": "קאל הדא ואחוי במתע[?] אעניה אל[?] לא יטמון",
+      "reading_order": 18,
+      "region_type": "Main"
     }
   ],
-  "layout_status": "estimated",
-  "bbox_source": "estimated_column_grid_for_review_crops_only",
-  "genre": "non_biblical",
+  "manuscript_id": "BL_Or_2525",
+  "passage": "Al-Qirqisani, Kitab al-Anwar wal-Maraqib — Laws of Ritual Impurity (textiles, vessels, oven & stove)",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "oriental_karaite_semicursive",
+  "source_master_sha256": "538268b6f78a6de015fefbf0403c45f78f741dadcb59e7e13b3affa4c736329b",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+  "split": "clean_eval",
   "subgenre": "judeo_arabic",
-  "split": "clean_eval"
+  "tradition": "oriental_genizah_yemenite",
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "verified_by": null,
+  "verified_date": null,
+  "verified_gt_lines": 18,
+  "vocalized_in_ms": false
 }

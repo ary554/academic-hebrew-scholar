@@ -1,111 +1,46 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 0,
-    "agent_custom_edits": 0,
-    "changed_chars_count": 0,
-    "changed_lines_count": 0,
-    "custom_edits_by_reviewer": {},
+    "accepted_high_confidence_agreements": 8,
+    "agent_custom_edits": 3,
+    "changed_chars_count": 4,
+    "changed_lines_count": 3,
+    "custom_edits_by_reviewer": {
+      "hark_agent_r3_adjudicator": 3
+    },
     "escalated_to_scholar": [
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L001",
-        "read_a": "תאסוף עם חטאים נפשי ועם אנשי ⟦דמ⟧",
-        "read_b": "תאסוף עם חטאים נפשי ועם אנשי דמ",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00000"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "low",
         "folio_id": "bl-add-26973-20r",
         "line_id": "L002",
-        "read_a": "דמים חייו אשר בידיהם זמה וימינם מלא",
-        "read_b": "רמים חייו אשר ביריהם זמה וימינם מלא",
-        "reason": "double_read_disagreement",
+        "read_r3": "דמים חייו אשר בידיהם זמה וימינם ⟦מלא⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00001"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L003",
-        "read_a": "מלאה שוחד ואני בתמי אלך פדני וחנני",
-        "read_b": "מלאה שוחד ואני בתמי אלך פדני וחנני",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00002"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L004",
-        "read_a": "רגלי עמדה במישור במקהלים אברך [שם:יי]",
-        "read_b": "רגלי עמדה במישור במקהלים אברך יי",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00003"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L005",
-        "read_a": "לדוד [שם:יי] אורי וישעי ממי ⟦א⟧",
-        "read_b": "לדוד יי אורי וישעי ממי א",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00004"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L006",
-        "read_a": "אירא [שם:יי] מעז חיי ממי אפחד בקרוב עלי",
-        "read_b": "אירא יי מעוז חיי ממי אפחד בקרוב עלי",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00005"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L007",
-        "read_a": "מרעים לאכול את בשרי צרי ואויבי לי",
-        "read_b": "מרעים לאכול את בשרי צרי ואויבי לי",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00006"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "high",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L012",
-        "read_a": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
-        "read_b": "לחזות בנועם יי ולבקר בהכלו כי יצפ",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00011"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26973-20r",
-        "line_id": "L013",
-        "read_a": "יצפנני בנכה ביום רעה יסתיריני בסתר",
-        "read_b": "יצפנני בסכה ביום רעה יסתיריני בסתר",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00012"
       }
     ],
-    "escalated_to_scholar_count": 9,
+    "escalated_to_scholar_count": 1,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 8,
+      "agent_uncertain": 1,
+      "unreviewed_draft": 4
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 0,
+    "r3_adjudicated_majority_count": 8,
+    "r3_adjudicated_uncertain_count": 1,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
-    "unblinded_source_selections": {}
+    "unblinded_source_selections": {
+      "three_agent_majority:both": 2,
+      "three_agent_majority:reading_1": 1,
+      "three_agent_majority:reading_2": 5,
+      "three_agent_uncertain:neither:low": 1
+    }
   },
   "columns": 1,
   "conventions_version": "5.1.1",
@@ -119,85 +54,200 @@
   ],
   "lines": [
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "תאסוף עם חטאים נפשי ועם אנשי ⟦דמ⟧",
+      "letters_in_doubt": "last word letter 1 ד/ר (glyphs not separable in this hand)",
       "letters_len": 28,
       "line_in_column": 1,
+      "original_draft_gt_text": "תאסוף עם חטאים נפשי ועם אנשי ⟦דמ⟧",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "דמים חיי אשר בידיהם זמה וימינם ⟦מלא⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "דמים חייו אשר בידיהם זמה וימינם ⟦מלא⟧",
+      "letters_in_doubt": "word 1 letter 1 and word 4 letter 3 ד/ר; line-end anticipation",
       "letters_len": 30,
       "line_in_column": 2,
+      "original_draft_gt_text": "דמים חיי אשר בידיהם זמה וימינם ⟦מלא⟧",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+      "letters_in_doubt": "שוחד last letter, פדני letter 2 ד/ר",
       "letters_len": 34,
       "line_in_column": 3,
+      "original_draft_gt_text": "מלאה שוחד ואני בתמי אלך פדני וחנני",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "DIVINE_NAME:יי"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "רגלי עמדה במישור במקהלים אברך [שם:יי]",
+      "letters_in_doubt": "stray strokes on both ruling lines (before רגלי and after the Name)",
       "letters_len": 29,
       "line_in_column": 4,
+      "original_draft_gt_text": "רגלי עמדה במישור במקהלים אברך [שם:יי]",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "DIVINE_NAME:יי",
         "ANTICIPATION"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לדוד [שם:יי] אורי וישעי ממי ⟦א⟧",
+      "letters_in_doubt": "לדוד ד/ר",
       "letters_len": 19,
       "line_in_column": 5,
+      "original_draft_gt_text": "לדוד [שם:יי] אורי וישעי ממי ⟦א⟧",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "DIVINE_NAME:יי"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "אירא [שם:יי] מעוז חיי ממי אפחד בקרוב עלי",
+      "letters_in_doubt": "word 3: ו+ז touching (not ח)",
       "letters_len": 32,
       "line_in_column": 6,
+      "original_draft_gt_text": "אירא [שם:יי] מעוז חיי ממי אפחד בקרוב עלי",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "מרעים לאכול את בשרי צרי ואיבי לי",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "מרעים לאכול את בשרי צרי ואויבי לי",
       "letters_len": 32,
       "line_in_column": 7,
+      "original_draft_gt_text": "מרעים לאכול את בשרי צרי ואיבי לי",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המה כשלו ונפלו אם תחנה עלי מחנה",
       "letters_len": 31,
       "line_in_column": 8,
+      "original_draft_gt_text": "המה כשלו ונפלו אם תחנה עלי מחנה",
       "reading_order": 8,
       "region_type": "Main"
     },
@@ -206,9 +256,11 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לא יירא לבי אם תקום עלי מלחמה ⟦בזא⟧",
       "letters_len": 29,
       "line_in_column": 9,
+      "original_draft_gt_text": "לא יירא לבי אם תקום עלי מלחמה ⟦בזא⟧",
       "reading_order": 9,
       "region_type": "Main"
     },
@@ -217,9 +269,11 @@
       "diplomatic_marks": [
         "DIVINE_NAME:יי"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בזאת אני בוטח אחת שאלת מאת [שם:יי]",
       "letters_len": 26,
       "line_in_column": 10,
+      "original_draft_gt_text": "בזאת אני בוטח אחת שאלת מאת [שם:יי]",
       "reading_order": 10,
       "region_type": "Main"
     },
@@ -228,30 +282,66 @@
       "diplomatic_marks": [
         "DIVINE_NAME:יי"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אותה אבקש שבתי בבית [שם:יי] כל ימי חיי",
       "letters_len": 30,
       "line_in_column": 11,
+      "original_draft_gt_text": "אותה אבקש שבתי בבית [שם:יי] כל ימי חיי",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "DIVINE_NAME:יי",
         "ANTICIPATION"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
+      "letters_in_doubt": "בהכלו spelled without yod (as on page)",
       "letters_len": 26,
       "line_in_column": 12,
+      "original_draft_gt_text": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "יצפנני בסכה ביום רעה יסתירני בסתר",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "יצפנני בנכה ביום רעה יסתיריני בסתר",
+      "letters_in_doubt": "word 2 letter 2 נ (open) vs ס (closed)",
       "letters_len": 33,
       "line_in_column": 13,
+      "original_draft_gt_text": "יצפנני בסכה ביום רעה יסתירני בסתר",
       "reading_order": 13,
       "region_type": "Main"
     }

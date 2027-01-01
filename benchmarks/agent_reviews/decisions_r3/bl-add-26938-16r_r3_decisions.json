@@ -1,0 +1,52 @@
+{
+  "folio_id": "bl-add-26938-16r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-26938-16r__rev_00000",
+      "line_id": "L001",
+      "diplomatic_gt_text": "ויהיו בני נח היצאים מן התבה שם וחם ויפת",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Letters clear; engines' ג for נ and נוה-type splits come from this hand's נ with foot and two-part מ"
+    },
+    {
+      "review_id": "bl-add-26938-16r__rev_00002",
+      "line_id": "L003",
+      "diplomatic_gt_text": "ומאלה נפצה כל הארץ ויחל נח איש האדמה",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "מ in האדמה is this hand's two-part מ (נ-like body + separate left upright), not נו"
+    },
+    {
+      "review_id": "bl-add-26938-16r__rev_00005",
+      "line_id": "L006",
+      "diplomatic_gt_text": "ויגד לשני אחיו בחוץ ויקח שם ויפת את",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 1 last letter ד (square corner; ד/ר close in this hand)",
+      "note": "ג with rafe stroke, final ד squarer than the rounded ר of ויאמר/ברוך"
+    },
+    {
+      "review_id": "bl-add-26938-16r__rev_00008",
+      "line_id": "L009",
+      "diplomatic_gt_text": "וערות אביהם לא ראו וייקץ נח מינו וידע",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "word 7: one yod or two (מינו vs מיינו)",
+      "note": "After נח: two-part מ (body + tall separate left upright with head, same construction as מ in האדמה L003), then ONE short yod, נ, ו. The tall upright is not a yod (yods here are short blobs). Scribe wrote defective מינו; draft's מיינו follows MT, not the page"
+    },
+    {
+      "review_id": "bl-add-26938-16r__rev_00010",
+      "line_id": "L011",
+      "diplomatic_gt_text": "כנען עבד עבדים יהיה לאחיו ויאמר ברוך",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "word 1 letter 1 כ/ב; word 3 letter 3 ד/ר",
+      "note": "Letter 2 of word 1 is this hand's נ (cf. נח), not ג, so בגען is out; letter 1 carries the same inner rafe stroke and squarish form as כ of הכנעני (f.17r L011). ד of עבדים square-cornered vs rounded ר of ויאמר/ברוך"
+    }
+  ]
+}

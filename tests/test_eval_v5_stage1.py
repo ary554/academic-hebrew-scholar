@@ -304,9 +304,9 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
                 ch = ep.extract_channels(txt, vocalized=False)
                 self.assertGreater(len(ch["letters"]), 0)
             if entry["id"] == "bsb-cod-hebr-5-1-72r":
-                # Verify scholar audit corrections on BSB Cod.hebr.5(1) 72r L1 and L5
+                # Verify audit corrections on BSB Cod.hebr.5(1) 72r L1 and L5 (v5.1.1 anticipatory word-start)
                 self.assertTrue(gt_doc["lines"][0]["gt_text"].startswith("ומרדדין"))
-                self.assertIn("ארגמ׳", gt_doc["lines"][4]["gt_text"])
+                self.assertIn("⟦ארגמ⟧", gt_doc["lines"][4]["gt_text"])
             totals[entry["tradition"]] += len(gt_doc["lines"])
         self.assertEqual(totals["ashkenazi"], 306)
         self.assertEqual(totals["sephardi"], 241)
@@ -1498,10 +1498,12 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
                 self.assertEqual(b["readability_status"], "unsupported_burden_over_50pct")
                 self.assertIn("50%", b["readability_note_he"])
 
-        # Specifically verify ashkenazi::non_biblical (BSB 5(1) 72r) & italian::non_biblical (BSB 342 50v + BL Add 26955 30r)
+        # Specifically verify ashkenazi::non_biblical (BSB 5(1) 72r: 93 scored + 33 agent_uncertain excluded = 126)
         ash_nb = lomo["by_tradition_genre"]["ashkenazi::non_biblical"]
-        self.assertEqual(ash_nb["total_gt_lines"], 126)
-        self.assertGreater(ash_nb["total_gt_chars"], 2000)
+        self.assertEqual(ash_nb["total_gt_lines"] + ash_nb["excluded_uncertain_lines"], 126)
+        self.assertEqual(ash_nb["total_gt_lines"], 93)
+        self.assertEqual(ash_nb["excluded_uncertain_lines"], 33)
+        self.assertGreater(ash_nb["total_gt_chars"] + ash_nb["excluded_uncertain_chars"], 2000)
         self.assertFalse(ash_nb["system_readable"])
         self.assertEqual(ash_nb["readability_status"], "unsupported_burden_over_50pct")
 
@@ -1693,12 +1695,17 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         comp = json.loads(
             (ROOT / "benchmarks" / "results" / "agent_review_recomputed_comparison.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(comp["imported_decision_files"], 36)
-        self.assertEqual(comp["total_stored_decision_files"], 36)
-        self.assertEqual(comp["distinct_reviewers_detected"], ["hark_agent_r2", "hark_agent_review"])
+        self.assertEqual(comp["imported_decision_files"], 52)
+        self.assertEqual(comp["total_stored_decision_files"], 52)
+        self.assertEqual(
+            comp["distinct_reviewers_detected"],
+            ["hark_agent_r2", "hark_agent_r3_adjudicator", "hark_agent_review"],
+        )
         self.assertEqual(comp["gt_status"], "draft_agent_gt")
-        self.assertEqual(comp["double_read_gate_summary"]["accepted_high_confidence_agreements"], 26)
-        self.assertEqual(comp["double_read_gate_summary"]["escalated_to_scholar_count"], 185)
+        self.assertEqual(comp["line_status_breakdown"]["agent_majority"], 143)
+        self.assertEqual(comp["line_status_breakdown"]["agent_uncertain"], 68)
+        self.assertEqual(comp["line_status_breakdown"]["unreviewed_draft"], 841)
+        self.assertEqual(comp["line_status_breakdown"]["total_gt_lines"], 1052)
 
         eval_gt_dir = REFS_DIR / "eval_gt"
         gt_approved_count = 0
@@ -1706,13 +1713,13 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             gdoc = json.loads(gf.read_text(encoding="utf-8"))
             self.assertEqual(gdoc.get("gt_status"), "draft_agent_gt", msg=f"{gf.name} must remain draft_agent_gt")
             gt_approved_count += sum(1 for ln in gdoc.get("lines") or [] if ln.get("double_read_approved") is True)
-        self.assertEqual(gt_approved_count, 26)
+        self.assertEqual(gt_approved_count, 143)
 
-        # Stage 6 corpus admits exactly the 26 double-read non-holdout lines and ZERO holdout lines
+        # Stage 6 corpus admits ONLY the 143 non-holdout agent_majority lines and ZERO uncertain / holdout lines
         s6_real = ep.build_stage6_finetune_corpus(self.manifest, REFS_DIR)
         self.assertTrue(s6_real["ready_for_stage6"])
-        self.assertEqual(s6_real["admitted_lines_count"], 26)
-        self.assertEqual(s6_real["admitted_by_source"]["agent_double_read"], 26)
+        self.assertEqual(s6_real["admitted_lines_count"], 143)
+        self.assertEqual(s6_real["admitted_by_source"]["agent_double_read"], 143)
         self.assertEqual(s6_real["admitted_by_source"]["human_scholar"], 0)
         self.assertEqual(len(s6_real["rejected_holdout_folios"]), 5)
         holdout_ids = {e["id"] for e in self.manifest["entries"] if e.get("split") == "clean_holdout"}
@@ -1772,6 +1779,101 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         # Italian non-biblical bucket now has real predicted chars (> 1000) in LOMO summary
         it_nb = comp["side_by_side"]["revised_draft_gt_after_double_read"]["stage3_consensus"]["lomo_out_of_sample"]["by_tradition_genre"]["italian::non_biblical"]
         self.assertGreater(it_nb["total_pred_chars"], 1000)
+
+    def test_26_r3_three_agent_adjudication_and_fixes(self) -> None:
+        """
+        Verify all 7 Hark R3 adjudicator requirements:
+        1. `decisions_r3/` has 16 folio files, 187 decisions, `verified_by == "hark_agent_r3_adjudicator"`,
+           and no uploaded review JSON remains in `public/assets/aistudio/` (which is in `.gitignore`).
+        2. Cross-reference by `(folio_id, line_id)` produces exact 3-agent breakdown
+           (143 `agent_majority`, 68 `agent_uncertain`, 841 `unreviewed_draft`) with `gt_status == "draft_agent_gt"`.
+        3. `agent_uncertain` (68 lines) are strictly excluded from Stage 3 LOMO numerator & denominator.
+        4. `bsb-cod-hebr-5-1-72r` L110 crop bug is fixed (y≈3375..3506, NOT 2978) across
+           `engine_predictions`, `review_packs`, and `scholar_review_pack`, with monotonic Column 3.
+        5. Divine Name tags are unified per manuscript (`Or 2211 -> [שם:ייי]`, `Vat 30 -> [שם:יי]`,
+           `Or 1467 -> [שם:יוי]`, `BSB 2 98r L055 -> [שם:משולש]`), and `[שם:יוי]` is in `TRANSCRIPTION_CONVENTIONS.md`.
+        6. `classify_reviewer_role` classifies `hark_agent_*` as `"agent"` (`scholar_custom_edits == 0`,
+           `agent_custom_edits > 0`), and cumulative changes vs original pre-review draft are non-zero.
+        7. Report header states the exact 3-agent / non-independent holdout caveat.
+        """
+        import re
+
+        # 1. R3 unpacked files & public/assets/aistudio cleanup + .gitignore
+        r3_dir = ROOT / "benchmarks" / "agent_reviews" / "decisions_r3"
+        r3_files = sorted(r3_dir.glob("*_r3_decisions.json"))
+        self.assertEqual(len(r3_files), 16)
+        r3_total = 0
+        for rf in r3_files:
+            rdoc = json.loads(rf.read_text(encoding="utf-8"))
+            self.assertEqual(rdoc.get("verified_by"), "hark_agent_r3_adjudicator")
+            r3_total += len(rdoc.get("decisions") or [])
+        self.assertEqual(r3_total, 187)
+
+        pub_ai = ROOT / "public" / "assets" / "aistudio"
+        if pub_ai.exists():
+            self.assertEqual(list(pub_ai.glob("*.json")), [])
+        gitignore_txt = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("public/assets/aistudio/", gitignore_txt)
+
+        # 2 & 6. Agent role classification, zero scholar_custom_edits, cumulative diffs, report header
+        for rid in ("hark_agent_review", "hark_agent_r2", "hark_agent_r3_adjudicator"):
+            self.assertEqual(ep.classify_reviewer_role(rid), "agent")
+
+        comp = json.loads(
+            (ROOT / "benchmarks" / "results" / "agent_review_recomputed_comparison.json").read_text(encoding="utf-8")
+        )
+        comp_md = (ROOT / "benchmarks" / "results" / "agent_review_recomputed_comparison.md").read_text(encoding="utf-8")
+        self.assertIn("אמת מידה של שלושה קוראים סוכנים, ללא אימות חוקר; ה-holdout נבחר על ידי סוכן ואינו עצמאי", comp_md)
+        self.assertEqual(comp["double_read_gate_summary"]["scholar_custom_edits"], 0)
+        self.assertGreater(comp["double_read_gate_summary"]["agent_custom_edits"], 0)
+        self.assertGreaterEqual(comp["double_read_gate_summary"]["cumulative_changed_lines_vs_original_draft"], 40)
+        self.assertGreaterEqual(comp["double_read_gate_summary"]["cumulative_changed_chars_vs_original_draft"], 59)
+
+        # 3. Stage 3 LOMO strictly excludes all 68 agent_uncertain lines overall AND per fold
+        lomo = comp["side_by_side"]["revised_draft_gt_after_double_read"]["stage3_consensus"]["lomo_out_of_sample"]
+        self.assertEqual(lomo["excluded_uncertain_lines"], 68)
+        self.assertEqual(lomo["total_gt_lines"], 1052 - 68)
+        fold_excl_sum = sum(f["metrics"]["excluded_uncertain_lines"] for f in lomo["per_manuscript_folds"])
+        self.assertEqual(fold_excl_sum, 68)
+
+        # 4. BSB 5(1) 72r L110 crop fix + Column 3 monotonicity
+        ep72 = json.loads((ROOT / "benchmarks" / "engine_predictions" / "bsb-cod-hebr-5-1-72r.json").read_text(encoding="utf-8"))
+        col3 = [ln for ln in ep72["lines"] if ln.get("column") == 3]
+        self.assertEqual(len(col3), 43)
+        for a, b in zip(col3, col3[1:]):
+            self.assertGreater(b["bbox"][1], a["bbox"][1], msg=f"Non-monotonic Col 3: {a['line_id']} -> {b['line_id']}")
+        l110 = next(ln for ln in ep72["lines"] if ln["line_id"] == "L110")
+        self.assertGreaterEqual(l110["bbox"][1], 3350)
+        self.assertLessEqual(l110["bbox"][1], 3450)
+        self.assertIn("305,3230,955,422/full/0/default.jpg", l110["crop_url"])
+
+        for pack_path in (
+            ROOT / "benchmarks" / "review_packs" / "bsb-cod-hebr-5-1-72r" / "review_pack.json",
+            ROOT / "benchmarks" / "scholar_review_pack" / "bsb-cod-hebr-5-1-72r" / "review_pack.json",
+            ROOT / "benchmarks" / "scholar_review_pack" / "all_185_review_pack.json",
+        ):
+            pdoc = json.loads(pack_path.read_text(encoding="utf-8"))
+            it110 = next(
+                it for it in pdoc["items"]
+                if it.get("folio_id") == "bsb-cod-hebr-5-1-72r" and it.get("line_id") == "L110"
+            )
+            self.assertIn("305,3230,955,422/full/0/default.jpg", it110["crop_url"])
+            self.assertNotIn("2922", it110["crop_url"])
+
+        # 5. Per-manuscript Divine Name unification + [שם:יוי] in TRANSCRIPTION_CONVENTIONS.md
+        def _divine_tags(fid: str) -> set:
+            gdoc = json.loads((REFS_DIR / "eval_gt" / f"{fid}.json").read_text(encoding="utf-8"))
+            return set(re.findall(r"\[שם:[^\]]+\]", "\n".join(l["gt_text"] for l in gdoc["lines"])))
+
+        self.assertEqual(_divine_tags("bl-or-2211-148r"), {"[שם:ייי]"})
+        self.assertEqual(_divine_tags("bl-or-2211-149r"), {"[שם:ייי]"})
+        self.assertEqual(_divine_tags("vat-ebr-30-50v"), {"[שם:יי]"})
+        self.assertEqual(_divine_tags("bl-or-1467-58r"), {"[שם:יוי]"})
+        gt98 = json.loads((REFS_DIR / "eval_gt" / "bsb-cod-hebr-2-98r.json").read_text(encoding="utf-8"))
+        l055 = next(l for l in gt98["lines"] if l["reading_order"] == 55)
+        self.assertIn("[שם:משולש]", l055["gt_text"])
+        conv_txt = (REFS_DIR / "TRANSCRIPTION_CONVENTIONS.md").read_text(encoding="utf-8")
+        self.assertIn("[שם:יוי]", conv_txt)
 
 
 if __name__ == "__main__":

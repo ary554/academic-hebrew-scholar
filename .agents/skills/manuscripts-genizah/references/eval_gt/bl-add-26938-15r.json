@@ -8,7 +8,15 @@
     "escalated_to_scholar": [],
     "escalated_to_scholar_count": 0,
     "gt_status_after": "draft_agent_gt",
+    "line_status_counts": {
+      "agent_majority": 1,
+      "agent_uncertain": 0,
+      "unreviewed_draft": 13
+    },
     "mode": "agent_double_read",
+    "r1_r2_double_read_majority_count": 1,
+    "r3_adjudicated_majority_count": 0,
+    "r3_adjudicated_uncertain_count": 0,
     "reviewers": [
       "hark_agent_r2",
       "hark_agent_review"
@@ -32,76 +40,93 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "תרמש האדמה ובכל דגי הים בידכם נתנו כל",
       "letters_len": 37,
       "line_in_column": 1,
+      "original_draft_gt_text": "תרמש האדמה ובכל דגי הים בידכם נתנו כל",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
       "letters_len": 34,
       "line_in_column": 2,
+      "original_draft_gt_text": "רמש אשר הוא חי לכם יהיה לאכלה כירק",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עשב נתתי לכם את כל אך בשר בנפשו דמו",
       "letters_len": 35,
       "line_in_column": 3,
+      "original_draft_gt_text": "עשב נתתי לכם את כל אך בשר בנפשו דמו",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לא תאכלו ואך את דמכם לנפשתיכם אדרש",
       "letters_len": 34,
       "line_in_column": 4,
+      "original_draft_gt_text": "לא תאכלו ואך את דמכם לנפשתיכם אדרש",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מיד כל חיה אדרשנו ומיד האדם מיד איש",
       "letters_len": 35,
       "line_in_column": 5,
+      "original_draft_gt_text": "מיד כל חיה אדרשנו ומיד האדם מיד איש",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אחיו אדרש את נפש האדם שפך דם האדם",
       "letters_len": 33,
       "line_in_column": 6,
+      "original_draft_gt_text": "אחיו אדרש את נפש האדם שפך דם האדם",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "באדם דמו ישפך כי בצלם עשה את האדם",
       "letters_len": 33,
       "line_in_column": 7,
+      "original_draft_gt_text": "באדם דמו ישפך כי בצלם עשה את האדם",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואתם פרו ורבו שרצו בארץ ורבו בה ס",
       "letters_len": 33,
       "line_in_column": 8,
+      "original_draft_gt_text": "ואתם פרו ורבו שרצו בארץ ורבו בה ס",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -109,54 +134,66 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "ויאמר אלהים אל נח ואל בניו אתו לאמר",
       "letters_len": 35,
       "line_in_column": 9,
+      "original_draft_gt_text": "ויאמר אלהים אל נח ואל בניו אתו לאמר",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואני הנני מקים את בריתי אתכם ואת זרעכם",
       "letters_len": 38,
       "line_in_column": 10,
+      "original_draft_gt_text": "ואני הנני מקים את בריתי אתכם ואת זרעכם",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אחריכם ואת כל נפש החיה אשר אתכם",
       "letters_len": 31,
       "line_in_column": 11,
+      "original_draft_gt_text": "אחריכם ואת כל נפש החיה אשר אתכם",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
       "letters_len": 33,
       "line_in_column": 12,
+      "original_draft_gt_text": "בעוף בבהמה ובכל חית הארץ אתכם מכל",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יצאי התבה לכל חית הארץ והקמתי את",
       "letters_len": 32,
       "line_in_column": 13,
+      "original_draft_gt_text": "יצאי התבה לכל חית הארץ והקמתי את",
       "reading_order": 13,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
       "letters_len": 34,
       "line_in_column": 14,
+      "original_draft_gt_text": "בריתי אתכם ולא יכרת כל בשר עוד ממי",
       "reading_order": 14,
       "region_type": "Main"
     }

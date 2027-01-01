@@ -1,0 +1,70 @@
+{
+  "folio_id": "bl-add-15283-30r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-15283-30r__rev_00000",
+      "line_id": "L001",
+      "diplomatic_gt_text": "אלי שוב לארצך ולמולדתך ⟦ואי⟧",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "letters_in_doubt": "anticipation: a 4th yod-like stroke after ואי (aborted ט?), and two strokes ״ above",
+      "note": "Line-end ואי anticipates next line's ואיטיבה; per v5.1.1 anticipation is ⟦⟧ (not {} and not plain). Cancel strokes above confirm it is not running text; extra thin yod-like stroke at the far left not transcribed"
+    },
+    {
+      "review_id": "bl-add-15283-30r__rev_00003",
+      "line_id": "L004",
+      "diplomatic_gt_text": "את עבדך כי במקלי עברתי את",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Alef in this hand is ח-like with tick; ר in עברתי has rounded shoulder without the corner projection of ד"
+    },
+    {
+      "review_id": "bl-add-15283-30r__rev_00014",
+      "line_id": "L015",
+      "diplomatic_gt_text": "גמלים מיניקות ובניהם שלשים",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "All letters clear at 4x; engines confused ג/ו and ה/ק only"
+    },
+    {
+      "review_id": "bl-add-15283-30r__rev_00026",
+      "line_id": "L027",
+      "diplomatic_gt_text": "גם את כל ההלכים אחרי העדרים",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "last word letters 3-5 (ד ר י) compressed at line end",
+      "note": "את and כל joined by maqaf only (separate words, no fusion); final word cramped but consistent with העדרים"
+    },
+    {
+      "review_id": "bl-add-15283-30r__rev_00028",
+      "line_id": "L029",
+      "diplomatic_gt_text": "עשו במצאכם אתו ואמרתם",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 2 letter 3 צ",
+      "note": "צ has the head-hook and curved base of this hand's צ (cf. לארצך L001); alef ח-shaped with tick"
+    },
+    {
+      "review_id": "bl-add-15283-30r__rev_00031",
+      "line_id": "L032",
+      "diplomatic_gt_text": "ההלכת לפני ואחרי כן אראה",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Clear; ח-shaped alefs misread by engines"
+    },
+    {
+      "review_id": "bl-add-15283-30r__rev_00037",
+      "line_id": "L038",
+      "diplomatic_gt_text": "את מעבר יבק ויקחם ויעברם",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "ב of יבק with dagesh, rounded ר in ויעברם"
+    }
+  ]
+}

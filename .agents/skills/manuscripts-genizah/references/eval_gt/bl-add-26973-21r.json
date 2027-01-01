@@ -1,51 +1,52 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 0,
+    "accepted_high_confidence_agreements": 1,
     "agent_custom_edits": 0,
     "changed_chars_count": 0,
     "changed_lines_count": 0,
     "custom_edits_by_reviewer": {},
     "escalated_to_scholar": [
       {
-        "confidence_a": "low",
-        "confidence_b": "high",
-        "folio_id": "bl-add-26973-21r",
-        "line_id": "L002",
-        "read_a": "לדוד אליך [שם:יי] אקרא צורי",
-        "read_b": "לדוד אליך יי אקרא צורי",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00001"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "low",
         "folio_id": "bl-add-26973-21r",
         "line_id": "L003",
-        "read_a": "אל תחרש ממני פן תחשה ממני ונמשל",
-        "read_b": "אל תחרש ממנו פן תחשה ממני ונמשל",
-        "reason": "double_read_disagreement",
+        "read_r3": "אל תחרש ממני פן תחשה ממני ⟦ונמשל⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00002"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "reading_1",
+        "confidence_r3": "low",
         "folio_id": "bl-add-26973-21r",
         "line_id": "L010",
-        "read_a": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
-        "read_b": "השב גמולם להם כי לא יבינו אל פ",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00009"
       }
     ],
-    "escalated_to_scholar_count": 3,
+    "escalated_to_scholar_count": 2,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 1,
+      "agent_uncertain": 2,
+      "unreviewed_draft": 10
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 0,
+    "r3_adjudicated_majority_count": 1,
+    "r3_adjudicated_uncertain_count": 2,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
-    "unblinded_source_selections": {}
+    "unblinded_source_selections": {
+      "three_agent_majority:reading_1": 1,
+      "three_agent_uncertain:neither:low": 1,
+      "three_agent_uncertain:reading_1:low": 1
+    }
   },
   "columns": 1,
   "conventions_version": "5.1.1",
@@ -64,31 +65,60 @@
         "DIVINE_NAME:יי",
         "DIVINE_NAME:יי"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "[שם:יי] חזק ויאמץ לבך וקוה אל [שם:יי]",
       "letters_len": 21,
       "line_in_column": 1,
+      "original_draft_gt_text": "[שם:יי] חזק ויאמץ לבך וקוה אל [שם:יי]",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "DIVINE_NAME:יי"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לדוד אליך [שם:יי] אקרא צורי",
       "letters_len": 19,
       "line_in_column": 2,
+      "original_draft_gt_text": "לדוד אליך [שם:יי] אקרא צורי",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "אל תחרש ממני פן תחשה ממני ⟦ונמשל⟧",
       "letters_len": 25,
       "line_in_column": 3,
+      "original_draft_gt_text": "אל תחרש ממני פן תחשה ממני ⟦ונמשל⟧",
       "reading_order": 3,
       "region_type": "Main"
     },
@@ -97,18 +127,22 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ונמשלתי עם יורדי בור שמע קול ⟦תחנו⟧",
       "letters_len": 28,
       "line_in_column": 4,
+      "original_draft_gt_text": "ונמשלתי עם יורדי בור שמע קול ⟦תחנו⟧",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "תחנוני בשועי אליך בנשאי ידי אל דביר",
       "letters_len": 35,
       "line_in_column": 5,
+      "original_draft_gt_text": "תחנוני בשועי אליך בנשאי ידי אל דביר",
       "reading_order": 5,
       "region_type": "Main"
     },
@@ -117,18 +151,22 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "קדשך אל תמשכני עם רשעים ועם ⟦פ⟧",
       "letters_len": 27,
       "line_in_column": 6,
+      "original_draft_gt_text": "קדשך אל תמשכני עם רשעים ועם ⟦פ⟧",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "פועלי און דברי שלום עם רעיהם ורעה",
       "letters_len": 33,
       "line_in_column": 7,
+      "original_draft_gt_text": "פועלי און דברי שלום עם רעיהם ורעה",
       "reading_order": 7,
       "region_type": "Main"
     },
@@ -137,9 +175,11 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בלבבם תן להם כפעולם וכרוע ⟦מע⟧",
       "letters_len": 25,
       "line_in_column": 8,
+      "original_draft_gt_text": "בלבבם תן להם כפעולם וכרוע ⟦מע⟧",
       "reading_order": 8,
       "region_type": "Main"
     },
@@ -148,20 +188,33 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מעלליהם כמעשה ידיהם תן להם ⟦הש⟧",
       "letters_len": 26,
       "line_in_column": 9,
+      "original_draft_gt_text": "מעלליהם כמעשה ידיהם תן להם ⟦הש⟧",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
       "letters_len": 28,
       "line_in_column": 10,
+      "original_draft_gt_text": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
       "reading_order": 10,
       "region_type": "Main"
     },
@@ -171,9 +224,11 @@
         "DIVINE_NAME:יי",
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "פעלת [שם:יי] ואל מעשה ידיו יהרסם ולא ⟦י⟧",
       "letters_len": 28,
       "line_in_column": 11,
+      "original_draft_gt_text": "פעלת [שם:יי] ואל מעשה ידיו יהרסם ולא ⟦י⟧",
       "reading_order": 11,
       "region_type": "Main"
     },
@@ -182,9 +237,11 @@
       "diplomatic_marks": [
         "DIVINE_NAME:יי"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יבנם ברוך [שם:יי] כי שמע קול תחנוני",
       "letters_len": 27,
       "line_in_column": 12,
+      "original_draft_gt_text": "יבנם ברוך [שם:יי] כי שמע קול תחנוני",
       "reading_order": 12,
       "region_type": "Main"
     },
@@ -194,9 +251,11 @@
         "DIVINE_NAME:יי",
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "[שם:יי] עזי ומגני בו בטח לבי ונעזרתי ⟦ויעל⟧",
       "letters_len": 28,
       "line_in_column": 13,
+      "original_draft_gt_text": "[שם:יי] עזי ומגני בו בטח לבי ונעזרתי ⟦ויעל⟧",
       "reading_order": 13,
       "region_type": "Main"
     }

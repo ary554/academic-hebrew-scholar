@@ -1,286 +1,297 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "ts-13j13-3",
-  "manuscript_id": "CUDL_T-S_13J13.3",
-  "folio": "recto",
-  "folio_verification_note": "Verified against CUDL IIIF master MS-TS-00013-J-00013-00003-000-00001.jp2 (native 4988x7688). Tagged seen_for_midrash_only under two-track Clean Genizah policy (benchmarks non-Genizah engines cleanly; excluded from MiDRASH_Gen_01).",
-  "tradition": "oriental_genizah_yemenite",
-  "script_style": "oriental_genizah_fluent_cursive",
-  "passage": "Cairo Genizah Hebrew/Judeo-Arabic formal letter to Netanel ha-Talmid (recto main body)",
+  "bbox_source": "estimated_column_grid_for_review_crops_only",
   "columns": 1,
-  "vocalized_in_ms": false,
-  "source_master_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
-  "source_master_sha256": "fdcb83f4ece7e703dbacd2787ab9cd3d440582e2be125033db41b8291edbd14a",
+  "conventions_version": "5.1.1",
+  "folio": "recto",
+  "folio_id": "ts-13j13-3",
+  "folio_verification_note": "Verified against CUDL IIIF master MS-TS-00013-J-00013-00003-000-00001.jp2 (native 4988x7688). Tagged seen_for_midrash_only under two-track Clean Genizah policy (benchmarks non-Genizah engines cleanly; excluded from MiDRASH_Gen_01).",
+  "genre": "non_biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4988,
     7688
   ],
-  "gt_status": "draft_agent_gt",
-  "verified_by": null,
-  "verified_date": null,
-  "review_minutes": null,
-  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 18,
+  "layout_status": "estimated",
   "lines": [
     {
-      "reading_order": 1,
-      "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
       "bbox": [
         420,
         1750,
         4050,
         1987
       ],
-      "gt_text": "לשמך [?] [שם:יי] [?]",
-      "letters_len": 4,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "DIVINE_NAME:יי",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "לשמך [?] [שם:יי] [?]",
+      "layout_status": "estimated",
+      "letters_len": 4,
+      "line_in_column": 1,
+      "original_draft_gt_text": "לשמך [?] [שם:יי] [?]",
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
-      "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
       "bbox": [
         420,
         2032,
         4050,
         2269
       ],
-      "gt_text": "תחינה ותפילה ורוח והצלה ופדות וגאולה ושנים <רבות>",
-      "letters_len": 47,
+      "column": 1,
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "תחינה ותפילה ורוח והצלה ופדות וגאולה ושנים <רבות>",
+      "layout_status": "estimated",
+      "letters_len": 47,
+      "line_in_column": 2,
+      "original_draft_gt_text": "תחינה ותפילה ורוח והצלה ופדות וגאולה ושנים <רבות>",
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
-      "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
       "bbox": [
         420,
         2313,
         4050,
         2550
       ],
-      "gt_text": "ושמחות וגילה מדו[?] אלי מעלה וא[?] <גאות>",
-      "letters_len": 33,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ושמחות וגילה מדו[?] אלי מעלה וא[?] <גאות>",
+      "layout_status": "estimated",
+      "letters_len": 33,
+      "line_in_column": 3,
+      "original_draft_gt_text": "ושמחות וגילה מדו[?] אלי מעלה וא[?] <גאות>",
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
-      "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
       "bbox": [
         420,
         2595,
         4050,
         2832
       ],
-      "gt_text": "מול אל נתנאל התלמיד שפת אמת איש אמונות הקדוש",
-      "letters_len": 44,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "מול אל נתנאל התלמיד שפת אמת איש אמונות הקדוש",
+      "layout_status": "estimated",
+      "letters_len": 44,
+      "line_in_column": 4,
+      "original_draft_gt_text": "מול אל נתנאל התלמיד שפת אמת איש אמונות הקדוש",
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
-      "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
       "bbox": [
         420,
         2877,
         4050,
         3114
       ],
-      "gt_text": "והנעים תפארת הרבנן מחמד עין ההמון נו[?] התא[?] נפלאותיו",
-      "letters_len": 49,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "והנעים תפארת הרבנן מחמד עין ההמון נו[?] התא[?] נפלאותיו",
+      "layout_status": "estimated",
+      "letters_len": 49,
+      "line_in_column": 5,
+      "original_draft_gt_text": "והנעים תפארת הרבנן מחמד עין ההמון נו[?] התא[?] נפלאותיו",
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
-      "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
       "bbox": [
         420,
         3158,
         4050,
         3395
       ],
-      "gt_text": "מן שמיא וארעא יחמיה ויסעודיה וינטריה מן כל עקא",
-      "letters_len": 46,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "מן שמיא וארעא יחמיה ויסעודיה וינטריה מן כל עקא",
+      "layout_status": "estimated",
+      "letters_len": 46,
+      "line_in_column": 6,
+      "original_draft_gt_text": "מן שמיא וארעא יחמיה ויסעודיה וינטריה מן כל עקא",
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
-      "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
       "bbox": [
         420,
         3440,
         4050,
         3677
       ],
-      "gt_text": "מרי ור׳ צדקה של מנוחה החסיד בעודו ות[?] מנוחתו בגן עדן [?]",
-      "letters_len": 50,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "מרי ור׳ צדקה של מנוחה החסיד בעודו ות[?] מנוחתו בגן עדן [?]",
+      "layout_status": "estimated",
+      "letters_len": 50,
+      "line_in_column": 7,
+      "original_draft_gt_text": "מרי ור׳ צדקה של מנוחה החסיד בעודו ות[?] מנוחתו בגן עדן [?]",
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
-      "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
       "bbox": [
         420,
         3722,
         4050,
         3959
       ],
-      "gt_text": "עלי אל[?] ושם השר הנכבד התלמיד נט׳ רח׳ רוב <שלום>",
-      "letters_len": 42,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "עלי אל[?] ושם השר הנכבד התלמיד נט׳ רח׳ רוב <שלום>",
+      "layout_status": "estimated",
+      "letters_len": 42,
+      "line_in_column": 8,
+      "original_draft_gt_text": "עלי אל[?] ושם השר הנכבד התלמיד נט׳ רח׳ רוב <שלום>",
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
-      "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
       "bbox": [
         420,
         4003,
         4050,
         4240
       ],
-      "gt_text": "משפח[?] מעל ל[?]ה תעות[?] במלואן ש[?] ומסתופף",
-      "letters_len": 33,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "משפח[?] מעל ל[?]ה תעות[?] במלואן ש[?] ומסתופף",
+      "layout_status": "estimated",
+      "letters_len": 33,
+      "line_in_column": 9,
+      "original_draft_gt_text": "משפח[?] מעל ל[?]ה תעות[?] במלואן ש[?] ומסתופף",
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
-      "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
       "bbox": [
         420,
         4285,
         4050,
         4522
       ],
-      "gt_text": "המודה חסדו המתמיד תפילתו בעדו המקום ב״ה",
-      "letters_len": 38,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "המודה חסדו המתמיד תפילתו בעדו המקום ב״ה",
+      "layout_status": "estimated",
+      "letters_len": 38,
+      "line_in_column": 10,
+      "original_draft_gt_text": "המודה חסדו המתמיד תפילתו בעדו המקום ב״ה",
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
-      "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
       "bbox": [
         420,
         4567,
         4050,
         4804
       ],
-      "gt_text": "ישמע בעדו וי[?] תחינתו [?] תפילתו ויזכהו <לחיים>",
-      "letters_len": 39,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ישמע בעדו וי[?] תחינתו [?] תפילתו ויזכהו <לחיים>",
+      "layout_status": "estimated",
+      "letters_len": 39,
+      "line_in_column": 11,
+      "original_draft_gt_text": "ישמע בעדו וי[?] תחינתו [?] תפילתו ויזכהו <לחיים>",
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
-      "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
       "bbox": [
         420,
         4848,
         4050,
         5085
       ],
-      "gt_text": "ורצון על מחילה וסליחה וימלא כל משאלות לבו לטובה [?]",
-      "letters_len": 47,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ורצון על מחילה וסליחה וימלא כל משאלות לבו לטובה [?]",
+      "layout_status": "estimated",
+      "letters_len": 47,
+      "line_in_column": 12,
+      "original_draft_gt_text": "ורצון על מחילה וסליחה וימלא כל משאלות לבו לטובה [?]",
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
-      "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
       "bbox": [
         420,
         5130,
         4050,
         5367
       ],
-      "gt_text": "ואאות העתות טובה נופלת ל[?]ים כל כל מדות הה[?]",
-      "letters_len": 40,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ואאות העתות טובה נופלת ל[?]ים כל כל מדות הה[?]",
+      "layout_status": "estimated",
+      "letters_len": 40,
+      "line_in_column": 13,
+      "original_draft_gt_text": "ואאות העתות טובה נופלת ל[?]ים כל כל מדות הה[?]",
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
-      "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
       "bbox": [
         420,
         5412,
         4050,
         5649
       ],
-      "gt_text": "מ[?]א נחתה ואד[?] אל המנה [?] א[?] וא[?] ל[?] אלי ה[?]ן",
-      "letters_len": 33,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
@@ -290,21 +301,23 @@
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "מ[?]א נחתה ואד[?] אל המנה [?] א[?] וא[?] ל[?] אלי ה[?]ן",
+      "layout_status": "estimated",
+      "letters_len": 33,
+      "line_in_column": 14,
+      "original_draft_gt_text": "מ[?]א נחתה ואד[?] אל המנה [?] א[?] וא[?] ל[?] אלי ה[?]ן",
+      "reading_order": 14,
+      "region_type": "Main"
     },
     {
-      "reading_order": 15,
-      "column": 1,
-      "line_in_column": 15,
-      "region_type": "Main",
       "bbox": [
         420,
         5693,
         4050,
         5930
       ],
-      "gt_text": "לא תת[?] תורתת א[?] תוש[?] לנ[?] מחסנה א[?]",
-      "letters_len": 28,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
@@ -312,21 +325,23 @@
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "לא תת[?] תורתת א[?] תוש[?] לנ[?] מחסנה א[?]",
+      "layout_status": "estimated",
+      "letters_len": 28,
+      "line_in_column": 15,
+      "original_draft_gt_text": "לא תת[?] תורתת א[?] תוש[?] לנ[?] מחסנה א[?]",
+      "reading_order": 15,
+      "region_type": "Main"
     },
     {
-      "reading_order": 16,
-      "column": 1,
-      "line_in_column": 16,
-      "region_type": "Main",
       "bbox": [
         420,
         5975,
         4050,
         6212
       ],
-      "gt_text": "מליצת עבד[?] אל[?] על[?] גמול מ[?] וחסד מ[?] ועד",
-      "letters_len": 33,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
@@ -334,21 +349,23 @@
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "מליצת עבד[?] אל[?] על[?] גמול מ[?] וחסד מ[?] ועד",
+      "layout_status": "estimated",
+      "letters_len": 33,
+      "line_in_column": 16,
+      "original_draft_gt_text": "מליצת עבד[?] אל[?] על[?] גמול מ[?] וחסד מ[?] ועד",
+      "reading_order": 16,
+      "region_type": "Main"
     },
     {
-      "reading_order": 17,
-      "column": 1,
-      "line_in_column": 17,
-      "region_type": "Main",
       "bbox": [
         420,
         6257,
         4050,
         6494
       ],
-      "gt_text": "אסל תפ[?] א[?] תפ[?] פנסה לנ[?] י[?]י[?] אל[?]ך",
-      "letters_len": 26,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
@@ -358,21 +375,23 @@
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "אסל תפ[?] א[?] תפ[?] פנסה לנ[?] י[?]י[?] אל[?]ך",
+      "layout_status": "estimated",
+      "letters_len": 26,
+      "line_in_column": 17,
+      "original_draft_gt_text": "אסל תפ[?] א[?] תפ[?] פנסה לנ[?] י[?]י[?] אל[?]ך",
+      "reading_order": 17,
+      "region_type": "Main"
     },
     {
-      "reading_order": 18,
-      "column": 1,
-      "line_in_column": 18,
-      "region_type": "Main",
       "bbox": [
         420,
         6538,
         4050,
         6775
       ],
-      "gt_text": "א[?] מ[?]תסן רגם המש[?]י נ[?] ואל[?] ת[?] <שלום>",
-      "letters_len": 28,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
@@ -383,12 +402,29 @@
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "א[?] מ[?]תסן רגם המש[?]י נ[?] ואל[?] ת[?] <שלום>",
+      "layout_status": "estimated",
+      "letters_len": 28,
+      "line_in_column": 18,
+      "original_draft_gt_text": "א[?] מ[?]תסן רגם המש[?]י נ[?] ואל[?] ת[?] <שלום>",
+      "reading_order": 18,
+      "region_type": "Main"
     }
   ],
-  "layout_status": "estimated",
-  "bbox_source": "estimated_column_grid_for_review_crops_only",
-  "genre": "non_biblical",
+  "manuscript_id": "CUDL_T-S_13J13.3",
+  "passage": "Cairo Genizah Hebrew/Judeo-Arabic formal letter to Netanel ha-Talmid (recto main body)",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "oriental_genizah_fluent_cursive",
+  "source_master_sha256": "fdcb83f4ece7e703dbacd2787ab9cd3d440582e2be125033db41b8291edbd14a",
+  "source_master_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+  "split": "clean_eval",
   "subgenre": "genizah_letter",
-  "split": "clean_eval"
+  "tradition": "oriental_genizah_yemenite",
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "verified_by": null,
+  "verified_date": null,
+  "verified_gt_lines": 18,
+  "vocalized_in_ms": false
 }

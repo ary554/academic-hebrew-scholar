@@ -1,0 +1,44 @@
+{
+  "folio_id": "bl-or-2211-149r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-or-2211-149r__rev_00009",
+      "line_id": "L010",
+      "diplomatic_gt_text": "עליהון אמר [שם:ייי] אלהים ויקבלון חוביהון",
+      "confidence": "high",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-149r__rev_00030",
+      "line_id": "L031",
+      "diplomatic_gt_text": "קדמי תרב ודם נכסת קודשין אמר",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-149r__rev_00031",
+      "line_id": "L032",
+      "diplomatic_gt_text": "[שם:ייי] אלהים המה יבאו אל מקדשי והמה",
+      "confidence": "high",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-149r__rev_00040",
+      "line_id": "L041",
+      "diplomatic_gt_text": "לתרעי דרתא גויתא לבושי בוצא",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    }
+  ],
+  "pending_review_ids": []
+}

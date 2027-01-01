@@ -1,0 +1,43 @@
+{
+  "folio_id": "bl-add-15252-50r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-15252-50r__rev_00009",
+      "line_id": "L010",
+      "diplomatic_gt_text": "אהל מועד ו⟨ל⟩כל עבדתו ולבגדי הקדש",
+      "confidence": "high",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "",
+      "note": "Small ל written above the line between ו and כ (lighter ink) = supralinear correction; sof pasuq after הקדש not transcribed (punctuation)"
+    },
+    {
+      "review_id": "bl-add-15252-50r__rev_00012",
+      "line_id": "L013",
+      "diplomatic_gt_text": "כלי זהב וכל איש אשר הניף תנופת",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "between זהב and וכל: colon-like mark, not a letter",
+      "note": "Mark after זהב is two stacked blobs like this scribe's sof-pasuq colon, not his hooked yod; so no יוכל"
+    },
+    {
+      "review_id": "bl-add-15252-50r__rev_00026",
+      "line_id": "L027",
+      "diplomatic_gt_text": "לאפוד ולחשן ואת הבשם ואת",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "ב of הבשם square with dagesh; ק of הקדש irrelevant; all letters clear"
+    },
+    {
+      "review_id": "bl-add-15252-50r__rev_00029",
+      "line_id": "L030",
+      "diplomatic_gt_text": "אשר נדב לבם אתם להביא לכל ~",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "line end: filler vs. stray stroke",
+      "note": "Thin inked horizontal stroke runs from the base of final ל into the empty rest of the line = line filler; ד of נדב has projecting corner"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "folio_id": "bl-add-26938-17r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-26938-17r__rev_00003",
+      "line_id": "L004",
+      "diplomatic_gt_text": "ומצרים ילד את לודים ואת ענמים ואת להכם",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "last word letter 3 כ/ב (faded top)",
+      "note": "Side-by-side at 5x with באכה (L011, same hand): ב is squared with heavy corners and spur; the letter in להכם has a rounded top and curved right side like כ of באכה. No yod before final ם. Reading follows the page, not MT להבים"
+    },
+    {
+      "review_id": "bl-add-26938-17r__rev_00004",
+      "line_id": "L005",
+      "diplomatic_gt_text": "ואת נפתחים ואת פתרסים ואת כסלחים",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "כ of כסלחים rounded with rafe stroke; פ of פתרסים clear (engines' כ/ב misreads)"
+    },
+    {
+      "review_id": "bl-add-26938-17r__rev_00008",
+      "line_id": "L009",
+      "diplomatic_gt_text": "ואת הערקי ואת הסיני ואת הארודי ואת",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "הארודי letter 5 ד (vs rounded ר at letter 3)",
+      "note": "ד square-cornered against rounded ר in the same word; final ת of ואת dilated with a hairline, not transcribed as filler"
+    },
+    {
+      "review_id": "bl-add-26938-17r__rev_00010",
+      "line_id": "L011",
+      "diplomatic_gt_text": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "כ of הכנעני carries rafe stroke; גררה two rounded ר"
+    },
+    {
+      "review_id": "bl-add-26938-17r__rev_00011",
+      "line_id": "L012",
+      "diplomatic_gt_text": "עד עזה באכה סדמה ועמרה ואדמה",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "line end: dilated ה vs filler",
+      "note": "The long bar at line end is the stretched roof of final ה of ואדמה (dilated letter, continuous stroke), not a separate filler mark, so no ~"
+    }
+  ]
+}

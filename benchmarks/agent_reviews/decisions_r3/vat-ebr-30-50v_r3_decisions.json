@@ -1,0 +1,125 @@
+{
+  "folio_id": "vat-ebr-30-50v",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "vat-ebr-30-50v__rev_00000",
+      "line_id": "L001",
+      "diplomatic_gt_text": "פרעו לנו‿טובות אלא פרעו לנו רעות הה׳ וישלח‿מלאכים אל בלעם בן בעור",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00001",
+      "line_id": "L002",
+      "diplomatic_gt_text": "ועתה לכה נא‿ארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00002",
+      "line_id": "L003",
+      "diplomatic_gt_text": "וילך‿ויך את יש׳ וירש ויהי אחרי‿כן באו בני מואב ובני עמון ועמהם מהעמונ׳",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00003",
+      "line_id": "L004",
+      "diplomatic_gt_text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00004",
+      "line_id": "L005",
+      "diplomatic_gt_text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:יי] על דבר אשר לא‿קידמו",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00005",
+      "line_id": "L006",
+      "diplomatic_gt_text": "וכי לא‿קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00008",
+      "line_id": "L009",
+      "diplomatic_gt_text": "אמ׳ הנה ימים באים נאם [שם:יי] והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00009",
+      "line_id": "L010",
+      "diplomatic_gt_text": "שממ׳ ובנ׳ בא תיצ׳ יחזקא׳ אמ׳ לבני קדם ⟨ע⟩לבני עמון נת׳ למור׳ למען לא ⟨תזכר⟩ ישבנ׳",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00010",
+      "line_id": "L011",
+      "diplomatic_gt_text": "<בנ׳> עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני [שם:יי] צפניה אמ׳‿לכן",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00016",
+      "line_id": "L017",
+      "diplomatic_gt_text": "ויהי‿ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש׳ ר יודן בר",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00019",
+      "line_id": "L020",
+      "diplomatic_gt_text": "לוט כך אמ׳ הקב׳ה לאברהם לזרעך אתן את הארץ הזא ואברהם פרדה",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "letters_in_doubt": "word 6 final ך (short, tucked against ע); word 10 letter 1 ה/ח",
+      "note": "אמ׳: stroke over מ; הקב׳ה: single stroke over final ה (one stroke → ׳); after ע of לזרע a separate roofed letter = ך that barely descends (readers dropped it); no mark after הזא (א's upper arm only); ה of הזא left leg looks joined (ח possible) at this low resolution"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00021",
+      "line_id": "L022",
+      "diplomatic_gt_text": "דידהון הינון אכלין אמ להן הקב׳ה כך אמרתי לזרעך אתן את האר׳ הזאת",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "letters_in_doubt": "word 4 ׳ absent?; word 9 final ך; word 12 letter 1 ה/ח",
+      "note": "single stroke over final ה of הקב׳ה (→ ׳, not ״); no mark seen over מ of אמ (unlike L020); after ע of לזרע a separate roofed letter sits on the ע's tail = ך (readers dropped it); ׳ stroke over ר of האר׳ clear; ה of האר׳ left leg nearly touches roof (ח possible at this resolution)"
+    },
+    {
+      "review_id": "vat-ebr-30-50v__rev_00022",
+      "line_id": "L023",
+      "diplomatic_gt_text": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "word spacing אז|יושב; final ה of מתוכה (ה/ח)",
+      "note": "gap after אז equals normal word gap on this line, so separated; this hand's ה often has its left leg reaching the roof (same in והכנעני), so מתוכה not מתוכח; mark after בארץ is a phrase separator, not transcribed"
+    }
+  ],
+  "pending_review_ids": []
+}

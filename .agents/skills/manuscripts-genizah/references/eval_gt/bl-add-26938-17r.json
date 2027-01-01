@@ -1,73 +1,35 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 1,
-    "agent_custom_edits": 0,
-    "changed_chars_count": 0,
-    "changed_lines_count": 0,
-    "custom_edits_by_reviewer": {},
-    "escalated_to_scholar": [
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26938-17r",
-        "line_id": "L004",
-        "read_a": "ומצרים ילד את לודים ואת ענמים ואת להכם",
-        "read_b": "ומצרים ילד את לודים ואת ענמים ואת להבם",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00003"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26938-17r",
-        "line_id": "L005",
-        "read_a": "ואת נפתחים ואת פתרסים ואת כסלחים",
-        "read_b": "ואת נפתחים ואת פתרסים ואת כסלחים",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00004"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26938-17r",
-        "line_id": "L009",
-        "read_a": "ואת הערקי ואת הסיני ואת הארודי ואת",
-        "read_b": "ואת הערקי ואת הסיני ואת הארודי ואת",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00008"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26938-17r",
-        "line_id": "L011",
-        "read_a": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
-        "read_b": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00010"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-add-26938-17r",
-        "line_id": "L012",
-        "read_a": "עד עזה באכה סדמה ועמרה ואדמה ~",
-        "read_b": "עד עזה באכה סדמה ועמרה ואדמה",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00011"
-      }
-    ],
-    "escalated_to_scholar_count": 5,
+    "accepted_high_confidence_agreements": 6,
+    "agent_custom_edits": 1,
+    "changed_chars_count": 1,
+    "changed_lines_count": 1,
+    "custom_edits_by_reviewer": {
+      "hark_agent_r3_adjudicator": 1
+    },
+    "escalated_to_scholar": [],
+    "escalated_to_scholar_count": 0,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 6,
+      "agent_uncertain": 0,
+      "unreviewed_draft": 8
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 1,
+    "r3_adjudicated_majority_count": 5,
+    "r3_adjudicated_uncertain_count": 0,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
     "unblinded_source_selections": {
       "BiblIA_01": 1,
-      "draft_agent_gt": 1
+      "draft_agent_gt": 1,
+      "three_agent_majority:both": 3,
+      "three_agent_majority:reading_1": 2
     }
   },
   "columns": 1,
@@ -84,67 +46,111 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בארץ שנער ומן הארץ ההוא יצא אשור ויבן",
       "letters_len": 37,
       "line_in_column": 1,
+      "original_draft_gt_text": "בארץ שנער ומן הארץ ההוא יצא אשור ויבן",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את ננוה ואת רחבת עיר ואת כלח ואת רסן",
       "letters_len": 36,
       "line_in_column": 2,
+      "original_draft_gt_text": "את ננוה ואת רחבת עיר ואת כלח ואת רסן",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בין ננוה ובין כלח היא העיר הגדלה ס",
       "letters_len": 34,
       "line_in_column": 3,
+      "original_draft_gt_text": "בין ננוה ובין כלח היא העיר הגדלה ס",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "ומצרים ילד את לודים ואת ענמים ואת להבם",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ומצרים ילד את לודים ואת ענמים ואת להכם",
+      "letters_in_doubt": "last word letter 3 כ/ב (faded top)",
       "letters_len": 38,
       "line_in_column": 4,
+      "original_draft_gt_text": "ומצרים ילד את לודים ואת ענמים ואת להבם",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ואת נפתחים ואת פתרסים ואת כסלחים",
       "letters_len": 32,
       "line_in_column": 5,
+      "original_draft_gt_text": "ואת נפתחים ואת פתרסים ואת כסלחים",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אשר יצאו משם פלשתים ואת כפתרים",
       "letters_len": 30,
       "line_in_column": 6,
+      "original_draft_gt_text": "אשר יצאו משם פלשתים ואת כפתרים",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וכנען ילד את צידן בכרו ואת חת ואת",
       "letters_len": 33,
       "line_in_column": 7,
+      "original_draft_gt_text": "וכנען ילד את צידן בכרו ואת חת ואת",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -152,63 +158,121 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "היבוסי ואת האמרי ואת הגרגשי ואת החוי",
       "letters_len": 36,
       "line_in_column": 8,
+      "original_draft_gt_text": "היבוסי ואת האמרי ואת הגרגשי ואת החוי",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ואת הערקי ואת הסיני ואת הארודי ואת",
+      "letters_in_doubt": "הארודי letter 5 ד (vs rounded ר at letter 3)",
       "letters_len": 34,
       "line_in_column": 9,
+      "original_draft_gt_text": "ואת הערקי ואת הסיני ואת הארודי ואת",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הצמרי ואת החמתי ואחר נפצו משפחות",
       "letters_len": 32,
       "line_in_column": 10,
+      "original_draft_gt_text": "הצמרי ואת החמתי ואחר נפצו משפחות",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
       "letters_len": 39,
       "line_in_column": 11,
+      "original_draft_gt_text": "הכנעני ויהי גבול הכנעני מצידן באכה גררה",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "עד עזה באכה סדמה ועמרה ואדמה",
+      "letters_in_doubt": "line end: dilated ה vs filler",
       "letters_len": 28,
       "line_in_column": 12,
+      "original_draft_gt_text": "עד עזה באכה סדמה ועמרה ואדמה",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וצבים עד לשע אלה בני חם למשפחתם",
       "letters_len": 31,
       "line_in_column": 13,
+      "original_draft_gt_text": "וצבים עד לשע אלה בני חם למשפחתם",
       "reading_order": 13,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ללשנתם בארצתם בגויהם ולשם ילד גם",
       "letters_len": 32,
       "line_in_column": 14,
+      "original_draft_gt_text": "ללשנתם בארצתם בגויהם ולשם ילד גם",
       "reading_order": 14,
       "region_type": "Main"
     }

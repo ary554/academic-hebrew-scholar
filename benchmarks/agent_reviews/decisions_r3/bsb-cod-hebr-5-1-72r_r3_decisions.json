@@ -1,0 +1,404 @@
+{
+  "folio_id": "bsb-cod-hebr-5-1-72r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00001",
+      "line_id": "L002",
+      "diplomatic_gt_text": "דקין וקוצצין מהן פתילים ⟦וטו⟧",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00003",
+      "line_id": "L004",
+      "diplomatic_gt_text": "חוטין של תכלת וחוט של ⟦ז⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00004",
+      "line_id": "L005",
+      "diplomatic_gt_text": "זהב עם שש חוטין של ⟦ארגמ⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00005",
+      "line_id": "L006",
+      "diplomatic_gt_text": "ארגמן וכן בתולעת שני וכן ~",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00010",
+      "line_id": "L011",
+      "diplomatic_gt_text": "פחי הזהב וקצץ פתילים ⟦לע⟧",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00012",
+      "line_id": "L013",
+      "diplomatic_gt_text": "בתוך התכלת ובתוך הארגמן",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00016",
+      "line_id": "L017",
+      "diplomatic_gt_text": "אריגת שתי קירות שאין ⟦צו⟧",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00021",
+      "line_id": "L022",
+      "diplomatic_gt_text": "צמודה לו מלמעלה דוגמת ⟦סי⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00023",
+      "line_id": "L024",
+      "diplomatic_gt_text": "כהן היו מחוברות בחשב ⟦ש⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00027",
+      "line_id": "L028",
+      "diplomatic_gt_text": "כתפותיו עד שנקפלות לפניו",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00029",
+      "line_id": "L030",
+      "diplomatic_gt_text": "לטבעות החשן נאחזין ⟦מלפ⟧",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00031",
+      "line_id": "L032",
+      "diplomatic_gt_text": "כמו שמפורש בעיניין היו ⟦זק⟧",
+      "confidence": "low",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00036",
+      "line_id": "L037",
+      "diplomatic_gt_text": "קצותיו אל שתי ⟦ק⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00037",
+      "line_id": "L038",
+      "diplomatic_gt_text": "קצות רחבו של אפוד שלא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00042",
+      "line_id": "L043",
+      "diplomatic_gt_text": "במקום זיעה לא למעלה ⟦מא⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00043",
+      "line_id": "L044",
+      "diplomatic_gt_text": "מאציליהם ולא למטה ⟦ממת⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00052",
+      "line_id": "L053",
+      "diplomatic_gt_text": "ידו הוא מאפרו ומתקנו לכהן",
+      "confidence": "low",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00055",
+      "line_id": "L056",
+      "diplomatic_gt_text": "כמעשהו כאריגת הסינר",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00056",
+      "line_id": "L057",
+      "diplomatic_gt_text": "מעשה חשב ומחמשת ⟦מי⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00058",
+      "line_id": "L059",
+      "diplomatic_gt_text": "ארוג ולא יארגנו ול לבד ⟦וי⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00060",
+      "line_id": "L061",
+      "diplomatic_gt_text": "שנולדו ראובן שמעון לוי ⟦וי⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00063",
+      "line_id": "L064",
+      "diplomatic_gt_text": "זבולון יוסף ובנימין מלא ⟦ש⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00064",
+      "line_id": "L065",
+      "diplomatic_gt_text": "שכך הוא כתוב במקום ⟦תול⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00065",
+      "line_id": "L066",
+      "diplomatic_gt_text": "תולדתו עשרים וחמשה ⟦א⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00071",
+      "line_id": "L072",
+      "diplomatic_gt_text": "דבוק הוא לתיבה שלאחריו",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00075",
+      "line_id": "L076",
+      "diplomatic_gt_text": "מעצד כל אלה דבוקים ⟦ופת⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00076",
+      "line_id": "L077",
+      "diplomatic_gt_text": "ופתוחים פתוחי חותם ⟦כת⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00077",
+      "line_id": "L078",
+      "diplomatic_gt_text": "כתרגומו כתב מפרש כגלוף ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00078",
+      "line_id": "L079",
+      "diplomatic_gt_text": "בעזקן חרוצת האותיות",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00081",
+      "line_id": "L082",
+      "diplomatic_gt_text": "כתב נכר ומפורש על שמות",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00083",
+      "line_id": "L084",
+      "diplomatic_gt_text": "משבצות זהב מוקפות ⟦במש⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00090",
+      "line_id": "L091",
+      "diplomatic_gt_text": "שיראה הק׳ שבטים כתובים",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00100",
+      "line_id": "L101",
+      "diplomatic_gt_text": "חוטין ולא מעשה נקבים ⟦וכ⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00101",
+      "line_id": "L102",
+      "diplomatic_gt_text": "וכפילים כאותן שעושין ⟦לט⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00102",
+      "line_id": "L103",
+      "diplomatic_gt_text": "לטרת אלא כאותן שעשין ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00103",
+      "line_id": "L104",
+      "diplomatic_gt_text": "לערדקסיאות שקורין ⟦אינ⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00104",
+      "line_id": "L105",
+      "diplomatic_gt_text": "אינצינשיירש בלשון לע׳ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00109",
+      "line_id": "L110",
+      "diplomatic_gt_text": "שרשרות ולא צואת קביעתן",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "CROP BUG: crop shows L106; text read on true L110",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00116",
+      "line_id": "L117",
+      "diplomatic_gt_text": "להודיע מקצת צורך ⟦המש⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00117",
+      "line_id": "L118",
+      "diplomatic_gt_text": "המשבצת שצוה לעשות",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00119",
+      "line_id": "L120",
+      "diplomatic_gt_text": "לומר המשבצת הללו יזקקו",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00120",
+      "line_id": "L121",
+      "diplomatic_gt_text": "לך לכשתעשה שרשרות ⟦מ⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00122",
+      "line_id": "L123",
+      "diplomatic_gt_text": "שני משבצות הללו חשן ⟦מ⟧ ~",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-5-1-72r__rev_00035",
+      "line_id": "L036",
+      "diplomatic_gt_text": "אל שתי ⟦קצתי⟧",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "letters_in_doubt": "word 3: no ו between צ and ת; letter 2 צ/ע",
+      "note": "no ו: after צ comes a single ת (right leg + left leg sweeping to a foot, width ≤ the ת of שתי) with י at its top-left, same ת+י pattern as שתי; 2nd letter same glyph as צ in קצות L038 → צ; anticipation of next line's קצותיו; no filler after it"
+    }
+  ],
+  "pending_review_ids": []
+}

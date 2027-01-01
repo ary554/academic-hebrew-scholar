@@ -1,0 +1,35 @@
+{
+  "folio_id": "bl-add-26973-21r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-26973-21r__rev_00001",
+      "line_id": "L002",
+      "diplomatic_gt_text": "לדוד אליך [שם:יי] אקרא צורי",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-add-26973-21r__rev_00002",
+      "line_id": "L003",
+      "diplomatic_gt_text": "אל תחרש ממני פן תחשה ממני ⟦ונמשל⟧",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-add-26973-21r__rev_00009",
+      "line_id": "L010",
+      "diplomatic_gt_text": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
+      "confidence": "low",
+      "agrees_with": "reading_1",
+      "note": "open: ו-like stroke between להם and כי; פ/צ of anticipation unchecked",
+      "written_from": "subagent report (file not written by reader)"
+    }
+  ],
+  "pending_review_ids": []
+}

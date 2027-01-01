@@ -1,79 +1,68 @@
 {
-  "folio_id": "bl-or-2525-62v",
-  "manuscript_id": "BL_Or_2525",
-  "folio": "62v",
-  "folio_verification_note": "Verified against OPenn master 13238_0129.jpg (BL Or 2525 f. 62v, non-Genizah Karaite Judeo-Arabic codex — clean for both MiDRASH_Gen_01 and BiblIA_01). Bled-ink words explicitly marked [?] without copying from Nemoy edition. Bottom-left catchword 'עצי' excluded from 18 main lines.",
-  "tradition": "oriental_genizah_yemenite",
-  "script_style": "oriental_karaite_semicursive",
-  "passage": "Al-Qirqisani, Kitab al-Anwar wal-Maraqib — Sukkot & Four Species (Nehemiah 8:15 / Leviticus 23:40)",
+  "bbox_source": "estimated_column_grid_for_review_crops_only",
   "columns": 1,
-  "vocalized_in_ms": false,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
-  "source_master_sha256": "b0b99a042bb724eb4475ddbeff963a59d72df489b043b889400cd6a5a723e1ef",
+  "conventions_version": "5.1.1",
+  "folio": "62v",
+  "folio_id": "bl-or-2525-62v",
+  "folio_verification_note": "Verified against OPenn master 13238_0129.jpg (BL Or 2525 f. 62v, non-Genizah Karaite Judeo-Arabic codex — clean for both MiDRASH_Gen_01 and BiblIA_01). Bled-ink words explicitly marked [?] without copying from Nemoy edition. Bottom-left catchword 'עצי' excluded from 18 main lines.",
+  "genre": "non_biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4584,
     6076
   ],
-  "schema_version": "5.1",
-  "gt_status": "draft_agent_gt",
-  "verified_by": null,
-  "verified_date": null,
-  "review_minutes": null,
-  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 18,
+  "layout_status": "estimated",
   "lines": [
     {
-      "reading_order": 1,
-      "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
       "bbox": [
         260,
         510,
         4120,
         720
       ],
-      "gt_text": "עץ שמן ועצי [ה]דס ועצי תמרים ואלאס[?] ועצי",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "עץ שמן ועצי [ה]דס ועצי תמרים ואלאס[?] ועצי",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 1,
+      "original_draft_gt_text": "עץ שמן ועצי [ה]דס ועצי תמרים ואלאס[?] ועצי",
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
-      "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
       "bbox": [
         260,
         760,
         4120,
         970
       ],
-      "gt_text": "עבת [?] ואמא אלאס או [?] קאל בעץ[?]",
-      "letters_len": 24,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "עבת [?] ואמא אלאס או [?] קאל בעץ[?]",
+      "layout_status": "estimated",
+      "letters_len": 24,
+      "line_in_column": 2,
+      "original_draft_gt_text": "עבת [?] ואמא אלאס או [?] קאל בעץ[?]",
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
-      "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
       "bbox": [
         260,
         1010,
         4120,
         1220
       ],
-      "gt_text": "ינועה[?] פי קולה שמים[?] [?] אן יגוז[?] יוכד וחמל[?]",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
@@ -81,304 +70,351 @@
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ינועה[?] פי קולה שמים[?] [?] אן יגוז[?] יוכד וחמל[?]",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 3,
+      "original_draft_gt_text": "ינועה[?] פי קולה שמים[?] [?] אן יגוז[?] יוכד וחמל[?]",
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
-      "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
       "bbox": [
         260,
         1260,
         4120,
         1470
       ],
-      "gt_text": "ענהאן וקאל אן פרי עץ הדר תמר שגר בהי",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ענהאן וקאל אן פרי עץ הדר תמר שגר בהי",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 4,
+      "original_draft_gt_text": "ענהאן וקאל אן פרי עץ הדר תמר שגר בהי",
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
-      "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
       "bbox": [
         260,
         1510,
         4120,
         1720
       ],
-      "gt_text": "פיגוז אן יכון [?] אי אלתמר[?] ואי אשגר [?]",
-      "letters_len": 31,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "פיגוז אן יכון [?] אי אלתמר[?] ואי אשגר [?]",
+      "layout_status": "estimated",
+      "letters_len": 31,
+      "line_in_column": 5,
+      "original_draft_gt_text": "פיגוז אן יכון [?] אי אלתמר[?] ואי אשגר [?]",
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
-      "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
       "bbox": [
         260,
         1760,
         4120,
         1970
       ],
-      "gt_text": "קאל מנה [?] אלא לאן ליס פי אתמר אבהי מנה[?]",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "קאל מנה [?] אלא לאן ליס פי אתמר אבהי מנה[?]",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 6,
+      "original_draft_gt_text": "קאל מנה [?] אלא לאן ליס פי אתמר אבהי מנה[?]",
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
-      "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
       "bbox": [
         260,
         2010,
         4120,
         2220
       ],
-      "gt_text": "וגירהם קאל אנה עריש לקו׳ [?] והו [?]",
-      "letters_len": 27,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "וגירהם קאל אנה עריש לקו׳ [?] והו [?]",
+      "layout_status": "estimated",
+      "letters_len": 27,
+      "line_in_column": 7,
+      "original_draft_gt_text": "וגירהם קאל אנה עריש לקו׳ [?] והו [?]",
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
-      "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
       "bbox": [
         260,
         2260,
         4120,
         2470
       ],
-      "gt_text": "ואיצא פי פרי [?] וקאל אן לכל[?] מן [?] עריש [?]",
-      "letters_len": 32,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ואיצא פי פרי [?] וקאל אן לכל[?] מן [?] עריש [?]",
+      "layout_status": "estimated",
+      "letters_len": 32,
+      "line_in_column": 8,
+      "original_draft_gt_text": "ואיצא פי פרי [?] וקאל אן לכל[?] מן [?] עריש [?]",
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
-      "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
       "bbox": [
         260,
         2510,
         4120,
         2720
       ],
-      "gt_text": "עריש רבץ[?] אן [?] פיה ולכן[?] ותמר קאל",
-      "letters_len": 29,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "עריש רבץ[?] אן [?] פיה ולכן[?] ותמר קאל",
+      "layout_status": "estimated",
+      "letters_len": 29,
+      "line_in_column": 9,
+      "original_draft_gt_text": "עריש רבץ[?] אן [?] פיה ולכן[?] ותמר קאל",
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
-      "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
       "bbox": [
         260,
         2760,
         4120,
         2970
       ],
-      "gt_text": "ואמא כפת[?] פאנה [?] אלי אשגר[?] כדא",
-      "letters_len": 26,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ואמא כפת[?] פאנה [?] אלי אשגר[?] כדא",
+      "layout_status": "estimated",
+      "letters_len": 26,
+      "line_in_column": 10,
+      "original_draft_gt_text": "ואמא כפת[?] פאנה [?] אלי אשגר[?] כדא",
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
-      "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
       "bbox": [
         260,
         3010,
         4120,
         3220
       ],
-      "gt_text": "ואן קולתך[?] למעלה [?] ואמר על[?] [?] כפות",
-      "letters_len": 28,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ואן קולתך[?] למעלה [?] ואמר על[?] [?] כפות",
+      "layout_status": "estimated",
+      "letters_len": 28,
+      "line_in_column": 11,
+      "original_draft_gt_text": "ואן קולתך[?] למעלה [?] ואמר על[?] [?] כפות",
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
-      "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
       "bbox": [
         260,
         3260,
         4120,
         3470
       ],
-      "gt_text": "תמרים ועץ עבת [?] קולהם וקאל אכר[?]",
-      "letters_len": 28,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "תמרים ועץ עבת [?] קולהם וקאל אכר[?]",
+      "layout_status": "estimated",
+      "letters_len": 28,
+      "line_in_column": 12,
+      "original_draft_gt_text": "תמרים ועץ עבת [?] קולהם וקאל אכר[?]",
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
-      "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
       "bbox": [
         260,
         3510,
         4120,
         3720
       ],
-      "gt_text": "באן[?] אן ערבי נחל [?] וקאל אן ערבי נחל הי אשיא",
-      "letters_len": 40,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "באן[?] אן ערבי נחל [?] וקאל אן ערבי נחל הי אשיא",
+      "layout_status": "estimated",
+      "letters_len": 40,
+      "line_in_column": 13,
+      "original_draft_gt_text": "באן[?] אן ערבי נחל [?] וקאל אן ערבי נחל הי אשיא",
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
-      "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
       "bbox": [
         260,
         3760,
         4120,
         3970
       ],
-      "gt_text": "אנואע כתירה מן פרי עץ שמן [?] ואן [?]",
-      "letters_len": 29,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "אנואע כתירה מן פרי עץ שמן [?] ואן [?]",
+      "layout_status": "estimated",
+      "letters_len": 29,
+      "line_in_column": 14,
+      "original_draft_gt_text": "אנואע כתירה מן פרי עץ שמן [?] ואן [?]",
+      "reading_order": 14,
+      "region_type": "Main"
     },
     {
-      "reading_order": 15,
-      "column": 1,
-      "line_in_column": 15,
-      "region_type": "Main",
       "bbox": [
         260,
         4010,
         4120,
         4220
       ],
-      "gt_text": "עץ [?] ליס הו שמן ואמא [?] מענה עריש",
-      "letters_len": 28,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "עץ [?] ליס הו שמן ואמא [?] מענה עריש",
+      "layout_status": "estimated",
+      "letters_len": 28,
+      "line_in_column": 15,
+      "original_draft_gt_text": "עץ [?] ליס הו שמן ואמא [?] מענה עריש",
+      "reading_order": 15,
+      "region_type": "Main"
     },
     {
-      "reading_order": 16,
-      "column": 1,
-      "line_in_column": 16,
-      "region_type": "Main",
       "bbox": [
         260,
         4260,
         4120,
         4470
       ],
-      "gt_text": "ואלאס ועץ שמן קאל אן [?] פי אצל[?] עץ[?]",
-      "letters_len": 30,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ואלאס ועץ שמן קאל אן [?] פי אצל[?] עץ[?]",
+      "layout_status": "estimated",
+      "letters_len": 30,
+      "line_in_column": 16,
+      "original_draft_gt_text": "ואלאס ועץ שמן קאל אן [?] פי אצל[?] עץ[?]",
+      "reading_order": 16,
+      "region_type": "Main"
     },
     {
-      "reading_order": 17,
-      "column": 1,
-      "line_in_column": 17,
-      "region_type": "Main",
       "bbox": [
         260,
         4510,
         4120,
         4720
       ],
-      "gt_text": "[?] מא חד[?] בה [?] פי עץ או דון גירה",
-      "letters_len": 26,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "[?] מא חד[?] בה [?] פי עץ או דון גירה",
+      "layout_status": "estimated",
+      "letters_len": 26,
+      "line_in_column": 17,
+      "original_draft_gt_text": "[?] מא חד[?] בה [?] פי עץ או דון גירה",
+      "reading_order": 17,
+      "region_type": "Main"
     },
     {
-      "reading_order": 18,
-      "column": 1,
-      "line_in_column": 18,
-      "region_type": "Main",
       "bbox": [
         260,
         4760,
         4120,
         4970
       ],
-      "gt_text": "יכון [?] אשיא [?] ואמא מא [?]",
-      "letters_len": 17,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "יכון [?] אשיא [?] ואמא מא [?]",
+      "layout_status": "estimated",
+      "letters_len": 17,
+      "line_in_column": 18,
+      "original_draft_gt_text": "יכון [?] אשיא [?] ואמא מא [?]",
+      "reading_order": 18,
+      "region_type": "Main"
     }
   ],
-  "layout_status": "estimated",
-  "bbox_source": "estimated_column_grid_for_review_crops_only",
-  "genre": "non_biblical",
+  "manuscript_id": "BL_Or_2525",
+  "passage": "Al-Qirqisani, Kitab al-Anwar wal-Maraqib — Sukkot & Four Species (Nehemiah 8:15 / Leviticus 23:40)",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "oriental_karaite_semicursive",
+  "source_master_sha256": "b0b99a042bb724eb4475ddbeff963a59d72df489b043b889400cd6a5a723e1ef",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+  "split": "clean_eval",
   "subgenre": "judeo_arabic",
-  "split": "clean_eval"
+  "tradition": "oriental_genizah_yemenite",
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "verified_by": null,
+  "verified_date": null,
+  "verified_gt_lines": 18,
+  "vocalized_in_ms": false
 }

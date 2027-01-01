@@ -1,0 +1,34 @@
+{
+  "folio_id": "bl-add-15423-23r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-15423-23r__rev_00008",
+      "line_id": "L009",
+      "diplomatic_gt_text": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Stained but every letter legible; ט of בטח, ר of חמור, נ of בנו clear against same-hand exemplars"
+    },
+    {
+      "review_id": "bl-add-15423-23r__rev_00011",
+      "line_id": "L012",
+      "diplomatic_gt_text": "בעיר ואת אשר בשדה לקחו ואת כל חילם ואת כל טפם ואת נשיהם",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "word division ואת/כל (maqaf)",
+      "note": "ואת and כל are linked only by a maqaf stroke at the top; maqaf-joined words are kept as separate words (as elsewhere in these folios), so not אתכל"
+    },
+    {
+      "review_id": "bl-add-15423-23r__rev_00016",
+      "line_id": "L017",
+      "diplomatic_gt_text": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Faded brown ink but letters clear at 3x; ועשה־שם and לאל־הנראה maqaf-linked, kept as separate words"
+    }
+  ]
+}

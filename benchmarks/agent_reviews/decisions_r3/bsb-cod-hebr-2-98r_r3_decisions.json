@@ -1,0 +1,476 @@
+{
+  "folio_id": "bsb-cod-hebr-2-98r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00002",
+      "line_id": "L003",
+      "diplomatic_gt_text": "ולשער החצר מסך",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00004",
+      "line_id": "L005",
+      "diplomatic_gt_text": "וארגמן ותולעת שני ~",
+      "confidence": "high",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00010",
+      "line_id": "L011",
+      "diplomatic_gt_text": "וצבע זהורי ובוץ שזיר",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00011",
+      "line_id": "L012",
+      "diplomatic_gt_text": "עבד ציור עמדיהון ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00014",
+      "line_id": "L015",
+      "diplomatic_gt_text": "מחשקים כסף וויהם",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00016",
+      "line_id": "L017",
+      "diplomatic_gt_text": "כל עמודי דרתא סחסח׳",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00017",
+      "line_id": "L018",
+      "diplomatic_gt_text": "מכבשין כסף וויהון",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00019",
+      "line_id": "L020",
+      "diplomatic_gt_text": "ארך החצר מאה",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00020",
+      "line_id": "L021",
+      "diplomatic_gt_text": "באמה ורחב חמשים",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00023",
+      "line_id": "L024",
+      "diplomatic_gt_text": "ואדניהם נחשת ארכ׳",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00026",
+      "line_id": "L027",
+      "diplomatic_gt_text": "ורומא חמיש אמין ~",
+      "confidence": "high",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00027",
+      "line_id": "L028",
+      "diplomatic_gt_text": "דבוץ שזיר וסמכיהון",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00028",
+      "line_id": "L029",
+      "diplomatic_gt_text": "דנחשא לכל כלי ⟦המ⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00030",
+      "line_id": "L031",
+      "diplomatic_gt_text": "וכל יתדתיו וכל יתדת",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00032",
+      "line_id": "L033",
+      "diplomatic_gt_text": "משכנא בכל פלחניה",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00033",
+      "line_id": "L034",
+      "diplomatic_gt_text": "וכל סכוהי וכל סכי דרת׳",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00035",
+      "line_id": "L036",
+      "diplomatic_gt_text": "ואתה תצוה את",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00039",
+      "line_id": "L040",
+      "diplomatic_gt_text": "להעלת נר תמיד ואת",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00042",
+      "line_id": "L043",
+      "diplomatic_gt_text": "כתישא לאנהרא ⟦לאד⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00043",
+      "line_id": "L044",
+      "diplomatic_gt_text": "לאדלקא בוצינהא",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00054",
+      "line_id": "L055",
+      "diplomatic_gt_text": "ועד צפרא ק [שם:משולש] קים",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00059",
+      "line_id": "L060",
+      "diplomatic_gt_text": "מתוך בני ישראל לכהנ",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00063",
+      "line_id": "L064",
+      "diplomatic_gt_text": "אחוך וית בנוהי עמיה",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00066",
+      "line_id": "L067",
+      "diplomatic_gt_text": "אלעזר ואיתמר בני אהר",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00071",
+      "line_id": "L072",
+      "diplomatic_gt_text": "ולתשבחו ואתה תדבר",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00073",
+      "line_id": "L074",
+      "diplomatic_gt_text": "מלאתיו רוח חכמה ועשו",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00079",
+      "line_id": "L080",
+      "diplomatic_gt_text": "אהרן לקדשותיה לשמש׳",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00082",
+      "line_id": "L083",
+      "diplomatic_gt_text": "ומעיל וכתנת תשבץ",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00083",
+      "line_id": "L084",
+      "diplomatic_gt_text": "מצנפת ואבנט ועשו ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00087",
+      "line_id": "L088",
+      "diplomatic_gt_text": "ואפורא ומעילא וכתונן",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00088",
+      "line_id": "L089",
+      "diplomatic_gt_text": "מרמצן מצנפן והמינן",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00012",
+      "line_id": "L013",
+      "diplomatic_gt_text": "ארבעה וסמכיהון ארב",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "no ׳ after ארב; strokes at left are ruling lines; truncated word left bare as in L060/L067"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00038",
+      "line_id": "L039",
+      "diplomatic_gt_text": "שמן זית זך כתית למאור",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "word 3 letter 2 ך/ד",
+      "note": "final letter of זך: leg slightly below baseline, no roof overhang right of leg → ך (this hand's ך barely descends); marginal מלא not transcribed"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00040",
+      "line_id": "L041",
+      "diplomatic_gt_text": "תפקד ית בני ישר׳ ויסבון",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "letters_in_doubt": "word 4 ׳ (abbrev. mark vs accent)",
+      "note": "small forked vertical stroke above ר of truncated ישר = abbreviation mark (same as ׳ at L017/L024/L034); could conceivably be an accent; stroke over ב of ויסבון is rafe, not transcribed"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00041",
+      "line_id": "L042",
+      "diplomatic_gt_text": "לך משח זיתא דכיא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 4 letters 1-2 ד+כ compressed",
+      "note": "ד and כ written tight (ד leg does not meet כ base); ח of משח clear (left leg joined), ת of זיתא clear; no filler after דכיא"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00044",
+      "line_id": "L045",
+      "diplomatic_gt_text": "תדירא באהל מועד",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 1 letter 2 ד/ר",
+      "note": "2nd letter has square right corner vs rounded ר later in word; little overhang so not fully certain; thin strokes between words are separators"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00046",
+      "line_id": "L047",
+      "diplomatic_gt_text": "על העדת יערך אתו",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 3 final ך/ד",
+      "note": "final of יערך descends slightly below baseline with no overhang = ך (this hand); ע of העדת clear; final ו of אתו wide-headed but short"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00050",
+      "line_id": "L051",
+      "diplomatic_gt_text": "ישראל במשכן זמנא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 3 letter 1 ז/ו",
+      "note": "first letter of זמנא has the same broad-headed form as ז in זיתא (L042); ו/ז nearly identical in this hand; ן of משכן descends clearly"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00051",
+      "line_id": "L052",
+      "diplomatic_gt_text": "מברא לפרכתא דעל",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 1 letter 2 ב/כ",
+      "note": "2nd letter has flat squared base with dagesh; base does not clearly protrude, but squared lower-right corner fits ב; rest clear"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00052",
+      "line_id": "L053",
+      "diplomatic_gt_text": "סהדותא יסדר יתיה",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 1 letter 1 ס (ink smudge at base)",
+      "note": "initial letter closed rounded ס, lower-left smudged; ד/ר in יסדר by roof overhang; thin strokes between words are separators"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00061",
+      "line_id": "L062",
+      "diplomatic_gt_text": "אלעזר ואיתמר בני אהרן",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "אהרן: ה with detached left leg, ר, long ן all distinct at 5x; thin stroke after it is a separator"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00069",
+      "line_id": "L070",
+      "diplomatic_gt_text": "ותעבד לבושי קדשא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 3 letter 1 ק (stain), letter 2 ד/ר",
+      "note": "ק: roof + detached descending left leg visible under brown stain; ד has slight roof overhang; ד of ותעבד clear"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00072",
+      "line_id": "L073",
+      "diplomatic_gt_text": "אל כל חכמי לב אשר",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 4 letter 2 ב/כ",
+      "note": "last letter of לב squared with flat base, no right-side tail visible; ב preferred over כ by squared lower corner; rest clear"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00074",
+      "line_id": "L075",
+      "diplomatic_gt_text": "את בגדי אהרן לקדשו",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 2 letter 1 ב/כ",
+      "note": "בגדי: squared ב with dagesh, clear ג with foot, ד, י; אהרן and לקדשו clear"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00075",
+      "line_id": "L076",
+      "diplomatic_gt_text": "לכהנו לי ואת תמליל",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "word 1 last letter ו/י; word 4 letter 1 ת/ה",
+      "note": "לכהנו: wide head + leg ~2/3 down with holam dot above = ו (not short י). תמליל: first letter identical in form to ת of ואת (hairline-joined left leg, dagesh dot inside), so ת not ה"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00077",
+      "line_id": "L078",
+      "diplomatic_gt_text": "ראשלמית עמיה רוח",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 1 letter 1 ר/ד",
+      "note": "initial letter has rounded right shoulder with no roof overhang = ר (scribe's ראשלמית for Onkelos דאשלמית; kept as written); ש, ל, מ, ת and רוח ח clear"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00076",
+      "line_id": "L077",
+      "diplomatic_gt_text": "עם כל חכימי לבא ⟦ראה⟧",
+      "confidence": "low",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "end word: letter 1 ר/ד, letter 3 ה-shaped (not ש)",
+      "note": "line-end anticipation of next line ראשלמית: 1st letter rounded like the ר opening L078; 3rd glyph = roof + detached left leg only (no right leg), i.e. ה-shaped, not ש; transcribed as seen, probably an abandoned/malformed anticipation"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00078",
+      "line_id": "L079",
+      "diplomatic_gt_text": "חכמה ויעבדון ית לבושי",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "word 2 letter 5 ד/ר",
+      "note": "ד in ויעבדון squared with slight roof overhang (accent above it); ח of חכמה and ב of לבושי clear"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00080",
+      "line_id": "L081",
+      "diplomatic_gt_text": "קדמי ואלה הבגדים",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "ד/ר in קדמי and הבגדים",
+      "note": "both ד squared at top-right, read ד; ב of הבגדים flat-based; final ם stretched to fill the line (no filler sign); thin stroke after קדמי is a separator"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00081",
+      "line_id": "L082",
+      "diplomatic_gt_text": "אשר יעשו חשן ואפוד",
+      "confidence": "low",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "word 4 last letter ד/ר",
+      "note": "final letter of ואפוד: top-right corner squarer and leg straighter than the rounded ר of אשר on the same line, no clear roof overhang; ד preferred but not certain"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00086",
+      "line_id": "L087",
+      "diplomatic_gt_text": "לבושיא דיעבדון חשנא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "ד/ר in דיעבדון",
+      "note": "ח of חשנא has left leg joined to roof (not ה); ב of לבושיא squared; ד's squared as elsewhere in this hand"
+    },
+    {
+      "review_id": "bsb-cod-hebr-2-98r__rev_00089",
+      "line_id": "L090",
+      "diplomatic_gt_text": "ויעבדון לבושי קדשא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "ד/ר in ויעבדון and קדשא",
+      "note": "ק with detached descending leg clear; both ד squared-cornered as elsewhere in this hand; ב of לבושי flat-based"
+    }
+  ],
+  "pending_review_ids": []
+}

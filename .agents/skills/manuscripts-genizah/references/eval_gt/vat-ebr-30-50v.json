@@ -1,151 +1,119 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 0,
-    "agent_custom_edits": 0,
-    "changed_chars_count": 0,
-    "changed_lines_count": 0,
-    "custom_edits_by_reviewer": {},
+    "accepted_high_confidence_agreements": 4,
+    "agent_custom_edits": 12,
+    "changed_chars_count": 14,
+    "changed_lines_count": 9,
+    "custom_edits_by_reviewer": {
+      "hark_agent_r3_adjudicator": 12
+    },
     "escalated_to_scholar": [
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L010",
-        "read_a": "שממ׳ ובנ׳ בא תצ׳ יחזקא׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא ישבנ׳",
-        "read_b": "שממ ובנ בא תצ יחזקא אמ לבני קדם לבני עמון נת למור למען לא ישבנ",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00009"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "high",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "vat-ebr-30-50v",
         "line_id": "L001",
-        "read_a": "פרעו לנוטובות אלא פרעו לנו רעות הה׳ וישלחמלאכים אל בלעם בן בעור ~",
-        "read_b": "פרעו לנו טובות אלא פרעו לנו רעות הה וישלחמלאכים אל בלעם בן בעור",
-        "reason": "double_read_disagreement",
+        "read_r3": "פרעו לנו‿טובות אלא פרעו לנו רעות הה׳ וישלח‿מלאכים אל בלעם בן בעור",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00000"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L006",
-        "read_a": "וכי לאקידמו יש׳ בלחם ובמים עמי זכר נא מה יעץ׳ למען דעת צדקות",
-        "read_b": "וכי לא קידמו יש בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00005"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L002",
-        "read_a": "ועתה לכה נאארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳",
-        "read_b": "ועתה לכה נא ארה לי את הע הז כי עצום ויאסוף אליו את בני עמון ועמל",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00001"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L022",
-        "read_a": "דידהון הינון אכלין אמ׳ להן הקב׳ה כך אמרתי לזרע אתן את האר׳ הזאת",
-        "read_b": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרע אתן את האר הזאת",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00021"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L017",
-        "read_a": "ויהיריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש׳ ר יודן בר",
-        "read_b": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש ר יודן בר",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00016"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L023",
-        "read_a": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אזיושב בארץ",
-        "read_b": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00022"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L020",
-        "read_a": "לוט כך אמ׳ הקב׳ה לאברהם לזרע אתן את הארץ הזא ואברהם פרדה",
-        "read_b": "לוט כך אמ הקבה לאברהם לזרע אתן את הארץ הזא ואברהם פרדה",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00019"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L004",
-        "read_a": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם",
-        "read_b": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00003"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L005",
-        "read_a": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:ייי] על דבר אשר לאקידמו",
-        "read_b": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי על דבר אשר לא קידמו",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00004"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "vat-ebr-30-50v",
-        "line_id": "L011",
-        "read_a": "עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני [שם:ייי] צפניה אמ׳לכן",
-        "read_b": "בנ עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניה אמ לכן",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00010"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "vat-ebr-30-50v",
         "line_id": "L003",
-        "read_a": "וילךויך את יש׳ וירש ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמונ ~",
-        "read_b": "וילדויך את יש וירש ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמות",
-        "reason": "double_read_disagreement",
+        "read_r3": "וילך‿ויך את יש׳ וירש ויהי אחרי‿כן באו בני מואב ובני עמון ועמהם מהעמונ׳",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00002"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "high",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "vat-ebr-30-50v",
+        "line_id": "L005",
+        "read_r3": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:יי] על דבר אשר לא‿קידמו",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00004"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "vat-ebr-30-50v",
+        "line_id": "L006",
+        "read_r3": "וכי לא‿קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00005"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "vat-ebr-30-50v",
         "line_id": "L009",
-        "read_a": "אמ׳ הנה ימים באים נאם [שם:ייי] והשמעתי על רבת בני עמון תרוע מלחמ׳ והיתל תל",
-        "read_b": "אמ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ והיתל תל",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "אמ׳ הנה ימים באים נאם [שם:יי] והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00008"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "vat-ebr-30-50v",
+        "line_id": "L010",
+        "read_r3": "שממ׳ ובנ׳ בא תיצ׳ יחזקא׳ אמ׳ לבני קדם ⟨ע⟩לבני עמון נת׳ למור׳ למען לא ⟨תזכר⟩ ישבנ׳",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00009"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "vat-ebr-30-50v",
+        "line_id": "L011",
+        "read_r3": "<בנ׳> עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני [שם:יי] צפניה אמ׳‿לכן",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00010"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "vat-ebr-30-50v",
+        "line_id": "L020",
+        "read_r3": "לוט כך אמ׳ הקב׳ה לאברהם לזרעך אתן את הארץ הזא ואברהם פרדה",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00019"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "vat-ebr-30-50v",
+        "line_id": "L022",
+        "read_r3": "דידהון הינון אכלין אמ להן הקב׳ה כך אמרתי לזרעך אתן את האר׳ הזאת",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00021"
       }
     ],
-    "escalated_to_scholar_count": 13,
+    "escalated_to_scholar_count": 9,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 4,
+      "agent_uncertain": 9,
+      "unreviewed_draft": 13
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 0,
+    "r3_adjudicated_majority_count": 4,
+    "r3_adjudicated_uncertain_count": 9,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
-    "unblinded_source_selections": {}
+    "unblinded_source_selections": {
+      "three_agent_majority:both": 1,
+      "three_agent_majority:reading_1": 1,
+      "three_agent_majority:reading_2": 2,
+      "three_agent_uncertain:neither:low": 4,
+      "three_agent_uncertain:neither:medium": 5
+    }
   },
   "columns": 1,
   "conventions_version": "5.1.1",
@@ -160,65 +128,141 @@
   ],
   "lines": [
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "פרעו לנו טובות אלא פרעו לנו רעות ה״ה וישלח מלאכים אל בלעם בן בעור",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "פרעו לנו‿טובות אלא פרעו לנו רעות הה׳ וישלח‿מלאכים אל בלעם בן בעור",
       "letters_len": 64,
       "line_in_column": 1,
+      "original_draft_gt_text": "פרעו לנו טובות אלא פרעו לנו רעות ה״ה וישלח מלאכים אל בלעם בן בעור",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "ועתה לכה נא ארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ועתה לכה נא‿ארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳",
       "letters_len": 64,
       "line_in_column": 2,
+      "original_draft_gt_text": "ועתה לכה נא ארה לי את הע׳ הז׳ כי עצום ויאסוף אליו את בני עמון ועמל׳",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "וילך ויך את יש׳ וירש ויהי אחרי כן באו בני מואב ובני עמון ועמהם מהעמונ׳",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "וילך‿ויך את יש׳ וירש ויהי אחרי‿כן באו בני מואב ובני עמון ועמהם מהעמונ׳",
       "letters_len": 68,
       "line_in_column": 3,
+      "original_draft_gt_text": "וילך ויך את יש׳ וירש ויהי אחרי כן באו בני מואב ובני עמון ועמהם מהעמונ׳",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם)",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם",
       "letters_len": 57,
       "line_in_column": 4,
+      "original_draft_gt_text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לא קידמו)",
       "column": 1,
       "diplomatic_marks": [
         "DIVINE_NAME:ייי"
       ],
-      "gt_text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:ייי] על דבר אשר לא קידמו",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:יי] על דבר אשר לא‿קידמו",
       "letters_len": 59,
       "line_in_column": 5,
+      "original_draft_gt_text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:ייי] על דבר אשר לא קידמו",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "gt_text": "וכי לא קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "וכי לא‿קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
       "letters_len": 66,
       "line_in_column": 6,
+      "original_draft_gt_text": "וכי לא קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות",
       "reading_order": 6,
       "region_type": "Main"
     },
@@ -229,35 +273,58 @@
       "diplomatic_marks": [
         "DIVINE_NAME:ייי"
       ],
-      "gt_text": "[שם:ייי] וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה",
+      "gt_status": "unreviewed_draft",
+      "gt_text": "[שם:יי] וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה",
       "letters_len": 61,
       "line_in_column": 7,
+      "original_draft_gt_text": "[שם:ייי] וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ירמיה",
       "letters_len": 57,
       "line_in_column": 8,
+      "original_draft_gt_text": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ירמיה",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: אמ׳ הנה ימים באים נאם יי והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל)",
       "column": 1,
       "diplomatic_marks": [
         "DIVINE_NAME:ייי"
       ],
-      "gt_text": "אמ׳ הנה ימים באים נאם [שם:ייי] והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "אמ׳ הנה ימים באים נאם [שם:יי] והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
       "letters_len": 63,
       "line_in_column": 9,
+      "original_draft_gt_text": "אמ׳ הנה ימים באים נאם [שם:ייי] והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ADD_OPEN",
@@ -265,13 +332,24 @@
         "DEL_OPEN",
         "DEL_CLOSE"
       ],
-      "gt_text": "שממ׳ ובנ׳ בא׳ תיצ׳ יחזקא׳ אמ׳ לבני קדם על בני עמון את׳ למור׳ למען לא <תזכר> {ישבו}",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "שממ׳ ובנ׳ בא תיצ׳ יחזקא׳ אמ׳ לבני קדם ⟨ע⟩לבני עמון נת׳ למור׳ למען לא ⟨תזכר⟩ ישבנ׳",
       "letters_len": 70,
       "line_in_column": 10,
+      "original_draft_gt_text": "שממ׳ ובנ׳ בא׳ תיצ׳ יחזקא׳ אמ׳ לבני קדם על בני עמון את׳ למור׳ למען לא <תזכר> {ישבו}",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: <בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני יי צפניה אמ׳ לכן)",
       "column": 1,
@@ -280,9 +358,12 @@
         "ADD_CLOSE",
         "DIVINE_NAME:ייי"
       ],
-      "gt_text": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני [שם:ייי] צפניה אמ׳ לכן",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "<בנ׳> עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני [שם:יי] צפניה אמ׳‿לכן",
       "letters_len": 65,
       "line_in_column": 11,
+      "original_draft_gt_text": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני [שם:ייי] צפניה אמ׳ לכן",
       "reading_order": 11,
       "region_type": "Main"
     },
@@ -293,27 +374,33 @@
       "diplomatic_marks": [
         "DIVINE_NAME:ייי"
       ],
-      "gt_text": "חי אני נאם [שם:ייי] צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
+      "gt_status": "unreviewed_draft",
+      "gt_text": "חי אני נאם [שם:יי] צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
       "letters_len": 62,
       "line_in_column": 12,
+      "original_draft_gt_text": "חי אני נאם [שם:ייי] צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר׳ טוביה בר",
       "letters_len": 59,
       "line_in_column": 13,
+      "original_draft_gt_text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר׳ טוביה בר",
       "reading_order": 13,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יצחק אמ׳ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את",
       "letters_len": 61,
       "line_in_column": 14,
+      "original_draft_gt_text": "יצחק אמ׳ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את",
       "reading_order": 14,
       "region_type": "Main"
     },
@@ -322,27 +409,47 @@
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: שתי בנתיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה)",
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "שתי בנותיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה",
       "letters_len": 60,
       "line_in_column": 15,
+      "original_draft_gt_text": "שתי בנותיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה",
       "reading_order": 15,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "העמונית אמר יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום",
       "letters_len": 52,
       "line_in_column": 16,
+      "original_draft_gt_text": "העמונית אמר יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום",
       "reading_order": 16,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר׳ ברכיה בש׳ ר׳ יודן בר",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ויהי‿ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש׳ ר יודן בר",
       "letters_len": 65,
       "line_in_column": 17,
+      "original_draft_gt_text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר׳ ברכיה בש׳ ר׳ יודן בר",
       "reading_order": 17,
       "region_type": "Main"
     },
@@ -351,9 +458,11 @@
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמות של לוט לא)",
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמתו של לוט לא",
       "letters_len": 60,
       "line_in_column": 18,
+      "original_draft_gt_text": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמתו של לוט לא",
       "reading_order": 18,
       "region_type": "Main"
     },
@@ -362,18 +471,32 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ~",
       "letters_len": 58,
       "line_in_column": 19,
+      "original_draft_gt_text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ~",
       "reading_order": 19,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "לוט כך אמ׳ הקב״ה לאברהם לזרעך אתן את הארץ הזא׳ ואברהם פרדה",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "לוט כך אמ׳ הקב׳ה לאברהם לזרעך אתן את הארץ הזא ואברהם פרדה",
+      "letters_in_doubt": "word 6 final ך (short, tucked against ע); word 10 letter 1 ה/ח",
       "letters_len": 55,
       "line_in_column": 20,
+      "original_draft_gt_text": "לוט כך אמ׳ הקב״ה לאברהם לזרעך אתן את הארץ הזא׳ ואברהם פרדה",
       "reading_order": 20,
       "region_type": "Main"
     },
@@ -382,58 +505,95 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ~",
       "letters_len": 60,
       "line_in_column": 21,
+      "original_draft_gt_text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ~",
       "reading_order": 21,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: דידהון הינין אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת)",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "דידהון הינון אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "דידהון הינון אכלין אמ להן הקב׳ה כך אמרתי לזרעך אתן את האר׳ הזאת",
+      "letters_in_doubt": "word 4 ׳ absent?; word 9 final ך; word 12 letter 1 ה/ח",
       "letters_len": 61,
       "line_in_column": 22,
+      "original_draft_gt_text": "דידהון הינון אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת",
       "reading_order": 22,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: אימתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ)",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
+      "letters_in_doubt": "word spacing אז|יושב; final ה of מתוכה (ה/ח)",
       "letters_len": 58,
       "line_in_column": 23,
+      "original_draft_gt_text": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
       "reading_order": 23,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברם אל לוט אל נא תהי",
       "letters_len": 56,
       "line_in_column": 24,
+      "original_draft_gt_text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברם אל לוט אל נא תהי",
       "reading_order": 24,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר סימון כשם שהיה ריב בין",
       "letters_len": 63,
       "line_in_column": 25,
+      "original_draft_gt_text": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר סימון כשם שהיה ריב בין",
       "reading_order": 25,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה״ה ויאמר",
       "letters_len": 59,
       "line_in_column": 26,
+      "original_draft_gt_text": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה״ה ויאמר",
       "reading_order": 26,
       "region_type": "Main"
     }

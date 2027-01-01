@@ -1,0 +1,34 @@
+{
+  "folio_id": "bl-add-15423-21r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-15423-21r__rev_00000",
+      "line_id": "L001",
+      "diplomatic_gt_text": "חטאתי כי דלקת אחרי כי מששת את כל כלי מה מצאת מכל כלי ביתך",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "צ of מצאת has this hand's detached yod-like arm; ד of דלקת square; all clear at 3x"
+    },
+    {
+      "review_id": "bl-add-15423-21r__rev_00010",
+      "line_id": "L011",
+      "diplomatic_gt_text": "אשר ילדו ועתה לכה נכרתה ברית אני ואתה והיה לעד ביני ובינך",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "ד of לעד square-cornered; sof pasuq after ובינך not transcribed"
+    },
+    {
+      "review_id": "bl-add-15423-21r__rev_00016",
+      "line_id": "L017",
+      "diplomatic_gt_text": "עד ביני ובינך ויאמר לבן ליעקב הנה הגל הזה והנה המצבה אשר",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "word 1 letter 2 ד (angular corner, projection slight)",
+      "note": "Long bar at line end is the dilated roof of ר in אשר (continuous with the letter), not a separate filler, so no ~"
+    }
+  ]
+}

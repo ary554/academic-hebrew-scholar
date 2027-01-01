@@ -1,293 +1,325 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bl-add-26955-30r",
-  "manuscript_id": "BL_Add_MS_26955",
-  "folio": "30r",
-  "folio_verification_note": "Verified against OPenn master 12918_0060.jpg bearing top-left folio number '30'; frozen Italian clean_holdout manuscript.",
-  "tradition": "italian",
-  "script_style": "italian_square",
-  "passage": "Italian Mahzor — Aramaic Selichah ('ונימא קדמי דמרנא...') + incipit 'מוחץ ורופא ומלא'",
+  "bbox_source": "estimated_column_grid_for_review_crops_only",
   "columns": 1,
-  "vocalized_in_ms": true,
-  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
-  "source_master_sha256": "4b40ea1d77cf97c4823a3f501a574bf62144b65b39215ba3e35a912541795963",
+  "conventions_version": "5.1.1",
+  "folio": "30r",
+  "folio_id": "bl-add-26955-30r",
+  "folio_verification_note": "Verified against OPenn master 12918_0060.jpg bearing top-left folio number '30'; frozen Italian clean_holdout manuscript.",
+  "genre": "non_biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     4443,
     6088
   ],
-  "gt_status": "draft_agent_gt",
-  "verified_by": null,
-  "verified_date": null,
-  "review_minutes": null,
-  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 16,
+  "layout_status": "estimated",
   "lines": [
     {
-      "reading_order": 1,
-      "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
       "bbox": [
         760,
         620,
         4120,
         810
       ],
-      "gt_text": "ונימא קדמי דמרנא באין דין מלולא עצרה",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ונימא קדמי דמרנא באין דין מלולא עצרה",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 1,
+      "original_draft_gt_text": "ונימא קדמי דמרנא באין דין מלולא עצרה",
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
-      "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
       "bbox": [
         760,
         846,
         4120,
         1036
       ],
-      "gt_text": "בדיינא סגיאו חובנא עברו ראשנא זכו לית בנא",
-      "letters_len": 41,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "בדיינא סגיאו חובנא עברו ראשנא זכו לית בנא",
+      "layout_status": "estimated",
+      "letters_len": 41,
+      "line_in_column": 2,
+      "original_draft_gt_text": "בדיינא סגיאו חובנא עברו ראשנא זכו לית בנא",
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
-      "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
       "bbox": [
         760,
         1072,
         4120,
         1262
       ],
-      "gt_text": "לאגנא עלנא חרוב בית חיינא ויצדה מקדשנא",
-      "letters_len": 38,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "לאגנא עלנא חרוב בית חיינא ויצדה מקדשנא",
+      "layout_status": "estimated",
+      "letters_len": 38,
+      "line_in_column": 3,
+      "original_draft_gt_text": "לאגנא עלנא חרוב בית חיינא ויצדה מקדשנא",
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
-      "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
       "bbox": [
         760,
         1299,
         4120,
         1489
       ],
-      "gt_text": "גלן מארענא ומפתור אבונא תקפת עלנא יד",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "גלן מארענא ומפתור אבונא תקפת עלנא יד",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 4,
+      "original_draft_gt_text": "גלן מארענא ומפתור אבונא תקפת עלנא יד",
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
-      "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
       "bbox": [
         760,
         1525,
         4120,
         1715
       ],
-      "gt_text": "בעלי דבבנא למבלע יתנא כד חיין בנא ומטפשות",
-      "letters_len": 41,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "בעלי דבבנא למבלע יתנא כד חיין בנא ומטפשות",
+      "layout_status": "estimated",
+      "letters_len": 41,
+      "line_in_column": 5,
+      "original_draft_gt_text": "בעלי דבבנא למבלע יתנא כד חיין בנא ומטפשות",
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
-      "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
       "bbox": [
         760,
         1751,
         4120,
         1941
       ],
-      "gt_text": "לבנא לא אמריננא דמסגי חובנא הות כל דא ~",
-      "letters_len": 37,
+      "column": 1,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "לבנא לא אמריננא דמסגי חובנא הות כל דא ~",
+      "layout_status": "estimated",
+      "letters_len": 37,
+      "line_in_column": 6,
+      "original_draft_gt_text": "לבנא לא אמריננא דמסגי חובנא הות כל דא ~",
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
-      "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
       "bbox": [
         760,
         1978,
         4120,
         2168
       ],
-      "gt_text": "עלנא ומשנא לשנא חובין מוסיפנא ותקוף",
-      "letters_len": 35,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "עלנא ומשנא לשנא חובין מוסיפנא ותקוף",
+      "layout_status": "estimated",
+      "letters_len": 35,
+      "line_in_column": 7,
+      "original_draft_gt_text": "עלנא ומשנא לשנא חובין מוסיפנא ותקוף",
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
-      "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
       "bbox": [
         760,
         2204,
         4120,
         2394
       ],
-      "gt_text": "דננא ומשוך קצנא וכדו מטא זמננא דאתקין",
-      "letters_len": 37,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "דננא ומשוך קצנא וכדו מטא זמננא דאתקין",
+      "layout_status": "estimated",
+      "letters_len": 37,
+      "line_in_column": 8,
+      "original_draft_gt_text": "דננא ומשוך קצנא וכדו מטא זמננא דאתקין",
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
-      "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
       "bbox": [
         760,
         2430,
         4120,
         2620
       ],
-      "gt_text": "מרנא למפתח ספרנא כתב חושבנ<נ>א דיתא",
-      "letters_len": 33,
+      "column": 1,
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "מרנא למפתח ספרנא כתב חושבנ<נ>א דיתא",
+      "layout_status": "estimated",
+      "letters_len": 33,
+      "line_in_column": 9,
+      "original_draft_gt_text": "מרנא למפתח ספרנא כתב חושבנ<נ>א דיתא",
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
-      "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
       "bbox": [
         760,
         2656,
         4120,
         2846
       ],
-      "gt_text": "קומתננא ותבר לבנא מה ידעיננא דלית מששא",
-      "letters_len": 38,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "קומתננא ותבר לבנא מה ידעיננא דלית מששא",
+      "layout_status": "estimated",
+      "letters_len": 38,
+      "line_in_column": 10,
+      "original_draft_gt_text": "קומתננא ותבר לבנא מה ידעיננא דלית מששא",
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
-      "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
       "bbox": [
         760,
         2882,
         4120,
         3072
       ],
-      "gt_text": "בנא ואי בדינא אתית בהדן מרנא חבל עלנא",
-      "letters_len": 37,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "בנא ואי בדינא אתית בהדן מרנא חבל עלנא",
+      "layout_status": "estimated",
+      "letters_len": 37,
+      "line_in_column": 11,
+      "original_draft_gt_text": "בנא ואי בדינא אתית בהדן מרנא חבל עלנא",
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
-      "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
       "bbox": [
         760,
         3109,
         4120,
         3299
       ],
-      "gt_text": "מה הויא לנא כחדא כלנא נשמע קלנא ובמריר",
-      "letters_len": 38,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "מה הויא לנא כחדא כלנא נשמע קלנא ובמריר",
+      "layout_status": "estimated",
+      "letters_len": 38,
+      "line_in_column": 12,
+      "original_draft_gt_text": "מה הויא לנא כחדא כלנא נשמע קלנא ובמריר",
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
-      "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
       "bbox": [
         760,
         3335,
         4120,
         3525
       ],
-      "gt_text": "לבנא נצוח למרנא ונאמ׳ קדמוהי במטב פורקנא",
-      "letters_len": 39,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "לבנא נצוח למרנא ונאמ׳ קדמוהי במטב פורקנא",
+      "layout_status": "estimated",
+      "letters_len": 39,
+      "line_in_column": 13,
+      "original_draft_gt_text": "לבנא נצוח למרנא ונאמ׳ קדמוהי במטב פורקנא",
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
-      "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
       "bbox": [
         760,
         3561,
         4120,
         3751
       ],
-      "gt_text": "חטינן ומרדנן ולתרעך הדרנא אל מרומא",
-      "letters_len": 34,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "חטינן ומרדנן ולתרעך הדרנא אל מרומא",
+      "layout_status": "estimated",
+      "letters_len": 34,
+      "line_in_column": 14,
+      "original_draft_gt_text": "חטינן ומרדנן ולתרעך הדרנא אל מרומא",
+      "reading_order": 14,
+      "region_type": "Main"
     },
     {
-      "reading_order": 15,
-      "column": 1,
-      "line_in_column": 15,
-      "region_type": "Main",
       "bbox": [
         760,
         3788,
         4120,
         3978
       ],
-      "gt_text": "קבל צלותנא ותתרצי בנא ושמע קלנא וקרע",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "קבל צלותנא ותתרצי בנא ושמע קלנא וקרע",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 15,
+      "original_draft_gt_text": "קבל צלותנא ותתרצי בנא ושמע קלנא וקרע",
+      "reading_order": 15,
+      "region_type": "Main"
     },
     {
-      "reading_order": 16,
-      "column": 1,
-      "line_in_column": 16,
-      "region_type": "Main",
       "bbox": [
         760,
         4014,
         4120,
         4204
       ],
-      "gt_text": "לנא שטרי חובנא מוחץ ורופא ומלא",
-      "letters_len": 30,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "לנא שטרי חובנא מוחץ ורופא ומלא",
+      "layout_status": "estimated",
+      "letters_len": 30,
+      "line_in_column": 16,
+      "original_draft_gt_text": "לנא שטרי חובנא מוחץ ורופא ומלא",
+      "reading_order": 16,
+      "region_type": "Main"
     }
   ],
-  "layout_status": "estimated",
-  "bbox_source": "estimated_column_grid_for_review_crops_only",
-  "genre": "non_biblical",
+  "manuscript_id": "BL_Add_MS_26955",
+  "passage": "Italian Mahzor — Aramaic Selichah ('ונימא קדמי דמרנא...') + incipit 'מוחץ ורופא ומלא'",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "italian_square",
+  "source_master_sha256": "4b40ea1d77cf97c4823a3f501a574bf62144b65b39215ba3e35a912541795963",
+  "source_master_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
+  "split": "clean_holdout",
   "subgenre": "liturgy_mahzor",
-  "split": "clean_holdout"
+  "tradition": "italian",
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "verified_by": null,
+  "verified_date": null,
+  "verified_gt_lines": 16,
+  "vocalized_in_ms": true
 }

@@ -1,0 +1,61 @@
+{
+  "folio_id": "bl-add-15423-20r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-15423-20r__rev_00013",
+      "line_id": "L014",
+      "diplomatic_gt_text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו ⟦כת⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "word 5 last letter ד (square corner, faint projection)",
+      "note": "Line-end כת is unvocalized while the whole line is pointed, and the next line continues כתמול: it is anticipation ⟦⟧. את and פני only maqaf-close, not fused"
+    },
+    {
+      "review_id": "bl-add-15423-20r__rev_00017",
+      "line_id": "L018",
+      "diplomatic_gt_text": "שלשם ואלהי אבי היה עמדי ואתנה ידעתן כי בכל כחי עבדתי את",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "ד in עמדי/ידעתן square-cornered vs rounded ר; sof pasuq after עמדי not transcribed"
+    },
+    {
+      "review_id": "bl-add-15423-20r__rev_00020",
+      "line_id": "L021",
+      "diplomatic_gt_text": "נקדים ואם כה יאמר עקדים יהיה שכרך וילדו כל הצאן עקדים",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "line end: dilated final ם vs filler",
+      "note": "Long bar at line end is the stretched roof of the final ם of עקדים (attached, same stroke), i.e. a dilated letter, not a separate filler mark, so no ~ (draft's ~ dropped). Tiny mark at the margin rule outside the text block ignored"
+    },
+    {
+      "review_id": "bl-add-15423-20r__rev_00021",
+      "line_id": "L022",
+      "diplomatic_gt_text": "ויצל אלהים את מקנה אביכם ויתן לי ויהי בעת יחם הצאן ואשא עיני",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "צ in this hand has a detached yod-like right arm (engines read י+כ); clear at 3x"
+    },
+    {
+      "review_id": "bl-add-15423-20r__rev_00022",
+      "line_id": "L023",
+      "diplomatic_gt_text": "וארא בחלום והנה העתדים העלים על הצאן עקדים נקדים וברדים",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "ד/ר in העתדים, עקדים, נקדים, וברדים",
+      "note": "ד with small right projection vs rounded ר in וברדים; consistent but the contrast is slight in this worn black ink"
+    },
+    {
+      "review_id": "bl-add-15423-20r__rev_00024",
+      "line_id": "L025",
+      "diplomatic_gt_text": "וראה כל העתדים העלים על הצאן עקדים נקדים וברדים כי ראיתי את",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "ד/ר in העתדים, עקדים, נקדים, וברדים",
+      "note": "Same ד/ר contrast as L023; ר of וברדים rounded, following ד square"
+    }
+  ]
+}

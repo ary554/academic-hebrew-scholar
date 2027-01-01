@@ -15,16 +15,16 @@
     {
       "column": 2,
       "crop_region": {
-        "h": 391,
+        "h": 415,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2916,
-        "target_y_rel": 0.4015,
-        "w": 968,
-        "x": 1412,
-        "y": 1213
+        "target_h_rel": 0.2747,
+        "target_y_rel": 0.4072,
+        "w": 998,
+        "x": 1388,
+        "y": 1201
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1213,968,391/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1201,998,415/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L048",
       "line_in_column": 6,
@@ -56,24 +56,24 @@
       "review_id": "rev_00047",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.2916,
-        "y": 0.4015
+        "h": 0.2747,
+        "y": 0.4072
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 405,
+        "h": 429,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2815,
-        "target_y_rel": 0.358,
-        "w": 1001,
-        "x": 2521,
-        "y": 4780
+        "target_h_rel": 0.2657,
+        "target_y_rel": 0.366,
+        "w": 1018,
+        "x": 2509,
+        "y": 4768
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2521,4780,1001,405/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4768,1018,429/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L040",
       "line_in_column": 40,
@@ -105,24 +105,24 @@
       "review_id": "rev_00039",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2815,
-        "y": 0.358
+        "h": 0.2657,
+        "y": 0.366
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 406,
+        "h": 430,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.298,
-        "target_y_rel": 0.3571,
-        "w": 1001,
-        "x": 2528,
-        "y": 1842
+        "target_h_rel": 0.2814,
+        "target_y_rel": 0.3651,
+        "w": 1018,
+        "x": 2509,
+        "y": 1830
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1842,1001,406/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,1830,1018,430/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L011",
       "line_in_column": 11,
@@ -150,24 +150,24 @@
       "review_id": "rev_00010",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.298,
-        "y": 0.3571
+        "h": 0.2814,
+        "y": 0.3651
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 407,
+        "h": 439,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3857,
-        "target_y_rel": 0.317,
-        "w": 921,
-        "x": 335,
-        "y": 2532
+        "target_h_rel": 0.3576,
+        "target_y_rel": 0.3303,
+        "w": 955,
+        "x": 305,
+        "y": 2516
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2532,921,407/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,2516,955,439/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L103",
       "line_in_column": 20,
@@ -203,24 +203,24 @@
       "review_id": "rev_00102",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3857,
-        "y": 0.317
+        "h": 0.3576,
+        "y": 0.3303
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 427,
+        "h": 455,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3255,
-        "target_y_rel": 0.3255,
-        "w": 968,
-        "x": 1412,
-        "y": 2322
+        "target_h_rel": 0.3055,
+        "target_y_rel": 0.3363,
+        "w": 998,
+        "x": 1388,
+        "y": 2308
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2322,968,427/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2308,998,455/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L059",
       "line_in_column": 17,
@@ -252,24 +252,24 @@
       "review_id": "rev_00058",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3255,
-        "y": 0.3255
+        "h": 0.3055,
+        "y": 0.3363
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 391,
+        "h": 417,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3376,
-        "target_y_rel": 0.3504,
-        "w": 994,
-        "x": 2528,
-        "y": 3961
+        "target_h_rel": 0.3165,
+        "target_y_rel": 0.3597,
+        "w": 1018,
+        "x": 2509,
+        "y": 3948
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3961,994,391/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3948,1018,417/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L032",
       "line_in_column": 32,
@@ -305,24 +305,24 @@
       "review_id": "rev_00031",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3376,
-        "y": 0.3504
+        "h": 0.3165,
+        "y": 0.3597
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 414,
+        "h": 440,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3261,
-        "target_y_rel": 0.3502,
-        "w": 924,
-        "x": 321,
-        "y": 4035
+        "target_h_rel": 0.3068,
+        "target_y_rel": 0.3591,
+        "w": 955,
+        "x": 305,
+        "y": 4022
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,4035,924,414/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4022,955,440/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L118",
       "line_in_column": 35,
@@ -358,24 +358,24 @@
       "review_id": "rev_00117",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3261,
-        "y": 0.3502
+        "h": 0.3068,
+        "y": 0.3591
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 405,
+        "h": 431,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3259,
-        "target_y_rel": 0.3358,
-        "w": 994,
-        "x": 2528,
-        "y": 3858
+        "target_h_rel": 0.3063,
+        "target_y_rel": 0.3457,
+        "w": 1018,
+        "x": 2509,
+        "y": 3845
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3858,994,405/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3845,1018,431/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L031",
       "line_in_column": 31,
@@ -411,24 +411,24 @@
       "review_id": "rev_00030",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3259,
-        "y": 0.3358
+        "h": 0.3063,
+        "y": 0.3457
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 386,
+        "h": 410,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3031,
-        "target_y_rel": 0.3705,
-        "w": 910,
-        "x": 335,
-        "y": 3545
+        "target_h_rel": 0.2854,
+        "target_y_rel": 0.378,
+        "w": 955,
+        "x": 305,
+        "y": 3533
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3545,910,386/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,3533,955,410/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L113",
       "line_in_column": 30,
@@ -460,24 +460,24 @@
       "review_id": "rev_00112",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3031,
-        "y": 0.3705
+        "h": 0.2854,
+        "y": 0.378
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 559,
+        "h": 593,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3077,
-        "target_y_rel": 0.2612,
-        "w": 998,
-        "x": 2524,
-        "y": 4975
+        "target_h_rel": 0.2901,
+        "target_y_rel": 0.2749,
+        "w": 1018,
+        "x": 2509,
+        "y": 4958
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2524,4975,998,559/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4958,1018,593/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L042",
       "line_in_column": 42,
@@ -503,38 +503,38 @@
       "review_id": "rev_00041",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3077,
-        "y": 0.2612
+        "h": 0.2901,
+        "y": 0.2749
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 518,
+        "h": 422,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2471,
-        "target_y_rel": 0.1081,
-        "w": 910,
-        "x": 335,
-        "y": 2922
+        "target_h_rel": 0.3104,
+        "target_y_rel": 0.3436,
+        "w": 955,
+        "x": 305,
+        "y": 3230
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2922,910,518/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,3230,955,422/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L110",
       "line_in_column": 27,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L111",
       "next_line_start_crop_region": {
-        "h": 200,
+        "h": 195,
         "img_h": 6516,
         "img_w": 4816,
-        "w": 313,
-        "x": 685,
-        "y": 3241
+        "w": 465,
+        "x": 778,
+        "y": 3443
       },
-      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/685,3241,313,200/full/0/default.jpg",
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/778,3443,465,195/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -552,24 +552,24 @@
       "review_id": "rev_00109",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2471,
-        "y": 0.1081
+        "h": 0.3104,
+        "y": 0.3436
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 392,
+        "h": 414,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.301,
-        "target_y_rel": 0.3418,
-        "w": 994,
-        "x": 2528,
-        "y": 2673
+        "target_h_rel": 0.285,
+        "target_y_rel": 0.3502,
+        "w": 1018,
+        "x": 2509,
+        "y": 2662
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2673,994,392/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2662,1018,414/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L019",
       "line_in_column": 19,
@@ -597,24 +597,24 @@
       "review_id": "rev_00018",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.301,
-        "y": 0.3418
+        "h": 0.285,
+        "y": 0.3502
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 403,
+        "h": 429,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3176,
-        "target_y_rel": 0.3896,
-        "w": 964,
-        "x": 1412,
-        "y": 3941
+        "target_h_rel": 0.2984,
+        "target_y_rel": 0.3963,
+        "w": 998,
+        "x": 1388,
+        "y": 3928
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3941,964,403/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,3928,998,429/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L073",
       "line_in_column": 31,
@@ -642,24 +642,24 @@
       "review_id": "rev_00072",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3176,
-        "y": 0.3896
+        "h": 0.2984,
+        "y": 0.3963
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 383,
+        "h": 407,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3238,
-        "target_y_rel": 0.295,
-        "w": 968,
-        "x": 1412,
-        "y": 1339
+        "target_h_rel": 0.3047,
+        "target_y_rel": 0.3071,
+        "w": 998,
+        "x": 1388,
+        "y": 1327
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1339,968,383/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1327,998,407/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L049",
       "line_in_column": 7,
@@ -695,24 +695,24 @@
       "review_id": "rev_00048",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3238,
-        "y": 0.295
+        "h": 0.3047,
+        "y": 0.3071
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 533,
+        "h": 565,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2946,
-        "target_y_rel": 0.4128,
-        "w": 1001,
-        "x": 2528,
-        "y": 497
+        "target_h_rel": 0.2779,
+        "target_y_rel": 0.4177,
+        "w": 1018,
+        "x": 2509,
+        "y": 481
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,497,1001,533/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,481,1018,565/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L001",
       "line_in_column": 1,
@@ -748,24 +748,24 @@
       "review_id": "rev_00000",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2946,
-        "y": 0.4128
+        "h": 0.2779,
+        "y": 0.4177
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 409,
+        "h": 437,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3399,
-        "target_y_rel": 0.3301,
-        "w": 994,
-        "x": 2528,
-        "y": 3546
+        "target_h_rel": 0.3181,
+        "target_y_rel": 0.341,
+        "w": 1018,
+        "x": 2509,
+        "y": 3532
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3546,994,409/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3532,1018,437/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L028",
       "line_in_column": 28,
@@ -797,24 +797,24 @@
       "review_id": "rev_00027",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3399,
-        "y": 0.3301
+        "h": 0.3181,
+        "y": 0.341
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 438,
+        "h": 466,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3174,
-        "target_y_rel": 0.2922,
-        "w": 998,
-        "x": 2524,
-        "y": 4890
+        "target_h_rel": 0.2983,
+        "target_y_rel": 0.3047,
+        "w": 1018,
+        "x": 2509,
+        "y": 4876
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2524,4890,998,438/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4876,1018,466/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L041",
       "line_in_column": 41,
@@ -850,24 +850,24 @@
       "review_id": "rev_00040",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3174,
-        "y": 0.2922
+        "h": 0.2983,
+        "y": 0.3047
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 526,
+        "h": 558,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2928,
-        "target_y_rel": 0.4791,
-        "w": 1001,
-        "x": 2528,
-        "y": 1620
+        "target_h_rel": 0.276,
+        "target_y_rel": 0.4803,
+        "w": 1018,
+        "x": 2509,
+        "y": 1604
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1620,1001,526/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,1604,1018,558/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L010",
       "line_in_column": 10,
@@ -895,24 +895,24 @@
       "review_id": "rev_00009",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.2928,
-        "y": 0.4791
+        "h": 0.276,
+        "y": 0.4803
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 402,
+        "h": 432,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3706,
-        "target_y_rel": 0.2886,
-        "w": 942,
-        "x": 303,
-        "y": 4667
+        "target_h_rel": 0.3449,
+        "target_y_rel": 0.3032,
+        "w": 956,
+        "x": 304,
+        "y": 4652
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4667,942,402/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/304,4652,956,432/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L124",
       "line_in_column": 41,
@@ -948,24 +948,24 @@
       "review_id": "rev_00123",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3706,
-        "y": 0.2886
+        "h": 0.3449,
+        "y": 0.3032
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 416,
+        "h": 444,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3341,
-        "target_y_rel": 0.3149,
-        "w": 910,
-        "x": 335,
-        "y": 4145
+        "target_h_rel": 0.3131,
+        "target_y_rel": 0.3266,
+        "w": 955,
+        "x": 305,
+        "y": 4131
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4145,910,416/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4131,955,444/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L119",
       "line_in_column": 36,
@@ -1001,24 +1001,24 @@
       "review_id": "rev_00118",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3341,
-        "y": 0.3149
+        "h": 0.3131,
+        "y": 0.3266
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 371,
+        "h": 395,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3261,
-        "target_y_rel": 0.3612,
-        "w": 964,
-        "x": 1412,
-        "y": 1835
+        "target_h_rel": 0.3063,
+        "target_y_rel": 0.3696,
+        "w": 998,
+        "x": 1388,
+        "y": 1823
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1835,964,371/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1823,998,395/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L054",
       "line_in_column": 12,
@@ -1050,24 +1050,24 @@
       "review_id": "rev_00053",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3261,
-        "y": 0.3612
+        "h": 0.3063,
+        "y": 0.3696
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 384,
+        "h": 408,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3151,
-        "target_y_rel": 0.3646,
-        "w": 964,
-        "x": 1412,
-        "y": 4589
+        "target_h_rel": 0.2966,
+        "target_y_rel": 0.3725,
+        "w": 998,
+        "x": 1388,
+        "y": 4577
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4589,964,384/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4577,998,408/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L079",
       "line_in_column": 37,
@@ -1103,24 +1103,24 @@
       "review_id": "rev_00078",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3151,
-        "y": 0.3646
+        "h": 0.2966,
+        "y": 0.3725
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 416,
+        "h": 444,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3341,
-        "target_y_rel": 0.3413,
-        "w": 1005,
-        "x": 2517,
-        "y": 4462
+        "target_h_rel": 0.3131,
+        "target_y_rel": 0.3514,
+        "w": 1018,
+        "x": 2509,
+        "y": 4448
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4462,1005,416/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4448,1018,444/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L037",
       "line_in_column": 37,
@@ -1156,24 +1156,24 @@
       "review_id": "rev_00036",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3341,
-        "y": 0.3413
+        "h": 0.3131,
+        "y": 0.3514
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 538,
+        "h": 570,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2974,
-        "target_y_rel": 0.2862,
-        "w": 989,
-        "x": 1387,
-        "y": 4982
+        "target_h_rel": 0.2807,
+        "target_y_rel": 0.2982,
+        "w": 998,
+        "x": 1388,
+        "y": 4966
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4982,989,538/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4966,998,570/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L083",
       "line_in_column": 41,
@@ -1199,24 +1199,24 @@
       "review_id": "rev_00082",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2974,
-        "y": 0.2862
+        "h": 0.2807,
+        "y": 0.2982
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 404,
+        "h": 428,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2896,
-        "target_y_rel": 0.3366,
-        "w": 964,
-        "x": 1412,
-        "y": 2853
+        "target_h_rel": 0.2734,
+        "target_y_rel": 0.3458,
+        "w": 998,
+        "x": 1388,
+        "y": 2841
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2853,964,404/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2841,998,428/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L064",
       "line_in_column": 22,
@@ -1252,24 +1252,24 @@
       "review_id": "rev_00063",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2896,
-        "y": 0.3366
+        "h": 0.2734,
+        "y": 0.3458
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 387,
+        "h": 413,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3411,
-        "target_y_rel": 0.3721,
-        "w": 994,
-        "x": 2528,
-        "y": 2039
+        "target_h_rel": 0.3196,
+        "target_y_rel": 0.3801,
+        "w": 1018,
+        "x": 2509,
+        "y": 2026
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2039,994,387/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2026,1018,413/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L013",
       "line_in_column": 13,
@@ -1305,24 +1305,24 @@
       "review_id": "rev_00012",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3411,
-        "y": 0.3721
+        "h": 0.3196,
+        "y": 0.3801
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 408,
+        "h": 434,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3064,
-        "target_y_rel": 0.3627,
-        "w": 975,
-        "x": 1412,
-        "y": 697
+        "target_h_rel": 0.288,
+        "target_y_rel": 0.371,
+        "w": 998,
+        "x": 1388,
+        "y": 684
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,697,975,408/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,684,998,434/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L044",
       "line_in_column": 2,
@@ -1358,24 +1358,24 @@
       "review_id": "rev_00043",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3064,
-        "y": 0.3627
+        "h": 0.288,
+        "y": 0.371
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 393,
+        "h": 419,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3435,
-        "target_y_rel": 0.3053,
-        "w": 994,
-        "x": 2528,
-        "y": 3461
+        "target_h_rel": 0.3222,
+        "target_y_rel": 0.3174,
+        "w": 1018,
+        "x": 2509,
+        "y": 3448
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3461,994,393/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3448,1018,419/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L027",
       "line_in_column": 27,
@@ -1411,24 +1411,24 @@
       "review_id": "rev_00026",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3435,
-        "y": 0.3053
+        "h": 0.3222,
+        "y": 0.3174
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 380,
+        "h": 404,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3263,
-        "target_y_rel": 0.2895,
-        "w": 910,
-        "x": 335,
-        "y": 3760
+        "target_h_rel": 0.3069,
+        "target_y_rel": 0.302,
+        "w": 955,
+        "x": 305,
+        "y": 3748
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3760,910,380/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,3748,955,404/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L115",
       "line_in_column": 32,
@@ -1460,24 +1460,24 @@
       "review_id": "rev_00114",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3263,
-        "y": 0.2895
+        "h": 0.3069,
+        "y": 0.302
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 414,
+        "h": 444,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3527,
-        "target_y_rel": 0.3019,
-        "w": 964,
-        "x": 1412,
-        "y": 3848
+        "target_h_rel": 0.3288,
+        "target_y_rel": 0.3153,
+        "w": 998,
+        "x": 1388,
+        "y": 3833
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3848,964,414/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,3833,998,444/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L072",
       "line_in_column": 30,
@@ -1509,24 +1509,24 @@
       "review_id": "rev_00071",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3527,
-        "y": 0.3019
+        "h": 0.3288,
+        "y": 0.3153
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 414,
+        "h": 442,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3285,
-        "target_y_rel": 0.3406,
-        "w": 964,
-        "x": 1412,
-        "y": 2541
+        "target_h_rel": 0.3077,
+        "target_y_rel": 0.3507,
+        "w": 998,
+        "x": 1388,
+        "y": 2527
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2541,964,414/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2527,998,442/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L061",
       "line_in_column": 19,
@@ -1562,24 +1562,24 @@
       "review_id": "rev_00060",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3285,
-        "y": 0.3406
+        "h": 0.3077,
+        "y": 0.3507
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 510,
+        "h": 538,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2804,
-        "target_y_rel": 0.251,
-        "w": 994,
-        "x": 2528,
-        "y": 1227
+        "target_h_rel": 0.2658,
+        "target_y_rel": 0.2639,
+        "w": 1018,
+        "x": 2509,
+        "y": 1213
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1227,994,510/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,1213,1018,538/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L007",
       "line_in_column": 7,
@@ -1607,24 +1607,24 @@
       "review_id": "rev_00006",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2804,
-        "y": 0.251
+        "h": 0.2658,
+        "y": 0.2639
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 377,
+        "h": 399,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2944,
-        "target_y_rel": 0.4058,
-        "w": 1001,
-        "x": 2528,
-        "y": 824
+        "target_h_rel": 0.2782,
+        "target_y_rel": 0.411,
+        "w": 1018,
+        "x": 2509,
+        "y": 813
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,824,1001,377/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,813,1018,399/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L003",
       "line_in_column": 3,
@@ -1652,24 +1652,24 @@
       "review_id": "rev_00002",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2944,
-        "y": 0.4058
+        "h": 0.2782,
+        "y": 0.411
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 391,
+        "h": 419,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3555,
-        "target_y_rel": 0.3197,
-        "w": 1005,
-        "x": 2517,
-        "y": 4683
+        "target_h_rel": 0.3317,
+        "target_y_rel": 0.3317,
+        "w": 1018,
+        "x": 2509,
+        "y": 4669
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4683,1005,391/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4669,1018,419/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L039",
       "line_in_column": 39,
@@ -1701,24 +1701,24 @@
       "review_id": "rev_00038",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3555,
-        "y": 0.3197
+        "h": 0.3317,
+        "y": 0.3317
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 391,
+        "h": 415,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2916,
-        "target_y_rel": 0.3171,
-        "w": 994,
-        "x": 2528,
-        "y": 2155
+        "target_h_rel": 0.2747,
+        "target_y_rel": 0.3277,
+        "w": 1018,
+        "x": 2509,
+        "y": 2143
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2155,994,391/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2143,1018,415/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L014",
       "line_in_column": 14,
@@ -1754,24 +1754,24 @@
       "review_id": "rev_00013",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2916,
-        "y": 0.3171
+        "h": 0.2747,
+        "y": 0.3277
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 409,
+        "h": 435,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3154,
-        "target_y_rel": 0.3203,
-        "w": 924,
-        "x": 321,
-        "y": 3938
+        "target_h_rel": 0.2966,
+        "target_y_rel": 0.331,
+        "w": 955,
+        "x": 305,
+        "y": 3925
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,3938,924,409/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,3925,955,435/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L117",
       "line_in_column": 34,
@@ -1807,24 +1807,24 @@
       "review_id": "rev_00116",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3154,
-        "y": 0.3203
+        "h": 0.2966,
+        "y": 0.331
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 664,
+        "h": 710,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3434,
-        "target_y_rel": 0.2636,
-        "w": 994,
-        "x": 2528,
-        "y": 1298
+        "target_h_rel": 0.3211,
+        "target_y_rel": 0.2789,
+        "w": 1018,
+        "x": 2509,
+        "y": 1275
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1298,994,664/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,1275,1018,710/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L008",
       "line_in_column": 8,
@@ -1856,24 +1856,24 @@
       "review_id": "rev_00007",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3434,
-        "y": 0.2636
+        "h": 0.3211,
+        "y": 0.2789
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 365,
+        "h": 389,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3397,
-        "target_y_rel": 0.3014,
-        "w": 964,
-        "x": 1412,
-        "y": 2041
+        "target_h_rel": 0.3188,
+        "target_y_rel": 0.3136,
+        "w": 998,
+        "x": 1388,
+        "y": 2029
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2041,964,365/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2029,998,389/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L056",
       "line_in_column": 14,
@@ -1909,24 +1909,24 @@
       "review_id": "rev_00055",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3397,
-        "y": 0.3014
+        "h": 0.3188,
+        "y": 0.3136
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 411,
+        "h": 439,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3309,
-        "target_y_rel": 0.326,
-        "w": 917,
-        "x": 328,
-        "y": 4463
+        "target_h_rel": 0.3098,
+        "target_y_rel": 0.3371,
+        "w": 955,
+        "x": 305,
+        "y": 4449
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/328,4463,917,411/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4449,955,439/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L122",
       "line_in_column": 39,
@@ -1958,24 +1958,24 @@
       "review_id": "rev_00121",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3309,
-        "y": 0.326
+        "h": 0.3098,
+        "y": 0.3371
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 380,
+        "h": 400,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2737,
-        "target_y_rel": 0.3579,
-        "w": 964,
-        "x": 1412,
-        "y": 4072
+        "target_h_rel": 0.26,
+        "target_y_rel": 0.365,
+        "w": 998,
+        "x": 1388,
+        "y": 4062
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4072,964,380/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4062,998,400/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L074",
       "line_in_column": 32,
@@ -2007,24 +2007,24 @@
       "review_id": "rev_00073",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2737,
-        "y": 0.3579
+        "h": 0.26,
+        "y": 0.365
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 397,
+        "h": 423,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3149,
-        "target_y_rel": 0.33,
-        "w": 964,
-        "x": 1412,
-        "y": 3753
+        "target_h_rel": 0.2955,
+        "target_y_rel": 0.3404,
+        "w": 998,
+        "x": 1388,
+        "y": 3740
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3753,964,397/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,3740,998,423/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L071",
       "line_in_column": 29,
@@ -2052,24 +2052,24 @@
       "review_id": "rev_00070",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3149,
-        "y": 0.33
+        "h": 0.2955,
+        "y": 0.3404
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 420,
+        "h": 448,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.35,
-        "target_y_rel": 0.3262,
-        "w": 1015,
-        "x": 2507,
-        "y": 4360
+        "target_h_rel": 0.3281,
+        "target_y_rel": 0.3371,
+        "w": 1018,
+        "x": 2509,
+        "y": 4346
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4360,1015,420/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4346,1018,448/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L036",
       "line_in_column": 36,
@@ -2101,24 +2101,24 @@
       "review_id": "rev_00035",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.35,
-        "y": 0.3262
+        "h": 0.3281,
+        "y": 0.3371
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 493,
+        "h": 521,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2759,
-        "target_y_rel": 0.2576,
-        "w": 971,
-        "x": 1412,
-        "y": 811
+        "target_h_rel": 0.261,
+        "target_y_rel": 0.2706,
+        "w": 998,
+        "x": 1388,
+        "y": 797
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,811,971,493/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,797,998,521/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L045",
       "line_in_column": 3,
@@ -2154,24 +2154,24 @@
       "review_id": "rev_00044",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2759,
-        "y": 0.2576
+        "h": 0.261,
+        "y": 0.2706
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 399,
+        "h": 425,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3208,
-        "target_y_rel": 0.3584,
-        "w": 964,
-        "x": 1412,
-        "y": 2650
+        "target_h_rel": 0.3012,
+        "target_y_rel": 0.3671,
+        "w": 998,
+        "x": 1388,
+        "y": 2637
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2650,964,399/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2637,998,425/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L062",
       "line_in_column": 20,
@@ -2203,24 +2203,24 @@
       "review_id": "rev_00061",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3208,
-        "y": 0.3584
+        "h": 0.3012,
+        "y": 0.3671
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 504,
+        "h": 532,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2698,
-        "target_y_rel": 0.3532,
-        "w": 910,
-        "x": 335,
-        "y": 4884
+        "target_h_rel": 0.2556,
+        "target_y_rel": 0.3609,
+        "w": 955,
+        "x": 305,
+        "y": 4870
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4884,910,504/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4870,955,532/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L126",
       "line_in_column": 43,
@@ -2234,24 +2234,24 @@
       "review_id": "rev_00125",
       "review_mode": "full_line_audit",
       "target_rel": {
-        "h": 0.2698,
-        "y": 0.3532
+        "h": 0.2556,
+        "y": 0.3609
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 495,
+        "h": 519,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2303,
-        "target_y_rel": 0.4889,
-        "w": 978,
-        "x": 1398,
-        "y": 3542
+        "target_h_rel": 0.2197,
+        "target_y_rel": 0.4894,
+        "w": 998,
+        "x": 1388,
+        "y": 3530
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1398,3542,978,495/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,3530,998,519/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L070",
       "line_in_column": 28,
@@ -2279,24 +2279,24 @@
       "review_id": "rev_00069",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2303,
-        "y": 0.4889
+        "h": 0.2197,
+        "y": 0.4894
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 399,
+        "h": 427,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3409,
-        "target_y_rel": 0.3434,
-        "w": 994,
-        "x": 2528,
-        "y": 2866
+        "target_h_rel": 0.3185,
+        "target_y_rel": 0.3536,
+        "w": 1018,
+        "x": 2509,
+        "y": 2852
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2866,994,399/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2852,1018,427/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L021",
       "line_in_column": 21,
@@ -2332,24 +2332,24 @@
       "review_id": "rev_00020",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3409,
-        "y": 0.3434
+        "h": 0.3185,
+        "y": 0.3536
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 380,
+        "h": 406,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3289,
-        "target_y_rel": 0.3079,
-        "w": 994,
-        "x": 2528,
-        "y": 3264
+        "target_h_rel": 0.3079,
+        "target_y_rel": 0.3202,
+        "w": 1018,
+        "x": 2509,
+        "y": 3251
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3264,994,380/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3251,1018,406/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L025",
       "line_in_column": 25,
@@ -2381,24 +2381,24 @@
       "review_id": "rev_00024",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3289,
-        "y": 0.3079
+        "h": 0.3079,
+        "y": 0.3202
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 400,
+        "h": 428,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3575,
-        "target_y_rel": 0.33,
-        "w": 994,
-        "x": 2528,
-        "y": 3645
+        "target_h_rel": 0.3341,
+        "target_y_rel": 0.3411,
+        "w": 1018,
+        "x": 2509,
+        "y": 3631
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3645,994,400/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3631,1018,428/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L029",
       "line_in_column": 29,
@@ -2426,24 +2426,24 @@
       "review_id": "rev_00028",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3575,
-        "y": 0.33
+        "h": 0.3341,
+        "y": 0.3411
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 389,
+        "h": 413,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3008,
-        "target_y_rel": 0.3676,
-        "w": 964,
-        "x": 1412,
-        "y": 3060
+        "target_h_rel": 0.2833,
+        "target_y_rel": 0.3753,
+        "w": 998,
+        "x": 1388,
+        "y": 3048
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3060,964,389/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,3048,998,413/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L066",
       "line_in_column": 24,
@@ -2475,24 +2475,24 @@
       "review_id": "rev_00065",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3008,
-        "y": 0.3676
+        "h": 0.2833,
+        "y": 0.3753
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 419,
+        "h": 445,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2983,
-        "target_y_rel": 0.3365,
-        "w": 921,
-        "x": 335,
-        "y": 2430
+        "target_h_rel": 0.2809,
+        "target_y_rel": 0.3461,
+        "w": 955,
+        "x": 305,
+        "y": 2417
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2430,921,419/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,2417,955,445/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L102",
       "line_in_column": 19,
@@ -2520,24 +2520,24 @@
       "review_id": "rev_00101",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.2983,
-        "y": 0.3365
+        "h": 0.2809,
+        "y": 0.3461
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 441,
+        "h": 469,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3152,
-        "target_y_rel": 0.3855,
-        "w": 1001,
-        "x": 2528,
-        "y": 682
+        "target_h_rel": 0.2964,
+        "target_y_rel": 0.3923,
+        "w": 1018,
+        "x": 2509,
+        "y": 668
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,682,1001,441/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,668,1018,469/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L002",
       "line_in_column": 2,
@@ -2573,24 +2573,24 @@
       "review_id": "rev_00001",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3152,
-        "y": 0.3855
+        "h": 0.2964,
+        "y": 0.3923
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 395,
+        "h": 421,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3089,
-        "target_y_rel": 0.3089,
-        "w": 968,
-        "x": 1412,
-        "y": 2235
+        "target_h_rel": 0.2898,
+        "target_y_rel": 0.3207,
+        "w": 998,
+        "x": 1388,
+        "y": 2222
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2235,968,395/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2222,998,421/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L058",
       "line_in_column": 16,
@@ -2626,24 +2626,24 @@
       "review_id": "rev_00057",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3089,
-        "y": 0.3089
+        "h": 0.2898,
+        "y": 0.3207
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 460,
+        "h": 486,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2935,
-        "target_y_rel": 0.2522,
-        "w": 964,
-        "x": 1412,
-        "y": 3169
+        "target_h_rel": 0.2778,
+        "target_y_rel": 0.2654,
+        "w": 998,
+        "x": 1388,
+        "y": 3156
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3169,964,460/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,3156,998,486/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L067",
       "line_in_column": 25,
@@ -2679,24 +2679,24 @@
       "review_id": "rev_00066",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2935,
-        "y": 0.2522
+        "h": 0.2778,
+        "y": 0.2654
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 358,
+        "h": 378,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2905,
-        "target_y_rel": 0.3603,
-        "w": 964,
-        "x": 1412,
-        "y": 1943
+        "target_h_rel": 0.2751,
+        "target_y_rel": 0.3677,
+        "w": 998,
+        "x": 1388,
+        "y": 1933
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1943,964,358/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1933,998,378/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L055",
       "line_in_column": 13,
@@ -2732,24 +2732,24 @@
       "review_id": "rev_00054",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2905,
-        "y": 0.3603
+        "h": 0.2751,
+        "y": 0.3677
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 629,
+        "h": 675,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3688,
-        "target_y_rel": 0.3863,
-        "w": 978,
-        "x": 1398,
-        "y": 3327
+        "target_h_rel": 0.3437,
+        "target_y_rel": 0.3941,
+        "w": 998,
+        "x": 1388,
+        "y": 3304
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1398,3327,978,629/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,3304,998,675/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L069",
       "line_in_column": 27,
@@ -2777,24 +2777,24 @@
       "review_id": "rev_00068",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3688,
-        "y": 0.3863
+        "h": 0.3437,
+        "y": 0.3941
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 492,
+        "h": 520,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3049,
-        "target_y_rel": 0.4268,
-        "w": 910,
-        "x": 335,
-        "y": 521
+        "target_h_rel": 0.2885,
+        "target_y_rel": 0.4308,
+        "w": 955,
+        "x": 305,
+        "y": 507
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,521,910,492/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,507,955,520/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L084",
       "line_in_column": 1,
@@ -2804,11 +2804,11 @@
         "h": 201,
         "img_h": 6516,
         "img_w": 4816,
-        "w": 364,
-        "x": 848,
+        "w": 465,
+        "x": 778,
         "y": 807
       },
-      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/848,807,364,201/full/0/default.jpg",
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/778,807,465,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2830,24 +2830,24 @@
       "review_id": "rev_00083",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3049,
-        "y": 0.4268
+        "h": 0.2885,
+        "y": 0.4308
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 395,
+        "h": 419,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3063,
-        "target_y_rel": 0.3392,
-        "w": 964,
-        "x": 1412,
-        "y": 4485
+        "target_h_rel": 0.2888,
+        "target_y_rel": 0.3484,
+        "w": 998,
+        "x": 1388,
+        "y": 4473
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4485,964,395/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4473,998,419/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L078",
       "line_in_column": 36,
@@ -2883,24 +2883,24 @@
       "review_id": "rev_00077",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3063,
-        "y": 0.3392
+        "h": 0.2888,
+        "y": 0.3484
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 393,
+        "h": 413,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2723,
-        "target_y_rel": 0.3588,
-        "w": 994,
-        "x": 2528,
-        "y": 4071
+        "target_h_rel": 0.2591,
+        "target_y_rel": 0.3656,
+        "w": 1018,
+        "x": 2509,
+        "y": 4061
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,4071,994,393/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4061,1018,413/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L033",
       "line_in_column": 33,
@@ -2936,24 +2936,24 @@
       "review_id": "rev_00032",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2723,
-        "y": 0.3588
+        "h": 0.2591,
+        "y": 0.3656
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 381,
+        "h": 407,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3543,
-        "target_y_rel": 0.3228,
-        "w": 964,
-        "x": 1412,
-        "y": 2759
+        "target_h_rel": 0.3317,
+        "target_y_rel": 0.3342,
+        "w": 998,
+        "x": 1388,
+        "y": 2746
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2759,964,381/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2746,998,407/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L063",
       "line_in_column": 21,
@@ -2981,24 +2981,24 @@
       "review_id": "rev_00062",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3543,
-        "y": 0.3228
+        "h": 0.3317,
+        "y": 0.3342
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 425,
+        "h": 453,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3365,
-        "target_y_rel": 0.3365,
-        "w": 910,
-        "x": 335,
-        "y": 4240
+        "target_h_rel": 0.3157,
+        "target_y_rel": 0.3466,
+        "w": 955,
+        "x": 305,
+        "y": 4226
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4240,910,425/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4226,955,453/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L120",
       "line_in_column": 37,
@@ -3030,24 +3030,24 @@
       "review_id": "rev_00119",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3365,
-        "y": 0.3365
+        "h": 0.3157,
+        "y": 0.3466
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 407,
+        "h": 435,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3342,
-        "target_y_rel": 0.3366,
-        "w": 994,
-        "x": 2528,
-        "y": 2245
+        "target_h_rel": 0.3126,
+        "target_y_rel": 0.3471,
+        "w": 1018,
+        "x": 2509,
+        "y": 2231
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2245,994,407/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2231,1018,435/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L015",
       "line_in_column": 15,
@@ -3083,24 +3083,24 @@
       "review_id": "rev_00014",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3342,
-        "y": 0.3366
+        "h": 0.3126,
+        "y": 0.3471
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 402,
+        "h": 428,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3284,
-        "target_y_rel": 0.3657,
-        "w": 994,
-        "x": 2528,
-        "y": 2556
+        "target_h_rel": 0.3084,
+        "target_y_rel": 0.3738,
+        "w": 1018,
+        "x": 2509,
+        "y": 2543
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2556,994,402/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2543,1018,428/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L018",
       "line_in_column": 18,
@@ -3132,24 +3132,24 @@
       "review_id": "rev_00017",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3284,
-        "y": 0.3657
+        "h": 0.3084,
+        "y": 0.3738
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 401,
+        "h": 429,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3466,
-        "target_y_rel": 0.3367,
-        "w": 964,
-        "x": 1412,
-        "y": 2954
+        "target_h_rel": 0.324,
+        "target_y_rel": 0.3473,
+        "w": 998,
+        "x": 1388,
+        "y": 2940
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2954,964,401/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2940,998,429/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L065",
       "line_in_column": 23,
@@ -3185,24 +3185,24 @@
       "review_id": "rev_00064",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3466,
-        "y": 0.3367
+        "h": 0.324,
+        "y": 0.3473
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 403,
+        "h": 431,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3375,
-        "target_y_rel": 0.3499,
-        "w": 942,
-        "x": 303,
-        "y": 4563
+        "target_h_rel": 0.3155,
+        "target_y_rel": 0.3596,
+        "w": 955,
+        "x": 305,
+        "y": 4549
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4563,942,403/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4549,955,431/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L123",
       "line_in_column": 40,
@@ -3230,24 +3230,24 @@
       "review_id": "rev_00122",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3375,
-        "y": 0.3499
+        "h": 0.3155,
+        "y": 0.3596
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 391,
+        "h": 413,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2839,
-        "target_y_rel": 0.3529,
-        "w": 964,
-        "x": 1412,
-        "y": 1727
+        "target_h_rel": 0.2688,
+        "target_y_rel": 0.3608,
+        "w": 998,
+        "x": 1388,
+        "y": 1716
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1727,964,391/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1716,998,413/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L053",
       "line_in_column": 11,
@@ -3283,24 +3283,24 @@
       "review_id": "rev_00052",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2839,
-        "y": 0.3529
+        "h": 0.2688,
+        "y": 0.3608
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 406,
+        "h": 432,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3005,
-        "target_y_rel": 0.3621,
-        "w": 921,
-        "x": 335,
-        "y": 2631
+        "target_h_rel": 0.2824,
+        "target_y_rel": 0.3704,
+        "w": 955,
+        "x": 305,
+        "y": 2618
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2631,921,406/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,2618,955,432/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L104",
       "line_in_column": 21,
@@ -3336,24 +3336,24 @@
       "review_id": "rev_00103",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3005,
-        "y": 0.3621
+        "h": 0.2824,
+        "y": 0.3704
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 428,
+        "h": 454,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2991,
-        "target_y_rel": 0.285,
-        "w": 989,
-        "x": 1387,
-        "y": 4900
+        "target_h_rel": 0.2819,
+        "target_y_rel": 0.2974,
+        "w": 998,
+        "x": 1388,
+        "y": 4887
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4900,989,428/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4887,998,454/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L082",
       "line_in_column": 40,
@@ -3389,24 +3389,24 @@
       "review_id": "rev_00081",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2991,
-        "y": 0.285
+        "h": 0.2819,
+        "y": 0.2974
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 405,
+        "h": 431,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3086,
-        "target_y_rel": 0.358,
-        "w": 1005,
-        "x": 2517,
-        "y": 4573
+        "target_h_rel": 0.29,
+        "target_y_rel": 0.3666,
+        "w": 1018,
+        "x": 2509,
+        "y": 4560
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4573,1005,405/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4560,1018,431/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L038",
       "line_in_column": 38,
@@ -3438,38 +3438,38 @@
       "review_id": "rev_00037",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3086,
-        "y": 0.358
+        "h": 0.29,
+        "y": 0.3666
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 317,
+        "h": 424,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.429,
-        "target_y_rel": 0.4006,
-        "w": 910,
-        "x": 335,
-        "y": 2744
+        "target_h_rel": 0.3208,
+        "target_y_rel": 0.3325,
+        "w": 955,
+        "x": 305,
+        "y": 2730
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2744,910,317/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,2730,955,424/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L105",
       "line_in_column": 22,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L106",
       "next_line_start_crop_region": {
-        "h": 201,
+        "h": 192,
         "img_h": 6516,
         "img_w": 4816,
-        "w": 221,
-        "x": 592,
-        "y": 2859
+        "w": 465,
+        "x": 778,
+        "y": 2946
       },
-      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/592,2859,221,201/full/0/default.jpg",
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/778,2946,465,192/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3491,24 +3491,24 @@
       "review_id": "rev_00104",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.429,
-        "y": 0.4006
+        "h": 0.3208,
+        "y": 0.3325
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 416,
+        "h": 442,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3173,
-        "target_y_rel": 0.3534,
-        "w": 917,
-        "x": 328,
-        "y": 4350
+        "target_h_rel": 0.2986,
+        "target_y_rel": 0.362,
+        "w": 955,
+        "x": 305,
+        "y": 4337
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/328,4350,917,416/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4337,955,442/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L121",
       "line_in_column": 38,
@@ -3540,24 +3540,24 @@
       "review_id": "rev_00120",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3173,
-        "y": 0.3534
+        "h": 0.2986,
+        "y": 0.362
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 500,
+        "h": 528,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.272,
-        "target_y_rel": 0.446,
-        "w": 968,
-        "x": 1412,
-        "y": 1018
+        "target_h_rel": 0.2576,
+        "target_y_rel": 0.4489,
+        "w": 998,
+        "x": 1388,
+        "y": 1004
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1018,968,500/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1004,998,528/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L047",
       "line_in_column": 5,
@@ -3593,24 +3593,24 @@
       "review_id": "rev_00046",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.272,
-        "y": 0.446
+        "h": 0.2576,
+        "y": 0.4489
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 373,
+        "h": 395,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2976,
-        "target_y_rel": 0.3405,
-        "w": 989,
-        "x": 1387,
-        "y": 4805
+        "target_h_rel": 0.281,
+        "target_y_rel": 0.3494,
+        "w": 998,
+        "x": 1388,
+        "y": 4794
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4805,989,373/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4794,998,395/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L081",
       "line_in_column": 39,
@@ -3642,24 +3642,24 @@
       "review_id": "rev_00080",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2976,
-        "y": 0.3405
+        "h": 0.281,
+        "y": 0.3494
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 374,
+        "h": 398,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3235,
-        "target_y_rel": 0.2807,
-        "w": 998,
-        "x": 2528,
-        "y": 947
+        "target_h_rel": 0.304,
+        "target_y_rel": 0.294,
+        "w": 1018,
+        "x": 2509,
+        "y": 935
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,947,998,374/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,935,1018,398/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L004",
       "line_in_column": 4,
@@ -3695,24 +3695,24 @@
       "review_id": "rev_00003",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3235,
-        "y": 0.2807
+        "h": 0.304,
+        "y": 0.294
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 404,
+        "h": 430,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3342,
-        "target_y_rel": 0.3342,
-        "w": 914,
-        "x": 335,
-        "y": 2326
+        "target_h_rel": 0.314,
+        "target_y_rel": 0.3442,
+        "w": 955,
+        "x": 305,
+        "y": 2313
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2326,914,404/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,2313,955,430/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L101",
       "line_in_column": 18,
@@ -3748,24 +3748,24 @@
       "review_id": "rev_00100",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3342,
-        "y": 0.3342
+        "h": 0.314,
+        "y": 0.3442
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 395,
+        "h": 417,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2987,
-        "target_y_rel": 0.3646,
-        "w": 994,
-        "x": 2528,
-        "y": 3351
+        "target_h_rel": 0.283,
+        "target_y_rel": 0.3717,
+        "w": 1018,
+        "x": 2509,
+        "y": 3340
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3351,994,395/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3340,1018,417/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L026",
       "line_in_column": 26,
@@ -3793,24 +3793,24 @@
       "review_id": "rev_00025",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2987,
-        "y": 0.3646
+        "h": 0.283,
+        "y": 0.3717
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 361,
+        "h": 383,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3186,
-        "target_y_rel": 0.3352,
-        "w": 994,
-        "x": 2528,
-        "y": 3174
+        "target_h_rel": 0.3003,
+        "target_y_rel": 0.3446,
+        "w": 1018,
+        "x": 2509,
+        "y": 3163
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3174,994,361/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3163,1018,383/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L024",
       "line_in_column": 24,
@@ -3838,24 +3838,24 @@
       "review_id": "rev_00023",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3186,
-        "y": 0.3352
+        "h": 0.3003,
+        "y": 0.3446
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 389,
+        "h": 417,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3676,
-        "target_y_rel": 0.3033,
-        "w": 1015,
-        "x": 2507,
-        "y": 4176
+        "target_h_rel": 0.3429,
+        "target_y_rel": 0.3165,
+        "w": 1018,
+        "x": 2509,
+        "y": 4162
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4176,1015,389/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4162,1018,417/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L034",
       "line_in_column": 34,
@@ -3887,24 +3887,24 @@
       "review_id": "rev_00033",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3676,
-        "y": 0.3033
+        "h": 0.3429,
+        "y": 0.3165
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 471,
+        "h": 495,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.242,
-        "target_y_rel": 0.3461,
-        "w": 942,
-        "x": 303,
-        "y": 4755
+        "target_h_rel": 0.2303,
+        "target_y_rel": 0.3535,
+        "w": 955,
+        "x": 305,
+        "y": 4743
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4755,942,471/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,4743,955,495/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L125",
       "line_in_column": 42,
@@ -3914,11 +3914,11 @@
         "h": 204,
         "img_h": 6516,
         "img_w": 4816,
-        "w": 399,
-        "x": 803,
+        "w": 465,
+        "x": 778,
         "y": 5028
       },
-      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/803,5028,399,204/full/0/default.jpg",
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/778,5028,465,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3940,24 +3940,24 @@
       "review_id": "rev_00124",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.242,
-        "y": 0.3461
+        "h": 0.2303,
+        "y": 0.3535
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 406,
+        "h": 432,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3325,
-        "target_y_rel": 0.335,
-        "w": 910,
-        "x": 335,
-        "y": 1312
+        "target_h_rel": 0.3125,
+        "target_y_rel": 0.3449,
+        "w": 955,
+        "x": 305,
+        "y": 1299
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,1312,910,406/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,1299,955,432/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L091",
       "line_in_column": 8,
@@ -3967,11 +3967,11 @@
         "h": 201,
         "img_h": 6516,
         "img_w": 4816,
-        "w": 283,
-        "x": 935,
+        "w": 465,
+        "x": 778,
         "y": 1516
       },
-      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/935,1516,283,201/full/0/default.jpg",
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/778,1516,465,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3981,24 +3981,24 @@
       "review_id": "rev_00090",
       "review_mode": "full_line_audit",
       "target_rel": {
-        "h": 0.3325,
-        "y": 0.335
+        "h": 0.3125,
+        "y": 0.3449
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 384,
+        "h": 404,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2865,
-        "target_y_rel": 0.3698,
-        "w": 964,
-        "x": 1412,
-        "y": 2123
+        "target_h_rel": 0.2723,
+        "target_y_rel": 0.3762,
+        "w": 998,
+        "x": 1388,
+        "y": 2113
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2123,964,384/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2113,998,404/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L057",
       "line_in_column": 15,
@@ -4034,24 +4034,24 @@
       "review_id": "rev_00056",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2865,
-        "y": 0.3698
+        "h": 0.2723,
+        "y": 0.3762
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 401,
+        "h": 427,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3292,
-        "target_y_rel": 0.3566,
-        "w": 964,
-        "x": 1412,
-        "y": 4372
+        "target_h_rel": 0.3091,
+        "target_y_rel": 0.3653,
+        "w": 998,
+        "x": 1388,
+        "y": 4359
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4372,964,401/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4359,998,427/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L077",
       "line_in_column": 35,
@@ -4087,24 +4087,24 @@
       "review_id": "rev_00076",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3292,
-        "y": 0.3566
+        "h": 0.3091,
+        "y": 0.3653
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 597,
+        "h": 422,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2211,
-        "target_y_rel": 0.5578,
-        "w": 910,
-        "x": 335,
-        "y": 3241
+        "target_h_rel": 0.3128,
+        "target_y_rel": 0.3436,
+        "w": 955,
+        "x": 305,
+        "y": 3429
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3241,910,597/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,3429,955,422/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L112",
       "line_in_column": 29,
@@ -4140,24 +4140,24 @@
       "review_id": "rev_00111",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2211,
-        "y": 0.5578
+        "h": 0.3128,
+        "y": 0.3436
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 426,
+        "h": 452,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3099,
-        "target_y_rel": 0.3451,
-        "w": 994,
-        "x": 2528,
-        "y": 2442
+        "target_h_rel": 0.292,
+        "target_y_rel": 0.354,
+        "w": 1018,
+        "x": 2509,
+        "y": 2429
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2442,994,426/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2429,1018,452/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L017",
       "line_in_column": 17,
@@ -4193,24 +4193,24 @@
       "review_id": "rev_00016",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3099,
-        "y": 0.3451
+        "h": 0.292,
+        "y": 0.354
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 416,
+        "h": 442,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3173,
-        "target_y_rel": 0.3269,
-        "w": 1015,
-        "x": 2507,
-        "y": 4261
+        "target_h_rel": 0.2986,
+        "target_y_rel": 0.3371,
+        "w": 1018,
+        "x": 2509,
+        "y": 4248
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4261,1015,416/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,4248,1018,442/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L035",
       "line_in_column": 35,
@@ -4238,24 +4238,24 @@
       "review_id": "rev_00034",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3173,
-        "y": 0.3269
+        "h": 0.2986,
+        "y": 0.3371
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 409,
+        "h": 431,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2885,
-        "target_y_rel": 0.3521,
-        "w": 994,
-        "x": 2528,
-        "y": 3747
+        "target_h_rel": 0.2738,
+        "target_y_rel": 0.3596,
+        "w": 1018,
+        "x": 2509,
+        "y": 3736
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3747,994,409/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3736,1018,431/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L030",
       "line_in_column": 30,
@@ -4291,24 +4291,24 @@
       "review_id": "rev_00029",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2885,
-        "y": 0.3521
+        "h": 0.2738,
+        "y": 0.3596
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 405,
+        "h": 433,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3457,
-        "target_y_rel": 0.3309,
-        "w": 964,
-        "x": 1412,
-        "y": 1417
+        "target_h_rel": 0.3233,
+        "target_y_rel": 0.3418,
+        "w": 998,
+        "x": 1388,
+        "y": 1403
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1417,964,405/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1403,998,433/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L050",
       "line_in_column": 8,
@@ -4344,24 +4344,24 @@
       "review_id": "rev_00049",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3457,
-        "y": 0.3309
+        "h": 0.3233,
+        "y": 0.3418
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 398,
+        "h": 426,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3492,
-        "target_y_rel": 0.3392,
-        "w": 924,
-        "x": 321,
-        "y": 3835
+        "target_h_rel": 0.3263,
+        "target_y_rel": 0.3498,
+        "w": 955,
+        "x": 305,
+        "y": 3821
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,3835,924,398/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,3821,955,426/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L116",
       "line_in_column": 33,
@@ -4397,24 +4397,24 @@
       "review_id": "rev_00115",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3492,
-        "y": 0.3392
+        "h": 0.3263,
+        "y": 0.3498
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 385,
+        "h": 411,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3351,
-        "target_y_rel": 0.361,
-        "w": 964,
-        "x": 1412,
-        "y": 1519
+        "target_h_rel": 0.3139,
+        "target_y_rel": 0.3698,
+        "w": 998,
+        "x": 1388,
+        "y": 1506
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1519,964,385/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1506,998,411/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L051",
       "line_in_column": 9,
@@ -4450,24 +4450,24 @@
       "review_id": "rev_00050",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3351,
-        "y": 0.361
+        "h": 0.3139,
+        "y": 0.3698
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 494,
+        "h": 526,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3097,
-        "target_y_rel": 0.4332,
-        "w": 975,
-        "x": 1412,
-        "y": 514
+        "target_h_rel": 0.2909,
+        "target_y_rel": 0.4373,
+        "w": 998,
+        "x": 1388,
+        "y": 498
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,514,975,494/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,498,998,526/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L043",
       "line_in_column": 1,
@@ -4503,24 +4503,24 @@
       "review_id": "rev_00042",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3097,
-        "y": 0.4332
+        "h": 0.2909,
+        "y": 0.4373
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 400,
+        "h": 426,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3375,
-        "target_y_rel": 0.3275,
-        "w": 994,
-        "x": 2528,
-        "y": 1132
+        "target_h_rel": 0.3169,
+        "target_y_rel": 0.338,
+        "w": 1018,
+        "x": 2509,
+        "y": 1119
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1132,994,400/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,1119,1018,426/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L006",
       "line_in_column": 6,
@@ -4556,24 +4556,24 @@
       "review_id": "rev_00005",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3375,
-        "y": 0.3275
+        "h": 0.3169,
+        "y": 0.338
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 400,
+        "h": 426,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3375,
-        "target_y_rel": 0.3175,
-        "w": 994,
-        "x": 2528,
-        "y": 2773
+        "target_h_rel": 0.3169,
+        "target_y_rel": 0.3286,
+        "w": 1018,
+        "x": 2509,
+        "y": 2760
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2773,994,400/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2760,1018,426/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L020",
       "line_in_column": 20,
@@ -4605,24 +4605,24 @@
       "review_id": "rev_00019",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3375,
-        "y": 0.3175
+        "h": 0.3169,
+        "y": 0.3286
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 427,
+        "h": 455,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3255,
-        "target_y_rel": 0.3489,
-        "w": 968,
-        "x": 1412,
-        "y": 2426
+        "target_h_rel": 0.3055,
+        "target_y_rel": 0.3582,
+        "w": 998,
+        "x": 1388,
+        "y": 2412
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2426,968,427/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,2412,998,455/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L060",
       "line_in_column": 18,
@@ -4650,24 +4650,24 @@
       "review_id": "rev_00059",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3255,
-        "y": 0.3489
+        "h": 0.3055,
+        "y": 0.3582
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 375,
+        "h": 401,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.36,
-        "target_y_rel": 0.3387,
-        "w": 994,
-        "x": 2528,
-        "y": 2969
+        "target_h_rel": 0.3367,
+        "target_y_rel": 0.3491,
+        "w": 1018,
+        "x": 2509,
+        "y": 2956
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2969,994,375/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,2956,1018,401/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L022",
       "line_in_column": 22,
@@ -4703,24 +4703,24 @@
       "review_id": "rev_00021",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.36,
-        "y": 0.3387
+        "h": 0.3367,
+        "y": 0.3491
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 415,
+        "h": 439,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2988,
-        "target_y_rel": 0.3422,
-        "w": 964,
-        "x": 1412,
-        "y": 4263
+        "target_h_rel": 0.2825,
+        "target_y_rel": 0.3508,
+        "w": 998,
+        "x": 1388,
+        "y": 4251
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4263,964,415/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4251,998,439/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L076",
       "line_in_column": 34,
@@ -4756,24 +4756,24 @@
       "review_id": "rev_00075",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2988,
-        "y": 0.3422
+        "h": 0.2825,
+        "y": 0.3508
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 370,
+        "h": 390,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2973,
-        "target_y_rel": 0.3568,
-        "w": 967,
-        "x": 1409,
-        "y": 4701
+        "target_h_rel": 0.2821,
+        "target_y_rel": 0.3641,
+        "w": 998,
+        "x": 1388,
+        "y": 4691
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1409,4701,967,370/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4691,998,390/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L080",
       "line_in_column": 38,
@@ -4809,24 +4809,24 @@
       "review_id": "rev_00079",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2973,
-        "y": 0.3568
+        "h": 0.2821,
+        "y": 0.3641
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 376,
+        "h": 400,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3112,
-        "target_y_rel": 0.3351,
-        "w": 964,
-        "x": 1412,
-        "y": 1629
+        "target_h_rel": 0.2925,
+        "target_y_rel": 0.345,
+        "w": 998,
+        "x": 1388,
+        "y": 1617
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1629,964,376/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,1617,998,400/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L052",
       "line_in_column": 10,
@@ -4862,24 +4862,24 @@
       "review_id": "rev_00051",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3112,
-        "y": 0.3351
+        "h": 0.2925,
+        "y": 0.345
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 408,
+        "h": 434,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3064,
-        "target_y_rel": 0.3554,
-        "w": 998,
-        "x": 2528,
-        "y": 1021
+        "target_h_rel": 0.288,
+        "target_y_rel": 0.3641,
+        "w": 1018,
+        "x": 2509,
+        "y": 1008
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1021,998,408/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,1008,1018,434/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L005",
       "line_in_column": 5,
@@ -4915,24 +4915,24 @@
       "review_id": "rev_00004",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3064,
-        "y": 0.3554
+        "h": 0.288,
+        "y": 0.3641
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 387,
+        "h": 413,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3411,
-        "target_y_rel": 0.3075,
-        "w": 964,
-        "x": 1412,
-        "y": 4175
+        "target_h_rel": 0.3196,
+        "target_y_rel": 0.3196,
+        "w": 998,
+        "x": 1388,
+        "y": 4162
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4175,964,387/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1388,4162,998,413/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L075",
       "line_in_column": 33,
@@ -4964,24 +4964,24 @@
       "review_id": "rev_00074",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3411,
-        "y": 0.3075
+        "h": 0.3196,
+        "y": 0.3196
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 368,
+        "h": 388,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.2908,
-        "target_y_rel": 0.3641,
-        "w": 994,
-        "x": 2528,
-        "y": 3069
+        "target_h_rel": 0.2758,
+        "target_y_rel": 0.3711,
+        "w": 1018,
+        "x": 2509,
+        "y": 3059
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3069,994,368/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2509,3059,1018,388/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L023",
       "line_in_column": 23,
@@ -5017,24 +5017,24 @@
       "review_id": "rev_00022",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2908,
-        "y": 0.3641
+        "h": 0.2758,
+        "y": 0.3711
       },
       "tradition": "ashkenazi"
     },
     {
       "column": 3,
       "crop_region": {
-        "h": 362,
+        "h": 384,
         "img_h": 6516,
         "img_w": 4816,
-        "target_h_rel": 0.3066,
-        "target_y_rel": 0.3619,
-        "w": 910,
-        "x": 335,
-        "y": 3660
+        "target_h_rel": 0.2891,
+        "target_y_rel": 0.3698,
+        "w": 955,
+        "x": 305,
+        "y": 3649
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3660,910,362/full/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/305,3649,955,384/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L114",
       "line_in_column": 31,
@@ -5066,8 +5066,8 @@
       "review_id": "rev_00113",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3066,
-        "y": 0.3619
+        "h": 0.2891,
+        "y": 0.3698
       },
       "tradition": "ashkenazi"
     }

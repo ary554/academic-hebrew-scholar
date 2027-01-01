@@ -1,425 +1,471 @@
 {
-  "schema_version": "5.1",
-  "folio_id": "bsb-cod-hebr-342-50v",
-  "manuscript_id": "BSB_Cod.hebr.342",
-  "folio": "50v",
-  "folio_verification_note": "Verified against BSB IIIF scan bsb00117580_00101 (immediately following bsb00117580_00100 bearing top-left folio number '50').",
-  "tradition": "italian",
-  "script_style": "italian_semicursive",
-  "passage": "Musrei Ha-Filosofim (Hunayn ibn Ishaq / Yehudah al-Harizi), Dialogue of the Four Philosophers",
+  "bbox_source": "estimated_column_grid_for_review_crops_only",
   "columns": 1,
-  "vocalized_in_ms": false,
-  "source_master_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
-  "source_master_sha256": "75fb7c9ff0f81092229eda3a9b165f81cc633fc51b59292fa5d9ba892edfe0a9",
+  "conventions_version": "5.1.1",
+  "folio": "50v",
+  "folio_id": "bsb-cod-hebr-342-50v",
+  "folio_verification_note": "Verified against BSB IIIF scan bsb00117580_00101 (immediately following bsb00117580_00100 bearing top-left folio number '50').",
+  "genre": "non_biblical",
+  "gt_status": "draft_agent_gt",
   "image_dimensions": [
     3322,
     4317
   ],
-  "gt_status": "draft_agent_gt",
-  "verified_by": null,
-  "verified_date": null,
-  "review_minutes": null,
-  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1.1",
-  "verified_gt_lines": 23,
+  "layout_status": "estimated",
   "lines": [
     {
-      "reading_order": 1,
-      "column": 1,
-      "line_in_column": 1,
-      "region_type": "Main",
       "bbox": [
         420,
         480,
         2660,
         588
       ],
-      "gt_text": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל",
-      "letters_len": 52,
+      "column": 1,
       "diplomatic_marks": [
         "UNCERTAIN"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל",
+      "layout_status": "estimated",
+      "letters_len": 52,
+      "line_in_column": 1,
+      "original_draft_gt_text": "במע[?]נה הנדיבות והרעיונים הזכים יגיעו הלבבות אויר השכל",
+      "reading_order": 1,
+      "region_type": "Main"
     },
     {
-      "reading_order": 2,
-      "column": 1,
-      "line_in_column": 2,
-      "region_type": "Main",
       "bbox": [
         420,
         609,
         2660,
         717
       ],
-      "gt_text": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים",
-      "letters_len": 51,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים",
+      "layout_status": "estimated",
+      "letters_len": 51,
+      "line_in_column": 2,
+      "original_draft_gt_text": "הרוחני ויעלו במלכות האורה והגבורה הנעלמת מן העיניים",
+      "reading_order": 2,
+      "region_type": "Main"
     },
     {
-      "reading_order": 3,
-      "column": 1,
-      "line_in_column": 3,
-      "region_type": "Main",
       "bbox": [
         420,
         737,
         2660,
         845
       ],
-      "gt_text": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל",
-      "letters_len": 46,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל",
+      "layout_status": "estimated",
+      "letters_len": 46,
+      "line_in_column": 3,
+      "original_draft_gt_text": "המקפה על האפסים ויטיילו בערוגות השכל הזכות מכל",
+      "reading_order": 3,
+      "region_type": "Main"
     },
     {
-      "reading_order": 4,
-      "column": 1,
-      "line_in_column": 4,
-      "region_type": "Main",
       "bbox": [
         420,
         866,
         2660,
         974
       ],
-      "gt_text": "חלאה וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא",
-      "letters_len": 48,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "חלאה וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא",
+      "layout_status": "estimated",
+      "letters_len": 48,
+      "line_in_column": 4,
+      "original_draft_gt_text": "חלאה וכשתהיינה זכות יחייו הרוחות חיי עולם אשר לא",
+      "reading_order": 4,
+      "region_type": "Main"
     },
     {
-      "reading_order": 5,
-      "column": 1,
-      "line_in_column": 5,
-      "region_type": "Main",
       "bbox": [
         420,
         995,
         2660,
         1103
       ],
-      "gt_text": "ישיגם הפסד ולא ישובו אפס ואז ידבק היסוד ביסוד ⟦וי⟧",
-      "letters_len": 45,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ישיגם הפסד ולא ישובו אפס ואז ידבק היסוד ביסוד ⟦וי⟧",
+      "layout_status": "estimated",
+      "letters_len": 45,
+      "line_in_column": 5,
+      "original_draft_gt_text": "ישיגם הפסד ולא ישובו אפס ואז ידבק היסוד ביסוד ⟦וי⟧",
+      "reading_order": 5,
+      "region_type": "Main"
     },
     {
-      "reading_order": 6,
-      "column": 1,
-      "line_in_column": 6,
-      "region_type": "Main",
       "bbox": [
         420,
         1123,
         2660,
         1231
       ],
-      "gt_text": "ויתאחד הזך בזך וישקע העכור עם העכור ואז יראו ⟦ה⟧",
-      "letters_len": 44,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "ויתאחד הזך בזך וישקע העכור עם העכור ואז יראו ⟦ה⟧",
+      "layout_status": "estimated",
+      "letters_len": 44,
+      "line_in_column": 6,
+      "original_draft_gt_text": "ויתאחד הזך בזך וישקע העכור עם העכור ואז יראו ⟦ה⟧",
+      "reading_order": 6,
+      "region_type": "Main"
     },
     {
-      "reading_order": 7,
-      "column": 1,
-      "line_in_column": 7,
-      "region_type": "Main",
       "bbox": [
         420,
         1252,
         2660,
         1360
       ],
-      "gt_text": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע",
-      "letters_len": 47,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע",
+      "layout_status": "estimated",
+      "letters_len": 47,
+      "line_in_column": 7,
+      "original_draft_gt_text": "הלבבות סודות התעלומות ויבטחו במה שהשיגו מן המדע",
+      "reading_order": 7,
+      "region_type": "Main"
     },
     {
-      "reading_order": 8,
-      "column": 1,
-      "line_in_column": 8,
-      "region_type": "Main",
       "bbox": [
         420,
         1381,
         2660,
         1489
       ],
-      "gt_text": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת",
-      "letters_len": 55,
+      "column": 1,
       "diplomatic_marks": [
         "DEL_OPEN",
         "DEL_CLOSE",
         "SUPRALINEAR_CORR_OPEN",
         "SUPRALINEAR_CORR_CLOSE"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת",
+      "layout_status": "estimated",
+      "letters_len": 55,
+      "line_in_column": 8,
+      "original_draft_gt_text": "הידוע בכח הרעיונים ובהתאחדות {הרעיונים} ⟨הדמיונים⟩ ובהתחברת",
+      "reading_order": 8,
+      "region_type": "Main"
     },
     {
-      "reading_order": 9,
-      "column": 1,
-      "line_in_column": 9,
-      "region_type": "Main",
       "bbox": [
         420,
         1510,
         2660,
         1618
       ],
-      "gt_text": "הדיעות אמר השיני איך ישתוקקו הלבבות לדעת",
-      "letters_len": 40,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הדיעות אמר השיני איך ישתוקקו הלבבות לדעת",
+      "layout_status": "estimated",
+      "letters_len": 40,
+      "line_in_column": 9,
+      "original_draft_gt_text": "הדיעות אמר השיני איך ישתוקקו הלבבות לדעת",
+      "reading_order": 9,
+      "region_type": "Main"
     },
     {
-      "reading_order": 10,
-      "column": 1,
-      "line_in_column": 10,
-      "region_type": "Main",
       "bbox": [
         420,
         1638,
         2660,
         1746
       ],
-      "gt_text": "התעלומות וכבר נעלמה מהם מציאת האמת ואיך ⟦ית⟧",
-      "letters_len": 39,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "התעלומות וכבר נעלמה מהם מציאת האמת ואיך ⟦ית⟧",
+      "layout_status": "estimated",
+      "letters_len": 39,
+      "line_in_column": 10,
+      "original_draft_gt_text": "התעלומות וכבר נעלמה מהם מציאת האמת ואיך ⟦ית⟧",
+      "reading_order": 10,
+      "region_type": "Main"
     },
     {
-      "reading_order": 11,
-      "column": 1,
-      "line_in_column": 11,
-      "region_type": "Main",
       "bbox": [
         420,
         1767,
         2660,
         1875
       ],
-      "gt_text": "יתברר הזך מן העכור בלי יגיעת הרעיונים ואיך ישיגו",
-      "letters_len": 48,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "יתברר הזך מן העכור בלי יגיעת הרעיונים ואיך ישיגו",
+      "layout_status": "estimated",
+      "letters_len": 48,
+      "line_in_column": 11,
+      "original_draft_gt_text": "יתברר הזך מן העכור בלי יגיעת הרעיונים ואיך ישיגו",
+      "reading_order": 11,
+      "region_type": "Main"
     },
     {
-      "reading_order": 12,
-      "column": 1,
-      "line_in_column": 12,
-      "region_type": "Main",
       "bbox": [
         420,
         1896,
         2660,
         2004
       ],
-      "gt_text": "המחשבות במעמקי הסודות והם צפונים ביפע השכלות",
-      "letters_len": 44,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "המחשבות במעמקי הסודות והם צפונים ביפע השכלות",
+      "layout_status": "estimated",
+      "letters_len": 44,
+      "line_in_column": 12,
+      "original_draft_gt_text": "המחשבות במעמקי הסודות והם צפונים ביפע השכלות",
+      "reading_order": 12,
+      "region_type": "Main"
     },
     {
-      "reading_order": 13,
-      "column": 1,
-      "line_in_column": 13,
-      "region_type": "Main",
       "bbox": [
         420,
         2024,
         2660,
         2132
       ],
-      "gt_text": "והגיעו התאוות אל מיקורם ומחצבם והתחזקו הרוחות ⟦ב⟧",
-      "letters_len": 45,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "והגיעו התאוות אל מיקורם ומחצבם והתחזקו הרוחות ⟦ב⟧",
+      "layout_status": "estimated",
+      "letters_len": 45,
+      "line_in_column": 13,
+      "original_draft_gt_text": "והגיעו התאוות אל מיקורם ומחצבם והתחזקו הרוחות ⟦ב⟧",
+      "reading_order": 13,
+      "region_type": "Main"
     },
     {
-      "reading_order": 14,
-      "column": 1,
-      "line_in_column": 14,
-      "region_type": "Main",
       "bbox": [
         420,
         2153,
         2660,
         2261
       ],
-      "gt_text": "במקומם ומוצאם וחזרו הרעיונים ליסודותם ושבו תנועות",
-      "letters_len": 49,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "במקומם ומוצאם וחזרו הרעיונים ליסודותם ושבו תנועות",
+      "layout_status": "estimated",
+      "letters_len": 49,
+      "line_in_column": 14,
+      "original_draft_gt_text": "במקומם ומוצאם וחזרו הרעיונים ליסודותם ושבו תנועות",
+      "reading_order": 14,
+      "region_type": "Main"
     },
     {
-      "reading_order": 15,
-      "column": 1,
-      "line_in_column": 15,
-      "region_type": "Main",
       "bbox": [
         420,
         2282,
         2660,
         2390
       ],
-      "gt_text": "המחשבות אל מקום נוחם ונבדלו הדמיונים מהדמיונים",
-      "letters_len": 46,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "המחשבות אל מקום נוחם ונבדלו הדמיונים מהדמיונים",
+      "layout_status": "estimated",
+      "letters_len": 46,
+      "line_in_column": 15,
+      "original_draft_gt_text": "המחשבות אל מקום נוחם ונבדלו הדמיונים מהדמיונים",
+      "reading_order": 15,
+      "region_type": "Main"
     },
     {
-      "reading_order": 16,
-      "column": 1,
-      "line_in_column": 16,
-      "region_type": "Main",
       "bbox": [
         420,
         2410,
         2660,
         2518
       ],
-      "gt_text": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧",
-      "letters_len": 39,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧",
+      "layout_status": "estimated",
+      "letters_len": 39,
+      "line_in_column": 16,
+      "original_draft_gt_text": "בדקות כח האויר והשקיפו על היכליהם מאפסי ⟦יסוד⟧",
+      "reading_order": 16,
+      "region_type": "Main"
     },
     {
-      "reading_order": 17,
-      "column": 1,
-      "line_in_column": 17,
-      "region_type": "Main",
       "bbox": [
         420,
         2539,
         2660,
         2647
       ],
-      "gt_text": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧",
-      "letters_len": 38,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧",
+      "layout_status": "estimated",
+      "letters_len": 38,
+      "line_in_column": 17,
+      "original_draft_gt_text": "יסודיהם אמר השלישי קיבול עידות היסודות ⟦יב⟧",
+      "reading_order": 17,
+      "region_type": "Main"
     },
     {
-      "reading_order": 18,
-      "column": 1,
-      "line_in_column": 18,
-      "region_type": "Main",
       "bbox": [
         420,
         2668,
         2660,
         2776
       ],
-      "gt_text": "יביאו הרעיונים בשאון רגלי המחשבות ויגיעו אל האויר",
-      "letters_len": 49,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "יביאו הרעיונים בשאון רגלי המחשבות ויגיעו אל האויר",
+      "layout_status": "estimated",
+      "letters_len": 49,
+      "line_in_column": 18,
+      "original_draft_gt_text": "יביאו הרעיונים בשאון רגלי המחשבות ויגיעו אל האויר",
+      "reading_order": 18,
+      "region_type": "Main"
     },
     {
-      "reading_order": 19,
-      "column": 1,
-      "line_in_column": 19,
-      "region_type": "Main",
       "bbox": [
         420,
         2797,
         2660,
         2905
       ],
-      "gt_text": "המגיע לדיעת וללבבות ויקבלו האויר המגיע אל ⟦הלב⟧",
-      "letters_len": 41,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "המגיע לדיעת וללבבות ויקבלו האויר המגיע אל ⟦הלב⟧",
+      "layout_status": "estimated",
+      "letters_len": 41,
+      "line_in_column": 19,
+      "original_draft_gt_text": "המגיע לדיעת וללבבות ויקבלו האויר המגיע אל ⟦הלב⟧",
+      "reading_order": 19,
+      "region_type": "Main"
     },
     {
-      "reading_order": 20,
-      "column": 1,
-      "line_in_column": 20,
-      "region_type": "Main",
       "bbox": [
         420,
         2925,
         2660,
         3033
       ],
-      "gt_text": "הלבבות וירוצו במערכה להשיג הכונה התעלומה ⟦וי⟧",
-      "letters_len": 40,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הלבבות וירוצו במערכה להשיג הכונה התעלומה ⟦וי⟧",
+      "layout_status": "estimated",
+      "letters_len": 40,
+      "line_in_column": 20,
+      "original_draft_gt_text": "הלבבות וירוצו במערכה להשיג הכונה התעלומה ⟦וי⟧",
+      "reading_order": 20,
+      "region_type": "Main"
     },
     {
-      "reading_order": 21,
-      "column": 1,
-      "line_in_column": 21,
-      "region_type": "Main",
       "bbox": [
         420,
         3054,
         2660,
         3162
       ],
-      "gt_text": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיצינו",
-      "letters_len": 50,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיצינו",
+      "layout_status": "estimated",
+      "letters_len": 50,
+      "line_in_column": 21,
+      "original_draft_gt_text": "וידבקו במלכות העליון אשר שם קיום הנפשות בצל עיצינו",
+      "reading_order": 21,
+      "region_type": "Main"
     },
     {
-      "reading_order": 22,
-      "column": 1,
-      "line_in_column": 22,
-      "region_type": "Main",
       "bbox": [
         420,
         3183,
         2660,
         3291
       ],
-      "gt_text": "הכבוד אמר הרביעי ואיך יתחברו ההופכים ⟦ל⟧",
-      "letters_len": 36,
+      "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "הכבוד אמר הרביעי ואיך יתחברו ההופכים ⟦ל⟧",
+      "layout_status": "estimated",
+      "letters_len": 36,
+      "line_in_column": 22,
+      "original_draft_gt_text": "הכבוד אמר הרביעי ואיך יתחברו ההופכים ⟦ל⟧",
+      "reading_order": 22,
+      "region_type": "Main"
     },
     {
-      "reading_order": 23,
-      "column": 1,
-      "line_in_column": 23,
-      "region_type": "Main",
       "bbox": [
         420,
         3311,
         2660,
         3419
       ],
-      "gt_text": "לדעת עידיות הכוחות הצפונות בדיעות הרואה העלומי",
-      "letters_len": 46,
+      "column": 1,
       "diplomatic_marks": [],
-      "layout_status": "estimated"
+      "gt_status": "unreviewed_draft",
+      "gt_text": "לדעת עידיות הכוחות הצפונות בדיעות הרואה העלומי",
+      "layout_status": "estimated",
+      "letters_len": 46,
+      "line_in_column": 23,
+      "original_draft_gt_text": "לדעת עידיות הכוחות הצפונות בדיעות הרואה העלומי",
+      "reading_order": 23,
+      "region_type": "Main"
     }
   ],
-  "layout_status": "estimated",
-  "bbox_source": "estimated_column_grid_for_review_crops_only",
-  "genre": "non_biblical",
+  "manuscript_id": "BSB_Cod.hebr.342",
+  "passage": "Musrei Ha-Filosofim (Hunayn ibn Ishaq / Yehudah al-Harizi), Dialogue of the Four Philosophers",
+  "review_minutes": null,
+  "schema_version": "5.1",
+  "script_style": "italian_semicursive",
+  "source_master_sha256": "75fb7c9ff0f81092229eda3a9b165f81cc633fc51b59292fa5d9ba892edfe0a9",
+  "source_master_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+  "split": "clean_eval",
   "subgenre": "philosophical_prose",
-  "split": "clean_eval"
+  "tradition": "italian",
+  "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
+  "verified_by": null,
+  "verified_date": null,
+  "verified_gt_lines": 23,
+  "vocalized_in_ms": false
 }

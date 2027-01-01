@@ -1,57 +1,27 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 2,
-    "agent_custom_edits": 0,
+    "accepted_high_confidence_agreements": 6,
+    "agent_custom_edits": 2,
     "changed_chars_count": 0,
     "changed_lines_count": 0,
-    "custom_edits_by_reviewer": {},
-    "escalated_to_scholar": [
-      {
-        "confidence_a": "low",
-        "confidence_b": "high",
-        "folio_id": "bl-add-15252-50r",
-        "line_id": "L010",
-        "read_a": "אהל מועד ו⟨ל⟩כל עבדתו ולבגדי הקדש",
-        "read_b": "אהל מועד וכל עבדתו ולבגדי הקדש",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00009"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-15252-50r",
-        "line_id": "L013",
-        "read_a": "כלי זהב יוכל איש אשר הניף תנופת",
-        "read_b": "כלי זהב וכל איש אשר הניף תנופת",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00012"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-add-15252-50r",
-        "line_id": "L027",
-        "read_a": "לאפוד ולחשן ואת הבשם ואת",
-        "read_b": "לאפוד ולחשן ואת הבשם ואת",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00026"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-add-15252-50r",
-        "line_id": "L030",
-        "read_a": "אשר נדב לבם אתם להביא לכל ~",
-        "read_b": "אשר נדב לבם אתם להביא לכל",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00029"
-      }
-    ],
-    "escalated_to_scholar_count": 4,
+    "custom_edits_by_reviewer": {
+      "hark_agent_r3_adjudicator": 2
+    },
+    "escalated_to_scholar": [],
+    "escalated_to_scholar_count": 0,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 6,
+      "agent_uncertain": 0,
+      "unreviewed_draft": 54
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 2,
+    "r3_adjudicated_majority_count": 4,
+    "r3_adjudicated_uncertain_count": 0,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
@@ -59,7 +29,9 @@
       "BiblIA_01": 1,
       "MiDRASH_Gen_01": 1,
       "draft_agent_gt": 2,
-      "rediscover_codex_biblia_ft": 2
+      "rediscover_codex_biblia_ft": 2,
+      "three_agent_majority:both": 1,
+      "three_agent_majority:reading_1": 3
     }
   },
   "columns": 2,
@@ -76,76 +48,93 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את עמדיו ואת אדניה ואת מסך",
       "letters_len": 26,
       "line_in_column": 1,
+      "original_draft_gt_text": "את עמדיו ואת אדניה ואת מסך",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "שער החצר את יתדת המשכן",
       "letters_len": 22,
       "line_in_column": 2,
+      "original_draft_gt_text": "שער החצר את יתדת המשכן",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואת יתדת החצר ואת מיתריהם",
       "letters_len": 25,
       "line_in_column": 3,
+      "original_draft_gt_text": "ואת יתדת החצר ואת מיתריהם",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את בגדי השרד לשרת בקדש ואת",
       "letters_len": 26,
       "line_in_column": 4,
+      "original_draft_gt_text": "את בגדי השרד לשרת בקדש ואת",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בגדי הקדש לאהרן הכהן ואת בגדי",
       "letters_len": 29,
       "line_in_column": 5,
+      "original_draft_gt_text": "בגדי הקדש לאהרן הכהן ואת בגדי",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בניו לכהן ויצאו כל עדת בני ישראל",
       "letters_len": 32,
       "line_in_column": 6,
+      "original_draft_gt_text": "בניו לכהן ויצאו כל עדת בני ישראל",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מלפני משה ויבאו כל איש אשר",
       "letters_len": 26,
       "line_in_column": 7,
+      "original_draft_gt_text": "מלפני משה ויבאו כל איש אשר",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "נשאו לבו וכל אשר נדבה רוחו אתו",
       "letters_len": 30,
       "line_in_column": 8,
+      "original_draft_gt_text": "נשאו לבו וכל אשר נדבה רוחו אתו",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -153,264 +142,380 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "הביאו את תרומת יהוה למלאכת",
       "letters_len": 26,
       "line_in_column": 9,
+      "original_draft_gt_text": "הביאו את תרומת יהוה למלאכת",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "gt_text": "אהל מועד ו<ל>כל עבדתו ולבגדי הקדש",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "אהל מועד ו⟨ל⟩כל עבדתו ולבגדי הקדש",
       "letters_len": 31,
       "line_in_column": 10,
+      "original_draft_gt_text": "אהל מועד ו<ל>כל עבדתו ולבגדי הקדש",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויבאו האנשים על הנשים כל נדיב",
       "letters_len": 29,
       "line_in_column": 11,
+      "original_draft_gt_text": "ויבאו האנשים על הנשים כל נדיב",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לב הביאו חח ונזם וטבעת וכומז כל",
       "letters_len": 31,
       "line_in_column": 12,
+      "original_draft_gt_text": "לב הביאו חח ונזם וטבעת וכומז כל",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "כלי זהב וכל איש אשר הניף תנופת",
+      "letters_in_doubt": "between זהב and וכל: colon-like mark, not a letter",
       "letters_len": 30,
       "line_in_column": 13,
+      "original_draft_gt_text": "כלי זהב וכל איש אשר הניף תנופת",
       "reading_order": 13,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "זהב ליהוה וכל איש אשר נמצא",
       "letters_len": 26,
       "line_in_column": 14,
+      "original_draft_gt_text": "זהב ליהוה וכל איש אשר נמצא",
       "reading_order": 14,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אתו תכלת וארגמן ותולעת שני ושש",
       "letters_len": 30,
       "line_in_column": 15,
+      "original_draft_gt_text": "אתו תכלת וארגמן ותולעת שני ושש",
       "reading_order": 15,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ועזים וערת אילם מאדמים וערת",
       "letters_len": 27,
       "line_in_column": 16,
+      "original_draft_gt_text": "ועזים וערת אילם מאדמים וערת",
       "reading_order": 16,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "תחשים הביאו כל מרים תרומת",
       "letters_len": 25,
       "line_in_column": 17,
+      "original_draft_gt_text": "תחשים הביאו כל מרים תרומת",
       "reading_order": 17,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כסף ונחשת הביאו את תרומת יהוה",
       "letters_len": 29,
       "line_in_column": 18,
+      "original_draft_gt_text": "כסף ונחשת הביאו את תרומת יהוה",
       "reading_order": 18,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וכל אשר נמצא אתו עצי שטים",
       "letters_len": 25,
       "line_in_column": 19,
+      "original_draft_gt_text": "וכל אשר נמצא אתו עצי שטים",
       "reading_order": 19,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לכל מלאכת העבדה הביאו וכל",
       "letters_len": 25,
       "line_in_column": 20,
+      "original_draft_gt_text": "לכל מלאכת העבדה הביאו וכל",
       "reading_order": 20,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אשה חכמת לב בידיה טוו ויביאו",
       "letters_len": 28,
       "line_in_column": 21,
+      "original_draft_gt_text": "אשה חכמת לב בידיה טוו ויביאו",
       "reading_order": 21,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המטוה את התכלת ואת הארגמן",
       "letters_len": 25,
       "line_in_column": 22,
+      "original_draft_gt_text": "המטוה את התכלת ואת הארגמן",
       "reading_order": 22,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את תולעת השני ואת השש וכל",
       "letters_len": 25,
       "line_in_column": 23,
+      "original_draft_gt_text": "את תולעת השני ואת השש וכל",
       "reading_order": 23,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הנשים אשר נשא לבן אתנה בחכמה",
       "letters_len": 28,
       "line_in_column": 24,
+      "original_draft_gt_text": "הנשים אשר נשא לבן אתנה בחכמה",
       "reading_order": 24,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "טוו את העזים והנשאם הביאו את",
       "letters_len": 28,
       "line_in_column": 25,
+      "original_draft_gt_text": "טוו את העזים והנשאם הביאו את",
       "reading_order": 25,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אבני השהם ואת אבני המלאים",
       "letters_len": 25,
       "line_in_column": 26,
+      "original_draft_gt_text": "אבני השהם ואת אבני המלאים",
       "reading_order": 26,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לאפוד ולחשן ואת הבשם ואת",
       "letters_len": 24,
       "line_in_column": 27,
+      "original_draft_gt_text": "לאפוד ולחשן ואת הבשם ואת",
       "reading_order": 27,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "השמן למאור ולשמן המשחה",
       "letters_len": 22,
       "line_in_column": 28,
+      "original_draft_gt_text": "השמן למאור ולשמן המשחה",
       "reading_order": 28,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ולקטרת הסמים כל איש ואשה",
       "letters_len": 24,
       "line_in_column": 29,
+      "original_draft_gt_text": "ולקטרת הסמים כל איש ואשה",
       "reading_order": 29,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "אשר נדב לבם אתם להביא לכל",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "אשר נדב לבם אתם להביא לכל ~",
+      "letters_in_doubt": "line end: filler vs. stray stroke",
       "letters_len": 25,
       "line_in_column": 30,
+      "original_draft_gt_text": "אשר נדב לבם אתם להביא לכל",
       "reading_order": 30,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המלאכה אשר צוה יהוה לעשות",
       "letters_len": 25,
       "line_in_column": 1,
+      "original_draft_gt_text": "המלאכה אשר צוה יהוה לעשות",
       "reading_order": 31,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ביד משה הביאו בני ישראל נדבה",
       "letters_len": 28,
       "line_in_column": 2,
+      "original_draft_gt_text": "ביד משה הביאו בני ישראל נדבה",
       "reading_order": 32,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ליהוה",
       "letters_len": 5,
       "line_in_column": 3,
+      "original_draft_gt_text": "ליהוה",
       "reading_order": 33,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויאמר משה אל בני ישראל ראו",
       "letters_len": 26,
       "line_in_column": 4,
+      "original_draft_gt_text": "ויאמר משה אל בני ישראל ראו",
       "reading_order": 34,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "קרא יהוה בשם בצלאל בן אורי",
       "letters_len": 26,
       "line_in_column": 5,
+      "original_draft_gt_text": "קרא יהוה בשם בצלאל בן אורי",
       "reading_order": 35,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בן חור למטה יהודה וימלא אתו",
       "letters_len": 27,
       "line_in_column": 6,
+      "original_draft_gt_text": "בן חור למטה יהודה וימלא אתו",
       "reading_order": 36,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "רוח אלהים בחכמה בתבונה ובדעת",
       "letters_len": 28,
       "line_in_column": 7,
+      "original_draft_gt_text": "רוח אלהים בחכמה בתבונה ובדעת",
       "reading_order": 37,
       "region_type": "Main"
     },
@@ -419,13 +524,16 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ובכל מלאכה ולחשב מחשבת ⟦לע⟧",
       "letters_len": 22,
       "line_in_column": 8,
+      "original_draft_gt_text": "ובכל מלאכה ולחשב מחשבת ⟦לע⟧",
       "reading_order": 38,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 2,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -433,198 +541,242 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "לעשת בזהב ובכסף ובנחשת ובחרשת",
       "letters_len": 29,
       "line_in_column": 9,
+      "original_draft_gt_text": "לעשת בזהב ובכסף ובנחשת ובחרשת",
       "reading_order": 39,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אבן למלאת ובחרשת עץ לעשות",
       "letters_len": 25,
       "line_in_column": 10,
+      "original_draft_gt_text": "אבן למלאת ובחרשת עץ לעשות",
       "reading_order": 40,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בכל מלאכת מחשבת ולהורת נתן",
       "letters_len": 26,
       "line_in_column": 11,
+      "original_draft_gt_text": "בכל מלאכת מחשבת ולהורת נתן",
       "reading_order": 41,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בלבו הוא ואהליאב בן אחיסמך",
       "letters_len": 26,
       "line_in_column": 12,
+      "original_draft_gt_text": "בלבו הוא ואהליאב בן אחיסמך",
       "reading_order": 42,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "למטה דן מלא אתם חכמת לב",
       "letters_len": 23,
       "line_in_column": 13,
+      "original_draft_gt_text": "למטה דן מלא אתם חכמת לב",
       "reading_order": 43,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לעשות כל מלאכת חרש וחשב ורקם",
       "letters_len": 28,
       "line_in_column": 14,
+      "original_draft_gt_text": "לעשות כל מלאכת חרש וחשב ורקם",
       "reading_order": 44,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בתכלת ובארגמן ובתולעת השני ובשש",
       "letters_len": 31,
       "line_in_column": 15,
+      "original_draft_gt_text": "בתכלת ובארגמן ובתולעת השני ובשש",
       "reading_order": 45,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וארג עשי כל מלאכה וחשבי מחשבת",
       "letters_len": 29,
       "line_in_column": 16,
+      "original_draft_gt_text": "וארג עשי כל מלאכה וחשבי מחשבת",
       "reading_order": 46,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ועשה בצלאל ואהליאב וכל איש",
       "letters_len": 26,
       "line_in_column": 17,
+      "original_draft_gt_text": "ועשה בצלאל ואהליאב וכל איש",
       "reading_order": 47,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "חכם לב אשר נתן יהוה חכמה ותבונה",
       "letters_len": 31,
       "line_in_column": 18,
+      "original_draft_gt_text": "חכם לב אשר נתן יהוה חכמה ותבונה",
       "reading_order": 48,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בהמה לדעת לעשת את כל מלאכת",
       "letters_len": 26,
       "line_in_column": 19,
+      "original_draft_gt_text": "בהמה לדעת לעשת את כל מלאכת",
       "reading_order": 49,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עבדת הקדש לכל אשר צוה יהוה",
       "letters_len": 26,
       "line_in_column": 20,
+      "original_draft_gt_text": "עבדת הקדש לכל אשר צוה יהוה",
       "reading_order": 50,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויקרא משה אל בצלאל ואל אהליאב",
       "letters_len": 29,
       "line_in_column": 21,
+      "original_draft_gt_text": "ויקרא משה אל בצלאל ואל אהליאב",
       "reading_order": 51,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואל כל איש חכם לב אשר נתן יהוה",
       "letters_len": 30,
       "line_in_column": 22,
+      "original_draft_gt_text": "ואל כל איש חכם לב אשר נתן יהוה",
       "reading_order": 52,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "חכמה בלבו כל אשר נשאו לבו",
       "letters_len": 25,
       "line_in_column": 23,
+      "original_draft_gt_text": "חכמה בלבו כל אשר נשאו לבו",
       "reading_order": 53,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לקרבה אל המלאכה לעשת אתה",
       "letters_len": 24,
       "line_in_column": 24,
+      "original_draft_gt_text": "לקרבה אל המלאכה לעשת אתה",
       "reading_order": 54,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויקחו מלפני משה את כל התרומה",
       "letters_len": 28,
       "line_in_column": 25,
+      "original_draft_gt_text": "ויקחו מלפני משה את כל התרומה",
       "reading_order": 55,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אשר הביאו בני ישראל למלאכת",
       "letters_len": 26,
       "line_in_column": 26,
+      "original_draft_gt_text": "אשר הביאו בני ישראל למלאכת",
       "reading_order": 56,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עבדת הקדש לעשת אתה והם הביאו",
       "letters_len": 28,
       "line_in_column": 27,
+      "original_draft_gt_text": "עבדת הקדש לעשת אתה והם הביאו",
       "reading_order": 57,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אליו עוד נדבה בבקר בבקר ויבאו כל",
       "letters_len": 32,
       "line_in_column": 28,
+      "original_draft_gt_text": "אליו עוד נדבה בבקר בבקר ויבאו כל",
       "reading_order": 58,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "החכמים העשים את כל מלאכת",
       "letters_len": 24,
       "line_in_column": 29,
+      "original_draft_gt_text": "החכמים העשים את כל מלאכת",
       "reading_order": 59,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הקדש איש איש ממלאכתו אשר",
       "letters_len": 24,
       "line_in_column": 30,
+      "original_draft_gt_text": "הקדש איש איש ממלאכתו אשר",
       "reading_order": 60,
       "region_type": "Main"
     }

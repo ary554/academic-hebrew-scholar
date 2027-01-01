@@ -1,51 +1,32 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 0,
+    "accepted_high_confidence_agreements": 3,
     "agent_custom_edits": 0,
     "changed_chars_count": 0,
     "changed_lines_count": 0,
     "custom_edits_by_reviewer": {},
-    "escalated_to_scholar": [
-      {
-        "confidence_a": "low",
-        "confidence_b": "high",
-        "folio_id": "bl-add-15423-23r",
-        "line_id": "L009",
-        "read_a": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו",
-        "read_b": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00008"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "high",
-        "folio_id": "bl-add-15423-23r",
-        "line_id": "L012",
-        "read_a": "בעיר ואת אשר בשדה לקחו ואתכל חילם ואתכל טפם ואת נשיהם",
-        "read_b": "בעיר ואת אשר בשדה לקחו ואת כל חילם ואת כל טפם ואת נשיהם",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00011"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "high",
-        "folio_id": "bl-add-15423-23r",
-        "line_id": "L017",
-        "read_a": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו",
-        "read_b": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00016"
-      }
-    ],
-    "escalated_to_scholar_count": 3,
+    "escalated_to_scholar": [],
+    "escalated_to_scholar_count": 0,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 3,
+      "agent_uncertain": 0,
+      "unreviewed_draft": 24
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 0,
+    "r3_adjudicated_majority_count": 3,
+    "r3_adjudicated_uncertain_count": 0,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
-    "unblinded_source_selections": {}
+    "unblinded_source_selections": {
+      "three_agent_majority:both": 2,
+      "three_agent_majority:reading_1": 1
+    }
   },
   "columns": 1,
   "conventions_version": "5.1.1",
@@ -61,90 +42,124 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אל שער עירם וידברו אל אנשי עירם לאמר האנשים האלה שלמים",
       "letters_len": 54,
       "line_in_column": 1,
+      "original_draft_gt_text": "אל שער עירם וידברו אל אנשי עירם לאמר האנשים האלה שלמים",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הם אתנו וישבו בארץ ויסחרו אתה והארץ הנה רחבת ידים לפניהם",
       "letters_len": 56,
       "line_in_column": 2,
+      "original_draft_gt_text": "הם אתנו וישבו בארץ ויסחרו אתה והארץ הנה רחבת ידים לפניהם",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את בנתם נקח לנו לנשים ואת בנתינו נתן להם אך בזאת יאתו לנו",
       "letters_len": 57,
       "line_in_column": 3,
+      "original_draft_gt_text": "את בנתם נקח לנו לנשים ואת בנתינו נתן להם אך בזאת יאתו לנו",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "האנשים לשבת אתנו להיות לעם אחד בהמול לנו כל זכר כאשר הם",
       "letters_len": 55,
       "line_in_column": 4,
+      "original_draft_gt_text": "האנשים לשבת אתנו להיות לעם אחד בהמול לנו כל זכר כאשר הם",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "נמלים מקנהם וקנינם וכל בהמתם הלוא לנו הם אך נאותה להם",
       "letters_len": 53,
       "line_in_column": 5,
+      "original_draft_gt_text": "נמלים מקנהם וקנינם וכל בהמתם הלוא לנו הם אך נאותה להם",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וישבו אתנו וישמעו אל חמור ואל שכם בנו כל יצאי שער עירו",
       "letters_len": 54,
       "line_in_column": 6,
+      "original_draft_gt_text": "וישבו אתנו וישמעו אל חמור ואל שכם בנו כל יצאי שער עירו",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וימלו כל זכר כל יצאי שער עירו ויהי ביום השלישי בהיותם כאבים",
       "letters_len": 59,
       "line_in_column": 7,
+      "original_draft_gt_text": "וימלו כל זכר כל יצאי שער עירו ויהי ביום השלישי בהיותם כאבים",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויקחו שני בני יעקב שמעון ולוי אחי דינה איש חרבו ויבאו על העיר",
       "letters_len": 61,
       "line_in_column": 8,
+      "original_draft_gt_text": "ויקחו שני בני יעקב שמעון ולוי אחי דינה איש חרבו ויבאו על העיר",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו",
       "letters_len": 57,
       "line_in_column": 9,
+      "original_draft_gt_text": "בטח ויהרגו כל זכר ואת חמור ואת שכם בנו הרגו לפי חרב ויקחו",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את דינה מבית שכם ויצאו בני יעקב באו על החללים ויבזו העיר",
       "letters_len": 56,
       "line_in_column": 10,
+      "original_draft_gt_text": "את דינה מבית שכם ויצאו בני יעקב באו על החללים ויבזו העיר",
       "reading_order": 10,
       "region_type": "Main"
     },
@@ -153,153 +168,216 @@
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: אשר טמאו אחותם את צאנם ואת בקרם ואת חמריהם ואת אשר)",
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אשר טמאו אחתם את צאנם ואת בקרם ואת חמריהם ואת אשר",
       "letters_len": 49,
       "line_in_column": 11,
+      "original_draft_gt_text": "אשר טמאו אחתם את צאנם ואת בקרם ואת חמריהם ואת אשר",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "בעיר ואת אשר בשדה לקחו ואת כל חילם ואת כל טפם ואת נשיהם",
+      "letters_in_doubt": "word division ואת/כל (maqaf)",
       "letters_len": 55,
       "line_in_column": 12,
+      "original_draft_gt_text": "בעיר ואת אשר בשדה לקחו ואת כל חילם ואת כל טפם ואת נשיהם",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "שבו ויבזו ואת כל אשר בבית ויאמר יעקב אל שמעון ואל לוי עכרתם",
       "letters_len": 59,
       "line_in_column": 13,
+      "original_draft_gt_text": "שבו ויבזו ואת כל אשר בבית ויאמר יעקב אל שמעון ואל לוי עכרתם",
       "reading_order": 13,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אתי להבאישני בישב הארץ בכנעני ובפרזי ואני מתי מספר ונאספו",
       "letters_len": 57,
       "line_in_column": 14,
+      "original_draft_gt_text": "אתי להבאישני בישב הארץ בכנעני ובפרזי ואני מתי מספר ונאספו",
       "reading_order": 14,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עלי והכוני ונשמדתי אני וביתי ויאמרו הכזונה יעשה את אחותנו",
       "letters_len": 57,
       "line_in_column": 15,
+      "original_draft_gt_text": "עלי והכוני ונשמדתי אני וביתי ויאמרו הכזונה יעשה את אחותנו",
       "reading_order": 15,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויאמר אלהים אל יעקב קום עלה בית",
       "letters_len": 31,
       "line_in_column": 16,
+      "original_draft_gt_text": "ויאמר אלהים אל יעקב קום עלה בית",
       "reading_order": 16,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו",
       "letters_len": 52,
       "line_in_column": 17,
+      "original_draft_gt_text": "אל ושב שם ועשה שם מזבח לאל הנראה אליך בברחך מפני עשו",
       "reading_order": 17,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אחיך ויאמר יעקב אל ביתו ואל כל אשר עמו הסרו את אלהי הנכר",
       "letters_len": 56,
       "line_in_column": 18,
+      "original_draft_gt_text": "אחיך ויאמר יעקב אל ביתו ואל כל אשר עמו הסרו את אלהי הנכר",
       "reading_order": 18,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אשר בתככם והטהרו והחליפו שמלתיכם ונקומה ונעלה בית אל",
       "letters_len": 52,
       "line_in_column": 19,
+      "original_draft_gt_text": "אשר בתככם והטהרו והחליפו שמלתיכם ונקומה ונעלה בית אל",
       "reading_order": 19,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואעשה שם מזבח לאל הענה אתי ביום צרתי ויהי עמדי בדרך אשר",
       "letters_len": 55,
       "line_in_column": 20,
+      "original_draft_gt_text": "ואעשה שם מזבח לאל הענה אתי ביום צרתי ויהי עמדי בדרך אשר",
       "reading_order": 20,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הלכתי ויתנו אל יעקב את כל אלהי הנכר אשר בידם ואת הנזמים",
       "letters_len": 55,
       "line_in_column": 21,
+      "original_draft_gt_text": "הלכתי ויתנו אל יעקב את כל אלהי הנכר אשר בידם ואת הנזמים",
       "reading_order": 21,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אשר באזניהם ויטמן אתם יעקב תחת האלה אשר עם שכם ויסעו",
       "letters_len": 52,
       "line_in_column": 22,
+      "original_draft_gt_text": "אשר באזניהם ויטמן אתם יעקב תחת האלה אשר עם שכם ויסעו",
       "reading_order": 22,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויהי חתת אלהים על הערים אשר סביבתיהם ולא רדפו אחרי בני יעקב",
       "letters_len": 59,
       "line_in_column": 23,
+      "original_draft_gt_text": "ויהי חתת אלהים על הערים אשר סביבתיהם ולא רדפו אחרי בני יעקב",
       "reading_order": 23,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויבא יעקב לוזה אשר בארץ כנען הוא בית אל הוא וכל העם אשר עמו",
       "letters_len": 59,
       "line_in_column": 24,
+      "original_draft_gt_text": "ויבא יעקב לוזה אשר בארץ כנען הוא בית אל הוא וכל העם אשר עמו",
       "reading_order": 24,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויבן שם מזבח ויקרא למקום אל בית אל כי שם נגלו אליו האלהים בברחו",
       "letters_len": 63,
       "line_in_column": 25,
+      "original_draft_gt_text": "ויבן שם מזבח ויקרא למקום אל בית אל כי שם נגלו אליו האלהים בברחו",
       "reading_order": 25,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מפני אחיו ותמת דברה מינקת רבקה ותקבר מתחת לבית אל תחת",
       "letters_len": 53,
       "line_in_column": 26,
+      "original_draft_gt_text": "מפני אחיו ותמת דברה מינקת רבקה ותקבר מתחת לבית אל תחת",
       "reading_order": 26,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "האלון ויקרא שמו אלון בכות וירא אלהים אל",
       "letters_len": 39,
       "line_in_column": 27,
+      "original_draft_gt_text": "האלון ויקרא שמו אלון בכות וירא אלהים אל",
       "reading_order": 27,
       "region_type": "Main"
     }

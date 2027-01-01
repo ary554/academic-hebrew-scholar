@@ -1795,12 +1795,83 @@ def build_blind_review_pack(
 
 
 _AGENT_REVIEWER_RE = re.compile(
-    r"\b(?:hark|agent|claude|gemini|gpt|openai|anthropic|llm|bot|auto|ai)\b|סוכן",
+    r"(?:^|[^A-Za-z0-9])(?:hark|agent|adjudicator|claude|gemini|gpt|openai|anthropic|llm|bot|auto|ai)(?:$|[^A-Za-z0-9])|סוכן",
     re.IGNORECASE,
 )
 _HIGH_CONFIDENCE_STRINGS = frozenset({
     "high", "certain", "very_high", "sure", "confident", "ודאי", "גבוה", "גבוהה",
 })
+
+# Canonical per-manuscript Divine Name sign tags (v5.1.1)
+_FOLIO_CANONICAL_DIVINE_NAME_TAG: Dict[str, str] = {
+    "bl-or-2211-148r": "[שם:ייי]",
+    "bl-or-2211-149r": "[שם:ייי]",
+    "vat-ebr-30-50v": "[שם:יי]",
+    "bl-or-1467-58r": "[שם:יוי]",
+}
+_FOLIO_LINE_CANONICAL_DIVINE_NAME_TAG: Dict[Tuple[str, str], str] = {
+    ("bsb-cod-hebr-2-98r", "L055"): "[שם:משולש]",
+}
+_BARE_DIVINE_YY_RE = re.compile(r"(?<![א-ת])(ייי?)(?![א-ת])")
+
+
+def normalize_divine_name_for_folio(folio_id: str, line_id: str, text: str) -> str:
+    """
+    Unify Divine Name sign tags according to each manuscript's paleographic form:
+      - Or 2211 (148r, 149r) -> `[שם:ייי]`
+      - Vat.ebr.30 (50v) -> `[שם:יי]`
+      - Or 1467 (58r) -> `[שם:יוי]`
+      - BSB Cod.hebr.2 98r L055 -> `[שם:משולש]`
+    Leaves full Tetragrammaton (`יהוה`) untouched.
+    """
+    s = unicodedata.normalize("NFC", text or "")
+    target_tag = _FOLIO_LINE_CANONICAL_DIVINE_NAME_TAG.get((folio_id, line_id)) or _FOLIO_CANONICAL_DIVINE_NAME_TAG.get(folio_id)
+    if not target_tag:
+        return s
+    # Replace any existing [שם:...] tag with the manuscript's canonical tag
+    s = DIVINE_NAME_TAG_RE.sub(target_tag, s)
+    # Also wrap any stray bare יי / ייי outside tags
+    if "[שם:" not in s:
+        s = _BARE_DIVINE_YY_RE.sub(target_tag, s)
+    else:
+        parts = re.split(r"(\[שם:[^\[\]]+\])", s)
+        for idx in range(0, len(parts), 2):
+            parts[idx] = _BARE_DIVINE_YY_RE.sub(target_tag, parts[idx])
+        s = "".join(parts)
+    return s
+
+
+def _preserve_diplomatic_marks_from_draft(old_txt: str, new_txt: str) -> str:
+    """
+    When applying an R1+R2 update (without R3 v5.1.1 marks) onto an existing draft,
+    never silently strip existing diplomatic marks (`~`, `⟦...⟧`, `[שם:...]`, etc.).
+    """
+    old_s = unicodedata.normalize("NFC", (old_txt or "").strip())
+    new_s = unicodedata.normalize("NFC", (new_txt or "").strip())
+    if not old_s or not new_s:
+        return new_s or old_s
+
+    # Preserve [שם:...] tags if old had one and new replaced it with bare יי/ייי/יוי
+    old_tags = DIVINE_NAME_TAG_RE.findall(old_s)
+    if old_tags and "[שם:" not in new_s:
+        canon_tag = f"[שם:{old_tags[0]}]"
+        new_s = re.sub(r"(?<![א-ת])(ייי?|יוי)(?![א-ת])", canon_tag, new_s)
+
+    # Preserve trailing anticipation ⟦...⟧ if present in old and absent in new
+    m_ant = re.search(r"(⟦[^⟦⟧]+⟧)\s*(?:~)?\s*$", old_s)
+    if m_ant and "⟦" not in new_s:
+        ant_inner = m_ant.group(1)[1:-1]
+        # Replace bare trailing anticipation letters or append if stripped
+        if re.search(rf"(?:^|\s){re.escape(ant_inner)}\s*$", new_s):
+            new_s = re.sub(rf"({re.escape(ant_inner)})\s*$", m_ant.group(1), new_s)
+        elif re.search(rf"\{{{re.escape(ant_inner)}\}}\s*$", new_s):
+            new_s = re.sub(rf"\{{{re.escape(ant_inner)}\}}\s*$", m_ant.group(1), new_s)
+
+    # Preserve trailing line-filler `~` if present in old and absent in new
+    if old_s.endswith("~") and not new_s.endswith("~"):
+        new_s = f"{new_s} ~"
+
+    return new_s
 
 
 def classify_reviewer_role(verified_by: Optional[str], reviewer_type: Optional[str] = None) -> str:
@@ -1976,29 +2047,68 @@ def merge_review_decisions(
     return updated
 
 
+def _normalize_review_id_for_key(rid: str, folio_id: str) -> str:
+    prefix = f"{folio_id}__"
+    if rid.startswith(prefix):
+        return rid[len(prefix):]
+    if "__" in rid:
+        return rid.split("__", 1)[1]
+    return rid
+
+
 def merge_agent_double_read(
     gt_doc: Dict[str, Any],
     decisions_a: Dict[str, Any],
     *,
     second_decisions_doc: Optional[Dict[str, Any]] = None,
+    third_decisions_doc: Optional[Dict[str, Any]] = None,
     blinding_key: Optional[Dict[str, Any]] = None,
     min_numeric_confidence: float = 0.90,
 ) -> Dict[str, Any]:
     """
-    `agent_double_read` merge gate (v5.1.1):
-    - Accepts a line revision ONLY when TWO independent blind agent reads agree
-      (identical normalized reading) AND BOTH carry high confidence.
-    - All other items (single read, read disagreement, or medium/low/uncertain
-      confidence) are NOT mutated and are routed into `escalated_to_scholar`.
-    - `gt_status` ALWAYS remains `"draft_agent_gt"` until human scholar sign-off!
-    - Custom edits are attributed strictly to the agent `verified_by` labels
-      (`agent_custom_edits` + `custom_edits_by_reviewer`, `scholar_custom_edits = 0`).
+    `agent_double_read` / 3-agent adjudication merge gate (v5.1.1):
+    - Cross-references decisions strictly by `(folio_id, line_id)` (never depending on
+      renumbered `review_id` prefixes like `<folio>__rev_000NN`).
+    - When a 3rd adjudicator (`third_decisions_doc`, e.g. `hark_agent_r3_adjudicator`)
+      covers a line:
+        * If `agrees_with` is `both` / `reading_1` / `reading_2` AND `confidence != "low"`:
+          line `gt_status = "agent_majority"`, `double_read_approved = True` (included in
+          Stage 3 silent-error scoring).
+        * If `agrees_with == "neither"` OR `confidence == "low"`:
+          draft text is STILL updated to R3's reading, line `gt_status = "agent_uncertain"`,
+          `double_read_approved = False` (EXCLUDED from Stage 3 silent-error numerator &
+          denominator).
+        * Diplomatic marks (`⟦⟧`, `~`, `[שם:]`, `⟨⟩`, `{}`, `<>`, `‿`) are taken directly
+          from R3 (the only reader trained on v5.1.1 conventions), followed by per-manuscript
+          Divine Name unification.
+    - When only 2 readers (R1+R2) cover a line:
+        * Accepts ONLY when both independent blind reads agree with high confidence
+          (setting line `gt_status = "agent_majority"` while preserving existing draft
+          diplomatic marks).
+        * Otherwise escalates to scholar without mutating text.
+    - File-level `gt_status` ALWAYS remains `"draft_agent_gt"` (NEVER human scholar!).
+    - Custom edits are attributed strictly to `agent_custom_edits` (`scholar_custom_edits = 0`).
     """
     updated = json.loads(json.dumps(gt_doc))
+    fid = str(updated.get("folio_id") or "")
     key_items = (blinding_key or {}).get("items") or {}
+    key_by_lid: Dict[str, Dict[str, Any]] = {}
+    for k_rid, k_info in key_items.items():
+        klid = str((k_info or {}).get("line_id") or "")
+        if klid:
+            key_by_lid[klid] = k_info
+
     lines_by_id: Dict[str, Dict[str, Any]] = {}
     for idx, ln in enumerate(updated.get("lines") or [], start=1):
         lid = f"L{int(ln.get('reading_order', idx)):03d}"
+        # Snapshot true pre-review original draft ONCE (backfilling from blinding_key if already mutated)
+        if not ln.get("original_draft_gt_text"):
+            key_orig = ((key_by_lid.get(lid) or {}).get("raw_diplomatic_by_source") or {}).get("draft_agent_gt")
+            ln["original_draft_gt_text"] = str(key_orig) if key_orig else str(ln.get("gt_text") or "")
+        # Normalize Divine Name tag on every line (including unreviewed lines)
+        ln["gt_text"] = normalize_divine_name_for_folio(fid, lid, str(ln.get("gt_text") or ""))
+        if not ln.get("gt_status"):
+            ln["gt_status"] = "unreviewed_draft"
         lines_by_id[lid] = ln
 
     rev_a = str(decisions_a.get("verified_by") or decisions_a.get("agent_id") or "agent_reader_a").strip()
@@ -2007,37 +2117,111 @@ def merge_agent_double_read(
         if second_decisions_doc
         else str(decisions_a.get("second_verified_by") or "agent_reader_b").strip()
     )
+    rev_c = (
+        str(third_decisions_doc.get("verified_by") or third_decisions_doc.get("agent_id") or "hark_agent_r3_adjudicator").strip()
+        if third_decisions_doc
+        else ""
+    )
 
-    # Index second file by (review_id, line_id) if provided
-    dec_b_by_rid: Dict[str, Dict[str, Any]] = {}
+    # Index R1, R2, R3 strictly by `line_id` (and fallback normalized review_id)
+    dec_a_by_lid: Dict[str, Dict[str, Any]] = {}
+    for d in decisions_a.get("decisions") or []:
+        lid_a = str(d.get("line_id") or "")
+        if lid_a:
+            dec_a_by_lid[lid_a] = d
+
     dec_b_by_lid: Dict[str, Dict[str, Any]] = {}
+    dec_b_by_rid: Dict[str, Dict[str, Any]] = {}
     if second_decisions_doc:
         for d in second_decisions_doc.get("decisions") or []:
-            rid_b = str(d.get("review_id") or "")
             lid_b = str(d.get("line_id") or "")
-            if rid_b:
-                dec_b_by_rid[rid_b] = d
+            rid_b = _normalize_review_id_for_key(str(d.get("review_id") or ""), fid)
             if lid_b:
                 dec_b_by_lid[lid_b] = d
+            if rid_b:
+                dec_b_by_rid[rid_b] = d
+
+    dec_c_by_lid: Dict[str, Dict[str, Any]] = {}
+    if third_decisions_doc:
+        for d in third_decisions_doc.get("decisions") or []:
+            lid_c = str(d.get("line_id") or "")
+            if lid_c:
+                dec_c_by_lid[lid_c] = d
 
     accepted_count = 0
+    r3_majority_count = 0
+    r3_uncertain_count = 0
+    r1_r2_double_read_only_count = 0
     changed_lines = 0
     changed_chars = 0
     agent_custom_edits = 0
     custom_edits_by_reviewer: Counter[str] = Counter()
     source_selection_counts: Counter[str] = Counter()
     escalated_to_scholar: List[Dict[str, Any]] = []
-    seen_keys: set[str] = set()
+    handled_lids: set[str] = set()
 
+    # Phase 1: Apply 3rd adjudicator (R3) decisions by (folio_id, line_id)
+    if third_decisions_doc is not None:
+        for dec3 in third_decisions_doc.get("decisions") or []:
+            lid = str(dec3.get("line_id") or "")
+            rid_raw = str(dec3.get("review_id") or "")
+            if not lid or lid not in lines_by_id:
+                continue
+            handled_lids.add(lid)
+            raw_r3 = _extract_decision_text(dec3)
+            if not raw_r3:
+                continue
+            final_gt_txt = normalize_divine_name_for_folio(fid, lid, unicodedata.normalize("NFC", raw_r3))
+            agrees_with = str(dec3.get("agrees_with") or "").strip().lower()
+            conf3 = str(dec3.get("confidence") or "").strip().lower()
+
+            is_majority = agrees_with in ("both", "reading_1", "reading_2") and conf3 != "low"
+            orig_txt = str(lines_by_id[lid].get("original_draft_gt_text") or lines_by_id[lid].get("gt_text") or "")
+
+            lines_by_id[lid]["gt_text"] = final_gt_txt
+            lines_by_id[lid]["adjudication_agrees_with"] = agrees_with
+            lines_by_id[lid]["adjudication_confidence"] = conf3
+            lines_by_id[lid]["adjudication_reviewers"] = sorted({r for r in (rev_a, rev_b, rev_c) if r})
+            if dec3.get("letters_in_doubt"):
+                lines_by_id[lid]["letters_in_doubt"] = str(dec3["letters_in_doubt"])
+
+            if is_majority:
+                r3_majority_count += 1
+                accepted_count += 1
+                lines_by_id[lid]["gt_status"] = "agent_majority"
+                lines_by_id[lid]["double_read_approved"] = True
+                lines_by_id[lid]["double_read_reviewers"] = sorted({r for r in (rev_a, rev_b, rev_c) if r})
+                lines_by_id[lid]["adjudication_source"] = "three_agent_majority"
+                source_selection_counts[f"three_agent_majority:{agrees_with}"] += 1
+            else:
+                r3_uncertain_count += 1
+                lines_by_id[lid]["gt_status"] = "agent_uncertain"
+                lines_by_id[lid]["double_read_approved"] = False
+                lines_by_id[lid]["adjudication_source"] = "three_agent_uncertain"
+                source_selection_counts[f"three_agent_uncertain:{agrees_with}:{conf3}"] += 1
+                escalated_to_scholar.append({
+                    "review_id": _normalize_review_id_for_key(rid_raw, fid),
+                    "folio_id": fid,
+                    "line_id": lid,
+                    "reason": "agent_uncertain_r3_low_or_neither",
+                    "agrees_with": agrees_with,
+                    "confidence_r3": conf3,
+                    "read_r3": final_gt_txt,
+                })
+
+            if unicodedata.normalize("NFC", orig_txt) != final_gt_txt:
+                agent_custom_edits += 1
+                custom_edits_by_reviewer[rev_c] += 1
+
+    # Phase 2: Apply R1+R2 double-read gate to all remaining lines NOT covered by R3
     for dec in decisions_a.get("decisions") or []:
-        rid = str(dec.get("review_id") or "")
+        rid = _normalize_review_id_for_key(str(dec.get("review_id") or ""), fid)
         lid = str(dec.get("line_id") or "")
-        key_id = rid or lid
-        if not key_id or lid not in lines_by_id:
+        key_id = lid or rid
+        if not key_id or lid not in lines_by_id or lid in handled_lids:
             continue
-        seen_keys.add(key_id)
+        handled_lids.add(lid)
 
-        # Resolve the two independent blind reads (either two files or embedded `reads` list)
         embedded_reads = dec.get("reads") or dec.get("independent_reads")
         if isinstance(embedded_reads, list) and len(embedded_reads) >= 2:
             r1 = embedded_reads[0] if isinstance(embedded_reads[0], dict) else {}
@@ -2049,7 +2233,8 @@ def merge_agent_double_read(
             agent1 = str(r1.get("verified_by") or r1.get("agent") or rev_a)
             agent2 = str(r2.get("verified_by") or r2.get("agent") or rev_b)
         elif second_decisions_doc is not None:
-            d2 = dec_b_by_rid.get(rid) or dec_b_by_lid.get(lid)
+            # Cross-reference strictly by `line_id` first, then normalized review_id
+            d2 = dec_b_by_lid.get(lid) or dec_b_by_rid.get(rid)
             txt1 = _extract_decision_text(dec)
             txt2 = _extract_decision_text(d2) if d2 else ""
             conf1 = dec.get("confidence")
@@ -2057,7 +2242,6 @@ def merge_agent_double_read(
             agent1 = str(dec.get("verified_by") or rev_a)
             agent2 = str((d2 or {}).get("verified_by") or rev_b)
         elif dec.get("double_read_agreement") is True:
-            # Consolidated Hark decision item explicitly carrying double-read agreement metadata
             txt1 = _extract_decision_text(dec)
             txt2 = txt1
             conf1 = dec.get("confidence")
@@ -2065,10 +2249,9 @@ def merge_agent_double_read(
             agent1 = str(dec.get("verified_by") or rev_a)
             agent2 = str(dec.get("second_verified_by") or rev_b)
         else:
-            # Single read only -> NEVER auto-accept; escalate to human scholar
             escalated_to_scholar.append({
                 "review_id": rid,
-                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "folio_id": dec.get("folio_id") or fid,
                 "line_id": lid,
                 "reason": "single_read_only",
                 "read_a": _extract_decision_text(dec),
@@ -2086,7 +2269,7 @@ def merge_agent_double_read(
         if not txt1 or not txt2:
             escalated_to_scholar.append({
                 "review_id": rid,
-                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "folio_id": dec.get("folio_id") or fid,
                 "line_id": lid,
                 "reason": "missing_second_read",
                 "read_a": txt1,
@@ -2099,7 +2282,7 @@ def merge_agent_double_read(
         if norm1 != norm2:
             escalated_to_scholar.append({
                 "review_id": rid,
-                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "folio_id": dec.get("folio_id") or fid,
                 "line_id": lid,
                 "reason": "double_read_disagreement",
                 "read_a": txt1,
@@ -2112,7 +2295,7 @@ def merge_agent_double_read(
         if not (hi1 and hi2):
             escalated_to_scholar.append({
                 "review_id": rid,
-                "folio_id": dec.get("folio_id") or updated.get("folio_id") or "",
+                "folio_id": dec.get("folio_id") or fid,
                 "line_id": lid,
                 "reason": "low_or_uncertain_confidence",
                 "read_a": txt1,
@@ -2122,13 +2305,14 @@ def merge_agent_double_read(
             })
             continue
 
-        # Accepted: both independent blind reads agree with high confidence!
+        # Accepted by R1+R2 double-read with high confidence -> agent_majority!
         accepted_count += 1
-        old_txt = str(lines_by_id[lid].get("gt_text") or "")
+        r1_r2_double_read_only_count += 1
+        orig_txt = str(lines_by_id[lid].get("original_draft_gt_text") or lines_by_id[lid].get("gt_text") or "")
         final_gt_txt = unicodedata.normalize("NFC", txt1)
 
         opt_id = str(dec.get("chosen_option_id") or "")
-        kinfo = key_items.get(rid) or {}
+        kinfo = key_by_lid.get(lid) or key_items.get(rid) or {}
         if dec.get("edited") or opt_id == "custom_edit":
             agent_custom_edits += 1
             pair_label = f"{agent1}+{agent2}" if agent1 != agent2 else agent1
@@ -2142,25 +2326,48 @@ def merge_agent_double_read(
             if "draft_agent_gt" in opt_diplo and str(opt_diplo["draft_agent_gt"]).strip():
                 final_gt_txt = unicodedata.normalize("NFC", str(opt_diplo["draft_agent_gt"]).strip())
 
-        old_letters = extract_channels(old_txt)["letters"]
-        new_letters = extract_channels(final_gt_txt)["letters"]
+        # Never delete existing diplomatic marks when applying R1+R2 without R3!
+        final_gt_txt = _preserve_diplomatic_marks_from_draft(orig_txt, final_gt_txt)
+        final_gt_txt = normalize_divine_name_for_folio(fid, lid, final_gt_txt)
+
+        lines_by_id[lid]["gt_text"] = final_gt_txt
+        lines_by_id[lid]["gt_status"] = "agent_majority"
+        lines_by_id[lid]["double_read_approved"] = True
+        lines_by_id[lid]["double_read_reviewers"] = sorted({agent1, agent2})
+        lines_by_id[lid]["adjudication_source"] = "double_read_high_confidence"
+        if dec.get("diplomatic_flags"):
+            lines_by_id[lid]["diplomatic_flags"] = list(dec["diplomatic_flags"])
+
+    # Compute cumulative changed lines/chars against original_draft_gt_text across ALL lines in folio
+    status_counts: Counter[str] = Counter()
+    for lid, ln in lines_by_id.items():
+        st = str(ln.get("gt_status") or "unreviewed_draft")
+        status_counts[st] += 1
+        orig_txt = str(ln.get("original_draft_gt_text") or ln.get("gt_text") or "")
+        cur_txt = str(ln.get("gt_text") or "")
+        old_letters = extract_channels(orig_txt)["letters"]
+        new_letters = extract_channels(cur_txt)["letters"]
         if old_letters != new_letters:
             ed_dist, _ = align_sequences(list(old_letters), list(new_letters))
             changed_lines += 1
             changed_chars += ed_dist
 
-        lines_by_id[lid]["gt_text"] = final_gt_txt
-        lines_by_id[lid]["double_read_approved"] = True
-        lines_by_id[lid]["double_read_reviewers"] = sorted({agent1, agent2})
-        if dec.get("diplomatic_flags"):
-            lines_by_id[lid]["diplomatic_flags"] = list(dec["diplomatic_flags"])
-
-    # Iron governance rule: agent_double_read NEVER promotes gt_status to verified_diplomatic_gt
+    # Iron governance rule: agent reviews NEVER promote file-level gt_status to verified_diplomatic_gt
     updated["gt_status"] = "draft_agent_gt"
+    reviewers_list = sorted({r for r in (rev_a, rev_b, rev_c) if r})
+    mode_label = "three_agent_adjudication" if third_decisions_doc is not None else "agent_double_read"
     updated["agent_double_read_summary"] = {
-        "mode": "agent_double_read",
-        "reviewers": sorted({rev_a, rev_b}),
+        "mode": mode_label,
+        "reviewers": reviewers_list,
         "accepted_high_confidence_agreements": accepted_count,
+        "r1_r2_double_read_majority_count": r1_r2_double_read_only_count,
+        "r3_adjudicated_majority_count": r3_majority_count,
+        "r3_adjudicated_uncertain_count": r3_uncertain_count,
+        "line_status_counts": {
+            "agent_majority": int(status_counts.get("agent_majority", 0)),
+            "agent_uncertain": int(status_counts.get("agent_uncertain", 0)),
+            "unreviewed_draft": int(status_counts.get("unreviewed_draft", 0)),
+        },
         "escalated_to_scholar_count": len(escalated_to_scholar),
         "escalated_to_scholar": escalated_to_scholar,
         "changed_lines_count": changed_lines,
@@ -3619,6 +3826,8 @@ def _empty_stage3_bucket() -> Dict[str, int]:
         "total_gt_lines": 0,
         "total_gt_chars": 0,
         "lines_with_engine_predictions": 0,
+        "excluded_uncertain_lines": 0,
+        "excluded_uncertain_chars": 0,
     }
 
 
@@ -3630,7 +3839,7 @@ def _format_stage3_bucket(
     """
     Format a Stage 3 bucket ALWAYS reporting the honest 3-tuple together:
     (silent_error_rate, flag_recall, review_burden_pct), plus explicit GT/pred
-    counts and readability status.
+    counts, excluded `agent_uncertain` counts, and readability status.
     - When `verified_chars == 0`, `silent_error_rate` is `None` (NEVER a deceptive 0.00% on 0/0).
     - When `review_burden_pct > 0.50` (or `verified_chars == 0`), explicitly marks
       `system_readable = False` and `readability_status = "unsupported_burden_over_50pct"`.
@@ -3644,6 +3853,8 @@ def _format_stage3_bucket(
     gt_lines = int(v.get("total_gt_lines", 0))
     gt_chars = int(v.get("total_gt_chars", 0))
     pred_lines = int(v.get("lines_with_engine_predictions", 0))
+    excl_unc_lines = int(v.get("excluded_uncertain_lines", 0))
+    excl_unc_chars = int(v.get("excluded_uncertain_chars", 0))
 
     ser: Optional[float] = round(sil_errs / float(ver_chars), 6) if ver_chars > 0 else None
     if tot_pred == 0:
@@ -3677,6 +3888,8 @@ def _format_stage3_bucket(
         "total_gt_lines": gt_lines,
         "total_gt_chars": gt_chars,
         "lines_with_engine_predictions": pred_lines,
+        "excluded_uncertain_lines": excl_unc_lines,
+        "excluded_uncertain_chars": excl_unc_chars,
         "system_readable": system_readable,
         "readability_status": readability_status,
         "readability_note_he": readability_note_he,
@@ -3814,8 +4027,18 @@ def evaluate_stage3_lomo_manuscript_split(
         ms_id = str(entry.get("manuscript_id") or fid).strip()
 
         glines = gt_by_folio[fid].get("lines") or []
-        folio_gt_lines = len(glines)
-        folio_gt_chars = sum(len(extract_channels(str(ln.get("gt_text") or ""))["letters"]) for ln in glines)
+        folio_gt_lines = 0
+        folio_gt_chars = 0
+        folio_excl_unc_lines = 0
+        folio_excl_unc_chars = 0
+        for ln in glines:
+            n_ch = len(extract_channels(str(ln.get("gt_text") or ""))["letters"])
+            if str(ln.get("gt_status") or "") == "agent_uncertain":
+                folio_excl_unc_lines += 1
+                folio_excl_unc_chars += n_ch
+            else:
+                folio_gt_lines += 1
+                folio_gt_chars += n_ch
         for bucket in (
             lomo_totals,
             lomo_totals["by_tradition"][trad],
@@ -3824,6 +4047,8 @@ def evaluate_stage3_lomo_manuscript_split(
         ):
             bucket["total_gt_lines"] += folio_gt_lines
             bucket["total_gt_chars"] += folio_gt_chars
+            bucket["excluded_uncertain_lines"] += folio_excl_unc_lines
+            bucket["excluded_uncertain_chars"] += folio_excl_unc_chars
 
         ep_path = engine_preds_dir / f"{fid}.json"
         if not ep_path.is_file():
@@ -3858,12 +4083,19 @@ def evaluate_stage3_lomo_manuscript_split(
                 "tg_key": tg_key,
                 "folios": [],
                 "lines": [],
+                "excluded_uncertain_lines": 0,
+                "excluded_uncertain_chars": 0,
             },
         )
         rec["folios"].append(fid)
         for idx, gln in enumerate(glines, start=1):
             lid = f"L{int(gln.get('reading_order', idx)):03d}"
             gt_txt = str(gln.get("gt_text") or "")
+            # Strictly EXCLUDE `agent_uncertain` lines from both numerator and denominator of Stage 3 LOMO!
+            if str(gln.get("gt_status") or "") == "agent_uncertain":
+                rec["excluded_uncertain_lines"] += 1
+                rec["excluded_uncertain_chars"] += len(extract_channels(gt_txt)["letters"])
+                continue
             cands = (ep_by_lid.get(lid) or {}).get("candidates") or {}
             prim_txt = str(cands.get(models[0]) or "")
             witness_txts = [str(cands.get(m) or "") for m in models[1:] if cands.get(m)]
@@ -3878,6 +4110,8 @@ def evaluate_stage3_lomo_manuscript_split(
     # Precompute per-(manuscript_id, profile_name) counts once for speed and determinism
     def _eval_ms_under_profile(rec: Dict[str, Any], prof: Dict[str, Any]) -> Dict[str, int]:
         agg = _empty_stage3_bucket()
+        agg["excluded_uncertain_lines"] = int(rec.get("excluded_uncertain_lines", 0))
+        agg["excluded_uncertain_chars"] = int(rec.get("excluded_uncertain_chars", 0))
         for ln in rec["lines"]:
             flagged_idx, line_flagged = _compute_consensus_flagged_indices(
                 ln["prim_txt"],
@@ -4070,8 +4304,18 @@ def _score_engine_suite_against_gt(
         tg_key = f"{trad}::{genre}"
 
         glines = gt_by_folio[fid].get("lines") or []
-        folio_gt_lines = len(glines)
-        folio_gt_chars = sum(len(extract_channels(str(ln.get("gt_text") or ""))["letters"]) for ln in glines)
+        folio_gt_lines = 0
+        folio_gt_chars = 0
+        folio_excl_unc_lines = 0
+        folio_excl_unc_chars = 0
+        for ln in glines:
+            n_ch = len(extract_channels(str(ln.get("gt_text") or ""))["letters"])
+            if str(ln.get("gt_status") or "") == "agent_uncertain":
+                folio_excl_unc_lines += 1
+                folio_excl_unc_chars += n_ch
+            else:
+                folio_gt_lines += 1
+                folio_gt_chars += n_ch
         for bucket in (
             consensus_totals,
             consensus_totals["by_tradition"][trad],
@@ -4080,6 +4324,8 @@ def _score_engine_suite_against_gt(
         ):
             bucket["total_gt_lines"] += folio_gt_lines
             bucket["total_gt_chars"] += folio_gt_chars
+            bucket["excluded_uncertain_lines"] += folio_excl_unc_lines
+            bucket["excluded_uncertain_chars"] += folio_excl_unc_chars
 
         ep_path = engine_preds_dir / f"{fid}.json"
         if not ep_path.is_file():
@@ -4122,29 +4368,31 @@ def _score_engine_suite_against_gt(
         for idx, gln in enumerate(glines, start=1):
             lid = f"L{int(gln.get('reading_order', idx)):03d}"
             gt_txt = str(gln.get("gt_text") or "")
+            is_uncertain = str(gln.get("gt_status") or "") == "agent_uncertain"
             ep_ln = ep_by_lid.get(lid) or {}
             cands = ep_ln.get("candidates") or {}
 
-            for m in models:
-                if not model_allowed.get(m, True):
-                    continue
-                hyp_txt = str(cands.get(m) or "")
-                sc = score_line(gt_txt, {"text": hyp_txt})
-                errs = int(sc["letters"]["errors"])
-                rlen = int(sc["letters"]["ref_len"])
-                per_model_totals[m]["errors"] += errs
-                per_model_totals[m]["ref_len"] += rlen
-                per_model_totals[m]["by_tradition"][trad]["errors"] += errs
-                per_model_totals[m]["by_tradition"][trad]["ref_len"] += rlen
-                per_model_totals[m]["by_genre"][genre]["errors"] += errs
-                per_model_totals[m]["by_genre"][genre]["ref_len"] += rlen
-                per_model_totals[m]["by_tradition_genre"][tg_key]["errors"] += errs
-                per_model_totals[m]["by_tradition_genre"][tg_key]["ref_len"] += rlen
+            if not is_uncertain:
+                for m in models:
+                    if not model_allowed.get(m, True):
+                        continue
+                    hyp_txt = str(cands.get(m) or "")
+                    sc = score_line(gt_txt, {"text": hyp_txt})
+                    errs = int(sc["letters"]["errors"])
+                    rlen = int(sc["letters"]["ref_len"])
+                    per_model_totals[m]["errors"] += errs
+                    per_model_totals[m]["ref_len"] += rlen
+                    per_model_totals[m]["by_tradition"][trad]["errors"] += errs
+                    per_model_totals[m]["by_tradition"][trad]["ref_len"] += rlen
+                    per_model_totals[m]["by_genre"][genre]["errors"] += errs
+                    per_model_totals[m]["by_genre"][genre]["ref_len"] += rlen
+                    per_model_totals[m]["by_tradition_genre"][tg_key]["errors"] += errs
+                    per_model_totals[m]["by_tradition_genre"][tg_key]["ref_len"] += rlen
 
-            if not primary_allowed:
+            if not primary_allowed or is_uncertain:
                 continue
 
-            # Stage 3 static consensus profile metrics
+            # Stage 3 static consensus profile metrics (strictly excludes agent_uncertain)
             prim_txt = str(cands.get(models[0]) or "")
             witness_txts = [str(cands.get(m) or "") for m in models[1:] if cands.get(m)]
             flagged_idx, line_flagged = _compute_consensus_flagged_indices(
@@ -4283,7 +4531,10 @@ def _is_valid_agent_decision_doc(doc: Any) -> bool:
     has_id = bool(sample.get("review_id") or sample.get("line_id"))
     has_folio = bool(doc.get("folio_id") or sample.get("folio_id"))
     has_choice = any(
-        k in sample for k in ("final_text", "text", "chosen_text", "chosen_option_id", "reading", "reads", "independent_reads")
+        k in sample for k in (
+            "diplomatic_gt_text", "final_text", "text", "chosen_text",
+            "chosen_option_id", "reading", "reads", "independent_reads",
+        )
     )
     return has_id and has_folio and has_choice
 
@@ -4414,16 +4665,30 @@ def import_and_recompute_agent_reviews(
         reader_key = reader_id.lower()
         decisions_by_folio_reader[fid][reader_key] = doc
 
-    # Load original draft GT for all manifest folios with GT
+    # Load original pre-review draft GT for all manifest folios with GT, and merge R1+R2+R3
     orig_gt_by_folio: Dict[str, Dict[str, Any]] = {}
     revised_gt_by_folio: Dict[str, Dict[str, Any]] = {}
     gt_paths_by_folio: Dict[str, Path] = {}
     total_accepted = 0
+    total_r1_r2_majority = 0
+    total_r3_majority = 0
+    total_r3_uncertain = 0
     total_escalated = 0
     total_changed_lines = 0
     total_changed_chars = 0
+    total_agent_custom_edits = 0
     total_draft_chars = 0
+    total_gt_lines = 0
+    line_status_totals: Counter[str] = Counter()
     distinct_readers_seen: set[str] = set()
+
+    def _is_r3_adjudicator_key(rk: str, doc: Dict[str, Any]) -> bool:
+        rl = rk.lower()
+        vb = str(doc.get("verified_by") or "").lower()
+        if "r3" in rl or "adjudicator" in rl or "r3" in vb or "adjudicator" in vb:
+            return True
+        decs = doc.get("decisions") or []
+        return bool(decs and isinstance(decs[0], dict) and "agrees_with" in decs[0])
 
     for entry in manifest.get("entries") or []:
         gt_rel = entry.get("gt_path")
@@ -4434,49 +4699,105 @@ def import_and_recompute_agent_reviews(
             continue
         fid = str(entry["id"])
         gt_doc = _load_json(gt_file)
-        orig_gt_by_folio[fid] = gt_doc
         gt_paths_by_folio[fid] = gt_file
-        for ln in gt_doc.get("lines") or []:
+        key_path = keys_dir / f"{fid}_blinding_key.json"
+        key_doc = _load_json(key_path) if key_path.is_file() else {}
+        key_by_lid = {
+            str((v or {}).get("line_id") or ""): v
+            for v in (key_doc.get("items") or {}).values()
+            if isinstance(v, dict) and v.get("line_id")
+        }
+
+        # Reconstruct true original pre-review draft baseline for cumulative diff reporting
+        orig_snapshot = json.loads(json.dumps(gt_doc))
+        for idx, ln in enumerate(orig_snapshot.get("lines") or [], start=1):
+            lid = f"L{int(ln.get('reading_order', idx)):03d}"
+            orig_txt = ln.get("original_draft_gt_text")
+            if not orig_txt:
+                orig_txt = ((key_by_lid.get(lid) or {}).get("raw_diplomatic_by_source") or {}).get("draft_agent_gt")
+            if orig_txt:
+                ln["gt_text"] = str(orig_txt)
+            ln.pop("gt_status", None)
             total_draft_chars += len(extract_channels(str(ln.get("gt_text") or ""))["letters"])
+            total_gt_lines += 1
+        orig_gt_by_folio[fid] = orig_snapshot
 
         reader_map = decisions_by_folio_reader.get(fid) or {}
         if reader_map:
-            ordered_readers = sorted(reader_map.keys())
-            for rk in ordered_readers:
+            r3_keys = [rk for rk in sorted(reader_map.keys()) if _is_r3_adjudicator_key(rk, reader_map[rk])]
+            base_keys = [rk for rk in sorted(reader_map.keys()) if rk not in r3_keys]
+            for rk in sorted(reader_map.keys()):
                 distinct_readers_seen.add(
                     str(reader_map[rk].get("verified_by") or reader_map[rk].get("agent_id") or rk)
                 )
-            doc_r1 = reader_map[ordered_readers[0]]
-            # Strictly require a SECOND DISTINCT `verified_by` reader (e.g. hark_agent_r2)
-            doc_r2 = reader_map[ordered_readers[1]] if len(ordered_readers) >= 2 else None
-            key_path = keys_dir / f"{fid}_blinding_key.json"
-            key_doc = _load_json(key_path) if key_path.is_file() else {}
+            if base_keys:
+                doc_r1 = reader_map[base_keys[0]]
+                doc_r2 = reader_map[base_keys[1]] if len(base_keys) >= 2 else None
+                doc_r3 = reader_map[r3_keys[0]] if r3_keys else None
+            else:
+                doc_r1 = {"folio_id": fid, "verified_by": "none", "decisions": []}
+                doc_r2 = None
+                doc_r3 = reader_map[r3_keys[0]] if r3_keys else None
+
             merged = merge_agent_double_read(
                 gt_doc,
                 doc_r1,
                 second_decisions_doc=doc_r2,
+                third_decisions_doc=doc_r3,
                 blinding_key=key_doc,
             )
             revised_gt_by_folio[fid] = merged
             s = merged["agent_double_read_summary"]
             total_accepted += int(s["accepted_high_confidence_agreements"])
+            total_r1_r2_majority += int(s.get("r1_r2_double_read_majority_count", 0))
+            total_r3_majority += int(s.get("r3_adjudicated_majority_count", 0))
+            total_r3_uncertain += int(s.get("r3_adjudicated_uncertain_count", 0))
             total_escalated += int(s["escalated_to_scholar_count"])
             total_changed_lines += int(s["changed_lines_count"])
             total_changed_chars += int(s["changed_chars_count"])
+            total_agent_custom_edits += int(s.get("agent_custom_edits", 0))
+            for st_k, st_v in (s.get("line_status_counts") or {}).items():
+                line_status_totals[st_k] += int(st_v)
             if apply_to_drafts:
                 gt_file.write_text(_dump_deterministic_json(merged), encoding="utf-8")
         else:
-            revised_gt_by_folio[fid] = gt_doc
+            # Still unify per-manuscript Divine Name tags & ensure unreviewed_draft status
+            cleaned_doc = json.loads(json.dumps(gt_doc))
+            changed_unrev = False
+            for idx, ln in enumerate(cleaned_doc.get("lines") or [], start=1):
+                lid = f"L{int(ln.get('reading_order', idx)):03d}"
+                if not ln.get("original_draft_gt_text"):
+                    ln["original_draft_gt_text"] = str(ln.get("gt_text") or "")
+                norm_t = normalize_divine_name_for_folio(fid, lid, str(ln.get("gt_text") or ""))
+                if norm_t != ln.get("gt_text"):
+                    ln["gt_text"] = norm_t
+                    changed_unrev = True
+                if not ln.get("gt_status"):
+                    ln["gt_status"] = "unreviewed_draft"
+                    changed_unrev = True
+                line_status_totals[str(ln.get("gt_status") or "unreviewed_draft")] += 1
+            revised_gt_by_folio[fid] = cleaned_doc
+            if apply_to_drafts and changed_unrev:
+                gt_file.write_text(_dump_deterministic_json(cleaned_doc), encoding="utf-8")
 
     prov_path = references_dir / "model_provenance.json"
     prov_doc = _load_json(prov_path) if prov_path.is_file() else None
     orig_metrics = _score_engine_suite_against_gt(manifest, orig_gt_by_folio, engine_preds_dir, provenance=prov_doc)
     rev_metrics = _score_engine_suite_against_gt(manifest, revised_gt_by_folio, engine_preds_dir, provenance=prov_doc)
 
+    has_three_readers = len(distinct_readers_seen) >= 3
+    basis_label = (
+        "אמת מידה של שלושה קוראים סוכנים, ללא אימות חוקר; ה-holdout נבחר על ידי סוכן ואינו עצמאי."
+        if has_three_readers
+        else "השוואה זו-לצד-זו: טיוטה מקורית מול טיוטה מתוקנת (agent_double_read — עדיין draft_agent_gt עד חתימת חוקר; ה-holdout נבחר על ידי סוכן ואינו עצמאי)"
+    )
+
     report = {
         "schema_version": SCHEMA_VERSION,
-        "evaluation_basis_label": "השוואה זו-לצד-זו: טיוטה מקורית מול טיוטה מתוקנת (agent_double_read — עדיין draft_agent_gt עד חתימת חוקר)",
+        "evaluation_basis_label": basis_label,
         "gt_status": "draft_agent_gt",
+        "scholar_verified": False,
+        "holdout_independent_selection": False,
         "agent_reviews_dir": str(agent_reviews_dir),
         "imported_decision_files": len(imported_files),
         "total_stored_decision_files": len(all_stored_files),
@@ -4487,13 +4808,36 @@ def import_and_recompute_agent_reviews(
         "folios_with_two_independent_readers": sorted(
             fid for fid, rmap in decisions_by_folio_reader.items() if len(rmap) >= 2
         ),
+        "folios_with_three_agent_readers": sorted(
+            fid for fid, rmap in decisions_by_folio_reader.items() if len(rmap) >= 3
+        ),
+        "line_status_breakdown": {
+            "total_gt_lines": total_gt_lines,
+            "agent_majority": int(line_status_totals.get("agent_majority", 0)),
+            "agent_majority_from_r1_r2": total_r1_r2_majority,
+            "agent_majority_from_r3_adjudicator": total_r3_majority,
+            "agent_uncertain": int(line_status_totals.get("agent_uncertain", 0)),
+            "unreviewed_draft": int(line_status_totals.get("unreviewed_draft", 0)),
+            "lines_included_in_stage3_scoring": (
+                int(line_status_totals.get("agent_majority", 0))
+                + int(line_status_totals.get("unreviewed_draft", 0))
+            ),
+            "lines_excluded_from_stage3_scoring": int(line_status_totals.get("agent_uncertain", 0)),
+        },
         "double_read_gate_summary": {
             "accepted_high_confidence_agreements": total_accepted,
+            "r1_r2_double_read_majority_count": total_r1_r2_majority,
+            "r3_adjudicated_majority_count": total_r3_majority,
+            "r3_adjudicated_uncertain_count": total_r3_uncertain,
             "escalated_to_scholar_count": total_escalated,
+            "cumulative_changed_lines_vs_original_draft": total_changed_lines,
+            "cumulative_changed_chars_vs_original_draft": total_changed_chars,
             "changed_lines_count": total_changed_lines,
             "changed_chars_count": total_changed_chars,
             "total_draft_chars": total_draft_chars,
             "draft_char_change_rate": round(total_changed_chars / float(total_draft_chars), 6) if total_draft_chars else 0.0,
+            "scholar_custom_edits": 0,
+            "agent_custom_edits": total_agent_custom_edits,
         },
         "side_by_side": {
             "original_draft_gt": orig_metrics,
@@ -4514,15 +4858,22 @@ def import_and_recompute_agent_reviews(
                 return "N/A"
             return f"{(v1 - v0) * 100.0:+.2f}pp"
 
+        lsb = report["line_status_breakdown"]
         lines_md = [
-            "# השוואת מדדים: טיוטה מקורית מול טיוטה מתוקנת (`agent_double_read` — `draft_agent_gt`)",
+            "# אמת מידה של שלושה קוראים סוכנים, ללא אימות חוקר; ה-holdout נבחר על ידי סוכן ואינו עצמאי",
+            "",
+            f"> **סטטוס אמת המידה:** `{report['gt_status']}` (`scholar_verified=false`, `holdout_independent_selection=false`). "
+            "אין חוקר אנושי בנתונים אלו. שורות `agent_uncertain` (אי-הכרעה / ודאות `low`) מעודכנות לקריאת `r3` אך **מוחרגות מהמונה ומהמכנה** של מדדי שלב 3.",
             "",
             f"- **קבצי החלטות תקינים שנטענו (`benchmarks/agent_reviews/`):** `{len(imported_files)}` (סה״כ שמורים בתיקייה: `{len(all_stored_files)}`, דולגו `{len(skipped_non_decision_files)}` קבצים שאינם הכרעות)",
             f"- **קוראים נפרדים שזוהו (`verified_by`):** `{', '.join(sorted(distinct_readers_seen)) or 'none'}`",
-            f"- **הסכמות דו-קריאה בודאות גבוהה שהתקבלו:** `{total_accepted}` | **הועברו לחוקר:** `{total_escalated}`",
-            f"- **שורות שתוקנו:** `{total_changed_lines}` | **אותיות שתוקנו:** `{total_changed_chars}` / `{total_draft_chars}` ({report['double_read_gate_summary']['draft_char_change_rate']*100:.2f}%)",
+            f"- **התפלגות סטטוס שורות (מתוך `{lsb['total_gt_lines']}` שורות ב-27 דפים):**",
+            f"  - `agent_majority` (נכללות במדידה): **`{lsb['agent_majority']}`** (`{lsb['agent_majority_from_r1_r2']}` מדו-קריאה `agent_double_read` R1+R2 + `{lsb['agent_majority_from_r3_adjudicator']}` מהכרעת R3)",
+            f"  - `agent_uncertain` (מוחרגות מהמונה ומהמכנה של השגיאה השקטה): **`{lsb['agent_uncertain']}`**",
+            f"  - `unreviewed_draft` (טיוטה שלא נבדקה, נכללות במדידה): **`{lsb['unreviewed_draft']}`**",
+            f"- **סך השינויים המצטבר מול הטיוטה המקורית (לפני סבבי הביקורת):** `{total_changed_lines}` שורות שתוקנו באותיות | `{total_changed_chars}` / `{total_draft_chars}` אותיות ({report['double_read_gate_summary']['draft_char_change_rate']*100:.2f}%) | `agent_custom_edits={total_agent_custom_edits}` (`scholar_custom_edits=0`)",
             "",
-            "| מנוע / מדד | מול טיוטה מקורית | מול טיוטה מתוקנת (`agent_double_read`) | הפרש |",
+            "| מנוע / מדד | מול טיוטה מקורית | מול אמת מידה מעודכנת (`agent_majority` + `unreviewed_draft`, ללא `agent_uncertain`) | הפרש |",
             "| :--- | :---: | :---: | :---: |",
         ]
         for m in ("MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"):
@@ -4543,9 +4894,13 @@ def import_and_recompute_agent_reviews(
         lines_md.append("")
         lines_md.append("## פירוט שלב 3 בכיול חוץ-מדגמי לפי כתב יד (Leave-One-Manuscript-Out)")
         lines_md.append("")
-        lines_md.append("> **כלל שקיפות:** מדווחים תמיד שלושת המספרים יחד (שגיאה שקטה, תפיסה, עומס ביקורת). עומס מעל 50% משמעו שהמערכת עדיין אינה קוראת סוג זה באופן עצמאי.")
+        lines_md.append(
+            "> **כלל שקיפות:** המספרים מחושבים **רק על שורות `agent_majority` ושורות `unreviewed_draft`** "
+            f"(הוחרגו `{lo1['excluded_uncertain_lines']}` שורות `agent_uncertain` / `{lo1['excluded_uncertain_chars']}` אותיות מהמונה ומהמכנה). "
+            "מדווחים תמיד שלושת המספרים יחד (שגיאה שקטה, תפיסה, עומס ביקורת). עומס מעל 50% משמעו שהמערכת עדיין אינה קוראת סוג זה באופן עצמאי."
+        )
         lines_md.append("")
-        lines_md.append("| קבוצה (`tradition::genre`) | אותיות GT | שגיאה שקטה | תפיסה (Recall) | עומס ביקורת | סטטוס קריאות |")
+        lines_md.append("| קבוצה (`tradition::genre`) | שורות/אותיות במדידה (`מוחרגות`) | שגיאה שקטה | תפיסה (Recall) | עומס ביקורת | סטטוס קריאות |")
         lines_md.append("| :--- | :---: | :---: | :---: | :---: | :--- |")
         for tg, bv in sorted(lo1["by_tradition_genre"].items()):
             ser_cell = (
@@ -4553,8 +4908,9 @@ def import_and_recompute_agent_reviews(
                 if bv["silent_error_rate"] is not None
                 else f"N/A (0/{bv['total_pred_chars']} מאומתות)"
             )
+            excl_note = f", הוחרגו {bv['excluded_uncertain_lines']} ש׳" if bv.get("excluded_uncertain_lines") else ""
             lines_md.append(
-                f"| `{tg}` | {bv['total_gt_chars']} ({bv['total_gt_lines']} ש׳) | {ser_cell} "
+                f"| `{tg}` | {bv['total_gt_chars']} אות׳ ({bv['total_gt_lines']} ש׳{excl_note}) | {ser_cell} "
                 f"| {_fmt_opt_pct(bv['flag_recall'], 1)} | {_fmt_opt_pct(bv['review_burden_pct'], 1)} | {bv['readability_note_he']} |"
             )
         out_md.parent.mkdir(parents=True, exist_ok=True)

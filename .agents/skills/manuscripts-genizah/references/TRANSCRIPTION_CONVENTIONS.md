@@ -40,7 +40,7 @@ Abbreviations are **NEVER silently expanded** in the diplomatic layer. They are 
 | Multi-letter acronym / gematria mark (gershayim, double stroke) | `״` (`U+05F4`) | `רש״י`, `שנא״`, `הקב״ה` |
 | Overline / macron abbreviation bar above letters (`קיצור בקו`) | Combining overline `U+0305` (`̅`) or macron `U+0304` (`̄`) (or `[קו]`) | `ישר̅`, `הק̅ב̅ה̅` |
 | Ascii `'` / `"` / curly `’` / `”` from raw HTR output | Normalized to `׳` (`U+05F3`) / `״` (`U+05F4`) ONLY in the evaluation normalizer (raw model output kept verbatim) | `אמ'` → `אמ׳` |
-| Tetragrammaton / Divine Name signs (`סימן השם`: `יי`, `ייי`, triangular 3-yods) | Explicit tag `[שם:יי]`, `[שם:ייי]`, `[שם:משולש]` (or graphic trigram `⸫`/`⟁`); un-tagged `ײ` (`U+05F2`) normalized to `יי` in `letters` if model lacks `U+05F2` | `[שם:משולש]`, `[שם:ייי]` |
+| Tetragrammaton / Divine Name signs (`סימן השם`: `יי`, `ייי`, `יוי`, triangular 3-yods) | Explicit tag `[שם:יי]`, `[שם:ייי]`, `[שם:יוי]`, `[שם:משולש]` (or graphic trigram `⸫`/`⟁`); un-tagged `ײ` (`U+05F2`) normalized to `יי` in `letters` if model lacks `U+05F2` | `[שם:יי]` (Vat.ebr.30), `[שם:ייי]` (Or 2211), `[שם:יוי]` (Or 1467), `[שם:משולש]` (BSB 2 98r) |
 
 ---
 
@@ -52,7 +52,7 @@ To enable apples-to-apples evaluation across **BiblIA** (`Zenodo 5167263`), **Mi
 | :--- | :--- | :--- | :--- | :--- |
 | **Next-line word anticipation (`ראשית מילה הבאה בסוף שורה`)** | `⟦אב⟧` (or `[ראשית:אב]`) | `[אב/]` / custos | `⟦אב⟧` | Scored as `ANTICIPATION` in `diplomatic_marks`; **excluded** from `letters` CER |
 | **Line-filler (`מילוי שורה`)** | `~` (canonical) | `x` / `///` / `[filler]` | `[]` / linefiller tag | Scored as `LINEFILLER` in `diplomatic_marks`; **excluded** from `letters` CER |
-| **Divine Name sign (`סימן השם`: `יי`, `ייי`, triangular)** | `[שם:יי]` / `[שם:ייי]` / `[שם:משולש]` (or `⸫`/`⟁`) | `יי` / `ייי` / trigram | `יי` / `ייי` / trigram | Scored as `DIVINE_NAME:*` in `diplomatic_marks`; **excluded** from `letters` CER |
+| **Divine Name sign (`סימן השם`: `יי`, `ייי`, `יוי`, triangular)** | `[שם:יי]` / `[שם:ייי]` / `[שם:יוי]` / `[שם:משולש]` (or `⸫`/`⟁`) | `יי` / `ייי` / `יוי` / trigram | `יי` / `ייי` / `יוי` / trigram | Scored as `DIVINE_NAME:*` in `diplomatic_marks`; **excluded** from `letters` CER |
 | **Fused words (`מילים מחוברות` without space)** | `‿` (`U+203F`, e.g., `בני‿ישראל`) | continuous token | continuous token | Scored as `FUSED_WORD` in `diplomatic_marks`; `‿` **excluded** from `letters` CER |
 | **Interlinear addition (`תוספת בין השיטים`)** | `<אבג>` | `^אבג^` / `(אבג)` | `(אבג)` | Delimiters scored as `ADD_OPEN`/`ADD_CLOSE` in `diplomatic_marks`; inner visible letters scored in `letters` |
 | **Supralinear correction (`תיקון מעל השורה`)** | `⟨אבג⟩` (`U+27E8`/`U+27E9`) or `[תיקון:אבג]` | supralinear correction | supralinear correction | Delimiters scored as `SUPRALINEAR_CORR_OPEN`/`SUPRALINEAR_CORR_CLOSE` in `diplomatic_marks`; inner visible letters scored in `letters` |

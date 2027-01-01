@@ -1,163 +1,101 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 2,
-    "agent_custom_edits": 0,
-    "changed_chars_count": 0,
-    "changed_lines_count": 0,
-    "custom_edits_by_reviewer": {},
+    "accepted_high_confidence_agreements": 9,
+    "agent_custom_edits": 6,
+    "changed_chars_count": 2,
+    "changed_lines_count": 2,
+    "custom_edits_by_reviewer": {
+      "hark_agent_r3_adjudicator": 6
+    },
     "escalated_to_scholar": [
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L048",
-        "read_a": "אפיהון ואתגלי יקרא דיוי להון",
-        "read_b": "אפיהון ואתגלי יקרא דיוי להון",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00047"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L011",
-        "read_a": "במיא וידכי ברמשא ואיש אשר יטמא ולא",
-        "read_b": "במיא וידכי ברמשא ואיש אשר יטמא ולא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00010"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L006",
-        "read_a": "והזה הטהל על הטמא ביום השלישי וביום",
-        "read_b": "והזה הטהל על הטמא ביום השלישי וביום",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00005"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L024",
-        "read_a": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא",
-        "read_b": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00023"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L023",
-        "read_a": "עד הערב וכל דיקרב ביה מסאבא יהי",
-        "read_b": "עד הערב וכל דיקרב ביה מסאבא יהי מש",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00022"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L019",
-        "read_a": "יטמא עד העלב ותהי להון לקים עלם ודמדי",
-        "read_b": "יטמא עד הערב ותהי להון לקים עלם ודמדי",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00018"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L009",
-        "read_a": "ביומא תליתאה וביומא שביעאה וידכיניה",
-        "read_b": "ביומא תליתאה וביומא שביעאה וידכיניה",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00008"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L004",
-        "read_a": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
-        "read_b": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00003"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bl-or-1467-58r",
-        "line_id": "L027",
-        "read_a": "ותקבר שם ואתו בני ישר כל כנשתא למדברא",
-        "read_b": "ותקבר שם ואתו בני ישר כל כנשתא למדברא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00026"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "high",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bl-or-1467-58r",
         "line_id": "L015",
-        "read_a": "וישתיצי אנשא ההוא מגו קהלא ארי ית",
-        "read_b": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ",
-        "reason": "double_read_disagreement",
+        "read_r3": "וישתיצי אנשא ההוא מגו קהלא ארי ית ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00014"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "high",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bl-or-1467-58r",
-        "line_id": "L045",
-        "read_a": "אלפתח אהל מועד ויפלו על פניהם וירא",
-        "read_b": "אל פתח אהל מועד ויפלו על פניהם וירא",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00044"
+        "line_id": "L023",
+        "read_r3": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מ⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00022"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bl-or-1467-58r",
-        "line_id": "L049",
-        "read_a": "וידבר יהוה אל משה לאמר ומלל קח את",
-        "read_b": "וידבר יהוה אל משה לאמר ומליל קח את",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00048"
+        "line_id": "L027",
+        "read_r3": "ותקבר שם ואתו בני ישר׳ כל כנשתא למדברא",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00026"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bl-or-1467-58r",
         "line_id": "L037",
-        "read_a": "לא אתיתון ית קהלא דיוי למדברא הדין",
-        "read_b": "לא אתיתון ית קהלא דיוי למדברא הדין לש",
-        "reason": "double_read_disagreement",
+        "read_r3": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦ל⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00036"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "high",
+        "folio_id": "bl-or-1467-58r",
+        "line_id": "L048",
+        "read_r3": "אפיהון ואתגלי יקרא ד[שם:יוי] להון",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00047"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bl-or-1467-58r",
+        "line_id": "L049",
+        "read_r3": "וידבר יהוה אל משה לאמר ומלל׳ קח את",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00048"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bl-or-1467-58r",
         "line_id": "L051",
-        "read_a": "ודברתם אל הסלע לעיניהם ונתן מימיו",
-        "read_b": "ודברתם אל הסלע לעיניהם ונתן מימיו והוצ",
-        "reason": "double_read_disagreement",
+        "read_r3": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00050"
       }
     ],
-    "escalated_to_scholar_count": 14,
+    "escalated_to_scholar_count": 7,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 9,
+      "agent_uncertain": 7,
+      "unreviewed_draft": 36
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 2,
+    "r3_adjudicated_majority_count": 7,
+    "r3_adjudicated_uncertain_count": 7,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
     "unblinded_source_selections": {
       "MiDRASH_Gen_01": 1,
-      "draft_agent_gt": 2
+      "draft_agent_gt": 2,
+      "three_agent_majority:both": 5,
+      "three_agent_majority:reading_1": 2,
+      "three_agent_uncertain:neither:high": 1,
+      "three_agent_uncertain:neither:medium": 6
     }
   },
   "columns": 2,
@@ -174,40 +112,63 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ועל כל הכלים ועל הנפשות אשר היו שם ועל",
       "letters_len": 38,
       "line_in_column": 1,
+      "original_draft_gt_text": "ועל כל הכלים ועל הנפשות אשר היו שם ועל",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הנגע בעצם או בחלל או במת או בקבר ויסב",
       "letters_len": 37,
       "line_in_column": 2,
+      "original_draft_gt_text": "הנגע בעצם או בחלל או במת או בקבר ויסב",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "איזובא ויטבול במיא גבר דכי וידי על משכנא",
       "letters_len": 40,
       "line_in_column": 3,
+      "original_draft_gt_text": "איזובא ויטבול במיא גבר דכי וידי על משכנא",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
       "letters_len": 39,
       "line_in_column": 4,
+      "original_draft_gt_text": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -215,45 +176,83 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "בגרמא או בקטילא או במיתא או בקברא",
       "letters_len": 33,
       "line_in_column": 5,
+      "original_draft_gt_text": "בגרמא או בקטילא או במיתא או בקברא",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "והזה הטהר על הטמא ביום השלישי וביום",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "והזה הטהל על הטמא ביום השלישי וביום",
       "letters_len": 35,
       "line_in_column": 6,
+      "original_draft_gt_text": "והזה הטהר על הטמא ביום השלישי וביום",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "השביעי וחטאו ביום השביעי וכבס בגדיו",
       "letters_len": 35,
       "line_in_column": 7,
+      "original_draft_gt_text": "השביעי וחטאו ביום השביעי וכבס בגדיו",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ורחץ במים וטהר בערב וידי דכיא על מסאבא",
       "letters_len": 38,
       "line_in_column": 8,
+      "original_draft_gt_text": "ורחץ במים וטהר בערב וידי דכיא על מסאבא",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ביומא תליתאה וביומא שביעאה וידכיניה",
       "letters_len": 35,
       "line_in_column": 9,
+      "original_draft_gt_text": "ביומא תליתאה וביומא שביעאה וידכיניה",
       "reading_order": 9,
       "region_type": "Main"
     },
@@ -262,36 +261,58 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ביומא שביעאה ויצבע לבושוהי ויסחי ⟦ב⟧",
       "letters_len": 32,
       "line_in_column": 10,
+      "original_draft_gt_text": "ביומא שביעאה ויצבע לבושוהי ויסחי ⟦ב⟧",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "במיא וידכי ברמשא ואיש אשר יטמא ולא",
       "letters_len": 34,
       "line_in_column": 11,
+      "original_draft_gt_text": "במיא וידכי ברמשא ואיש אשר יטמא ולא",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יתחטא ונכרתה הנפש ההוא מתוך הקהל",
       "letters_len": 32,
       "line_in_column": 12,
+      "original_draft_gt_text": "יתחטא ונכרתה הנפש ההוא מתוך הקהל",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כי את מקדש יהוה טמא מי נדה לא זרק עליו",
       "letters_len": 38,
       "line_in_column": 13,
+      "original_draft_gt_text": "כי את מקדש יהוה טמא מי נדה לא זרק עליו",
       "reading_order": 13,
       "region_type": "Main"
     },
@@ -300,20 +321,33 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ⟦ויש⟧",
       "letters_len": 34,
       "line_in_column": 14,
+      "original_draft_gt_text": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ⟦ויש⟧",
       "reading_order": 14,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "וישתיצי אנשא ההוא מגו קהלא ארי ית ⟦מ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "וישתיצי אנשא ההוא מגו קהלא ארי ית ~",
       "letters_len": 33,
       "line_in_column": 15,
+      "original_draft_gt_text": "וישתיצי אנשא ההוא מגו קהלא ארי ית ⟦מ⟧",
       "reading_order": 15,
       "region_type": "Main"
     },
@@ -324,36 +358,58 @@
       "diplomatic_marks": [
         "DIVINE_NAME:יוי"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מקדשא ד[שם:יוי] סאיב מי אדיותא לא אזדריקו",
       "letters_len": 33,
       "line_in_column": 16,
+      "original_draft_gt_text": "מקדשא ד[שם:יוי] סאיב מי אדיותא לא אזדריקו",
       "reading_order": 16,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עלוהי מסאב הוא והיתה להם לחקת עולם",
       "letters_len": 34,
       "line_in_column": 17,
+      "original_draft_gt_text": "עלוהי מסאב הוא והיתה להם לחקת עולם",
       "reading_order": 17,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ומזה מי הנדה יכבס בגדיו והנגע במי הנדה",
       "letters_len": 38,
       "line_in_column": 18,
+      "original_draft_gt_text": "ומזה מי הנדה יכבס בגדיו והנגע במי הנדה",
       "reading_order": 18,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "יטמא עד הערב ותהי להון לקים עלם ודמדי",
       "letters_len": 37,
       "line_in_column": 19,
+      "original_draft_gt_text": "יטמא עד הערב ותהי להון לקים עלם ודמדי",
       "reading_order": 19,
       "region_type": "Main"
     },
@@ -362,92 +418,144 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מי אדיותא יצבע לבושוהי ודיקרב במי ⟦א⟧",
       "letters_len": 33,
       "line_in_column": 20,
+      "original_draft_gt_text": "מי אדיותא יצבע לבושוהי ודיקרב במי ⟦א⟧",
       "reading_order": 20,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אדיותא יהי מסאב עד רמשא וכל אשר",
       "letters_len": 31,
       "line_in_column": 21,
+      "original_draft_gt_text": "אדיותא יהי מסאב עד רמשא וכל אשר",
       "reading_order": 21,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יגע בו הטמא יטמא והנפש הנגעת תטמא",
       "letters_len": 33,
       "line_in_column": 22,
+      "original_draft_gt_text": "יגע בו הטמא יטמא והנפש הנגעת תטמא",
       "reading_order": 22,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מס⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מ⟧ ~",
       "letters_len": 31,
       "line_in_column": 23,
+      "original_draft_gt_text": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מס⟧",
       "reading_order": 23,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא",
       "letters_len": 36,
       "line_in_column": 24,
+      "original_draft_gt_text": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא",
       "reading_order": 24,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויבאו בני ישראל כל העדה מדבר צן בחדש",
       "letters_len": 36,
       "line_in_column": 25,
+      "original_draft_gt_text": "ויבאו בני ישראל כל העדה מדבר צן בחדש",
       "reading_order": 25,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הראשון וישב העם בקדש ותמת שם מרים",
       "letters_len": 33,
       "line_in_column": 26,
+      "original_draft_gt_text": "הראשון וישב העם בקדש ותמת שם מרים",
       "reading_order": 26,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [],
-      "gt_text": "ותקבר שם ואתו בני ישל׳ כל כנשתא למדברא",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "ותקבר שם ואתו בני ישר׳ כל כנשתא למדברא",
       "letters_len": 37,
       "line_in_column": 1,
+      "original_draft_gt_text": "ותקבר שם ואתו בני ישל׳ כל כנשתא למדברא",
       "reading_order": 27,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "דצין בירחא קדמאה ויתיב עמא ברקם ומיתת",
       "letters_len": 37,
       "line_in_column": 2,
+      "original_draft_gt_text": "דצין בירחא קדמאה ויתיב עמא ברקם ומיתת",
       "reading_order": 28,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "תמן מרים ואתקברת תמן ולא היה מים לעדה",
       "letters_len": 37,
       "line_in_column": 3,
+      "original_draft_gt_text": "תמן מרים ואתקברת תמן ולא היה מים לעדה",
       "reading_order": 29,
       "region_type": "Main"
     },
@@ -456,9 +564,11 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לכ⟧",
       "letters_len": 34,
       "line_in_column": 4,
+      "original_draft_gt_text": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לכ⟧",
       "reading_order": 30,
       "region_type": "Main"
     },
@@ -467,36 +577,44 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לכנשתא ואתכנישו על משה ועל אהרן ~",
       "letters_len": 31,
       "line_in_column": 5,
+      "original_draft_gt_text": "לכנשתא ואתכנישו על משה ועל אהרן ~",
       "reading_order": 31,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וירב העם עם משה ויאמרו לאמר ולו גוענו",
       "letters_len": 37,
       "line_in_column": 6,
+      "original_draft_gt_text": "וירב העם עם משה ויאמרו לאמר ולו גוענו",
       "reading_order": 32,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בגוע אחינו לפני יהוה ונצא עמא עם משה",
       "letters_len": 36,
       "line_in_column": 7,
+      "original_draft_gt_text": "בגוע אחינו לפני יהוה ונצא עמא עם משה",
       "reading_order": 33,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואמר למימר לוי דמיתנא במותא דאחנא",
       "letters_len": 33,
       "line_in_column": 8,
+      "original_draft_gt_text": "ואמר למימר לוי דמיתנא במותא דאחנא",
       "reading_order": 34,
       "region_type": "Main"
     },
@@ -506,22 +624,34 @@
         "DIVINE_NAME:יי",
         "ANTICIPATION"
       ],
-      "gt_text": "קדם [שם:יי] ולמה הבאתם את קהל יהוה אל ⟦ה⟧",
+      "gt_status": "unreviewed_draft",
+      "gt_text": "קדם [שם:יוי] ולמה הבאתם את קהל יהוה אל ⟦ה⟧",
       "letters_len": 29,
       "line_in_column": 9,
+      "original_draft_gt_text": "קדם [שם:יי] ולמה הבאתם את קהל יהוה אל ⟦ה⟧",
       "reading_order": 35,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המדבר הזה למות שם אנחנו ובעירנו ולמא",
       "letters_len": 36,
       "line_in_column": 10,
+      "original_draft_gt_text": "המדבר הזה למות שם אנחנו ובעירנו ולמא",
       "reading_order": 36,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: {לא} אתיתון ית קהלא דיי למדברא הדין לי ~)",
       "column": 2,
@@ -531,27 +661,34 @@
         "DIVINE_NAME:יוי",
         "ANTICIPATION"
       ],
-      "gt_text": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦לי⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦ל⟧ ~",
       "letters_len": 31,
       "line_in_column": 11,
+      "original_draft_gt_text": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦לי⟧",
       "reading_order": 37,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ליממת תמן אנחנא ובעירנא ולמה העליתנו",
       "letters_len": 36,
       "line_in_column": 12,
+      "original_draft_gt_text": "ליממת תמן אנחנא ובעירנא ולמה העליתנו",
       "reading_order": 38,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ממצרים להביא אתנו אל המקום הרע הזה",
       "letters_len": 34,
       "line_in_column": 13,
+      "original_draft_gt_text": "ממצרים להביא אתנו אל המקום הרע הזה",
       "reading_order": 39,
       "region_type": "Main"
     },
@@ -560,31 +697,38 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לא מקום זרע ותאנה וגפן ורמון ומים אין ~",
       "letters_len": 37,
       "line_in_column": 14,
+      "original_draft_gt_text": "לא מקום זרע ותאנה וגפן ורמון ומים אין ~",
       "reading_order": 40,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לשתות ולמא אסיקתונא ממצרים לאיתאה",
       "letters_len": 33,
       "line_in_column": 15,
+      "original_draft_gt_text": "לשתות ולמא אסיקתונא ממצרים לאיתאה",
       "reading_order": 41,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יתנא לאתרא בישא הדין לא אתר כשר",
       "letters_len": 31,
       "line_in_column": 16,
+      "original_draft_gt_text": "יתנא לאתרא בישא הדין לא אתר כשר",
       "reading_order": 42,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 2,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -592,98 +736,159 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "לבית זרע ואף לא תינין וגופנין ורמונין ומיא",
       "letters_len": 42,
       "line_in_column": 17,
+      "original_draft_gt_text": "לבית זרע ואף לא תינין וגופנין ורמונין ומיא",
       "reading_order": 43,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לית למשתי ויבא משה ואהרן מפני הקהל",
       "letters_len": 34,
       "line_in_column": 18,
+      "original_draft_gt_text": "לית למשתי ויבא משה ואהרן מפני הקהל",
       "reading_order": 44,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "אל פתח אהל מועד ויפלו על פניהם וירא",
       "letters_len": 35,
       "line_in_column": 19,
+      "original_draft_gt_text": "אל פתח אהל מועד ויפלו על פניהם וירא",
       "reading_order": 45,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כבוד יהוה אליהם ועל משה ואהרן מן",
       "letters_len": 32,
       "line_in_column": 20,
+      "original_draft_gt_text": "כבוד יהוה אליהם ועל משה ואהרן מן",
       "reading_order": 46,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "קדם קהלא לתרע משכן זמנא ונפלו על",
       "letters_len": 32,
       "line_in_column": 21,
+      "original_draft_gt_text": "קדם קהלא לתרע משכן זמנא ונפלו על",
       "reading_order": 47,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: אפיהון ואתגלי יקרא דיי להון)",
       "column": 2,
       "diplomatic_marks": [
         "DIVINE_NAME:יוי"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "אפיהון ואתגלי יקרא ד[שם:יוי] להון",
       "letters_len": 25,
       "line_in_column": 22,
+      "original_draft_gt_text": "אפיהון ואתגלי יקרא ד[שם:יוי] להון",
       "reading_order": 48,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: וידבר יהוה אל משה לאמר ומליל׳ קח את)",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "וידבר יהוה אל משה לאמר ומלל׳ קח את",
       "letters_len": 33,
       "line_in_column": 23,
+      "original_draft_gt_text": "וידבר יהוה אל משה לאמר ומלל׳ קח את",
       "reading_order": 49,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המטה והקהל את העדה אתה ואהרן אחיך",
       "letters_len": 33,
       "line_in_column": 24,
+      "original_draft_gt_text": "המטה והקהל את העדה אתה ואהרן אחיך",
       "reading_order": 50,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧ ~",
       "letters_len": 33,
       "line_in_column": 25,
+      "original_draft_gt_text": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧",
       "reading_order": 51,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "והוצאת להם מים מן הסלע והשקית את",
       "letters_len": 32,
       "line_in_column": 26,
+      "original_draft_gt_text": "והוצאת להם מים מן הסלע והשקית את",
       "reading_order": 52,
       "region_type": "Main"
     }

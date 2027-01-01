@@ -8,7 +8,15 @@
     "escalated_to_scholar": [],
     "escalated_to_scholar_count": 0,
     "gt_status_after": "draft_agent_gt",
+    "line_status_counts": {
+      "agent_majority": 2,
+      "agent_uncertain": 0,
+      "unreviewed_draft": 25
+    },
     "mode": "agent_double_read",
+    "r1_r2_double_read_majority_count": 2,
+    "r3_adjudicated_majority_count": 0,
+    "r3_adjudicated_uncertain_count": 0,
     "reviewers": [
       "hark_agent_r2",
       "hark_agent_review"
@@ -35,112 +43,137 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויגע בכף ירכו ותקע כף ירך יעקב בהאבקו עמו ויאמר שלחני",
       "letters_len": 53,
       "line_in_column": 1,
+      "original_draft_gt_text": "ויגע בכף ירכו ותקע כף ירך יעקב בהאבקו עמו ויאמר שלחני",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כי עלה השחר ויאמר לא אשלחך כי אם ברכתני ויאמר אליו",
       "letters_len": 50,
       "line_in_column": 2,
+      "original_draft_gt_text": "כי עלה השחר ויאמר לא אשלחך כי אם ברכתני ויאמר אליו",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מה שמך ויאמר יעקב ויאמר לא יעקב יאמר עוד שמך כי אם",
       "letters_len": 50,
       "line_in_column": 3,
+      "original_draft_gt_text": "מה שמך ויאמר יעקב ויאמר לא יעקב יאמר עוד שמך כי אם",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ישראל כי שרית עם אלהים ועם אנשים ותוכל וישאל יעקב",
       "letters_len": 49,
       "line_in_column": 4,
+      "original_draft_gt_text": "ישראל כי שרית עם אלהים ועם אנשים ותוכל וישאל יעקב",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויאמר הגידה נא שמך ויאמר למה זה תשאל לשמי ויברך אתו",
       "letters_len": 51,
       "line_in_column": 5,
+      "original_draft_gt_text": "ויאמר הגידה נא שמך ויאמר למה זה תשאל לשמי ויברך אתו",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "שם ויקרא יעקב שם המקום פניאל כי ראיתי אלהים פנים אל",
       "letters_len": 51,
       "line_in_column": 6,
+      "original_draft_gt_text": "שם ויקרא יעקב שם המקום פניאל כי ראיתי אלהים פנים אל",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "פנים ותנצל נפשי ויזרח לו השמש כאשר עבר את פנואל והוא",
       "letters_len": 52,
       "line_in_column": 7,
+      "original_draft_gt_text": "פנים ותנצל נפשי ויזרח לו השמש כאשר עבר את פנואל והוא",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "צלע על ירכו על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
       "letters_len": 55,
       "line_in_column": 8,
+      "original_draft_gt_text": "צלע על ירכו על כן לא יאכלו בני ישראל את גיד הנשה אשר על",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה וישא",
       "letters_len": 54,
       "line_in_column": 9,
+      "original_draft_gt_text": "כף הירך עד היום הזה כי נגע בכף ירך יעקב בגיד הנשה וישא",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ",
       "letters_len": 51,
       "line_in_column": 10,
+      "original_draft_gt_text": "יעקב עיניו וירא והנה עשו בא ועמו ארבע מאות איש ויחץ",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את הילדים על לאה ועל רחל ועל שתי השפחות וישם את השפחות",
       "letters_len": 54,
       "line_in_column": 11,
+      "original_draft_gt_text": "את הילדים על לאה ועל רחל ועל שתי השפחות וישם את השפחות",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואת ילדיהן ראשנה ואת לאה וילדיה אחרנים ואת רחל ואת יוסף",
       "letters_len": 55,
       "line_in_column": 12,
+      "original_draft_gt_text": "ואת ילדיהן ראשנה ואת לאה וילדיה אחרנים ואת רחל ואת יוסף",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -148,31 +181,38 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
       "letters_len": 52,
       "line_in_column": 13,
+      "original_draft_gt_text": "אחרנים והוא עבר לפניהם וישתחו ארצה שבע פעמים עד גשתו",
       "reading_order": 13,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עד אחיו וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
       "letters_len": 52,
       "line_in_column": 14,
+      "original_draft_gt_text": "עד אחיו וירץ עשו לקראתו ויחבקהו ויפל על צוארו וישקהו",
       "reading_order": 14,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויבכו וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
       "letters_len": 53,
       "line_in_column": 15,
+      "original_draft_gt_text": "ויבכו וישא את עיניו וירא את הנשים ואת הילדים ויאמר מי",
       "reading_order": 15,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -180,108 +220,132 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות",
       "letters_len": 54,
       "line_in_column": 16,
+      "original_draft_gt_text": "אלה לך ויאמר הילדים אשר חנן אלהים את עבדך ותגשן השפחות",
       "reading_order": 16,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש",
       "letters_len": 56,
       "line_in_column": 17,
+      "original_draft_gt_text": "הנה וילדיהן ותשתחוין ותגש גם לאה וילדיה וישתחוו ואחר נגש",
       "reading_order": 17,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יוסף ורחל וישתחוו ויאמר מי לך כל המחנה הזה אשר פגשתי",
       "letters_len": 52,
       "line_in_column": 18,
+      "original_draft_gt_text": "יוסף ורחל וישתחוו ויאמר מי לך כל המחנה הזה אשר פגשתי",
       "reading_order": 18,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויאמר למצא חן בעיני אדני ויאמר עשו יש לי רב אחי יהי לך",
       "letters_len": 54,
       "line_in_column": 19,
+      "original_draft_gt_text": "ויאמר למצא חן בעיני אדני ויאמר עשו יש לי רב אחי יהי לך",
       "reading_order": 19,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אשר לך ויאמר יעקב אל נא אם נא מצאתי חן בעיניך ולקחת",
       "letters_len": 51,
       "line_in_column": 20,
+      "original_draft_gt_text": "אשר לך ויאמר יעקב אל נא אם נא מצאתי חן בעיניך ולקחת",
       "reading_order": 20,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מנחתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני קח",
       "letters_len": 55,
       "line_in_column": 21,
+      "original_draft_gt_text": "מנחתי מידי כי על כן ראיתי פניך כראת פני אלהים ותרצני קח",
       "reading_order": 21,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר",
       "letters_len": 56,
       "line_in_column": 22,
+      "original_draft_gt_text": "נא את ברכתי אשר הבאת לך כי חנני אלהים וכי יש לי כל ויפצר",
       "reading_order": 22,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בו ויקח ויאמר נסעה ונלכה ואלכה לנגדך ויאמר אליו אדני",
       "letters_len": 52,
       "line_in_column": 23,
+      "original_draft_gt_text": "בו ויקח ויאמר נסעה ונלכה ואלכה לנגדך ויאמר אליו אדני",
       "reading_order": 23,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ידע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד",
       "letters_len": 54,
       "line_in_column": 24,
+      "original_draft_gt_text": "ידע כי הילדים רכים והצאן והבקר עלות עלי ודפקום יום אחד",
       "reading_order": 24,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ומתו כל הצאן יעבר נא אדני לפני עבדו ואני אתנהלה לאטי לרגל",
       "letters_len": 57,
       "line_in_column": 25,
+      "original_draft_gt_text": "ומתו כל הצאן יעבר נא אדני לפני עבדו ואני אתנהלה לאטי לרגל",
       "reading_order": 25,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה",
       "letters_len": 53,
       "line_in_column": 26,
+      "original_draft_gt_text": "המלאכה אשר לפני ולרגל הילדים עד אשר אבא אל אדני שעירה",
       "reading_order": 26,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויאמר עשו אציגה נא עמך מן העם אשר אתי ויאמר למה זה",
       "letters_len": 50,
       "line_in_column": 27,
+      "original_draft_gt_text": "ויאמר עשו אציגה נא עמך מן העם אשר אתי ויאמר למה זה",
       "reading_order": 27,
       "region_type": "Main"
     }

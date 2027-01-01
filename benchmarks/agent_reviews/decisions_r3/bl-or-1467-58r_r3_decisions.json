@@ -1,0 +1,134 @@
+{
+  "folio_id": "bl-or-1467-58r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-or-1467-58r__rev_00003",
+      "line_id": "L004",
+      "diplomatic_gt_text": "ועל כל מניא ועל נפשתא דהוו תמן ועל דקרב",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00005",
+      "line_id": "L006",
+      "diplomatic_gt_text": "והזה הטהל על הטמא ביום השלישי וביום",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00008",
+      "line_id": "L009",
+      "diplomatic_gt_text": "ביומא תליתאה וביומא שביעאה וידכיניה",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00010",
+      "line_id": "L011",
+      "diplomatic_gt_text": "במיא וידכי ברמשא ואיש אשר יטמא ולא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00014",
+      "line_id": "L015",
+      "diplomatic_gt_text": "וישתיצי אנשא ההוא מגו קהלא ארי ית ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00018",
+      "line_id": "L019",
+      "diplomatic_gt_text": "יטמא עד הערב ותהי להון לקים עלם ודמדי",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00022",
+      "line_id": "L023",
+      "diplomatic_gt_text": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מ⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00023",
+      "line_id": "L024",
+      "diplomatic_gt_text": "מסאב ואנש דיקרב ביה יהי מסאב עד רמשא",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00026",
+      "line_id": "L027",
+      "diplomatic_gt_text": "ותקבר שם ואתו בני ישר׳ כל כנשתא למדברא",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00036",
+      "line_id": "L037",
+      "diplomatic_gt_text": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦ל⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00044",
+      "line_id": "L045",
+      "diplomatic_gt_text": "אל פתח אהל מועד ויפלו על פניהם וירא",
+      "confidence": "high",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00047",
+      "line_id": "L048",
+      "diplomatic_gt_text": "אפיהון ואתגלי יקרא ד[שם:יוי] להון",
+      "confidence": "high",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00048",
+      "line_id": "L049",
+      "diplomatic_gt_text": "וידבר יהוה אל משה לאמר ומלל׳ קח את",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-1467-58r__rev_00050",
+      "line_id": "L051",
+      "diplomatic_gt_text": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧ ~",
+      "confidence": "medium",
+      "agrees_with": "neither",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    }
+  ],
+  "pending_review_ids": []
+}

@@ -1,459 +1,326 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 5,
-    "agent_custom_edits": 2,
-    "changed_chars_count": 1,
-    "changed_lines_count": 1,
+    "accepted_high_confidence_agreements": 16,
+    "agent_custom_edits": 33,
+    "changed_chars_count": 22,
+    "changed_lines_count": 12,
     "custom_edits_by_reviewer": {
-      "hark_agent_r2+hark_agent_review": 2
+      "hark_agent_r2+hark_agent_review": 2,
+      "hark_agent_r3_adjudicator": 31
     },
     "escalated_to_scholar": [
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L011",
-        "read_a": "פחי הזהב וקצץ פתילים לע",
-        "read_b": "פחי הזהב וקיצץ פתילים לע",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00010"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L103",
-        "read_a": "לטרת אלא כאותן שעושין",
-        "read_b": "לטרת אלא כאותן שעשין",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00102"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L059",
-        "read_a": "ארוג ולא יארגנו ול לבד ויס",
-        "read_b": "ארוג ולא יארגנו ול לבד ויח",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00058"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L032",
-        "read_a": "כמו שמפורש בעיניין היו ⟦זק⟧",
-        "read_b": "כמו שמפורש בעיניין היו זס",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00031"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L118",
-        "read_a": "המשבצות שצוה לעשות",
-        "read_b": "המשבצות שצוה לעשות",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00117"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L110",
-        "read_a": "ונתת את שרשרות של עבו",
-        "read_b": "ונתת את שרשרות של עב",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00109"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L028",
-        "read_a": "כתפותיו עד שנקפלות לפניו",
-        "read_b": "כתפותיו עד שנקפוות לפניו",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00027"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L079",
-        "read_a": "בעזקן חרוצות האותיות",
-        "read_b": "בעיזקן חרוצות האותיות",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00078"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L037",
-        "read_a": "קצותיו אל שתי ⟦קצ⟧",
-        "read_b": "קצותיו אל שתי ק",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00036"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L064",
-        "read_a": "זבולון יוסף ובנימין מלא ⟦שכ⟧",
-        "read_b": "זבולון יוסף ובנימין מלא שז",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00063"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L013",
-        "read_a": "בתוך התכלת ובתוך הארגמן",
-        "read_b": "בתוך התכלת ובתוך הארגון",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00012"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L044",
-        "read_a": "מאציליהם ולא למטה ממתנ",
-        "read_b": "מאציליהם ולא למטה ממתנ",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00043"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L072",
-        "read_a": "דבוק הוא לתיבה שלאחריו",
-        "read_b": "דבוק הוא לתיבה שלאחריו",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00071"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L061",
-        "read_a": "שנולדו ראובן שמעון לוי ⟦וי⟧",
-        "read_b": "שנולדו ראובן שמעון לוי ויה",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00060"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L117",
-        "read_a": "להודיע מקצת צורך ⟦המש⟧",
-        "read_b": "להודיע מקצת צורך המש",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00116"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L056",
-        "read_a": "כמעשהו כאריגת הסינר",
-        "read_b": "כמעשהו כאריגת הסינר",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00055"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L036",
-        "read_a": "אל שתי קצותי",
-        "read_b": "אל שתי קצותי",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00035"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L066",
-        "read_a": "תולדתו עשרים וחמשה ⟦או⟧",
-        "read_b": "תולדתו עשרים וחמשה או",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00065"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L102",
-        "read_a": "וכפילים כאותן שעושין ⟦לט⟧",
-        "read_b": "וכפילים כאותן שעושין לבו",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00101"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "high",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-5-1-72r",
         "line_id": "L002",
-        "read_a": "דקין וקוצצין מהן פתילים ⟦וט⟧",
-        "read_b": "דקין וקוצצין מהן פתילים וטו",
-        "reason": "double_read_disagreement",
+        "read_r3": "דקין וקוצצין מהן פתילים ⟦וטו⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00001"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L084",
-        "read_a": "משבצות זהב מוקפות ⟦במשב⟧",
-        "read_b": "משבצות זהב מוקפות במשב",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00083"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L078",
-        "read_a": "כתרגומו כתב מפרש כגלוף ⟦ב⟧",
-        "read_b": "כתרגומו כתב מפרש כגלוף",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00077"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L120",
-        "read_a": "לומר המשבצת הללו יזקקו",
-        "read_b": "לומר המשבצות הללו יזקקו",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00119"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L065",
-        "read_a": "שכך הוא כתוב במקום ⟦תולד⟧",
-        "read_b": "שכך הוא כתוב במקום תול",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00064"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L123",
-        "read_a": "שני משבצות הללו חשן ⟦מש⟧",
-        "read_b": "שני משבצות הללו חשן מש",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00122"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L053",
-        "read_a": "ידו הוא מאפרו ומתקנו לכהן",
-        "read_b": "ידו הוא מאפרו ומתקנו לכהן",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00052"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L104",
-        "read_a": "לערדקסיאות שקורין ⟦אינצ⟧",
-        "read_b": "לערדקסיאות שקורין אינצ",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00103"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L082",
-        "read_a": "כתב ניכר ומפורש על שמות",
-        "read_b": "כתב נכר ומפורש על שמות",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00081"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L038",
-        "read_a": "קצות רחבו של אפוד שלא",
-        "read_b": "קצות רחבו של אפוד שלא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00037"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L105",
-        "read_a": "אינצינשיירש בלשון לע ~",
-        "read_b": "אינצינשיירש בלשון לעז",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00104"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L121",
-        "read_a": "לך לכשתעשה שרשרות ⟦מו⟧",
-        "read_b": "לך לכשתעשה שרשרות מו",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00120"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-5-1-72r",
         "line_id": "L004",
-        "read_a": "חוטין של תכלת וחוט של ⟦ז⟧",
-        "read_b": "חוטין של תכלת וחוט של ז",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "חוטין של תכלת וחוט של ⟦ז⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00003"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L101",
-        "read_a": "חוטין ולא מעשה נקבים ⟦וכפ⟧",
-        "read_b": "חוטין ולא מעשה נקבים וכפ",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00100"
+        "line_id": "L011",
+        "read_r3": "פחי הזהב וקצץ פתילים ⟦לע⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00010"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L024",
-        "read_a": "כהן היו מחוברות בחשב ⟦שת⟧",
-        "read_b": "כהן היו מחוברות בחשב ש",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00023"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L091",
-        "read_a": "שיראה הק שבטים כתובים",
-        "read_b": "שיראה הק שבטים כתובים",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00090"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L057",
-        "read_a": "מעשה חשב ומחמשת ⟦מינ⟧",
-        "read_b": "מעשה חשב ומחמשת מי",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00056"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L077",
-        "read_a": "ופתוחים פתוחי חותם ⟦כתר⟧",
-        "read_b": "ופתוחים פתוחי חותם כת",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00076"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-5-1-72r",
         "line_id": "L017",
-        "read_a": "אריגת שתי קירות שאין ⟦צור⟧",
-        "read_b": "אריגת שתי קירות שאין צו",
-        "reason": "double_read_disagreement",
+        "read_r3": "אריגת שתי קירות שאין ⟦צו⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00016"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L024",
+        "read_r3": "כהן היו מחוברות בחשב ⟦ש⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00023"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
         "folio_id": "bsb-cod-hebr-5-1-72r",
         "line_id": "L030",
-        "read_a": "לטבעות החשן נאחזין ⟦מלמ⟧",
-        "read_b": "לטבעות החשן נאחזין מלפ",
-        "reason": "double_read_disagreement",
+        "read_r3": "לטבעות החשן נאחזין ⟦מלפ⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00029"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "reading_1",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L032",
+        "read_r3": "כמו שמפורש בעיניין היו ⟦זק⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00031"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L037",
+        "read_r3": "קצותיו אל שתי ⟦ק⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00036"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-5-1-72r",
         "line_id": "L043",
-        "read_a": "במקום זיעה לא למעלה ⟦מאצ⟧",
-        "read_b": "במקום זיעה לא למעלה מא",
-        "reason": "double_read_disagreement",
+        "read_r3": "במקום זיעה לא למעלה ⟦מא⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00042"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "low",
         "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L006",
-        "read_a": "ארגמן וכן בתולעת שני וכן ~",
-        "read_b": "ארגון וכן בתולעת שני וכן",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00005"
+        "line_id": "L044",
+        "read_r3": "מאציליהם ולא למטה ⟦ממת⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00043"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "both",
+        "confidence_r3": "low",
         "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L022",
-        "read_a": "צמודה לו מלמעלה דוגמת ⟦סי⟧",
-        "read_b": "צמודה לו מלמעלה דוגמת סי",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00021"
+        "line_id": "L053",
+        "read_r3": "ידו הוא מאפרו ומתקנו לכהן",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00052"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L057",
+        "read_r3": "מעשה חשב ומחמשת ⟦מי⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00056"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L059",
+        "read_r3": "ארוג ולא יארגנו ול לבד ⟦וי⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00058"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L061",
+        "read_r3": "שנולדו ראובן שמעון לוי ⟦וי⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00060"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L064",
+        "read_r3": "זבולון יוסף ובנימין מלא ⟦ש⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00063"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L065",
+        "read_r3": "שכך הוא כתוב במקום ⟦תול⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00064"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L066",
+        "read_r3": "תולדתו עשרים וחמשה ⟦א⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00065"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
         "folio_id": "bsb-cod-hebr-5-1-72r",
         "line_id": "L076",
-        "read_a": "מעצר כל אלה דבוקים ⟦ופתו⟧",
-        "read_b": "מעצד כל אלה דבוקים ופת",
-        "reason": "double_read_disagreement",
+        "read_r3": "מעצד כל אלה דבוקים ⟦ופת⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00075"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-5-1-72r",
-        "line_id": "L005",
-        "read_a": "זהב עם שש חוטין של ⟦ארגמ⟧",
-        "read_b": "זהב עם שש חוטין של ארגו",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00004"
+        "line_id": "L077",
+        "read_r3": "ופתוחים פתוחי חותם ⟦כת⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00076"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L078",
+        "read_r3": "כתרגומו כתב מפרש כגלוף ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00077"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L079",
+        "read_r3": "בעזקן חרוצת האותיות",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00078"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L084",
+        "read_r3": "משבצות זהב מוקפות ⟦במש⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00083"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L091",
+        "read_r3": "שיראה הק׳ שבטים כתובים",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00090"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L101",
+        "read_r3": "חוטין ולא מעשה נקבים ⟦וכ⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00100"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L103",
+        "read_r3": "לטרת אלא כאותן שעשין ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00102"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L104",
+        "read_r3": "לערדקסיאות שקורין ⟦אינ⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00103"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L105",
+        "read_r3": "אינצינשיירש בלשון לע׳ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00104"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L110",
+        "read_r3": "שרשרות ולא צואת קביעתן",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00109"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L117",
+        "read_r3": "להודיע מקצת צורך ⟦המש⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00116"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L118",
+        "read_r3": "המשבצת שצוה לעשות",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00117"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L121",
+        "read_r3": "לך לכשתעשה שרשרות ⟦מ⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00120"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L123",
+        "read_r3": "שני משבצות הללו חשן ⟦מ⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00122"
+      },
+      {
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
+        "folio_id": "bsb-cod-hebr-5-1-72r",
+        "line_id": "L036",
+        "read_r3": "אל שתי ⟦קצתי⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00035"
       }
     ],
-    "escalated_to_scholar_count": 44,
+    "escalated_to_scholar_count": 33,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 16,
+      "agent_uncertain": 33,
+      "unreviewed_draft": 77
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 5,
+    "r3_adjudicated_majority_count": 11,
+    "r3_adjudicated_uncertain_count": 33,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
@@ -461,7 +328,14 @@
       "MiDRASH_Gen_01": 1,
       "agent_double_read_edit:hark_agent_r2+hark_agent_review": 2,
       "draft_agent_gt": 3,
-      "rediscover_codex_biblia_ft": 1
+      "rediscover_codex_biblia_ft": 1,
+      "three_agent_majority:both": 3,
+      "three_agent_majority:reading_1": 6,
+      "three_agent_majority:reading_2": 2,
+      "three_agent_uncertain:both:low": 1,
+      "three_agent_uncertain:neither:low": 12,
+      "three_agent_uncertain:neither:medium": 19,
+      "three_agent_uncertain:reading_1:low": 1
     }
   },
   "columns": 3,
@@ -482,20 +356,33 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ומרדדין את הזהב כמין טסין",
       "letters_len": 25,
       "line_in_column": 1,
+      "original_draft_gt_text": "ומרדדין את הזהב כמין טסין",
       "reading_order": 1,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "דקין וקוצצין מהן פתילים ⟦וטו⟧",
       "letters_len": 23,
       "line_in_column": 2,
+      "original_draft_gt_text": "דקין וקוצצין מהן פתילים ⟦וטו⟧",
       "reading_order": 2,
       "region_type": "Main"
     },
@@ -504,89 +391,153 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וטוין חוט של זהב עם שש ~",
       "letters_len": 22,
       "line_in_column": 3,
+      "original_draft_gt_text": "וטוין חוט של זהב עם שש ~",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "חוטין של תכלת וחוט של ⟦זה⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "חוטין של תכלת וחוט של ⟦ז⟧ ~",
       "letters_len": 21,
       "line_in_column": 4,
+      "original_draft_gt_text": "חוטין של תכלת וחוט של ⟦זה⟧",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
-      "gt_text": "זהב עם שש חוטין של ארגמ׳ ~",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "זהב עם שש חוטין של ⟦ארגמ⟧",
       "letters_len": 23,
       "line_in_column": 5,
+      "original_draft_gt_text": "זהב עם שש חוטין של ארגמ׳ ~",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "ארגמן וכן בתולעת שני ⟦וע⟧",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ארגמן וכן בתולעת שני וכן ~",
       "letters_len": 20,
       "line_in_column": 6,
+      "original_draft_gt_text": "ארגמן וכן בתולעת שני ⟦וע⟧",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בשש וזהו עיקר הפתרון",
       "letters_len": 20,
       "line_in_column": 7,
+      "original_draft_gt_text": "בשש וזהו עיקר הפתרון",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וכן מפורש",
       "letters_len": 9,
       "line_in_column": 8,
+      "original_draft_gt_text": "וכן מפורש",
       "reading_order": 8,
       "region_type": "Heading"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "במסכת יומא",
       "letters_len": 10,
       "line_in_column": 9,
+      "original_draft_gt_text": "במסכת יומא",
       "reading_order": 9,
       "region_type": "Heading"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ולמד מן המקרא וירקעו את",
       "letters_len": 23,
       "line_in_column": 10,
+      "original_draft_gt_text": "ולמד מן המקרא וירקעו את",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "פחי הזהב וקצץ פתילים ⟦לע⟧",
       "letters_len": 20,
       "line_in_column": 11,
+      "original_draft_gt_text": "פחי הזהב וקצץ פתילים ⟦לע⟧",
       "reading_order": 11,
       "region_type": "Main"
     },
@@ -595,18 +546,36 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לעשות את פתילי הזהב ⟦בתו⟧",
       "letters_len": 19,
       "line_in_column": 12,
+      "original_draft_gt_text": "לעשות את פתילי הזהב ⟦בתו⟧",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "בתוך התכלת ובתוך הארגמן",
       "letters_len": 23,
       "line_in_column": 13,
+      "original_draft_gt_text": "בתוך התכלת ובתוך הארגמן",
       "reading_order": 13,
       "region_type": "Main"
     },
@@ -615,109 +584,164 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וג׳ למדנו שחוט של זהב ⟦שו⟧",
       "letters_len": 20,
       "line_in_column": 14,
+      "original_draft_gt_text": "וג׳ למדנו שחוט של זהב ⟦שו⟧",
       "reading_order": 14,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "שזור עם כל מין ומין מעשה",
       "letters_len": 24,
       "line_in_column": 15,
+      "original_draft_gt_text": "שזור עם כל מין ומין מעשה",
       "reading_order": 15,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "חשב כבר פירשתי שהיא",
       "letters_len": 19,
       "line_in_column": 16,
+      "original_draft_gt_text": "חשב כבר פירשתי שהיא",
       "reading_order": 16,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "אריגת שתי קירות שאין ⟦צו⟧",
       "letters_len": 20,
       "line_in_column": 17,
+      "original_draft_gt_text": "אריגת שתי קירות שאין ⟦צו⟧",
       "reading_order": 17,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "צורות שני עבריה דומין זה",
       "letters_len": 24,
       "line_in_column": 18,
+      "original_draft_gt_text": "צורות שני עבריה דומין זה",
       "reading_order": 18,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לזה שתי כתפות חוברות",
       "letters_len": 20,
       "line_in_column": 19,
+      "original_draft_gt_text": "לזה שתי כתפות חוברות",
       "reading_order": 19,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "יהיה לו וג׳ הסינר מלמטה",
       "letters_len": 22,
       "line_in_column": 20,
+      "original_draft_gt_text": "יהיה לו וג׳ הסינר מלמטה",
       "reading_order": 20,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וחשב האפוד היא החגורה",
       "letters_len": 21,
       "line_in_column": 21,
+      "original_draft_gt_text": "וחשב האפוד היא החגורה",
       "reading_order": 21,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "צמודה לו מלמעלה דוגמת ⟦סי⟧",
       "letters_len": 21,
       "line_in_column": 22,
+      "original_draft_gt_text": "צמודה לו מלמעלה דוגמת ⟦סי⟧",
       "reading_order": 22,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "סינר של נשים ומגבו של",
       "letters_len": 21,
       "line_in_column": 23,
+      "original_draft_gt_text": "סינר של נשים ומגבו של",
       "reading_order": 23,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "כהן היו מחוברות בחשב ⟦שת⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "כהן היו מחוברות בחשב ⟦ש⟧ ~",
       "letters_len": 20,
       "line_in_column": 24,
+      "original_draft_gt_text": "כהן היו מחוברות בחשב ⟦שת⟧",
       "reading_order": 24,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
@@ -727,36 +751,58 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "שתי חתיכות כמין שתי ⟦רצו⟧",
       "letters_len": 19,
       "line_in_column": 25,
+      "original_draft_gt_text": "שתי חתיכות כמין שתי ⟦רצו⟧",
       "reading_order": 25,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "רצועות רחבות אחת כנגד",
       "letters_len": 21,
       "line_in_column": 26,
+      "original_draft_gt_text": "רצועות רחבות אחת כנגד",
       "reading_order": 26,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כל כתף וכתף וזוקפן על שתי",
       "letters_len": 25,
       "line_in_column": 27,
+      "original_draft_gt_text": "כל כתף וכתף וזוקפן על שתי",
       "reading_order": 27,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "כתפותיו עד שנקפלות לפניו",
       "letters_len": 24,
       "line_in_column": 28,
+      "original_draft_gt_text": "כתפותיו עד שנקפלות לפניו",
       "reading_order": 28,
       "region_type": "Main"
     },
@@ -765,44 +811,71 @@
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: כנגד החזה ועל ידי חיברן)",
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כנגד החזה ועל ידי חיבורן",
       "letters_len": 24,
       "line_in_column": 29,
+      "original_draft_gt_text": "כנגד החזה ועל ידי חיבורן",
       "reading_order": 29,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "לטבעות החשן נאחזין ⟦מלפ⟧",
       "letters_len": 18,
       "line_in_column": 30,
+      "original_draft_gt_text": "לטבעות החשן נאחזין ⟦מלפ⟧",
       "reading_order": 30,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מלפניו כנגד לבו שאין נופלות",
       "letters_len": 27,
       "line_in_column": 31,
+      "original_draft_gt_text": "מלפניו כנגד לבו שאין נופלות",
       "reading_order": 31,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "כמו שמפורש בעינין היו ⟦זק⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "כמו שמפורש בעיניין היו ⟦זק⟧",
       "letters_len": 21,
       "line_in_column": 32,
+      "original_draft_gt_text": "כמו שמפורש בעינין היו ⟦זק⟧",
       "reading_order": 32,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -810,9 +883,11 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "זוקפות והולכות כנגד כתפיו",
       "letters_len": 24,
       "line_in_column": 33,
+      "original_draft_gt_text": "זקפות והולכות כנגד כתפיו",
       "reading_order": 33,
       "region_type": "Main"
     },
@@ -821,13 +896,16 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ושתי אבני השהם קבועות ⟦בה⟧",
       "letters_len": 21,
       "line_in_column": 34,
+      "original_draft_gt_text": "ושתי אבני השהם קבועות ⟦בה⟧",
       "reading_order": 34,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -835,49 +913,92 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "בהם אחת בכל אחת",
       "letters_len": 15,
       "line_in_column": 35,
+      "original_draft_gt_text": "בהם אחת בכל אחת",
       "reading_order": 35,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "אל שתי ⟦קצותי⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "אל שתי ⟦קצתי⟧",
+      "letters_in_doubt": "word 3: no ו between צ and ת; letter 2 צ/ע",
       "letters_len": 6,
       "line_in_column": 36,
+      "original_draft_gt_text": "אל שתי ⟦קצותי⟧",
       "reading_order": 36,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "קצותיו אל שתי ⟦קצ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "קצותיו אל שתי ⟦ק⟧ ~",
       "letters_len": 13,
       "line_in_column": 37,
+      "original_draft_gt_text": "קצותיו אל שתי ⟦קצ⟧",
       "reading_order": 37,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "קצות רחבו של אפוד שלא",
       "letters_len": 21,
       "line_in_column": 38,
+      "original_draft_gt_text": "קצות רחבו של אפוד שלא",
       "reading_order": 38,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "היה רחבו אלא כנגד גבו של",
       "letters_len": 24,
       "line_in_column": 39,
+      "original_draft_gt_text": "היה רחבו אלא כנגד גבו של",
       "reading_order": 39,
       "region_type": "Main"
     },
@@ -886,13 +1007,16 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כהן וגובהן עד כנגד ⟦האצילי⟧",
       "letters_len": 18,
       "line_in_column": 40,
+      "original_draft_gt_text": "כהן וגובהן עד כנגד ⟦האצילי⟧",
       "reading_order": 40,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 1,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -900,9 +1024,11 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "האצילים שקורין קודש שנ׳",
       "letters_len": 22,
       "line_in_column": 41,
+      "original_draft_gt_text": "האצילים שקורין קודש שנ׳",
       "reading_order": 41,
       "region_type": "Main"
     },
@@ -911,58 +1037,88 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לא יחגרו ביזע אין חוגרין ~",
       "letters_len": 24,
       "line_in_column": 42,
+      "original_draft_gt_text": "לא יחגרו ביזע אין חוגרין ~",
       "reading_order": 42,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "במקום זיעה לא למעלה ⟦מאצ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "במקום זיעה לא למעלה ⟦מא⟧ ~",
       "letters_len": 19,
       "line_in_column": 1,
+      "original_draft_gt_text": "במקום זיעה לא למעלה ⟦מאצ⟧",
       "reading_order": 43,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "מאציליהם ולא למטה ⟦ממתנ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "מאציליהם ולא למטה ⟦ממת⟧ ~",
       "letters_len": 17,
       "line_in_column": 2,
+      "original_draft_gt_text": "מאציליהם ולא למטה ⟦ממתנ⟧",
       "reading_order": 44,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ממתניהם אלא כנגד אציליהם",
       "letters_len": 24,
       "line_in_column": 3,
+      "original_draft_gt_text": "ממתניהם אלא כנגד אציליהם",
       "reading_order": 45,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "תנחומא",
       "letters_len": 6,
       "line_in_column": 4,
+      "original_draft_gt_text": "תנחומא",
       "reading_order": 46,
       "region_type": "Heading"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וחובר האפוד עשייותן שתי",
       "letters_len": 23,
       "line_in_column": 5,
+      "original_draft_gt_text": "וחובר האפוד עשייותן שתי",
       "reading_order": 47,
       "region_type": "Main"
     },
@@ -971,9 +1127,11 @@
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: כתפות וחובר זו לזו במחט)",
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כתיפות וחובר זו לזו במחט",
       "letters_len": 24,
       "line_in_column": 6,
+      "original_draft_gt_text": "כתיפות וחובר זו לזו במחט",
       "reading_order": 48,
       "region_type": "Main"
     },
@@ -982,18 +1140,22 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ולמטה יחבר אותו בחשב ~",
       "letters_len": 20,
       "line_in_column": 7,
+      "original_draft_gt_text": "ולמטה יחבר אותו בחשב ~",
       "reading_order": 49,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ולא יארגם עמו אלא יארגם",
       "letters_len": 23,
       "line_in_column": 8,
+      "original_draft_gt_text": "ולא יארגם עמו אלא יארגם",
       "reading_order": 50,
       "region_type": "Main"
     },
@@ -1002,111 +1164,184 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לבד ואחר כך מחברם ⟦וחש⟧",
       "letters_len": 17,
       "line_in_column": 9,
+      "original_draft_gt_text": "לבד ואחר כך מחברם ⟦וחש⟧",
       "reading_order": 51,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וחשב אפודתו חגור שעל",
       "letters_len": 20,
       "line_in_column": 10,
+      "original_draft_gt_text": "וחשב אפודתו חגור שעל",
       "reading_order": 52,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [],
-      "gt_text": "ידו הוא מאפדו ומתקנו לכהן",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "ידו הוא מאפרו ומתקנו לכהן",
       "letters_len": 25,
       "line_in_column": 11,
+      "original_draft_gt_text": "ידו הוא מאפדו ומתקנו לכהן",
       "reading_order": 53,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ומקשטו אשר עליו למעלה",
       "letters_len": 21,
       "line_in_column": 12,
+      "original_draft_gt_text": "ומקשטו אשר עליו למעלה",
       "reading_order": 54,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בשפת סינר היא החגורה",
       "letters_len": 20,
       "line_in_column": 13,
+      "original_draft_gt_text": "בשפת סינר היא החגורה",
       "reading_order": 55,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
-      "gt_text": "כמעשהו כיריעת הסינר",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "כמעשהו כאריגת הסינר",
       "letters_len": 19,
       "line_in_column": 14,
+      "original_draft_gt_text": "כמעשהו כיריעת הסינר",
       "reading_order": 56,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "מעשה חשב ומחמשת ⟦מינ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "מעשה חשב ומחמשת ⟦מי⟧ ~",
       "letters_len": 15,
       "line_in_column": 15,
+      "original_draft_gt_text": "מעשה חשב ומחמשת ⟦מינ⟧",
       "reading_order": 57,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מינין וממנו יהיה עמו יהיה",
       "letters_len": 25,
       "line_in_column": 16,
+      "original_draft_gt_text": "מינין וממנו יהיה עמו יהיה",
       "reading_order": 58,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "DEL_OPEN",
         "DEL_CLOSE",
         "ANTICIPATION"
       ],
-      "gt_text": "ארוג ולא יארגנו {ול} לבד ⟦ויח⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "ארוג ולא יארגנו ול לבד ⟦וי⟧ ~",
       "letters_len": 22,
       "line_in_column": 17,
+      "original_draft_gt_text": "ארוג ולא יארגנו {ול} לבד ⟦ויח⟧",
       "reading_order": 59,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ויחברנו כתולדותם כסדר",
       "letters_len": 21,
       "line_in_column": 18,
+      "original_draft_gt_text": "ויחברנו כתולדותם כסדר",
       "reading_order": 60,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "שנולדו ראובן שמעון לוי ⟦ויה⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "שנולדו ראובן שמעון לוי ⟦וי⟧ ~",
       "letters_len": 22,
       "line_in_column": 19,
+      "original_draft_gt_text": "שנולדו ראובן שמעון לוי ⟦ויה⟧",
       "reading_order": 61,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 2,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -1114,123 +1349,190 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "ויהודה דן ונפתלי על האחת",
       "letters_len": 24,
       "line_in_column": 20,
+      "original_draft_gt_text": "ויהודה דן ונפתלי על האחת",
       "reading_order": 62,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ועל השנית גד אשר יששכר",
       "letters_len": 22,
       "line_in_column": 21,
+      "original_draft_gt_text": "ועל השנית גד אשר יששכר",
       "reading_order": 63,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "זבולון יוסף ובנימין מלא ⟦שכ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "זבולון יוסף ובנימין מלא ⟦ש⟧ ~",
       "letters_len": 23,
       "line_in_column": 22,
+      "original_draft_gt_text": "זבולון יוסף ובנימין מלא ⟦שכ⟧",
       "reading_order": 64,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "שכך הוא כתוב במקום ⟦תול⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "שכך הוא כתוב במקום ⟦תול⟧ ~",
       "letters_len": 18,
       "line_in_column": 23,
+      "original_draft_gt_text": "שכך הוא כתוב במקום ⟦תול⟧",
       "reading_order": 65,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "תולדתו עשרים וחמשה ⟦או⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "תולדתו עשרים וחמשה ⟦א⟧ ~",
       "letters_len": 18,
       "line_in_column": 24,
+      "original_draft_gt_text": "תולדתו עשרים וחמשה ⟦או⟧",
       "reading_order": 66,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אותיות בכל אחת ואחת",
       "letters_len": 19,
       "line_in_column": 25,
+      "original_draft_gt_text": "אותיות בכל אחת ואחת",
       "reading_order": 67,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מיסוד של ר׳",
       "letters_len": 10,
       "line_in_column": 26,
+      "original_draft_gt_text": "מיסוד של ר׳",
       "reading_order": 68,
       "region_type": "Heading"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "משה הדרשן",
       "letters_len": 9,
       "line_in_column": 27,
+      "original_draft_gt_text": "משה הדרשן",
       "reading_order": 69,
       "region_type": "Heading"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מעשה חרש אבן מעשה",
       "letters_len": 17,
       "line_in_column": 28,
+      "original_draft_gt_text": "מעשה חרש אבן מעשה",
       "reading_order": 70,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אומן של אבנים חרש זה",
       "letters_len": 20,
       "line_in_column": 29,
+      "original_draft_gt_text": "אומן של אבנים חרש זה",
       "reading_order": 71,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "דבוק הוא לתיבה שלאחריו",
       "letters_len": 22,
       "line_in_column": 30,
+      "original_draft_gt_text": "דבוק הוא לתיבה שלאחריו",
       "reading_order": 72,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לפיכך הוא נקוד פתח בסופו",
       "letters_len": 24,
       "line_in_column": 31,
+      "original_draft_gt_text": "לפיכך הוא נקוד פתח בסופו",
       "reading_order": 73,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וכן חרש עצים נטה קו חרש",
       "letters_len": 23,
       "line_in_column": 32,
+      "original_draft_gt_text": "וכן חרש עצים נטה קו חרש",
       "reading_order": 74,
       "region_type": "Main"
     },
@@ -1239,51 +1541,97 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "של עצים וכן חרש ברזל ⟦מע⟧",
       "letters_len": 20,
       "line_in_column": 33,
+      "original_draft_gt_text": "של עצים וכן חרש ברזל ⟦מע⟧",
       "reading_order": 75,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "מעצד כל אלה דבוקים ⟦ופתו⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "מעצד כל אלה דבוקים ⟦ופת⟧ ~",
       "letters_len": 18,
       "line_in_column": 34,
+      "original_draft_gt_text": "מעצד כל אלה דבוקים ⟦ופתו⟧",
       "reading_order": 76,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "ופתוחים פתוחי חותם ⟦כתר⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "ופתוחים פתוחי חותם ⟦כת⟧ ~",
       "letters_len": 18,
       "line_in_column": 35,
+      "original_draft_gt_text": "ופתוחים פתוחי חותם ⟦כתר⟧",
       "reading_order": 77,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "כתרגומו כתב מפרש כגלוף ~",
       "letters_len": 22,
       "line_in_column": 36,
+      "original_draft_gt_text": "כתרגומו כתב מפרש כגלוף ~",
       "reading_order": 78,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [],
-      "gt_text": "בעיזקן חרוצת האותיות",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "בעזקן חרוצת האותיות",
       "letters_len": 20,
       "line_in_column": 37,
+      "original_draft_gt_text": "בעיזקן חרוצת האותיות",
       "reading_order": 79,
       "region_type": "Main"
     },
@@ -1292,9 +1640,11 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בתוכן כמו שחורצין חותמי ⟦ט⟧",
       "letters_len": 23,
       "line_in_column": 38,
+      "original_draft_gt_text": "בתוכן כמו שחורצין חותמי ⟦ט⟧",
       "reading_order": 80,
       "region_type": "Main"
     },
@@ -1303,18 +1653,36 @@
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: טבעת שהן לחתום איגרות)",
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "טבעות שהן לחתום איגרות",
       "letters_len": 22,
       "line_in_column": 39,
+      "original_draft_gt_text": "טבעות שהן לחתום איגרות",
       "reading_order": 81,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
-      "gt_text": "כתב ניכר ומפורש על שמות",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "כתב נכר ומפורש על שמות",
       "letters_len": 23,
       "line_in_column": 40,
+      "original_draft_gt_text": "כתב ניכר ומפורש על שמות",
       "reading_order": 82,
       "region_type": "Main"
     },
@@ -1323,20 +1691,33 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מין בשמות מוסבות משבצ ~",
       "letters_len": 21,
       "line_in_column": 41,
+      "original_draft_gt_text": "מין בשמות מוסבות משבצ ~",
       "reading_order": 83,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "משבצות זהב מוקפות ⟦במשב⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "משבצות זהב מוקפות ⟦במש⟧ ~",
       "letters_len": 17,
       "line_in_column": 1,
+      "original_draft_gt_text": "משבצות זהב מוקפות ⟦במשב⟧",
       "reading_order": 84,
       "region_type": "Main"
     },
@@ -1345,18 +1726,22 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "במשבצת זהב שעושה ⟦מוש⟧",
       "letters_len": 16,
       "line_in_column": 2,
+      "original_draft_gt_text": "במשבצת זהב שעושה ⟦מוש⟧",
       "reading_order": 85,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מושב האבן בזהב כמין גומא",
       "letters_len": 24,
       "line_in_column": 3,
+      "original_draft_gt_text": "מושב האבן בזהב כמין גומא",
       "reading_order": 86,
       "region_type": "Main"
     },
@@ -1365,27 +1750,33 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "למדת האבן ומשקעה ⟦במש⟧",
       "letters_len": 16,
       "line_in_column": 4,
+      "original_draft_gt_text": "למדת האבן ומשקעה ⟦במש⟧",
       "reading_order": 87,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "במשבצת ונמצאת המשבצת",
       "letters_len": 20,
       "line_in_column": 5,
+      "original_draft_gt_text": "במשבצת ונמצאת המשבצת",
       "reading_order": 88,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "סובבת האבן סביב ומחבר",
       "letters_len": 21,
       "line_in_column": 6,
+      "original_draft_gt_text": "סובבת האבן סביב ומחבר",
       "reading_order": 89,
       "region_type": "Main"
     },
@@ -1394,36 +1785,53 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "את המשבצת באפוד לזכרן ~",
       "letters_len": 21,
       "line_in_column": 7,
+      "original_draft_gt_text": "את המשבצת באפוד לזכרן ~",
       "reading_order": 90,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "שיראה הק׳ שבטים כתובים",
       "letters_len": 21,
       "line_in_column": 8,
+      "original_draft_gt_text": "שיראה הק׳ שבטים כתובים",
       "reading_order": 91,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לפניו ויזכר צדקתם ועשית",
       "letters_len": 23,
       "line_in_column": 9,
+      "original_draft_gt_text": "לפניו ויזכר צדקתם ועשית",
       "reading_order": 92,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "משבצת מיעוט משבצות",
       "letters_len": 18,
       "line_in_column": 10,
+      "original_draft_gt_text": "משבצת מיעוט משבצות",
       "reading_order": 93,
       "region_type": "Main"
     },
@@ -1432,18 +1840,22 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "שתים ולא פירש לך עתה ⟦בפ⟧",
       "letters_len": 20,
       "line_in_column": 11,
+      "original_draft_gt_text": "שתים ולא פירש לך עתה ⟦בפ⟧",
       "reading_order": 94,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בפרשה זו אלא מקצת צורכן",
       "letters_len": 23,
       "line_in_column": 12,
+      "original_draft_gt_text": "בפרשה זו אלא מקצת צורכן",
       "reading_order": 95,
       "region_type": "Main"
     },
@@ -1452,9 +1864,11 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ובפרשת החשן גומר לך ⟦פירו⟧",
       "letters_len": 19,
       "line_in_column": 13,
+      "original_draft_gt_text": "ובפרשת החשן גומר לך ⟦פירו⟧",
       "reading_order": 96,
       "region_type": "Main"
     },
@@ -1463,9 +1877,11 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "פירושן שרשרות זהב ⟦שוש⟧",
       "letters_len": 17,
       "line_in_column": 14,
+      "original_draft_gt_text": "פירושן שרשרות זהב ⟦שוש⟧",
       "reading_order": 97,
       "region_type": "Main"
     },
@@ -1474,9 +1890,11 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "שושליות מוגבלות לסוף ~",
       "letters_len": 20,
       "line_in_column": 15,
+      "original_draft_gt_text": "שושליות מוגבלות לסוף ~",
       "reading_order": 98,
       "region_type": "Main"
     },
@@ -1485,73 +1903,137 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "גבול החשן תעשה אותם ⟦מע⟧",
       "letters_len": 19,
       "line_in_column": 16,
+      "original_draft_gt_text": "גבול החשן תעשה אותם ⟦מע⟧",
       "reading_order": 99,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מעשה עבת מעשה קליעת",
       "letters_len": 19,
       "line_in_column": 17,
+      "original_draft_gt_text": "מעשה עבת מעשה קליעת",
       "reading_order": 100,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "חוטין ולא מעשה נקבים ⟦וכפ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "חוטין ולא מעשה נקבים ⟦וכ⟧ ~",
       "letters_len": 20,
       "line_in_column": 18,
+      "original_draft_gt_text": "חוטין ולא מעשה נקבים ⟦וכפ⟧",
       "reading_order": 101,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "וכפילים כאותן שעושין ⟦לבו⟧",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "וכפילים כאותן שעושין ⟦לט⟧",
       "letters_len": 20,
       "line_in_column": 19,
+      "original_draft_gt_text": "וכפילים כאותן שעושין ⟦לבו⟧",
       "reading_order": 102,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
-      "gt_text": "לבורת אלא כאותן שעשין ~",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "לטרת אלא כאותן שעשין ~",
       "letters_len": 21,
       "line_in_column": 20,
+      "original_draft_gt_text": "לבורת אלא כאותן שעשין ~",
       "reading_order": 103,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "לערקסייות שקורין ⟦אינצ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "לערדקסיאות שקורין ⟦אינ⟧ ~",
       "letters_len": 16,
       "line_in_column": 21,
+      "original_draft_gt_text": "לערקסייות שקורין ⟦אינצ⟧",
       "reading_order": 104,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
-      "gt_text": "אינצינשיירש בלשון לעז ~",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "אינצינשיירש בלשון לע׳ ~",
       "letters_len": 21,
       "line_in_column": 22,
+      "original_draft_gt_text": "אינצינשיירש בלשון לעז ~",
       "reading_order": 105,
       "region_type": "Main"
     },
@@ -1560,72 +2042,97 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ונתת את שרשרות של ⟦עבת⟧",
       "letters_len": 17,
       "line_in_column": 23,
+      "original_draft_gt_text": "ונתת את שרשרות של ⟦עבת⟧",
       "reading_order": 106,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עבתות העשויות מעשה",
       "letters_len": 18,
       "line_in_column": 24,
+      "original_draft_gt_text": "עבתות העשויות מעשה",
       "reading_order": 107,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עבת על משבצת הללו ואין",
       "letters_len": 22,
       "line_in_column": 25,
+      "original_draft_gt_text": "עבת על משבצת הללו ואין",
       "reading_order": 108,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "זהו מקום צוואת עשייתן של",
       "letters_len": 24,
       "line_in_column": 26,
+      "original_draft_gt_text": "זהו מקום צוואת עשייתן של",
       "reading_order": 109,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [],
-      "gt_text": "שרשרות ולא צוואת קביעתן",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "שרשרות ולא צואת קביעתן",
       "letters_len": 23,
       "line_in_column": 27,
+      "original_draft_gt_text": "שרשרות ולא צוואת קביעתן",
       "reading_order": 110,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואין תעשה האמור כאן לשון",
       "letters_len": 24,
       "line_in_column": 28,
+      "original_draft_gt_text": "ואין תעשה האמור כאן לשון",
       "reading_order": 111,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ציוי ואין ונתת האמור כאן",
       "letters_len": 24,
       "line_in_column": 29,
+      "original_draft_gt_text": "ציוי ואין ונתת האמור כאן",
       "reading_order": 112,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לשון ציוי אלא לשון עתיד",
       "letters_len": 23,
       "line_in_column": 30,
+      "original_draft_gt_text": "לשון ציוי אלא לשון עתיד",
       "reading_order": 113,
       "region_type": "Main"
     },
@@ -1634,9 +2141,11 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כי בפרשת החשן חוזר ⟦ומצ⟧",
       "letters_len": 18,
       "line_in_column": 31,
+      "original_draft_gt_text": "כי בפרשת החשן חוזר ⟦ומצ⟧",
       "reading_order": 114,
       "region_type": "Main"
     },
@@ -1645,114 +2154,188 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ומצוה על עשיתן ועל ⟦קביע⟧",
       "letters_len": 18,
       "line_in_column": 32,
+      "original_draft_gt_text": "ומצוה על עשיתן ועל ⟦קביע⟧",
       "reading_order": 115,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "קביעתן ולא נתכוין אלא",
       "letters_len": 21,
       "line_in_column": 33,
+      "original_draft_gt_text": "קביעתן ולא נתכוין אלא",
       "reading_order": 116,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "להודיע מקצת צורך ⟦המש⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "להודיע מקצת צורך ⟦המש⟧ ~",
       "letters_len": 16,
       "line_in_column": 34,
+      "original_draft_gt_text": "להודיע מקצת צורך ⟦המש⟧",
       "reading_order": 117,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "המשבצת שצוה לעשות",
       "letters_len": 17,
       "line_in_column": 35,
+      "original_draft_gt_text": "המשבצת שצוה לעשות",
       "reading_order": 118,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עם האפוד וכתב לך זה זאת",
       "letters_len": 23,
       "line_in_column": 36,
+      "original_draft_gt_text": "עם האפוד וכתב לך זה זאת",
       "reading_order": 119,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לומר המשבצת הללו יזקקו",
       "letters_len": 22,
       "line_in_column": 37,
+      "original_draft_gt_text": "לומר המשבצת הללו יזקקו",
       "reading_order": 120,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "לך לכשתעשה שרשרות ⟦מו⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "לך לכשתעשה שרשרות ⟦מ⟧ ~",
       "letters_len": 17,
       "line_in_column": 38,
+      "original_draft_gt_text": "לך לכשתעשה שרשרות ⟦מו⟧",
       "reading_order": 121,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מוגבלות על החשן תתנם על",
       "letters_len": 23,
       "line_in_column": 39,
+      "original_draft_gt_text": "מוגבלות על החשן תתנם על",
       "reading_order": 122,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "שני משבצות הללו חשן ⟦מש⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "שני משבצות הללו חשן ⟦מ⟧ ~",
       "letters_len": 19,
       "line_in_column": 40,
+      "original_draft_gt_text": "שני משבצות הללו חשן ⟦מש⟧",
       "reading_order": 123,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המשפט שמכפר על קילקול",
       "letters_len": 21,
       "line_in_column": 41,
+      "original_draft_gt_text": "המשפט שמכפר על קילקול",
       "reading_order": 124,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הדין ועל עיוות הדין",
       "letters_len": 19,
       "line_in_column": 42,
+      "original_draft_gt_text": "הדין ועל עיוות הדין",
       "reading_order": 125,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ומדרש אגדה",
       "letters_len": 10,
       "line_in_column": 43,
+      "original_draft_gt_text": "ומדרש אגדה",
       "reading_order": 126,
       "region_type": "Heading"
     }

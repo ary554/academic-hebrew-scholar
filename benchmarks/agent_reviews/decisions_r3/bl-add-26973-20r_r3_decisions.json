@@ -1,0 +1,88 @@
+{
+  "folio_id": "bl-add-26973-20r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-26973-20r__rev_00000",
+      "line_id": "L001",
+      "diplomatic_gt_text": "תאסוף עם חטאים נפשי ועם אנשי ⟦דמ⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "last word letter 1 ד/ר (glyphs not separable in this hand)",
+      "note": "Line-end דמ ends in medial מ and the next line opens with the full word דמים, so it is anticipation ⟦⟧. פ of נפשי is the Ashkenazi פ with raised hook, not ל/ב. ד vs ר: this hand's ד and ר have the same rounded roof at 5-6x, so the letter is set to match the full word on the next line"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00001",
+      "line_id": "L002",
+      "diplomatic_gt_text": "דמים חייו אשר בידיהם זמה וימינם ⟦מלא⟧",
+      "confidence": "low",
+      "agrees_with": "neither",
+      "letters_in_doubt": "word 1 letter 1 and word 4 letter 3 ד/ר; line-end anticipation",
+      "note": "Letters follow reading_2 (חייו has a long final ו, not י). Line-end מלא is incomplete and the next line starts מלאה, so ⟦מלא⟧ (neither reader marked it). ד vs ר cannot be separated in this hand (compare ר of רגלי/אשר with ד of עמדה/לדוד: same rounded roof), so ד is the tie-break, not a reading from the image"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00002",
+      "line_id": "L003",
+      "diplomatic_gt_text": "מלאה שוחד ואני בתמי אלך פדני וחנני",
+      "confidence": "medium",
+      "agrees_with": "both",
+      "letters_in_doubt": "שוחד last letter, פדני letter 2 ד/ר",
+      "note": "All other letters clear; ד/ר indistinguishable in this hand, readers' ד kept"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00003",
+      "line_id": "L004",
+      "diplomatic_gt_text": "רגלי עמדה במישור במקהלים אברך [שם:יי]",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "stray strokes on both ruling lines (before רגלי and after the Name)",
+      "note": "Name = two yods with arc above and stroke below, tagged. A head-and-stroke mark sits on the right ruling line, separated from ר by more than any word space, and a slanting stroke sits beyond the left ruling: both outside the text block (end of Psalm 26), so not read as ו. ד of עמדה has the same shape as ר in this hand"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00004",
+      "line_id": "L005",
+      "diplomatic_gt_text": "לדוד [שם:יי] אורי וישעי ממי ⟦א⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "לדוד ד/ר",
+      "note": "Line-end lone א anticipates אירא at the start of the next line, so ⟦א⟧. Name sign as in L004"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00005",
+      "line_id": "L006",
+      "diplomatic_gt_text": "אירא [שם:יי] מעוז חיי ממי אפחד בקרוב עלי",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "word 3: ו+ז touching (not ח)",
+      "note": "At 6x the glyph after ע has a notch between two heads and its left leg runs below the baseline: ו and ז touching. It is wider than, and shaped differently from, the ח of חיי next to it. So מעוז, not מעז/מעח"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00006",
+      "line_id": "L007",
+      "diplomatic_gt_text": "מרעים לאכול את בשרי צרי ואויבי לי",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "ו, א, ו, י, ב, י are all separate strokes in ואויבי (plene, against the draft's ואיבי); צ of צרי has the Ashkenazi צ form"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00011",
+      "line_id": "L012",
+      "diplomatic_gt_text": "לחזות בנועם [שם:יי] ולבקר בהכלו כי ⟦יצפ⟧",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "letters_in_doubt": "בהכלו spelled without yod (as on page)",
+      "note": "Line-end יצפ is incomplete and the next line begins יצפנני, so it is anticipation. Name sign tagged. Defective בהכלו kept as written"
+    },
+    {
+      "review_id": "bl-add-26973-20r__rev_00012",
+      "line_id": "L013",
+      "diplomatic_gt_text": "יצפנני בנכה ביום רעה יסתיריני בסתר",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "letters_in_doubt": "word 2 letter 2 נ (open) vs ס (closed)",
+      "note": "Letter 2 of word 2 is open, narrow, with a base like the נ of יצפנני. This scribe's ס is a closed loop (cf. בסתר in the same line), so the page reads בנכה (likely a scribal slip for בסכה, kept as written). יסתיריני has two yods around ר, as both readers had"
+    }
+  ]
+}

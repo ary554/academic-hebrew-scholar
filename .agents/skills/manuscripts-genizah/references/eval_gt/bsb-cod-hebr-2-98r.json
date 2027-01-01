@@ -1,533 +1,176 @@
 {
   "agent_double_read_summary": {
-    "accepted_high_confidence_agreements": 2,
-    "agent_custom_edits": 0,
-    "changed_chars_count": 1,
-    "changed_lines_count": 1,
-    "custom_edits_by_reviewer": {},
+    "accepted_high_confidence_agreements": 38,
+    "agent_custom_edits": 16,
+    "changed_chars_count": 14,
+    "changed_lines_count": 11,
+    "custom_edits_by_reviewer": {
+      "hark_agent_r3_adjudicator": 16
+    },
     "escalated_to_scholar": [
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L003",
-        "read_a": "ולשער החצר מסך",
-        "read_b": "ולשער החצר מסד",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00002"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "high",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L005",
-        "read_a": "וארגמן ותולעת שני",
-        "read_b": "וארגמן ותולעת שני",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "וארגמן ותולעת שני ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00004"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L011",
-        "read_a": "וצבע זהורי ובוץ שזיר",
-        "read_b": "וצבע זהורי ובוץ שזיר",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00010"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L012",
-        "read_a": "עבד ציור עמדיהון",
-        "read_b": "עבד ציר עמודיהון",
-        "reason": "double_read_disagreement",
+        "read_r3": "עבד ציור עמדיהון ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00011"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L013",
-        "read_a": "ארבעה וסמכיהון ארב",
-        "read_b": "ארבעה וסמכיהון ארב",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00012"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L015",
-        "read_a": "מחשקים כסף וויהם",
-        "read_b": "מוחשקים כסף וויהם",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00014"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L017",
-        "read_a": "כל עמודי דרתא סחסח",
-        "read_b": "כל עמודי דרתא סחסח",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "כל עמודי דרתא סחסח׳",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00016"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L018",
-        "read_a": "מכבשין כסף וויהון",
-        "read_b": "מיכבשין כסף וריהון",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00017"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L020",
-        "read_a": "ארך החצר מאה",
-        "read_b": "ארד החצר מאה",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00019"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L021",
-        "read_a": "באמה ורחב חמשים",
-        "read_b": "באמה ורחב חמשים",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00020"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L024",
-        "read_a": "ואדניהם נחשת ארכ",
-        "read_b": "ואדניהם נחשת ארכ",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "ואדניהם נחשת ארכ׳",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00023"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "high",
         "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L028",
-        "read_a": "דבוץ שזיר וסמכיהון",
-        "read_b": "דבוץ שזיר וסמכיהון",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00027"
+        "line_id": "L027",
+        "read_r3": "ורומא חמיש אמין ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00026"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L029",
-        "read_a": "דנחשא לכל כלי ⟦המ⟧",
-        "read_b": "דנחשא לכל כלי המז",
-        "reason": "double_read_disagreement",
+        "read_r3": "דנחשא לכל כלי ⟦המ⟧ ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00028"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L031",
-        "read_a": "וכל יתדתו וכל יתדת",
-        "read_b": "וכל יתדתיו וכל יתדת",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00030"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L033",
-        "read_a": "משכנא בכל פלחניה",
-        "read_b": "משכנא בכל פלחניה",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00032"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L034",
-        "read_a": "וכל סכוהי וכל סכי דרת",
-        "read_b": "וכל סכוהי וכל סכי דרת",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "וכל סכוהי וכל סכי דרת׳",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00033"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L036",
-        "read_a": "ואתה תצוה את",
-        "read_b": "ואתה תצוה את",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00035"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L039",
-        "read_a": "שמן זית זך כתית למאור",
-        "read_b": "שמן זית זד כתית למאור",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00038"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L040",
-        "read_a": "להעלת נר תמיד ואת",
-        "read_b": "להעלת נר תמיד ואת",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00039"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L041",
-        "read_a": "תפקד ית בני ישר ויסבון",
-        "read_b": "תפקד ית בני ישר ויסבון",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00040"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L042",
-        "read_a": "לך משח זיתא דכיא",
-        "read_b": "לך משח זיתא דכיא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00041"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L043",
-        "read_a": "כתישא לאנהרא ⟦לאד⟧",
-        "read_b": "כתישא לאנהרא לאד",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00042"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L044",
-        "read_a": "לאדלקא בצינהא",
-        "read_b": "לאדלקא ביצינהא",
-        "reason": "double_read_disagreement",
+        "read_r3": "לאדלקא בוצינהא",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00043"
       },
       {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L045",
-        "read_a": "תדירא באהל מועד",
-        "read_b": "תדירא באהל מועד",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00044"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L047",
-        "read_a": "על העדת יערך אתו",
-        "read_b": "על העדת יערך אתו",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00046"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L051",
-        "read_a": "ישראל במשכן זמנא",
-        "read_b": "ישראל במשכן זמנא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00050"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L052",
-        "read_a": "מברא לפרכתא דעל",
-        "read_b": "מברא לפרכתא דעל",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00051"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L053",
-        "read_a": "סהדותא יסדר יתיה",
-        "read_b": "סהדותא יסדר יתיה",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00052"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "low",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L055",
-        "read_a": "ועד צפרא ק [שם:?] קים",
-        "read_b": "ועד צפרא ק יי קים",
-        "reason": "double_read_disagreement",
+        "read_r3": "ועד צפרא ק [שם:משולש] קים",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00054"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L060",
-        "read_a": "מתוך בני ישראל לכהנ",
-        "read_b": "מתוך בני ישראל לכהנו",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00059"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L062",
-        "read_a": "אלעזר ואיתמר בני אהרן",
-        "read_b": "אלעזר ואיתמר בני אהרן",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00061"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L064",
-        "read_a": "אחוך וית בנוהי עמיה",
-        "read_b": "אחוד וית בנוהי עמיה",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00063"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L067",
-        "read_a": "אלעזר ואיתמר בני אהר",
-        "read_b": "אלעזר ואיתמר בני אהר",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00066"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L070",
-        "read_a": "ותעבד לבושי קדשא",
-        "read_b": "ותעבד לבושי קדשא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00069"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L072",
-        "read_a": "ולתשבחן ואתה תדבר",
-        "read_b": "ולתשבחו ואתה תדבר",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00071"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L073",
-        "read_a": "אל כל חכמי לב אשר",
-        "read_b": "אל כל חכמי לב אשר",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00072"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L074",
-        "read_a": "מלאתיו רוח חכמה ועשו",
-        "read_b": "מילאתיו רוח חכמה ועשו",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00073"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L075",
-        "read_a": "את בגדי אהרן לקדשו",
-        "read_b": "את בגדי אהרן לקדשו",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00074"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L076",
-        "read_a": "לכהנו לי ואת תמליל",
-        "read_b": "לכהני לי ואת המליל",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00075"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L077",
-        "read_a": "עם כל חכימי לבא ⟦ראה⟧",
-        "read_b": "עם כל חכימי לבא דאש",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00076"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L078",
-        "read_a": "ראשלמית עמיה רוח",
-        "read_b": "ראשלמית עמיה רוח",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00077"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L079",
-        "read_a": "חכמה ויעבדון ית לבושי",
-        "read_b": "חכמה ויעבדון ית לבושי",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00078"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L080",
-        "read_a": "אהרן לקדשותיה לשמש",
-        "read_b": "אהרן לקדשותיה לשמש",
-        "reason": "low_or_uncertain_confidence",
+        "read_r3": "אהרן לקדשותיה לשמש׳",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00079"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L081",
-        "read_a": "קדמי ואלה הבגדים",
-        "read_b": "קדמי ואלה הבגדים",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00080"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L082",
-        "read_a": "אשר יעשו חשן ואפור",
-        "read_b": "אשר יעשו חשן ואפוד",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00081"
-      },
-      {
-        "confidence_a": "high",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L083",
-        "read_a": "ומעיל וכתנת תשבץ",
-        "read_b": "ומעיל וכתנה תשבץ",
-        "reason": "double_read_disagreement",
-        "review_id": "rev_00082"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L084",
-        "read_a": "מיצנפת ואבנט ועשו",
-        "read_b": "מצנפת ואבנט ועשו",
-        "reason": "double_read_disagreement",
+        "read_r3": "מצנפת ואבנט ועשו ~",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00083"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L087",
-        "read_a": "לבושיא דיעבדון חשנא",
-        "read_b": "לבושיא דיעבדון חשנא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00086"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
-        "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L088",
-        "read_a": "ואפורא ומעילא וכתונן",
-        "read_b": "ואפורא ומעילא וכתונן",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00087"
-      },
-      {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
         "line_id": "L089",
-        "read_a": "מירמצן מיצנפן והמינן",
-        "read_b": "מירמצן מיצנפן והמינין",
-        "reason": "double_read_disagreement",
+        "read_r3": "מרמצן מצנפן והמינן",
+        "reason": "agent_uncertain_r3_low_or_neither",
         "review_id": "rev_00088"
       },
       {
-        "confidence_a": "low",
-        "confidence_b": "low",
+        "agrees_with": "neither",
+        "confidence_r3": "medium",
         "folio_id": "bsb-cod-hebr-2-98r",
-        "line_id": "L090",
-        "read_a": "ויעבדון לבושי קדשא",
-        "read_b": "ויעבדון לבושי קדשא",
-        "reason": "low_or_uncertain_confidence",
-        "review_id": "rev_00089"
+        "line_id": "L041",
+        "read_r3": "תפקד ית בני ישר׳ ויסבון",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00040"
+      },
+      {
+        "agrees_with": "reading_2",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-2-98r",
+        "line_id": "L077",
+        "read_r3": "עם כל חכימי לבא ⟦ראה⟧",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00076"
+      },
+      {
+        "agrees_with": "reading_2",
+        "confidence_r3": "low",
+        "folio_id": "bsb-cod-hebr-2-98r",
+        "line_id": "L082",
+        "read_r3": "אשר יעשו חשן ואפוד",
+        "reason": "agent_uncertain_r3_low_or_neither",
+        "review_id": "rev_00081"
       }
     ],
-    "escalated_to_scholar_count": 51,
+    "escalated_to_scholar_count": 15,
     "gt_status_after": "draft_agent_gt",
-    "mode": "agent_double_read",
+    "line_status_counts": {
+      "agent_majority": 38,
+      "agent_uncertain": 15,
+      "unreviewed_draft": 37
+    },
+    "mode": "three_agent_adjudication",
+    "r1_r2_double_read_majority_count": 1,
+    "r3_adjudicated_majority_count": 37,
+    "r3_adjudicated_uncertain_count": 15,
     "reviewers": [
       "hark_agent_r2",
+      "hark_agent_r3_adjudicator",
       "hark_agent_review"
     ],
     "scholar_custom_edits": 0,
     "unblinded_source_selections": {
       "BiblIA_01": 1,
-      "rediscover_codex_biblia_ft": 1
+      "rediscover_codex_biblia_ft": 1,
+      "three_agent_majority:both": 24,
+      "three_agent_majority:reading_1": 8,
+      "three_agent_majority:reading_2": 5,
+      "three_agent_uncertain:neither:high": 2,
+      "three_agent_uncertain:neither:low": 1,
+      "three_agent_uncertain:neither:medium": 10,
+      "three_agent_uncertain:reading_2:low": 2
     }
   },
   "columns": 3,
@@ -544,9 +187,11 @@
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "סרדין עמודיהון תלתא",
       "letters_len": 19,
       "line_in_column": 1,
+      "original_draft_gt_text": "סרדין עמודיהון תלתא",
       "reading_order": 1,
       "region_type": "Main"
     },
@@ -557,114 +202,198 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "וסמכיהון תלתא ⟦ול⟧",
       "letters_len": 13,
       "line_in_column": 2,
+      "original_draft_gt_text": "וסמכיהון תלתא ⟦ול⟧",
       "reading_order": 2,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ולשער החצר מסך",
       "letters_len": 14,
       "line_in_column": 3,
+      "original_draft_gt_text": "ולשער החצר מסך",
       "reading_order": 3,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עשרים אמה תכלת",
       "letters_len": 14,
       "line_in_column": 4,
+      "original_draft_gt_text": "עשרים אמה תכלת",
       "reading_order": 4,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "וארגמן ותולעת שני ~",
       "letters_len": 17,
       "line_in_column": 5,
+      "original_draft_gt_text": "וארגמן ותולעת שני ~",
       "reading_order": 5,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ושש משזר מעשה",
       "letters_len": 13,
       "line_in_column": 6,
+      "original_draft_gt_text": "ושש משזר מעשה",
       "reading_order": 6,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "רקם עמדיהם ארבעה",
       "letters_len": 16,
       "line_in_column": 7,
+      "original_draft_gt_text": "רקם עמדיהם ארבעה",
       "reading_order": 7,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ואדניהם ארבעה ולתר׳",
       "letters_len": 18,
       "line_in_column": 8,
+      "original_draft_gt_text": "ואדניהם ארבעה ולתר׳",
       "reading_order": 8,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "דרתא פרסא עסרין",
       "letters_len": 15,
       "line_in_column": 9,
+      "original_draft_gt_text": "דרתא פרסא עסרין",
       "reading_order": 9,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אמין דתכלא וארגונא",
       "letters_len": 18,
       "line_in_column": 10,
+      "original_draft_gt_text": "אמין דתכלא וארגונא",
       "reading_order": 10,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "וצבע זהורי ובוץ שזיר",
       "letters_len": 20,
       "line_in_column": 11,
+      "original_draft_gt_text": "וצבע זהורי ובוץ שזיר",
       "reading_order": 11,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
-      "gt_text": "עבד ציר עמודיהון ~",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "עבד ציור עמדיהון ~",
       "letters_len": 16,
       "line_in_column": 12,
+      "original_draft_gt_text": "עבד ציר עמודיהון ~",
       "reading_order": 12,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: ארבעה וסמיכיהון ארב׳)",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "ארבעה וסמכיהון ארב׳",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ארבעה וסמכיהון ארב",
       "letters_len": 18,
       "line_in_column": 13,
+      "original_draft_gt_text": "ארבעה וסמכיהון ארב׳",
       "reading_order": 13,
       "region_type": "Main"
     },
@@ -673,224 +402,426 @@
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: כל עמודי החצר סביב)",
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כל עמדי החצר סביב",
       "letters_len": 17,
       "line_in_column": 14,
+      "original_draft_gt_text": "כל עמדי החצר סביב",
       "reading_order": 14,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "מוחשקים כסף וויהם",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "מחשקים כסף וויהם",
       "letters_len": 17,
       "line_in_column": 15,
+      "original_draft_gt_text": "מוחשקים כסף וויהם",
       "reading_order": 15,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "כסף ואדניהם נחשת",
       "letters_len": 16,
       "line_in_column": 16,
+      "original_draft_gt_text": "כסף ואדניהם נחשת",
       "reading_order": 16,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "כל עמודי דרתא סחסח׳",
       "letters_len": 18,
       "line_in_column": 17,
+      "original_draft_gt_text": "כל עמודי דרתא סחסח׳",
       "reading_order": 17,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: מיכבשין כסף וויהון)",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "מכבשין כסף וויהון",
       "letters_len": 17,
       "line_in_column": 18,
+      "original_draft_gt_text": "מכבשין כסף וויהון",
       "reading_order": 18,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "דכסף וסמיכיהון דנחש׳",
       "letters_len": 19,
       "line_in_column": 19,
+      "original_draft_gt_text": "דכסף וסמיכיהון דנחש׳",
       "reading_order": 19,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ארך החצר מאה",
       "letters_len": 12,
       "line_in_column": 20,
+      "original_draft_gt_text": "ארך החצר מאה",
       "reading_order": 20,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "באמה ורחב חמשים",
       "letters_len": 15,
       "line_in_column": 21,
+      "original_draft_gt_text": "באמה ורחב חמשים",
       "reading_order": 21,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בחמשים וקמה חמש",
       "letters_len": 15,
       "line_in_column": 22,
+      "original_draft_gt_text": "בחמשים וקמה חמש",
       "reading_order": 22,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אמות שש משזר",
       "letters_len": 12,
       "line_in_column": 23,
+      "original_draft_gt_text": "אמות שש משזר",
       "reading_order": 23,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [],
-      "gt_text": "ואדניהם נחשת וארכ׳",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "ואדניהם נחשת ארכ׳",
       "letters_len": 17,
       "line_in_column": 24,
+      "original_draft_gt_text": "ואדניהם נחשת וארכ׳",
       "reading_order": 24,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "דדרתא מאה באמין",
       "letters_len": 15,
       "line_in_column": 25,
+      "original_draft_gt_text": "דדרתא מאה באמין",
       "reading_order": 25,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ופתיא חמשין בחמש׳",
       "letters_len": 16,
       "line_in_column": 26,
+      "original_draft_gt_text": "ופתיא חמשין בחמש׳",
       "reading_order": 26,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: ורומא חמיש אמין ~)",
       "column": 1,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
-      "double_read_approved": true,
+      "double_read_approved": false,
       "double_read_reviewers": [
         "hark_agent_r2",
         "hark_agent_review"
       ],
-      "gt_text": "ורומא חמיש אמין",
+      "gt_status": "agent_uncertain",
+      "gt_text": "ורומא חמיש אמין ~",
       "letters_len": 14,
       "line_in_column": 27,
+      "original_draft_gt_text": "ורומא חמש אמין ~",
       "reading_order": 27,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: דבוץ שזיר וסמיכיהון)",
       "column": 1,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "דבוץ שזיר וסמכיהון",
       "letters_len": 18,
       "line_in_column": 28,
+      "original_draft_gt_text": "דבוץ שזיר וסמכיהון",
       "reading_order": 28,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 1,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "דנחשא לכל כלי ⟦המ⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "דנחשא לכל כלי ⟦המ⟧ ~",
       "letters_len": 13,
       "line_in_column": 29,
+      "original_draft_gt_text": "דנחשא לכל כלי ⟦המ⟧",
       "reading_order": 29,
       "region_type": "Main"
     },
     {
       "column": 1,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "המשכן בכל עבדתו",
       "letters_len": 15,
       "line_in_column": 30,
+      "original_draft_gt_text": "המשכן בכל עבדתו",
       "reading_order": 30,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "וכל יתדתיו וכל יתדת",
       "letters_len": 19,
       "line_in_column": 1,
+      "original_draft_gt_text": "וכל יתדתיו וכל יתדת",
       "reading_order": 31,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "החצר נחשת לכל מני",
       "letters_len": 17,
       "line_in_column": 2,
+      "original_draft_gt_text": "החצר נחשת לכל מני",
       "reading_order": 32,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: מישכנא בכל פלחניה)",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "משכנא בכל פלחניה",
       "letters_len": 16,
       "line_in_column": 3,
+      "original_draft_gt_text": "משכנא בכל פלחניה",
       "reading_order": 33,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "וכל סכוהי וכל סכי דרת׳",
       "letters_len": 21,
       "line_in_column": 4,
+      "original_draft_gt_text": "וכל סכוהי וכל סכי דרת׳",
       "reading_order": 34,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "דנחשא פ",
       "letters_len": 7,
       "line_in_column": 5,
+      "original_draft_gt_text": "דנחשא פ",
       "reading_order": 35,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ואתה תצוה את",
       "letters_len": 12,
       "line_in_column": 6,
+      "original_draft_gt_text": "ואתה תצוה את",
       "reading_order": 36,
       "region_type": "Main"
     },
@@ -899,178 +830,377 @@
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בני ⟦יש⟧",
       "letters_len": 3,
       "line_in_column": 7,
+      "original_draft_gt_text": "בני ⟦יש⟧",
       "reading_order": 37,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ישראל ויקחו אליך",
       "letters_len": 16,
       "line_in_column": 8,
+      "original_draft_gt_text": "ישראל ויקחו אליך",
       "reading_order": 38,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "שמן זית זך כתית למאור",
+      "letters_in_doubt": "word 3 letter 2 ך/ד",
       "letters_len": 21,
       "line_in_column": 9,
+      "original_draft_gt_text": "שמן זית זך כתית למאור",
       "reading_order": 39,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
       ],
-      "gt_text": "להעלת נר תמיד וא<נ>ת",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "להעלת נר תמיד ואת",
       "letters_len": 18,
       "line_in_column": 10,
+      "original_draft_gt_text": "להעלת נר תמיד וא<נ>ת",
       "reading_order": 40,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "תפקד ית בני ישר׳ ויסבון",
+      "letters_in_doubt": "word 4 ׳ (abbrev. mark vs accent)",
       "letters_len": 22,
       "line_in_column": 11,
+      "original_draft_gt_text": "תפקד ית בני ישר׳ ויסבון",
       "reading_order": 41,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לך משח זיתא דכיא",
+      "letters_in_doubt": "word 4 letters 1-2 ד+כ compressed",
       "letters_len": 16,
       "line_in_column": 12,
+      "original_draft_gt_text": "לך משח זיתא דכיא",
       "reading_order": 42,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "כתישא לאנהרא ⟦לאד⟧",
       "letters_len": 12,
       "line_in_column": 13,
+      "original_draft_gt_text": "כתישא לאנהרא ⟦לאד⟧",
       "reading_order": 43,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [],
-      "gt_text": "לאדלקא בוצינא",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "לאדלקא בוצינהא",
       "letters_len": 13,
       "line_in_column": 14,
+      "original_draft_gt_text": "לאדלקא בוצינא",
       "reading_order": 44,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "תדירא באהל מועד",
+      "letters_in_doubt": "word 1 letter 2 ד/ר",
       "letters_len": 15,
       "line_in_column": 15,
+      "original_draft_gt_text": "תדירא באהל מועד",
       "reading_order": 45,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מחוץ לפרכת אשר",
       "letters_len": 14,
       "line_in_column": 16,
+      "original_draft_gt_text": "מחוץ לפרכת אשר",
       "reading_order": 46,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "על העדת יערך אתו",
+      "letters_in_doubt": "word 3 final ך/ד",
       "letters_len": 16,
       "line_in_column": 17,
+      "original_draft_gt_text": "על העדת יערך אתו",
       "reading_order": 47,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אהרן ובניו מערב עד",
       "letters_len": 18,
       "line_in_column": 18,
+      "original_draft_gt_text": "אהרן ובניו מערב עד",
       "reading_order": 48,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בקר לפני יהוה חקת",
       "letters_len": 17,
       "line_in_column": 19,
+      "original_draft_gt_text": "בקר לפני יהוה חקת",
       "reading_order": 49,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עולם לדרתם מאת בני",
       "letters_len": 18,
       "line_in_column": 20,
+      "original_draft_gt_text": "עולם לדרתם מאת בני",
       "reading_order": 50,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ישראל במשכן זמנא",
+      "letters_in_doubt": "word 3 letter 1 ז/ו",
       "letters_len": 16,
       "line_in_column": 21,
+      "original_draft_gt_text": "ישראל במשכן זמנא",
       "reading_order": 51,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "מברא לפרכתא דעל",
+      "letters_in_doubt": "word 1 letter 2 ב/כ",
       "letters_len": 15,
       "line_in_column": 22,
+      "original_draft_gt_text": "מברא לפרכתא דעל",
       "reading_order": 52,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "סהדותא יסדר יתיה",
+      "letters_in_doubt": "word 1 letter 1 ס (ink smudge at base)",
       "letters_len": 16,
       "line_in_column": 23,
+      "original_draft_gt_text": "סהדותא יסדר יתיה",
       "reading_order": 53,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אהרן ובנוהי מרמשא",
       "letters_len": 17,
       "line_in_column": 24,
+      "original_draft_gt_text": "אהרן ובנוהי מרמשא",
       "reading_order": 54,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 2,
       "diplomatic_marks": [
         "DIVINE_NAME:יי"
       ],
-      "gt_text": "ועד צפרא ק׳ [שם:יי] קים",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "ועד צפרא ק [שם:משולש] קים",
       "letters_len": 14,
       "line_in_column": 25,
+      "original_draft_gt_text": "ועד צפרא ק׳ [שם:יי] קים",
       "reading_order": 55,
       "region_type": "Main"
     },
@@ -1079,67 +1209,110 @@
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "gt_status": "unreviewed_draft",
       "gt_text": "עלם לדריהון מן בני ~",
       "letters_len": 18,
       "line_in_column": 26,
+      "original_draft_gt_text": "עלם לדריהון מן בני ~",
       "reading_order": 56,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ישר׳ ואתה",
       "letters_len": 8,
       "line_in_column": 27,
+      "original_draft_gt_text": "ישר׳ ואתה",
       "reading_order": 57,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "הקרב אליך את אהרן",
       "letters_len": 17,
       "line_in_column": 28,
+      "original_draft_gt_text": "הקרב אליך את אהרן",
       "reading_order": 58,
       "region_type": "Main"
     },
     {
       "column": 2,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אחיך ואת בניו אתו",
       "letters_len": 17,
       "line_in_column": 29,
+      "original_draft_gt_text": "אחיך ואת בניו אתו",
       "reading_order": 59,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 2,
       "diplomatic_marks": [],
-      "gt_text": "מתוך בני ישראל לכהנו",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "מתוך בני ישראל לכהנ",
       "letters_len": 20,
       "line_in_column": 30,
+      "original_draft_gt_text": "מתוך בני ישראל לכהנו",
       "reading_order": 60,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לי אהרן נדב ואביהוא",
       "letters_len": 19,
       "line_in_column": 1,
+      "original_draft_gt_text": "לי אהרן נדב ואביהוא",
       "reading_order": 61,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "high",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "אלעזר ואיתמר בני אהרן",
       "letters_len": 21,
       "line_in_column": 2,
+      "original_draft_gt_text": "אלעזר ואיתמר בני אהרן",
       "reading_order": 62,
       "region_type": "Main"
     },
     {
+      "adjudication_source": "double_read_high_confidence",
       "column": 3,
       "diplomatic_marks": [],
       "double_read_approved": true,
@@ -1147,262 +1320,584 @@
         "hark_agent_r2",
         "hark_agent_review"
       ],
+      "gt_status": "agent_majority",
       "gt_text": "ואת קרב לותך ית אהרן",
       "letters_len": 20,
       "line_in_column": 3,
+      "original_draft_gt_text": "ואת קרב לותך ית אהרן",
       "reading_order": 63,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "אחוך וית בנוהי עמיה",
       "letters_len": 19,
       "line_in_column": 4,
+      "original_draft_gt_text": "אחוך וית בנוהי עמיה",
       "reading_order": 64,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "מגו בני ישר׳ לשמשא",
       "letters_len": 17,
       "line_in_column": 5,
+      "original_draft_gt_text": "מגו בני ישר׳ לשמשא",
       "reading_order": 65,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "קדמי אהרן נדב ואביהו׳",
       "letters_len": 20,
       "line_in_column": 6,
+      "original_draft_gt_text": "קדמי אהרן נדב ואביהו׳",
       "reading_order": 66,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
-      "gt_text": "אלעזר ואיתמר בני אהר׳",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "אלעזר ואיתמר בני אהר",
       "letters_len": 20,
       "line_in_column": 7,
+      "original_draft_gt_text": "אלעזר ואיתמר בני אהר׳",
       "reading_order": 67,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ועשית בגדי קדש לאהרן",
       "letters_len": 20,
       "line_in_column": 8,
+      "original_draft_gt_text": "ועשית בגדי קדש לאהרן",
       "reading_order": 68,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "אחיך לכבוד ולתפארת",
       "letters_len": 18,
       "line_in_column": 9,
+      "original_draft_gt_text": "אחיך לכבוד ולתפארת",
       "reading_order": 69,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ותעבד לבושי קדשא",
+      "letters_in_doubt": "word 3 letter 1 ק (stain), letter 2 ד/ר",
       "letters_len": 16,
       "line_in_column": 10,
+      "original_draft_gt_text": "ותעבד לבושי קדשא",
       "reading_order": 70,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "לאהרן אחוך ליקר",
       "letters_len": 15,
       "line_in_column": 11,
+      "original_draft_gt_text": "לאהרן אחוך ליקר",
       "reading_order": 71,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
-      "gt_text": "ולתשבחן ואתה תדבר",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ולתשבחו ואתה תדבר",
       "letters_len": 17,
       "line_in_column": 12,
+      "original_draft_gt_text": "ולתשבחן ואתה תדבר",
       "reading_order": 72,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "אל כל חכמי לב אשר",
+      "letters_in_doubt": "word 4 letter 2 ב/כ",
       "letters_len": 17,
       "line_in_column": 13,
+      "original_draft_gt_text": "אל כל חכמי לב אשר",
       "reading_order": 73,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: מילאתיו רוח חכמה ועשו)",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "מלאתיו רוח חכמה ועשו",
       "letters_len": 20,
       "line_in_column": 14,
+      "original_draft_gt_text": "מלאתיו רוח חכמה ועשו",
       "reading_order": 74,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "את בגדי אהרן לקדשו",
+      "letters_in_doubt": "word 2 letter 1 ב/כ",
       "letters_len": 18,
       "line_in_column": 15,
+      "original_draft_gt_text": "את בגדי אהרן לקדשו",
       "reading_order": 75,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_1",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לכהנו לי ואת תמליל",
+      "letters_in_doubt": "word 1 last letter ו/י; word 4 letter 1 ת/ה",
       "letters_len": 18,
       "line_in_column": 16,
+      "original_draft_gt_text": "לכהנו לי ואת תמליל",
       "reading_order": 76,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [
         "ANTICIPATION"
       ],
-      "gt_text": "עם כל חכימי לבא ⟦דאש⟧",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "עם כל חכימי לבא ⟦ראה⟧",
+      "letters_in_doubt": "end word: letter 1 ר/ד, letter 3 ה-shaped (not ש)",
       "letters_len": 15,
       "line_in_column": 17,
+      "original_draft_gt_text": "עם כל חכימי לבא ⟦דאש⟧",
       "reading_order": 77,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
-      "gt_text": "דאשלמית עמיה רוח",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ראשלמית עמיה רוח",
+      "letters_in_doubt": "word 1 letter 1 ר/ד",
       "letters_len": 16,
       "line_in_column": 18,
+      "original_draft_gt_text": "דאשלמית עמיה רוח",
       "reading_order": 78,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "חכמה ויעבדון ית לבושי",
+      "letters_in_doubt": "word 2 letter 5 ד/ר",
       "letters_len": 21,
       "line_in_column": 19,
+      "original_draft_gt_text": "חכמה ויעבדון ית לבושי",
       "reading_order": 79,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "אהרן לקדשותיה לשמש׳",
       "letters_len": 18,
       "line_in_column": 20,
+      "original_draft_gt_text": "אהרן לקדשותיה לשמש׳",
       "reading_order": 80,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "קדמי ואלה הבגדים",
+      "letters_in_doubt": "ד/ר in קדמי and הבגדים",
       "letters_len": 16,
       "line_in_column": 21,
+      "original_draft_gt_text": "קדמי ואלה הבגדים",
       "reading_order": 81,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "low",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "אשר יעשו חשן ואפוד",
+      "letters_in_doubt": "word 4 last letter ד/ר",
       "letters_len": 18,
       "line_in_column": 22,
+      "original_draft_gt_text": "אשר יעשו חשן ואפוד",
       "reading_order": 82,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "reading_2",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ומעיל וכתנת תשבץ",
       "letters_len": 16,
       "line_in_column": 23,
+      "original_draft_gt_text": "ומעיל וכתנת תשבץ",
       "reading_order": 83,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: מיצנפת ואבנט ועשו ~)",
       "column": 3,
       "diplomatic_marks": [
         "LINEFILLER"
       ],
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
       "gt_text": "מצנפת ואבנט ועשו ~",
       "letters_len": 16,
       "line_in_column": 24,
+      "original_draft_gt_text": "מצנפת ואבנט ועשו ~",
       "reading_order": 84,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "בגדי קדש לאהרן אחיך",
       "letters_len": 19,
       "line_in_column": 25,
+      "original_draft_gt_text": "בגדי קדש לאהרן אחיך",
       "reading_order": 85,
       "region_type": "Main"
     },
     {
       "column": 3,
       "diplomatic_marks": [],
+      "gt_status": "unreviewed_draft",
       "gt_text": "ולבניו לכהנו לי ואלין",
       "letters_len": 21,
       "line_in_column": 26,
+      "original_draft_gt_text": "ולבניו לכהנו לי ואלין",
       "reading_order": 86,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "לבושיא דיעבדון חשנא",
+      "letters_in_doubt": "ד/ר in דיעבדון",
       "letters_len": 19,
       "line_in_column": 27,
+      "original_draft_gt_text": "לבושיא דיעבדון חשנא",
       "reading_order": 87,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
-      "gt_text": "ואפודא ומעילא וכתונין",
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
+      "gt_text": "ואפורא ומעילא וכתונן",
       "letters_len": 21,
       "line_in_column": 28,
+      "original_draft_gt_text": "ואפודא ומעילא וכתונין",
       "reading_order": 88,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "neither",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_uncertain",
       "anti_normalization_flagged": true,
       "anti_normalization_note": "De-normalized against engine/audit evidence (was: מירמצן מיצנפן והמינין)",
       "column": 3,
       "diplomatic_marks": [],
-      "gt_text": "מירמצן מצנפן והמינין",
+      "double_read_approved": false,
+      "gt_status": "agent_uncertain",
+      "gt_text": "מרמצן מצנפן והמינן",
       "letters_len": 20,
       "line_in_column": 29,
+      "original_draft_gt_text": "מירמצן מצנפן והמינין",
       "reading_order": 89,
       "region_type": "Main"
     },
     {
+      "adjudication_agrees_with": "both",
+      "adjudication_confidence": "medium",
+      "adjudication_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "adjudication_source": "three_agent_majority",
       "column": 3,
       "diplomatic_marks": [],
+      "double_read_approved": true,
+      "double_read_reviewers": [
+        "hark_agent_r2",
+        "hark_agent_r3_adjudicator",
+        "hark_agent_review"
+      ],
+      "gt_status": "agent_majority",
       "gt_text": "ויעבדון לבושי קדשא",
+      "letters_in_doubt": "ד/ר in ויעבדון and קדשא",
       "letters_len": 18,
       "line_in_column": 30,
+      "original_draft_gt_text": "ויעבדון לבושי קדשא",
       "reading_order": 90,
       "region_type": "Main"
     }

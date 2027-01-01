@@ -1,0 +1,52 @@
+{
+  "folio_id": "bl-add-15250-198r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-add-15250-198r__rev_00033",
+      "line_id": "L034",
+      "diplomatic_gt_text": "זבוב אלהי עקרון אם",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Both bets flat-based square ב, unlike the narrow rounded כ of הלכים in L041 (same hand)"
+    },
+    {
+      "review_id": "bl-add-15250-198r__rev_00038",
+      "line_id": "L039",
+      "diplomatic_gt_text": "שמרון ודבר אלהם המבלי",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "ב in המבלי square with flat base, matches ב in ודבר; not כ"
+    },
+    {
+      "review_id": "bl-add-15250-198r__rev_00040",
+      "line_id": "L041",
+      "diplomatic_gt_text": "הלכים לדרש בבעל זבוב",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "כ in הלכים rounded vs square ב in בבעל/זבוב; clear"
+    },
+    {
+      "review_id": "bl-add-15250-198r__rev_00051",
+      "line_id": "L052",
+      "diplomatic_gt_text": "אליו כה אמר יהוה המבלי",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Tetragrammaton written in full (not a sign) so no [שם] tag; ב of המבלי square"
+    },
+    {
+      "review_id": "bl-add-15250-198r__rev_00090",
+      "line_id": "L091",
+      "diplomatic_gt_text": "תיקר נא נפשי ונפש",
+      "confidence": "high",
+      "agrees_with": "both",
+      "letters_in_doubt": "",
+      "note": "Final letter of תיקר has rounded shoulder = ר, no projecting corner of ד; wide spaces are scribal spacing"
+    }
+  ]
+}

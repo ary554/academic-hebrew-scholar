@@ -1,0 +1,98 @@
+{
+  "folio_id": "bl-or-2211-148r",
+  "verified_by": "hark_agent_r3_adjudicator",
+  "approved": false,
+  "decisions": [
+    {
+      "review_id": "bl-or-2211-148r__rev_00006",
+      "line_id": "L007",
+      "diplomatic_gt_text": "תקריב פר בן בקר תמים ואיל מן",
+      "confidence": "medium",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00011",
+      "line_id": "L012",
+      "diplomatic_gt_text": "אותם עלה ליהוה ותקריבנון קדם [שם:ייי]",
+      "confidence": "high",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00013",
+      "line_id": "L014",
+      "diplomatic_gt_text": "יתהון עלתא קדם [שם:ייי] שבעת ימים",
+      "confidence": "high",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00016",
+      "line_id": "L017",
+      "diplomatic_gt_text": "שבעה יומין תעביד צפירא דחטתא",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00026",
+      "line_id": "L027",
+      "diplomatic_gt_text": "יומיא ויהי ביומא תמינאה ולהלאה",
+      "confidence": "high",
+      "agrees_with": "both",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00029",
+      "line_id": "L030",
+      "diplomatic_gt_text": "ברעוא קדמי אמר [שם:ייי] אלהים וישב",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00036",
+      "line_id": "L037",
+      "diplomatic_gt_text": "בו והיה סגור ואמר לי [שם:ייי] תרעא הדין",
+      "confidence": "high",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00038",
+      "line_id": "L039",
+      "diplomatic_gt_text": "ביה ארי [שם:ייי] אלהא דישראל אתגלי עלוהי",
+      "confidence": "high",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00043",
+      "line_id": "L044",
+      "diplomatic_gt_text": "קדם [שם:ייי] מאורח אולמא דתרעא ייעול",
+      "confidence": "high",
+      "agrees_with": "reading_1",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    },
+    {
+      "review_id": "bl-or-2211-148r__rev_00047",
+      "line_id": "L048",
+      "diplomatic_gt_text": "ואעלני באורח תרע צפונא דקדם",
+      "confidence": "medium",
+      "agrees_with": "reading_2",
+      "note": "",
+      "written_from": "subagent report (file not written by reader)"
+    }
+  ],
+  "pending_review_ids": []
+}
