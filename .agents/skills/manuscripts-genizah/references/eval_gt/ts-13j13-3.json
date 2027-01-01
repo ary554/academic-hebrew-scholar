@@ -20,7 +20,7 @@
   "verified_date": null,
   "review_minutes": null,
   "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 18,
   "lines": [
     {
@@ -34,12 +34,14 @@
         4050,
         1987
       ],
-      "gt_text": "לשמך [?] יי [?]",
-      "letters_len": 7,
+      "gt_text": "לשמך [?] [שם:יי] [?]",
+      "letters_len": 4,
       "diplomatic_marks": [
         "UNCERTAIN",
+        "DIVINE_NAME:יי",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 2,
@@ -57,7 +59,8 @@
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 3,
@@ -77,7 +80,8 @@
         "UNCERTAIN",
         "ADD_OPEN",
         "ADD_CLOSE"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 4,
@@ -92,7 +96,8 @@
       ],
       "gt_text": "מול אל נתנאל התלמיד שפת אמת איש אמונות הקדוש",
       "letters_len": 44,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 5,
@@ -110,7 +115,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 6,
@@ -125,7 +131,8 @@
       ],
       "gt_text": "מן שמיא וארעא יחמיה ויסעודיה וינטריה מן כל עקא",
       "letters_len": 46,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 7,
@@ -143,7 +150,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 8,
@@ -162,7 +170,8 @@
         "UNCERTAIN",
         "ADD_OPEN",
         "ADD_CLOSE"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 9,
@@ -182,7 +191,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 10,
@@ -197,7 +207,8 @@
       ],
       "gt_text": "המודה חסדו המתמיד תפילתו בעדו המקום ב״ה",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 11,
@@ -217,7 +228,8 @@
         "UNCERTAIN",
         "ADD_OPEN",
         "ADD_CLOSE"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 12,
@@ -234,7 +246,8 @@
       "letters_len": 47,
       "diplomatic_marks": [
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 13,
@@ -252,7 +265,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 14,
@@ -275,7 +289,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 15,
@@ -296,7 +311,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 16,
@@ -317,7 +333,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 17,
@@ -340,7 +357,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 18,
@@ -364,7 +382,10 @@
         "UNCERTAIN",
         "ADD_OPEN",
         "ADD_CLOSE"
-      ]
+      ],
+      "layout_status": "estimated"
     }
-  ]
+  ],
+  "layout_status": "estimated",
+  "bbox_source": "estimated_column_grid_for_review_crops_only"
 }

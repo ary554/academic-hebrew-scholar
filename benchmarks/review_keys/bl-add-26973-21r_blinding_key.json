@@ -7,7 +7,7 @@
       "line_id": "L001",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "יי חזק ויאמץ לבך וקוה אל יי"
+          "draft_agent_gt": "[שם:יי] חזק ויאמץ לבך וקוה אל [שם:יי]"
         },
         "opt_b": {
           "BiblIA_01": "ייי חזם ויאומתו לבר והזה אל ייי"
@@ -37,7 +37,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ייי חזם ויאומתו לבר והזה אל ייי",
         "MiDRASH_Gen_01": "יי חום ויאמצ לגר והוה אל ייי",
-        "draft_agent_gt": "יי חזק ויאמץ לבך וקוה אל יי",
+        "draft_agent_gt": "[שם:יי] חזק ויאמץ לבך וקוה אל [שם:יי]",
         "rediscover_codex_biblia_ft": "ליי חוב ויאמץ לבר והוה אל י"
       },
       "review_mode": "disagreement_only"
@@ -54,7 +54,7 @@
           "rediscover_codex_biblia_ft": "לרוך אליר יי אהרא אורי]"
         },
         "opt_c": {
-          "draft_agent_gt": "לדוד אליך יי אקרא צורי"
+          "draft_agent_gt": "לדוד אליך [שם:יי] אקרא צורי"
         },
         "opt_d": {
           "BiblIA_01": "לדור אלר ייי אהרא אזר :"
@@ -74,11 +74,11 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לדור אלר ייי אהרא אזר :",
         "MiDRASH_Gen_01": "לרור אליך ייי אקרא צורי",
-        "draft_agent_gt": "לדוד אליך יי אקרא צורי",
+        "draft_agent_gt": "לדוד אליך [שם:יי] אקרא צורי",
         "rediscover_codex_biblia_ft": "לרוך אליר יי אהרא אורי]"
       },
       "review_mode": "disagreement_only"
@@ -92,7 +92,7 @@
           "BiblIA_01": "אל תחרש ממנ פן תחשה ממני זנמשל"
         },
         "opt_b": {
-          "draft_agent_gt": "אל תחרש ממני פן תחשה ממני ונמשל ~"
+          "draft_agent_gt": "אל תחרש ממני פן תחשה ממני ⟦ונמשל⟧"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "אל תחרש ממני פן תחשה ממני וגמשל"
@@ -119,7 +119,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אל תחרש ממנ פן תחשה ממני זנמשל",
         "MiDRASH_Gen_01": "אל תחרש ממני פן תחשה ממני וגמשל",
-        "draft_agent_gt": "אל תחרש ממני פן תחשה ממני ונמשל ~",
+        "draft_agent_gt": "אל תחרש ממני פן תחשה ממני ⟦ונמשל⟧",
         "rediscover_codex_biblia_ft": "אל תחרש ממנו פן תחשה ממני וגמשל"
       },
       "review_mode": "disagreement_only"
@@ -136,7 +136,7 @@
           "rediscover_codex_biblia_ft": "ונמשלתי עם יוורי בזרו שמע קול תחנו"
         },
         "opt_c": {
-          "draft_agent_gt": "ונמשלתי עם יורדי בור שמע קול תחנו ~"
+          "draft_agent_gt": "ונמשלתי עם יורדי בור שמע קול ⟦תחנו⟧"
         },
         "opt_d": {
           "BiblIA_01": "ונמשלתי עם יוורי בור :ו שמע קול תחנו"
@@ -156,11 +156,11 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ונמשלתי עם יוורי בור :ו שמע קול תחנו",
         "MiDRASH_Gen_01": "ונמשלתי עם אורי בורו שמע קול תחנו",
-        "draft_agent_gt": "ונמשלתי עם יורדי בור שמע קול תחנו ~",
+        "draft_agent_gt": "ונמשלתי עם יורדי בור שמע קול ⟦תחנו⟧",
         "rediscover_codex_biblia_ft": "ונמשלתי עם יוורי בזרו שמע קול תחנו"
       },
       "review_mode": "disagreement_only"
@@ -218,7 +218,7 @@
           "BiblIA_01": "קדשך : אל תמשכני עם רשעים זעם [פ׳]"
         },
         "opt_c": {
-          "draft_agent_gt": "קדשך אל תמשכני עם רשעים ועם פ ~",
+          "draft_agent_gt": "קדשך אל תמשכני עם רשעים ועם ⟦פ⟧",
           "rediscover_codex_biblia_ft": "קדשך : אל תמשכני עם רשעים ועם [פ׳]"
         }
       },
@@ -234,11 +234,11 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדשך : אל תמשכני עם רשעים זעם [פ׳]",
         "MiDRASH_Gen_01": "קדשך : אל תמשכני עם רשעים ועם ⟦ב׳⟧",
-        "draft_agent_gt": "קדשך אל תמשכני עם רשעים ועם פ ~",
+        "draft_agent_gt": "קדשך אל תמשכני עם רשעים ועם ⟦פ⟧",
         "rediscover_codex_biblia_ft": "קדשך : אל תמשכני עם רשעים ועם [פ׳]"
       },
       "review_mode": "disagreement_only"
@@ -292,7 +292,7 @@
           "BiblIA_01": "נלבכם ו תן להם נפעולפ וברוע [מש׳]"
         },
         "opt_c": {
-          "draft_agent_gt": "בלבבם תן להם כפעולם וכרוע מע ~"
+          "draft_agent_gt": "בלבבם תן להם כפעולם וכרוע ⟦מע⟧"
         },
         "opt_d": {
           "rediscover_codex_biblia_ft": "גלככם ותן להם נפעולם וברוע [מע׳]"
@@ -312,11 +312,11 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "נלבכם ו תן להם נפעולפ וברוע [מש׳]",
         "MiDRASH_Gen_01": "בלבכם ותן להם בפעולם וברוע מש",
-        "draft_agent_gt": "בלבבם תן להם כפעולם וכרוע מע ~",
+        "draft_agent_gt": "בלבבם תן להם כפעולם וכרוע ⟦מע⟧",
         "rediscover_codex_biblia_ft": "גלככם ותן להם נפעולם וברוע [מע׳]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -330,7 +330,7 @@
           "rediscover_codex_biblia_ft": "מעלליהם נמעשה יריהם תן לתם [הש׳]"
         },
         "opt_b": {
-          "draft_agent_gt": "מעלליהם כמעשה ידיהם תן להם הש ~"
+          "draft_agent_gt": "מעלליהם כמעשה ידיהם תן להם ⟦הש⟧"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "מעלליהם במעשה ידיהם תן להם הש⟧"
@@ -357,7 +357,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מעלליהם נמעשה ריהם תן לתם הש׳]",
         "MiDRASH_Gen_01": "מעלליהם במעשה ידיהם תן להם הש⟧",
-        "draft_agent_gt": "מעלליהם כמעשה ידיהם תן להם הש ~",
+        "draft_agent_gt": "מעלליהם כמעשה ידיהם תן להם ⟦הש⟧",
         "rediscover_codex_biblia_ft": "מעלליהם נמעשה יריהם תן לתם [הש׳]"
       },
       "review_mode": "disagreement_only"
@@ -374,7 +374,7 @@
           "MiDRASH_Gen_01": "השב גמולם להם וכי לא ציו אל ⟦כ⟧"
         },
         "opt_c": {
-          "draft_agent_gt": "השב גמולם להם כי לא יבינו אל פ ~"
+          "draft_agent_gt": "השב גמולם להם כי לא יבינו אל ⟦פ⟧"
         },
         "opt_d": {
           "BiblIA_01": "השב׳ גמולם להם : כי לא בצו אל [פ׳]"
@@ -398,7 +398,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "השב׳ גמולם להם : כי לא בצו אל [פ׳]",
         "MiDRASH_Gen_01": "השב גמולם להם וכי לא ציו אל ⟦כ⟧",
-        "draft_agent_gt": "השב גמולם להם כי לא יבינו אל פ ~",
+        "draft_agent_gt": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
         "rediscover_codex_biblia_ft": "השב גמולם להם :ו כי לא צצו אל [פ׳]"
       },
       "review_mode": "disagreement_only"
@@ -412,7 +412,7 @@
           "BiblIA_01": "פעלת ליי ואל מעשה דיו ארמם ולא [/]"
         },
         "opt_b": {
-          "draft_agent_gt": "פעלת יי ואל מעשה ידיו יהרסם ולא י ~"
+          "draft_agent_gt": "פעלת [שם:יי] ואל מעשה ידיו יהרסם ולא ⟦י⟧"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "פעלת ליי ואל מעשה דדיו יהרסם ולא ⟦/⟧"
@@ -439,7 +439,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פעלת ליי ואל מעשה דיו ארמם ולא [/]",
         "MiDRASH_Gen_01": "פעלת ליי ואל מעשה דדיו יהרסם ולא ⟦/⟧",
-        "draft_agent_gt": "פעלת יי ואל מעשה ידיו יהרסם ולא י ~",
+        "draft_agent_gt": "פעלת [שם:יי] ואל מעשה ידיו יהרסם ולא ⟦י⟧",
         "rediscover_codex_biblia_ft": "פעלת ואל מעשה דיו הרמם ולא [/]"
       },
       "review_mode": "disagreement_only"
@@ -456,7 +456,7 @@
           "rediscover_codex_biblia_ft": "יכינם : נרוך ייי כי שמל׳ קול תחנוני"
         },
         "opt_c": {
-          "draft_agent_gt": "יבנם ברוך יי כי שמע קול תחנוני"
+          "draft_agent_gt": "יבנם ברוך [שם:יי] כי שמע קול תחנוני"
         },
         "opt_d": {
           "BiblIA_01": "זבינם : ברור ייי כי שמע קול תחנוני :"
@@ -476,11 +476,11 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "זבינם : ברור ייי כי שמע קול תחנוני :",
         "MiDRASH_Gen_01": "יגינם וברוך ייי כי שמע קול תחנוני",
-        "draft_agent_gt": "יבנם ברוך יי כי שמע קול תחנוני",
+        "draft_agent_gt": "יבנם ברוך [שם:יי] כי שמע קול תחנוני",
         "rediscover_codex_biblia_ft": "יכינם : נרוך ייי כי שמל׳ קול תחנוני"
       },
       "review_mode": "disagreement_only"
@@ -491,7 +491,7 @@
       "line_id": "L013",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "יי עזי ומגני בו בטח לבי ונעזרתי ויעל ~"
+          "draft_agent_gt": "[שם:יי] עזי ומגני בו בטח לבי ונעזרתי ⟦ויעל⟧"
         },
         "opt_b": {
           "BiblIA_01": "ינ עקי ומנמ׳ בו בטח ללבז ונעזרתי ויעל"
@@ -521,7 +521,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ינ עקי ומנמ׳ בו בטח ללבז ונעזרתי ויעל",
         "MiDRASH_Gen_01": "ני עזי ומגמי בו נטח לבי ונעזרתי ויעל",
-        "draft_agent_gt": "יי עזי ומגני בו בטח לבי ונעזרתי ויעל ~",
+        "draft_agent_gt": "[שם:יי] עזי ומגני בו בטח לבי ונעזרתי ⟦ויעל⟧",
         "rediscover_codex_biblia_ft": "נעזי ומפג בו בטח לבי וגעזרתי ויעל"
       },
       "review_mode": "disagreement_only"

@@ -29,7 +29,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מתרא למקדשא : וביום השני תקרב",
         "MiDRASH_Gen_01": "מברא למקדשא . וביום השני תקריב",
@@ -247,7 +247,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תקריב תור בר תורי שלים ודכר",
         "MiDRASH_Gen_01": "תקריב תור בר תורי שלים ודבר",
@@ -296,7 +296,7 @@
           "rediscover_codex_biblia_ft": "אותם עלה ליהוה : ותקריבנון קדם [ש׳]"
         },
         "opt_b": {
-          "draft_agent_gt": "אותם עלה ליהוה ותקריבנון קדם יי"
+          "draft_agent_gt": "אותם עלה ליהוה ותקריבנון קדם [שם:יי]"
         }
       },
       "option_sources": {
@@ -313,7 +313,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אותם עלה ליהוה : ותקריבנון קדם ש",
         "MiDRASH_Gen_01": "אותם עלה ליהוה : ותקריבנון קדם ⟦ש׳⟧",
-        "draft_agent_gt": "אותם עלה ליהוה ותקריבנון קדם יי",
+        "draft_agent_gt": "אותם עלה ליהוה ותקריבנון קדם [שם:יי]",
         "rediscover_codex_biblia_ft": "אותם עלה ליהוה : ותקריבנון קדם [ש׳]"
       },
       "review_mode": "disagreement_only"
@@ -324,7 +324,7 @@
       "line_id": "L014",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "יתהון עלתא קדם יי שבעת ימים"
+          "draft_agent_gt": "יתהון עלתא קדם [שם:יי] שבעת ימים"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "יתהון עלתא קדם או שבעת ימים"
@@ -350,7 +350,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יתהון עלתא קדם ש : שבעת ימים",
         "MiDRASH_Gen_01": "יתהון עלתא קדם או שבעת ימים",
-        "draft_agent_gt": "יתהון עלתא קדם יי שבעת ימים",
+        "draft_agent_gt": "יתהון עלתא קדם [שם:יי] שבעת ימים",
         "rediscover_codex_biblia_ft": "יתהון עלתא קדם ש : שבעת ימים"
       },
       "review_mode": "disagreement_only"
@@ -490,7 +490,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את המזבח וטהרו אתי ומלאו ידון :",
         "MiDRASH_Gen_01": "את המזבח וטהרו אתו ומלאו ידו :",
@@ -754,7 +754,7 @@
           "MiDRASH_Gen_01": "ברעואקדמי אמר יוי אלהים : וישב"
         },
         "opt_c": {
-          "draft_agent_gt": "ברעוא קדמי אמר יי אלהים וישב"
+          "draft_agent_gt": "ברעוא קדמי אמר [שם:יי] אלהים וישב"
         },
         "opt_d": {
           "BiblIA_01": "ברעוא קדמי אמר שאהים : וישב"
@@ -778,7 +778,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ברעוא קדמי אמר שאהים : וישב",
         "MiDRASH_Gen_01": "ברעואקדמי אמר יוי אלהים : וישב",
-        "draft_agent_gt": "ברעוא קדמי אמר יי אלהים וישב",
+        "draft_agent_gt": "ברעוא קדמי אמר [שם:יי] אלהים וישב",
         "rediscover_codex_biblia_ft": "ברעוא קלמי אמרש להים : וישב"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -910,7 +910,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "למדנחא והוא אחיד : ויאמר אלי יהוה",
         "MiDRASH_Gen_01": "למרנחא והוא אחיד . ויאמר אלי יהוה",
@@ -966,7 +966,7 @@
       "line_id": "L037",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "בו והיה סגור ואמר לי יי תרעא הדין"
+          "draft_agent_gt": "בו והיה סגור ואמר לי [שם:יי] תרעא הדין"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "בו והיה סגור : ואמר לי שיתרעא הדין"
@@ -996,7 +996,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בו והיה סגור : ואמר לי ש תרעא הדין",
         "MiDRASH_Gen_01": "בו והיה סגור : ואמר לי שיתרעא הדין",
-        "draft_agent_gt": "בו והיה סגור ואמר לי יי תרעא הדין",
+        "draft_agent_gt": "בו והיה סגור ואמר לי [שם:יי] תרעא הדין",
         "rediscover_codex_biblia_ft": "בו והיה סגור : ואמר לי צ תרעא הדין"
       },
       "review_mode": "disagreement_only"
@@ -1014,7 +1014,7 @@
           "MiDRASH_Gen_01": "ביה ארי ש אלהא דיש׳ ראלאתגלי עלוהי"
         },
         "opt_c": {
-          "draft_agent_gt": "ביה ארי יי אלהא דישראל אתגלי עלוהי"
+          "draft_agent_gt": "ביה ארי [שם:יי] אלהא דישראל אתגלי עלוהי"
         }
       },
       "option_sources": {
@@ -1033,7 +1033,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ביה ארי עי אהא דישרא אתגלי עלוהי",
         "MiDRASH_Gen_01": "ביה ארי ש אלהא דיש׳ ראלאתגלי עלוהי",
-        "draft_agent_gt": "ביה ארי יי אלהא דישראל אתגלי עלוהי",
+        "draft_agent_gt": "ביה ארי [שם:יי] אלהא דישראל אתגלי עלוהי",
         "rediscover_codex_biblia_ft": "ביה ארי עי אהא דישרא אתגלי עלוהי"
       },
       "review_mode": "disagreement_only"
@@ -1114,7 +1114,7 @@
       "line_id": "L044",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "קדם יי מאורח אולמא דתרעא ייעול"
+          "draft_agent_gt": "קדם [שם:יי] מאורח אולמא דתרעא ייעול"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "קדם ץ מאורח אולמא דתרעא יעול"
@@ -1144,7 +1144,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדם ש מאורח אולמא דתרעא יעול",
         "MiDRASH_Gen_01": "קדם צי מאורח אולמא דתרעא ייעול",
-        "draft_agent_gt": "קדם יי מאורח אולמא דתרעא ייעול",
+        "draft_agent_gt": "קדם [שם:יי] מאורח אולמא דתרעא ייעול",
         "rediscover_codex_biblia_ft": "קדם ץ מאורח אולמא דתרעא יעול"
       },
       "review_mode": "disagreement_only"

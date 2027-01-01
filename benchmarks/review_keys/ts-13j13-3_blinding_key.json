@@ -7,7 +7,7 @@
       "line_id": "L001",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "לשמך [?] יי [?]"
+          "draft_agent_gt": "לשמך [?] [שם:יי] [?]"
         }
       },
       "option_sources": {
@@ -17,7 +17,7 @@
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
-        "draft_agent_gt": "לשמך [?] יי [?]"
+        "draft_agent_gt": "לשמך [?] [שם:יי] [?]"
       },
       "review_mode": "disagreement_only"
     },

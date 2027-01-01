@@ -16,7 +16,7 @@
           "MiDRASH_Gen_01": "התושים המקדים והטלוים ואת כל העזום הנקרות והטלאת כל אשר"
         },
         "opt_d": {
-          "draft_agent_gt": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר"
+          "draft_agent_gt": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאת כל אשר"
         }
       },
       "option_sources": {
@@ -37,7 +37,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "התישים העקדים והטלאים ואת כל העזיש הנקדות והטלאת כל אשר",
         "MiDRASH_Gen_01": "התושים המקדים והטלוים ואת כל העזום הנקרות והטלאת כל אשר",
-        "draft_agent_gt": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר",
+        "draft_agent_gt": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאת כל אשר",
         "rediscover_codex_biblia_ft": "התושים העקדים והטלאים ואת כל העזום הנקדות והטלאת כל אשר"
       },
       "review_mode": "disagreement_only"
@@ -74,7 +74,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לכן בו וכל חום בכשבים ויבן ביד בנו : וישם דרך שלשת ימים בינו ובין",
         "MiDRASH_Gen_01": "לכן בו וכל חום בכטבים ויתן ביד בנו : ויטם דרך שלשת ימים בינו ובין",
@@ -156,7 +156,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולוז ופרמון ויפכל בהן סצלות לבנות מחשף הלבן אשר על המקלית :",
         "MiDRASH_Gen_01": "ולוז וערמון ויפצל בהן פצלות לבנות מחטף הלבו אשר על המקלות :",
@@ -238,7 +238,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הצאן לשתות לנכח היצון ויחמנה בבאן לשתות : ויחמו הצמן אל",
         "MiDRASH_Gen_01": "הצאן לשתות לנכח הימון ויחמנה בביין לשתות : ויחמו הימון וול",
@@ -320,7 +320,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויתן פני הצאן אל פקד וכלחום בצאן לבן וישת ללי עדריס לבדו ולא",
         "MiDRASH_Gen_01": "ויתן פני היכוון מל עקר וכל חוס בימון לבן וישת לי עררים לבדו ולה",
@@ -480,7 +480,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מאד ויהי לי יכמן רבות ושפחות ועבדים וגמלים וחמרים : וישמע את",
         "MiDRASH_Gen_01": "מוד ויהי לו יון רבות ושפחות ועברים וגמלים וחמרים : וישמע מת",
@@ -517,7 +517,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דברי בני לבן לאמר לקח יעקב את כל אשר לאבינו ומאשר לאבינו",
         "MiDRASH_Gen_01": "דברי בני לבן לאומר לקח יעקב מת כל משר לאבינו ומאשר למבינו",
@@ -532,7 +532,7 @@
       "line_id": "L014",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת ~"
+          "draft_agent_gt": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו ⟦כת⟧"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה איננו עמו כת:"
@@ -562,7 +562,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה אינכו עמו כת :",
         "MiDRASH_Gen_01": "עשה את כל הכבר הזה : וירא יעקב מתפני לבו והנה איננו עמו כת",
-        "draft_agent_gt": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת ~",
+        "draft_agent_gt": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו ⟦כת⟧",
         "rediscover_codex_biblia_ft": "עשה את כל הכבר הזה : וירא יעקב אתפט לבן והנה איננו עמו כת:"
       },
       "review_mode": "disagreement_only"
@@ -576,7 +576,7 @@
           "MiDRASH_Gen_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל מרץ אבותיך ולמולד"
         },
         "opt_b": {
-          "draft_agent_gt": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד ~",
+          "draft_agent_gt": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ⟦ולמולד⟧",
           "rediscover_codex_biblia_ft": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד :"
         },
         "opt_c": {
@@ -599,7 +599,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל אריץ אבותיך ולמולד :",
         "MiDRASH_Gen_01": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל מרץ אבותיך ולמולד",
-        "draft_agent_gt": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד ~",
+        "draft_agent_gt": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ⟦ולמולד⟧",
         "rediscover_codex_biblia_ft": "כתמול שלשום : ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד :"
       },
       "review_mode": "disagreement_only"
@@ -772,7 +772,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מלהים להרע עמדי : אסכה יאמר נקדים יהיה שכרך וילדו כלהציק",
         "MiDRASH_Gen_01": "מלהים להרע עמדי : אם כה יאמר נקדים והיה שכרך וילדו כל היאן",
@@ -854,7 +854,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויכל אלהים את מקנה אביכם ויתן לי : ויהי בעת וחס הצאן ואשא עיני",
         "MiDRASH_Gen_01": "וייכל אלהים את מקנה אביכם ויתן לי : ויהי בעת יהם הצאן ואשרו עיני",
@@ -895,7 +895,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וארא בחלום והנה העתרים העלים על היצאן עקדים נקדים וברדים :",
         "MiDRASH_Gen_01": "ומרא בחלום והנה העתרים העלים על הימן עקרים נקדים וברדים :",
@@ -936,7 +936,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויאמר אלי מלאך האוהים בחולם יעקב ואמר הנני : ויאמר שא לאעימך",
         "MiDRASH_Gen_01": "ואומר אלי מלמך הולהים בחולם יעקב ואמר הנני : ואומר שא נא עיניך",
@@ -1059,7 +1059,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "משר נדרה לי שם פדר עתה קום צא מן המרץ הזאת וטוב אל אריו",
         "MiDRASH_Gen_01": "משר נדרת לי שם נדר עפה קום צול מן המרץ הזמת ושוב מל זורין",

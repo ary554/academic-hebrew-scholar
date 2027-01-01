@@ -30,7 +30,15 @@
       "line_in_column": 6,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L007",
-      "next_line_start": "מרעים לאכול את",
+      "next_line_start_crop_region": {
+        "h": 387,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1350,
+        "x": 2145,
+        "y": 2475
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2145,2475,1350,387",
       "options": [
         {
           "option_id": "opt_a",
@@ -75,7 +83,15 @@
       "line_in_column": 10,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L011",
-      "next_line_start": "אותה אבקש שבתי",
+      "next_line_start_crop_region": {
+        "h": 318,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1320,
+        "x": 2119,
+        "y": 3702
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2119,3702,1320,318",
       "options": [
         {
           "option_id": "opt_a",
@@ -120,7 +136,15 @@
       "line_in_column": 9,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L010",
-      "next_line_start": "בזאת אני בוטח",
+      "next_line_start_crop_region": {
+        "h": 330,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1311,
+        "x": 2154,
+        "y": 3403
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2154,3403,1311,330",
       "options": [
         {
           "option_id": "opt_a",
@@ -165,7 +189,15 @@
       "line_in_column": 3,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L004",
-      "next_line_start": "רגלי עמדה במישור",
+      "next_line_start_crop_region": {
+        "h": 366,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1356,
+        "x": 2139,
+        "y": 1629
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2139,1629,1356,366",
       "options": [
         {
           "option_id": "opt_a",
@@ -210,7 +242,15 @@
       "line_in_column": 8,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L009",
-      "next_line_start": "לא יירא לבי",
+      "next_line_start_crop_region": {
+        "h": 404,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1348,
+        "x": 2139,
+        "y": 3028
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2139,3028,1348,404",
       "options": [
         {
           "option_id": "opt_a",
@@ -298,7 +338,15 @@
       "line_in_column": 7,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L008",
-      "next_line_start": "המה כשלו ונפלו",
+      "next_line_start_crop_region": {
+        "h": 363,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1348,
+        "x": 2132,
+        "y": 2792
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2132,2792,1348,363",
       "options": [
         {
           "option_id": "opt_a",
@@ -343,7 +391,15 @@
       "line_in_column": 12,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L013",
-      "next_line_start": "יצפנני בסכה ביום",
+      "next_line_start_crop_region": {
+        "h": 369,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1346,
+        "x": 2114,
+        "y": 4281
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2114,4281,1346,369",
       "options": [
         {
           "option_id": "opt_a",
@@ -388,7 +444,15 @@
       "line_in_column": 2,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L003",
-      "next_line_start": "מלאה שוחד ואני",
+      "next_line_start_crop_region": {
+        "h": 398,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1363,
+        "x": 2133,
+        "y": 1304
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2133,1304,1363,398",
       "options": [
         {
           "option_id": "opt_a",
@@ -429,7 +493,15 @@
       "line_in_column": 5,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L006",
-      "next_line_start": "אירא יי מעוז",
+      "next_line_start_crop_region": {
+        "h": 374,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1350,
+        "x": 2141,
+        "y": 2200
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2141,2200,1350,374",
       "options": [
         {
           "option_id": "opt_a",
@@ -474,7 +546,15 @@
       "line_in_column": 4,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L005",
-      "next_line_start": "לדוד יי אורי",
+      "next_line_start_crop_region": {
+        "h": 324,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 998,
+        "x": 1843,
+        "y": 1961
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=1843,1961,998,324",
       "options": [
         {
           "option_id": "opt_a",
@@ -519,7 +599,15 @@
       "line_in_column": 11,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L012",
-      "next_line_start": "לחזות בנועם יי",
+      "next_line_start_crop_region": {
+        "h": 360,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1355,
+        "x": 2128,
+        "y": 3992
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2128,3992,1355,360",
       "options": [
         {
           "option_id": "opt_a",
@@ -564,7 +652,15 @@
       "line_in_column": 1,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26973/data/master/12922_0040.jpg",
       "next_line_id": "L002",
-      "next_line_start": "דמים חיי אשר",
+      "next_line_start_crop_region": {
+        "h": 381,
+        "img_h": 5623,
+        "img_w": 4051,
+        "w": 1352,
+        "x": 2139,
+        "y": 998
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26973%2Fdata%2Fmaster%2F12922_0040.jpg#xywh=2139,998,1352,381",
       "options": [
         {
           "option_id": "opt_a",

@@ -15,7 +15,7 @@
     6662
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 42,
   "lines": [
     {
@@ -23,10 +23,10 @@
       "column": 1,
       "line_in_column": 1,
       "region_type": "Main",
-      "gt_text": "אלי שוב לארצך ולמולדתך ואי ~",
-      "letters_len": 26,
+      "gt_text": "אלי שוב לארצך ולמולדתך ⟦ואי⟧",
+      "letters_len": 22,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -232,9 +232,11 @@
       "column": 2,
       "line_in_column": 3,
       "region_type": "Main",
-      "gt_text": "לעבדך ליעקב מנחה הוא שלוחה",
-      "letters_len": 26,
-      "diplomatic_marks": []
+      "gt_text": "לעבדך ליעקב מנחה הוא שלחה",
+      "letters_len": 25,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: לעבדך ליעקב מנחה הוא שלוחה)"
     },
     {
       "reading_order": 25,

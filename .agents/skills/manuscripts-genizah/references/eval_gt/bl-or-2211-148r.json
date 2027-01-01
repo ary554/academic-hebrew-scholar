@@ -15,7 +15,7 @@
     6912
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 48,
   "lines": [
     {
@@ -122,9 +122,11 @@
       "column": 1,
       "line_in_column": 12,
       "region_type": "Main",
-      "gt_text": "אותם עלה ליהוה ותקריבנון קדם יי",
-      "letters_len": 31,
-      "diplomatic_marks": []
+      "gt_text": "אותם עלה ליהוה ותקריבנון קדם [שם:יי]",
+      "letters_len": 28,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 13,
@@ -140,9 +142,11 @@
       "column": 1,
       "line_in_column": 14,
       "region_type": "Main",
-      "gt_text": "יתהון עלתא קדם יי שבעת ימים",
-      "letters_len": 27,
-      "diplomatic_marks": []
+      "gt_text": "יתהון עלתא קדם [שם:יי] שבעת ימים",
+      "letters_len": 24,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 15,
@@ -284,9 +288,11 @@
       "column": 2,
       "line_in_column": 6,
       "region_type": "Main",
-      "gt_text": "ברעוא קדמי אמר יי אלהים וישב",
-      "letters_len": 28,
-      "diplomatic_marks": []
+      "gt_text": "ברעוא קדמי אמר [שם:יי] אלהים וישב",
+      "letters_len": 25,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 31,
@@ -347,9 +353,11 @@
       "column": 2,
       "line_in_column": 13,
       "region_type": "Main",
-      "gt_text": "בו והיה סגור ואמר לי יי תרעא הדין",
-      "letters_len": 33,
-      "diplomatic_marks": []
+      "gt_text": "בו והיה סגור ואמר לי [שם:יי] תרעא הדין",
+      "letters_len": 30,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 38,
@@ -365,9 +373,11 @@
       "column": 2,
       "line_in_column": 15,
       "region_type": "Main",
-      "gt_text": "ביה ארי יי אלהא דישראל אתגלי עלוהי",
-      "letters_len": 34,
-      "diplomatic_marks": []
+      "gt_text": "ביה ארי [שם:יי] אלהא דישראל אתגלי עלוהי",
+      "letters_len": 31,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 40,
@@ -410,9 +420,11 @@
       "column": 2,
       "line_in_column": 20,
       "region_type": "Main",
-      "gt_text": "קדם יי מאורח אולמא דתרעא ייעול",
-      "letters_len": 30,
-      "diplomatic_marks": []
+      "gt_text": "קדם [שם:יי] מאורח אולמא דתרעא ייעול",
+      "letters_len": 27,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 45,

@@ -33,7 +33,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואדודין אות הוהב כמין טסין",
         "MiDRASH_Gen_01": "ומרדדין את הוהב כמין טסין",
@@ -54,7 +54,7 @@
           "MiDRASH_Gen_01": "דקין וקוצציו ויהן פתילים ⟦וטו׳"
         },
         "opt_c": {
-          "draft_agent_gt": "דקין וקוצצין מהן פתילים וטו ~"
+          "draft_agent_gt": "דקין וקוצצין מהן פתילים ⟦וטו⟧"
         },
         "opt_d": {
           "BiblIA_01": "דקיו וקוצען יהו פתילים [וטו׳]"
@@ -78,7 +78,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דקיו וקוצען יהו פתילים [וטו׳]",
         "MiDRASH_Gen_01": "דקין וקוצציו ויהן פתילים ⟦וטו׳",
-        "draft_agent_gt": "דקין וקוצצין מהן פתילים וטו ~",
+        "draft_agent_gt": "דקין וקוצצין מהן פתילים ⟦וטו⟧",
         "rediscover_codex_biblia_ft": "דקיו וקוצצץו מהו פתילים [וטו׳]"
       },
       "review_mode": "disagreement_only"
@@ -128,7 +128,7 @@
           "rediscover_codex_biblia_ft": "חוטין של תנלת : וחוט של [ו׳]"
         },
         "opt_c": {
-          "draft_agent_gt": "חוטין של תכלת וחוט של זה ~"
+          "draft_agent_gt": "חוטין של תכלת וחוט של ⟦זה⟧"
         },
         "opt_d": {
           "MiDRASH_Gen_01": "חוטין של תכלת . וחוט של ⟦ז/'⟧"
@@ -152,7 +152,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חוטין של תכלת : וחוט של [וס׳]",
         "MiDRASH_Gen_01": "חוטין של תכלת . וחוט של ⟦ז/'⟧",
-        "draft_agent_gt": "חוטין של תכלת וחוט של זה ~",
+        "draft_agent_gt": "חוטין של תכלת וחוט של ⟦זה⟧",
         "rediscover_codex_biblia_ft": "חוטין של תנלת : וחוט של [ו׳]"
       },
       "review_mode": "disagreement_only"
@@ -204,7 +204,7 @@
       "line_id": "L006",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "ארגמן וכן בתולעת שני וע ~"
+          "draft_agent_gt": "ארגמן וכן בתולעת שני ⟦וע⟧"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "יורגוין . וכן בתולעת שני וכו⟦ס"
@@ -234,7 +234,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יורגון : וכן בתולעת שני וכן [/]",
         "MiDRASH_Gen_01": "יורגוין . וכן בתולעת שני וכו⟦ס",
-        "draft_agent_gt": "ארגמן וכן בתולעת שני וע ~",
+        "draft_agent_gt": "ארגמן וכן בתולעת שני ⟦וע⟧",
         "rediscover_codex_biblia_ft": "יורגוין : וכן בתולעת שני וכן [/]"
       },
       "review_mode": "disagreement_only"
@@ -353,7 +353,7 @@
         },
         "opt_b": {
           "MiDRASH_Gen_01": "פחי הזהב וקצץ פתילים . לע׳",
-          "draft_agent_gt": "פחי הזהב וקצץ פתילים לע ~"
+          "draft_agent_gt": "פחי הזהב וקצץ פתילים ⟦לע⟧"
         }
       },
       "option_sources": {
@@ -370,7 +370,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פחי הוהב וקצץ פתילים : לע׳",
         "MiDRASH_Gen_01": "פחי הזהב וקצץ פתילים . לע׳",
-        "draft_agent_gt": "פחי הזהב וקצץ פתילים לע ~",
+        "draft_agent_gt": "פחי הזהב וקצץ פתילים ⟦לע⟧",
         "rediscover_codex_biblia_ft": "פחי הוהב וקצץ פתילים : [לע׳]"
       },
       "review_mode": "disagreement_only"
@@ -428,7 +428,7 @@
           "rediscover_codex_biblia_ft": "גג לאדנו שחוט של והב [של׳"
         },
         "opt_c": {
-          "draft_agent_gt": "וג׳ למדנו שחוט של זהב שו ~"
+          "draft_agent_gt": "וג׳ למדנו שחוט של זהב ⟦שו⟧"
         },
         "opt_d": {
           "BiblIA_01": "גג לאדנו שחוט של זהב שה"
@@ -452,7 +452,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "גג לאדנו שחוט של זהב שה",
         "MiDRASH_Gen_01": "וג׳ לוורנו שחוט של זהב שו׳",
-        "draft_agent_gt": "וג׳ למדנו שחוט של זהב שו ~",
+        "draft_agent_gt": "וג׳ למדנו שחוט של זהב ⟦שו⟧",
         "rediscover_codex_biblia_ft": "גג לאדנו שחוט של והב [של׳"
       },
       "review_mode": "disagreement_only"
@@ -489,7 +489,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שזור עם כל אין אאין ˙ אעשה",
         "MiDRASH_Gen_01": "שזור עם כל הין ואין . מעשה",
@@ -513,7 +513,7 @@
           "BiblIA_01": "אריגת שתי קירות שאיץ עוד׳"
         },
         "opt_d": {
-          "draft_agent_gt": "אריגת שתי קירות שאין צו ~"
+          "draft_agent_gt": "אריגת שתי קירות שאין ⟦צו⟧"
         }
       },
       "option_sources": {
@@ -534,7 +534,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אריגת שתי קירות שאיץ עוד׳",
         "MiDRASH_Gen_01": "אריגת שתי קירות שאין צור׳",
-        "draft_agent_gt": "אריגת שתי קירות שאין צו ~",
+        "draft_agent_gt": "אריגת שתי קירות שאין ⟦צו⟧",
         "rediscover_codex_biblia_ft": "אריגת שתי קירות שיוץ [עוד׳]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -678,7 +678,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וחשב היפוד היי החגויה",
         "MiDRASH_Gen_01": "וחשב היופור היא החגורה",
@@ -696,7 +696,7 @@
           "BiblIA_01": "עאודה לו מלמעלה דוגות [סי׳]"
         },
         "opt_b": {
-          "draft_agent_gt": "צמודה לו מלמעלה דוגמת סי ~"
+          "draft_agent_gt": "צמודה לו מלמעלה דוגמת ⟦סי⟧"
         },
         "opt_c": {
           "rediscover_codex_biblia_ft": "עאודה לו מלמעלה דוגוות [סי׳]"
@@ -723,7 +723,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עאודה לו מלמעלה דוגות [סי׳]",
         "MiDRASH_Gen_01": "צמודה לו מלמעלה רוגאת ⟦סי׳",
-        "draft_agent_gt": "צמודה לו מלמעלה דוגמת סי ~",
+        "draft_agent_gt": "צמודה לו מלמעלה דוגמת ⟦סי⟧",
         "rediscover_codex_biblia_ft": "עאודה לו מלמעלה דוגוות [סי׳]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -775,7 +775,7 @@
       "line_id": "L024",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "כהן היו מחוברות בחשב שת ~"
+          "draft_agent_gt": "כהן היו מחוברות בחשב ⟦שת⟧"
         },
         "opt_b": {
           "BiblIA_01": "כהן היו מחוברות בחשב [ש/]",
@@ -797,7 +797,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כהן היו מחוברות בחשב [ש/]",
         "MiDRASH_Gen_01": "כהן היו מחוברות בחשב ש",
-        "draft_agent_gt": "כהן היו מחוברות בחשב שת ~",
+        "draft_agent_gt": "כהן היו מחוברות בחשב ⟦שת⟧",
         "rediscover_codex_biblia_ft": "כהן היו מחוברות בחשב [ש/]"
       },
       "review_mode": "disagreement_only"
@@ -815,7 +815,7 @@
         },
         "opt_c": {
           "MiDRASH_Gen_01": "שתי חתיכות כמין שתי רצו/⟧",
-          "draft_agent_gt": "שתי חתיכות כמין שתי רצו ~"
+          "draft_agent_gt": "שתי חתיכות כמין שתי ⟦רצו⟧"
         }
       },
       "option_sources": {
@@ -830,11 +830,11 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שתי חתיכת מיין שתי רעו]",
         "MiDRASH_Gen_01": "שתי חתיכות כמין שתי רצו/⟧",
-        "draft_agent_gt": "שתי חתיכות כמין שתי רצו ~",
+        "draft_agent_gt": "שתי חתיכות כמין שתי ⟦רצו⟧",
         "rediscover_codex_biblia_ft": "שתי חתיכת כמין שתי [רעו/']"
       },
       "review_mode": "disagreement_only"
@@ -904,7 +904,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מ כתג וכתו : וזוקפן עלשתי",
         "MiDRASH_Gen_01": "כל כתו וכתף וזוקפן על שתי",
@@ -956,33 +956,29 @@
       "line_id": "L029",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "כנגד החזה ועל ידי חיברן"
+          "BiblIA_01": "מגד החזה ועל ידי חיבורן"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "כנגד החזה . ועל ידי חיבורן",
+          "draft_agent_gt": "כנגד החזה ועל ידי חיבורן",
           "rediscover_codex_biblia_ft": "כנגד החזה ועל ידי חיבורן"
-        },
-        "opt_c": {
-          "BiblIA_01": "מגד החזה ועל ידי חיבורן"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_b": [
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
-          "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מגד החזה ועל ידי חיבורן",
         "MiDRASH_Gen_01": "כנגד החזה . ועל ידי חיבורן",
-        "draft_agent_gt": "כנגד החזה ועל ידי חיברן",
+        "draft_agent_gt": "כנגד החזה ועל ידי חיבורן",
         "rediscover_codex_biblia_ft": "כנגד החזה ועל ידי חיבורן"
       },
       "review_mode": "disagreement_only"
@@ -1002,7 +998,7 @@
           "rediscover_codex_biblia_ft": "לטבעות החשן ניוחזין מלם"
         },
         "opt_d": {
-          "draft_agent_gt": "לטבעות החשן נאחזין מלפ ~"
+          "draft_agent_gt": "לטבעות החשן נאחזין ⟦מלפ⟧"
         }
       },
       "option_sources": {
@@ -1023,7 +1019,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לטבעות החשן נאחזין מלם",
         "MiDRASH_Gen_01": "לטבעות החשן נאחזין ⟦מלס׳⟧",
-        "draft_agent_gt": "לטבעות החשן נאחזין מלפ ~",
+        "draft_agent_gt": "לטבעות החשן נאחזין ⟦מלפ⟧",
         "rediscover_codex_biblia_ft": "לטבעות החשן ניוחזין מלם"
       },
       "review_mode": "disagreement_only"
@@ -1084,7 +1080,7 @@
           "rediscover_codex_biblia_ft": "כמו שמפורש בעיניין ˙ היו [זס׳]"
         },
         "opt_d": {
-          "draft_agent_gt": "כמו שמפורש בעינין היו זק ~"
+          "draft_agent_gt": "כמו שמפורש בעינין היו ⟦זק⟧"
         }
       },
       "option_sources": {
@@ -1101,11 +1097,11 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מו שמפורש בעיניין ˙ היוזם",
         "MiDRASH_Gen_01": "כחו שוי פורש בעיניין . היו זם",
-        "draft_agent_gt": "כמו שמפורש בעינין היו זק ~",
+        "draft_agent_gt": "כמו שמפורש בעינין היו ⟦זק⟧",
         "rediscover_codex_biblia_ft": "כמו שמפורש בעיניין ˙ היו [זס׳]"
       },
       "review_mode": "disagreement_only"
@@ -1142,7 +1138,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חקפות והולנות כנגד נתפיו",
         "MiDRASH_Gen_01": "דוקפות והוונות כנגד כתפין",
@@ -1164,7 +1160,7 @@
           "rediscover_codex_biblia_ft": "ושתי יובני השהם קבועות [ב/]"
         },
         "opt_c": {
-          "draft_agent_gt": "ושתי אבני השהם קבועות בה ~"
+          "draft_agent_gt": "ושתי אבני השהם קבועות ⟦בה⟧"
         }
       },
       "option_sources": {
@@ -1183,7 +1179,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ושתי יובני השהם קבועות [ב/]",
         "MiDRASH_Gen_01": "ושתי אבני השהם קבועות ⟦בז⟧",
-        "draft_agent_gt": "ושתי אבני השהם קבועות בה ~",
+        "draft_agent_gt": "ושתי אבני השהם קבועות ⟦בה⟧",
         "rediscover_codex_biblia_ft": "ושתי יובני השהם קבועות [ב/]"
       },
       "review_mode": "disagreement_only"
@@ -1231,7 +1227,7 @@
         },
         "opt_b": {
           "MiDRASH_Gen_01": "אל שתי קצותי׳",
-          "draft_agent_gt": "אל שתי קצותי ~"
+          "draft_agent_gt": "אל שתי ⟦קצותי⟧"
         },
         "opt_c": {
           "rediscover_codex_biblia_ft": "אל שתי קעותי"
@@ -1253,7 +1249,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אלשתי קעותי",
         "MiDRASH_Gen_01": "אל שתי קצותי׳",
-        "draft_agent_gt": "אל שתי קצותי ~",
+        "draft_agent_gt": "אל שתי ⟦קצותי⟧",
         "rediscover_codex_biblia_ft": "אל שתי קעותי"
       },
       "review_mode": "disagreement_only"
@@ -1267,7 +1263,7 @@
           "BiblIA_01": "קצותיו : אל שתי [ק/']"
         },
         "opt_b": {
-          "draft_agent_gt": "קצותיו אל שתי קצ ~"
+          "draft_agent_gt": "קצותיו אל שתי ⟦קצ⟧"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "קצותיו . אל שתי ⟦קס׳⟧"
@@ -1290,11 +1286,11 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קצותיו : אל שתי [ק/']",
         "MiDRASH_Gen_01": "קצותיו . אל שתי ⟦קס׳⟧",
-        "draft_agent_gt": "קצותיו אל שתי קצ ~",
+        "draft_agent_gt": "קצותיו אל שתי ⟦קצ⟧",
         "rediscover_codex_biblia_ft": "קצותיו : אול שתי [קם׳]"
       },
       "review_mode": "disagreement_only"
@@ -1379,7 +1375,7 @@
       "line_id": "L040",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "כהן וגובהן עד כנגד האצילי ~"
+          "draft_agent_gt": "כהן וגובהן עד כנגד ⟦האצילי⟧"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "כהן וגובהו עד כנגד היוצילי׳",
@@ -1405,7 +1401,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כהן וגזכהן עד כנגד היוצילי",
         "MiDRASH_Gen_01": "כהן וגובהו עד כנגד היוצילי׳",
-        "draft_agent_gt": "כהן וגובהן עד כנגד האצילי ~",
+        "draft_agent_gt": "כהן וגובהן עד כנגד ⟦האצילי⟧",
         "rediscover_codex_biblia_ft": "כהן וגובהו עד כנגד היוצילי"
       },
       "review_mode": "disagreement_only"
@@ -1483,7 +1479,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לא יחגדו ביזע יאין חוגריו [/]",
         "MiDRASH_Gen_01": "לא יחגרו ביזע . אין חוגרין ⟦ס⟧",
@@ -1507,7 +1503,7 @@
           "MiDRASH_Gen_01": "במקום זיעה לא למעלה מיום׳"
         },
         "opt_d": {
-          "draft_agent_gt": "במקום זיעה לא למעלה מאצ ~"
+          "draft_agent_gt": "במקום זיעה לא למעלה ⟦מאצ⟧"
         }
       },
       "option_sources": {
@@ -1528,7 +1524,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "במקום ויעה ליו למעלה מיום׳",
         "MiDRASH_Gen_01": "במקום זיעה לא למעלה מיום׳",
-        "draft_agent_gt": "במקום זיעה לא למעלה מאצ ~",
+        "draft_agent_gt": "במקום זיעה לא למעלה ⟦מאצ⟧",
         "rediscover_codex_biblia_ft": "באקום ויעה ליו למעלה [מיום׳]"
       },
       "review_mode": "disagreement_only"
@@ -1539,7 +1535,7 @@
       "line_id": "L044",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "מאציליהם ולא למטה ממתנ ~"
+          "draft_agent_gt": "מאציליהם ולא למטה ⟦ממתנ⟧"
         },
         "opt_b": {
           "BiblIA_01": "איו ציליהב וליו למטה ומתא"
@@ -1569,7 +1565,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "איו ציליהב וליו למטה ומתא",
         "MiDRASH_Gen_01": "מאציליהם ולא למטה ממתא",
-        "draft_agent_gt": "מאציליהם ולא למטה ממתנ ~",
+        "draft_agent_gt": "מאציליהם ולא למטה ⟦ממתנ⟧",
         "rediscover_codex_biblia_ft": "מאו עיליהם וליו למטה מאתא׳"
       },
       "review_mode": "disagreement_only"
@@ -1647,7 +1643,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וחובר היופד עטיותן שתי",
         "MiDRASH_Gen_01": "וחובר . האפור עם אותן שתי",
@@ -1662,29 +1658,25 @@
       "line_id": "L048",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "כתפות וחובר זו לזו במחט"
+          "BiblIA_01": "כתיפית וחובר זו לוו במחט ˙"
         },
         "opt_b": {
+          "draft_agent_gt": "כתיפות וחובר זו לזו במחט",
           "rediscover_codex_biblia_ft": "כתיפות : וחובר זו לזו במחט ˙/]"
         },
         "opt_c": {
-          "BiblIA_01": "כתיפית וחובר זו לוו במחט ˙"
-        },
-        "opt_d": {
           "MiDRASH_Gen_01": "כתיפות . וחובר זו לזו ביוחט ."
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_b": [
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "BiblIA_01"
-        ],
-        "opt_d": [
           "MiDRASH_Gen_01"
         ]
       },
@@ -1692,7 +1684,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כתיפית וחובר זו לוו במחט ˙",
         "MiDRASH_Gen_01": "כתיפות . וחובר זו לזו ביוחט .",
-        "draft_agent_gt": "כתפות וחובר זו לזו במחט",
+        "draft_agent_gt": "כתיפות וחובר זו לזו במחט",
         "rediscover_codex_biblia_ft": "כתיפות : וחובר זו לזו במחט ˙/]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -1729,7 +1721,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ולחטה יחבר יוותו בחשבי [ס]",
         "MiDRASH_Gen_01": "ולחטה יחבר אותו בחשבי ⟦ם",
@@ -1770,7 +1762,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וליו יארגם עמו אלא יזורגם",
         "MiDRASH_Gen_01": "ולא יארגם עוו אלא אורגם",
@@ -1794,7 +1786,7 @@
           "rediscover_codex_biblia_ft": "לבד ˙ ויוחרכך מחברם ˙ [וחש׳]"
         },
         "opt_d": {
-          "draft_agent_gt": "לבד ואחר כך מחברם וחש ~"
+          "draft_agent_gt": "לבד ואחר כך מחברם ⟦וחש⟧"
         }
       },
       "option_sources": {
@@ -1815,7 +1807,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לבד : ואחרכך מחברם : וחש׳",
         "MiDRASH_Gen_01": "לבד . ואחרכך וחברם . וחש׳",
-        "draft_agent_gt": "לבד ואחר כך מחברם וחש ~",
+        "draft_agent_gt": "לבד ואחר כך מחברם ⟦וחש⟧",
         "rediscover_codex_biblia_ft": "לבד ˙ ויוחרכך מחברם ˙ [וחש׳]"
       },
       "review_mode": "disagreement_only"
@@ -2012,7 +2004,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כמועשהו ˙ כיוווגת הסינד",
         "MiDRASH_Gen_01": "כמעשהו . באריגת הסינר",
@@ -2033,7 +2025,7 @@
           "MiDRASH_Gen_01": "מעשה חשב ומחוישת ⟦וויס⟧"
         },
         "opt_c": {
-          "draft_agent_gt": "מעשה חשב ומחמשת מינ ~"
+          "draft_agent_gt": "מעשה חשב ומחמשת ⟦מינ⟧"
         },
         "opt_d": {
           "rediscover_codex_biblia_ft": "מעשה חשב ואחושת [וים׳]"
@@ -2057,7 +2049,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מעשה חשב ואחמשת וים׳",
         "MiDRASH_Gen_01": "מעשה חשב ומחוישת ⟦וויס⟧",
-        "draft_agent_gt": "מעשה חשב ומחמשת מינ ~",
+        "draft_agent_gt": "מעשה חשב ומחמשת ⟦מינ⟧",
         "rediscover_codex_biblia_ft": "מעשה חשב ואחושת [וים׳]"
       },
       "review_mode": "disagreement_only"
@@ -2109,7 +2101,7 @@
       "line_id": "L059",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "ארוג ולא יארגנו {ול} לבד ויח ~"
+          "draft_agent_gt": "ארוג ולא יארגנו {ול} לבד ⟦ויח⟧"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "ירוג . ולא יארגנו וללבד ⟦ויס׳"
@@ -2131,11 +2123,11 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יורג : וליו מורגנו ול לבד [ויס׳]",
         "MiDRASH_Gen_01": "ירוג . ולא יארגנו וללבד ⟦ויס׳",
-        "draft_agent_gt": "ארוג ולא יארגנו {ול} לבד ויח ~",
+        "draft_agent_gt": "ארוג ולא יארגנו {ול} לבד ⟦ויח⟧",
         "rediscover_codex_biblia_ft": "יורג : וליו מורגנו ול לבד [ויס׳]"
       },
       "review_mode": "disagreement_only"
@@ -2188,7 +2180,7 @@
           "BiblIA_01": "שנלדו ריובן שמעון לוי [ום׳]"
         },
         "opt_d": {
-          "draft_agent_gt": "שנולדו ראובן שמעון לוי ויה ~"
+          "draft_agent_gt": "שנולדו ראובן שמעון לוי ⟦ויה⟧"
         }
       },
       "option_sources": {
@@ -2205,11 +2197,11 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שנלדו ריובן שמעון לוי [ום׳]",
         "MiDRASH_Gen_01": "שנולדו ראובן שוועון לוי ⟦וס׳⟧",
-        "draft_agent_gt": "שנולדו ראובן שמעון לוי ויה ~",
+        "draft_agent_gt": "שנולדו ראובן שמעון לוי ⟦ויה⟧",
         "rediscover_codex_biblia_ft": "שנולדו ריוובן שמעון לוי [וס׳]"
       },
       "review_mode": "disagreement_only"
@@ -2299,7 +2291,7 @@
           "BiblIA_01": "זבולון יוסף ובניוין מלא ˙ [שז׳]"
         },
         "opt_d": {
-          "draft_agent_gt": "זבולון יוסף ובנימין מלא שכ ~"
+          "draft_agent_gt": "זבולון יוסף ובנימין מלא ⟦שכ⟧"
         }
       },
       "option_sources": {
@@ -2320,7 +2312,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "זבולון יוסף ובניוין מלא ˙ [שז׳]",
         "MiDRASH_Gen_01": "זבולון יוסף ובנימין מלא . שז׳",
-        "draft_agent_gt": "זבולון יוסף ובנימין מלא שכ ~",
+        "draft_agent_gt": "זבולון יוסף ובנימין מלא ⟦שכ⟧",
         "rediscover_codex_biblia_ft": "ובולון יוסף ובניוין מלא ˙ [ש/']"
       },
       "review_mode": "disagreement_only"
@@ -2331,7 +2323,7 @@
       "line_id": "L065",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "שכך הוא כתוב במקום תול ~"
+          "draft_agent_gt": "שכך הוא כתוב במקום ⟦תול⟧"
         },
         "opt_b": {
           "BiblIA_01": "שכך הויו כתוב בקוב [תול]"
@@ -2361,7 +2353,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שכך הויו כתוב בקוב [תול]",
         "MiDRASH_Gen_01": "שכך הוא כתוב במקום תולם⟧",
-        "draft_agent_gt": "שכך הוא כתוב במקום תול ~",
+        "draft_agent_gt": "שכך הוא כתוב במקום ⟦תול⟧",
         "rediscover_codex_biblia_ft": "שכך הויו כתוב במקום [תולם]"
       },
       "review_mode": "disagreement_only"
@@ -2372,7 +2364,7 @@
       "line_id": "L066",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "תולדתו עשרים וחמשה או ~"
+          "draft_agent_gt": "תולדתו עשרים וחמשה ⟦או⟧"
         },
         "opt_b": {
           "BiblIA_01": "תולדתו עשרים וחמשה [יום׳]",
@@ -2398,7 +2390,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תולדתו עשרים וחמשה [יום׳]",
         "MiDRASH_Gen_01": "תולדתו . עשרים וחוושה יום",
-        "draft_agent_gt": "תולדתו עשרים וחמשה או ~",
+        "draft_agent_gt": "תולדתו עשרים וחמשה ⟦או⟧",
         "rediscover_codex_biblia_ft": "תולדתו עשרים וחמשה [יום׳]"
       },
       "review_mode": "disagreement_only"
@@ -2435,7 +2427,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אותיות בכ יוחת ויוחת :",
         "MiDRASH_Gen_01": "אותיות בכל׳ אחת ויוחת .",
@@ -2663,7 +2655,7 @@
         },
         "opt_c": {
           "MiDRASH_Gen_01": "של עצים . וכן חרש ברזל ⟦מע׳⟧",
-          "draft_agent_gt": "של עצים וכן חרש ברזל מע ~"
+          "draft_agent_gt": "של עצים וכן חרש ברזל ⟦מע⟧"
         }
       },
       "option_sources": {
@@ -2682,7 +2674,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "של עצינ : וכן חרש ברזל [מש׳]",
         "MiDRASH_Gen_01": "של עצים . וכן חרש ברזל ⟦מע׳⟧",
-        "draft_agent_gt": "של עצים וכן חרש ברזל מע ~",
+        "draft_agent_gt": "של עצים וכן חרש ברזל ⟦מע⟧",
         "rediscover_codex_biblia_ft": "של עצינ : וכן חרש בדזל [אש׳]"
       },
       "review_mode": "disagreement_only"
@@ -2693,7 +2685,7 @@
       "line_id": "L076",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "מעצד כל אלה דבוקים ופתו ~"
+          "draft_agent_gt": "מעצד כל אלה דבוקים ⟦ופתו⟧"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "מעצר . כל יולה דבוקים ופתס"
@@ -2719,11 +2711,11 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מעצד ˙ כל יולה דבוקינ ופתם",
         "MiDRASH_Gen_01": "מעצר . כל יולה דבוקים ופתס",
-        "draft_agent_gt": "מעצד כל אלה דבוקים ופתו ~",
+        "draft_agent_gt": "מעצד כל אלה דבוקים ⟦ופתו⟧",
         "rediscover_codex_biblia_ft": "ומעצר ˙ כל יולה דבוקים ופת׳"
       },
       "review_mode": "disagreement_only"
@@ -2737,7 +2729,7 @@
           "rediscover_codex_biblia_ft": "ופתוחים : פתוחי חותם : [כתס׳]"
         },
         "opt_b": {
-          "draft_agent_gt": "ופתוחים פתוחי חותם כתר ~"
+          "draft_agent_gt": "ופתוחים פתוחי חותם ⟦כתר⟧"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "ופתוחים פתוחי חותם . כתם"
@@ -2764,7 +2756,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ופתוחינ : פתוחי חותם [כתס",
         "MiDRASH_Gen_01": "ופתוחים פתוחי חותם . כתם",
-        "draft_agent_gt": "ופתוחים פתוחי חותם כתר ~",
+        "draft_agent_gt": "ופתוחים פתוחי חותם ⟦כתר⟧",
         "rediscover_codex_biblia_ft": "ופתוחים : פתוחי חותם : [כתס׳]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -2801,7 +2793,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כתרגמו כתב אפדש כגלוח [ם]",
         "MiDRASH_Gen_01": "כתרגוחו כתב ופרש נגלוף ⟦ס⟧",
@@ -2842,7 +2834,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בעיוקו חרועות היוותיו",
         "MiDRASH_Gen_01": "בעיזקו . חרוצות האותיות",
@@ -2857,7 +2849,7 @@
       "line_id": "L080",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "בתוכן כמו שחורצין חותמי ט ~"
+          "draft_agent_gt": "בתוכן כמו שחורצין חותמי ⟦ט⟧"
         },
         "opt_b": {
           "BiblIA_01": "בתוכן כמו שחורעין חותמי"
@@ -2887,7 +2879,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בתוכן כמו שחורעין חותמי",
         "MiDRASH_Gen_01": "בתוכן כמו שחורצין חותמי",
-        "draft_agent_gt": "בתוכן כמו שחורצין חותמי ט ~",
+        "draft_agent_gt": "בתוכן כמו שחורצין חותמי ⟦ט⟧",
         "rediscover_codex_biblia_ft": "בתוכן כמו שחור עצין חותמי"
       },
       "review_mode": "disagreement_only"
@@ -2898,37 +2890,33 @@
       "line_id": "L081",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "טבעות שהן לחתום איגרות"
-        },
-        "opt_b": {
           "rediscover_codex_biblia_ft": "טבעות שהן לחתום יויגדות"
         },
-        "opt_c": {
-          "draft_agent_gt": "טבעת שהן לחתום איגרות"
-        },
-        "opt_d": {
+        "opt_b": {
           "BiblIA_01": "טבעות שהן לחתום יויגדום"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "טבעות שהן לחתום איגרות",
+          "draft_agent_gt": "טבעות שהן לחתום איגרות"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
-          "draft_agent_gt"
-        ],
-        "opt_d": [
+        "opt_b": [
           "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "טבעות שהן לחתום יויגדום",
         "MiDRASH_Gen_01": "טבעות שהן לחתום איגרות",
-        "draft_agent_gt": "טבעת שהן לחתום איגרות",
+        "draft_agent_gt": "טבעות שהן לחתום איגרות",
         "rediscover_codex_biblia_ft": "טבעות שהן לחתום יויגדות"
       },
       "review_mode": "disagreement_only"
@@ -2939,30 +2927,30 @@
       "line_id": "L082",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "כתב נבד ומפודש : על שמות"
-        },
-        "opt_b": {
-          "MiDRASH_Gen_01": "כתב נצר ומפורש . על שמות"
-        },
-        "opt_c": {
           "draft_agent_gt": "כתב ניכר ומפורש על שמות"
         },
-        "opt_d": {
+        "opt_b": {
           "rediscover_codex_biblia_ft": "כתב נבר ומפורש ˙ על שאות"
+        },
+        "opt_c": {
+          "BiblIA_01": "כתב נבד ומפודש : על שמות"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "כתב נצר ומפורש . על שמות"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "draft_agent_gt"
         ],
-        "opt_d": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -3006,7 +2994,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מיו בשחות אוסבות וישבע׳",
         "MiDRASH_Gen_01": "כויו בשחות . מוסבות . וישבע׳",
@@ -3030,7 +3018,7 @@
           "rediscover_codex_biblia_ft": "שבעות ותב ˙ מוקפות [בי"
         },
         "opt_d": {
-          "draft_agent_gt": "משבצות זהב מוקפות במשב ~"
+          "draft_agent_gt": "משבצות זהב מוקפות ⟦במשב⟧"
         }
       },
       "option_sources": {
@@ -3051,7 +3039,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שבצות זתב : מוקפות [בי׳]",
         "MiDRASH_Gen_01": "שבצות זהב . מוקפות בו[",
-        "draft_agent_gt": "משבצות זהב מוקפות במשב ~",
+        "draft_agent_gt": "משבצות זהב מוקפות ⟦במשב⟧",
         "rediscover_codex_biblia_ft": "שבעות ותב ˙ מוקפות [בי"
       },
       "review_mode": "disagreement_only"
@@ -3082,7 +3070,7 @@
       "line_id": "L101",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "חוטין ולא מעשה נקבים וכפ ~"
+          "draft_agent_gt": "חוטין ולא מעשה נקבים ⟦וכפ⟧"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "חוטן [וליו"
@@ -3112,7 +3100,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חוטין וליו",
         "MiDRASH_Gen_01": "חוטין ולא",
-        "draft_agent_gt": "חוטין ולא מעשה נקבים וכפ ~",
+        "draft_agent_gt": "חוטין ולא מעשה נקבים ⟦וכפ⟧",
         "rediscover_codex_biblia_ft": "חוטן [וליו"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -3128,7 +3116,7 @@
           "rediscover_codex_biblia_ft": "וכפילים כאותן שעוש"
         },
         "opt_b": {
-          "draft_agent_gt": "וכפילים כאותן שעושין לבו ~"
+          "draft_agent_gt": "וכפילים כאותן שעושין ⟦לבו⟧"
         }
       },
       "option_sources": {
@@ -3145,7 +3133,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וכפילים כאותן שעוש",
         "MiDRASH_Gen_01": "וכפילים כאותן שעוש",
-        "draft_agent_gt": "וכפילים כאותן שעושין לבו ~",
+        "draft_agent_gt": "וכפילים כאותן שעושין ⟦לבו⟧",
         "rediscover_codex_biblia_ft": "וכפילים כאותן שעוש"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -3203,7 +3191,7 @@
           "BiblIA_01": "לערדקם ייות שקורין אינא"
         },
         "opt_c": {
-          "draft_agent_gt": "לערקסייות שקורין אינצ ~"
+          "draft_agent_gt": "לערקסייות שקורין ⟦אינצ⟧"
         },
         "opt_d": {
           "rediscover_codex_biblia_ft": "לערדקם ייוות שקורין איני"
@@ -3223,11 +3211,11 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לערדקם ייות שקורין אינא",
         "MiDRASH_Gen_01": "לעדדקסיאות שקורין אינו",
-        "draft_agent_gt": "לערקסייות שקורין אינצ ~",
+        "draft_agent_gt": "לערקסייות שקורין ⟦אינצ⟧",
         "rediscover_codex_biblia_ft": "לערדקם ייוות שקורין איני"
       },
       "review_mode": "disagreement_only"
@@ -3394,7 +3382,7 @@
       "line_id": "L114",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "כי בפרשת החשן חוזר ומצ ~"
+          "draft_agent_gt": "כי בפרשת החשן חוזר ⟦ומצ⟧"
         },
         "opt_b": {
           "BiblIA_01": "מ נפרש :",
@@ -3420,7 +3408,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מ נפרש :",
         "MiDRASH_Gen_01": "כי בפרש",
-        "draft_agent_gt": "כי בפרשת החשן חוזר ומצ ~",
+        "draft_agent_gt": "כי בפרשת החשן חוזר ⟦ומצ⟧",
         "rediscover_codex_biblia_ft": "מ נפרש :"
       },
       "review_mode": "disagreement_only"
@@ -3434,7 +3422,7 @@
           "MiDRASH_Gen_01": "ותן ועל קביע"
         },
         "opt_b": {
-          "draft_agent_gt": "ומצוה על עשיתן ועל קביע ~"
+          "draft_agent_gt": "ומצוה על עשיתן ועל ⟦קביע⟧"
         },
         "opt_c": {
           "BiblIA_01": "תן ועל קביט",
@@ -3453,11 +3441,11 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "תן ועל קביט",
         "MiDRASH_Gen_01": "ותן ועל קביע",
-        "draft_agent_gt": "ומצוה על עשיתן ועל קביע ~",
+        "draft_agent_gt": "ומצוה על עשיתן ועל ⟦קביע⟧",
         "rediscover_codex_biblia_ft": "תן ועל קביט"
       },
       "review_mode": "disagreement_only"
@@ -3494,7 +3482,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קבעותן וליא נכתב כאו אלא",
         "MiDRASH_Gen_01": "קביעותן . ולא נכתב כאן אלא",
@@ -3518,7 +3506,7 @@
           "BiblIA_01": "להודיע מקיצת עורך [המש/']"
         },
         "opt_d": {
-          "draft_agent_gt": "להודיע מקצת צורך המש ~"
+          "draft_agent_gt": "להודיע מקצת צורך ⟦המש⟧"
         }
       },
       "option_sources": {
@@ -3535,11 +3523,11 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "להודיע מקיצת עורך [המש/']",
         "MiDRASH_Gen_01": "להוריע מקצת צורך המשם",
-        "draft_agent_gt": "להודיע מקצת צורך המש ~",
+        "draft_agent_gt": "להודיע מקצת צורך ⟦המש⟧",
         "rediscover_codex_biblia_ft": "להודיע מקצת עורך [המשס׳]"
       },
       "review_mode": "disagreement_only"
@@ -3576,7 +3564,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "המשבעות שעוה [לע׳]",
         "MiDRASH_Gen_01": "המשבצות שצוה לע",
@@ -3676,7 +3664,7 @@
           "BiblIA_01": "שה שדשרו"
         },
         "opt_c": {
-          "draft_agent_gt": "לך לכשתעשה שרשרות מו ~"
+          "draft_agent_gt": "לך לכשתעשה שרשרות ⟦מו⟧"
         }
       },
       "option_sources": {
@@ -3695,7 +3683,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שה שדשרו",
         "MiDRASH_Gen_01": "שה שרשרו",
-        "draft_agent_gt": "לך לכשתעשה שרשרות מו ~",
+        "draft_agent_gt": "לך לכשתעשה שרשרות ⟦מו⟧",
         "rediscover_codex_biblia_ft": "שה שרשרו"
       },
       "review_mode": "disagreement_only"
@@ -3743,7 +3731,7 @@
       "line_id": "L123",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "שני משבצות הללו חשן מש ~"
+          "draft_agent_gt": "שני משבצות הללו חשן ⟦מש⟧"
         },
         "opt_b": {
           "BiblIA_01": "הללו חש",
@@ -3765,7 +3753,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הללו חש",
         "MiDRASH_Gen_01": "הללו . חש",
-        "draft_agent_gt": "שני משבצות הללו חשן מש ~",
+        "draft_agent_gt": "שני משבצות הללו חשן ⟦מש⟧",
         "rediscover_codex_biblia_ft": "הללו ˙ חש"
       },
       "review_mode": "disagreement_only"

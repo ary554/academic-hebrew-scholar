@@ -118,7 +118,17 @@
       "review_minutes": null,
       "genre": "biblical",
       "subgenre": "bible_targum",
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg"
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg",
+      "layout_status": "estimated",
+      "holdout_selection_provenance": {
+        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
+        "selected_date": "2026-04-12",
+        "drafted_date": "2026-04-18",
+        "selection_timing": "pre_run_before_holdout_eval",
+        "holdout_evaluated_yet": false,
+        "selection_criteria": "Pre-registered Ashkenazi non-BiblIA manuscript from British Library OPenn 0047, isolated at manuscript_id level from clean_eval.",
+        "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
+      }
     },
     {
       "id": "bl-add-15250-198r",
@@ -172,7 +182,17 @@
       "review_minutes": null,
       "genre": "biblical",
       "subgenre": "bible",
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg"
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
+      "layout_status": "estimated",
+      "holdout_selection_provenance": {
+        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
+        "selected_date": "2026-04-12",
+        "drafted_date": "2026-04-18",
+        "selection_timing": "pre_run_before_holdout_eval",
+        "holdout_evaluated_yet": false,
+        "selection_criteria": "Pre-registered Sephardi Lisbon Bible (1482) from British Library OPenn 0047, isolated at manuscript_id level from clean_eval.",
+        "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
+      }
     },
     {
       "id": "bsb-cod-hebr-342-50v",
@@ -199,7 +219,8 @@
       "review_minutes": null,
       "genre": "non_biblical",
       "subgenre": "rabbinic_prose",
-      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg"
+      "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
+      "layout_status": "estimated"
     },
     {
       "id": "vat-ebr-30-50v",
@@ -336,7 +357,8 @@
       "genre": "non_biblical",
       "subgenre": "judeo_arabic",
       "edition_reference": "Leon Nemoy (ed.), Kitab al-Anwar wal-Maraqib / Karaite Judeo-Arabic reference",
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg"
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
+      "layout_status": "estimated"
     },
     {
       "id": "bl-or-2525-72v",
@@ -364,7 +386,8 @@
       "genre": "non_biblical",
       "subgenre": "judeo_arabic",
       "edition_reference": "Leon Nemoy (ed.), Kitab al-Anwar wal-Maraqib / Karaite Judeo-Arabic reference",
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg"
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0149.jpg",
+      "layout_status": "estimated"
     },
     {
       "id": "bl-or-2348-80r",
@@ -391,7 +414,17 @@
       "review_minutes": null,
       "genre": "biblical",
       "subgenre": "bible",
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg"
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
+      "layout_status": "estimated",
+      "holdout_selection_provenance": {
+        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
+        "selected_date": "2026-04-12",
+        "drafted_date": "2026-04-18",
+        "selection_timing": "pre_run_before_holdout_eval",
+        "holdout_evaluated_yet": false,
+        "selection_criteria": "Pre-registered non-Genizah Yemenite Pentateuch (1469) from British Library OPenn 0047, isolated at manuscript_id level from clean_eval.",
+        "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
+      }
     },
     {
       "id": "ts-13j13-3",
@@ -420,7 +453,8 @@
       "review_minutes": null,
       "genre": "non_biblical",
       "subgenre": "genizah_letter",
-      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg"
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
+      "layout_status": "estimated"
     },
     {
       "id": "ts-e1-1",
@@ -449,7 +483,17 @@
       "review_minutes": null,
       "genre": "non_biblical",
       "subgenre": "genizah_mishnah",
-      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg"
+      "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
+      "layout_status": "estimated",
+      "holdout_selection_provenance": {
+        "selected_by": "manuscripts-genizah v4.7/v5.1 benchmark curation agent (pre-registered in Stage 1 manifest before any Stage 2-6 holdout evaluation)",
+        "selected_date": "2026-04-12",
+        "drafted_date": "2026-04-18",
+        "selection_timing": "pre_run_before_holdout_eval",
+        "holdout_evaluated_yet": false,
+        "selection_criteria": "Pre-registered CUDL Cairo Genizah vocalized Mishnah Berakhot fragment; kept in clean_holdout strictly under two-track Clean Genizah policy.",
+        "contamination_policy": "EXPLICITLY EXCLUDED from MiDRASH_Gen_01 clean_holdout averages (tagged seen_for_midrash_only); clean ONLY for non-Genizah engines (BiblIA_01, rediscover_codex_biblia_ft, etc.)."
+      }
     },
     {
       "id": "bl-add-15252-50r",
@@ -773,7 +817,17 @@
       "verified_date": null,
       "review_minutes": null,
       "genre": "non_biblical",
-      "subgenre": "liturgy_mahzor"
+      "subgenre": "liturgy_mahzor",
+      "layout_status": "estimated",
+      "holdout_selection_provenance": {
+        "selected_by": "manuscripts-genizah v5.1 Step 3 curation agent (selected from OPenn 0047 catalog before any holdout HTR inference or evaluation)",
+        "selected_date": "2026-04-18",
+        "drafted_date": "2026-04-18",
+        "selection_timing": "pre_run_before_holdout_eval",
+        "holdout_evaluated_yet": false,
+        "selection_criteria": "Non-biblical Italian square Mahzor selected from BL OPenn 0047 to complete 4/4 tradition coverage in frozen clean_holdout while increasing non-biblical representation; isolated at manuscript_id level from clean_eval.",
+        "contamination_policy": "Clean for MiDRASH_Gen_01, BiblIA_01, and rediscover_codex_biblia_ft."
+      }
     }
   ],
   "gt_governance_note": "All 27 current GT files (22 clean_eval + 5 clean_holdout) are marked draft_agent_gt until a human scholar signs off via benchmarks/review_packs/<folio_id>/review_disagreements.html (disagreements + 10% full-line audit). Until verified_by is populated, all CER/WER/Silent Error metrics are labeled 'מול טיוטה (draft_agent_gt)'.",
@@ -843,5 +897,11 @@
       "frozen_holdout_gt_lines": 215,
       "frozen_holdout_status": "4 of 4 frozen clean_holdout traditions now have draft_agent_gt (215/215 queued lines = 100%: Ashkenazi BL Add MS 15282 f.181r 90 lines, Sephardi BL Or 2626 f.94r 46 lines, Italian BL Add MS 26955 f.30r 16 lines, Oriental/Yemenite BL Or 2348 f.80r 48 lines + Genizah T-S E1.1 15 lines); human scholar sign-off via review packs remains required before Stage 6 final gating."
     }
+  },
+  "holdout_governance": {
+    "selection_policy": "All 5 clean_holdout folios were selected BEFORE any holdout model evaluation run (pre_run_before_holdout_eval). Four folios (bl-add-15282-181r, bl-or-2626-94r, bl-or-2348-80r, ts-e1-1) were pre-registered in Stage 1 on 2026-04-12; bl-add-26955-30r (Italian Mahzor) was added on 2026-04-18 prior to any holdout inference to complete 4/4 tradition coverage.",
+    "midrash_exclusion_rule": "ts-e1-1 is tagged seen_for_midrash_only and is programmatically excluded by check_folio_contamination() in BOTH evaluate_predictions() and _score_engine_suite_against_gt() for MiDRASH_Gen_01, while remaining clean for non-Genizah models (BiblIA_01, rediscover_codex_biblia_ft).",
+    "holdout_evaluated_yet": false,
+    "freeze_status": "frozen_pending_human_scholar_signoff_before_stage6_final_gate"
   }
 }

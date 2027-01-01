@@ -15,7 +15,7 @@
     6397
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 52,
   "lines": [
     {
@@ -104,10 +104,10 @@
       "column": 1,
       "line_in_column": 10,
       "region_type": "Main",
-      "gt_text": "ביומא שביעאה ויצבע לבושוהי ויסחי ב ~",
-      "letters_len": 34,
+      "gt_text": "ביומא שביעאה ויצבע לבושוהי ויסחי ⟦ב⟧",
+      "letters_len": 32,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -142,10 +142,10 @@
       "column": 1,
       "line_in_column": 14,
       "region_type": "Main",
-      "gt_text": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ויש ~",
-      "letters_len": 38,
+      "gt_text": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ⟦ויש⟧",
+      "letters_len": 34,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -153,10 +153,10 @@
       "column": 1,
       "line_in_column": 15,
       "region_type": "Main",
-      "gt_text": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ ~",
-      "letters_len": 35,
+      "gt_text": "וישתיצי אנשא ההוא מגו קהלא ארי ית ⟦מ⟧",
+      "letters_len": 33,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -164,9 +164,13 @@
       "column": 1,
       "line_in_column": 16,
       "region_type": "Main",
-      "gt_text": "מקדשא דיי סאיב מי אדיותא לא אזדריקו",
-      "letters_len": 35,
-      "diplomatic_marks": []
+      "gt_text": "מקדשא ד[שם:יוי] סאיב מי אדיותא לא אזדריקו",
+      "letters_len": 33,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יוי"
+      ],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: מקדשא דיי סאיב מי אדיותא לא אזדריקו)"
     },
     {
       "reading_order": 17,
@@ -200,10 +204,10 @@
       "column": 1,
       "line_in_column": 20,
       "region_type": "Main",
-      "gt_text": "מי אדיותא יצבע לבושוהי ודיקרב במי א ~",
-      "letters_len": 35,
+      "gt_text": "מי אדיותא יצבע לבושוהי ודיקרב במי ⟦א⟧",
+      "letters_len": 33,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -229,10 +233,10 @@
       "column": 1,
       "line_in_column": 23,
       "region_type": "Main",
-      "gt_text": "עד הערב וכל דיקרב ביה מסאבא יהי מס ~",
-      "letters_len": 34,
+      "gt_text": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מס⟧",
+      "letters_len": 31,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -294,10 +298,10 @@
       "column": 2,
       "line_in_column": 4,
       "region_type": "Main",
-      "gt_text": "ויקהלו על משה ועל אהרן ולא הוו מיא לכ ~",
-      "letters_len": 37,
+      "gt_text": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לכ⟧",
+      "letters_len": 34,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -343,10 +347,11 @@
       "column": 2,
       "line_in_column": 9,
       "region_type": "Main",
-      "gt_text": "קדם יי ולמה הבאתם את קהל יהוה אל ה ~",
-      "letters_len": 34,
+      "gt_text": "קדם [שם:יי] ולמה הבאתם את קהל יהוה אל ⟦ה⟧",
+      "letters_len": 29,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "DIVINE_NAME:יי",
+        "ANTICIPATION"
       ]
     },
     {
@@ -363,13 +368,16 @@
       "column": 2,
       "line_in_column": 11,
       "region_type": "Main",
-      "gt_text": "{לא} אתיתון ית קהלא דיי למדברא הדין לי ~",
-      "letters_len": 36,
+      "gt_text": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦לי⟧",
+      "letters_len": 31,
       "diplomatic_marks": [
         "DEL_OPEN",
         "DEL_CLOSE",
-        "LINEFILLER"
-      ]
+        "DIVINE_NAME:יוי",
+        "ANTICIPATION"
+      ],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: {לא} אתיתון ית קהלא דיי למדברא הדין לי ~)"
     },
     {
       "reading_order": 38,
@@ -468,18 +476,24 @@
       "column": 2,
       "line_in_column": 22,
       "region_type": "Main",
-      "gt_text": "אפיהון ואתגלי יקרא דיי להון",
-      "letters_len": 27,
-      "diplomatic_marks": []
+      "gt_text": "אפיהון ואתגלי יקרא ד[שם:יוי] להון",
+      "letters_len": 25,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יוי"
+      ],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: אפיהון ואתגלי יקרא דיי להון)"
     },
     {
       "reading_order": 49,
       "column": 2,
       "line_in_column": 23,
       "region_type": "Main",
-      "gt_text": "וידבר יהוה אל משה לאמר ומליל׳ קח את",
-      "letters_len": 34,
-      "diplomatic_marks": []
+      "gt_text": "וידבר יהוה אל משה לאמר ומלל׳ קח את",
+      "letters_len": 33,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: וידבר יהוה אל משה לאמר ומליל׳ קח את)"
     },
     {
       "reading_order": 50,
@@ -495,10 +509,10 @@
       "column": 2,
       "line_in_column": 25,
       "region_type": "Main",
-      "gt_text": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ~",
-      "letters_len": 37,
+      "gt_text": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧",
+      "letters_len": 33,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {

@@ -15,7 +15,7 @@
     6911
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 27,
   "lines": [
     {
@@ -23,9 +23,11 @@
       "column": 1,
       "line_in_column": 1,
       "region_type": "Main",
-      "gt_text": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר",
-      "letters_len": 56,
-      "diplomatic_marks": []
+      "gt_text": "התישים העקדים והטלאים ואת כל העזים הנקדות והטלאת כל אשר",
+      "letters_len": 55,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: התישים העקדים והטלאים ואת כל העזים הנקדות והטלאות כל אשר)"
     },
     {
       "reading_order": 2,
@@ -140,10 +142,10 @@
       "column": 1,
       "line_in_column": 14,
       "region_type": "Main",
-      "gt_text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו כת ~",
-      "letters_len": 57,
+      "gt_text": "עשה את כל הכבד הזה וירא יעקב את פני לבן והנה איננו עמו ⟦כת⟧",
+      "letters_len": 54,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -151,10 +153,10 @@
       "column": 1,
       "line_in_column": 15,
       "region_type": "Main",
-      "gt_text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ולמולד ~",
-      "letters_len": 55,
+      "gt_text": "כתמול שלשום ויאמר יהוה אל יעקב שוב אל ארץ אבותיך ⟦ולמולד⟧",
+      "letters_len": 48,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {

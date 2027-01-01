@@ -20,7 +20,7 @@
   "verified_date": null,
   "review_minutes": null,
   "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 90,
   "lines": [
     {
@@ -36,7 +36,8 @@
       ],
       "gt_text": "במספר שמת מבן",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 2,
@@ -51,7 +52,8 @@
       ],
       "gt_text": "עשרים שנה ומעל׳",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 3,
@@ -66,7 +68,8 @@
       ],
       "gt_text": "כל יצא צבא לבני",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 4,
@@ -81,7 +84,8 @@
       ],
       "gt_text": "יששכר תולדתהון",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 5,
@@ -96,7 +100,8 @@
       ],
       "gt_text": "לזרעיתהון לבית",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 6,
@@ -111,7 +116,8 @@
       ],
       "gt_text": "אבהתהון במניין",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 7,
@@ -126,7 +132,8 @@
       ],
       "gt_text": "שמהן מבר עשרין",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 8,
@@ -141,7 +148,8 @@
       ],
       "gt_text": "שנין ולעילא כל",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 9,
@@ -158,7 +166,8 @@
       "letters_len": 10,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 10,
@@ -175,7 +184,8 @@
       "letters_len": 11,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 11,
@@ -190,7 +200,8 @@
       ],
       "gt_text": "יששכר ארבעה",
       "letters_len": 11,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 12,
@@ -207,7 +218,8 @@
       "letters_len": 10,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 13,
@@ -224,7 +236,8 @@
       "letters_len": 10,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 14,
@@ -239,7 +252,8 @@
       ],
       "gt_text": "מנינהון לשבטא",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 15,
@@ -254,7 +268,8 @@
       ],
       "gt_text": "דיששכר חמשין",
       "letters_len": 12,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 16,
@@ -271,7 +286,8 @@
       "letters_len": 12,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 17,
@@ -286,7 +302,8 @@
       ],
       "gt_text": "וארבע מאה",
       "letters_len": 9,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 18,
@@ -301,7 +318,8 @@
       ],
       "gt_text": "לבני זבולן",
       "letters_len": 10,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 19,
@@ -316,7 +334,8 @@
       ],
       "gt_text": "תלדתם למשפחתם",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 20,
@@ -331,7 +350,8 @@
       ],
       "gt_text": "לבית אבתם במספר",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 21,
@@ -346,7 +366,8 @@
       ],
       "gt_text": "שמת מבן עשרים",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 22,
@@ -361,7 +382,8 @@
       ],
       "gt_text": "שנה ומעלה כל יצא",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 23,
@@ -376,7 +398,8 @@
       ],
       "gt_text": "צבא לבני זבולן",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 24,
@@ -391,7 +414,8 @@
       ],
       "gt_text": "תולדתהון לזרעיתה׳",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 25,
@@ -406,7 +430,8 @@
       ],
       "gt_text": "לבית אבהתהון במני׳",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 26,
@@ -421,7 +446,8 @@
       ],
       "gt_text": "שמהן מבר עשרי׳",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 27,
@@ -436,7 +462,8 @@
       ],
       "gt_text": "שנין ולעיל כל דנפי׳",
       "letters_len": 18,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 28,
@@ -451,7 +478,8 @@
       ],
       "gt_text": "חילא פקדיהם למט׳",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 29,
@@ -466,7 +494,8 @@
       ],
       "gt_text": "זבולן שבעה וחמשי׳",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 30,
@@ -481,7 +510,8 @@
       ],
       "gt_text": "אלף וארבע מאות",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 31,
@@ -496,7 +526,8 @@
       ],
       "gt_text": "מנינהון לשבטא",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 32,
@@ -511,7 +542,8 @@
       ],
       "gt_text": "דזבולן חמשי׳ ושבע",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 33,
@@ -526,7 +558,8 @@
       ],
       "gt_text": "אלפין וארבע מאה",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 34,
@@ -541,7 +574,8 @@
       ],
       "gt_text": "לבני יוסף",
       "letters_len": 9,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 35,
@@ -556,7 +590,8 @@
       ],
       "gt_text": "לבני אפרים תולדתם",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 36,
@@ -571,7 +606,8 @@
       ],
       "gt_text": "למשפחתם לבית",
       "letters_len": 12,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 37,
@@ -586,7 +622,8 @@
       ],
       "gt_text": "אבתם במספר שמת",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 38,
@@ -601,7 +638,8 @@
       ],
       "gt_text": "מבן עשרים שנה",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 39,
@@ -616,7 +654,8 @@
       ],
       "gt_text": "ומעלה כל יצא צבא",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 40,
@@ -631,7 +670,8 @@
       ],
       "gt_text": "לבני יוסף לבני אפרים",
       "letters_len": 20,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 41,
@@ -646,7 +686,8 @@
       ],
       "gt_text": "תולדתהון לזרעיתהו׳",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 42,
@@ -661,7 +702,8 @@
       ],
       "gt_text": "לבית אבהתהון במנין",
       "letters_len": 18,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 43,
@@ -676,7 +718,8 @@
       ],
       "gt_text": "שמהן מבר עשרין",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 44,
@@ -691,7 +734,8 @@
       ],
       "gt_text": "שנין ולעילא כל דנפי׳",
       "letters_len": 19,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 45,
@@ -706,7 +750,8 @@
       ],
       "gt_text": "חילא פקדיהם למט׳",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 46,
@@ -721,7 +766,8 @@
       ],
       "gt_text": "אפרים ארבעים אלף",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 47,
@@ -736,7 +782,8 @@
       ],
       "gt_text": "וחמש מאות מנינהו׳",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 48,
@@ -751,7 +798,8 @@
       ],
       "gt_text": "לשבטא דאפרים",
       "letters_len": 12,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 49,
@@ -766,7 +814,8 @@
       ],
       "gt_text": "ארבעין אלפין וחמש",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 50,
@@ -781,7 +830,8 @@
       ],
       "gt_text": "מאה",
       "letters_len": 3,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 51,
@@ -796,7 +846,8 @@
       ],
       "gt_text": "לבני בנימן תולדתם",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 52,
@@ -811,7 +862,8 @@
       ],
       "gt_text": "למשפחתם לבית",
       "letters_len": 12,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 53,
@@ -826,7 +878,8 @@
       ],
       "gt_text": "אבתם במספר שמות",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 54,
@@ -841,7 +894,8 @@
       ],
       "gt_text": "מבן עשרים שנה",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 55,
@@ -856,7 +910,8 @@
       ],
       "gt_text": "ומעלה כל יצא צבא",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 56,
@@ -871,7 +926,8 @@
       ],
       "gt_text": "לבני מנשה תולדתהון",
       "letters_len": 18,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 57,
@@ -886,7 +942,8 @@
       ],
       "gt_text": "לזרעיתהון לבית",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 58,
@@ -903,7 +960,8 @@
       "letters_len": 13,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 59,
@@ -918,7 +976,8 @@
       ],
       "gt_text": "שמהן מבר עשרין",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 60,
@@ -933,7 +992,8 @@
       ],
       "gt_text": "שנין ולעילא כל",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 61,
@@ -948,7 +1008,8 @@
       ],
       "gt_text": "דנפיק חילא פקדיהם",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 62,
@@ -963,7 +1024,8 @@
       ],
       "gt_text": "למטה מנשה שנים",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 63,
@@ -980,7 +1042,8 @@
       "letters_len": 10,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 64,
@@ -997,7 +1060,8 @@
       "letters_len": 14,
       "diplomatic_marks": [
         "LINEFILLER"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 65,
@@ -1012,7 +1076,8 @@
       ],
       "gt_text": "לשבטא דמנשה",
       "letters_len": 11,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 66,
@@ -1027,7 +1092,8 @@
       ],
       "gt_text": "תלתין ותרין אלפין",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 67,
@@ -1042,7 +1108,8 @@
       ],
       "gt_text": "ומאתן",
       "letters_len": 5,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 68,
@@ -1057,7 +1124,8 @@
       ],
       "gt_text": "לבני בנימן תולדתם",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 69,
@@ -1072,7 +1140,8 @@
       ],
       "gt_text": "למשפחתם לבית",
       "letters_len": 12,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 70,
@@ -1087,7 +1156,8 @@
       ],
       "gt_text": "אבתם במספר שמת",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 71,
@@ -1102,7 +1172,8 @@
       ],
       "gt_text": "מבן עשרים שנה",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 72,
@@ -1117,7 +1188,8 @@
       ],
       "gt_text": "ומעלה כל יצא צבא",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 73,
@@ -1132,7 +1204,8 @@
       ],
       "gt_text": "לבני בנימן תולדתהו׳",
       "letters_len": 18,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 74,
@@ -1147,7 +1220,8 @@
       ],
       "gt_text": "לזרעיתהון לבית",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 75,
@@ -1164,7 +1238,8 @@
       "letters_len": 13,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 76,
@@ -1179,7 +1254,8 @@
       ],
       "gt_text": "שמהן מבר עשרין",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 77,
@@ -1194,7 +1270,8 @@
       ],
       "gt_text": "שנין ולעילא כל",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 78,
@@ -1209,7 +1286,8 @@
       ],
       "gt_text": "דנפיק חילא פקדיה׳",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 79,
@@ -1224,7 +1302,8 @@
       ],
       "gt_text": "למטה בנימן חמשה",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 80,
@@ -1241,7 +1320,8 @@
       "letters_len": 10,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 81,
@@ -1258,7 +1338,8 @@
       "letters_len": 10,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 82,
@@ -1273,7 +1354,8 @@
       ],
       "gt_text": "מנינהון לשבטא",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 83,
@@ -1288,7 +1370,8 @@
       ],
       "gt_text": "דבנימן תלתין וחמש",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 84,
@@ -1303,7 +1386,8 @@
       ],
       "gt_text": "אלפין וארבע מאה",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 85,
@@ -1318,7 +1402,8 @@
       ],
       "gt_text": "לבני דן",
       "letters_len": 7,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 86,
@@ -1333,7 +1418,8 @@
       ],
       "gt_text": "תולדתם למשפחתם",
       "letters_len": 14,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 87,
@@ -1348,7 +1434,8 @@
       ],
       "gt_text": "לבית אבתם במספר",
       "letters_len": 15,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 88,
@@ -1363,7 +1450,8 @@
       ],
       "gt_text": "שמת מבן עשרים",
       "letters_len": 13,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 89,
@@ -1378,7 +1466,8 @@
       ],
       "gt_text": "שנה ומעלה כל יצא",
       "letters_len": 16,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 90,
@@ -1393,7 +1482,10 @@
       ],
       "gt_text": "צבא לבני דן תולדת׳",
       "letters_len": 17,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     }
-  ]
+  ],
+  "layout_status": "estimated",
+  "bbox_source": "estimated_column_grid_for_review_crops_only"
 }

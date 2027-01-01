@@ -24,17 +24,25 @@
         "x": 1412,
         "y": 1213
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1213,968,391/968,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1213,968,391/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L048",
       "line_in_column": 6,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L049",
-      "next_line_start": "ולמטה יחבר אותו",
+      "next_line_start_crop_region": {
+        "h": 186,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 472,
+        "x": 1901,
+        "y": 1421
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1901,1421,472,186/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "כתפות וחובר זו לזו במחט"
+          "text": "כתיפית וחובר זו לוו במחט"
         },
         {
           "option_id": "opt_b",
@@ -42,10 +50,6 @@
         },
         {
           "option_id": "opt_c",
-          "text": "כתיפית וחובר זו לוו במחט"
-        },
-        {
-          "option_id": "opt_d",
           "text": "כתיפות וחובר זו לזו ביוחט"
         }
       ],
@@ -69,13 +73,21 @@
         "x": 2521,
         "y": 4780
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2521,4780,1001,405/1001,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2521,4780,1001,405/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L040",
       "line_in_column": 40,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L041",
-      "next_line_start": "האצילים שקורין קודש",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 500,
+        "x": 2999,
+        "y": 4984
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2999,4984,500,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -110,13 +122,21 @@
         "x": 2528,
         "y": 1842
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1842,1001,406/1001,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1842,1001,406/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L011",
       "line_in_column": 11,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L012",
-      "next_line_start": "לעשות את פתילי",
+      "next_line_start_crop_region": {
+        "h": 218,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 3025,
+        "y": 2036
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3025,2036,495,218/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -147,13 +167,21 @@
         "x": 335,
         "y": 2532
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2532,921,407/921,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2532,921,407/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L103",
       "line_in_column": 20,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L104",
-      "next_line_start": "לערקסייות שקורין אינצ",
+      "next_line_start_crop_region": {
+        "h": 182,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 439,
+        "x": 801,
+        "y": 2748
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/801,2748,439,182/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -192,13 +220,21 @@
         "x": 1412,
         "y": 2322
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2322,968,427/968,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2322,968,427/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L059",
       "line_in_column": 17,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L060",
-      "next_line_start": "ויחברנו כתולדותם כסדר",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 486,
+        "x": 1888,
+        "y": 2541
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1888,2541,486,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -233,13 +269,21 @@
         "x": 2528,
         "y": 3961
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3961,994,391/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3961,994,391/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L032",
       "line_in_column": 32,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L033",
-      "next_line_start": "זקפות והולכות כנגד",
+      "next_line_start_crop_region": {
+        "h": 159,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 491,
+        "x": 2997,
+        "y": 4186
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2997,4186,491,159/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -278,13 +322,21 @@
         "x": 321,
         "y": 4035
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,4035,924,414/924,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,4035,924,414/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L118",
       "line_in_column": 35,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L119",
-      "next_line_start": "עם האפוד וכתב",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 385,
+        "x": 805,
+        "y": 4242
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/805,4242,385,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -323,13 +375,21 @@
         "x": 2528,
         "y": 3858
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3858,994,405/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3858,994,405/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L031",
       "line_in_column": 31,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L032",
-      "next_line_start": "כמו שמפורש בעינין",
+      "next_line_start_crop_region": {
+        "h": 198,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 2993,
+        "y": 4065
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2993,4065,495,198/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -368,13 +428,21 @@
         "x": 335,
         "y": 3545
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3545,910,386/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3545,910,386/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L113",
       "line_in_column": 30,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L114",
-      "next_line_start": "כי בפרשת החשן",
+      "next_line_start_crop_region": {
+        "h": 165,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 161,
+        "x": 1029,
+        "y": 3764
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1029,3764,161,165/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -409,7 +477,7 @@
         "x": 2524,
         "y": 4975
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2524,4975,998,559/998,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2524,4975,998,559/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L042",
       "line_in_column": 42,
@@ -452,13 +520,21 @@
         "x": 335,
         "y": 2922
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2922,910,518/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2922,910,518/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L110",
       "line_in_column": 27,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L111",
-      "next_line_start": "ואין תעשה האמור",
+      "next_line_start_crop_region": {
+        "h": 200,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 313,
+        "x": 685,
+        "y": 3241
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/685,3241,313,200/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -493,13 +569,21 @@
         "x": 2528,
         "y": 2673
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2673,994,392/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2673,994,392/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L019",
       "line_in_column": 19,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L020",
-      "next_line_start": "יהיה לו וג",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 3015,
+        "y": 2867
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3015,2867,495,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -530,13 +614,21 @@
         "x": 1412,
         "y": 3941
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3941,964,403/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3941,964,403/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L073",
       "line_in_column": 31,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L074",
-      "next_line_start": "וכן חרש עצים",
+      "next_line_start_crop_region": {
+        "h": 156,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 481,
+        "x": 1872,
+        "y": 4182
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1872,4182,481,156/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -567,13 +659,21 @@
         "x": 1412,
         "y": 1339
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1339,968,383/968,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1339,968,383/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L049",
       "line_in_column": 7,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L050",
-      "next_line_start": "ולא יארגם עמו",
+      "next_line_start_crop_region": {
+        "h": 210,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 479,
+        "x": 1895,
+        "y": 1516
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1895,1516,479,210/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -612,13 +712,21 @@
         "x": 2528,
         "y": 497
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,497,1001,533/1001,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,497,1001,533/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L001",
       "line_in_column": 1,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L002",
-      "next_line_start": "דקין וקוצצין מהן",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 502,
+        "x": 3025,
+        "y": 818
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3025,818,502,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -657,13 +765,21 @@
         "x": 2528,
         "y": 3546
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3546,994,409/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3546,994,409/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L028",
       "line_in_column": 28,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L029",
-      "next_line_start": "כנגד החזה ועל",
+      "next_line_start_crop_region": {
+        "h": 213,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 497,
+        "x": 2998,
+        "y": 3742
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2998,3742,497,213/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -698,13 +814,21 @@
         "x": 2524,
         "y": 4890
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2524,4890,998,438/998,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2524,4890,998,438/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L041",
       "line_in_column": 41,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L042",
-      "next_line_start": "לא יחגרו ביזע",
+      "next_line_start_crop_region": {
+        "h": 258,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 513,
+        "x": 3001,
+        "y": 5078
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3001,5078,513,258/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -743,13 +867,21 @@
         "x": 2528,
         "y": 1620
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1620,1001,526/1001,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1620,1001,526/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L010",
       "line_in_column": 10,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L011",
-      "next_line_start": "פחי הזהב וקצץ",
+      "next_line_start_crop_region": {
+        "h": 181,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 498,
+        "x": 3029,
+        "y": 1957
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3029,1957,498,181/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -780,13 +912,21 @@
         "x": 303,
         "y": 4667
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4667,942,402/942,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4667,942,402/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L124",
       "line_in_column": 41,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L125",
-      "next_line_start": "הדין ועל עיוות",
+      "next_line_start_crop_region": {
+        "h": 170,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 283,
+        "x": 914,
+        "y": 4890
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/914,4890,283,170/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -825,13 +965,21 @@
         "x": 335,
         "y": 4145
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4145,910,416/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4145,910,416/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L119",
       "line_in_column": 36,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L120",
-      "next_line_start": "לומר המשבצת הללו",
+      "next_line_start_crop_region": {
+        "h": 213,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 369,
+        "x": 831,
+        "y": 4348
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/831,4348,369,213/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -870,13 +1018,21 @@
         "x": 1412,
         "y": 1835
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1835,964,371/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1835,964,371/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L054",
       "line_in_column": 12,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L055",
-      "next_line_start": "בשפת סינר היא",
+      "next_line_start_crop_region": {
+        "h": 156,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 474,
+        "x": 1896,
+        "y": 2046
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1896,2046,474,156/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -911,13 +1067,21 @@
         "x": 1412,
         "y": 4589
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4589,964,384/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4589,964,384/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L079",
       "line_in_column": 37,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L080",
-      "next_line_start": "בתוכן כמו שחורצין",
+      "next_line_start_crop_region": {
+        "h": 164,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 460,
+        "x": 1884,
+        "y": 4806
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1884,4806,460,164/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -956,13 +1120,21 @@
         "x": 2517,
         "y": 4462
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4462,1005,416/1005,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4462,1005,416/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L037",
       "line_in_column": 37,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L038",
-      "next_line_start": "קצות רחבו של",
+      "next_line_start_crop_region": {
+        "h": 187,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 507,
+        "x": 2989,
+        "y": 4687
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2989,4687,507,187/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1001,7 +1173,7 @@
         "x": 1387,
         "y": 4982
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4982,989,538/989,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4982,989,538/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L083",
       "line_in_column": 41,
@@ -1044,13 +1216,21 @@
         "x": 1412,
         "y": 2853
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2853,964,404/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2853,964,404/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L064",
       "line_in_column": 22,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L065",
-      "next_line_start": "שכך הוא כתוב",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 485,
+        "x": 1879,
+        "y": 3055
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1879,3055,485,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1089,13 +1269,21 @@
         "x": 2528,
         "y": 2039
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2039,994,387/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2039,994,387/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L013",
       "line_in_column": 13,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L014",
-      "next_line_start": "וג למדנו שחוט",
+      "next_line_start_crop_region": {
+        "h": 170,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 497,
+        "x": 3016,
+        "y": 2251
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3016,2251,497,170/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1134,13 +1322,21 @@
         "x": 1412,
         "y": 697
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,697,975,408/975,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,697,975,408/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L044",
       "line_in_column": 2,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L045",
-      "next_line_start": "ממתניהם אלא כנגד",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 471,
+        "x": 1906,
+        "y": 904
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1906,904,471,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1179,13 +1375,21 @@
         "x": 2528,
         "y": 3461
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3461,994,393/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3461,994,393/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L027",
       "line_in_column": 27,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L028",
-      "next_line_start": "כתפותיו עד שנקפלות",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 497,
+        "x": 3002,
+        "y": 3647
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3002,3647,497,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1224,13 +1428,21 @@
         "x": 335,
         "y": 3760
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3760,910,380/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3760,910,380/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L115",
       "line_in_column": 32,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L116",
-      "next_line_start": "קביעתן ולא נתכוין",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 453,
+        "x": 760,
+        "y": 3936
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/760,3936,453,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1265,13 +1477,21 @@
         "x": 1412,
         "y": 3848
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3848,964,414/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3848,964,414/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L072",
       "line_in_column": 30,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L073",
-      "next_line_start": "לפיכך הוא נקוד",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 483,
+        "x": 1873,
+        "y": 4066
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1873,4066,483,192/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1306,13 +1526,21 @@
         "x": 1412,
         "y": 2541
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2541,964,414/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2541,964,414/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L061",
       "line_in_column": 19,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L062",
-      "next_line_start": "ויהודה דן ונפתלי",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 487,
+        "x": 1884,
+        "y": 2761
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1884,2761,487,192/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1351,13 +1579,21 @@
         "x": 2528,
         "y": 1227
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1227,994,510/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1227,994,510/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L007",
       "line_in_column": 7,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L008",
-      "next_line_start": "וכן מפורש",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 492,
+        "x": 3011,
+        "y": 1416
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3011,1416,492,342/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1388,13 +1624,21 @@
         "x": 2528,
         "y": 824
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,824,1001,377/1001,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,824,1001,377/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L003",
       "line_in_column": 3,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L004",
-      "next_line_start": "חוטין של תכלת",
+      "next_line_start_crop_region": {
+        "h": 181,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 499,
+        "x": 3025,
+        "y": 1022
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3025,1022,499,181/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1425,13 +1669,21 @@
         "x": 2517,
         "y": 4683
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4683,1005,391/1005,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4683,1005,391/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L039",
       "line_in_column": 39,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L040",
-      "next_line_start": "כהן וגובהן עד",
+      "next_line_start_crop_region": {
+        "h": 170,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 501,
+        "x": 2991,
+        "y": 4897
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2991,4897,501,170/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1466,13 +1718,21 @@
         "x": 2528,
         "y": 2155
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2155,994,391/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2155,994,391/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L014",
       "line_in_column": 14,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L015",
-      "next_line_start": "שזור עם כל",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 499,
+        "x": 3011,
+        "y": 2348
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3011,2348,499,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1511,13 +1771,21 @@
         "x": 321,
         "y": 3938
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,3938,924,409/924,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,3938,924,409/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L117",
       "line_in_column": 34,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L118",
-      "next_line_start": "המשבצת שצוה לעשות",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 355,
+        "x": 833,
+        "y": 4147
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/833,4147,355,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1556,13 +1824,21 @@
         "x": 2528,
         "y": 1298
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1298,994,664/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1298,994,664/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L008",
       "line_in_column": 8,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L009",
-      "next_line_start": "במסכת יומא",
+      "next_line_start_crop_region": {
+        "h": 369,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 502,
+        "x": 3015,
+        "y": 1597
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3015,1597,502,369/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1597,13 +1873,21 @@
         "x": 1412,
         "y": 2041
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2041,964,365/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2041,964,365/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L056",
       "line_in_column": 14,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L057",
-      "next_line_start": "מעשה חשב ומחמשת",
+      "next_line_start_crop_region": {
+        "h": 164,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 481,
+        "x": 1890,
+        "y": 2238
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1890,2238,481,164/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1642,13 +1926,21 @@
         "x": 328,
         "y": 4463
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/328,4463,917,411/917,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/328,4463,917,411/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L122",
       "line_in_column": 39,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L123",
-      "next_line_start": "שני משבצות הללו",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 175,
+        "x": 597,
+        "y": 4670
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/597,4670,175,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1683,13 +1975,21 @@
         "x": 1412,
         "y": 4072
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4072,964,380/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4072,964,380/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L074",
       "line_in_column": 32,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L075",
-      "next_line_start": "של עצים וכן",
+      "next_line_start_crop_region": {
+        "h": 198,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 485,
+        "x": 1868,
+        "y": 4261
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1868,4261,485,198/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1724,13 +2024,21 @@
         "x": 1412,
         "y": 3753
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3753,964,397/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3753,964,397/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L071",
       "line_in_column": 29,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L072",
-      "next_line_start": "דבוק הוא לתיבה",
+      "next_line_start_crop_region": {
+        "h": 218,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 488,
+        "x": 1868,
+        "y": 3937
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1868,3937,488,218/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1761,13 +2069,21 @@
         "x": 2507,
         "y": 4360
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4360,1015,420/1015,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4360,1015,420/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L036",
       "line_in_column": 36,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L037",
-      "next_line_start": "קצותיו אל שתי",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 396,
+        "x": 2900,
+        "y": 4570
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2900,4570,396,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1802,13 +2118,21 @@
         "x": 1412,
         "y": 811
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,811,971,493/971,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,811,971,493/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L045",
       "line_in_column": 3,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L046",
-      "next_line_start": "תנחומא",
+      "next_line_start_crop_region": {
+        "h": 326,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 403,
+        "x": 1930,
+        "y": 998
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1930,998,403,326/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1847,13 +2171,21 @@
         "x": 1412,
         "y": 2650
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2650,964,399/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2650,964,399/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L062",
       "line_in_column": 20,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L063",
-      "next_line_start": "ועל השנית גד",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 488,
+        "x": 1883,
+        "y": 2849
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1883,2849,488,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1888,7 +2220,7 @@
         "x": 335,
         "y": 4884
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4884,910,504/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4884,910,504/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L126",
       "line_in_column": 43,
@@ -1919,13 +2251,21 @@
         "x": 1398,
         "y": 3542
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1398,3542,978,495/978,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1398,3542,978,495/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L070",
       "line_in_column": 28,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L071",
-      "next_line_start": "אומן של אבנים",
+      "next_line_start_crop_region": {
+        "h": 187,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 481,
+        "x": 1868,
+        "y": 3853
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1868,3853,481,187/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1956,13 +2296,21 @@
         "x": 2528,
         "y": 2866
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2866,994,399/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2866,994,399/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L021",
       "line_in_column": 21,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L022",
-      "next_line_start": "צמודה לו מלמעלה",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 493,
+        "x": 3006,
+        "y": 3063
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3006,3063,493,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2001,13 +2349,21 @@
         "x": 2528,
         "y": 3264
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3264,994,380/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3264,994,380/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L025",
       "line_in_column": 25,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L026",
-      "next_line_start": "רצועות רחבות אחת",
+      "next_line_start_crop_region": {
+        "h": 176,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 497,
+        "x": 2998,
+        "y": 3466
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2998,3466,497,176/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2042,25 +2398,29 @@
         "x": 2528,
         "y": 3645
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3645,994,400/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3645,994,400/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L029",
       "line_in_column": 29,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L030",
-      "next_line_start": "לטבעות החשן נאחזין",
+      "next_line_start_crop_region": {
+        "h": 176,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 492,
+        "x": 2993,
+        "y": 3862
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2993,3862,492,176/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "כנגד החזה ועל ידי חיברן"
+          "text": "מגד החזה ועל ידי חיבורן"
         },
         {
           "option_id": "opt_b",
           "text": "כנגד החזה ועל ידי חיבורן"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "מגד החזה ועל ידי חיבורן"
         }
       ],
       "review_id": "rev_00028",
@@ -2083,13 +2443,21 @@
         "x": 1412,
         "y": 3060
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3060,964,389/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3060,964,389/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L066",
       "line_in_column": 24,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L067",
-      "next_line_start": "אותיות בכל אחת",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 453,
+        "x": 1901,
+        "y": 3252
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1901,3252,453,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2124,13 +2492,21 @@
         "x": 335,
         "y": 2430
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2430,921,419/921,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2430,921,419/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L102",
       "line_in_column": 19,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L103",
-      "next_line_start": "לבורת אלא כאותן",
+      "next_line_start_crop_region": {
+        "h": 235,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 437,
+        "x": 814,
+        "y": 2622
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/814,2622,437,235/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2161,13 +2537,21 @@
         "x": 2528,
         "y": 682
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,682,1001,441/1001,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,682,1001,441/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L002",
       "line_in_column": 2,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L003",
-      "next_line_start": "וטוין חוט של",
+      "next_line_start_crop_region": {
+        "h": 165,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 3025,
+        "y": 950
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3025,950,495,165/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2206,13 +2590,21 @@
         "x": 1412,
         "y": 2235
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2235,968,395/968,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2235,968,395/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L058",
       "line_in_column": 16,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L059",
-      "next_line_start": "ארוג ולא יארגנו",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 487,
+        "x": 1891,
+        "y": 2427
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1891,2427,487,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2251,13 +2643,21 @@
         "x": 1412,
         "y": 3169
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3169,964,460/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,3169,964,460/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L067",
       "line_in_column": 25,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L068",
-      "next_line_start": "מיסוד של ר",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 483,
+        "x": 1870,
+        "y": 3333
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1870,3333,483,314/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2296,13 +2696,21 @@
         "x": 1412,
         "y": 1943
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1943,964,358/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1943,964,358/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L055",
       "line_in_column": 13,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L056",
-      "next_line_start": "כמעשהו כיריעת הסינר",
+      "next_line_start_crop_region": {
+        "h": 186,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 474,
+        "x": 1896,
+        "y": 2120
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1896,2120,474,186/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2341,13 +2749,21 @@
         "x": 1398,
         "y": 3327
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1398,3327,978,629/978,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1398,3327,978,629/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L069",
       "line_in_column": 27,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L070",
-      "next_line_start": "מעשה חרש אבן",
+      "next_line_start_crop_region": {
+        "h": 170,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 487,
+        "x": 1866,
+        "y": 3756
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1866,3756,487,170/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2378,13 +2794,21 @@
         "x": 335,
         "y": 521
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,521,910,492/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,521,910,492/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L084",
       "line_in_column": 1,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L085",
-      "next_line_start": "במשבצת זהב שעושה",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 364,
+        "x": 848,
+        "y": 807
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/848,807,364,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2423,13 +2847,21 @@
         "x": 1412,
         "y": 4485
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4485,964,395/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4485,964,395/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L078",
       "line_in_column": 36,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L079",
-      "next_line_start": "בעיזקן חרוצת האותיות",
+      "next_line_start_crop_region": {
+        "h": 181,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 478,
+        "x": 1875,
+        "y": 4699
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1875,4699,478,181/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2468,13 +2900,21 @@
         "x": 2528,
         "y": 4071
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,4071,994,393/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,4071,994,393/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L033",
       "line_in_column": 33,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L034",
-      "next_line_start": "ושתי אבני השהם",
+      "next_line_start_crop_region": {
+        "h": 213,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 2993,
+        "y": 4259
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2993,4259,495,213/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2513,13 +2953,21 @@
         "x": 1412,
         "y": 2759
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2759,964,381/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2759,964,381/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L063",
       "line_in_column": 21,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L064",
-      "next_line_start": "זבולון יוסף ובנימין",
+      "next_line_start_crop_region": {
+        "h": 175,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 483,
+        "x": 1884,
+        "y": 2960
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1884,2960,483,175/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2550,13 +2998,21 @@
         "x": 335,
         "y": 4240
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4240,910,425/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,4240,910,425/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L120",
       "line_in_column": 37,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L121",
-      "next_line_start": "לך לכשתעשה שרשרות",
+      "next_line_start_crop_region": {
+        "h": 198,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 195,
+        "x": 652,
+        "y": 4464
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/652,4464,195,198/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2591,13 +3047,21 @@
         "x": 2528,
         "y": 2245
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2245,994,407/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2245,994,407/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L015",
       "line_in_column": 15,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L016",
-      "next_line_start": "חשב כבר פירשתי",
+      "next_line_start_crop_region": {
+        "h": 213,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 499,
+        "x": 3018,
+        "y": 2440
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3018,2440,499,213/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2636,13 +3100,21 @@
         "x": 2528,
         "y": 2556
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2556,994,402/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2556,994,402/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L018",
       "line_in_column": 18,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L019",
-      "next_line_start": "לזה שתי כתפות",
+      "next_line_start_crop_region": {
+        "h": 176,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 3018,
+        "y": 2778
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3018,2778,495,176/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2677,13 +3149,21 @@
         "x": 1412,
         "y": 2954
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2954,964,401/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2954,964,401/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L065",
       "line_in_column": 23,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L066",
-      "next_line_start": "תולדתו עשרים וחמשה",
+      "next_line_start_crop_region": {
+        "h": 175,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 481,
+        "x": 1883,
+        "y": 3174
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1883,3174,481,175/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2722,13 +3202,21 @@
         "x": 303,
         "y": 4563
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4563,942,403/942,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4563,942,403/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L123",
       "line_in_column": 40,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L124",
-      "next_line_start": "המשפט שמכפר על",
+      "next_line_start_crop_region": {
+        "h": 223,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 256,
+        "x": 558,
+        "y": 4746
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/558,4746,256,223/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2759,13 +3247,21 @@
         "x": 1412,
         "y": 1727
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1727,964,391/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1727,964,391/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L053",
       "line_in_column": 11,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L054",
-      "next_line_start": "ומקשטו אשר עליו",
+      "next_line_start_crop_region": {
+        "h": 181,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 480,
+        "x": 1891,
+        "y": 1939
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1891,1939,480,181/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2804,13 +3300,21 @@
         "x": 335,
         "y": 2631
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2631,921,406/921,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2631,921,406/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L104",
       "line_in_column": 21,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L105",
-      "next_line_start": "אינצינשיירש בלשון לעז",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 226,
+        "x": 593,
+        "y": 2837
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/593,2837,226,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2849,29 +3353,37 @@
         "x": 1387,
         "y": 4900
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4900,989,428/989,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4900,989,428/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L082",
       "line_in_column": 40,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L083",
-      "next_line_start": "מין בשמות מוסבות",
+      "next_line_start_crop_region": {
+        "h": 240,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 500,
+        "x": 1861,
+        "y": 5096
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1861,5096,500,240/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "כתב נבד ומפודש על שמות"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "כתב נצר ומפורש על שמות"
-        },
-        {
-          "option_id": "opt_c",
           "text": "כתב ניכר ומפורש על שמות"
         },
         {
-          "option_id": "opt_d",
+          "option_id": "opt_b",
           "text": "כתב נבר ומפורש על שאות"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "כתב נבד ומפודש על שמות"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "כתב נצר ומפורש על שמות"
         }
       ],
       "review_id": "rev_00081",
@@ -2894,13 +3406,21 @@
         "x": 2517,
         "y": 4573
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4573,1005,405/1005,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2517,4573,1005,405/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L038",
       "line_in_column": 38,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L039",
-      "next_line_start": "היה רחבו אלא",
+      "next_line_start_crop_region": {
+        "h": 207,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 502,
+        "x": 2990,
+        "y": 4774
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2990,4774,502,207/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2935,13 +3455,21 @@
         "x": 335,
         "y": 2744
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2744,910,317/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2744,910,317/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L105",
       "line_in_column": 22,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L106",
-      "next_line_start": "ונתת את שרשרות",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 221,
+        "x": 592,
+        "y": 2859
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/592,2859,221,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -2980,13 +3508,21 @@
         "x": 328,
         "y": 4350
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/328,4350,917,416/917,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/328,4350,917,416/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L121",
       "line_in_column": 38,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L122",
-      "next_line_start": "מוגבלות על החשן",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 451,
+        "x": 751,
+        "y": 4563
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/751,4563,451,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3021,13 +3557,21 @@
         "x": 1412,
         "y": 1018
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1018,968,500/968,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1018,968,500/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L047",
       "line_in_column": 5,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L048",
-      "next_line_start": "כתפות וחובר זו",
+      "next_line_start_crop_region": {
+        "h": 170,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 467,
+        "x": 1910,
+        "y": 1342
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1910,1342,467,170/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3066,29 +3610,33 @@
         "x": 1387,
         "y": 4805
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4805,989,373/989,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1387,4805,989,373/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L081",
       "line_in_column": 39,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L082",
-      "next_line_start": "כתב ניכר ומפורש",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 502,
+        "x": 1855,
+        "y": 4990
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1855,4990,502,192/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "טבעות שהן לחתום איגרות"
-        },
-        {
-          "option_id": "opt_b",
           "text": "טבעות שהן לחתום יויגדות"
         },
         {
-          "option_id": "opt_c",
-          "text": "טבעת שהן לחתום איגרות"
+          "option_id": "opt_b",
+          "text": "טבעות שהן לחתום יויגדום"
         },
         {
-          "option_id": "opt_d",
-          "text": "טבעות שהן לחתום יויגדום"
+          "option_id": "opt_c",
+          "text": "טבעות שהן לחתום איגרות"
         }
       ],
       "review_id": "rev_00080",
@@ -3111,13 +3659,21 @@
         "x": 2528,
         "y": 947
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,947,998,374/998,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,947,998,374/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L004",
       "line_in_column": 4,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L005",
-      "next_line_start": "זהב עם שש",
+      "next_line_start_crop_region": {
+        "h": 187,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 3022,
+        "y": 1135
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3022,1135,495,187/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3156,13 +3712,21 @@
         "x": 335,
         "y": 2326
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2326,914,404/914,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,2326,914,404/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L101",
       "line_in_column": 18,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L102",
-      "next_line_start": "וכפילים כאותן שעושין",
+      "next_line_start_crop_region": {
+        "h": 187,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 381,
+        "x": 855,
+        "y": 2540
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/855,2540,381,187/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3201,13 +3765,21 @@
         "x": 2528,
         "y": 3351
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3351,994,395/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3351,994,395/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L026",
       "line_in_column": 26,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L027",
-      "next_line_start": "כל כתף וכתף",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 501,
+        "x": 3002,
+        "y": 3548
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3002,3548,501,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3238,13 +3810,21 @@
         "x": 2528,
         "y": 3174
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3174,994,361/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3174,994,361/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L024",
       "line_in_column": 24,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L025",
-      "next_line_start": "שתי חתיכות כמין",
+      "next_line_start_crop_region": {
+        "h": 187,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 491,
+        "x": 2990,
+        "y": 3350
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2990,3350,491,187/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3275,13 +3855,21 @@
         "x": 2507,
         "y": 4176
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4176,1015,389/1015,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4176,1015,389/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L034",
       "line_in_column": 34,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L035",
-      "next_line_start": "בהם אחת בכל",
+      "next_line_start_crop_region": {
+        "h": 198,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 493,
+        "x": 2967,
+        "y": 4364
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2967,4364,493,198/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3316,13 +3904,21 @@
         "x": 303,
         "y": 4755
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4755,942,471/942,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/303,4755,942,471/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L125",
       "line_in_column": 42,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L126",
-      "next_line_start": "ומדרש אגדה",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 399,
+        "x": 803,
+        "y": 5028
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/803,5028,399,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3361,13 +3957,21 @@
         "x": 335,
         "y": 1312
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,1312,910,406/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,1312,910,406/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L091",
       "line_in_column": 8,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L092",
-      "next_line_start": "לפניו ויזכר צדקתם",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 283,
+        "x": 935,
+        "y": 1516
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/935,1516,283,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3394,13 +3998,21 @@
         "x": 1412,
         "y": 2123
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2123,964,384/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2123,964,384/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L057",
       "line_in_column": 15,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L058",
-      "next_line_start": "מינין וממנו יהיה",
+      "next_line_start_crop_region": {
+        "h": 182,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 488,
+        "x": 1886,
+        "y": 2327
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1886,2327,488,182/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3439,13 +4051,21 @@
         "x": 1412,
         "y": 4372
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4372,964,401/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4372,964,401/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L077",
       "line_in_column": 35,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L078",
-      "next_line_start": "כתרגומו כתב מפרש",
+      "next_line_start_crop_region": {
+        "h": 181,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 487,
+        "x": 1866,
+        "y": 4589
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1866,4589,487,181/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3484,13 +4104,21 @@
         "x": 335,
         "y": 3241
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3241,910,597/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3241,910,597/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L112",
       "line_in_column": 29,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L113",
-      "next_line_start": "לשון ציוי אלא",
+      "next_line_start_crop_region": {
+        "h": 175,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 181,
+        "x": 1005,
+        "y": 3659
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1005,3659,181,175/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3529,13 +4157,21 @@
         "x": 2528,
         "y": 2442
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2442,994,426/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2442,994,426/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L017",
       "line_in_column": 17,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L018",
-      "next_line_start": "צורות שני עבריה",
+      "next_line_start_crop_region": {
+        "h": 198,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 491,
+        "x": 3015,
+        "y": 2670
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3015,2670,491,198/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3574,13 +4210,21 @@
         "x": 2507,
         "y": 4261
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4261,1015,416/1015,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2507,4261,1015,416/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L035",
       "line_in_column": 35,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L036",
-      "next_line_start": "אל שתי קצותי",
+      "next_line_start_crop_region": {
+        "h": 219,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 411,
+        "x": 2918,
+        "y": 4461
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2918,4461,411,219/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3611,13 +4255,21 @@
         "x": 2528,
         "y": 3747
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3747,994,409/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3747,994,409/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L030",
       "line_in_column": 30,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L031",
-      "next_line_start": "מלפניו כנגד לבו",
+      "next_line_start_crop_region": {
+        "h": 198,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 495,
+        "x": 2990,
+        "y": 3961
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2990,3961,495,198/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3656,13 +4308,21 @@
         "x": 1412,
         "y": 1417
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1417,964,405/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1417,964,405/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L050",
       "line_in_column": 8,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L051",
-      "next_line_start": "לבד ואחר כך",
+      "next_line_start_crop_region": {
+        "h": 193,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 469,
+        "x": 1901,
+        "y": 1626
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1901,1626,469,193/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3701,13 +4361,21 @@
         "x": 321,
         "y": 3835
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,3835,924,398/924,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/321,3835,924,398/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L116",
       "line_in_column": 33,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L117",
-      "next_line_start": "להודיע מקצת צורך",
+      "next_line_start_crop_region": {
+        "h": 193,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 463,
+        "x": 754,
+        "y": 4037
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/754,4037,463,193/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3746,13 +4414,21 @@
         "x": 1412,
         "y": 1519
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1519,964,385/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1519,964,385/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L051",
       "line_in_column": 9,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L052",
-      "next_line_start": "וחשב אפודתו חגור",
+      "next_line_start_crop_region": {
+        "h": 175,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 481,
+        "x": 1890,
+        "y": 1726
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1890,1726,481,175/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3791,13 +4467,21 @@
         "x": 1412,
         "y": 514
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,514,975,494/975,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,514,975,494/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L043",
       "line_in_column": 1,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L044",
-      "next_line_start": "מאציליהם ולא למטה",
+      "next_line_start_crop_region": {
+        "h": 187,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 469,
+        "x": 1911,
+        "y": 814
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1911,814,469,187/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3836,13 +4520,21 @@
         "x": 2528,
         "y": 1132
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1132,994,400/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1132,994,400/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L006",
       "line_in_column": 6,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L007",
-      "next_line_start": "בשש וזהו עיקר",
+      "next_line_start_crop_region": {
+        "h": 213,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 488,
+        "x": 3021,
+        "y": 1320
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3021,1320,488,213/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3881,13 +4573,21 @@
         "x": 2528,
         "y": 2773
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2773,994,400/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2773,994,400/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L020",
       "line_in_column": 20,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L021",
-      "next_line_start": "וחשב האפוד היא",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 499,
+        "x": 3011,
+        "y": 2969
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3011,2969,499,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3922,13 +4622,21 @@
         "x": 1412,
         "y": 2426
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2426,968,427/968,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,2426,968,427/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L060",
       "line_in_column": 18,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L061",
-      "next_line_start": "שנולדו ראובן שמעון",
+      "next_line_start_crop_region": {
+        "h": 204,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 486,
+        "x": 1881,
+        "y": 2648
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1881,2648,486,204/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -3959,13 +4667,21 @@
         "x": 2528,
         "y": 2969
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2969,994,375/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,2969,994,375/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L022",
       "line_in_column": 22,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L023",
-      "next_line_start": "סינר של נשים",
+      "next_line_start_crop_region": {
+        "h": 159,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 366,
+        "x": 3099,
+        "y": 3177
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3099,3177,366,159/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -4004,13 +4720,21 @@
         "x": 1412,
         "y": 4263
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4263,964,415/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4263,964,415/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L076",
       "line_in_column": 34,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L077",
-      "next_line_start": "ופתוחים פתוחי חותם",
+      "next_line_start_crop_region": {
+        "h": 198,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 485,
+        "x": 1875,
+        "y": 4482
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1875,4482,485,198/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -4049,13 +4773,21 @@
         "x": 1409,
         "y": 4701
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1409,4701,967,370/967,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1409,4701,967,370/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L080",
       "line_in_column": 38,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L081",
-      "next_line_start": "טבעת שהן לחתום",
+      "next_line_start_crop_region": {
+        "h": 165,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 486,
+        "x": 1863,
+        "y": 4905
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1863,4905,486,165/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -4094,13 +4826,21 @@
         "x": 1412,
         "y": 1629
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1629,964,376/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,1629,964,376/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L052",
       "line_in_column": 10,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L053",
-      "next_line_start": "ידו הוא מאפדו",
+      "next_line_start_crop_region": {
+        "h": 165,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 479,
+        "x": 1895,
+        "y": 1838
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1895,1838,479,165/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -4139,13 +4879,21 @@
         "x": 2528,
         "y": 1021
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1021,998,408/998,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,1021,998,408/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L005",
       "line_in_column": 5,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L006",
-      "next_line_start": "ארגמן וכן בתולעת",
+      "next_line_start_crop_region": {
+        "h": 201,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 498,
+        "x": 3022,
+        "y": 1230
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3022,1230,498,201/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -4184,13 +4932,21 @@
         "x": 1412,
         "y": 4175
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4175,964,387/964,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1412,4175,964,387/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L075",
       "line_in_column": 33,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L076",
-      "next_line_start": "מעצד כל אלה",
+      "next_line_start_crop_region": {
+        "h": 186,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 483,
+        "x": 1870,
+        "y": 4374
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/1870,4374,483,186/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -4225,13 +4981,21 @@
         "x": 2528,
         "y": 3069
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3069,994,368/994,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/2528,3069,994,368/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L023",
       "line_in_column": 23,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L024",
-      "next_line_start": "כהן היו מחוברות",
+      "next_line_start_crop_region": {
+        "h": 171,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 492,
+        "x": 3000,
+        "y": 3267
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/3000,3267,492,171/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -4270,13 +5034,21 @@
         "x": 335,
         "y": 3660
       },
-      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3660,910,362/910,/0/default.jpg",
+      "crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/335,3660,910,362/full/0/default.jpg",
       "folio_id": "bsb-cod-hebr-5-1-72r",
       "line_id": "L114",
       "line_in_column": 31,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/full/full/0/default.jpg",
       "next_line_id": "L115",
-      "next_line_start": "ומצוה על עשיתן",
+      "next_line_start_crop_region": {
+        "h": 186,
+        "img_h": 6516,
+        "img_w": 4816,
+        "w": 202,
+        "x": 563,
+        "y": 3839
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036327_00152/563,3839,202,186/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",

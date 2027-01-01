@@ -15,7 +15,7 @@
     6874
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 60,
   "lines": [
     {
@@ -359,10 +359,10 @@
       "column": 2,
       "line_in_column": 8,
       "region_type": "Main",
-      "gt_text": "ובכל מלאכה ולחשב מחשבת לע ~",
-      "letters_len": 25,
+      "gt_text": "ובכל מלאכה ולחשב מחשבת ⟦לע⟧",
+      "letters_len": 22,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {

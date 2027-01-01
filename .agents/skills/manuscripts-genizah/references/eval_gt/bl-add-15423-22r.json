@@ -15,7 +15,7 @@
     6911
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 27,
   "lines": [
     {

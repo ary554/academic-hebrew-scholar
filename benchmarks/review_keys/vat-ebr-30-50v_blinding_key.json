@@ -107,7 +107,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וילדויך את יש׳ וידש ˙ ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמת׳",
         "MiDRASH_Gen_01": "וילךויך את יש׳ וירש. ויהי אחריכן באו בני מואב ובני עמון ועמהם מהעמת",
@@ -122,33 +122,29 @@
       "line_id": "L004",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
-          "rediscover_codex_biblia_ft": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם"
-        },
-        "opt_b": {
           "BiblIA_01": "על יחושפט וחדין ידו פרש צר על כל מחמדיה ˙ ונכתבח חטייה שלהם"
         },
-        "opt_c": {
-          "draft_agent_gt": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם"
+        "opt_b": {
+          "MiDRASH_Gen_01": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
+          "draft_agent_gt": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
+          "rediscover_codex_biblia_ft": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
-          "draft_agent_gt"
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "על יחושפט וחדין ידו פרש צר על כל מחמדיה ˙ ונכתבח חטייה שלהם",
         "MiDRASH_Gen_01": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
-        "draft_agent_gt": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם",
+        "draft_agent_gt": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם",
         "rediscover_codex_biblia_ft": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם"
       },
       "review_mode": "disagreement_only"
@@ -159,37 +155,33 @@
       "line_id": "L005",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לא קידמו"
+          "MiDRASH_Gen_01": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי . על דבר אשר לא קידמו",
+          "draft_agent_gt": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:ייי] על דבר אשר לא קידמו"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי . על דבר אשר לא קידמו"
+          "rediscover_codex_biblia_ft": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי˙ על דבר אשר לא קודמו ˙"
         },
         "opt_c": {
           "BiblIA_01": "בארבעה מקומות לא יבוא עמוני ומואבו בקהל ייי על דבר אשר לא קידמו ˙"
-        },
-        "opt_d": {
-          "rediscover_codex_biblia_ft": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי˙ על דבר אשר לא קודמו ˙"
         }
       },
       "option_sources": {
         "opt_a": [
+          "MiDRASH_Gen_01",
           "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
           "BiblIA_01"
-        ],
-        "opt_d": [
-          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בארבעה מקומות לא יבוא עמוני ומואבו בקהל ייי על דבר אשר לא קידמו ˙",
         "MiDRASH_Gen_01": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי . על דבר אשר לא קידמו",
-        "draft_agent_gt": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לא קידמו",
+        "draft_agent_gt": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל [שם:ייי] על דבר אשר לא קידמו",
         "rediscover_codex_biblia_ft": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי˙ על דבר אשר לא קודמו ˙"
       },
       "review_mode": "disagreement_only"
@@ -206,10 +198,10 @@
           "MiDRASH_Gen_01": "וכי לא קידמו ↑ יש בלחם ובמים . עמי זכר נא מה יעץ . למען דעת צדקות"
         },
         "opt_c": {
-          "draft_agent_gt": "וכי לא קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות"
+          "BiblIA_01": "וכי לאקידמו יש׳ בלחם ובמים עמי זכר נא מהיעץו ˙ למען דעת צדקות"
         },
         "opt_d": {
-          "BiblIA_01": "וכי לאקידמו יש׳ בלחם ובמים עמי זכר נא מהיעץו ˙ למען דעת צדקות"
+          "draft_agent_gt": "וכי לא קידמו <את בני> יש׳ בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות"
         }
       },
       "option_sources": {
@@ -220,10 +212,10 @@
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": true,
@@ -241,37 +233,33 @@
       "line_id": "L007",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "יי וכנגדן עמדו ארבעה נביאים וחותמו גזר דינם ואלו הן ישעיה וירמיה"
+          "BiblIA_01": "ייי ˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה",
+          "draft_agent_gt": "[שם:ייי] וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה"
         },
         "opt_b": {
-          "rediscover_codex_biblia_ft": "ייי˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואולו הן ישעיה וירמיה"
+          "MiDRASH_Gen_01": "ייי . וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואילו הן ישעיה וירמיה"
         },
         "opt_c": {
-          "BiblIA_01": "ייי ˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה"
-        },
-        "opt_d": {
-          "MiDRASH_Gen_01": "ייי . וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואילו הן ישעיה וירמיה"
+          "rediscover_codex_biblia_ft": "ייי˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואולו הן ישעיה וירמיה"
         }
       },
       "option_sources": {
         "opt_a": [
+          "BiblIA_01",
           "draft_agent_gt"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "BiblIA_01"
-        ],
-        "opt_d": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ייי ˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה",
         "MiDRASH_Gen_01": "ייי . וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואילו הן ישעיה וירמיה",
-        "draft_agent_gt": "יי וכנגדן עמדו ארבעה נביאים וחותמו גזר דינם ואלו הן ישעיה וירמיה",
+        "draft_agent_gt": "[שם:ייי] וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה",
         "rediscover_codex_biblia_ft": "ייי˙ וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואולו הן ישעיה וירמיה"
       },
       "review_mode": "disagreement_only"
@@ -282,26 +270,26 @@
       "line_id": "L008",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "יחזקאו׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ˙ ירמיה"
+          "MiDRASH_Gen_01": "יחזק א׳ וצפניה . ישעיה אמ׳ משא מואב כי בליל שורד עד מואב . ירמיה"
         },
         "opt_b": {
-          "BiblIA_01": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב : ירמיה",
-          "draft_agent_gt": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ירמיה"
+          "rediscover_codex_biblia_ft": "יחזקאו׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ˙ ירמיה"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "יחזק א׳ וצפניה . ישעיה אמ׳ משא מואב כי בליל שורד עד מואב . ירמיה"
+          "BiblIA_01": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב : ירמיה",
+          "draft_agent_gt": "יחזקא׳ וצפניה ישעיה אמ׳ משא מואב כי בליל שודד ער מואב ירמיה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "BiblIA_01",
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01",
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": true,
@@ -319,13 +307,13 @@
       "line_id": "L009",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "אמ׳ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ׳ והי תל׳ תל׳"
-        },
-        "opt_b": {
           "rediscover_codex_biblia_ft": "אמ׳ הנה ימים באים נאםייי והשמעתי על רבת בני עמון תרוע מלחמ והיתל [תל׳]"
         },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אמ׳ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ׳ והי תל׳ תל׳"
+        },
         "opt_c": {
-          "draft_agent_gt": "אמ׳ הנה ימים באים נאם יי והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל"
+          "draft_agent_gt": "אמ׳ הנה ימים באים נאם [שם:ייי] והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל"
         },
         "opt_d": {
           "BiblIA_01": "אמ׳ הנה ימים באים יאפיי והשמעתי על רבת בני עמון תרוע מלחמ והיתל תל׳]"
@@ -333,10 +321,10 @@
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
           "draft_agent_gt"
@@ -349,7 +337,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אמ׳ הנה ימים באים יאפיי והשמעתי על רבת בני עמון תרוע מלחמ והיתל תל׳]",
         "MiDRASH_Gen_01": "אמ׳ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ׳ והי תל׳ תל׳",
-        "draft_agent_gt": "אמ׳ הנה ימים באים נאם יי והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
+        "draft_agent_gt": "אמ׳ הנה ימים באים נאם [שם:ייי] והשמעתי על רבת בני עמון תרוע׳ מלחמ׳ והית׳ לתל",
         "rediscover_codex_biblia_ft": "אמ׳ הנה ימים באים נאםייי והשמעתי על רבת בני עמון תרוע מלחמ והיתל [תל׳]"
       },
       "review_mode": "disagreement_only"
@@ -360,33 +348,33 @@
       "line_id": "L010",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "שממ׳ ובנ׳ בא׳ תיצ׳ יחזקא׳ אמ׳ לבני קדם על בני עמון את׳ למור׳ למען לא <תזכר> {ישבו}"
+          "rediscover_codex_biblia_ft": "שממ׳ ובנ׳ בא תצ׳ ˙ יחזקא׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא יש׳בנ׳]"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "שממ׳ ובנ׳ בא׳ תצ׳ . יחזק א׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא ⟦ישבנ⟧"
-        },
-        "opt_c": {
           "BiblIA_01": "שממ ובנ׳ בא תצ׳ ˙ יחזקא׳ אמ לבני קדם לבני עמוןצת׳ למוד למעז לא ישבנ"
         },
+        "opt_c": {
+          "MiDRASH_Gen_01": "שממ׳ ובנ׳ בא׳ תצ׳ . יחזק א׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא ⟦ישבנ⟧"
+        },
         "opt_d": {
-          "rediscover_codex_biblia_ft": "שממ׳ ובנ׳ בא תצ׳ ˙ יחזקא׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא יש׳בנ׳]"
+          "draft_agent_gt": "שממ׳ ובנ׳ בא׳ תיצ׳ יחזקא׳ אמ׳ לבני קדם על בני עמון את׳ למור׳ למען לא <תזכר> {ישבו}"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שממ ובנ׳ בא תצ׳ ˙ יחזקא׳ אמ לבני קדם לבני עמוןצת׳ למוד למעז לא ישבנ",
         "MiDRASH_Gen_01": "שממ׳ ובנ׳ בא׳ תצ׳ . יחזק א׳ אמ׳ לבני קדם לבני עמון נת׳ למור׳ למען לא ⟦ישבנ⟧",
@@ -401,37 +389,37 @@
       "line_id": "L011",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "נעמון ⟦עיד⟧ בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני ייי צפניה אמ׳ לכן"
+          "draft_agent_gt": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני [שם:ייי] צפניה אמ׳ לכן"
         },
         "opt_b": {
-          "draft_agent_gt": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני יי צפניה אמ׳ לכן"
+          "BiblIA_01": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי ˙ צפניה אמלכן"
         },
         "opt_c": {
-          "rediscover_codex_biblia_ft": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניח אמלכן"
+          "MiDRASH_Gen_01": "נעמון ⟦עיד⟧ בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני ייי צפניה אמ׳ לכן"
         },
         "opt_d": {
-          "BiblIA_01": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי ˙ צפניה אמלכן"
+          "rediscover_codex_biblia_ft": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניח אמלכן"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי ˙ צפניה אמלכן",
         "MiDRASH_Gen_01": "נעמון ⟦עיד⟧ בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני ייי צפניה אמ׳ לכן",
-        "draft_agent_gt": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני יי צפניה אמ׳ לכן",
+        "draft_agent_gt": "<בני> עמון עוד בגוים ובמואב אעשה שפט׳ וידעו גוים כי אני [שם:ייי] צפניה אמ׳ לכן",
         "rediscover_codex_biblia_ft": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניח אמלכן"
       },
       "review_mode": "disagreement_only"
@@ -446,10 +434,10 @@
           "rediscover_codex_biblia_ft": "חי אני נאם ייי צבאות אי יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "חי אני נאם ייי צבאות אי׳ יש׳ כי מואב כסדוס תהיה ובני עמון כעמורה ממשק"
+          "draft_agent_gt": "חי אני נאם [שם:ייי] צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק"
         },
         "opt_c": {
-          "draft_agent_gt": "חי אני נאם יי צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק"
+          "MiDRASH_Gen_01": "חי אני נאם ייי צבאות אי׳ יש׳ כי מואב כסדוס תהיה ובני עמון כעמורה ממשק"
         }
       },
       "option_sources": {
@@ -458,17 +446,17 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חי אני נאם ייי צבאות אי יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
         "MiDRASH_Gen_01": "חי אני נאם ייי צבאות אי׳ יש׳ כי מואב כסדוס תהיה ובני עמון כעמורה ממשק",
-        "draft_agent_gt": "חי אני נאם יי צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
+        "draft_agent_gt": "חי אני נאם [שם:ייי] צבאות א׳ יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק",
         "rediscover_codex_biblia_ft": "חי אני נאם ייי צבאות אי יש׳ כי מואב כסדום תהיה ובני עמון כעמורה ממשק"
       },
       "review_mode": "disagreement_only"
@@ -479,26 +467,26 @@
       "line_id": "L013",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים רטוביה בר׳"
+          "BiblIA_01": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים ר׳ טוביח בר"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "חרול ומכרה מלח ושממה עד עולם . היה צאן ובקר ואהלים ר׳ טוביה בר׳",
           "draft_agent_gt": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר׳ טוביה בר"
         },
         "opt_c": {
-          "BiblIA_01": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים ר׳ טוביח בר"
+          "rediscover_codex_biblia_ft": "חרול ומכרה מלח ושממה עד עולם ˙ היה צאן ובקר ואהלים רטוביה בר׳"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -549,37 +537,33 @@
       "line_id": "L015",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "שתי בנתיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה"
-        },
-        "opt_b": {
-          "BiblIA_01": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואמיה ונעמה"
-        },
-        "opt_c": {
           "MiDRASH_Gen_01": "שתי בנותיך הנמצ׳ר׳ טוביה בר׳ יצחק שתי מציאות רות המואכיה ונעמה"
         },
-        "opt_d": {
+        "opt_b": {
+          "draft_agent_gt": "שתי בנותיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה",
           "rediscover_codex_biblia_ft": "שתי בנותיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה"
+        },
+        "opt_c": {
+          "BiblIA_01": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואמיה ונעמה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_b": [
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואמיה ונעמה",
         "MiDRASH_Gen_01": "שתי בנותיך הנמצ׳ר׳ טוביה בר׳ יצחק שתי מציאות רות המואכיה ונעמה",
-        "draft_agent_gt": "שתי בנתיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה",
+        "draft_agent_gt": "שתי בנותיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה",
         "rediscover_codex_biblia_ft": "שתי בנותיך הנמצ׳ ר׳ טוביה בר יצחק שתי מציאות רות המואביה ונעמה"
       },
       "review_mode": "disagreement_only"
@@ -590,11 +574,11 @@
       "line_id": "L016",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "העמונית אמ׳ ר׳ יצחק מצאתי דוד עבדי איכן מצאתו אתו בסדום"
-        },
-        "opt_b": {
           "draft_agent_gt": "העמונית אמר יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום",
           "rediscover_codex_biblia_ft": "העמונית אמר׳ יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "העמונית אמ׳ ר׳ יצחק מצאתי דוד עבדי איכן מצאתו אתו בסדום"
         },
         "opt_c": {
           "BiblIA_01": "העמונית אמר׳ יצחק מצאותי דוד עבדי איכן מצאתי אתו בסדום"
@@ -602,11 +586,11 @@
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
           "BiblIA_01"
@@ -627,10 +611,10 @@
       "line_id": "L017",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "ויהיריב בון רעי מקנח אברם ובין רעי מקנה לוט רברכיה בש׳ ר יודן בר"
+          "BiblIA_01": "ויהידיב בין רעי מקנח אברס ובין רעי מקנה לוט דברכיה בש׳ ריודן בר"
         },
         "opt_b": {
-          "BiblIA_01": "ויהידיב בין רעי מקנח אברס ובין רעי מקנה לוט דברכיה בש׳ ריודן בר"
+          "rediscover_codex_biblia_ft": "ויהיריב בון רעי מקנח אברם ובין רעי מקנה לוט רברכיה בש׳ ר יודן בר"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש׳ ר׳ יודן בר",
@@ -639,17 +623,17 @@
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויהידיב בין רעי מקנח אברס ובין רעי מקנה לוט דברכיה בש׳ ריודן בר",
         "MiDRASH_Gen_01": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש׳ ר׳ יודן בר",
@@ -664,37 +648,37 @@
       "line_id": "L018",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "סימון בהמתו שלאבינו אברהם היתח יוצאה זמומה ובהמתו שללוטלא"
+          "draft_agent_gt": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמתו של לוט לא"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוט לא"
+          "BiblIA_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוטלא"
         },
         "opt_c": {
-          "draft_agent_gt": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמות של לוט לא"
+          "MiDRASH_Gen_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוט לא"
         },
         "opt_d": {
-          "BiblIA_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוטלא"
+          "rediscover_codex_biblia_ft": "סימון בהמתו שלאבינו אברהם היתח יוצאה זמומה ובהמתו שללוטלא"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "draft_agent_gt"
         ],
-        "opt_d": [
+        "opt_b": [
           "BiblIA_01"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוטלא",
         "MiDRASH_Gen_01": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוט לא",
-        "draft_agent_gt": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמות של לוט לא",
+        "draft_agent_gt": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמתו של לוט לא",
         "rediscover_codex_biblia_ft": "סימון בהמתו שלאבינו אברהם היתח יוצאה זמומה ובהמתו שללוטלא"
       },
       "review_mode": "disagreement_only"
@@ -705,30 +689,30 @@
       "line_id": "L019",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ⟦א⟧"
-        },
-        "opt_b": {
           "BiblIA_01": "היתה יוצאה זמומן אמרו להם רועי אברחם הותר הגזל אמ להם דועי [א׳]"
         },
+        "opt_b": {
+          "MiDRASH_Gen_01": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ⟦א⟧"
+        },
         "opt_c": {
-          "rediscover_codex_biblia_ft": "היתה יוצאה זמומה אמרו להם רועי אברחם הותר הגזל אמ להם רועי [א׳]"
+          "draft_agent_gt": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ~"
         },
         "opt_d": {
-          "draft_agent_gt": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ׳ להם רועי ~"
+          "rediscover_codex_biblia_ft": "היתה יוצאה זמומה אמרו להם רועי אברחם הותר הגזל אמ להם רועי [א׳]"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -746,30 +730,30 @@
       "line_id": "L020",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "לוט כך אמ׳ הקב״ה לאברהם לזרעך אתן את הארץ הזא׳ ואברהם פרדה"
+          "BiblIA_01": "לוט כךי אמ׳ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
         },
         "opt_b": {
-          "BiblIA_01": "לוט כךי אמ׳ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
+          "rediscover_codex_biblia_ft": "לוט כך אמ׳ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "לוט כך אמ׳ הק׳ב׳ה׳ לאברהם לזרעד אתן את הארץ הזא ואברהם פרדה"
         },
         "opt_d": {
-          "rediscover_codex_biblia_ft": "לוט כך אמ׳ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
+          "draft_agent_gt": "לוט כך אמ׳ הקב״ה לאברהם לזרעך אתן את הארץ הזא׳ ואברהם פרדה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": true,
@@ -787,22 +771,22 @@
       "line_id": "L021",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ⟦/⟧",
-          "draft_agent_gt": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ~"
-        },
-        "opt_b": {
           "BiblIA_01": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן [א׳]",
           "rediscover_codex_biblia_ft": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן [א׳]"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ⟦/⟧",
+          "draft_agent_gt": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן ~"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -820,29 +804,29 @@
       "line_id": "L022",
       "option_diplomatic_readings": {
         "opt_a": {
+          "draft_agent_gt": "דידהון הינון אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת"
+        },
+        "opt_b": {
           "BiblIA_01": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרעד אתן את האר הזאת",
           "MiDRASH_Gen_01": "דידהון הינון אכלין אמ׳ להן הק׳ב׳ה׳ כך אמרתי לזרעד אתן את האר׳ הזאת",
           "rediscover_codex_biblia_ft": "דידהון הינון אכלין אמ׳ להן הקבה כך אמרתי לזרעד אתן את האר הזאת"
-        },
-        "opt_b": {
-          "draft_agent_gt": "דידהון הינין אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת"
         }
       },
       "option_sources": {
         "opt_a": [
+          "draft_agent_gt"
+        ],
+        "opt_b": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרעד אתן את האר הזאת",
         "MiDRASH_Gen_01": "דידהון הינון אכלין אמ׳ להן הק׳ב׳ה׳ כך אמרתי לזרעד אתן את האר׳ הזאת",
-        "draft_agent_gt": "דידהון הינין אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת",
+        "draft_agent_gt": "דידהון הינון אכלין אמ׳ להן הקב״ה כך אמרתי לזרעך אתן את האר׳ הזאת",
         "rediscover_codex_biblia_ft": "דידהון הינון אכלין אמ׳ להן הקבה כך אמרתי לזרעד אתן את האר הזאת"
       },
       "review_mode": "disagreement_only"
@@ -853,37 +837,33 @@
       "line_id": "L023",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "אימתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"
-        },
-        "opt_b": {
-          "BiblIA_01": "אמתי לכשיעקרו שבעת עממים מתוכח וחכנעני והפרזי אזיושב בארץ"
-        },
-        "opt_c": {
           "rediscover_codex_biblia_ft": "אמתי לכשיעקרו שבעת עממים מתוכח והכנעני והפרזי אזיושב בארץ"
         },
-        "opt_d": {
-          "MiDRASH_Gen_01": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"
+        "opt_b": {
+          "MiDRASH_Gen_01": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
+          "draft_agent_gt": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"
+        },
+        "opt_c": {
+          "BiblIA_01": "אמתי לכשיעקרו שבעת עממים מתוכח וחכנעני והפרזי אזיושב בארץ"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_d": [
-          "MiDRASH_Gen_01"
+        "opt_b": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אמתי לכשיעקרו שבעת עממים מתוכח וחכנעני והפרזי אזיושב בארץ",
         "MiDRASH_Gen_01": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
-        "draft_agent_gt": "אימתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
+        "draft_agent_gt": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ",
         "rediscover_codex_biblia_ft": "אמתי לכשיעקרו שבעת עממים מתוכח והכנעני והפרזי אזיושב בארץ"
       },
       "review_mode": "disagreement_only"
@@ -927,26 +907,26 @@
       "line_id": "L025",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר׳ סימון כשם שהיה ריב בין",
-          "draft_agent_gt": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר סימון כשם שהיה ריב בין"
+          "BiblIA_01": "מריבה ביני וביניך דעזריה משם ריהודח בר סימון כשם שהיהריב בין"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "מריבה ביני וביניך רעזריה משם רי הודח בר׳ סימון כשם שהיה ריב בין"
         },
         "opt_c": {
-          "BiblIA_01": "מריבה ביני וביניך דעזריה משם ריהודח בר סימון כשם שהיהריב בין"
+          "MiDRASH_Gen_01": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר׳ סימון כשם שהיה ריב בין",
+          "draft_agent_gt": "מריבה ביני וביניך ר׳ עזריה משם ר׳ יהודה בר סימון כשם שהיה ריב בין"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -964,11 +944,11 @@
       "line_id": "L026",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה׳ה׳ ויאמר",
-          "draft_agent_gt": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה״ה ויאמר"
+          "rediscover_codex_biblia_ft": "רועי אברחם ובין רועי לוט כך היח ריב בין אברחס ולוטו הה׳ ויאמר"
         },
         "opt_b": {
-          "rediscover_codex_biblia_ft": "רועי אברחם ובין רועי לוט כך היח ריב בין אברחס ולוטו הה׳ ויאמר"
+          "MiDRASH_Gen_01": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה׳ה׳ ויאמר",
+          "draft_agent_gt": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה״ה ויאמר"
         },
         "opt_c": {
           "BiblIA_01": "רועי אברחם ובין רועי לוט כד היח ריב בין אברחם ולוט הה׳ ויאמר"
@@ -976,17 +956,17 @@
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ],
         "opt_c": [
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "רועי אברחם ובין רועי לוט כד היח ריב בין אברחם ולוט הה׳ ויאמר",
         "MiDRASH_Gen_01": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט ה׳ה׳ ויאמר",

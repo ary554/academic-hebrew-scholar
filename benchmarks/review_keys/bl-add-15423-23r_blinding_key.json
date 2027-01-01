@@ -33,7 +33,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מל שער עירם וידברו אל אנשי שרם ולאמר : האנשיט האוה שלמם",
         "MiDRASH_Gen_01": "אל שער עירם וידברו אל אנשי עירם ואמר . המנשים המלה שלמים",
@@ -197,7 +197,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "במלים : מקנהם וקטנם וכל בהמהם הלא לכוהם אך צאותה להם",
         "MiDRASH_Gen_01": "וקמולים : מקנהם וקטנם וכל בהמהם הלא לנוהם אך נאותה להם",
@@ -238,7 +238,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויניסו אתנו : וישמעו אל חמור ואל שכם בנו כל ייכאי שמר עירו",
         "MiDRASH_Gen_01": "אוימסו אתנו : וישמעו אל חמור ואל שכם בנו כל יצאו שער עירו",
@@ -279,7 +279,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וליסלו כל זמ בל יבאי שער עירו : ויה בים השלישי בהיותם כאבים",
         "MiDRASH_Gen_01": "וליסלו כל זכר כל יתמי שער עירו : ויהי ביום השלישי בהיותם כאבים",
@@ -320,7 +320,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויקחח שע בע יעקב שמלן ולוי אחי רינה איש חרמו ויבאו על העד",
         "MiDRASH_Gen_01": "ויקחו שני בני יעקב שמעון ולוי אחי דינה מיש חרבו רבאו על העיר",
@@ -361,7 +361,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בטח ויהרגו כל זכר : ואת חמור ואת שכם בכו הרגו לפי חרב ויקרזו",
         "MiDRASH_Gen_01": "פטח ויההבו כל זכרו ומה חסור ואת שכם בנו הרגו לכי חרב ויקחו",
@@ -402,7 +402,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את דינה מביה שכם וייצאו : בני יעקב באו על החללים ויבזו העיר",
         "MiDRASH_Gen_01": "את ריצה מבית שכם וייסיו : בני יעקב באו על החללים ויבזו העיר",
@@ -417,37 +417,37 @@
       "line_id": "L011",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "אשר טמאו אחותם את צאנם ואת בקרם ואת חמריהם ואת אשר"
+          "rediscover_codex_biblia_ft": "אשר טמאו אחתם : את יכאנם ואית בקרם דאת חמריהם ואת אשר"
         },
         "opt_b": {
-          "BiblIA_01": "אשר טמאו אחתם : את צאכם ואת בקרם דאת חמריהם ואת אשר"
+          "draft_agent_gt": "אשר טמאו אחתם את צאנם ואת בקרם ואת חמריהם ואת אשר"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "אשם שמוא אחתם : את יכמנם ואת בקרם ואות חמריהם ואת מנר"
         },
         "opt_d": {
-          "rediscover_codex_biblia_ft": "אשר טמאו אחתם : את יכאנם ואית בקרם דאת חמריהם ואת אשר"
+          "BiblIA_01": "אשר טמאו אחתם : את צאכם ואת בקרם דאת חמריהם ואת אשר"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
           "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אשר טמאו אחתם : את צאכם ואת בקרם דאת חמריהם ואת אשר",
         "MiDRASH_Gen_01": "אשם שמוא אחתם : את יכמנם ואת בקרם ואות חמריהם ואת מנר",
-        "draft_agent_gt": "אשר טמאו אחותם את צאנם ואת בקרם ואת חמריהם ואת אשר",
+        "draft_agent_gt": "אשר טמאו אחתם את צאנם ואת בקרם ואת חמריהם ואת אשר",
         "rediscover_codex_biblia_ft": "אשר טמאו אחתם : את יכאנם ואית בקרם דאת חמריהם ואת אשר"
       },
       "review_mode": "disagreement_only"
@@ -484,7 +484,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ביר ואת הקקר בשדה לקחו : ואתכלחילם ואת כל טפם ואת נשיהם",
         "MiDRASH_Gen_01": "בעיר ואת השר בשבה לקחו : ומת כל חילם ואת כל נפס ומת נשיהם",
@@ -525,7 +525,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שבו ויבזו ואתכל אסר בבית : ויאמר יעקב מל שמעון נמל לד עכרתם",
         "MiDRASH_Gen_01": "בבו ויבזו ואת כל אסר בבית . ויאמר יעקב אל שמעון ואל לוי עברתם",
@@ -566,7 +566,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אבי להבאישש בישב קארין בככעני ונפרזי ואש מתי מספר ונאכפו",
         "MiDRASH_Gen_01": "אתי להבאישני בישב האריו בכנעני ונפרזי ואם מתי מספר ושוספו",
@@ -648,7 +648,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "א ואמר אלהים אל יעקב קום עלה בית",
         "MiDRASH_Gen_01": "ויאמר אלהים מל יעקב קום עלה בית",
@@ -689,7 +689,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אל ושב שק ועשת שם מזבח לאלהנדאת אליך בברחך מפני עע",
         "MiDRASH_Gen_01": "אל ושנ שם ועשיה שם מזבח לאל הנדמה מליך בברמך מפני עשו",
@@ -730,7 +730,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אחיך : ויאמר יעקב מל ביתו ואל כל אשר עפד הסרו את אלחי הנכל",
         "MiDRASH_Gen_01": "מחיך : ויאמר יעקב וציתו ואל כל אשר עני הסרו את אלהי הנכל",
@@ -771,7 +771,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "משרבתככם והטהרו והחליפו שמלתיכם : ונקומה ונעלה ביתמל",
         "MiDRASH_Gen_01": "אשר בתכנס והטהרו והחלופו שמלתיכם : ונקומה ונעלה ביתמל",
@@ -853,7 +853,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "הלכם : ויתנו מליעקב את כל אולהי הזכר אשר בידם ואת הנזמים",
         "MiDRASH_Gen_01": "הלכת : ויתנו אל יעקב את כל אלהי הבכר אשר ביום ואת הטמים",
@@ -976,7 +976,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויבו יעקב לוזה אשר מורן כנען חזא ביתול הוא וכל העם אשר עמו :",
         "MiDRASH_Gen_01": "ויבוי ועקב לעה אשר בארץ כנען הוא ביתמל הוא וכל העם אשר עמו :",
@@ -1017,7 +1017,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויבן שם מזבר ויקראלמקום אל ביראל כי שם נגלי מליו האלהים בכרחו",
         "MiDRASH_Gen_01": "ויכן שם מזברו ויקרמ למקום אל ביתאל כי שם נגלו מליו תמלהים בברחו",
@@ -1058,7 +1058,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מפני אחיו : ותמתדברה מינקתרבקר ותקבר מתחת לביתאל תחת",
         "MiDRASH_Gen_01": "מפני איחיו : ותמת דברה מינקת רבקה ותקבר מתחת לביתמל תחת",
@@ -1099,7 +1099,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "האלק וקמי סמו אלק בסת : וירמ אלהים [אל]",
         "MiDRASH_Gen_01": "הוילום קרמי כי הלון ככות[ ]עוילה מלהים מל",

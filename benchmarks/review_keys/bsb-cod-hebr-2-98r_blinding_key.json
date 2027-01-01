@@ -7,49 +7,12 @@
       "line_id": "L002",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "וסמיכיהון תלתא ול ~"
+          "BiblIA_01": "וסמכיהון תלתא : [ול/]",
+          "draft_agent_gt": "וסמכיהון תלתא ⟦ול⟧",
+          "rediscover_codex_biblia_ft": "וסמכיהון תלתא : [ול/]"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "וסמכיהון תלתא : ⟦ולא⟧"
-        },
-        "opt_c": {
-          "BiblIA_01": "וסמכיהון תלתא : [ול/]",
-          "rediscover_codex_biblia_ft": "וסמכיהון תלתא : [ול/]"
-        }
-      },
-      "option_sources": {
-        "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
-        ]
-      },
-      "plene_defective_disagreement": true,
-      "raw_diplomatic_by_source": {
-        "BiblIA_01": "וסמכיהון תלתא : [ול/]",
-        "MiDRASH_Gen_01": "וסמכיהון תלתא : ⟦ולא⟧",
-        "draft_agent_gt": "וסמיכיהון תלתא ול ~",
-        "rediscover_codex_biblia_ft": "וסמכיהון תלתא : [ול/]"
-      },
-      "review_mode": "full_line_audit_with_disagreement"
-    },
-    "rev_00002": {
-      "folio_id": "bsb-cod-hebr-2-98r",
-      "has_letter_disagreement": true,
-      "line_id": "L003",
-      "option_diplomatic_readings": {
-        "opt_a": {
-          "BiblIA_01": "ולשער החצר מסך :",
-          "draft_agent_gt": "ולשער החצר מסך",
-          "rediscover_codex_biblia_ft": "ולשער החצר מסך ˙"
-        },
-        "opt_b": {
-          "MiDRASH_Gen_01": "ולשער החצר מסד ."
         }
       },
       "option_sources": {
@@ -60,6 +23,39 @@
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
+        ]
+      },
+      "plene_defective_disagreement": false,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "וסמכיהון תלתא : [ול/]",
+        "MiDRASH_Gen_01": "וסמכיהון תלתא : ⟦ולא⟧",
+        "draft_agent_gt": "וסמכיהון תלתא ⟦ול⟧",
+        "rediscover_codex_biblia_ft": "וסמכיהון תלתא : [ול/]"
+      },
+      "review_mode": "full_line_audit_with_disagreement"
+    },
+    "rev_00002": {
+      "folio_id": "bsb-cod-hebr-2-98r",
+      "has_letter_disagreement": true,
+      "line_id": "L003",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "MiDRASH_Gen_01": "ולשער החצר מסד ."
+        },
+        "opt_b": {
+          "BiblIA_01": "ולשער החצר מסך :",
+          "draft_agent_gt": "ולשער החצר מסך",
+          "rediscover_codex_biblia_ft": "ולשער החצר מסך ˙"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -110,26 +106,26 @@
       "line_id": "L009",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "דרתא פרסא עסרו"
+          "BiblIA_01": "דרתא פרסא עסרץ",
+          "rediscover_codex_biblia_ft": "דרתא פרסא עסרץ"
         },
         "opt_b": {
           "draft_agent_gt": "דרתא פרסא עסרין"
         },
         "opt_c": {
-          "BiblIA_01": "דרתא פרסא עסרץ",
-          "rediscover_codex_biblia_ft": "דרתא פרסא עסרץ"
+          "MiDRASH_Gen_01": "דרתא פרסא עסרו"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -213,66 +209,58 @@
     },
     "rev_00012": {
       "folio_id": "bsb-cod-hebr-2-98r",
-      "has_letter_disagreement": true,
+      "has_letter_disagreement": false,
       "line_id": "L013",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "ארבעה וסמיכיהון ארב׳"
-        },
-        "opt_b": {
           "BiblIA_01": "ארבעה וסמכיהון ארב :]",
           "MiDRASH_Gen_01": "ארבעה וסמכיהון ארב׳",
+          "draft_agent_gt": "ארבעה וסמכיהון ארב׳",
           "rediscover_codex_biblia_ft": "ארבעה וסמכיהון [ארב /]"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ארבעה וסמכיהון ארב :]",
         "MiDRASH_Gen_01": "ארבעה וסמכיהון ארב׳",
-        "draft_agent_gt": "ארבעה וסמיכיהון ארב׳",
+        "draft_agent_gt": "ארבעה וסמכיהון ארב׳",
         "rediscover_codex_biblia_ft": "ארבעה וסמכיהון [ארב /]"
       },
       "review_mode": "disagreement_only"
     },
     "rev_00013": {
       "folio_id": "bsb-cod-hebr-2-98r",
-      "has_letter_disagreement": true,
+      "has_letter_disagreement": false,
       "line_id": "L014",
       "option_diplomatic_readings": {
         "opt_a": {
           "BiblIA_01": "כל עמדי החצר סביב",
           "MiDRASH_Gen_01": "כל עמדי החצר סביב",
+          "draft_agent_gt": "כל עמדי החצר סביב",
           "rediscover_codex_biblia_ft": "כל עמדי החצר סביב"
-        },
-        "opt_b": {
-          "draft_agent_gt": "כל עמודי החצר סביב"
         }
       },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "כל עמדי החצר סביב",
         "MiDRASH_Gen_01": "כל עמדי החצר סביב",
-        "draft_agent_gt": "כל עמודי החצר סביב",
+        "draft_agent_gt": "כל עמדי החצר סביב",
         "rediscover_codex_biblia_ft": "כל עמדי החצר סביב"
       },
       "review_mode": "disagreement_only"
@@ -283,26 +271,26 @@
       "line_id": "L015",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "מתשקים כסף וויהם"
+          "draft_agent_gt": "מוחשקים כסף וויהם"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "מחשקים כסף וויהם",
-          "rediscover_codex_biblia_ft": "מחשקים כסף וויהם"
+          "BiblIA_01": "מתשקים כסף וויהם"
         },
         "opt_c": {
-          "draft_agent_gt": "מוחשקים כסף וויהם"
+          "MiDRASH_Gen_01": "מחשקים כסף וויהם",
+          "rediscover_codex_biblia_ft": "מחשקים כסף וויהם"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01",
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01",
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": true,
@@ -353,30 +341,30 @@
       "line_id": "L017",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "כל עמודי דלתא סחכח"
+          "rediscover_codex_biblia_ft": "כל עמודי דרתא [סחס/']"
         },
         "opt_b": {
           "draft_agent_gt": "כל עמודי דרתא סחסח׳"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "כל עמודי דרתא סחסה"
+          "BiblIA_01": "כל עמודי דלתא סחכח"
         },
         "opt_d": {
-          "rediscover_codex_biblia_ft": "כל עמודי דרתא [סחס/']"
+          "MiDRASH_Gen_01": "כל עמודי דרתא סחסה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -394,16 +382,16 @@
       "line_id": "L018",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "מיכבשין כסף וויהון"
+          "draft_agent_gt": "מכבשין כסף וויהון"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "מכבשין כסף וייהון"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "מכבשין כסף וריהון"
+          "BiblIA_01": "מכבשין כשף וריהון"
         },
         "opt_d": {
-          "BiblIA_01": "מכבשין כשף וריהון"
+          "MiDRASH_Gen_01": "מכבשין כסף וריהון"
         }
       },
       "option_sources": {
@@ -414,17 +402,17 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מכבשין כשף וריהון",
         "MiDRASH_Gen_01": "מכבשין כסף וריהון",
-        "draft_agent_gt": "מיכבשין כסף וויהון",
+        "draft_agent_gt": "מכבשין כסף וויהון",
         "rediscover_codex_biblia_ft": "מכבשין כסף וייהון"
       },
       "review_mode": "disagreement_only"
@@ -435,30 +423,30 @@
       "line_id": "L019",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "דככף וסמכיהון דנחש :"
+          "draft_agent_gt": "דכסף וסמיכיהון דנחש׳"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "דכסף וסמכיהון דנחשו"
-        },
-        "opt_c": {
           "BiblIA_01": "דככף וכמכיהון דנחש :"
         },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "דככף וסמכיהון דנחש :"
+        },
         "opt_d": {
-          "draft_agent_gt": "דכסף וסמיכיהון דנחש׳"
+          "MiDRASH_Gen_01": "דכסף וסמכיהון דנחשו"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
+        ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": true,
@@ -476,22 +464,22 @@
       "line_id": "L020",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "ארד החצר מאה"
-        },
-        "opt_b": {
           "BiblIA_01": "ארך החצר מאה",
           "draft_agent_gt": "ארך החצר מאה",
           "rediscover_codex_biblia_ft": "ארך החצר מאה"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ארד החצר מאה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -509,26 +497,26 @@
       "line_id": "L021",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "באמה ורחם חמשים"
-        },
-        "opt_b": {
-          "rediscover_codex_biblia_ft": "כאמה ורחב חמשים"
-        },
-        "opt_c": {
           "BiblIA_01": "באמה ורחב חמשים",
           "draft_agent_gt": "באמה ורחב חמשים"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "באמה ורחם חמשים"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "כאמה ורחב חמשים"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
           "BiblIA_01",
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -579,33 +567,29 @@
     },
     "rev_00026": {
       "folio_id": "bsb-cod-hebr-2-98r",
-      "has_letter_disagreement": true,
+      "has_letter_disagreement": false,
       "line_id": "L027",
       "option_diplomatic_readings": {
         "opt_a": {
           "BiblIA_01": "ורומא חמש אמין [/]",
           "MiDRASH_Gen_01": "ורומא חמש אמין ⟦/⟧",
+          "draft_agent_gt": "ורומא חמש אמין ~",
           "rediscover_codex_biblia_ft": "ורומא חמש אמין [/]"
-        },
-        "opt_b": {
-          "draft_agent_gt": "ורומא חמיש אמין ~"
         }
       },
       "option_sources": {
         "opt_a": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ורומא חמש אמין [/]",
         "MiDRASH_Gen_01": "ורומא חמש אמין ⟦/⟧",
-        "draft_agent_gt": "ורומא חמיש אמין ~",
+        "draft_agent_gt": "ורומא חמש אמין ~",
         "rediscover_codex_biblia_ft": "ורומא חמש אמין [/]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -616,37 +600,33 @@
       "line_id": "L028",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "דבוץ שזיר וסמכיהון"
-        },
-        "opt_b": {
-          "draft_agent_gt": "דבוץ שזיר וסמיכיהון"
-        },
-        "opt_c": {
           "BiblIA_01": "דבין שזיר וסמכיהון"
         },
-        "opt_d": {
+        "opt_b": {
           "MiDRASH_Gen_01": "דברן שזיר וסמכיהון"
+        },
+        "opt_c": {
+          "draft_agent_gt": "דבוץ שזיר וסמכיהון",
+          "rediscover_codex_biblia_ft": "דבוץ שזיר וסמכיהון"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "דבין שזיר וסמכיהון",
         "MiDRASH_Gen_01": "דברן שזיר וסמכיהון",
-        "draft_agent_gt": "דבוץ שזיר וסמיכיהון",
+        "draft_agent_gt": "דבוץ שזיר וסמכיהון",
         "rediscover_codex_biblia_ft": "דבוץ שזיר וסמכיהון"
       },
       "review_mode": "disagreement_only"
@@ -657,33 +637,33 @@
       "line_id": "L029",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "דנחשא לכל כלי המ ~",
-          "rediscover_codex_biblia_ft": "דנחשא : לכל כלי [המ/]"
+          "MiDRASH_Gen_01": "דנחשא : לכל כלי ⟦המז⟧"
         },
         "opt_b": {
-          "BiblIA_01": "רנחשא : לכל כלי [המ/]"
+          "draft_agent_gt": "דנחשא לכל כלי ⟦המ⟧",
+          "rediscover_codex_biblia_ft": "דנחשא : לכל כלי [המ/]"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "דנחשא : לכל כלי ⟦המז⟧"
+          "BiblIA_01": "רנחשא : לכל כלי [המ/]"
         }
       },
       "option_sources": {
         "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "רנחשא : לכל כלי [המ/]",
         "MiDRASH_Gen_01": "דנחשא : לכל כלי ⟦המז⟧",
-        "draft_agent_gt": "דנחשא לכל כלי המ ~",
+        "draft_agent_gt": "דנחשא לכל כלי ⟦המ⟧",
         "rediscover_codex_biblia_ft": "דנחשא : לכל כלי [המ/]"
       },
       "review_mode": "disagreement_only"
@@ -694,10 +674,10 @@
       "line_id": "L031",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "וכל יתדתו וכל יתוה :"
+          "draft_agent_gt": "וכל יתדתיו וכל יתדת"
         },
         "opt_b": {
-          "draft_agent_gt": "וכל יתדתיו וכל יתדת"
+          "BiblIA_01": "וכל יתדתו וכל יתוה :"
         },
         "opt_c": {
           "rediscover_codex_biblia_ft": "וכל יתדתיו וכל יתות"
@@ -708,10 +688,10 @@
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_c": [
           "rediscover_codex_biblia_ft"
@@ -720,7 +700,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וכל יתדתו וכל יתוה :",
         "MiDRASH_Gen_01": "וכל יתדתיו וכל יתרת",
@@ -735,26 +715,26 @@
       "line_id": "L032",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "החצר נחשת : לכל ⟦מנ׳⟧"
-        },
-        "opt_b": {
           "BiblIA_01": "הדצר נחשת : לכל מני"
         },
-        "opt_c": {
+        "opt_b": {
           "draft_agent_gt": "החצר נחשת לכל מני",
           "rediscover_codex_biblia_ft": "החצר נחשת : לכל [מני]"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "החצר נחשת : לכל ⟦מנ׳⟧"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": true,
@@ -772,37 +752,33 @@
       "line_id": "L033",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "משכנא בכל פלחניה"
-        },
-        "opt_b": {
           "MiDRASH_Gen_01": "משכנא בכל פלחכה"
         },
-        "opt_c": {
+        "opt_b": {
           "BiblIA_01": "משכנא בכל פלחמה"
         },
-        "opt_d": {
-          "draft_agent_gt": "מישכנא בכל פלחניה"
+        "opt_c": {
+          "draft_agent_gt": "משכנא בכל פלחניה",
+          "rediscover_codex_biblia_ft": "משכנא בכל פלחניה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_d": [
-          "draft_agent_gt"
+        "opt_c": [
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "משכנא בכל פלחמה",
         "MiDRASH_Gen_01": "משכנא בכל פלחכה",
-        "draft_agent_gt": "מישכנא בכל פלחניה",
+        "draft_agent_gt": "משכנא בכל פלחניה",
         "rediscover_codex_biblia_ft": "משכנא בכל פלחניה"
       },
       "review_mode": "disagreement_only"
@@ -882,13 +858,13 @@
           "rediscover_codex_biblia_ft": "לאתף תצוהאה"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "אותך . תצוחאת"
-        },
-        "opt_c": {
           "BiblIA_01": "ואף תצוהאה"
         },
-        "opt_d": {
+        "opt_c": {
           "draft_agent_gt": "ואתה תצוה את"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "אותך . תצוחאת"
         }
       },
       "option_sources": {
@@ -896,13 +872,13 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_c": [
           "draft_agent_gt"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -956,10 +932,10 @@
           "draft_agent_gt": "שמן זית זך כתית למאור"
         },
         "opt_b": {
-          "BiblIA_01": "שמן זית זד בתית למאור"
+          "MiDRASH_Gen_01": "שמן זית זד כתית למאור"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "שמן זית זד כתית למאור"
+          "BiblIA_01": "שמן זית זד בתית למאור"
         },
         "opt_d": {
           "rediscover_codex_biblia_ft": "שמג זית זך כתית למאור"
@@ -970,10 +946,10 @@
           "draft_agent_gt"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_d": [
           "rediscover_codex_biblia_ft"
@@ -994,13 +970,13 @@
       "line_id": "L040",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "להעלתנר תמיד : ואת"
+          "draft_agent_gt": "להעלת נר תמיד וא<נ>ת"
         },
         "opt_b": {
           "BiblIA_01": "להעל: צר תמיד : ואת"
         },
         "opt_c": {
-          "draft_agent_gt": "להעלת נר תמיד וא<נ>ת"
+          "rediscover_codex_biblia_ft": "להעלתנר תמיד : ואת"
         },
         "opt_d": {
           "MiDRASH_Gen_01": "להעלות נר תמיד : ואת"
@@ -1008,13 +984,13 @@
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_b": [
           "BiblIA_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
           "MiDRASH_Gen_01"
@@ -1072,13 +1048,13 @@
       "line_id": "L042",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "לך משח זיתא דביא"
-        },
-        "opt_b": {
           "draft_agent_gt": "לך משח זיתא דכיא"
         },
-        "opt_c": {
+        "opt_b": {
           "MiDRASH_Gen_01": "לך משה זירא דביא"
+        },
+        "opt_c": {
+          "BiblIA_01": "לך משח זיתא דביא"
         },
         "opt_d": {
           "rediscover_codex_biblia_ft": "לך משה זיתא דביא"
@@ -1086,13 +1062,13 @@
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ],
         "opt_d": [
           "rediscover_codex_biblia_ft"
@@ -1113,37 +1089,37 @@
       "line_id": "L043",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "פתישא לאנהרוא [לאו/]"
+          "draft_agent_gt": "כתישא לאנהרא ⟦לאד⟧"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "כתישא לאנהרא [לא/]"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "כתישא לאנהרא לאח"
+          "BiblIA_01": "פתישא לאנהרוא [לאו/]"
         },
         "opt_d": {
-          "draft_agent_gt": "כתישא לאנהרא לאד ~"
+          "MiDRASH_Gen_01": "כתישא לאנהרא לאח"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פתישא לאנהרוא [לאו/]",
         "MiDRASH_Gen_01": "כתישא לאנהרא לאח",
-        "draft_agent_gt": "כתישא לאנהרא לאד ~",
+        "draft_agent_gt": "כתישא לאנהרא ⟦לאד⟧",
         "rediscover_codex_biblia_ft": "כתישא לאנהרא [לא/]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -1154,22 +1130,22 @@
       "line_id": "L044",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "לאדלקא בוצינא"
-        },
-        "opt_b": {
           "BiblIA_01": "לאדלקא ביצינהא",
           "MiDRASH_Gen_01": "לאדלקא ביצינהא",
           "rediscover_codex_biblia_ft": "לאדלקא ביצינהא"
+        },
+        "opt_b": {
+          "draft_agent_gt": "לאדלקא בוצינא"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "MiDRASH_Gen_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1253,26 +1229,26 @@
       "line_id": "L047",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "על הפדת יערך אתו"
-        },
-        "opt_b": {
           "draft_agent_gt": "על העדת יערך אתו",
           "rediscover_codex_biblia_ft": "על העדת יערך אתו"
         },
-        "opt_c": {
+        "opt_b": {
           "MiDRASH_Gen_01": "על העדת יערד אתו"
+        },
+        "opt_c": {
+          "BiblIA_01": "על הפדת יערך אתו"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1323,22 +1299,22 @@
       "line_id": "L052",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "מכרא לפרכתא דעל"
-        },
-        "opt_b": {
           "BiblIA_01": "מברא לפרכתא דעל",
           "draft_agent_gt": "מברא לפרכתא דעל",
           "rediscover_codex_biblia_ft": "מברא לפרכתא דעל"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "מכרא לפרכתא דעל"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1356,10 +1332,10 @@
       "line_id": "L053",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "ההדותא יסהי יתיה"
+          "rediscover_codex_biblia_ft": "כהדותא יסדר יתיה"
         },
         "opt_b": {
-          "rediscover_codex_biblia_ft": "כהדותא יסדר יתיה"
+          "BiblIA_01": "ההדותא יסהי יתיה"
         },
         "opt_c": {
           "draft_agent_gt": "סהדותא יסדר יתיה"
@@ -1370,10 +1346,10 @@
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
           "draft_agent_gt"
@@ -1382,7 +1358,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ההדותא יסהי יתיה",
         "MiDRASH_Gen_01": "בהדותא . סדר יתיה",
@@ -1401,10 +1377,10 @@
           "draft_agent_gt": "אהרן ובנוהי מרמשא"
         },
         "opt_b": {
-          "rediscover_codex_biblia_ft": "אהרן ובזוהי מרמשא:"
+          "MiDRASH_Gen_01": "אהרן ובוהי מרמשא"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "אהרן ובוהי מרמשא"
+          "rediscover_codex_biblia_ft": "אהרן ובזוהי מרמשא:"
         }
       },
       "option_sources": {
@@ -1413,10 +1389,10 @@
           "draft_agent_gt"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1441,7 +1417,7 @@
           "MiDRASH_Gen_01": "ועד צפרא קת קים"
         },
         "opt_c": {
-          "draft_agent_gt": "ועד צפרא ק׳ יי קים"
+          "draft_agent_gt": "ועד צפרא ק׳ [שם:יי] קים"
         }
       },
       "option_sources": {
@@ -1460,7 +1436,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ועד צפרא ק׳ קים",
         "MiDRASH_Gen_01": "ועד צפרא קת קים",
-        "draft_agent_gt": "ועד צפרא ק׳ יי קים",
+        "draft_agent_gt": "ועד צפרא ק׳ [שם:יי] קים",
         "rediscover_codex_biblia_ft": "ועד צפרא ק׳ קים"
       },
       "review_mode": "disagreement_only"
@@ -1504,22 +1480,22 @@
       "line_id": "L059",
       "option_diplomatic_readings": {
         "opt_a": {
+          "BiblIA_01": "אחין ואת נניו אתו :"
+        },
+        "opt_b": {
           "MiDRASH_Gen_01": "אחיך ואת בניו אתו",
           "draft_agent_gt": "אחיך ואת בניו אתו",
           "rediscover_codex_biblia_ft": "אחיך ואת בניו אתו"
-        },
-        "opt_b": {
-          "BiblIA_01": "אחין ואת נניו אתו :"
         }
       },
       "option_sources": {
         "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1537,33 +1513,33 @@
       "line_id": "L060",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "מתוך בב ישראל לכהנ"
+          "BiblIA_01": "מתוך בי ישראל לכהו"
         },
         "opt_b": {
           "draft_agent_gt": "מתוך בני ישראל לכהנו"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "מתוך כני ישראל לכהן"
+          "rediscover_codex_biblia_ft": "מתוך בב ישראל לכהנ"
         },
         "opt_d": {
-          "BiblIA_01": "מתוך בי ישראל לכהו"
+          "MiDRASH_Gen_01": "מתוך כני ישראל לכהן"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מתוך בי ישראל לכהו",
         "MiDRASH_Gen_01": "מתוך כני ישראל לכהן",
@@ -1611,22 +1587,22 @@
       "line_id": "L063",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "ואת קת לותך ית אהרן",
-          "rediscover_codex_biblia_ft": "ואת קת לותך ית אהרן"
-        },
-        "opt_b": {
           "MiDRASH_Gen_01": "ואת קרב לותך ית אהרן",
           "draft_agent_gt": "ואת קרב לותך ית אהרן"
+        },
+        "opt_b": {
+          "BiblIA_01": "ואת קת לותך ית אהרן",
+          "rediscover_codex_biblia_ft": "ואת קת לותך ית אהרן"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1647,13 +1623,13 @@
           "MiDRASH_Gen_01": "אחוד וית בנוהי עמיה"
         },
         "opt_b": {
-          "rediscover_codex_biblia_ft": "אחוך וית בניהי עמיה"
+          "draft_agent_gt": "אחוך וית בנוהי עמיה"
         },
         "opt_c": {
-          "BiblIA_01": "אחוד וית בניהי עמיח"
+          "rediscover_codex_biblia_ft": "אחוך וית בניהי עמיה"
         },
         "opt_d": {
-          "draft_agent_gt": "אחוך וית בנוהי עמיה"
+          "BiblIA_01": "אחוד וית בניהי עמיח"
         }
       },
       "option_sources": {
@@ -1661,13 +1637,13 @@
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": true,
@@ -1714,22 +1690,22 @@
       "line_id": "L068",
       "option_diplomatic_readings": {
         "opt_a": {
+          "MiDRASH_Gen_01": "ועשית בגרי קדש לאהרן"
+        },
+        "opt_b": {
           "BiblIA_01": "ועשית בגדי קדש לאהרן",
           "draft_agent_gt": "ועשית בגדי קדש לאהרן",
           "rediscover_codex_biblia_ft": "ועשית בגדי קדש לאהרן"
-        },
-        "opt_b": {
-          "MiDRASH_Gen_01": "ועשית בגרי קדש לאהרן"
         }
       },
       "option_sources": {
         "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
           "BiblIA_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1747,22 +1723,22 @@
       "line_id": "L069",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "אחיך לכבוד ולתפאות :",
-          "rediscover_codex_biblia_ft": "אחיך לכבוד ולתפאות :"
-        },
-        "opt_b": {
           "MiDRASH_Gen_01": "אחיך לכבוד ולתפארת",
           "draft_agent_gt": "אחיך לכבוד ולתפארת"
+        },
+        "opt_b": {
+          "BiblIA_01": "אחיך לכבוד ולתפאות :",
+          "rediscover_codex_biblia_ft": "אחיך לכבוד ולתפאות :"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01",
           "draft_agent_gt"
+        ],
+        "opt_b": [
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1780,26 +1756,26 @@
       "line_id": "L070",
       "option_diplomatic_readings": {
         "opt_a": {
+          "BiblIA_01": "ותעבד לבושי הרשא"
+        },
+        "opt_b": {
           "draft_agent_gt": "ותעבד לבושי קדשא",
           "rediscover_codex_biblia_ft": "ותעבד לבושי קדשא"
         },
-        "opt_b": {
-          "MiDRASH_Gen_01": "ותעבד לבושי קרשא"
-        },
         "opt_c": {
-          "BiblIA_01": "ותעבד לבושי הרשא"
+          "MiDRASH_Gen_01": "ותעבד לבושי קרשא"
         }
       },
       "option_sources": {
         "opt_a": [
+          "BiblIA_01"
+        ],
+        "opt_b": [
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1817,22 +1793,22 @@
       "line_id": "L071",
       "option_diplomatic_readings": {
         "opt_a": {
+          "MiDRASH_Gen_01": "לאהרן אחוד ליקר"
+        },
+        "opt_b": {
           "BiblIA_01": "לאהרן אחוך ליקר",
           "draft_agent_gt": "לאהרן אחוך ליקר",
           "rediscover_codex_biblia_ft": "לאהרן אחוך ליקר"
-        },
-        "opt_b": {
-          "MiDRASH_Gen_01": "לאהרן אחוד ליקר"
         }
       },
       "option_sources": {
         "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
           "BiblIA_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1850,26 +1826,26 @@
       "line_id": "L072",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "ולתשבחן ואתה תדבר",
-          "rediscover_codex_biblia_ft": "ולתשבחן : ואתה תדבר"
+          "BiblIA_01": "ולהשכחן : ואתה תדבר"
         },
         "opt_b": {
           "MiDRASH_Gen_01": "ולתשבחו : ואתה תדבר"
         },
         "opt_c": {
-          "BiblIA_01": "ולהשכחן : ואתה תדבר"
+          "draft_agent_gt": "ולתשבחן ואתה תדבר",
+          "rediscover_codex_biblia_ft": "ולתשבחן : ואתה תדבר"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt",
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_b": [
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "draft_agent_gt",
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1887,22 +1863,22 @@
       "line_id": "L073",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "אל כל חכמי לכ אשר"
-        },
-        "opt_b": {
           "BiblIA_01": "אל כל חכמי לב אשר",
           "draft_agent_gt": "אל כל חכמי לב אשר",
           "rediscover_codex_biblia_ft": "אל כל חכמי לב אשר"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "אל כל חכמי לכ אשר"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "draft_agent_gt",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1920,37 +1896,33 @@
       "line_id": "L074",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "מלאתיו רוח חכמה ועשו"
+          "BiblIA_01": "מלאתיו ווח חכמה ועש"
         },
         "opt_b": {
-          "draft_agent_gt": "מילאתיו רוח חכמה ועשו"
-        },
-        "opt_c": {
           "rediscover_codex_biblia_ft": "מלאתיו ווח חכמה ועשי"
         },
-        "opt_d": {
-          "BiblIA_01": "מלאתיו ווח חכמה ועש"
+        "opt_c": {
+          "MiDRASH_Gen_01": "מלאתיו רוח חכמה ועשו",
+          "draft_agent_gt": "מלאתיו רוח חכמה ועשו"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "draft_agent_gt"
-        ],
-        "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
-        "opt_d": [
-          "BiblIA_01"
+        "opt_c": [
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מלאתיו ווח חכמה ועש",
         "MiDRASH_Gen_01": "מלאתיו רוח חכמה ועשו",
-        "draft_agent_gt": "מילאתיו רוח חכמה ועשו",
+        "draft_agent_gt": "מלאתיו רוח חכמה ועשו",
         "rediscover_codex_biblia_ft": "מלאתיו ווח חכמה ועשי"
       },
       "review_mode": "disagreement_only"
@@ -2020,7 +1992,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לכהני לי: ואת המליל",
         "MiDRASH_Gen_01": "לכהני לי ואת המליל",
@@ -2035,33 +2007,33 @@
       "line_id": "L077",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "עם כל חכימי לכא דאף"
-        },
-        "opt_b": {
           "BiblIA_01": "עם כל חכמי לבא [דא/]",
           "rediscover_codex_biblia_ft": "עם כל חכמי לבא [דא/]"
         },
+        "opt_b": {
+          "draft_agent_gt": "עם כל חכימי לבא ⟦דאש⟧"
+        },
         "opt_c": {
-          "draft_agent_gt": "עם כל חכימי לבא דאש ~"
+          "MiDRASH_Gen_01": "עם כל חכימי לכא דאף"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_c": [
+        "opt_b": [
           "draft_agent_gt"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עם כל חכמי לבא [דא/]",
         "MiDRASH_Gen_01": "עם כל חכימי לכא דאף",
-        "draft_agent_gt": "עם כל חכימי לבא דאש ~",
+        "draft_agent_gt": "עם כל חכימי לבא ⟦דאש⟧",
         "rediscover_codex_biblia_ft": "עם כל חכמי לבא [דא/]"
       },
       "review_mode": "disagreement_only"
@@ -2072,30 +2044,30 @@
       "line_id": "L078",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "ראש למית עמיה רוח"
-        },
-        "opt_b": {
           "BiblIA_01": "ראשלמית עמיה רוח"
         },
-        "opt_c": {
+        "opt_b": {
           "draft_agent_gt": "דאשלמית עמיה רוח"
         },
-        "opt_d": {
+        "opt_c": {
           "rediscover_codex_biblia_ft": "ראש למית עמיה רות"
+        },
+        "opt_d": {
+          "MiDRASH_Gen_01": "ראש למית עמיה רוח"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "draft_agent_gt"
         ],
-        "opt_d": [
+        "opt_c": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_d": [
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -2113,26 +2085,26 @@
       "line_id": "L079",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "הכמה ויעברון ית לכושי"
+          "MiDRASH_Gen_01": "חכמה ויעבדון ית לבושי",
+          "draft_agent_gt": "חכמה ויעבדון ית לבושי"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "חכמה ויעברון ית לבושי"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "חכמה ויעבדון ית לבושי",
-          "draft_agent_gt": "חכמה ויעבדון ית לבושי"
+          "BiblIA_01": "הכמה ויעברון ית לכושי"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ],
         "opt_b": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -2153,11 +2125,11 @@
           "draft_agent_gt": "אהרן לקדשותיה לשמש׳"
         },
         "opt_b": {
-          "BiblIA_01": "אהרן לקרשותיה לשמש",
-          "rediscover_codex_biblia_ft": "אהרן לקרשותיה לשמש"
+          "MiDRASH_Gen_01": "אהרן לקדשוהיה לשמש׳"
         },
         "opt_c": {
-          "MiDRASH_Gen_01": "אהרן לקדשוהיה לשמש׳"
+          "BiblIA_01": "אהרן לקרשותיה לשמש",
+          "rediscover_codex_biblia_ft": "אהרן לקרשותיה לשמש"
         }
       },
       "option_sources": {
@@ -2165,11 +2137,11 @@
           "draft_agent_gt"
         ],
         "opt_b": [
-          "BiblIA_01",
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01",
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -2187,30 +2159,30 @@
       "line_id": "L081",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "קרמי : ואלה הבגדים"
+          "MiDRASH_Gen_01": "קרמי : ואלה הכגדים"
         },
         "opt_b": {
-          "BiblIA_01": "קדמי : ואלה הבגרים"
+          "rediscover_codex_biblia_ft": "קרמי : ואלה הבגדים"
         },
         "opt_c": {
           "draft_agent_gt": "קדמי ואלה הבגדים"
         },
         "opt_d": {
-          "MiDRASH_Gen_01": "קרמי : ואלה הכגדים"
+          "BiblIA_01": "קדמי : ואלה הבגרים"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
           "draft_agent_gt"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -2231,13 +2203,13 @@
           "MiDRASH_Gen_01": "אשר יעשו חשן ואפור"
         },
         "opt_b": {
-          "rediscover_codex_biblia_ft": "אשר יעשו חשן ואפיה"
+          "BiblIA_01": "אשר יעשו חשן ואפיר"
         },
         "opt_c": {
           "draft_agent_gt": "אשר יעשו חשן ואפוד"
         },
         "opt_d": {
-          "BiblIA_01": "אשר יעשו חשן ואפיר"
+          "rediscover_codex_biblia_ft": "אשר יעשו חשן ואפיה"
         }
       },
       "option_sources": {
@@ -2245,13 +2217,13 @@
           "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
           "draft_agent_gt"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": true,
@@ -2269,33 +2241,33 @@
       "line_id": "L083",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "ומעל וכתנת תשבין"
+          "MiDRASH_Gen_01": "ומעיל וכתנה תשבין"
         },
         "opt_b": {
           "draft_agent_gt": "ומעיל וכתנת תשבץ"
         },
         "opt_c": {
-          "rediscover_codex_biblia_ft": "ומעל ובתנת תשבן"
+          "BiblIA_01": "ומעל וכתנת תשבין"
         },
         "opt_d": {
-          "MiDRASH_Gen_01": "ומעיל וכתנה תשבין"
+          "rediscover_codex_biblia_ft": "ומעל ובתנת תשבן"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "draft_agent_gt"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ומעל וכתנת תשבין",
         "MiDRASH_Gen_01": "ומעיל וכתנה תשבין",
@@ -2310,33 +2282,29 @@
       "line_id": "L084",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "מיצנפת ואבנט ועשו ~"
-        },
-        "opt_b": {
           "MiDRASH_Gen_01": "מצנפת ואבנט ועשר ⟦/⟧"
         },
-        "opt_c": {
+        "opt_b": {
           "BiblIA_01": "מצנפת ואבנט ועשו [/]",
+          "draft_agent_gt": "מצנפת ואבנט ועשו ~",
           "rediscover_codex_biblia_ft": "מצנפת ואבנט ועשו [/]"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "BiblIA_01",
+          "draft_agent_gt",
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": true,
+      "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מצנפת ואבנט ועשו [/]",
         "MiDRASH_Gen_01": "מצנפת ואבנט ועשר ⟦/⟧",
-        "draft_agent_gt": "מיצנפת ואבנט ועשו ~",
+        "draft_agent_gt": "מצנפת ואבנט ועשו ~",
         "rediscover_codex_biblia_ft": "מצנפת ואבנט ועשו [/]"
       },
       "review_mode": "disagreement_only"
@@ -2347,30 +2315,30 @@
       "line_id": "L087",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "לבושיא דעבדון חשנא"
-        },
-        "opt_b": {
           "MiDRASH_Gen_01": "לבושיא דיעבדון השנא"
         },
+        "opt_b": {
+          "BiblIA_01": "לכושיא דיעבדון חשנא"
+        },
         "opt_c": {
-          "draft_agent_gt": "לבושיא דיעבדון חשנא"
+          "rediscover_codex_biblia_ft": "לבושיא דעבדון חשנא"
         },
         "opt_d": {
-          "BiblIA_01": "לכושיא דיעבדון חשנא"
+          "draft_agent_gt": "לבושיא דיעבדון חשנא"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
+        "opt_b": [
+          "BiblIA_01"
+        ],
         "opt_c": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": true,
@@ -2388,29 +2356,29 @@
       "line_id": "L088",
       "option_diplomatic_readings": {
         "opt_a": {
+          "MiDRASH_Gen_01": "ואפורא ומשלא וכתונין"
+        },
+        "opt_b": {
           "BiblIA_01": "ואפורא ומעילא וכתונן",
           "rediscover_codex_biblia_ft": "ואפורא ומעילא וכתונן"
         },
-        "opt_b": {
-          "draft_agent_gt": "ואפודא ומעילא וכתונין"
-        },
         "opt_c": {
-          "MiDRASH_Gen_01": "ואפורא ומשלא וכתונין"
+          "draft_agent_gt": "ואפודא ומעילא וכתונין"
         }
       },
       "option_sources": {
         "opt_a": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
         ],
-        "opt_b": [
-          "draft_agent_gt"
-        ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואפורא ומעילא וכתונן",
         "MiDRASH_Gen_01": "ואפורא ומשלא וכתונין",
@@ -2425,37 +2393,37 @@
       "line_id": "L089",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "מרמצו מצנפן והמצין"
+          "rediscover_codex_biblia_ft": "מרמנן מצנפן והמינין"
         },
         "opt_b": {
           "BiblIA_01": "מרמנן מצנפן והמיצין"
         },
         "opt_c": {
-          "rediscover_codex_biblia_ft": "מרמנן מצנפן והמינין"
+          "draft_agent_gt": "מירמצן מצנפן והמינין"
         },
         "opt_d": {
-          "draft_agent_gt": "מירמצן מיצנפן והמינין"
+          "MiDRASH_Gen_01": "מרמצו מצנפן והמצין"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "BiblIA_01"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "draft_agent_gt"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מרמנן מצנפן והמיצין",
         "MiDRASH_Gen_01": "מרמצו מצנפן והמצין",
-        "draft_agent_gt": "מירמצן מיצנפן והמינין",
+        "draft_agent_gt": "מירמצן מצנפן והמינין",
         "rediscover_codex_biblia_ft": "מרמנן מצנפן והמינין"
       },
       "review_mode": "disagreement_only"
@@ -2466,11 +2434,11 @@
       "line_id": "L090",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "ויעבלון לבושי קרשא"
-        },
-        "opt_b": {
           "BiblIA_01": "ויעברון לבושי קדשא",
           "rediscover_codex_biblia_ft": "ויעברון לבושי קדשא"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "ויעבלון לבושי קרשא"
         },
         "opt_c": {
           "draft_agent_gt": "ויעבדון לבושי קדשא"
@@ -2478,11 +2446,11 @@
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_b": [
           "BiblIA_01",
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
           "draft_agent_gt"

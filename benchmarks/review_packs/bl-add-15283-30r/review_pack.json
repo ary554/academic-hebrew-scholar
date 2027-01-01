@@ -15,493 +15,53 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 750,
+        "h": 719,
         "img_h": 6662,
         "img_w": 4606,
-        "target_h_rel": 0.304,
-        "target_y_rel": 0.328,
-        "w": 1313,
-        "x": 2723,
-        "y": 4219
+        "target_h_rel": 0.3171,
+        "target_y_rel": 0.3408,
+        "w": 1344,
+        "x": 2719,
+        "y": 1496
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2723,4219,1313,750",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2719,1496,1344,719",
       "folio_id": "bl-add-15283-30r",
-      "line_id": "L020",
-      "line_in_column": 20,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L021",
-      "next_line_start": "ויצו את הראשון",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ורוח רשימו בין עדר וכין ערר"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ורוח תשימו בין עדר ובין עדר"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ורוח תשימו בין עדר וכין עדר"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ורוח תשימו בין עדרובין עדר"
-        }
-      ],
-      "review_id": "rev_00019",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.304,
-        "y": 0.328
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 712,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3272,
-        "target_y_rel": 0.3329,
-        "w": 1335,
-        "x": 2723,
-        "y": 2052
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2723,2052,1335,712",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L008",
-      "line_in_column": 8,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L009",
-      "next_line_start": "היטב איטיב עמך",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "וקכני חם על כנים וחתהחמרם"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וקכני חם על בנים וחדק חחרת"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "והכני חס על בנים ואת ה חמרת"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "והכני אם על בנים ואתה אמרת"
-        }
-      ],
-      "review_id": "rev_00007",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3272,
-        "y": 0.3329
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 692,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3092,
-        "target_y_rel": 0.3266,
-        "w": 1346,
-        "x": 2709,
-        "y": 1156
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2709,1156,1346,692",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L003",
-      "line_in_column": 3,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L004",
-      "next_line_start": "את עבדך כי",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "קחסדים ומכל קחחד חשר עשים"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "קחסדים ומכל קחחד חשר עשית"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "החסדים ומכל החחת אשר עשית"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "החסדים ומכל האמת אשר עשית"
-        }
-      ],
-      "review_id": "rev_00002",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3092,
-        "y": 0.3266
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 702,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.312,
-        "target_y_rel": 0.3419,
-        "w": 1420,
-        "x": 1154,
-        "y": 1506
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1154,1506,1420,702",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L026",
+      "line_id": "L005",
       "line_in_column": 5,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L027",
-      "next_line_start": "גם את כל",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויני גס חת הסני נסחת קשלישי"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויעגם חת השנינם חת השלישי"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויצו גם את השני גם את השלישי"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויני גם חד השני נס חד קשלישי"
-        }
-      ],
-      "review_id": "rev_00025",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.312,
-        "y": 0.3419
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 699,
+      "next_line_id": "L006",
+      "next_line_start_crop_region": {
+        "h": 321,
         "img_h": 6662,
         "img_w": 4606,
-        "target_h_rel": 0.319,
-        "target_y_rel": 0.3562,
-        "w": 1405,
-        "x": 1164,
-        "y": 3510
+        "w": 697,
+        "x": 3366,
+        "y": 1890
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1164,3510,1405,699",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L037",
-      "line_in_column": 16,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L038",
-      "next_line_start": "את מעבר יבק",
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3366,1890,697,321",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "וחת חחד עשר ילריו ויעובר"
+          "text": "קירדן קזה ועתה קייתי לטני"
         },
         {
           "option_id": "opt_b",
-          "text": "וחתחחד עשר ילדיו ויעוכר"
+          "text": "הירדן הזה ועתה הייתי לשני"
         },
         {
           "option_id": "opt_c",
-          "text": "ואת אחד עשר י לדיו ויעכר"
+          "text": "קירדן קזה ועלה קייתי לשני"
         },
         {
           "option_id": "opt_d",
-          "text": "ואת אחד עשר ילדיו ויעבר"
+          "text": "קירדן הזה ועדה הייתי לשני"
         }
       ],
-      "review_id": "rev_00036",
+      "review_id": "rev_00004",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.319,
-        "y": 0.3562
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 714,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3193,
-        "target_y_rel": 0.3305,
-        "w": 1420,
-        "x": 1167,
-        "y": 2053
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1167,2053,1420,714",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L029",
-      "line_in_column": 8,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L030",
-      "next_line_start": "גם הנה עבדך",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "עשו במצאכם אתו ואמרתם"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "עשו במנחככרתו ואמרתם"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "עשו בינחכם רתו וחמרתם"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "עשו בינ כם רדי וחמרדם"
-        }
-      ],
-      "review_id": "rev_00028",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3193,
-        "y": 0.3305
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 929,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3165,
-        "target_y_rel": 0.24,
-        "w": 1403,
-        "x": 1154,
-        "y": 4413
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1154,4413,1403,929",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L042",
-      "line_in_column": 21,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לח יכול לו ויגע בכף ירכו ולקש"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "לא יכל לו ויגע בכף ירכו ותקע"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "לח יכול לו ויצע בכף ירכו ותקש"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "לא יכור לו ויגע ככף ירבו ותקנ"
-        }
-      ],
-      "review_id": "rev_00041",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3165,
-        "y": 0.24
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 695,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3094,
-        "target_y_rel": 0.3295,
-        "w": 1412,
-        "x": 1152,
-        "y": 2613
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1152,2613,1412,695",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L032",
-      "line_in_column": 11,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L033",
-      "next_line_start": "פניו אולי ישא",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ההלכת לפני ואחרי כן אראה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ההלכת לפני ואחרי כן חראה"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "קקלבת לפנ וחחדי כן חרחה"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ההנכת לפנ וחחרי כן חרחה"
-        }
-      ],
-      "review_id": "rev_00031",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3094,
-        "y": 0.3295
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 692,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3107,
-        "target_y_rel": 0.3512,
-        "w": 1396,
-        "x": 1164,
-        "y": 3884
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1164,3884,1396,692",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L039",
-      "line_in_column": 18,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L040",
-      "next_line_start": "ויותר יעקב לבדו",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "חת קנחל ויעכר חת חשר לו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "את הנחל ויעבר את אשר לו"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "חר קנחל ויעכר חת חשר לו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "חת קנחל ויעבר את אשר לו"
-        }
-      ],
-      "review_id": "rev_00038",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3107,
-        "y": 0.3512
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 695,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3338,
-        "target_y_rel": 0.3424,
-        "w": 1416,
-        "x": 1150,
-        "y": 2784
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1150,2784,1416,695",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L033",
-      "line_in_column": 12,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L034",
-      "next_line_start": "על פניו והוא",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "פשו חוש ישח פני וכעכר קמשה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "פשו חוש ישח בי ורעכ המניה"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "פניו חולי ישחפני ו ותנובד קמשהן"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "פניו אולי ישא פני ותעבר המנחה"
-        }
-      ],
-      "review_id": "rev_00032",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3338,
-        "y": 0.3424
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 859,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3003,
-        "target_y_rel": 0.4203,
-        "w": 1326,
-        "x": 2715,
-        "y": 635
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2715,635,1326,859",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L001",
-      "line_in_column": 1,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L002",
-      "next_line_start": "ואיטיבה עמך קטנתי",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אלי שוב לארצך ולמולדתך ואי"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "חלישוב אחרנך ולמולדכך וחי"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "חלי שוב ל ארצך ולמולדתך וחי"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "חלי שוכ לארצך ולמולדדך ואין"
-        }
-      ],
-      "review_id": "rev_00000",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3003,
-        "y": 0.4203
+        "h": 0.3171,
+        "y": 0.3408
       },
       "tradition": "sephardi"
     },
@@ -523,7 +83,15 @@
       "line_in_column": 6,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L007",
-      "next_line_start": "עשו כי ירא",
+      "next_line_start_crop_region": {
+        "h": 327,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 688,
+        "x": 3370,
+        "y": 2056
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3370,2056,688,327",
       "options": [
         {
           "option_id": "opt_a",
@@ -553,6 +121,575 @@
     {
       "column": 1,
       "crop_region": {
+        "h": 704,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3295,
+        "target_y_rel": 0.3196,
+        "w": 1331,
+        "x": 2723,
+        "y": 2420
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2723,2420,1331,704",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L011",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 690,
+        "x": 3364,
+        "y": 2770
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3364,2770,690,355",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ורעך כחול הים חשר לח יספר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "זרעך כחול הים אשר לא יספר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "זרעך כחול הים אשר לח יספך"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "זרעך בחול הים חשל ל חיפפר"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3295,
+        "y": 0.3196
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 929,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3165,
+        "target_y_rel": 0.24,
+        "w": 1403,
+        "x": 1154,
+        "y": 4413
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1154,4413,1403,929",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L042",
+      "line_in_column": 21,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לא יכל לו ויגע בכף ירכו ותקע"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לח יכול לו ויצע בכף ירכו ותקש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לח יכול לו ויגע בכף ירכו ולקש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לא יכור לו ויגע ככף ירבו ותקנ"
+        }
+      ],
+      "review_id": "rev_00041",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3165,
+        "y": 0.24
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 704,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3182,
+        "target_y_rel": 0.3466,
+        "w": 1320,
+        "x": 2729,
+        "y": 3501
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2729,3501,1320,704",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L016",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L017",
+      "next_line_start_crop_region": {
+        "h": 315,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 673,
+        "x": 3362,
+        "y": 3886
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3362,3886,673,315",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "פרות ארבעים ופרים עשרה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "פרות חרבשים ופרים עשרק"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "פרוד חרבעים ופרים עשרה"
+        }
+      ],
+      "review_id": "rev_00015",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3182,
+        "y": 0.3466
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 727,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.2889,
+        "target_y_rel": 0.3191,
+        "w": 1405,
+        "x": 1155,
+        "y": 4255
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1155,4255,1405,727",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L041",
+      "line_in_column": 20,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L042",
+      "next_line_start_crop_region": {
+        "h": 440,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 726,
+        "x": 1830,
+        "y": 4563
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1830,4563,726,440",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עמו עד ערות השחר וילא כי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עמו עד עלות השחר וירא כי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עמו עיד עלות קשחר וילחכי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "עמו עד עלות השחר וילחכי"
+        }
+      ],
+      "review_id": "rev_00040",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2889,
+        "y": 0.3191
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 689,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3179,
+        "target_y_rel": 0.3222,
+        "w": 1344,
+        "x": 2719,
+        "y": 1888
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2719,1888,1344,689",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L007",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L008",
+      "next_line_start_crop_region": {
+        "h": 349,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 692,
+        "x": 3366,
+        "y": 2231
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3366,2231,692,349",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "נשוכי ירח חנבי חתו פן יכוח"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עשוכי ירח אנכי חתו כן יבוא"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "נישוכי ידח חנבי חתי פן יכוח"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "עשו כי ירא אנכי אתו פן יבוא"
+        }
+      ],
+      "review_id": "rev_00006",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3179,
+        "y": 0.3222
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 699,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.319,
+        "target_y_rel": 0.3562,
+        "w": 1405,
+        "x": 1164,
+        "y": 3510
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1164,3510,1405,699",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L037",
+      "line_in_column": 16,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L038",
+      "next_line_start_crop_region": {
+        "h": 321,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 724,
+        "x": 1836,
+        "y": 3885
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1836,3885,724,321",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וחתחחד עשר ילדיו ויעוכר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ואת אחד עשר י לדיו ויעכר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וחת חחד עשר ילריו ויעובר"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ואת אחד עשר ילדיו ויעבר"
+        }
+      ],
+      "review_id": "rev_00036",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.319,
+        "y": 0.3562
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 702,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.312,
+        "target_y_rel": 0.3533,
+        "w": 1388,
+        "x": 1177,
+        "y": 3142
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1177,3142,1388,702",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L035",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L036",
+      "next_line_start_crop_region": {
+        "h": 333,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 711,
+        "x": 1839,
+        "y": 3511
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1839,3511,711,333",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "במחנה ויקם כלילההוח ויקח"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "באחנה ויקם כנלהקוח ויהח"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "במחנה ויקם בלילה הוא ויקח"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "באחנה ויקם כניל הקוח ויקח"
+        }
+      ],
+      "review_id": "rev_00034",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.312,
+        "y": 0.3533
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 697,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3271,
+        "target_y_rel": 0.3386,
+        "w": 1415,
+        "x": 1159,
+        "y": 1325
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1159,1325,1415,697",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L025",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L026",
+      "next_line_start_crop_region": {
+        "h": 327,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 721,
+        "x": 1852,
+        "y": 1692
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1852,1692,721,327",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לארני לעשו וקנה נס קוח חחרצו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לחדני לעשו והנהנם הוא אחרינו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לאדני לעשו והנה גם הוא אחרינו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לחדש לעשו וקנה נם הוח חחרצו"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3271,
+        "y": 0.3386
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 695,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3094,
+        "target_y_rel": 0.3295,
+        "w": 1412,
+        "x": 1152,
+        "y": 2613
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1152,2613,1412,695",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L032",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L033",
+      "next_line_start_crop_region": {
+        "h": 348,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 734,
+        "x": 1832,
+        "y": 2964
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1832,2964,734,348",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קקלבת לפנ וחחדי כן חרחה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ההנכת לפנ וחחרי כן חרחה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ההלכת לפני ואחרי כן חראה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ההלכת לפני ואחרי כן אראה"
+        }
+      ],
+      "review_id": "rev_00031",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3094,
+        "y": 0.3295
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 704,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3168,
+        "target_y_rel": 0.3608,
+        "w": 1422,
+        "x": 1166,
+        "y": 2233
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1166,2233,1422,704",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L030",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L031",
+      "next_line_start_crop_region": {
+        "h": 320,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 709,
+        "x": 1855,
+        "y": 2614
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1855,2614,709,320",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "נסהנה עבדך יעקב אחרינו כי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "נסקנה עבדך יעקם חקרינו כי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "נסקנה עבדך יעקם חחרינו כי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "גם הנה עבדך יעקב אחרינו כי"
+        }
+      ],
+      "review_id": "rev_00029",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3168,
+        "y": 0.3608
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 714,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3193,
+        "target_y_rel": 0.3305,
+        "w": 1420,
+        "x": 1167,
+        "y": 2053
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1167,2053,1420,714",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L029",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L030",
+      "next_line_start_crop_region": {
+        "h": 333,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 736,
+        "x": 1851,
+        "y": 2432
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1851,2432,736,333",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עשו בינ כם רדי וחמרדם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עשו בינחכם רתו וחמרתם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "עשו במנחככרתו ואמרתם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "עשו במצאכם אתו ואמרתם"
+        }
+      ],
+      "review_id": "rev_00028",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3193,
+        "y": 0.3305
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
         "h": 710,
         "img_h": 6662,
         "img_w": 4606,
@@ -568,7 +705,15 @@
       "line_in_column": 2,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L003",
-      "next_line_start": "החסדים ומכל האמת",
+      "next_line_start_crop_region": {
+        "h": 320,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 695,
+        "x": 3355,
+        "y": 1329
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3355,1329,695,320",
       "options": [
         {
           "option_id": "opt_a",
@@ -598,131 +743,212 @@
     {
       "column": 2,
       "crop_region": {
-        "h": 691,
+        "h": 695,
         "img_h": 6662,
         "img_w": 4606,
-        "target_h_rel": 0.3111,
-        "target_y_rel": 0.3372,
-        "w": 1407,
-        "x": 1163,
-        "y": 3705
+        "target_h_rel": 0.3338,
+        "target_y_rel": 0.3424,
+        "w": 1416,
+        "x": 1150,
+        "y": 2784
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1163,3705,1407,691",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1150,2784,1416,695",
       "folio_id": "bl-add-15283-30r",
-      "line_id": "L038",
-      "line_in_column": 17,
+      "line_id": "L033",
+      "line_in_column": 12,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L039",
-      "next_line_start": "את הנחל ויעבר",
+      "next_line_id": "L034",
+      "next_line_start_crop_region": {
+        "h": 336,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 717,
+        "x": 1848,
+        "y": 3141
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1848,3141,717,336",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "חת מעבר ידק ויקחס ויעבים"
+          "text": "פשו חוש ישח בי ורעכ המניה"
         },
         {
           "option_id": "opt_b",
-          "text": "את מעבר יבק ויקחם ויעברם"
+          "text": "פניו אולי ישא פני ותעבר המנחה"
         },
         {
           "option_id": "opt_c",
-          "text": "חד מעבר ידה ויקחם ויעיבום"
+          "text": "פשו חוש ישח פני וכעכר קמשה"
         },
         {
           "option_id": "opt_d",
-          "text": "את מעבר ירה ויקחם ויעבום"
+          "text": "פניו חולי ישחפני ו ותנובד קמשהן"
         }
       ],
-      "review_id": "rev_00037",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.3111,
-        "y": 0.3372
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 704,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3182,
-        "target_y_rel": 0.3466,
-        "w": 1320,
-        "x": 2729,
-        "y": 3501
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2729,3501,1320,704",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L016",
-      "line_in_column": 16,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L017",
-      "next_line_start": "אתנת עשרים ועירם",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "פרות ארבעים ופרים עשרה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "פרות חרבשים ופרים עשרק"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "פרוד חרבעים ופרים עשרה"
-        }
-      ],
-      "review_id": "rev_00015",
+      "review_id": "rev_00032",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3182,
-        "y": 0.3466
+        "h": 0.3338,
+        "y": 0.3424
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 708,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.315,
+        "target_y_rel": 0.339,
+        "w": 1422,
+        "x": 1153,
+        "y": 1690
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1153,1690,1422,708",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L027",
+      "line_in_column": 6,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L028",
+      "next_line_start_crop_region": {
+        "h": 348,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 721,
+        "x": 1852,
+        "y": 2052
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1852,2052,721,348",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "גם את כל ההלכים אחרי העורים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "גם את כל ההלכים אחרי העדרים"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "גם חתכל הקלכים חחרי העדהם"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "גס חתכל קקלכים חחרי העיהם"
+        }
+      ],
+      "review_id": "rev_00026",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.315,
+        "y": 0.339
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 791,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.311,
+        "target_y_rel": 0.3995,
+        "w": 1422,
+        "x": 1158,
+        "y": 881
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1158,881,1422,791",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L023",
+      "line_in_column": 2,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L024",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 720,
+        "x": 1845,
+        "y": 1325
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1845,1325,720,342",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ואנה תלך ולמי אלה לפניך ואמרת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וחנה תרך ולמי אלה לפניך ואמרב"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "וחנהתלך ולמי חלה לפניך וומרב"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "וחנקתלך ולמי חלה לדניך ואול"
+        }
+      ],
+      "review_id": "rev_00022",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.311,
+        "y": 0.3995
       },
       "tradition": "sephardi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 707,
+        "h": 689,
         "img_h": 6662,
         "img_w": 4606,
-        "target_h_rel": 0.3409,
-        "target_y_rel": 0.3267,
-        "w": 1353,
-        "x": 2710,
-        "y": 1322
+        "target_h_rel": 0.344,
+        "target_y_rel": 0.3222,
+        "w": 1297,
+        "x": 2738,
+        "y": 3879
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2710,1322,1353,707",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2738,3879,1297,689",
       "folio_id": "bl-add-15283-30r",
-      "line_id": "L004",
-      "line_in_column": 4,
+      "line_id": "L018",
+      "line_in_column": 18,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L005",
-      "next_line_start": "הירדן הזה ועתה",
+      "next_line_id": "L019",
+      "next_line_start_crop_region": {
+        "h": 349,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 665,
+        "x": 3369,
+        "y": 4218
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3369,4218,665,349",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "את עבדך כי במקלי עברתי את"
+          "text": "ויתן ביד ויבדיו עדר עדר בדו"
         },
         {
           "option_id": "opt_b",
-          "text": "את עבדך כי כמקלי עבדתי את"
+          "text": "ויתן טיר עבדיו עדר עדל כדו"
         },
         {
           "option_id": "opt_c",
-          "text": "את ענכדך כ כמקלי עכדתי חת"
+          "text": "ויכן ביד עבדיו עדר עדר ובדו"
         },
         {
           "option_id": "opt_d",
-          "text": "את עכדך שי במקל עכדתי חת"
+          "text": "ויתן ביד עבדיו עדר עדר לבדו"
         }
       ],
-      "review_id": "rev_00003",
-      "review_mode": "full_line_audit_with_disagreement",
+      "review_id": "rev_00017",
+      "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3409,
-        "y": 0.3267
+        "h": 0.344,
+        "y": 0.3222
       },
       "tradition": "sephardi"
     },
@@ -744,7 +970,15 @@
       "line_in_column": 19,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L020",
-      "next_line_start": "ורוח תשימו בין",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 680,
+        "x": 3355,
+        "y": 4408
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3355,4408,680,342",
       "options": [
         {
           "option_id": "opt_a",
@@ -772,47 +1006,426 @@
       "tradition": "sephardi"
     },
     {
-      "column": 2,
+      "column": 1,
       "crop_region": {
-        "h": 727,
+        "h": 859,
         "img_h": 6662,
         "img_w": 4606,
-        "target_h_rel": 0.2889,
-        "target_y_rel": 0.3191,
-        "w": 1405,
-        "x": 1155,
-        "y": 4255
+        "target_h_rel": 0.3003,
+        "target_y_rel": 0.4203,
+        "w": 1326,
+        "x": 2715,
+        "y": 635
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1155,4255,1405,727",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2715,635,1326,859",
       "folio_id": "bl-add-15283-30r",
-      "line_id": "L041",
-      "line_in_column": 20,
+      "line_id": "L001",
+      "line_in_column": 1,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L042",
-      "next_line_start": "לא יכל לו",
+      "next_line_id": "L002",
+      "next_line_start_crop_region": {
+        "h": 330,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 682,
+        "x": 3358,
+        "y": 1155
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3358,1155,682,330",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "עמו עיד עלות קשחר וילחכי"
+          "text": "אלי שוב לארצך ולמולדתך ואי"
         },
         {
           "option_id": "opt_b",
-          "text": "עמו עד ערות השחר וילא כי"
+          "text": "חלישוב אחרנך ולמולדכך וחי"
         },
         {
           "option_id": "opt_c",
-          "text": "עמו עד עלות השחר וילחכי"
+          "text": "חלי שוב ל ארצך ולמולדתך וחי"
         },
         {
           "option_id": "opt_d",
-          "text": "עמו עד עלות השחר וירא כי"
+          "text": "חלי שוכ לארצך ולמולדדך ואין"
         }
       ],
-      "review_id": "rev_00040",
+      "review_id": "rev_00000",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2889,
-        "y": 0.3191
+        "h": 0.3003,
+        "y": 0.4203
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 692,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3107,
+        "target_y_rel": 0.3512,
+        "w": 1396,
+        "x": 1164,
+        "y": 3884
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1164,3884,1396,692",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L039",
+      "line_in_column": 18,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L040",
+      "next_line_start_crop_region": {
+        "h": 321,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 717,
+        "x": 1843,
+        "y": 4254
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1843,4254,717,321",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חת קנחל ויעכר חת חשר לו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "חת קנחל ויעבר את אשר לו"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "חר קנחל ויעכר חת חשר לו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "את הנחל ויעבר את אשר לו"
+        }
+      ],
+      "review_id": "rev_00038",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3107,
+        "y": 0.3512
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 692,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3092,
+        "target_y_rel": 0.3266,
+        "w": 1346,
+        "x": 2709,
+        "y": 1156
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2709,1156,1346,692",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L003",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L004",
+      "next_line_start_crop_region": {
+        "h": 361,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 688,
+        "x": 3366,
+        "y": 1493
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3366,1493,688,361",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קחסדים ומכל קחחד חשר עשים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "קחסדים ומכל קחחד חשר עשית"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "החסדים ומכל החחת אשר עשית"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "החסדים ומכל האמת אשר עשית"
+        }
+      ],
+      "review_id": "rev_00002",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3092,
+        "y": 0.3266
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 706,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3229,
+        "target_y_rel": 0.3428,
+        "w": 1418,
+        "x": 1160,
+        "y": 1140
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1160,1140,1418,706",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L024",
+      "line_in_column": 3,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L025",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 732,
+        "x": 1838,
+        "y": 1504
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1838,1504,732,342",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לעבדך ליעקב מנחה הוא שלחה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לעיבדך שעקב מנחה קוח שניחה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "לעבדך ליעקב מנחה הוא שלוחה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לעוכדך ליעקב מנחה קוח שליחה"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3229,
+        "y": 0.3428
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 712,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3272,
+        "target_y_rel": 0.3329,
+        "w": 1335,
+        "x": 2723,
+        "y": 2052
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2723,2052,1335,712",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L009",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 684,
+        "x": 3369,
+        "y": 2421
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3369,2421,684,342",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "וקכני חם על כנים וחתהחמרם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "וקכני חם על בנים וחדק חחרת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "והכני חס על בנים ואת ה חמרת"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "והכני אם על בנים ואתה אמרת"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3272,
+        "y": 0.3329
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 707,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3409,
+        "target_y_rel": 0.3267,
+        "w": 1353,
+        "x": 2710,
+        "y": 1322
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2710,1322,1353,707",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L004",
+      "line_in_column": 4,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L005",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 690,
+        "x": 3373,
+        "y": 1684
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3373,1684,690,342",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את עבדך כי במקלי עברתי את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "את עבדך כי כמקלי עבדתי את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "את ענכדך כ כמקלי עכדתי חת"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "את עכדך שי במקל עכדתי חת"
+        }
+      ],
+      "review_id": "rev_00003",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3409,
+        "y": 0.3267
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 678,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3171,
+        "target_y_rel": 0.3451,
+        "w": 1387,
+        "x": 1173,
+        "y": 4073
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1173,4073,1387,678",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L040",
+      "line_in_column": 19,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L041",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 709,
+        "x": 1846,
+        "y": 4435
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1846,4435,709,314",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויותר יעקם לכדו ויקבר חיש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויותר יעקב לבדו ויחכק איש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויודר יויקם לכדו ויחכק חיש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויותר יעקב לבדו ויאבק איש"
+        }
+      ],
+      "review_id": "rev_00039",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3171,
+        "y": 0.3451
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 691,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.3111,
+        "target_y_rel": 0.3372,
+        "w": 1407,
+        "x": 1163,
+        "y": 3705
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1163,3705,1407,691",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L038",
+      "line_in_column": 17,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L039",
+      "next_line_start_crop_region": {
+        "h": 321,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 717,
+        "x": 1839,
+        "y": 4074
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1839,4074,717,321",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חת מעבר ידק ויקחס ויעבים"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "את מעבר יבק ויקחם ויעברם"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "את מעבר ירה ויקחם ויעבום"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "חד מעבר ידה ויקחם ויעיבום"
+        }
+      ],
+      "review_id": "rev_00037",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3111,
+        "y": 0.3372
       },
       "tradition": "sephardi"
     },
@@ -834,7 +1447,15 @@
       "line_in_column": 15,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L016",
-      "next_line_start": "פרות ארבעים ופרים",
+      "next_line_start_crop_region": {
+        "h": 336,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 675,
+        "x": 3369,
+        "y": 3689
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3369,3689,675,336",
       "options": [
         {
           "option_id": "opt_a",
@@ -875,7 +1496,15 @@
       "line_in_column": 12,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L013",
-      "next_line_start": "עזים מאתים ותישים",
+      "next_line_start_crop_region": {
+        "h": 315,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 690,
+        "x": 3368,
+        "y": 3158
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3368,3158,690,315",
       "options": [
         {
           "option_id": "opt_a",
@@ -963,7 +1592,15 @@
       "line_in_column": 1,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L023",
-      "next_line_start": "ואנה תלך ולמי",
+      "next_line_start_crop_region": {
+        "h": 368,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 736,
+        "x": 1843,
+        "y": 1136
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1843,1136,736,368",
       "options": [
         {
           "option_id": "opt_a",
@@ -991,6 +1628,112 @@
       "tradition": "sephardi"
     },
     {
+      "column": 2,
+      "crop_region": {
+        "h": 702,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.312,
+        "target_y_rel": 0.3419,
+        "w": 1420,
+        "x": 1154,
+        "y": 1506
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1154,1506,1420,702",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L026",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L027",
+      "next_line_start_crop_region": {
+        "h": 333,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 736,
+        "x": 1838,
+        "y": 1875
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1838,1875,736,333",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויני גס חת הסני נסחת קשלישי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויעגם חת השנינם חת השלישי"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויצו גם את השני גם את השלישי"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ויני גם חד השני נס חד קשלישי"
+        }
+      ],
+      "review_id": "rev_00025",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.312,
+        "y": 0.3419
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 750,
+        "img_h": 6662,
+        "img_w": 4606,
+        "target_h_rel": 0.304,
+        "target_y_rel": 0.328,
+        "w": 1313,
+        "x": 2723,
+        "y": 4219
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2723,4219,1313,750",
+      "folio_id": "bl-add-15283-30r",
+      "line_id": "L020",
+      "line_in_column": 20,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
+      "next_line_id": "L021",
+      "next_line_start_crop_region": {
+        "h": 414,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 673,
+        "x": 3358,
+        "y": 4567
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3358,4567,673,414",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ורוח רשימו בין עדר וכין ערר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ורוח תשימו בין עדר ובין עדר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ורוח תשימו בין עדר וכין עדר"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ורוח תשימו בין עדרובין עדר"
+        }
+      ],
+      "review_id": "rev_00019",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.304,
+        "y": 0.328
+      },
+      "tradition": "sephardi"
+    },
+    {
       "column": 1,
       "crop_region": {
         "h": 690,
@@ -1008,7 +1751,15 @@
       "line_in_column": 13,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L014",
-      "next_line_start": "רחלים מאתים ואילים",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 692,
+        "x": 3366,
+        "y": 3316
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3366,3316,692,342",
       "options": [
         {
           "option_id": "opt_a",
@@ -1038,362 +1789,6 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 704,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3295,
-        "target_y_rel": 0.3196,
-        "w": 1331,
-        "x": 2723,
-        "y": 2420
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2723,2420,1331,704",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L010",
-      "line_in_column": 10,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L011",
-      "next_line_start": "מרב וילן שם",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ורעך כחול הים חשר לח יספר"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "זרעך כחול הים אשר לא יספר"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "זרעך כחול הים אשר לח יספך"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "זרעך בחול הים חשל ל חיפפר"
-        }
-      ],
-      "review_id": "rev_00009",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.3295,
-        "y": 0.3196
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 708,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.315,
-        "target_y_rel": 0.339,
-        "w": 1422,
-        "x": 1153,
-        "y": 1690
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1153,1690,1422,708",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L027",
-      "line_in_column": 6,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L028",
-      "next_line_start": "לאמר כדבר הזה",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "גס חתכל קקלכים חחרי העיהם"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "גם את כל ההלכים אחרי העדרים"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "גם חתכל הקלכים חחרי העדהם"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "גם את כל ההלכים אחרי העורים"
-        }
-      ],
-      "review_id": "rev_00026",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.315,
-        "y": 0.339
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 689,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3179,
-        "target_y_rel": 0.3222,
-        "w": 1344,
-        "x": 2719,
-        "y": 1888
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2719,1888,1344,689",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L007",
-      "line_in_column": 7,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L008",
-      "next_line_start": "והכני אם על",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "נשוכי ירח חנבי חתו פן יכוח"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "עשוכי ירח אנכי חתו כן יבוא"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "נישוכי ידח חנבי חתי פן יכוח"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "עשו כי ירא אנכי אתו פן יבוא"
-        }
-      ],
-      "review_id": "rev_00006",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3179,
-        "y": 0.3222
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 791,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.311,
-        "target_y_rel": 0.3995,
-        "w": 1422,
-        "x": 1158,
-        "y": 881
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1158,881,1422,791",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L023",
-      "line_in_column": 2,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L024",
-      "next_line_start": "לעבדך ליעקב מנחה",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ואנה תלך ולמי אלה לפניך ואמרת"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "וחנה תרך ולמי אלה לפניך ואמרב"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "וחנהתלך ולמי חלה לפניך וומרב"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "וחנקתלך ולמי חלה לדניך ואול"
-        }
-      ],
-      "review_id": "rev_00022",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.311,
-        "y": 0.3995
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 706,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3229,
-        "target_y_rel": 0.3428,
-        "w": 1418,
-        "x": 1160,
-        "y": 1140
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1160,1140,1418,706",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L024",
-      "line_in_column": 3,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L025",
-      "next_line_start": "לאדני לעשו והנה",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לעיבדך שעקב מנחה קוח שניחה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "לעבדך ליעקב מנחה הוא שלוחה"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "לעוכדך ליעקב מנחה קוח שליחה"
-        }
-      ],
-      "review_id": "rev_00023",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3229,
-        "y": 0.3428
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 697,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3271,
-        "target_y_rel": 0.3386,
-        "w": 1415,
-        "x": 1159,
-        "y": 1325
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1159,1325,1415,697",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L025",
-      "line_in_column": 4,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L026",
-      "next_line_start": "ויצו גם את",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לאדני לעשו והנה גם הוא אחרינו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "לחדש לעשו וקנה נם הוח חחרצו"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "לחדני לעשו והנהנם הוא אחרינו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "לארני לעשו וקנה נס קוח חחרצו"
-        }
-      ],
-      "review_id": "rev_00024",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3271,
-        "y": 0.3386
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 689,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.344,
-        "target_y_rel": 0.3222,
-        "w": 1297,
-        "x": 2738,
-        "y": 3879
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2738,3879,1297,689",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L018",
-      "line_in_column": 18,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L019",
-      "next_line_start": "ויאמר אל עבדיו",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויתן ביד ויבדיו עדר עדר בדו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויתן טיר עבדיו עדר עדל כדו"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויכן ביד עבדיו עדר עדר ובדו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויתן ביד עבדיו עדר עדר לבדו"
-        }
-      ],
-      "review_id": "rev_00017",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.344,
-        "y": 0.3222
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 704,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3168,
-        "target_y_rel": 0.3608,
-        "w": 1422,
-        "x": 1166,
-        "y": 2233
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1166,2233,1422,704",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L030",
-      "line_in_column": 9,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L031",
-      "next_line_start": "אמר אכפרה פניו",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "גם הנה עבדך יעקב אחרינו כי"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "נסהנה עבדך יעקב אחרינו כי"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "נסקנה עבדך יעקם חחרינו כי"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "נסקנה עבדך יעקם חקרינו כי"
-        }
-      ],
-      "review_id": "rev_00029",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3168,
-        "y": 0.3608
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
         "h": 689,
         "img_h": 6662,
         "img_w": 4606,
@@ -1409,7 +1804,15 @@
       "line_in_column": 14,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L015",
-      "next_line_start": "גמלים מיניקות ובניהם",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 684,
+        "x": 3365,
+        "y": 3500
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3365,3500,684,342",
       "options": [
         {
           "option_id": "opt_a",
@@ -1454,7 +1857,15 @@
       "line_in_column": 7,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L029",
-      "next_line_start": "עשו במצאכם אתו",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 726,
+        "x": 1860,
+        "y": 2232
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1860,2232,726,342",
       "options": [
         {
           "option_id": "opt_a",
@@ -1462,11 +1873,11 @@
         },
         {
           "option_id": "opt_b",
-          "text": "לחמר כדכך קזק תדכרון חל"
+          "text": "לחמר כדכר הזה תיכרון חל"
         },
         {
           "option_id": "opt_c",
-          "text": "לחמר כדכר הזה תיכרון חל"
+          "text": "לחמר כדכך קזק תדכרון חל"
         }
       ],
       "review_id": "rev_00027",
@@ -1495,11 +1906,19 @@
       "line_in_column": 13,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L035",
-      "next_line_start": "במחנה ויקם בלילה",
+      "next_line_start_crop_region": {
+        "h": 327,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 711,
+        "x": 1844,
+        "y": 3336
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1844,3336,711,327",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "עלפניו וקוחלן בלילה קקוח"
+          "text": "עלפניו וקוחלן בלגלה קקוח"
         },
         {
           "option_id": "opt_b",
@@ -1511,7 +1930,7 @@
         },
         {
           "option_id": "opt_d",
-          "text": "עלפניו וקוחלן בלגלה קקוח"
+          "text": "עלפניו וקוחלן בלילה קקוח"
         }
       ],
       "review_id": "rev_00033",
@@ -1540,7 +1959,15 @@
       "line_in_column": 17,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L018",
-      "next_line_start": "ויתן ביד עבדיו",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 673,
+        "x": 3362,
+        "y": 4042
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3362,4042,673,355",
       "options": [
         {
           "option_id": "opt_a",
@@ -1585,7 +2012,15 @@
       "line_in_column": 11,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L012",
-      "next_line_start": "מן הבא בידו",
+      "next_line_start_crop_region": {
+        "h": 342,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 694,
+        "x": 3364,
+        "y": 2960
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3364,2960,694,342",
       "options": [
         {
           "option_id": "opt_a",
@@ -1630,23 +2065,31 @@
       "line_in_column": 15,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L037",
-      "next_line_start": "ואת אחד עשר",
+      "next_line_start_crop_region": {
+        "h": 333,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 711,
+        "x": 1857,
+        "y": 3704
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1857,3704,711,333",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "חתשתי נשיו וחתשכי שפחשו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "חת רי נשיו וחת שכי שפחר"
-        },
-        {
-          "option_id": "opt_c",
           "text": "חת שתי נשיו ואתשכי שפחו"
         },
         {
-          "option_id": "opt_d",
+          "option_id": "opt_b",
+          "text": "חתשתי נשיו וחתשכי שפחשו"
+        },
+        {
+          "option_id": "opt_c",
           "text": "את שתי נשיו ואת שתי שפחתיו"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "חת רי נשיו וחת שכי שפחר"
         }
       ],
       "review_id": "rev_00035",
@@ -1675,74 +2118,37 @@
       "line_in_column": 10,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L032",
-      "next_line_start": "ההלכת לפני ואחרי",
+      "next_line_start_crop_region": {
+        "h": 321,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 705,
+        "x": 1854,
+        "y": 2789
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1854,2789,705,321",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "אמר חכפרה פניו כמנחה"
+          "text": "אמר אכפרה פניו במנחה"
         },
         {
           "option_id": "opt_b",
-          "text": "חאר חכפרק פשו כמנחק"
+          "text": "אמר חכפרה פניו כמנחה"
         },
         {
           "option_id": "opt_c",
-          "text": "חאר חכפרה פניו כמנחה"
+          "text": "חאר חכפרק פשו כמנחק"
         },
         {
           "option_id": "opt_d",
-          "text": "אמר אכפרה פניו במנחה"
+          "text": "חאר חכפרה פניו כמנחה"
         }
       ],
       "review_id": "rev_00030",
       "review_mode": "disagreement_only",
       "target_rel": {
         "h": 0.3156,
-        "y": 0.3451
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 678,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3171,
-        "target_y_rel": 0.3451,
-        "w": 1387,
-        "x": 1173,
-        "y": 4073
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1173,4073,1387,678",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L040",
-      "line_in_column": 19,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L041",
-      "next_line_start": "עמו עד עלות",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויותר יעקם לכדו ויקבר חיש"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויותר יעקב לבדו ויחכק איש"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויותר יעקב לבדו ויאבק איש"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויודר יויקם לכדו ויחכק חיש"
-        }
-      ],
-      "review_id": "rev_00039",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3171,
         "y": 0.3451
       },
       "tradition": "sephardi"
@@ -1765,7 +2171,15 @@
       "line_in_column": 9,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
       "next_line_id": "L010",
-      "next_line_start": "זרעך כחול הים",
+      "next_line_start_crop_region": {
+        "h": 348,
+        "img_h": 6662,
+        "img_w": 4606,
+        "w": 682,
+        "x": 3367,
+        "y": 2587
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=3367,2587,682,348",
       "options": [
         {
           "option_id": "opt_a",
@@ -1789,96 +2203,6 @@
       "target_rel": {
         "h": 0.3248,
         "y": 0.3504
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 702,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.312,
-        "target_y_rel": 0.3533,
-        "w": 1388,
-        "x": 1177,
-        "y": 3142
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=1177,3142,1388,702",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L035",
-      "line_in_column": 14,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L036",
-      "next_line_start": "את שתי נשיו",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "באחנה ויקם כנלהקוח ויהח"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "באחנה ויקם כניל הקוח ויקח"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "במחנה ויקם כלילההוח ויקח"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "במחנה ויקם בלילה הוא ויקח"
-        }
-      ],
-      "review_id": "rev_00034",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.312,
-        "y": 0.3533
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 719,
-        "img_h": 6662,
-        "img_w": 4606,
-        "target_h_rel": 0.3171,
-        "target_y_rel": 0.3408,
-        "w": 1344,
-        "x": 2719,
-        "y": 1496
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15283%2Fdata%2Fmaster%2F9954_0068.jpg#xywh=2719,1496,1344,719",
-      "folio_id": "bl-add-15283-30r",
-      "line_id": "L005",
-      "line_in_column": 5,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15283/data/master/9954_0068.jpg",
-      "next_line_id": "L006",
-      "next_line_start": "מחנות הצילני נא",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "קירדן קזה ועתה קייתי לטני"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "הירדן הזה ועתה הייתי לשני"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "קירדן קזה ועלה קייתי לשני"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "קירדן הזה ועדה הייתי לשני"
-        }
-      ],
-      "review_id": "rev_00004",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3171,
-        "y": 0.3408
       },
       "tradition": "sephardi"
     }

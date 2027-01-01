@@ -317,7 +317,7 @@
           "BiblIA_01": "עליהון אמר שלהים ויקבלון חוביהו :"
         },
         "opt_c": {
-          "draft_agent_gt": "עליהון אמר יי אלהים ויקבלון חוביהון"
+          "draft_agent_gt": "עליהון אמר [שם:יי] אלהים ויקבלון חוביהון"
         },
         "opt_d": {
           "rediscover_codex_biblia_ft": "עליהון אמר שאהים ויקבלון חוביהו :"
@@ -341,7 +341,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עליהון אמר שלהים ויקבלון חוביהו :",
         "MiDRASH_Gen_01": "עליהון אמר א אלהים ויקבלון חוביהו :",
-        "draft_agent_gt": "עליהון אמר יי אלהים ויקבלון חוביהון",
+        "draft_agent_gt": "עליהון אמר [שם:יי] אלהים ויקבלון חוביהון",
         "rediscover_codex_biblia_ft": "עליהון אמר שאהים ויקבלון חוביהו :"
       },
       "review_mode": "disagreement_only"
@@ -568,7 +568,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חלכודם נאם אדני יהוה : וכהנא ליואי",
         "MiDRASH_Gen_01": "חלב ודם נאס אדני יהוה : וכהניא ליואי",
@@ -641,7 +641,7 @@
         "draft_agent_gt": "קדמי וישמשון על מדבחי לקרבא",
         "rediscover_codex_biblia_ft": "קדמי ו ישמשון על מדבחי לקרבא"
       },
-      "review_mode": "full_line_audit"
+      "review_mode": "full_line_audit_with_disagreement"
     },
     "rev_00030": {
       "folio_id": "bl-or-2211-149r",
@@ -686,7 +686,7 @@
       "line_id": "L032",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "יי אלהים המה יבאו אל מקדשי והמה"
+          "draft_agent_gt": "[שם:יי] אלהים המה יבאו אל מקדשי והמה"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "יאלהים המה יבאו אל מקדשי והמה"
@@ -716,7 +716,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "שאהים המה יבאו אל מקדשי והמה",
         "MiDRASH_Gen_01": "יזאלהים המה יבאו אל מקדשי והמה",
-        "draft_agent_gt": "יי אלהים המה יבאו אל מקדשי והמה",
+        "draft_agent_gt": "[שם:יי] אלהים המה יבאו אל מקדשי והמה",
         "rediscover_codex_biblia_ft": "יאלהים המה יבאו אל מקדשי והמה"
       },
       "review_mode": "disagreement_only"

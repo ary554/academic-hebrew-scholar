@@ -458,9 +458,10 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         self.assertEqual(ds["mssearch_midrash_eu"]["overlap_with_clean_eval_manifest"]["british_library_count_found"], 0)
         self.assertIn("Vat.ebr.30", ds["mssearch_midrash_eu"]["overlap_with_clean_eval_manifest"]["vatican_matches_found"])
 
-        # Item 10: Layout polygons audit tracks GT folios & Cod.hebr.95 status
+        # Item 10 & Hark audit #5: Layout polygons audit separates measured vs estimated bboxes
         self.assertEqual(val["layout_polygons_audit"]["total_gt_folios"], 27)
-        self.assertEqual(val["layout_polygons_audit"]["folios_with_line_polygons"], 9)
+        self.assertEqual(val["layout_polygons_audit"]["folios_with_line_polygons"], 0)
+        self.assertEqual(val["layout_polygons_audit"]["folios_with_estimated_bboxes"], 9)
         self.assertEqual(val["layout_polygons_audit"]["cod_hebr_95_status"], "pending_scholar_diplomatic_gt")
 
         # Item 11: Pairwise CI significance reports 'אין הכרעה' on overlapping intervals
@@ -608,7 +609,6 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         bsb_key = json.loads((keys_dir / "bsb-cod-hebr-5-1-72r_blinding_key.json").read_text(encoding="utf-8"))
         rev33_diplo = json.dumps(bsb_key["items"]["rev_00033"]["option_diplomatic_readings"], ensure_ascii=False)
         self.assertIn("⟦בז⟧", rev33_diplo)
-        self.assertIn("~", rev33_diplo)
 
         # Merge preserves draft_agent_gt's diplomatic markup when scholar confirms draft option unedited
         bsb_gt = json.loads((REFS_DIR / "eval_gt" / "bsb-cod-hebr-5-1-72r.json").read_text(encoding="utf-8"))
@@ -636,7 +636,7 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             bsb_key,
         )
         merged_l34 = next(ln for ln in merged["lines"] if f"L{ln['reading_order']:03d}" == rev33["line_id"])
-        self.assertIn("~", merged_l34["gt_text"])
+        self.assertIn("⟦בה⟧", merged_l34["gt_text"])
 
         # 2. Offline export-review-bundle: local JPEG crops + double-click index.html + zero blinding keys
         gitignore_txt = (ROOT / ".gitignore").read_text(encoding="utf-8")
@@ -778,17 +778,18 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
         for bad_tok in ("⟦", "⟧", "~", "<", ">", "⟨", "⟩", "‿", "[", "]", "\u0305"):
             self.assertNotIn(bad_tok, blind_txt)
 
-        # 3. Review packs & UI: next_line_start, native full-res IIIF (no /1200,/0/), zoom presets & flag buttons
+        # 3. Review packs & UI: blind next-line IMAGE crop (zero draft text), native full-res IIIF, zoom presets & flag buttons
         packs_dir = ROOT / "benchmarks" / "review_packs"
         bsb_pack = json.loads((packs_dir / "bsb-cod-hebr-5-1-72r" / "review_pack.json").read_text(encoding="utf-8"))
-        with_next = [it for it in bsb_pack["items"] if str(it.get("next_line_start") or "").strip()]
-        self.assertGreater(len(with_next), 50)
+        with_next_crop = [it for it in bsb_pack["items"] if str(it.get("next_line_start_crop_url") or "").strip()]
+        self.assertGreater(len(with_next_crop), 50)
         for it in bsb_pack["items"]:
+            self.assertNotIn("next_line_start", it)
             self.assertNotIn("/1200,/0/", str(it.get("crop_url") or ""))
-            self.assertNotIn("⟦", str(it.get("next_line_start") or ""))
+            self.assertTrue(str(it.get("crop_url") or "").endswith("/full/0/default.jpg"))
 
         ui_html = (ROOT / ".agents" / "skills" / "manuscripts-genizah" / "scripts" / "review_disagreements.html").read_text(encoding="utf-8")
-        for needle in ("ראשית מילה", "מילוי", "לא ודאי", "data-zoom=\"2\"", "data-zoom=\"3\"", "next-line-preview"):
+        for needle in ("ראשית מילה", "מילוי", "לא ודאי", "data-zoom=\"2\"", "data-zoom=\"3\"", "nextLineCropFrame"):
             self.assertIn(needle, ui_html)
 
         # Verify export_review_bundle defaults to 2x magnification
@@ -942,8 +943,8 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             td_path = Path(td)
             zpath = td_path / "hark_agent_review.zip"
             with zipfile.ZipFile(zpath, "w") as zf:
-                zf.writestr("for_antigravity/bsb_reader_a.json", json.dumps(dec_a, ensure_ascii=False))
-                zf.writestr("for_antigravity/bsb_reader_b.json", json.dumps(dec_b, ensure_ascii=False))
+                zf.writestr("for_antigravity/decisions/bsb_reader_a_agent_decisions.json", json.dumps(dec_a, ensure_ascii=False))
+                zf.writestr("for_antigravity/decisions/bsb_reader_b_agent_decisions.json", json.dumps(dec_b, ensure_ascii=False))
                 # Malicious zip-slip entry MUST be ignored
                 zf.writestr("../evil_escape.json", json.dumps({"bad": True}))
 
@@ -1115,6 +1116,289 @@ class TestStage1DiplomaticEvaluation(unittest.TestCase):
             self.assertGreater(len(pdoc["items"]), 0)
             for it in pdoc["items"]:
                 self.assertTrue(bool(it["crop_url"]), msg=f"Missing crop_url in {fid}/{it['review_id']}")
+
+    def test_23_hark_second_audit_all_8_fixes(self) -> None:
+        """
+        Comprehensive enforcement of all 8 fixes from the second Hark audit (commit 6e66fc3):
+        1. Re-tag ALL 27 GT files with v5.1.1 diplomatic tags (⟦⟧ anticipations + [שם:] Divine Names);
+           FAIL if bare יי / ייי appears anywhere outside [שם:...]!
+        2. Enforce anti-normalization on existing drafts (no דיי in Or 1467 58r, no אחותם in 15423-23r,
+           no שלוחה in 15283-30r) and guarantee EVERY plene/defective diff vs engines is a review item.
+        3. Zero `next_line_start` draft text in ANY review_pack.json across all 27 folios; blind image
+           crop (`next_line_start_crop_url`) provided instead.
+        4. Zero numeric-width BSB IIIF URLs (`/\d+,/0/default.jpg`) in review packs (all `/full/0/default.jpg`),
+           AND server.ts permits max 1 same-host HTTPS redirect on `/api/v5/image-proxy`.
+        5. All 9 new folios marked `layout_status: "estimated"`, excluded from measured layout counts
+           (`folios_with_line_polygons == 0`), and skipped in `evaluate_predictions()` Line F1 scoring.
+        6. `import_and_recompute_agent_reviews` strictly filters ZIP by decision filename + schema
+           (ignoring summaries/metadata) and requires distinct `verified_by` (`hark_agent_r1` vs `hark_agent_r2`).
+        7. Stage 3 calibrated per-(tradition, genre) doubt gate achieves Silent Error Rate < 1.0%
+           in EVERY `(tradition, genre)` group and overall.
+        8. `ts-e1-1` (`clean_holdout`, `seen_for_midrash_only`) strictly excluded from `MiDRASH_Gen_01`
+           scoring in BOTH `evaluate_predictions` and `_score_engine_suite_against_gt`, and all 5
+           `clean_holdout` entries document `holdout_selection_provenance` (`pre_run_before_holdout_eval`).
+        """
+        import re
+        import tempfile
+        import zipfile
+
+        eval_gt_dir = REFS_DIR / "eval_gt"
+        packs_dir = ROOT / "benchmarks" / "review_packs"
+        preds_dir = ROOT / "benchmarks" / "engine_predictions"
+
+        # 1. Zero bare יי / ייי outside [שם:...] across ALL 27 GT files, and ⟦⟧ + [שם:] present in legacy files
+        bare_yy_re = re.compile(r"(?<![א-ת])ייי?(?![א-ת])")
+        tagged_name_re = re.compile(r"\[שם:[^\[\]]+\]")
+        total_anticipation = 0
+        total_divine_tags = 0
+        gt_files = sorted(eval_gt_dir.glob("*.json"))
+        self.assertEqual(len(gt_files), 27)
+        for gf in gt_files:
+            doc = json.loads(gf.read_text(encoding="utf-8"))
+            for ln in doc.get("lines") or []:
+                txt = str(ln.get("gt_text") or "")
+                total_anticipation += txt.count("⟦")
+                total_divine_tags += len(tagged_name_re.findall(txt))
+                stripped = tagged_name_re.sub(" ", txt)
+                m_bare = bare_yy_re.search(stripped)
+                self.assertIsNone(
+                    m_bare,
+                    msg=f"Bare untagged Divine Name {m_bare.group(0) if m_bare else ''!r} found in {gf.name} L{ln.get('reading_order')}: {txt!r}",
+                )
+        self.assertGreaterEqual(total_anticipation, 80)
+        self.assertGreaterEqual(total_divine_tags, 30)
+        # BSB 72r specifically converted legacy trailing anticipations to ⟦⟧
+        bsb72_raw = (eval_gt_dir / "bsb-cod-hebr-5-1-72r.json").read_text(encoding="utf-8")
+        self.assertGreaterEqual(bsb72_raw.count("⟦"), 40)
+
+        # 2. Anti-normalization enforced on existing drafts (in line gt_text) + every plene/defective diff vs engines in review_pack
+        or1467_gt_txt = "\n".join(
+            ln["gt_text"] for ln in json.loads((eval_gt_dir / "bl-or-1467-58r.json").read_text(encoding="utf-8"))["lines"]
+        )
+        self.assertNotIn("דיי", or1467_gt_txt)
+        self.assertGreaterEqual(or1467_gt_txt.count("ד[שם:יוי]"), 3)
+        add15423_23_gt_txt = "\n".join(
+            ln["gt_text"] for ln in json.loads((eval_gt_dir / "bl-add-15423-23r.json").read_text(encoding="utf-8"))["lines"]
+        )
+        self.assertNotIn("אחותם", add15423_23_gt_txt)
+        self.assertIn("אחתם", add15423_23_gt_txt)
+        add15283_30_gt_txt = "\n".join(
+            ln["gt_text"] for ln in json.loads((eval_gt_dir / "bl-add-15283-30r.json").read_text(encoding="utf-8"))["lines"]
+        )
+        self.assertNotIn("שלוחה", add15283_30_gt_txt)
+        self.assertIn("שלחה", add15283_30_gt_txt)
+
+        # Every line with any plene/defective difference between draft_agent_gt and any engine MUST appear in review_pack.json
+        for ep_file in sorted(preds_dir.glob("*.json")):
+            fid = ep_file.stem
+            gt_fp = eval_gt_dir / f"{fid}.json"
+            rp_fp = packs_dir / fid / "review_pack.json"
+            if not (gt_fp.is_file() and rp_fp.is_file()):
+                continue
+            gdoc = json.loads(gt_fp.read_text(encoding="utf-8"))
+            epd = json.loads(ep_file.read_text(encoding="utf-8"))
+            rpd = json.loads(rp_fp.read_text(encoding="utf-8"))
+            reviewed_lids = {str(it["line_id"]) for it in rpd.get("items") or []}
+            ep_by_lid = {
+                str(ln.get("line_id") or f"L{int(ln.get('reading_order', idx)):03d}"): ln
+                for idx, ln in enumerate(epd.get("lines") or [], start=1)
+            }
+            for idx, gln in enumerate(gdoc.get("lines") or [], start=1):
+                lid = f"L{int(gln.get('reading_order', idx)):03d}"
+                gt_txt = str(gln.get("gt_text") or "")
+                cands = (ep_by_lid.get(lid) or {}).get("candidates") or {}
+                for eng_txt in cands.values():
+                    if ep.has_word_level_plene_defective_diff(gt_txt, str(eng_txt or "")):
+                        self.assertIn(
+                            lid,
+                            reviewed_lids,
+                            msg=f"Plene/defective diff in {fid}/{lid} was NOT surfaced as a review item!",
+                        )
+
+        # 3 & 4. Zero `next_line_start` text leak in ALL 27 review packs; blind next-line image crop present;
+        #        ZERO numeric-width BSB IIIF URLs (all /full/0/default.jpg)
+        bsb_numeric_re = re.compile(r"api\.digitale-sammlungen\.de/.+/\d+,/0/default\.jpg$")
+        total_next_crops = 0
+        for pf in sorted(packs_dir.glob("*/review_pack.json")):
+            pack = json.loads(pf.read_text(encoding="utf-8"))
+            for it in pack.get("items") or []:
+                self.assertNotIn(
+                    "next_line_start",
+                    it,
+                    msg=f"Draft text leak `next_line_start` found in {pf.parent.name}/{it['review_id']}",
+                )
+                if it.get("next_line_start_crop_url"):
+                    total_next_crops += 1
+                    self.assertIsNone(bsb_numeric_re.search(str(it["next_line_start_crop_url"])))
+                self.assertIsNone(
+                    bsb_numeric_re.search(str(it.get("crop_url") or "")),
+                    msg=f"Numeric-width BSB IIIF URL would 301->502: {it.get('crop_url')}",
+                )
+        self.assertGreater(total_next_crops, 500)
+
+        server_src = (ROOT / "server.ts").read_text(encoding="utf-8")
+        self.assertIn("nextUrl.hostname.toLowerCase() !== parsed.hostname.toLowerCase()", server_src)
+
+        # 5. All 9 new folios marked `layout_status: "estimated"` & skipped from Line F1 scoring
+        estimated_ids = [
+            "bsb-cod-hebr-342-50v",
+            "bl-add-26955-30r",
+            "bl-or-2525-72v",
+            "ts-13j13-3",
+            "bl-or-2525-62v",
+            "ts-e1-1",
+            "bl-or-2626-94r",
+            "bl-or-2348-80r",
+            "bl-add-15282-181r",
+        ]
+        for fid in estimated_ids:
+            gdoc = json.loads((eval_gt_dir / f"{fid}.json").read_text(encoding="utf-8"))
+            self.assertEqual(gdoc.get("layout_status"), "estimated", msg=f"{fid} missing layout_status='estimated'")
+        val = ep.validate_manifest(self.manifest, self.provenance, references_dir=REFS_DIR)
+        self.assertEqual(val["layout_polygons_audit"]["folios_with_line_polygons"], 0)
+        self.assertEqual(val["layout_polygons_audit"]["folios_with_estimated_bboxes"], 9)
+        est_eval = ep.evaluate_predictions(
+            self.manifest,
+            {
+                "dialect": "canonical",
+                "pages": [{
+                    "folio_id": "bsb-cod-hebr-342-50v",
+                    "layout_status": "estimated",
+                    "gt_line_geoms": [[10, 10, 400, 40], [10, 50, 400, 80]],
+                    "pred_line_geoms": [[10, 10, 400, 40], [10, 50, 400, 80]],
+                    "lines": [{"gt_text": "אבג", "text": "אבג"}],
+                }],
+            },
+            self.provenance,
+            "BiblIA_01",
+            seed=42,
+            n_resamples=50,
+        )
+        self.assertIsNone(est_eval["folios"][0]["line_f1_iou05"])
+        self.assertEqual(est_eval["folios"][0]["layout_eval_skipped_reason"], "layout_status_estimated")
+        self.assertEqual(est_eval["overall_clean"]["layout"]["pages_with_layout"], 0)
+
+        # 6. `import_and_recompute_agent_reviews` filters mixed ZIP strictly by filename + schema
+        #    and requires DISTINCT `verified_by` (`hark_agent_r1` vs `hark_agent_r2`)
+        bsb_pack = json.loads((packs_dir / "bsb-cod-hebr-5-1-72r" / "review_pack.json").read_text(encoding="utf-8"))
+        it0 = bsb_pack["items"][0]
+        dec_r1 = {
+            "folio_id": "bsb-cod-hebr-5-1-72r",
+            "verified_by": "hark_agent_r1",
+            "decisions": [{
+                "review_id": it0["review_id"],
+                "line_id": it0["line_id"],
+                "chosen_option_id": "custom_edit",
+                "edited": True,
+                "confidence": "high",
+                "diplomatic_gt_text": "טקסט מאומת דו קריאה",
+            }],
+        }
+        dec_r1_dup = {**dec_r1}  # SAME verified_by -> MUST NOT count as second independent reader!
+        dec_r2 = {**dec_r1, "verified_by": "hark_agent_r2"}
+
+        with tempfile.TemporaryDirectory(prefix="test_zip_filter_") as td:
+            tdp = Path(td)
+            z1 = tdp / "single_reader_noisy.zip"
+            with zipfile.ZipFile(z1, "w") as zf:
+                zf.writestr("for_antigravity/decisions/bsb-cod-hebr-5-1-72r_agent_decisions.json", json.dumps(dec_r1, ensure_ascii=False))
+                zf.writestr("for_antigravity/decisions/bsb-cod-hebr-5-1-72r_dup_agent_decisions.json", json.dumps(dec_r1_dup, ensure_ascii=False))
+                # 5 non-decision junk/summary/metadata files that MUST be skipped
+                zf.writestr("for_antigravity/summary.json", json.dumps({"total": 581}))
+                zf.writestr("for_antigravity/metrics_report.json", json.dumps({"cer": 0.04}))
+                zf.writestr("for_antigravity/review_index.json", json.dumps({"folios": []}))
+                zf.writestr("for_antigravity/decisions/index.json", json.dumps({"files": []}))
+                zf.writestr("for_antigravity/decisions/bad_schema_agent_decisions.json", json.dumps({"folio_id": "x", "decisions": []}))
+
+            rep1 = ep.import_and_recompute_agent_reviews(
+                self.manifest,
+                references_dir=REFS_DIR,
+                keys_dir=ROOT / "benchmarks" / "review_keys",
+                engine_preds_dir=preds_dir,
+                agent_reviews_dir=tdp / "ar1",
+                zip_path=z1,
+            )
+            self.assertEqual(rep1["imported_decision_files"], 2)
+            self.assertEqual(rep1["skipped_non_decision_files_count"], 5)
+            # Duplicate same `verified_by` -> 0 accepted, escalated to scholar!
+            self.assertEqual(rep1["folios_with_two_independent_readers"], [])
+            self.assertEqual(rep1["double_read_gate_summary"]["accepted_high_confidence_agreements"], 0)
+            self.assertEqual(rep1["double_read_gate_summary"]["escalated_to_scholar_count"], 1)
+
+            z2 = tdp / "two_readers.zip"
+            with zipfile.ZipFile(z2, "w") as zf:
+                zf.writestr("for_antigravity/decisions/r1/bsb-cod-hebr-5-1-72r_agent_decisions.json", json.dumps(dec_r1, ensure_ascii=False))
+                zf.writestr("for_antigravity/decisions/r2/bsb-cod-hebr-5-1-72r_agent_decisions.json", json.dumps(dec_r2, ensure_ascii=False))
+                zf.writestr("for_antigravity/audit_summary.json", json.dumps({"meta": True}))
+            rep2 = ep.import_and_recompute_agent_reviews(
+                self.manifest,
+                references_dir=REFS_DIR,
+                keys_dir=ROOT / "benchmarks" / "review_keys",
+                engine_preds_dir=preds_dir,
+                agent_reviews_dir=tdp / "ar2",
+                zip_path=z2,
+            )
+            self.assertEqual(rep2["imported_decision_files"], 2)
+            self.assertEqual(rep2["skipped_non_decision_files_count"], 1)
+            self.assertEqual(rep2["folios_with_two_independent_readers"], ["bsb-cod-hebr-5-1-72r"])
+            self.assertEqual(rep2["double_read_gate_summary"]["accepted_high_confidence_agreements"], 1)
+            self.assertEqual(rep2["gt_status"], "draft_agent_gt")
+
+        # 7. Stage 3 calibrated doubt gate: Silent Error Rate < 1.0% in EVERY (tradition, genre) group & overall
+        gt_by_folio = {
+            e["id"]: json.loads((REFS_DIR / e["gt_path"]).read_text(encoding="utf-8"))
+            for e in self.manifest["entries"]
+            if e.get("gt_path") and (REFS_DIR / e["gt_path"]).is_file()
+        }
+        suite = ep._score_engine_suite_against_gt(self.manifest, gt_by_folio, preds_dir, provenance=self.provenance)
+        s3 = suite["stage3_consensus"]
+        self.assertLess(s3["silent_error_rate"], 0.01, msg=f"Overall Stage 3 SER >= 1%: {s3}")
+        self.assertGreaterEqual(len(s3["by_tradition_genre"]), 6)
+        for tg, bucket in s3["by_tradition_genre"].items():
+            self.assertLess(
+                bucket["silent_error_rate"],
+                0.01,
+                msg=f"Stage 3 SER >= 1.0% in group {tg}: {bucket}",
+            )
+
+        # 8. ts-e1-1 excluded from MiDRASH_Gen_01 scoring (even if predictions exist), clean for BiblIA_01,
+        #    and all 5 clean_holdout entries carry holdout_selection_provenance
+        with tempfile.TemporaryDirectory(prefix="test_tse1_excl_") as td:
+            ep_tmp = Path(td)
+            ts_gt = gt_by_folio["ts-e1-1"]
+            fake_ts_pred = {
+                "folio_id": "ts-e1-1",
+                "lines": [
+                    {
+                        "line_id": f"L{int(ln['reading_order']):03d}",
+                        "candidates": {
+                            "MiDRASH_Gen_01": "שגיאה מוחלטת לבדיקת החרגה",
+                            "rediscover_codex_biblia_ft": ln["gt_text"],
+                            "BiblIA_01": ln["gt_text"],
+                        },
+                    }
+                    for ln in ts_gt["lines"]
+                ],
+            }
+            (ep_tmp / "ts-e1-1.json").write_text(json.dumps(fake_ts_pred, ensure_ascii=False), encoding="utf-8")
+            ts_suite = ep._score_engine_suite_against_gt(
+                self.manifest, {"ts-e1-1": ts_gt}, ep_tmp, provenance=self.provenance
+            )
+            mid_excl_ids = [x["folio_id"] for x in ts_suite["models"]["MiDRASH_Gen_01"]["excluded_folios"]]
+            self.assertIn("ts-e1-1", mid_excl_ids)
+            self.assertEqual(ts_suite["models"]["MiDRASH_Gen_01"]["ref_chars"], 0)
+            self.assertEqual(ts_suite["models"]["BiblIA_01"]["excluded_folios"], [])
+            self.assertGreater(ts_suite["models"]["BiblIA_01"]["ref_chars"], 0)
+
+        holdout_entries = [e for e in self.manifest["entries"] if e.get("split") == "clean_holdout"]
+        self.assertEqual(len(holdout_entries), 5)
+        for he in holdout_entries:
+            hp = he.get("holdout_selection_provenance") or {}
+            self.assertTrue(hp.get("selected_by"), msg=f"Missing selected_by on holdout {he['id']}")
+            self.assertTrue(hp.get("selected_date"), msg=f"Missing selected_date on holdout {he['id']}")
+            self.assertEqual(hp.get("selection_timing"), "pre_run_before_holdout_eval")
+        self.assertIn("holdout_governance", self.manifest)
+        self.assertFalse(self.manifest["holdout_governance"]["holdout_evaluated_yet"])
 
 
 if __name__ == "__main__":

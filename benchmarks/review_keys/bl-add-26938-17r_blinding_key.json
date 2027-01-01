@@ -33,7 +33,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בארין שנער : מן תארץ ההיא ייצא אשור ויבן",
         "MiDRASH_Gen_01": "בארין שנער : כן הארץ ההוא ייצא אשור ויכן",
@@ -115,7 +115,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "בין ניצוה ובו כלח היא העיר הגדלד : ס",
         "MiDRASH_Gen_01": "בין בנוה ובין כלח היא העיר הגדלה : ⟦ס׳⟧",
@@ -156,7 +156,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ומצרים ילד את לידים ואת ענמים ואת להנם",
         "MiDRASH_Gen_01": "ומצרים ילד את לידים ואת ענניים ואת להכם",
@@ -275,7 +275,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ובנען ילד את צידן בכרו ואת חת : ואת",
         "MiDRASH_Gen_01": "וכנען . לד את צידן בכלו ואת חת : ואת",

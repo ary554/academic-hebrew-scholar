@@ -20,7 +20,7 @@
   "verified_date": null,
   "review_minutes": null,
   "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 16,
   "lines": [
     {
@@ -36,7 +36,8 @@
       ],
       "gt_text": "ונימא קדמי דמרנא באין דין מלולא עצרה",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 2,
@@ -51,7 +52,8 @@
       ],
       "gt_text": "בדיינא סגיאו חובנא עברו ראשנא זכו לית בנא",
       "letters_len": 41,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 3,
@@ -66,7 +68,8 @@
       ],
       "gt_text": "לאגנא עלנא חרוב בית חיינא ויצדה מקדשנא",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 4,
@@ -81,7 +84,8 @@
       ],
       "gt_text": "גלן מארענא ומפתור אבונא תקפת עלנא יד",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 5,
@@ -96,7 +100,8 @@
       ],
       "gt_text": "בעלי דבבנא למבלע יתנא כד חיין בנא ומטפשות",
       "letters_len": 41,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 6,
@@ -113,7 +118,8 @@
       "letters_len": 37,
       "diplomatic_marks": [
         "LINEFILLER"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 7,
@@ -128,7 +134,8 @@
       ],
       "gt_text": "עלנא ומשנא לשנא חובין מוסיפנא ותקוף",
       "letters_len": 35,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 8,
@@ -143,7 +150,8 @@
       ],
       "gt_text": "דננא ומשוך קצנא וכדו מטא זמננא דאתקין",
       "letters_len": 37,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 9,
@@ -161,7 +169,8 @@
       "diplomatic_marks": [
         "ADD_OPEN",
         "ADD_CLOSE"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 10,
@@ -176,7 +185,8 @@
       ],
       "gt_text": "קומתננא ותבר לבנא מה ידעיננא דלית מששא",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 11,
@@ -191,7 +201,8 @@
       ],
       "gt_text": "בנא ואי בדינא אתית בהדן מרנא חבל עלנא",
       "letters_len": 37,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 12,
@@ -206,7 +217,8 @@
       ],
       "gt_text": "מה הויא לנא כחדא כלנא נשמע קלנא ובמריר",
       "letters_len": 38,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 13,
@@ -221,7 +233,8 @@
       ],
       "gt_text": "לבנא נצוח למרנא ונאמ׳ קדמוהי במטב פורקנא",
       "letters_len": 39,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 14,
@@ -236,7 +249,8 @@
       ],
       "gt_text": "חטינן ומרדנן ולתרעך הדרנא אל מרומא",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 15,
@@ -251,7 +265,8 @@
       ],
       "gt_text": "קבל צלותנא ותתרצי בנא ושמע קלנא וקרע",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 16,
@@ -266,7 +281,10 @@
       ],
       "gt_text": "לנא שטרי חובנא מוחץ ורופא ומלא",
       "letters_len": 30,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     }
-  ]
+  ],
+  "layout_status": "estimated",
+  "bbox_source": "estimated_column_grid_for_review_crops_only"
 }

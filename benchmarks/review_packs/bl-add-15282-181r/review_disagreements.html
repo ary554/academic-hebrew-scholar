@@ -211,21 +211,33 @@
     background: #f5efe4;
     border: 1px solid #dfd6c7;
     border-radius: 6px;
-    padding: 7px 12px;
+    padding: 8px 12px;
     margin-bottom: 14px;
     font-family: system-ui, sans-serif;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: #463f35;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: baseline;
+    flex-direction: column;
+    gap: 6px;
   }
-  .next-line-preview .next-hebrew {
-    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", serif;
-    font-size: 1.25rem;
-    color: var(--ink);
-    font-weight: 600;
+  .next-line-crop-frame {
+    background: #1a1917;
+    border-radius: 5px;
+    padding: 6px;
+    min-height: 44px;
+    max-height: 140px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .next-line-crop-frame img,
+  .next-line-crop-frame canvas {
+    max-height: 112px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
   }
   .flag-bar {
     display: flex;
@@ -384,7 +396,7 @@
   </div>
 </main>
 
-<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "diplomatic_markup_stripped": true, "seed": 42, "audit_rate": 0.1, "total_input_lines": 90, "total_review_items": 9, "disagreement_only_items": 0, "full_line_audit_with_disagreement_items": 0, "full_line_audit_only_items": 9, "disagreement_items_total": 0, "full_line_audit_items": 9, "items": [{"review_id": "rev_00026", "folio_id": "bl-add-15282-181r", "line_id": "L027", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,5083,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "שנין ולעיל כל דנפי"}], "column": 1, "line_in_column": 27, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 5083, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "חילא פקדיהם למט", "next_line_id": "L028"}, {"review_id": "rev_00042", "folio_id": "bl-add-15282-181r", "line_id": "L043", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,2927,1046,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "שמהן מבר עשרין"}], "column": 2, "line_in_column": 13, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 2562, "y": 2927, "w": 1046, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "שנין ולעילא כל", "next_line_id": "L044"}, {"review_id": "rev_00072", "folio_id": "bl-add-15282-181r", "line_id": "L073", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1391,2927,1058,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "לבני בנימן תולדתהו"}], "column": 3, "line_in_column": 13, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 1391, "y": 2927, "w": 1058, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "לזרעיתהון לבית", "next_line_id": "L074"}, {"review_id": "rev_00015", "folio_id": "bl-add-15282-181r", "line_id": "L016", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,3389,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "וארבעה אלפין וא"}], "column": 1, "line_in_column": 16, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 3389, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "וארבע מאה", "next_line_id": "L017"}, {"review_id": "rev_00066", "folio_id": "bl-add-15282-181r", "line_id": "L067", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1391,2003,1058,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "ומאתן"}], "column": 3, "line_in_column": 7, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 1391, "y": 2003, "w": 1058, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "לבני בנימן תולדתם", "next_line_id": "L068"}, {"review_id": "rev_00010", "folio_id": "bl-add-15282-181r", "line_id": "L011", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,2619,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "יששכר ארבעה"}], "column": 1, "line_in_column": 11, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 2619, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "וחמשים אלף וא", "next_line_id": "L012"}, {"review_id": "rev_00001", "folio_id": "bl-add-15282-181r", "line_id": "L002", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,1233,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "עשרים שנה ומעל"}], "column": 1, "line_in_column": 2, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 1233, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "כל יצא צבא", "next_line_id": "L003"}, {"review_id": "rev_00040", "folio_id": "bl-add-15282-181r", "line_id": "L041", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,2619,1046,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "תולדתהון לזרעיתהו"}], "column": 2, "line_in_column": 11, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 2562, "y": 2619, "w": 1046, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "לבית אבהתהון במנין", "next_line_id": "L042"}, {"review_id": "rev_00058", "folio_id": "bl-add-15282-181r", "line_id": "L059", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,5391,1046,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "שמהן מבר עשרין"}], "column": 2, "line_in_column": 29, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 2562, "y": 5391, "w": 1046, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start": "שנין ולעילא כל", "next_line_id": "L060"}], "folio_id": "bl-add-15282-181r", "shelfmark": "BL Add MS 15282 f. 181r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_delivery_mode": "openn_master_crop", "engines_count": 0};</script>
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "diplomatic_markup_stripped": true, "seed": 42, "audit_rate": 0.1, "total_input_lines": 90, "total_review_items": 9, "disagreement_only_items": 0, "full_line_audit_with_disagreement_items": 0, "full_line_audit_only_items": 9, "disagreement_items_total": 0, "full_line_audit_items": 9, "items": [{"review_id": "rev_00026", "folio_id": "bl-add-15282-181r", "line_id": "L027", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,5083,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "שנין ולעיל כל דנפי"}], "column": 1, "line_in_column": 27, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 5083, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=4217,5384,509,204", "next_line_start_crop_region": {"x": 4217, "y": 5384, "w": 509, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L028"}, {"review_id": "rev_00042", "folio_id": "bl-add-15282-181r", "line_id": "L043", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,2927,1046,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "שמהן מבר עשרין"}], "column": 2, "line_in_column": 13, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 2562, "y": 2927, "w": 1046, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3066,3228,542,204", "next_line_start_crop_region": {"x": 3066, "y": 3228, "w": 542, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L044"}, {"review_id": "rev_00072", "folio_id": "bl-add-15282-181r", "line_id": "L073", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1391,2927,1058,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "לבני בנימן תולדתהו"}], "column": 3, "line_in_column": 13, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 1391, "y": 2927, "w": 1058, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1900,3228,549,204", "next_line_start_crop_region": {"x": 1900, "y": 3228, "w": 549, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L074"}, {"review_id": "rev_00015", "folio_id": "bl-add-15282-181r", "line_id": "L016", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,3389,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "וארבעה אלפין וא"}], "column": 1, "line_in_column": 16, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 3389, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=4217,3690,509,204", "next_line_start_crop_region": {"x": 4217, "y": 3690, "w": 509, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L017"}, {"review_id": "rev_00066", "folio_id": "bl-add-15282-181r", "line_id": "L067", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1391,2003,1058,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "ומאתן"}], "column": 3, "line_in_column": 7, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 1391, "y": 2003, "w": 1058, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=1900,2304,549,204", "next_line_start_crop_region": {"x": 1900, "y": 2304, "w": 549, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L068"}, {"review_id": "rev_00010", "folio_id": "bl-add-15282-181r", "line_id": "L011", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,2619,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "יששכר ארבעה"}], "column": 1, "line_in_column": 11, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 2619, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=4217,2920,509,204", "next_line_start_crop_region": {"x": 4217, "y": 2920, "w": 509, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L012"}, {"review_id": "rev_00001", "folio_id": "bl-add-15282-181r", "line_id": "L002", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3744,1233,982,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "עשרים שנה ומעל"}], "column": 1, "line_in_column": 2, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 3744, "y": 1233, "w": 982, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=4217,1534,509,204", "next_line_start_crop_region": {"x": 4217, "y": 1534, "w": 509, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L003"}, {"review_id": "rev_00040", "folio_id": "bl-add-15282-181r", "line_id": "L041", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,2619,1046,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "תולדתהון לזרעיתהו"}], "column": 2, "line_in_column": 11, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 2562, "y": 2619, "w": 1046, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3066,2920,542,204", "next_line_start_crop_region": {"x": 3066, "y": 2920, "w": 542, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L042"}, {"review_id": "rev_00058", "folio_id": "bl-add-15282-181r", "line_id": "L059", "tradition": "ashkenazi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=2562,5391,1046,498", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "שמהן מבר עשרין"}], "column": 2, "line_in_column": 29, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_region": {"x": 2562, "y": 5391, "w": 1046, "h": 498, "img_w": 5538, "img_h": 7818, "target_y_rel": 0.3635, "target_h_rel": 0.2731}, "target_rel": {"y": 0.3635, "h": 0.2731}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15282%2Fdata%2Fmaster%2F9953_0366.jpg#xywh=3066,5692,542,204", "next_line_start_crop_region": {"x": 3066, "y": 5692, "w": 542, "h": 204, "img_w": 5538, "img_h": 7818}, "next_line_id": "L060"}], "folio_id": "bl-add-15282-181r", "shelfmark": "BL Add MS 15282 f. 181r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null, "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15282/data/master/9953_0366.jpg", "crop_delivery_mode": "openn_master_crop", "engines_count": 0};</script>
 <script>
 (function () {
   "use strict";
@@ -747,6 +759,75 @@
       ")</span>";
   }
 
+  function mountNextLineStartCrop(item, filterCss) {
+    const frame = document.getElementById("nextLineCropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.next_line_start_crop_url || "");
+    const region = item.next_line_start_crop_region || null;
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    if ((cropUrl.startsWith("https://") || isLocalCropPath(cropUrl)) && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<img src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט)" style="filter:' +
+        filterCss +
+        ';" />';
+      return;
+    }
+
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך תחילת השורה הבאה...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            const outW = Math.min(1200, Math.max(Math.round(rw * 2), 600));
+            const outH = Math.max(48, Math.round((rh / Math.max(1, rw)) * outW));
+            const canvas = document.createElement("canvas");
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            frame.innerHTML = "";
+            frame.appendChild(canvas);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+            } else {
+              frame.innerHTML = '<span class="crop-placeholder">לא ניתן לטעון חיתוך של תחילת השורה הבאה.</span>';
+            }
+          });
+        return;
+      }
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+        return;
+      }
+    }
+    frame.innerHTML = '<span class="crop-placeholder">אין חיתוך תמונה לתחילת השורה הבאה.</span>';
+  }
+
   function renderCurrent() {
     updateHeader();
     if (!state.pack || !state.pack.items.length) {
@@ -801,10 +882,11 @@
       .join("");
 
     const curFlags = (dec && Array.isArray(dec.diplomatic_flags)) ? dec.diplomatic_flags : [];
-    const nextLineHtml = item.next_line_start
-      ? '<div class="next-line-preview"><span>תחילת השורה הבאה (לזיהוי ראשית מילה בסוף שורה):</span><span class="next-hebrew">«' +
-        escapeHtml(item.next_line_start) +
-        "»</span></div>"
+    const hasNextCrop = Boolean(item.next_line_start_crop_url || item.next_line_start_crop_region);
+    const nextLineHtml = hasNextCrop
+      ? '<div class="next-line-preview"><span>חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט — לזיהוי ראשית מילה ⟦⟧ בסוף שורה' +
+        (item.next_line_id ? " · " + escapeHtml(item.next_line_id) : "") +
+        '):</span><div id="nextLineCropFrame" class="next-line-crop-frame"></div></div>'
       : "";
 
     elStage.innerHTML =
@@ -874,6 +956,7 @@
       '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
 
     mountCropView(item, filterCss);
+    mountNextLineStartCrop(item, filterCss);
 
     document.getElementById("btnZoomIn").onclick = () => {
       state.zoom = Math.min(4.0, +(state.zoom + 0.25).toFixed(2));

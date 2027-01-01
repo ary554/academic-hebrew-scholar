@@ -15,7 +15,7 @@
     6329
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "marginal_qere_layer_policy": "separate_layer_excluded_from_main_letters_channel",
   "verified_gt_lines": 93,
   "lines": [

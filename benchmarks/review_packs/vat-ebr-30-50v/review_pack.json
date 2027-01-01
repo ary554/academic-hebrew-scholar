@@ -15,92 +15,6 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 211,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3602,
-        "target_y_rel": 0.3128,
-        "w": 1154,
-        "x": 367,
-        "y": 712
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,712,1154,211/1154,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L010",
-      "line_in_column": 10,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L011",
-      "next_line_start": "בני עמון עוד",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "שממ ובנ בא תיצ יחזקא אמ לבני קדם על בני עמון את למור למען לא תזכר ישבו"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "שממ ובנ בא תצ יחזק א אמ לבני קדם לבני עמון נת למור למען לא ישבנ"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "שממ ובנ בא תצ יחזקא אמ לבני קדם לבני עמוןצת למוד למעז לא ישבנ"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "שממ ובנ בא תצ יחזקא אמ לבני קדם לבני עמון נת למור למען לא ישבנ"
-        }
-      ],
-      "review_id": "rev_00009",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.3602,
-        "y": 0.3128
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 199,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3266,
-        "target_y_rel": 0.3417,
-        "w": 1146,
-        "x": 367,
-        "y": 618
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,618,1146,199/1146,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L008",
-      "line_in_column": 8,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L009",
-      "next_line_start": "אמ הנה ימים",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "יחזקאו וצפניה ישעיה אמ משא מואב כי בליל שודד ער מואב ירמיה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "יחזקא וצפניה ישעיה אמ משא מואב כי בליל שודד ער מואב ירמיה"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "יחזק א וצפניה ישעיה אמ משא מואב כי בליל שורד עד מואב ירמיה"
-        }
-      ],
-      "review_id": "rev_00007",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3266,
-        "y": 0.3417
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
         "h": 265,
         "img_h": 2089,
         "img_w": 1695,
@@ -110,13 +24,21 @@
         "x": 368,
         "y": 209
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,209,1143,265/1143,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,209,1143,265/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L001",
       "line_in_column": 1,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L002",
-      "next_line_start": "ועתה לכה נא",
+      "next_line_start_crop_region": {
+        "h": 109,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 582,
+        "x": 928,
+        "y": 363
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/928,363,582,109/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -142,43 +64,6 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 195,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3333,
-        "target_y_rel": 0.3282,
-        "w": 1115,
-        "x": 401,
-        "y": 911
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,911,1115,195/1115,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L014",
-      "line_in_column": 14,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L015",
-      "next_line_start": "שתי בנתיך הנמצ",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "יצחק אמ שני אהלים רות המואביח ונעמה העמונית ודכוותה קום קח את"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "יצחק אמ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את"
-        }
-      ],
-      "review_id": "rev_00013",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3333,
-        "y": 0.3282
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
         "h": 207,
         "img_h": 2089,
         "img_w": 1695,
@@ -188,13 +73,21 @@
         "x": 388,
         "y": 512
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,512,1124,207/1124,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,512,1124,207/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L006",
       "line_in_column": 6,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L007",
-      "next_line_start": "יי וכנגדן עמדו",
+      "next_line_start_crop_region": {
+        "h": 99,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 579,
+        "x": 929,
+        "y": 618
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/929,618,579,99/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -206,11 +99,11 @@
         },
         {
           "option_id": "opt_c",
-          "text": "וכי לא קידמו את בני יש בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות"
+          "text": "וכי לאקידמו יש בלחם ובמים עמי זכר נא מהיעץו למען דעת צדקות"
         },
         {
           "option_id": "opt_d",
-          "text": "וכי לאקידמו יש בלחם ובמים עמי זכר נא מהיעץו למען דעת צדקות"
+          "text": "וכי לא קידמו את בני יש בלחם ובמים עמי זכר נא מה יעץ למען דעת צדקות"
         }
       ],
       "review_id": "rev_00005",
@@ -224,291 +117,155 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 218,
+        "h": 195,
         "img_h": 2089,
         "img_w": 1695,
-        "target_h_rel": 0.3349,
-        "target_y_rel": 0.3624,
-        "w": 1145,
-        "x": 368,
-        "y": 302
+        "target_h_rel": 0.3385,
+        "target_y_rel": 0.3333,
+        "w": 1115,
+        "x": 401,
+        "y": 959
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,302,1145,218/1145,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,959,1115,195/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
-      "line_id": "L002",
-      "line_in_column": 2,
+      "line_id": "L015",
+      "line_in_column": 15,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L003",
-      "next_line_start": "וילך ויך את",
+      "next_line_id": "L016",
+      "next_line_start_crop_region": {
+        "h": 105,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 565,
+        "x": 950,
+        "y": 1050
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/950,1050,565,105/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "ועתה לכה נאארה לי את הע הז כי עצום ויאסוף אליו את בני עמון ועמל"
+          "text": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואכיה ונעמה"
         },
         {
           "option_id": "opt_b",
-          "text": "ועתה לכה נאארה לי את הע הז כי עצום ויאסוף אליו את בני עמין ועמל"
+          "text": "שתי בנותיך הנמצ ר טוביה בר יצחק שתי מציאות רות המואביה ונעמה"
         },
         {
           "option_id": "opt_c",
-          "text": "ועתה לכה נא ארה לי את הע הז כי עצום ויאסוף אליו את בני עמון ועמל"
+          "text": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואמיה ונעמה"
         }
       ],
-      "review_id": "rev_00001",
+      "review_id": "rev_00014",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3349,
-        "y": 0.3624
+        "h": 0.3385,
+        "y": 0.3333
       },
       "tradition": "oriental_genizah_yemenite"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 204,
+        "h": 201,
         "img_h": 2089,
         "img_w": 1695,
-        "target_h_rel": 0.3578,
-        "target_y_rel": 0.3235,
-        "w": 1118,
-        "x": 398,
-        "y": 1109
+        "target_h_rel": 0.3483,
+        "target_y_rel": 0.3383,
+        "w": 1120,
+        "x": 396,
+        "y": 1157
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1109,1118,204/1118,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1157,1120,201/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
-      "line_id": "L018",
-      "line_in_column": 18,
+      "line_id": "L019",
+      "line_in_column": 19,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L019",
-      "next_line_start": "היתה יוצאה זמומה",
+      "next_line_id": "L020",
+      "next_line_start_crop_region": {
+        "h": 90,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 579,
+        "x": 933,
+        "y": 1265
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/933,1265,579,90/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "סימון בהמתו שלאבינו אברהם היתח יוצאה זמומה ובהמתו שללוטלא"
+          "text": "היתה יוצאה זמומן אמרו להם רועי אברחם הותר הגזל אמ להם דועי א"
         },
         {
           "option_id": "opt_b",
-          "text": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוט לא"
+          "text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ להם רועי א"
         },
         {
           "option_id": "opt_c",
-          "text": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמות של לוט לא"
+          "text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ להם רועי"
         },
         {
           "option_id": "opt_d",
-          "text": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוטלא"
+          "text": "היתה יוצאה זמומה אמרו להם רועי אברחם הותר הגזל אמ להם רועי א"
         }
       ],
-      "review_id": "rev_00017",
+      "review_id": "rev_00018",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3578,
-        "y": 0.3235
+        "h": 0.3483,
+        "y": 0.3383
       },
       "tradition": "oriental_genizah_yemenite"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 197,
+        "h": 211,
         "img_h": 2089,
         "img_w": 1695,
-        "target_h_rel": 0.3604,
-        "target_y_rel": 0.2944,
-        "w": 1120,
-        "x": 392,
-        "y": 1306
+        "target_h_rel": 0.3602,
+        "target_y_rel": 0.3128,
+        "w": 1154,
+        "x": 367,
+        "y": 712
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1306,1120,197/1120,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,712,1154,211/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
-      "line_id": "L022",
-      "line_in_column": 22,
+      "line_id": "L010",
+      "line_in_column": 10,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L023",
-      "next_line_start": "אימתי לכשיעקרו שבעת",
+      "next_line_id": "L011",
+      "next_line_start_crop_region": {
+        "h": 105,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 586,
+        "x": 935,
+        "y": 816
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/935,816,586,105/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרעד אתן את האר הזאת"
+          "text": "שממ ובנ בא תצ יחזקא אמ לבני קדם לבני עמון נת למור למען לא ישבנ"
         },
         {
           "option_id": "opt_b",
-          "text": "דידהון הינין אכלין אמ להן הקבה כך אמרתי לזרעך אתן את האר הזאת"
-        }
-      ],
-      "review_id": "rev_00021",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3604,
-        "y": 0.2944
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 187,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3369,
-        "target_y_rel": 0.3209,
-        "w": 1119,
-        "x": 393,
-        "y": 1264
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/393,1264,1119,187/1119,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L021",
-      "line_in_column": 21,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L022",
-      "next_line_start": "דידהון הינין אכלין",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן א"
-        }
-      ],
-      "review_id": "rev_00020",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3369,
-        "y": 0.3209
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 213,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.2864,
-        "target_y_rel": 0.3568,
-        "w": 1118,
-        "x": 398,
-        "y": 1051
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1051,1118,213/1118,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L017",
-      "line_in_column": 17,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L018",
-      "next_line_start": "סימון בהמתו של",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויהיריב בון רעי מקנח אברם ובין רעי מקנה לוט רברכיה בש ר יודן בר"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויהידיב בין רעי מקנח אברס ובין רעי מקנה לוט דברכיה בש ריודן בר"
+          "text": "שממ ובנ בא תצ יחזקא אמ לבני קדם לבני עמוןצת למוד למעז לא ישבנ"
         },
         {
           "option_id": "opt_c",
-          "text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש ר יודן בר"
+          "text": "שממ ובנ בא תצ יחזק א אמ לבני קדם לבני עמון נת למור למען לא ישבנ"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "שממ ובנ בא תיצ יחזקא אמ לבני קדם על בני עמון את למור למען לא תזכר ישבו"
         }
       ],
-      "review_id": "rev_00016",
+      "review_id": "rev_00009",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.2864,
-        "y": 0.3568
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 203,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3251,
-        "target_y_rel": 0.3498,
-        "w": 1118,
-        "x": 392,
-        "y": 1348
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1348,1118,203/1118,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L023",
-      "line_in_column": 23,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L024",
-      "next_line_start": "עד עכשיו מתבקש",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אימתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אמתי לכשיעקרו שבעת עממים מתוכח וחכנעני והפרזי אזיושב בארץ"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "אמתי לכשיעקרו שבעת עממים מתוכח והכנעני והפרזי אזיושב בארץ"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"
-        }
-      ],
-      "review_id": "rev_00022",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3251,
-        "y": 0.3498
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 194,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3093,
-        "target_y_rel": 0.366,
-        "w": 1117,
-        "x": 396,
-        "y": 1209
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1209,1117,194/1117,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L020",
-      "line_in_column": 20,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L021",
-      "next_line_start": "הוא אינו מוליד",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לוט כך אמ הקבה לאברהם לזרעך אתן את הארץ הזא ואברהם פרדה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "לוט כךי אמ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "לוט כך אמ הקבה לאברהם לזרעד אתן את הארץ הזא ואברהם פרדה"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "לוט כך אמ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
-        }
-      ],
-      "review_id": "rev_00019",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3093,
-        "y": 0.366
+        "h": 0.3602,
+        "y": 0.3128
       },
       "tradition": "oriental_genizah_yemenite"
     },
@@ -524,13 +281,21 @@
         "x": 387,
         "y": 815
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,815,1135,199/1135,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,815,1135,199/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L012",
       "line_in_column": 12,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L013",
-      "next_line_start": "חרול ומכרה מלח",
+      "next_line_start_crop_region": {
+        "h": 103,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 578,
+        "x": 938,
+        "y": 910
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/938,910,578,103/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -538,11 +303,11 @@
         },
         {
           "option_id": "opt_b",
-          "text": "חי אני נאם ייי צבאות אי יש כי מואב כסדוס תהיה ובני עמון כעמורה ממשק"
+          "text": "חי אני נאם ייי צבאות א יש כי מואב כסדום תהיה ובני עמון כעמורה ממשק"
         },
         {
           "option_id": "opt_c",
-          "text": "חי אני נאם יי צבאות א יש כי מואב כסדום תהיה ובני עמון כעמורה ממשק"
+          "text": "חי אני נאם ייי צבאות אי יש כי מואב כסדוס תהיה ובני עמון כעמורה ממשק"
         }
       ],
       "review_id": "rev_00011",
@@ -550,88 +315,6 @@
       "target_rel": {
         "h": 0.3518,
         "y": 0.3317
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 187,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3529,
-        "target_y_rel": 0.3048,
-        "w": 1127,
-        "x": 385,
-        "y": 426
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/385,426,1127,187/1127,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L004",
-      "line_in_column": 4,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L005",
-      "next_line_start": "בארבעה מקומות לא",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "על יחושפט וחדין ידו פרש צר על כל מחמדיה ונכתבח חטייה שלהם"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטויה שלהם"
-        }
-      ],
-      "review_id": "rev_00003",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3529,
-        "y": 0.3048
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 203,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3251,
-        "target_y_rel": 0.3103,
-        "w": 1103,
-        "x": 404,
-        "y": 1453
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/404,1453,1103,203/1103,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L025",
-      "line_in_column": 25,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L026",
-      "next_line_start": "רועי אברהם ובין",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "מריבה ביני וביניך ר עזריה משם ר יהודה בר סימון כשם שהיה ריב בין"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "מריבה ביני וביניך רעזריה משם רי הודח בר סימון כשם שהיה ריב בין"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "מריבה ביני וביניך דעזריה משם ריהודח בר סימון כשם שהיהריב בין"
-        }
-      ],
-      "review_id": "rev_00024",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3251,
-        "y": 0.3103
       },
       "tradition": "oriental_genizah_yemenite"
     },
@@ -647,7 +330,7 @@
         "x": 405,
         "y": 1497
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/405,1497,1103,249/1103,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/405,1497,1103,249/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L026",
       "line_in_column": 26,
@@ -655,11 +338,11 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט הה ויאמר"
+          "text": "רועי אברחם ובין רועי לוט כך היח ריב בין אברחס ולוטו הה ויאמר"
         },
         {
           "option_id": "opt_b",
-          "text": "רועי אברחם ובין רועי לוט כך היח ריב בין אברחס ולוטו הה ויאמר"
+          "text": "רועי אברהם ובין רועי לוט כך היה ריב בין אברהם ולוט הה ויאמר"
         },
         {
           "option_id": "opt_c",
@@ -686,29 +369,33 @@
         "x": 387,
         "y": 466
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,466,1126,205/1126,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,466,1126,205/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L005",
       "line_in_column": 5,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L006",
-      "next_line_start": "וכי לא קידמו",
+      "next_line_start_crop_region": {
+        "h": 104,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 578,
+        "x": 934,
+        "y": 567
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/934,567,578,104/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל יי על דבר אשר לא קידמו"
+          "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי על דבר אשר לא קידמו"
         },
         {
           "option_id": "opt_b",
-          "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי על דבר אשר לא קידמו"
+          "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי על דבר אשר לא קודמו"
         },
         {
           "option_id": "opt_c",
           "text": "בארבעה מקומות לא יבוא עמוני ומואבו בקהל ייי על דבר אשר לא קידמו"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "בארבעה מקומות לא יבוא עמוני ומואבי בקהל ייי על דבר אשר לא קודמו"
         }
       ],
       "review_id": "rev_00004",
@@ -722,86 +409,249 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 195,
+        "h": 204,
         "img_h": 2089,
         "img_w": 1695,
-        "target_h_rel": 0.3385,
-        "target_y_rel": 0.3333,
-        "w": 1115,
-        "x": 401,
-        "y": 959
+        "target_h_rel": 0.3578,
+        "target_y_rel": 0.3235,
+        "w": 1118,
+        "x": 398,
+        "y": 1109
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,959,1115,195/1115,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1109,1118,204/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
-      "line_id": "L015",
-      "line_in_column": 15,
+      "line_id": "L018",
+      "line_in_column": 18,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L016",
-      "next_line_start": "העמונית אמר יצחק",
+      "next_line_id": "L019",
+      "next_line_start_crop_region": {
+        "h": 104,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 577,
+        "x": 936,
+        "y": 1208
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/936,1208,577,104/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "שתי בנתיך הנמצ ר טוביה בר יצחק שתי מציאות רות המואביה ונעמה"
+          "text": "סימון בהמתו של אבינו אברהם היתה יוצאה זמומה ובהמתו של לוט לא"
         },
         {
           "option_id": "opt_b",
-          "text": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואמיה ונעמה"
+          "text": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוטלא"
         },
         {
           "option_id": "opt_c",
-          "text": "שתי בנותיך הנמצר טוביה בר יצחק שתי מציאות רות המואכיה ונעמה"
+          "text": "סימון בהמתו שלאבינו אברהם היתה יוצאה זמומה ובהמתו שללוט לא"
         },
         {
           "option_id": "opt_d",
-          "text": "שתי בנותיך הנמצ ר טוביה בר יצחק שתי מציאות רות המואביה ונעמה"
+          "text": "סימון בהמתו שלאבינו אברהם היתח יוצאה זמומה ובהמתו שללוטלא"
         }
       ],
-      "review_id": "rev_00014",
+      "review_id": "rev_00017",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3385,
-        "y": 0.3333
+        "h": 0.3578,
+        "y": 0.3235
       },
       "tradition": "oriental_genizah_yemenite"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 193,
+        "h": 194,
         "img_h": 2089,
         "img_w": 1695,
-        "target_h_rel": 0.3575,
-        "target_y_rel": 0.3264,
-        "w": 1128,
-        "x": 388,
-        "y": 864
+        "target_h_rel": 0.3093,
+        "target_y_rel": 0.366,
+        "w": 1117,
+        "x": 396,
+        "y": 1209
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,864,1128,193/1128,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1209,1117,194/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
-      "line_id": "L013",
-      "line_in_column": 13,
+      "line_id": "L020",
+      "line_in_column": 20,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L014",
-      "next_line_start": "יצחק אמ שני",
+      "next_line_id": "L021",
+      "next_line_start_crop_region": {
+        "h": 93,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 574,
+        "x": 938,
+        "y": 1309
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/938,1309,574,93/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים רטוביה בר"
+          "text": "לוט כךי אמ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
         },
         {
           "option_id": "opt_b",
-          "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר טוביה בר"
+          "text": "לוט כך אמ הקבה לאברהם לזרעד אתן את הארץ חזא ואברהם פרדה"
         },
         {
           "option_id": "opt_c",
-          "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר טוביח בר"
+          "text": "לוט כך אמ הקבה לאברהם לזרעד אתן את הארץ הזא ואברהם פרדה"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "לוט כך אמ הקבה לאברהם לזרעך אתן את הארץ הזא ואברהם פרדה"
         }
       ],
-      "review_id": "rev_00012",
+      "review_id": "rev_00019",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3093,
+        "y": 0.366
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 195,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3333,
+        "target_y_rel": 0.3282,
+        "w": 1115,
+        "x": 401,
+        "y": 911
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/401,911,1115,195/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L014",
+      "line_in_column": 14,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L015",
+      "next_line_start_crop_region": {
+        "h": 98,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 572,
+        "x": 937,
+        "y": 1008
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/937,1008,572,98/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יצחק אמ שני אהלים רות המואביח ונעמה העמונית ודכוותה קום קח את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "יצחק אמ שני אהלים רות המואביה ונעמה העמונית ודכוותה קום קח את"
+        }
+      ],
+      "review_id": "rev_00013",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3333,
+        "y": 0.3282
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 213,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.2864,
+        "target_y_rel": 0.3568,
+        "w": 1118,
+        "x": 398,
+        "y": 1051
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/398,1051,1118,213/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L017",
+      "line_in_column": 17,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L018",
+      "next_line_start_crop_region": {
+        "h": 109,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 580,
+        "x": 936,
+        "y": 1157
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/936,1157,580,109/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויהידיב בין רעי מקנח אברס ובין רעי מקנה לוט דברכיה בש ריודן בר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויהיריב בון רעי מקנח אברם ובין רעי מקנה לוט רברכיה בש ר יודן בר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ויהי ריב בין רעי מקנה אברם ובין רעי מקנה לוט ר ברכיה בש ר יודן בר"
+        }
+      ],
+      "review_id": "rev_00016",
       "review_mode": "full_line_audit_with_disagreement",
       "target_rel": {
-        "h": 0.3575,
-        "y": 0.3264
+        "h": 0.2864,
+        "y": 0.3568
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 203,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3251,
+        "target_y_rel": 0.3498,
+        "w": 1118,
+        "x": 392,
+        "y": 1348
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1348,1118,203/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L023",
+      "line_in_column": 23,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L024",
+      "next_line_start_crop_region": {
+        "h": 98,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 570,
+        "x": 933,
+        "y": 1453
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/933,1453,570,98/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אמתי לכשיעקרו שבעת עממים מתוכח והכנעני והפרזי אזיושב בארץ"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אמתי לכשיעקרו שבעת עממים מתוכה והכנעני והפרזי אז יושב בארץ"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אמתי לכשיעקרו שבעת עממים מתוכח וחכנעני והפרזי אזיושב בארץ"
+        }
+      ],
+      "review_id": "rev_00022",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3251,
+        "y": 0.3498
       },
       "tradition": "oriental_genizah_yemenite"
     },
@@ -817,21 +667,29 @@
         "x": 406,
         "y": 1006
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/406,1006,1109,200/1109,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/406,1006,1109,200/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L016",
       "line_in_column": 16,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L017",
-      "next_line_start": "ויהי ריב בין",
+      "next_line_start_crop_region": {
+        "h": 91,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 572,
+        "x": 937,
+        "y": 1112
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/937,1112,572,91/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "העמונית אמ ר יצחק מצאתי דוד עבדי איכן מצאתו אתו בסדום"
+          "text": "העמונית אמר יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום"
         },
         {
           "option_id": "opt_b",
-          "text": "העמונית אמר יצחק מצאתי דוד עבדי איכן מצאתי אתו בסדום"
+          "text": "העמונית אמ ר יצחק מצאתי דוד עבדי איכן מצאתו אתו בסדום"
         },
         {
           "option_id": "opt_c",
@@ -849,127 +707,90 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 195,
+        "h": 187,
         "img_h": 2089,
         "img_w": 1695,
-        "target_h_rel": 0.3385,
-        "target_y_rel": 0.3385,
-        "w": 1116,
-        "x": 392,
-        "y": 1403
+        "target_h_rel": 0.3529,
+        "target_y_rel": 0.3048,
+        "w": 1127,
+        "x": 385,
+        "y": 426
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1403,1116,195/1116,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/385,426,1127,187/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
-      "line_id": "L024",
-      "line_in_column": 24,
+      "line_id": "L004",
+      "line_in_column": 4,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L025",
-      "next_line_start": "מריבה ביני וביניך",
+      "next_line_id": "L005",
+      "next_line_start_crop_region": {
+        "h": 99,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 582,
+        "x": 928,
+        "y": 514
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/928,514,582,99/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברס אל לוט אל נא תהי"
+          "text": "על יחושפט וחדין ידו פרש צר על כל מחמדיה ונכתבח חטייה שלהם"
         },
         {
           "option_id": "opt_b",
-          "text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברם אל לוט אל נא תהי"
+          "text": "על יהושפט והדין ידו פרש צר על כל מחמדיה ונכתבה חטייה שלהם"
         }
       ],
-      "review_id": "rev_00023",
+      "review_id": "rev_00003",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3385,
-        "y": 0.3385
+        "h": 0.3529,
+        "y": 0.3048
       },
       "tradition": "oriental_genizah_yemenite"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 209,
+        "h": 187,
         "img_h": 2089,
         "img_w": 1695,
-        "target_h_rel": 0.3397,
-        "target_y_rel": 0.3493,
-        "w": 1135,
-        "x": 387,
-        "y": 760
+        "target_h_rel": 0.3369,
+        "target_y_rel": 0.3209,
+        "w": 1119,
+        "x": 393,
+        "y": 1264
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,760,1135,209/1135,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/393,1264,1119,187/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
-      "line_id": "L011",
-      "line_in_column": 11,
+      "line_id": "L021",
+      "line_in_column": 21,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L012",
-      "next_line_start": "חי אני נאם",
+      "next_line_id": "L022",
+      "next_line_start_crop_region": {
+        "h": 105,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 579,
+        "x": 931,
+        "y": 1347
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/931,1347,579,105/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "נעמון עיד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניה אמ לכן"
+          "text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן א"
         },
         {
           "option_id": "opt_b",
-          "text": "בני עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני יי צפניה אמ לכן"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניח אמלכן"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניה אמלכן"
+          "text": "הוא אינו מוליד למחר הוא מת ולוט בן אחיו יורשו ואין אוכלין מן"
         }
       ],
-      "review_id": "rev_00010",
+      "review_id": "rev_00020",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3397,
-        "y": 0.3493
-      },
-      "tradition": "oriental_genizah_yemenite"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 201,
-        "img_h": 2089,
-        "img_w": 1695,
-        "target_h_rel": 0.3483,
-        "target_y_rel": 0.3383,
-        "w": 1120,
-        "x": 396,
-        "y": 1157
-      },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/396,1157,1120,201/1120,/0/default.jpg",
-      "folio_id": "vat-ebr-30-50v",
-      "line_id": "L019",
-      "line_in_column": 19,
-      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
-      "next_line_id": "L020",
-      "next_line_start": "לוט כך אמ",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ להם רועי א"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "היתה יוצאה זמומן אמרו להם רועי אברחם הותר הגזל אמ להם דועי א"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "היתה יוצאה זמומה אמרו להם רועי אברחם הותר הגזל אמ להם רועי א"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "היתה יוצאה זמומה אמרו להם רועי אברהם הותר הגזל אמ להם רועי"
-        }
-      ],
-      "review_id": "rev_00018",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3483,
-        "y": 0.3383
+        "h": 0.3369,
+        "y": 0.3209
       },
       "tradition": "oriental_genizah_yemenite"
     },
@@ -985,29 +806,33 @@
         "x": 392,
         "y": 567
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,567,1120,201/1120,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,567,1120,201/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L007",
       "line_in_column": 7,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L008",
-      "next_line_start": "יחזקא וצפניה ישעיה",
+      "next_line_start_crop_region": {
+        "h": 97,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 577,
+        "x": 935,
+        "y": 670
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/935,670,577,97/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "יי וכנגדן עמדו ארבעה נביאים וחותמו גזר דינם ואלו הן ישעיה וירמיה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ייי וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואולו הן ישעיה וירמיה"
-        },
-        {
-          "option_id": "opt_c",
           "text": "ייי וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואלו הן ישעיה וירמיה"
         },
         {
-          "option_id": "opt_d",
+          "option_id": "opt_b",
           "text": "ייי וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואילו הן ישעיה וירמיה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ייי וכנגדן עמדו ארבעה נביאים וחיתמו גזר דינם ואולו הן ישעיה וירמיה"
         }
       ],
       "review_id": "rev_00006",
@@ -1030,13 +855,21 @@
         "x": 384,
         "y": 365
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/384,365,1129,200/1129,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/384,365,1129,200/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L003",
       "line_in_column": 3,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L004",
-      "next_line_start": "על יהושפט והדין",
+      "next_line_start_crop_region": {
+        "h": 98,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 570,
+        "x": 937,
+        "y": 467
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/937,467,570,98/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -1075,25 +908,33 @@
         "x": 365,
         "y": 668
       },
-      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/365,668,1150,204/1150,/0/default.jpg",
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/365,668,1150,204/full/0/default.jpg",
       "folio_id": "vat-ebr-30-50v",
       "line_id": "L009",
       "line_in_column": 9,
       "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
       "next_line_id": "L010",
-      "next_line_start": "שממ ובנ בא",
+      "next_line_start_crop_region": {
+        "h": 114,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 571,
+        "x": 941,
+        "y": 759
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/941,759,571,114/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "אמ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ והי תל תל"
-        },
-        {
-          "option_id": "opt_b",
           "text": "אמ הנה ימים באים נאםייי והשמעתי על רבת בני עמון תרוע מלחמ והיתל תל"
         },
         {
+          "option_id": "opt_b",
+          "text": "אמ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ והי תל תל"
+        },
+        {
           "option_id": "opt_c",
-          "text": "אמ הנה ימים באים נאם יי והשמעתי על רבת בני עמון תרוע מלחמ והית לתל"
+          "text": "אמ הנה ימים באים נאם ייי והשמעתי על רבת בני עמון תרוע מלחמ והית לתל"
         },
         {
           "option_id": "opt_d",
@@ -1105,6 +946,345 @@
       "target_rel": {
         "h": 0.3431,
         "y": 0.3088
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 193,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3575,
+        "target_y_rel": 0.3264,
+        "w": 1128,
+        "x": 388,
+        "y": 864
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/388,864,1128,193/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L014",
+      "next_line_start_crop_region": {
+        "h": 97,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 577,
+        "x": 936,
+        "y": 959
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/936,959,577,97/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר טוביח בר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים ר טוביה בר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "חרול ומכרה מלח ושממה עד עולם היה צאן ובקר ואהלים רטוביה בר"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.3575,
+        "y": 0.3264
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 203,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3251,
+        "target_y_rel": 0.3103,
+        "w": 1103,
+        "x": 404,
+        "y": 1453
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/404,1453,1103,203/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L025",
+      "line_in_column": 25,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L026",
+      "next_line_start_crop_region": {
+        "h": 114,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 571,
+        "x": 936,
+        "y": 1545
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/936,1545,571,114/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "מריבה ביני וביניך דעזריה משם ריהודח בר סימון כשם שהיהריב בין"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "מריבה ביני וביניך רעזריה משם רי הודח בר סימון כשם שהיה ריב בין"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "מריבה ביני וביניך ר עזריה משם ר יהודה בר סימון כשם שהיה ריב בין"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3251,
+        "y": 0.3103
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 195,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3385,
+        "target_y_rel": 0.3385,
+        "w": 1116,
+        "x": 392,
+        "y": 1403
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1403,1116,195/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L024",
+      "line_in_column": 24,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L025",
+      "next_line_start_crop_region": {
+        "h": 98,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 565,
+        "x": 942,
+        "y": 1500
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/942,1500,565,98/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברס אל לוט אל נא תהי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "עד עכשיו מתבקש להם זכות בארץ ויאמר אברם אל לוט אל נא תהי"
+        }
+      ],
+      "review_id": "rev_00023",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3385,
+        "y": 0.3385
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 199,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3266,
+        "target_y_rel": 0.3417,
+        "w": 1146,
+        "x": 367,
+        "y": 618
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/367,618,1146,199/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L008",
+      "line_in_column": 8,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L009",
+      "next_line_start_crop_region": {
+        "h": 104,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 595,
+        "x": 919,
+        "y": 714
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/919,714,595,104/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "יחזק א וצפניה ישעיה אמ משא מואב כי בליל שורד עד מואב ירמיה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "יחזקאו וצפניה ישעיה אמ משא מואב כי בליל שודד ער מואב ירמיה"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "יחזקא וצפניה ישעיה אמ משא מואב כי בליל שודד ער מואב ירמיה"
+        }
+      ],
+      "review_id": "rev_00007",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3266,
+        "y": 0.3417
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 218,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3349,
+        "target_y_rel": 0.3624,
+        "w": 1145,
+        "x": 368,
+        "y": 302
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/368,302,1145,218/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L002",
+      "line_in_column": 2,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L003",
+      "next_line_start_crop_region": {
+        "h": 90,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 584,
+        "x": 928,
+        "y": 427
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/928,427,584,90/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ועתה לכה נאארה לי את הע הז כי עצום ויאסוף אליו את בני עמון ועמל"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ועתה לכה נאארה לי את הע הז כי עצום ויאסוף אליו את בני עמין ועמל"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ועתה לכה נא ארה לי את הע הז כי עצום ויאסוף אליו את בני עמון ועמל"
+        }
+      ],
+      "review_id": "rev_00001",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3349,
+        "y": 0.3624
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 209,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3397,
+        "target_y_rel": 0.3493,
+        "w": 1135,
+        "x": 387,
+        "y": 760
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/387,760,1135,209/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L012",
+      "next_line_start_crop_region": {
+        "h": 104,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 585,
+        "x": 931,
+        "y": 864
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/931,864,585,104/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "בני עמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניה אמ לכן"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניה אמלכן"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "נעמון עיד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניה אמ לכן"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "נעמון עוד בגוים ובמואב אעשה שפט וידעו גוים כי אני ייי צפניח אמלכן"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3397,
+        "y": 0.3493
+      },
+      "tradition": "oriental_genizah_yemenite"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 197,
+        "img_h": 2089,
+        "img_w": 1695,
+        "target_h_rel": 0.3604,
+        "target_y_rel": 0.2944,
+        "w": 1120,
+        "x": 392,
+        "y": 1306
+      },
+      "crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/392,1306,1120,197/full/0/default.jpg",
+      "folio_id": "vat-ebr-30-50v",
+      "line_id": "L022",
+      "line_in_column": 22,
+      "master_image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/full/full/0/default.jpg",
+      "next_line_id": "L023",
+      "next_line_start_crop_region": {
+        "h": 98,
+        "img_h": 2089,
+        "img_w": 1695,
+        "w": 577,
+        "x": 927,
+        "y": 1403
+      },
+      "next_line_start_crop_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.30/Vat.ebr.30_0103_fa_0051r.jp2/927,1403,577,98/full/0/default.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרעך אתן את האר הזאת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "דידהון הינון אכלין אמ להן הקבה כך אמרתי לזרעד אתן את האר הזאת"
+        }
+      ],
+      "review_id": "rev_00021",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3604,
+        "y": 0.2944
       },
       "tradition": "oriental_genizah_yemenite"
     }

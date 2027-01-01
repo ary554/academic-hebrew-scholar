@@ -7,7 +7,7 @@
       "line_id": "L001",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "אלי שוב לארצך ולמולדתך ואי ~"
+          "draft_agent_gt": "אלי שוב לארצך ולמולדתך ⟦ואי⟧"
         },
         "opt_b": {
           "rediscover_codex_biblia_ft": "חלישוב אחרנך ולמולדכך [וחי/]"
@@ -37,7 +37,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חלי שוב ל ארצך ולמולדתך [וחי",
         "MiDRASH_Gen_01": "חלי שוכ׳ לארצך ולמולדדך ⟦ואין",
-        "draft_agent_gt": "אלי שוב לארצך ולמולדתך ואי ~",
+        "draft_agent_gt": "אלי שוב לארצך ולמולדתך ⟦ואי⟧",
         "rediscover_codex_biblia_ft": "חלישוב אחרנך ולמולדכך [וחי/]"
       },
       "review_mode": "disagreement_only"
@@ -74,7 +74,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וחיטיכה עמך : קטוכי מכל",
         "MiDRASH_Gen_01": "ואיטיבה עמך : קשנתי מכל",
@@ -156,7 +156,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "את עכדך שי במקל עכדתי חת",
         "MiDRASH_Gen_01": "את עבדך כי כמקלי עבדתי את",
@@ -279,7 +279,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "נישוכי ידח חנבי חתי פן יכוח",
         "MiDRASH_Gen_01": "עשוכי ירח אנכי חתו כן יבוא",
@@ -525,7 +525,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עוזים מחרים ורישים נשרים",
         "MiDRASH_Gen_01": "עזים מחתים והישים עשרים",
@@ -681,7 +681,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חהנת נשרים ועירם נישרה :",
         "MiDRASH_Gen_01": "חהנת עשרים ועירם עשרה .",
@@ -722,7 +722,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויתן ביד ויבדיו עדר עדר בדו",
         "MiDRASH_Gen_01": "ויכן ביד עבדיו עדר עדר ובדו",
@@ -804,7 +804,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ורוח רשימו בין עדר וכין ערר :",
         "MiDRASH_Gen_01": "ורוח תשימו בין עדרובין עדר :",
@@ -845,7 +845,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ועיחת קרחשון חחד כי יכישן",
         "MiDRASH_Gen_01": "ויציחת הראשון לחמר פי י)טאו",
@@ -942,53 +942,16 @@
       "line_id": "L024",
       "option_diplomatic_readings": {
         "opt_a": {
+          "draft_agent_gt": "לעבדך ליעקב מנחה הוא שלחה"
+        },
+        "opt_b": {
           "BiblIA_01": "לעיבדך שעקב מנחה קוח שניחה"
         },
-        "opt_b": {
-          "MiDRASH_Gen_01": "לעבדך ליעקב מנחה הוא שלוחה",
-          "draft_agent_gt": "לעבדך ליעקב מנחה הוא שלוחה"
-        },
         "opt_c": {
-          "rediscover_codex_biblia_ft": "לעוכדך ליעקב מנחה קוח שליחה"
-        }
-      },
-      "option_sources": {
-        "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
-        ],
-        "opt_c": [
-          "rediscover_codex_biblia_ft"
-        ]
-      },
-      "plene_defective_disagreement": false,
-      "raw_diplomatic_by_source": {
-        "BiblIA_01": "לעיבדך שעקב מנחה קוח שניחה",
-        "MiDRASH_Gen_01": "לעבדך ליעקב מנחה הוא שלוחה",
-        "draft_agent_gt": "לעבדך ליעקב מנחה הוא שלוחה",
-        "rediscover_codex_biblia_ft": "לעוכדך ליעקב מנחה קוח שליחה"
-      },
-      "review_mode": "disagreement_only"
-    },
-    "rev_00024": {
-      "folio_id": "bl-add-15283-30r",
-      "has_letter_disagreement": true,
-      "line_id": "L025",
-      "option_diplomatic_readings": {
-        "opt_a": {
-          "draft_agent_gt": "לאדני לעשו והנה גם הוא אחרינו"
-        },
-        "opt_b": {
-          "BiblIA_01": "לחדש לעשו וקנה נם הוח חחרצו :"
-        },
-        "opt_c": {
-          "MiDRASH_Gen_01": "לחדני לעשו והנהנם הוא אחרינו :"
+          "MiDRASH_Gen_01": "לעבדך ליעקב מנחה הוא שלוחה"
         },
         "opt_d": {
-          "rediscover_codex_biblia_ft": "לארני לעשו וקנה נס קוח חחרצו :"
+          "rediscover_codex_biblia_ft": "לעוכדך ליעקב מנחה קוח שליחה"
         }
       },
       "option_sources": {
@@ -1003,6 +966,47 @@
         ],
         "opt_d": [
           "rediscover_codex_biblia_ft"
+        ]
+      },
+      "plene_defective_disagreement": true,
+      "raw_diplomatic_by_source": {
+        "BiblIA_01": "לעיבדך שעקב מנחה קוח שניחה",
+        "MiDRASH_Gen_01": "לעבדך ליעקב מנחה הוא שלוחה",
+        "draft_agent_gt": "לעבדך ליעקב מנחה הוא שלחה",
+        "rediscover_codex_biblia_ft": "לעוכדך ליעקב מנחה קוח שליחה"
+      },
+      "review_mode": "disagreement_only"
+    },
+    "rev_00024": {
+      "folio_id": "bl-add-15283-30r",
+      "has_letter_disagreement": true,
+      "line_id": "L025",
+      "option_diplomatic_readings": {
+        "opt_a": {
+          "rediscover_codex_biblia_ft": "לארני לעשו וקנה נס קוח חחרצו :"
+        },
+        "opt_b": {
+          "MiDRASH_Gen_01": "לחדני לעשו והנהנם הוא אחרינו :"
+        },
+        "opt_c": {
+          "draft_agent_gt": "לאדני לעשו והנה גם הוא אחרינו"
+        },
+        "opt_d": {
+          "BiblIA_01": "לחדש לעשו וקנה נם הוח חחרצו :"
+        }
+      },
+      "option_sources": {
+        "opt_a": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_b": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "draft_agent_gt"
+        ],
+        "opt_d": [
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1061,7 +1065,7 @@
       "line_id": "L027",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "גס חתכל קקלכים חחרי העיהם"
+          "MiDRASH_Gen_01": "גם את כל ההלכים אחרי העורים"
         },
         "opt_b": {
           "draft_agent_gt": "גם את כל ההלכים אחרי העדרים"
@@ -1070,12 +1074,12 @@
           "rediscover_codex_biblia_ft": "גם חתכל הקלכים חחרי העדהם"
         },
         "opt_d": {
-          "MiDRASH_Gen_01": "גם את כל ההלכים אחרי העורים"
+          "BiblIA_01": "גס חתכל קקלכים חחרי העיהם"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
           "draft_agent_gt"
@@ -1084,7 +1088,7 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1106,10 +1110,10 @@
           "draft_agent_gt": "לאמר כדבר הזה תדברון אל"
         },
         "opt_b": {
-          "rediscover_codex_biblia_ft": "לחמר כדכך קזק תדכרון חל"
+          "BiblIA_01": "לחמר כדכר הזה תיכרון חל"
         },
         "opt_c": {
-          "BiblIA_01": "לחמר כדכר הזה תיכרון חל"
+          "rediscover_codex_biblia_ft": "לחמר כדכך קזק תדכרון חל"
         }
       },
       "option_sources": {
@@ -1118,10 +1122,10 @@
           "draft_agent_gt"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1139,30 +1143,30 @@
       "line_id": "L029",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "עשו במצאכם אתו ואמרתם"
+          "BiblIA_01": "עשו בינ כם רדי : וחמרדם"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "עשו במנחככרתו . ואמרתם"
-        },
-        "opt_c": {
           "rediscover_codex_biblia_ft": "עשו בינחכם רתו : וחמרתם"
         },
+        "opt_c": {
+          "MiDRASH_Gen_01": "עשו במנחככרתו . ואמרתם"
+        },
         "opt_d": {
-          "BiblIA_01": "עשו בינ כם רדי : וחמרדם"
+          "draft_agent_gt": "עשו במצאכם אתו ואמרתם"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1180,30 +1184,30 @@
       "line_id": "L030",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "גם הנה עבדך יעקב אחרינו כי"
+          "MiDRASH_Gen_01": "נסהנה עבדך יעקב אחרינו כי"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "נסהנה עבדך יעקב אחרינו כי"
+          "BiblIA_01": "נסקנה עבדך יעקם חקרינו כי"
         },
         "opt_c": {
           "rediscover_codex_biblia_ft": "נסקנה עבדך יעקם חחרינו כי"
         },
         "opt_d": {
-          "BiblIA_01": "נסקנה עבדך יעקם חקרינו כי"
+          "draft_agent_gt": "גם הנה עבדך יעקב אחרינו כי"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ],
         "opt_c": [
           "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1221,30 +1225,30 @@
       "line_id": "L031",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "אמר חכפרה פניו כמנחה"
+          "draft_agent_gt": "אמר אכפרה פניו במנחה"
         },
         "opt_b": {
-          "BiblIA_01": "חאר חכפרק פשו כמנחק"
+          "MiDRASH_Gen_01": "אמר חכפרה פניו כמנחה"
         },
         "opt_c": {
-          "rediscover_codex_biblia_ft": "חאר חכפרה פניו כמנחה"
+          "BiblIA_01": "חאר חכפרק פשו כמנחק"
         },
         "opt_d": {
-          "draft_agent_gt": "אמר אכפרה פניו במנחה"
+          "rediscover_codex_biblia_ft": "חאר חכפרה פניו כמנחה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_b": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1262,33 +1266,33 @@
       "line_id": "L032",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "ההלכת לפני ואחרי כן אראה"
-        },
-        "opt_b": {
-          "MiDRASH_Gen_01": "ההלכת לפני ואחרי כן חראה"
-        },
-        "opt_c": {
           "BiblIA_01": "קקלבת לפנ וחחדי כן חרחה"
         },
-        "opt_d": {
+        "opt_b": {
           "rediscover_codex_biblia_ft": "ההנכת לפנ וחחרי כן חרחה"
+        },
+        "opt_c": {
+          "MiDRASH_Gen_01": "ההלכת לפני ואחרי כן חראה"
+        },
+        "opt_d": {
+          "draft_agent_gt": "ההלכת לפני ואחרי כן אראה"
         }
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
-        ],
-        "opt_b": [
-          "MiDRASH_Gen_01"
-        ],
-        "opt_c": [
           "BiblIA_01"
         ],
-        "opt_d": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "MiDRASH_Gen_01"
+        ],
+        "opt_d": [
+          "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קקלבת לפנ וחחדי כן חרחה",
         "MiDRASH_Gen_01": "ההלכת לפני ואחרי כן חראה",
@@ -1303,33 +1307,33 @@
       "line_id": "L033",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "פשו חוש ישח פני : וכעכר קמשה"
-        },
-        "opt_b": {
           "BiblIA_01": "פשו חוש ישח בי : ורעכ המניה"
         },
+        "opt_b": {
+          "draft_agent_gt": "פניו אולי ישא פני ותעבר המנחה"
+        },
         "opt_c": {
-          "MiDRASH_Gen_01": "פניו חולי ישחפני ו ותנובד קמשהן"
+          "rediscover_codex_biblia_ft": "פשו חוש ישח פני : וכעכר קמשה"
         },
         "opt_d": {
-          "draft_agent_gt": "פניו אולי ישא פני ותעבר המנחה"
+          "MiDRASH_Gen_01": "פניו חולי ישחפני ו ותנובד קמשהן"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
         "opt_c": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פשו חוש ישח בי : ורעכ המניה",
         "MiDRASH_Gen_01": "פניו חולי ישחפני ו ותנובד קמשהן",
@@ -1344,7 +1348,7 @@
       "line_id": "L034",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "עלפניו וקוחלן בלילה קקוח"
+          "rediscover_codex_biblia_ft": "עלפניו וקוחלן בלגלה קקוח"
         },
         "opt_b": {
           "draft_agent_gt": "על פניו והוא לן בלילה ההוא"
@@ -1353,12 +1357,12 @@
           "MiDRASH_Gen_01": "ערפניו והוא לן בעלה ההוא"
         },
         "opt_d": {
-          "rediscover_codex_biblia_ft": "עלפניו וקוחלן בלגלה קקוח"
+          "BiblIA_01": "עלפניו וקוחלן בלילה קקוח"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
           "draft_agent_gt"
@@ -1367,7 +1371,7 @@
           "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1385,30 +1389,30 @@
       "line_id": "L035",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "באחנה : ויקם כנלהקוח ויהח"
-        },
-        "opt_b": {
-          "rediscover_codex_biblia_ft": "באחנה : ויקם כניל הקוח ויקח"
-        },
-        "opt_c": {
           "MiDRASH_Gen_01": "במחנה : ויקם כלילההוח ויקח"
         },
-        "opt_d": {
+        "opt_b": {
+          "BiblIA_01": "באחנה : ויקם כנלהקוח ויהח"
+        },
+        "opt_c": {
           "draft_agent_gt": "במחנה ויקם בלילה הוא ויקח"
+        },
+        "opt_d": {
+          "rediscover_codex_biblia_ft": "באחנה : ויקם כניל הקוח ויקח"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_b": [
+          "BiblIA_01"
+        ],
+        "opt_c": [
           "draft_agent_gt"
+        ],
+        "opt_d": [
+          "rediscover_codex_biblia_ft"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1426,30 +1430,30 @@
       "line_id": "L036",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "חתשתי נשיו וחתשכי שפחשו"
-        },
-        "opt_b": {
-          "BiblIA_01": "חת רי נשיו וחת שכי שפחר"
-        },
-        "opt_c": {
           "MiDRASH_Gen_01": "חת שתי נשיו ואתשכי שפחו"
         },
-        "opt_d": {
+        "opt_b": {
+          "rediscover_codex_biblia_ft": "חתשתי נשיו וחתשכי שפחשו"
+        },
+        "opt_c": {
           "draft_agent_gt": "את שתי נשיו ואת שתי שפחתיו"
+        },
+        "opt_d": {
+          "BiblIA_01": "חת רי נשיו וחת שכי שפחר"
         }
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
-          "BiblIA_01"
-        ],
-        "opt_c": [
           "MiDRASH_Gen_01"
         ],
-        "opt_d": [
+        "opt_b": [
+          "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
           "draft_agent_gt"
+        ],
+        "opt_d": [
+          "BiblIA_01"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1467,13 +1471,13 @@
       "line_id": "L037",
       "option_diplomatic_readings": {
         "opt_a": {
-          "rediscover_codex_biblia_ft": "וחת חחד עשר ילריו ויעובר"
-        },
-        "opt_b": {
           "BiblIA_01": "וחתחחד עשר ילדיו ויעוכר"
         },
-        "opt_c": {
+        "opt_b": {
           "MiDRASH_Gen_01": "ואת אחד עשר י לדיו ויעכר"
+        },
+        "opt_c": {
+          "rediscover_codex_biblia_ft": "וחת חחד עשר ילריו ויעובר"
         },
         "opt_d": {
           "draft_agent_gt": "ואת אחד עשר ילדיו ויעבר"
@@ -1481,19 +1485,19 @@
       },
       "option_sources": {
         "opt_a": [
-          "rediscover_codex_biblia_ft"
-        ],
-        "opt_b": [
           "BiblIA_01"
         ],
-        "opt_c": [
+        "opt_b": [
           "MiDRASH_Gen_01"
+        ],
+        "opt_c": [
+          "rediscover_codex_biblia_ft"
         ],
         "opt_d": [
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וחתחחד עשר ילדיו ויעוכר",
         "MiDRASH_Gen_01": "ואת אחד עשר י לדיו ויעכר",
@@ -1514,10 +1518,10 @@
           "draft_agent_gt": "את מעבר יבק ויקחם ויעברם"
         },
         "opt_c": {
-          "BiblIA_01": "חד מעבר ידה : ויקחם ויעיבום"
+          "MiDRASH_Gen_01": "את מעבר ירה : ויקחם ויעבום"
         },
         "opt_d": {
-          "MiDRASH_Gen_01": "את מעבר ירה : ויקחם ויעבום"
+          "BiblIA_01": "חד מעבר ידה : ויקחם ויעיבום"
         }
       },
       "option_sources": {
@@ -1528,13 +1532,13 @@
           "draft_agent_gt"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חד מעבר ידה : ויקחם ויעיבום",
         "MiDRASH_Gen_01": "את מעבר ירה : ויקחם ויעבום",
@@ -1552,13 +1556,13 @@
           "rediscover_codex_biblia_ft": "חת קנחל ויעכר חת חשר לו :"
         },
         "opt_b": {
-          "draft_agent_gt": "את הנחל ויעבר את אשר לו"
+          "MiDRASH_Gen_01": "חת קנחל ויעבר את אשר לו :"
         },
         "opt_c": {
           "BiblIA_01": "חר קנחל ויעכר חת חשר לו :"
         },
         "opt_d": {
-          "MiDRASH_Gen_01": "חת קנחל ויעבר את אשר לו :"
+          "draft_agent_gt": "את הנחל ויעבר את אשר לו"
         }
       },
       "option_sources": {
@@ -1566,13 +1570,13 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_c": [
           "BiblIA_01"
         ],
         "opt_d": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1596,10 +1600,10 @@
           "MiDRASH_Gen_01": "ויותר יעקב לבדו ויחכק איש"
         },
         "opt_c": {
-          "draft_agent_gt": "ויותר יעקב לבדו ויאבק איש"
+          "BiblIA_01": "ויודר יויקם לכדו ויחכק חיש"
         },
         "opt_d": {
-          "BiblIA_01": "ויודר יויקם לכדו ויחכק חיש"
+          "draft_agent_gt": "ויותר יעקב לבדו ויאבק איש"
         }
       },
       "option_sources": {
@@ -1610,10 +1614,10 @@
           "MiDRASH_Gen_01"
         ],
         "opt_c": [
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1631,33 +1635,33 @@
       "line_id": "L041",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "עמו עיד עלות קשחר : וילחכי"
-        },
-        "opt_b": {
           "MiDRASH_Gen_01": "עמו עד ערות השחר : וילא כי"
         },
+        "opt_b": {
+          "draft_agent_gt": "עמו עד עלות השחר וירא כי"
+        },
         "opt_c": {
-          "rediscover_codex_biblia_ft": "עמו עד עלות השחר : וילחכי"
+          "BiblIA_01": "עמו עיד עלות קשחר : וילחכי"
         },
         "opt_d": {
-          "draft_agent_gt": "עמו עד עלות השחר וירא כי"
+          "rediscover_codex_biblia_ft": "עמו עד עלות השחר : וילחכי"
         }
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "MiDRASH_Gen_01"
         ],
+        "opt_b": [
+          "draft_agent_gt"
+        ],
         "opt_c": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_d": [
-          "draft_agent_gt"
+          "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עמו עיד עלות קשחר : וילחכי",
         "MiDRASH_Gen_01": "עמו עד ערות השחר : וילא כי",
@@ -1672,13 +1676,13 @@
       "line_id": "L042",
       "option_diplomatic_readings": {
         "opt_a": {
-          "BiblIA_01": "לח יכול לו ויגע בכף ירכו ולקש"
-        },
-        "opt_b": {
           "draft_agent_gt": "לא יכל לו ויגע בכף ירכו ותקע"
         },
-        "opt_c": {
+        "opt_b": {
           "rediscover_codex_biblia_ft": "לח יכול לו ויצע בכף ירכו ותקש"
+        },
+        "opt_c": {
+          "BiblIA_01": "לח יכול לו ויגע בכף ירכו ולקש"
         },
         "opt_d": {
           "MiDRASH_Gen_01": "לא יכור לו ויגע ככף ירבו ותקנ"
@@ -1686,19 +1690,19 @@
       },
       "option_sources": {
         "opt_a": [
-          "BiblIA_01"
-        ],
-        "opt_b": [
           "draft_agent_gt"
         ],
-        "opt_c": [
+        "opt_b": [
           "rediscover_codex_biblia_ft"
+        ],
+        "opt_c": [
+          "BiblIA_01"
         ],
         "opt_d": [
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לח יכול לו ויגע בכף ירכו ולקש",
         "MiDRASH_Gen_01": "לא יכור לו ויגע ככף ירבו ותקנ",

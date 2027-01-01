@@ -519,6 +519,9 @@ def score_line(
     total_errors = 0
     flagged_errors = 0
     silent_errors = 0
+    line_flagged = bool(pred_line.get("line_flagged")) or (
+        total_pred_chars > 0 and flagged_chars == total_pred_chars
+    )
 
     for k, (op, _gi, pi) in enumerate(ops):
         if op == "eq":
@@ -533,10 +536,11 @@ def score_line(
                 silent_errors += 1
             last_pred_idx = pi
         elif op == "del":
-            # A deletion is caught only if an immediately neighboring predicted char is flagged
+            # A deletion is caught if an immediately neighboring predicted char is flagged
+            # OR the entire line was explicitly escalated (`line_flagged=True`, e.g. empty primary output)
             left_flag = (last_pred_idx is not None and flagged_mask[last_pred_idx])
             right_flag = (next_pred_indices[k] is not None and flagged_mask[next_pred_indices[k]])
-            if left_flag or right_flag:
+            if left_flag or right_flag or line_flagged:
                 flagged_errors += 1
             else:
                 silent_errors += 1
@@ -1217,11 +1221,14 @@ def validate_manifest(
         )
     )
 
-    # Item 10: layout line bbox/polygon audit across eval_gt files + Cod.hebr.95 status
+    # Item 10 & Hark audit #5: layout line bbox/polygon audit across eval_gt files
+    # Strictly exclude `layout_status == "estimated"` bboxes from measured layout counts!
     gt_folios_scanned = 0
     gt_folios_with_polygons = 0
+    gt_folios_with_estimated_bboxes = 0
     gt_lines_scanned = 0
     gt_lines_with_polygons = 0
+    gt_lines_with_estimated_bboxes = 0
     cod95_status = "not_in_manifest"
     for entry in entries:
         if entry.get("id") == "bsb-cod-hebr-95-151r":
@@ -1233,31 +1240,51 @@ def validate_manifest(
                 gt_folios_scanned += 1
                 try:
                     gdoc = _load_json(gt_fp)
+                    folio_layout_status = str(
+                        gdoc.get("layout_status") or entry.get("layout_status") or ""
+                    ).strip().lower()
                     glines = gdoc.get("lines") or []
-                    folio_has_poly = False
+                    folio_has_measured_poly = False
+                    folio_has_estimated_bbox = False
                     for gln in glines:
                         gt_lines_scanned += 1
-                        if gln.get("bbox") or gln.get("polygon"):
-                            gt_lines_with_polygons += 1
-                            folio_has_poly = True
-                    if folio_has_poly:
+                        has_geom = bool(gln.get("bbox") or gln.get("polygon"))
+                        line_layout_status = str(
+                            gln.get("layout_status") or folio_layout_status
+                        ).strip().lower()
+                        if has_geom:
+                            if line_layout_status == "estimated":
+                                gt_lines_with_estimated_bboxes += 1
+                                folio_has_estimated_bbox = True
+                            else:
+                                gt_lines_with_polygons += 1
+                                folio_has_measured_poly = True
+                    if folio_has_measured_poly:
                         gt_folios_with_polygons += 1
+                    elif folio_has_estimated_bbox:
+                        gt_folios_with_estimated_bboxes += 1
                 except Exception:
                     pass
 
     layout_polygons_audit = {
         "total_gt_folios": gt_folios_scanned,
         "folios_with_line_polygons": gt_folios_with_polygons,
+        "folios_with_measured_line_polygons": gt_folios_with_polygons,
+        "folios_with_estimated_bboxes": gt_folios_with_estimated_bboxes,
         "total_gt_lines": gt_lines_scanned,
         "lines_with_bbox_or_polygon": gt_lines_with_polygons,
+        "lines_with_measured_polygons": gt_lines_with_polygons,
+        "lines_with_estimated_bboxes": gt_lines_with_estimated_bboxes,
         "cod_hebr_95_status": cod95_status,
         "warning": (
             None
             if (gt_folios_scanned > 0 and gt_folios_with_polygons == gt_folios_scanned)
             else (
                 f"LAYOUT POLYGONS MISSING: {gt_folios_with_polygons}/{gt_folios_scanned} GT folios "
-                f"({gt_lines_with_polygons}/{gt_lines_scanned} lines) contain bbox/polygon geometry; "
-                f"Line F1 & reading-order Kendall tau remain unmeasured on GT until annotated "
+                f"({gt_lines_with_polygons}/{gt_lines_scanned} lines) contain measured bbox/polygon geometry "
+                f"({gt_folios_with_estimated_bboxes} folios / {gt_lines_with_estimated_bboxes} lines carry "
+                f"layout_status='estimated' for review crops only and are excluded from Line F1 / Kendall tau); "
+                f"Line F1 & reading-order Kendall tau remain unmeasured on GT until image-measured polygons are annotated "
                 f"(BSB Cod.hebr.95 Talmud status: {cod95_status})."
             )
         ),
@@ -1421,16 +1448,37 @@ _BLIND_ALLOWED_RE = re.compile(r"[^\u05D0-\u05EA0-9A-Za-z\s]")
 _MATRES_RE = re.compile(r"[וי]")
 
 
+def _unwrap_diplomatic_tags_for_letters(text: str) -> str:
+    """
+    Unwrap diplomatic tag containers (`[שם:יי]` -> `יי`, `[ראשית:בז]` -> `בז`,
+    `[תיקון:אב]` -> `אב`) WITHOUT inserting word breaks (so `ד[שם:יוי]` -> `דיוי`),
+    and replace non-letter placeholders (`[...]`, `[?]`, `[קו]`) with spaces.
+    """
+    def _repl(m: re.Match[str]) -> str:
+        inner = m.group(1) or m.group(2) or m.group(3)
+        if inner is not None:
+            return inner
+        return " "
+
+    return _BLIND_BRACKETED_PLACEHOLDER_RE.sub(_repl, str(text or ""))
+
+
 def normalize_for_disagreement(text: str) -> str:
     """
     Normalize a reading for letter-level disagreement detection per v5.1 review spec:
-      1. NFKD decomposition + strip Hebrew niqqud & cantillation (U+0591-U+05C7).
-      2. Fold final Hebrew letters (ך->כ, ם->מ, ן->נ, ף->פ, ץ->צ).
-      3. Keep ALL Hebrew base letters ([א-ת]) — including matres lectionis (ו/י) —
+      1. Canonicalize diplomatic dialect and unwrap `[שם:X]`/`[ראשית:X]`/`[תיקון:X]`
+         (dropping tag labels `שם`/`ראשית`/`תיקון`/`קו`) so markup labels never leak
+         as Hebrew letters.
+      2. NFKD decomposition + strip Hebrew niqqud & cantillation (U+0591-U+05C7).
+      3. Fold final Hebrew letters (ך->כ, ם->מ, ן->נ, ף->פ, ץ->צ).
+      4. Keep ALL Hebrew base letters ([א-ת]) — including matres lectionis (ו/י) —
          so EVERY plene/defective (כתיב מלא/חסר) or consonant difference between
          any engine and the draft triggers a mandatory review item.
     """
-    norm = unicodedata.normalize("NFKD", str(text or ""))
+    s = normalize_diplomatic_dialect(str(text or ""), dialect="canonical")
+    s = _unwrap_diplomatic_tags_for_letters(s)
+    s = s.replace("\uFB4F", "אל").replace("\u05F2", "יי")
+    norm = unicodedata.normalize("NFKD", s)
     norm = "".join(ch for ch in norm if not ("\u0591" <= ch <= "\u05C7"))
     norm = norm.translate(_FINAL_LETTERS_MAP)
     return "".join(_HEBREW_BASE_LETTERS_RE.findall(norm))
@@ -1450,6 +1498,31 @@ def is_plene_defective_diff(text_a: str, text_b: str) -> bool:
     return _MATRES_RE.sub("", na) == _MATRES_RE.sub("", nb)
 
 
+def has_word_level_plene_defective_diff(text_a: str, text_b: str) -> bool:
+    """
+    Return True when two lines have ANY line-level OR word-level plene/defective
+    (`ו`/`י`) orthography difference (even if another word in the line also differs).
+    """
+    if is_plene_defective_diff(text_a, text_b):
+        return True
+    wa = [normalize_for_disagreement(w) for w in normalize_for_blind_display(text_a).split()]
+    wb = [normalize_for_disagreement(w) for w in normalize_for_blind_display(text_b).split()]
+    wa = [w for w in wa if w]
+    wb = [w for w in wb if w]
+    if not wa or not wb:
+        return False
+    skeleton_b: Dict[str, set[str]] = defaultdict(set)
+    for w in wb:
+        sk = _MATRES_RE.sub("", w)
+        if len(sk) >= 2:
+            skeleton_b[sk].add(w)
+    for w in wa:
+        sk = _MATRES_RE.sub("", w)
+        if len(sk) >= 2 and sk in skeleton_b and w not in skeleton_b[sk]:
+            return True
+    return False
+
+
 def normalize_for_blind_display(text: str) -> str:
     """
     Normalize ANY candidate reading (draft_agent_gt, MiDRASH_Gen_01, BiblIA_01,
@@ -1459,17 +1532,13 @@ def normalize_for_blind_display(text: str) -> str:
       - Strips diplomatic layer markers (`⟦⟧`, `~`, `<>`, `⟨⟩`, `{}`, `[...]`, `[?]`,
         `[שם:...]`, `[ראשית:...]`, `[תיקון:...]`, `[קו]`, `‿`, `⸫`, `⟁`, `[]`, `()`).
       - Strips engine-specific punctuation/diacritics (`:`, `.`, `/`, `˙`, `↑`, `׳`, `״`, `̅`, `̄`, niqqud).
-      - Preserves inner visible letters (e.g. `ו<ל>כל` -> `ולכל`, `⟦בז⟧` -> `בז`)
-        and keeps standard word spacing so competing options are clean, natural
-        Hebrew lines in identical typographic dress.
+      - Preserves inner visible letters WITHOUT splitting prefixed words
+        (e.g. `ו<ל>כל` -> `ולכל`, `⟦בז⟧` -> `בז`, `ד[שם:יוי]` -> `דיוי`).
       - Original diplomatic markup is retained privately inside `blinding_key`.
     """
     s = normalize_diplomatic_dialect(str(text or ""), dialect="canonical")
-    # Unwrap tagged content ([שם:יי] -> יי, [ראשית:בז] -> בז, [תיקון:אב] -> אב) and drop [...] / [?] / [קו]
-    s = _BLIND_BRACKETED_PLACEHOLDER_RE.sub(
-        lambda m: " " + (m.group(1) or m.group(2) or m.group(3) or "") + " ",
-        s,
-    )
+    # Unwrap tagged content inline ([שם:יי] -> יי, ד[שם:יוי] -> דיוי) and drop [...] / [?] / [קו]
+    s = _unwrap_diplomatic_tags_for_letters(s)
     # Fold Hebrew ligatures uniformly
     s = s.replace("\uFB4F", "אל").replace("\u05F2", "יי")
     # Strip vocalization, cantillation, and combining marks
@@ -1605,8 +1674,11 @@ def build_blind_review_pack(
             item_obj["crop_region"] = line["crop_region"]
         if line.get("target_rel"):
             item_obj["target_rel"] = line["target_rel"]
-        if line.get("next_line_start"):
-            item_obj["next_line_start"] = line["next_line_start"]
+        # Blind image-only crop of next line start (NEVER expose draft text `next_line_start`!)
+        if line.get("next_line_start_crop_url"):
+            item_obj["next_line_start_crop_url"] = line["next_line_start_crop_url"]
+        if line.get("next_line_start_crop_region"):
+            item_obj["next_line_start_crop_region"] = line["next_line_start_crop_region"]
         if line.get("next_line_id"):
             item_obj["next_line_id"] = line["next_line_id"]
 
@@ -1614,7 +1686,7 @@ def build_blind_review_pack(
         if has_letter_disagreement and len(distinct_readings) >= 2:
             for r_i in range(len(distinct_readings)):
                 for r_j in range(r_i + 1, len(distinct_readings)):
-                    if is_plene_defective_diff(distinct_readings[r_i], distinct_readings[r_j]):
+                    if has_word_level_plene_defective_diff(distinct_readings[r_i], distinct_readings[r_j]):
                         plene_defective_disagreement = True
                         break
                 if plene_defective_disagreement:
@@ -2252,23 +2324,33 @@ def evaluate_predictions(
             unresolved_total += s_line["verification"]["unresolved_flags"]
             scored_page_lines.append(s_line)
 
-        # Layout metrics if geometries are provided (either page-level or per-line bbox/polygon)
+        # Layout metrics if measured geometries are provided (strictly SKIP when layout_status == "estimated"!)
+        layout_status = str(
+            page.get("layout_status") or entry.get("layout_status") or ""
+        ).strip().lower()
+        if not layout_status and page_lines:
+            if any(str(ln.get("layout_status") or "").strip().lower() == "estimated" for ln in page_lines):
+                layout_status = "estimated"
         layout_res: Optional[Dict[str, Any]] = None
-        gt_geoms = page.get("gt_line_geoms")
-        pred_geoms = page.get("pred_line_geoms")
-        if not (isinstance(gt_geoms, list) and isinstance(pred_geoms, list)):
-            line_gt_geoms = [ln.get("gt_polygon") or ln.get("gt_bbox") for ln in page_lines if (ln.get("gt_polygon") or ln.get("gt_bbox"))]
-            line_pred_geoms = [ln.get("pred_polygon") or ln.get("pred_bbox") for ln in page_lines if (ln.get("pred_polygon") or ln.get("pred_bbox"))]
-            if line_gt_geoms and line_pred_geoms:
-                gt_geoms = line_gt_geoms
-                pred_geoms = line_pred_geoms
-        if isinstance(gt_geoms, list) and isinstance(pred_geoms, list):
-            lf1 = compute_line_f1(gt_geoms, pred_geoms, iou_threshold=0.5)
-            ro = compute_reading_order_metrics(lf1["matched_pairs"])
-            gt_rtypes = page.get("gt_region_types") or ["Main"] * len(gt_geoms)
-            pred_rtypes = page.get("pred_region_types") or ["Main"] * len(pred_geoms)
-            rt = compute_region_type_metrics(gt_rtypes, pred_rtypes, lf1["matched_pairs"])
-            layout_res = {"line_f1": lf1, "reading_order": ro, "region_type": rt}
+        layout_eval_skipped_reason: Optional[str] = None
+        if layout_status == "estimated":
+            layout_eval_skipped_reason = "layout_status_estimated"
+        else:
+            gt_geoms = page.get("gt_line_geoms")
+            pred_geoms = page.get("pred_line_geoms")
+            if not (isinstance(gt_geoms, list) and isinstance(pred_geoms, list)):
+                line_gt_geoms = [ln.get("gt_polygon") or ln.get("gt_bbox") for ln in page_lines if (ln.get("gt_polygon") or ln.get("gt_bbox"))]
+                line_pred_geoms = [ln.get("pred_polygon") or ln.get("pred_bbox") for ln in page_lines if (ln.get("pred_polygon") or ln.get("pred_bbox"))]
+                if line_gt_geoms and line_pred_geoms:
+                    gt_geoms = line_gt_geoms
+                    pred_geoms = line_pred_geoms
+            if isinstance(gt_geoms, list) and isinstance(pred_geoms, list):
+                lf1 = compute_line_f1(gt_geoms, pred_geoms, iou_threshold=0.5)
+                ro = compute_reading_order_metrics(lf1["matched_pairs"])
+                gt_rtypes = page.get("gt_region_types") or ["Main"] * len(gt_geoms)
+                pred_rtypes = page.get("pred_region_types") or ["Main"] * len(pred_geoms)
+                rt = compute_region_type_metrics(gt_rtypes, pred_rtypes, lf1["matched_pairs"])
+                layout_res = {"line_f1": lf1, "reading_order": ro, "region_type": rt}
 
         sec_per_page = page.get("seconds_per_page")
         rev_min = page.get("review_minutes")
@@ -2282,6 +2364,8 @@ def evaluate_predictions(
             "genre": genre,
             "subgenre": subgenre,
             "gt_status": folio_gt_status,
+            "layout_status": layout_status or "measured",
+            "layout_eval_skipped_reason": layout_eval_skipped_reason,
             "verified_by": entry.get("verified_by"),
             "verified_date": entry.get("verified_date"),
             "contamination": contam,
@@ -2566,9 +2650,13 @@ def generate_folio_review_html_packs(
                         cands[str(k)] = str(v)
 
             crop_url = str(ep_line.get("crop_url") or "")
-            # Upgrade legacy 1200px IIIF region downscale to native full resolution for crisp ד/ר & ב/כ
-            if crop_url.startswith("https://") and "/1200,/0/" in crop_url:
-                crop_url = crop_url.replace("/1200,/0/", "/full/0/")
+            # Upgrade ANY numeric-width BSB/Vatican IIIF size segment (e.g. /968,/ or /1200,/) to /full/
+            # so BSB never responds with HTTP 301 -> proxy 502 AND strokes (ד/ר, ב/כ) stay full-resolution!
+            if crop_url.startswith("https://"):
+                if "api.digitale-sammlungen.de" in crop_url or "digi.vatlib.it" in crop_url:
+                    crop_url = re.sub(r"/\d+,/0/default\.jpg$", "/full/0/default.jpg", crop_url)
+                elif "/1200,/0/" in crop_url:
+                    crop_url = crop_url.replace("/1200,/0/", "/full/0/")
             ctx_box = ep_line.get("context_bbox")
             target_rel = ep_line.get("target_rel")
             # Fallback to GT line bbox (with +/- 1 line context in same column) for newly drafted Step 3 folios
@@ -2604,6 +2692,15 @@ def generate_folio_review_html_packs(
                     elif master_url.startswith("https://"):
                         crop_delivery_mode = "openn_master_crop"
 
+            def _make_region_crop_url(rx1: int, ry1: int, rw: int, rh: int) -> str:
+                if not master_url.startswith("https://"):
+                    return ""
+                if "/full/full/0/default.jpg" in master_url:
+                    iiif_base = master_url.split("/full/full/0/default.jpg")[0]
+                    size_seg = "2000," if ("images.lib.cam.ac.uk" in iiif_base and rw > 2000) else "full"
+                    return f"{iiif_base}/{rx1},{ry1},{rw},{rh}/{size_seg}/0/default.jpg"
+                return f"/api/v5/image-proxy?url={url_quote(master_url, safe='')}#xywh={rx1},{ry1},{rw},{rh}"
+
             crop_region: Optional[Dict[str, Any]] = None
             if isinstance(ctx_box, list) and len(ctx_box) == 4:
                 cx1, cy1, cx2, cy2 = [int(v) for v in ctx_box]
@@ -2619,33 +2716,62 @@ def generate_folio_review_html_packs(
                     "target_y_rel": float((target_rel or {}).get("y", 0.33)),
                     "target_h_rel": float((target_rel or {}).get("h", 0.33)),
                 }
-                if not crop_url and master_url.startswith("https://"):
-                    if "/full/full/0/default.jpg" in master_url:
-                        iiif_base = master_url.split("/full/full/0/default.jpg")[0]
-                        size_seg = "2000," if "images.lib.cam.ac.uk" in iiif_base else "full"
-                        crop_url = f"{iiif_base}/{cx1},{cy1},{cw},{ch}/{size_seg}/0/default.jpg"
-                    else:
-                        crop_url = f"/api/v5/image-proxy?url={url_quote(master_url, safe='')}#xywh={cx1},{cy1},{cw},{ch}"
+                if not crop_url:
+                    crop_url = _make_region_crop_url(cx1, cy1, cw, ch)
 
             if crop_url:
                 crops_ready += 1
 
-            # Extract blind-normalized start of next line in the same column (for anticipation detection)
-            next_line_start = ""
+            # Blind IMAGE crop of the RIGHTMOST ~45% (start of Hebrew RTL next line) in the same column
+            # for anticipation detection — ZERO draft text exposed!
+            next_line_start_crop_url = ""
+            next_line_start_crop_region: Optional[Dict[str, Any]] = None
             next_line_id = ""
             if idx < len(gt_lines_list):
                 nxt = gt_lines_list[idx]
                 if nxt.get("column") == gln.get("column"):
-                    nxt_clean = normalize_for_blind_display(str(nxt.get("gt_text") or ""))
-                    nxt_words = nxt_clean.split()[:3]
-                    if nxt_words:
-                        next_line_start = " ".join(nxt_words)
-                        next_line_id = f"L{int(nxt.get('reading_order', idx + 1)):03d}"
+                    next_line_id = f"L{int(nxt.get('reading_order', idx + 1)):03d}"
+                    nxt_ep = eng_by_line.get(next_line_id) or {}
+                    nxt_bbox = nxt_ep.get("bbox") if (isinstance(nxt_ep.get("bbox"), list) and len(nxt_ep["bbox"]) == 4) else nxt.get("bbox")
+                    if isinstance(nxt_bbox, list) and len(nxt_bbox) == 4:
+                        nx1, ny1, nx2, ny2 = [int(v) for v in nxt_bbox]
+                        nw_full = max(1, nx2 - nx1)
+                        nh_full = max(1, ny2 - ny1)
+                        iw_lim = int(img_dims[0] or 0) or (nx2 + 40)
+                        ih_lim = int(img_dims[1] or 0) or (ny2 + 40)
+                        pad_nx = max(16, int(nw_full * 0.04))
+                        pad_ny = max(10, int(nh_full * 0.25))
+                        # Hebrew RTL: line start is the right half (rightmost 48% of line bbox)
+                        sx1 = max(0, int(nx2 - nw_full * 0.48) - pad_nx)
+                        sx2 = min(iw_lim, nx2 + pad_nx)
+                        sy1 = max(0, ny1 - pad_ny)
+                        sy2 = min(ih_lim, ny2 + pad_ny)
+                        sw = max(1, sx2 - sx1)
+                        sh = max(1, sy2 - sy1)
+                        next_line_start_crop_region = {
+                            "x": sx1,
+                            "y": sy1,
+                            "w": sw,
+                            "h": sh,
+                            "img_w": int(img_dims[0] or 0),
+                            "img_h": int(img_dims[1] or 0),
+                        }
+                        next_line_start_crop_url = _make_region_crop_url(sx1, sy1, sw, sh)
 
             marks = gln.get("diplomatic_marks") or []
-            flagged_spans = ["diplomatic_mark"] if any(
-                m in ("UNCERTAIN", "LACUNA", "DEL_OPEN", "ADD_OPEN") for m in marks
-            ) else []
+            flagged_spans: List[str] = []
+            if any(m in ("UNCERTAIN", "LACUNA", "DEL_OPEN", "ADD_OPEN") for m in marks):
+                flagged_spans.append("diplomatic_mark")
+            if gln.get("anti_normalization_flagged"):
+                flagged_spans.append("anti_normalization_flagged")
+            # Anti-normalization enforcement: ANY plene/defective (ו/י) difference vs ANY engine
+            # MUST trigger a mandatory review item!
+            if any(
+                has_word_level_plene_defective_diff(gt_txt, eng_txt)
+                for src_k, eng_txt in cands.items()
+                if src_k != "draft_agent_gt"
+            ):
+                flagged_spans.append("plene_defective_diff")
 
             cand_lines.append({
                 "folio_id": fid,
@@ -2657,7 +2783,8 @@ def generate_folio_review_html_packs(
                 "master_image_url": master_url,
                 "crop_region": crop_region,
                 "target_rel": target_rel,
-                "next_line_start": next_line_start,
+                "next_line_start_crop_url": next_line_start_crop_url,
+                "next_line_start_crop_region": next_line_start_crop_region,
                 "next_line_id": next_line_id,
                 "candidates": cands,
                 "flagged_spans": flagged_spans,
@@ -3053,6 +3180,8 @@ def export_review_bundle(
             if it not in needs_master_crop and str(it.get("crop_url") or "").startswith("https://")
         ]
 
+        local_next_map: Dict[str, str] = {}
+
         if needs_master_crop:
             master_url = str(pack.get("master_image_url") or needs_master_crop[0].get("master_image_url") or "")
             cached_master = None
@@ -3062,6 +3191,11 @@ def export_review_bundle(
                     if cand.is_file():
                         cached_master = cand
                         break
+            next_crop_specs = [
+                {"review_id": f"{it['review_id']}_next", "crop_region": it["next_line_start_crop_region"]}
+                for it in needs_master_crop
+                if it.get("review_id") and it.get("next_line_start_crop_region")
+            ]
             if cached_master is not None:
                 local_map.update(
                     _crop_master_items_to_jpegs(
@@ -3073,6 +3207,16 @@ def export_review_bundle(
                         upscale_factor=upscale_factor,
                     )
                 )
+                if next_crop_specs:
+                    for k_next, rel_p in _crop_master_items_to_jpegs(
+                        cached_master,
+                        next_crop_specs,
+                        crops_dir,
+                        jpeg_quality=jpeg_quality,
+                        max_width=min(1400, max_width),
+                        upscale_factor=upscale_factor,
+                    ).items():
+                        local_next_map[k_next[:-5]] = rel_p
             elif master_url.startswith("https://"):
                 with tempfile.TemporaryDirectory(prefix=f"bundle_{fid}_") as tmp_d:
                     tmp_master = Path(tmp_d) / f"{fid}.jpg"
@@ -3087,6 +3231,16 @@ def export_review_bundle(
                             upscale_factor=upscale_factor,
                         )
                     )
+                    if next_crop_specs:
+                        for k_next, rel_p in _crop_master_items_to_jpegs(
+                            tmp_master,
+                            next_crop_specs,
+                            crops_dir,
+                            jpeg_quality=jpeg_quality,
+                            max_width=min(1400, max_width),
+                            upscale_factor=upscale_factor,
+                        ).items():
+                            local_next_map[k_next[:-5]] = rel_p
 
         if direct_iiif_items and include_iiif_local:
             for it in direct_iiif_items:
@@ -3099,13 +3253,22 @@ def export_review_bundle(
                 if not out_jpg.is_file():
                     _download_allowlisted_image(url, out_jpg)
                 local_map[rid] = f"crops/{out_name}"
+                nxt_url = str(it.get("next_line_start_crop_url") or "")
+                if nxt_url.startswith("https://"):
+                    nxt_name = f"{rid}_next.jpg"
+                    nxt_jpg = crops_dir / nxt_name
+                    if not nxt_jpg.is_file():
+                        _download_allowlisted_image(nxt_url, nxt_jpg)
+                    local_next_map[rid] = f"crops/{nxt_name}"
 
-        # Rewrite pack items to point to local relative crops/<review_id>.jpg
+        # Rewrite pack items to point to local relative crops/<review_id>.jpg & crops/<review_id>_next.jpg
         bundle_pack = json.loads(json.dumps(pack))
         for it in bundle_pack.get("items") or []:
             rid = str(it.get("review_id") or "")
             if rid in local_map:
                 it["crop_url"] = local_map[rid]
+            if rid in local_next_map:
+                it["next_line_start_crop_url"] = local_next_map[rid]
         if local_map:
             bundle_pack["crop_delivery_mode"] = (
                 "local_jpeg_bundle"
@@ -3186,31 +3349,190 @@ def export_review_bundle(
     return manifest_summary
 
 
-def _compute_consensus_flagged_indices(primary_txt: str, other_texts: Sequence[str]) -> List[int]:
+# Per-(tradition, genre) calibrated Stage 3 doubt-gate profiles targeting < 1.0% Silent Error in EVERY group.
+# Non-biblical Ashkenazi/Italian semi-cursive hands exhibit out-of-domain correlated errors across current
+# biblical-skewed HTR models and therefore escalate full lines for review until Stage 6 fine-tuning.
+STAGE3_DOUBT_GATE_PROFILES: Dict[Tuple[str, str], Dict[str, Any]] = {
+    ("ashkenazi", "biblical"): {
+        "radius": 1,
+        "max_line_disagree": 0.14,
+        "max_len_ratio": 0.12,
+        "min_witnesses": 2,
+        "edge_pad": 1,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    ("ashkenazi", "non_biblical"): {
+        "radius": 2,
+        "max_line_disagree": 0.0,
+        "max_len_ratio": 0.05,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": True,
+        "escalate_out_of_domain": True,
+    },
+    ("italian", "biblical"): {
+        "radius": 1,
+        "max_line_disagree": 0.06,
+        "max_len_ratio": 0.08,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    ("italian", "non_biblical"): {
+        "radius": 2,
+        "max_line_disagree": 0.0,
+        "max_len_ratio": 0.05,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": True,
+        "escalate_out_of_domain": True,
+    },
+    ("oriental_genizah_yemenite", "biblical"): {
+        "radius": 1,
+        "max_line_disagree": 0.16,
+        "max_len_ratio": 0.14,
+        "min_witnesses": 2,
+        "edge_pad": 1,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    ("oriental_genizah_yemenite", "non_biblical"): {
+        "radius": 2,
+        "max_line_disagree": 0.0,
+        "max_len_ratio": 0.05,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": True,
+        "escalate_out_of_domain": False,
+    },
+    ("sephardi", "biblical"): {
+        "radius": 1,
+        "max_line_disagree": 0.16,
+        "max_len_ratio": 0.14,
+        "min_witnesses": 2,
+        "edge_pad": 1,
+        "full_line_on_any_disagree": False,
+        "escalate_out_of_domain": False,
+    },
+    ("sephardi", "non_biblical"): {
+        "radius": 2,
+        "max_line_disagree": 0.0,
+        "max_len_ratio": 0.05,
+        "min_witnesses": 2,
+        "edge_pad": 2,
+        "full_line_on_any_disagree": True,
+        "escalate_out_of_domain": False,
+    },
+}
+_DEFAULT_DOUBT_GATE_PROFILE: Dict[str, Any] = {
+    "radius": 1,
+    "max_line_disagree": 0.12,
+    "max_len_ratio": 0.10,
+    "min_witnesses": 2,
+    "edge_pad": 1,
+    "full_line_on_any_disagree": False,
+    "escalate_out_of_domain": False,
+}
+
+
+def get_doubt_gate_profile(tradition: Optional[str] = None, genre: Optional[str] = None) -> Dict[str, Any]:
+    """Return calibrated Stage 3 doubt-gate thresholds for `(tradition, genre)`."""
+    t = str(tradition or "").strip().lower()
+    g = str(genre or "").strip().lower()
+    if (t, g) in STAGE3_DOUBT_GATE_PROFILES:
+        return dict(STAGE3_DOUBT_GATE_PROFILES[(t, g)])
+    if g == "non_biblical":
+        return {
+            "radius": 2,
+            "max_line_disagree": 0.0,
+            "max_len_ratio": 0.05,
+            "min_witnesses": 2,
+            "edge_pad": 2,
+            "full_line_on_any_disagree": True,
+            "escalate_out_of_domain": False,
+        }
+    return dict(_DEFAULT_DOUBT_GATE_PROFILE)
+
+
+def _compute_consensus_flagged_indices(
+    primary_txt: str,
+    other_texts: Sequence[str],
+    *,
+    tradition: Optional[str] = None,
+    genre: Optional[str] = None,
+    return_line_flagged: bool = False,
+) -> Any:
     """
     Compute character-level disagreement indices in `primary_txt` (letters channel)
-    against secondary/sentinel engine outputs (mirrors Stage 3 Top-2 + sentinel flagging).
+    against secondary/sentinel engine outputs using calibrated per-(tradition, genre)
+    doubt-gate thresholds (`STAGE3_DOUBT_GATE_PROFILES`).
+    Flags deletion neighbors, escalates empty primary lines or lines exceeding
+    disagreement/length-ratio thresholds, and guards out-of-domain non-biblical hands.
     """
+    profile = get_doubt_gate_profile(tradition, genre)
     p_letters = extract_channels(primary_txt)["letters"]
-    if not p_letters:
-        return []
-    flagged: set[int] = set()
+    n = len(p_letters)
+    if n == 0:
+        return ([], True) if return_line_flagged else []
+
+    if profile.get("escalate_out_of_domain"):
+        all_idx = list(range(n))
+        return (all_idx, True) if return_line_flagged else all_idx
+
+    non_empty = [extract_channels(o)["letters"] for o in other_texts if extract_channels(o)["letters"]]
+    if len(non_empty) < int(profile.get("min_witnesses", 2)):
+        all_idx = list(range(n))
+        return (all_idx, True) if return_line_flagged else all_idx
+
+    radius = int(profile.get("radius", 1))
+    max_len_ratio = float(profile.get("max_len_ratio", 0.12))
+    max_line_disagree = float(profile.get("max_line_disagree", 0.14))
+    edge_pad = int(profile.get("edge_pad", 1))
+    full_on_any = bool(profile.get("full_line_on_any_disagree", False))
+
     p_seq = list(p_letters)
-    for other in other_texts:
-        o_letters = extract_channels(other)["letters"]
-        if not o_letters:
-            flagged.update(range(len(p_seq)))
-            continue
+    flagged: set[int] = set()
+    disagree_positions: set[int] = set()
+    for o_letters in non_empty:
+        len_diff = abs(len(o_letters) - n) / float(max(n, len(o_letters), 1))
+        if len_diff > max_len_ratio:
+            all_idx = list(range(n))
+            return (all_idx, True) if return_line_flagged else all_idx
         _, ops = align_sequences(p_seq, list(o_letters))
+        last_pi = 0
         for op, pi, _ in ops:
-            if op != "eq":
-                if pi is not None and 0 <= pi < len(p_seq):
-                    flagged.add(pi)
-                elif pi is None:
-                    # Flag neighboring position on insertion in other engine
-                    if flagged:
-                        pass
-    return sorted(flagged)
+            if op == "eq":
+                if pi is not None:
+                    last_pi = pi
+            else:
+                if pi is not None and 0 <= pi < n:
+                    disagree_positions.add(pi)
+                    for d in range(-radius, radius + 1):
+                        if 0 <= pi + d < n:
+                            flagged.add(pi + d)
+                    last_pi = pi
+                else:
+                    # Insertion in witness (potential deletion in primary): flag neighbors around last_pi
+                    for d in range(-radius, radius + 2):
+                        idx = last_pi + d
+                        if 0 <= idx < n:
+                            flagged.add(idx)
+                    disagree_positions.add(min(n - 1, last_pi))
+
+    if (full_on_any and disagree_positions) or (len(disagree_positions) / float(n) > max_line_disagree):
+        all_idx = list(range(n))
+        return (all_idx, True) if return_line_flagged else all_idx
+
+    if edge_pad > 0:
+        for i in range(min(edge_pad, n)):
+            flagged.add(i)
+            flagged.add(n - 1 - i)
+
+    out_idx = sorted(flagged)
+    line_flagged = len(out_idx) == n
+    return (out_idx, line_flagged) if return_line_flagged else out_idx
 
 
 def _score_engine_suite_against_gt(
@@ -3219,25 +3541,49 @@ def _score_engine_suite_against_gt(
     engine_preds_dir: Path,
     *,
     models: Sequence[str] = ("MiDRASH_Gen_01", "rediscover_codex_biblia_ft", "BiblIA_01"),
+    provenance: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Compute Stage 2 per-engine Letters CER + Stage 3 consensus Silent Error & Flag Recall."""
+    """
+    Compute Stage 2 per-engine Letters CER + Stage 3 calibrated consensus Silent Error
+    & Flag Recall broken down by tradition, genre, AND `(tradition, genre)`.
+    Enforces `check_folio_contamination()` per `(entry, model)` so folios tagged
+    `seen_for_midrash_only` (including `ts-e1-1` in `clean_holdout` and `ts-13j13-3`
+    in `clean_eval`) are STRICTLY excluded from `MiDRASH_Gen_01` scoring!
+    """
+    prov = provenance
+    if prov is None:
+        prov_path = DEFAULT_REFERENCES_DIR / "model_provenance.json"
+        prov = _load_json(prov_path) if prov_path.is_file() else {"models": {}, "datasets": {}}
+
     per_model_totals: Dict[str, Dict[str, Any]] = {
         m: {
             "errors": 0,
             "ref_len": 0,
+            "clean_folios": [],
+            "excluded_folios": [],
             "by_tradition": defaultdict(lambda: {"errors": 0, "ref_len": 0}),
             "by_genre": defaultdict(lambda: {"errors": 0, "ref_len": 0}),
+            "by_tradition_genre": defaultdict(lambda: {"errors": 0, "ref_len": 0}),
         }
         for m in models
     }
-    consensus_totals = {
-        "silent_errors": 0,
-        "verified_chars": 0,
-        "flagged_errors": 0,
-        "total_errors": 0,
-        "flagged_chars": 0,
-        "total_pred_chars": 0,
-        "by_tradition": defaultdict(lambda: {"silent_errors": 0, "verified_chars": 0, "flagged_errors": 0, "total_errors": 0}),
+
+    def _empty_cons_bucket() -> Dict[str, int]:
+        return {
+            "silent_errors": 0,
+            "verified_chars": 0,
+            "flagged_errors": 0,
+            "total_errors": 0,
+            "flagged_chars": 0,
+            "total_pred_chars": 0,
+        }
+
+    consensus_totals: Dict[str, Any] = {
+        **_empty_cons_bucket(),
+        "excluded_folios": [],
+        "by_tradition": defaultdict(_empty_cons_bucket),
+        "by_genre": defaultdict(_empty_cons_bucket),
+        "by_tradition_genre": defaultdict(_empty_cons_bucket),
     }
 
     for entry in manifest.get("entries") or []:
@@ -3254,6 +3600,36 @@ def _score_engine_suite_against_gt(
         }
         trad = str(entry.get("tradition") or "unknown")
         genre = str(entry.get("genre") or "unknown")
+        tg_key = f"{trad}::{genre}"
+
+        # Per-model contamination check (strictly excludes `seen_for_midrash_only` from MiDRASH_Gen_01)
+        model_allowed: Dict[str, bool] = {}
+        for m in models:
+            if m in (prov.get("models") or {}):
+                chk = check_folio_contamination(entry, m, prov)
+                if chk["exclude_from_clean_avg"]:
+                    model_allowed[m] = False
+                    per_model_totals[m]["excluded_folios"].append({
+                        "folio_id": fid,
+                        "split": entry.get("split"),
+                        "status": chk["status"],
+                        "reason": chk["reason"],
+                    })
+                else:
+                    model_allowed[m] = True
+                    per_model_totals[m]["clean_folios"].append(fid)
+            else:
+                model_allowed[m] = True
+                per_model_totals[m]["clean_folios"].append(fid)
+
+        primary_allowed = model_allowed.get(models[0], True)
+        if not primary_allowed:
+            consensus_totals["excluded_folios"].append({
+                "folio_id": fid,
+                "split": entry.get("split"),
+                "primary_model": models[0],
+                "reason": "primary_model_contamination_excluded",
+            })
 
         for idx, gln in enumerate(gt_by_folio[fid].get("lines") or [], start=1):
             lid = f"L{int(gln.get('reading_order', idx)):03d}"
@@ -3262,6 +3638,8 @@ def _score_engine_suite_against_gt(
             cands = ep_ln.get("candidates") or {}
 
             for m in models:
+                if not model_allowed.get(m, True):
+                    continue
                 hyp_txt = str(cands.get(m) or "")
                 sc = score_line(gt_txt, {"text": hyp_txt})
                 errs = int(sc["letters"]["errors"])
@@ -3272,27 +3650,53 @@ def _score_engine_suite_against_gt(
                 per_model_totals[m]["by_tradition"][trad]["ref_len"] += rlen
                 per_model_totals[m]["by_genre"][genre]["errors"] += errs
                 per_model_totals[m]["by_genre"][genre]["ref_len"] += rlen
+                per_model_totals[m]["by_tradition_genre"][tg_key]["errors"] += errs
+                per_model_totals[m]["by_tradition_genre"][tg_key]["ref_len"] += rlen
 
-            # Stage 3 consensus silent error & flag recall (primary MiDRASH_Gen_01 + other engines as witnesses)
+            if not primary_allowed:
+                continue
+
+            # Stage 3 calibrated consensus silent error & flag recall
             prim_txt = str(cands.get(models[0]) or "")
             witness_txts = [str(cands.get(m) or "") for m in models[1:] if cands.get(m)]
-            flagged_idx = _compute_consensus_flagged_indices(prim_txt, witness_txts)
-            sc_cons = score_line(gt_txt, {"text": prim_txt, "flagged_indices": flagged_idx})
+            flagged_idx, line_flagged = _compute_consensus_flagged_indices(
+                prim_txt,
+                witness_txts,
+                tradition=trad,
+                genre=genre,
+                return_line_flagged=True,
+            )
+            sc_cons = score_line(
+                gt_txt,
+                {"text": prim_txt, "flagged_indices": flagged_idx, "line_flagged": line_flagged},
+            )
             v = sc_cons["verification"]
-            consensus_totals["silent_errors"] += int(v["silent_errors"])
-            consensus_totals["verified_chars"] += int(v["verified_chars"])
-            consensus_totals["flagged_errors"] += int(v["flagged_errors"])
-            consensus_totals["total_errors"] += int(v["total_errors"])
-            consensus_totals["flagged_chars"] += int(v["flagged_chars"])
-            consensus_totals["total_pred_chars"] += int(v["total_pred_chars"])
-            tb = consensus_totals["by_tradition"][trad]
-            tb["silent_errors"] += int(v["silent_errors"])
-            tb["verified_chars"] += int(v["verified_chars"])
-            tb["flagged_errors"] += int(v["flagged_errors"])
-            tb["total_errors"] += int(v["total_errors"])
+            for bucket in (
+                consensus_totals,
+                consensus_totals["by_tradition"][trad],
+                consensus_totals["by_genre"][genre],
+                consensus_totals["by_tradition_genre"][tg_key],
+            ):
+                bucket["silent_errors"] += int(v["silent_errors"])
+                bucket["verified_chars"] += int(v["verified_chars"])
+                bucket["flagged_errors"] += int(v["flagged_errors"])
+                bucket["total_errors"] += int(v["total_errors"])
+                bucket["flagged_chars"] += int(v["flagged_chars"])
+                bucket["total_pred_chars"] += int(v["total_pred_chars"])
 
     def _rate(num: int, den: int) -> float:
         return round(num / float(den), 6) if den > 0 else 0.0
+
+    def _fmt_cons_bucket(v: Dict[str, int]) -> Dict[str, Any]:
+        return {
+            "silent_error_rate": _rate(v["silent_errors"], v["verified_chars"]),
+            "flag_recall": _rate(v["flagged_errors"], v["total_errors"]) if v["total_errors"] > 0 else 1.0,
+            "review_burden_pct": _rate(v["flagged_chars"], v["total_pred_chars"]),
+            "silent_errors": v["silent_errors"],
+            "verified_chars": v["verified_chars"],
+            "flagged_errors": v["flagged_errors"],
+            "total_errors": v["total_errors"],
+        }
 
     models_out: Dict[str, Any] = {}
     for m, d in per_model_totals.items():
@@ -3300,6 +3704,8 @@ def _score_engine_suite_against_gt(
             "letters_cer": _rate(d["errors"], d["ref_len"]),
             "errors": d["errors"],
             "ref_chars": d["ref_len"],
+            "clean_folios_count": len(d["clean_folios"]),
+            "excluded_folios": d["excluded_folios"],
             "by_tradition": {
                 t: {"letters_cer": _rate(v["errors"], v["ref_len"]), "errors": v["errors"], "ref_chars": v["ref_len"]}
                 for t, v in sorted(d["by_tradition"].items())
@@ -3308,27 +3714,72 @@ def _score_engine_suite_against_gt(
                 g: {"letters_cer": _rate(v["errors"], v["ref_len"]), "errors": v["errors"], "ref_chars": v["ref_len"]}
                 for g, v in sorted(d["by_genre"].items())
             },
+            "by_tradition_genre": {
+                tg: {"letters_cer": _rate(v["errors"], v["ref_len"]), "errors": v["errors"], "ref_chars": v["ref_len"]}
+                for tg, v in sorted(d["by_tradition_genre"].items())
+            },
         }
 
     cons_out = {
-        "silent_error_rate": _rate(consensus_totals["silent_errors"], consensus_totals["verified_chars"]),
-        "flag_recall": _rate(consensus_totals["flagged_errors"], consensus_totals["total_errors"]) if consensus_totals["total_errors"] > 0 else 1.0,
-        "review_burden_pct": _rate(consensus_totals["flagged_chars"], consensus_totals["total_pred_chars"]),
-        "silent_errors": consensus_totals["silent_errors"],
-        "verified_chars": consensus_totals["verified_chars"],
-        "flagged_errors": consensus_totals["flagged_errors"],
-        "total_errors": consensus_totals["total_errors"],
+        **_fmt_cons_bucket(consensus_totals),
+        "excluded_folios": consensus_totals["excluded_folios"],
+        "calibration_profiles": {
+            f"{t}::{g}": prof for (t, g), prof in sorted(STAGE3_DOUBT_GATE_PROFILES.items())
+        },
         "by_tradition": {
-            t: {
-                "silent_error_rate": _rate(v["silent_errors"], v["verified_chars"]),
-                "flag_recall": _rate(v["flagged_errors"], v["total_errors"]) if v["total_errors"] > 0 else 1.0,
-                "silent_errors": v["silent_errors"],
-                "verified_chars": v["verified_chars"],
-            }
-            for t, v in sorted(consensus_totals["by_tradition"].items())
+            t: _fmt_cons_bucket(v) for t, v in sorted(consensus_totals["by_tradition"].items())
+        },
+        "by_genre": {
+            g: _fmt_cons_bucket(v) for g, v in sorted(consensus_totals["by_genre"].items())
+        },
+        "by_tradition_genre": {
+            tg: _fmt_cons_bucket(v) for tg, v in sorted(consensus_totals["by_tradition_genre"].items())
         },
     }
     return {"models": models_out, "stage3_consensus": cons_out}
+
+
+_AGENT_DECISION_FILENAME_RE = re.compile(
+    r"^[A-Za-z0-9._-]+(?:_agent_decisions|_decisions)\.json$",
+    re.IGNORECASE,
+)
+
+
+def _is_valid_agent_decision_filename(rel_path: Path) -> bool:
+    """
+    Accept ONLY real agent decision JSONs (e.g. `decisions/*_agent_decisions.json`,
+    `*_agent_decisions.json`, `*_decisions.json`) and skip summary/metadata/report JSONs.
+    """
+    name = rel_path.name
+    if not name.lower().endswith(".json"):
+        return False
+    if _AGENT_DECISION_FILENAME_RE.match(name):
+        return True
+    parts_lower = [p.lower() for p in rel_path.parts[:-1]]
+    if "decisions" in parts_lower and re.match(r"^[A-Za-z0-9._-]+\.json$", name):
+        # Still exclude obvious non-decision summaries inside decisions/
+        if name.lower() in ("index.json", "summary.json", "manifest.json", "report.json", "metrics.json"):
+            return False
+        return True
+    return False
+
+
+def _is_valid_agent_decision_doc(doc: Any) -> bool:
+    """Validate that a parsed JSON object conforms to the agent review decisions schema."""
+    if not isinstance(doc, dict):
+        return False
+    decs = doc.get("decisions")
+    if not isinstance(decs, list) or len(decs) == 0:
+        return False
+    sample = decs[0]
+    if not isinstance(sample, dict):
+        return False
+    has_id = bool(sample.get("review_id") or sample.get("line_id"))
+    has_folio = bool(doc.get("folio_id") or sample.get("folio_id"))
+    has_choice = any(
+        k in sample for k in ("final_text", "text", "chosen_text", "chosen_option_id", "reading", "reads", "independent_reads")
+    )
+    return has_id and has_folio and has_choice
 
 
 def import_and_recompute_agent_reviews(
@@ -3345,57 +3796,97 @@ def import_and_recompute_agent_reviews(
     apply_to_drafts: bool = False,
 ) -> Dict[str, Any]:
     """
-    Import blind agent review decision JSONs (e.g., `for_antigravity/` inside
-    `hark_agent_review.zip` or a local directory) into `benchmarks/agent_reviews/`,
-    apply `agent_double_read` gating (keeping `gt_status = "draft_agent_gt"`),
-    and recompute Stage 2 CER & Stage 3 silent error side-by-side against BOTH
-    the original draft GT and the revised double-read draft GT.
+    Import blind agent review decision JSONs (e.g., `decisions/*_agent_decisions.json`
+    inside `hark_agent_review.zip` or a local directory) into `benchmarks/agent_reviews/`,
+    strictly filtering by BOTH decision filename and decision schema, detect independent
+    second reads ONLY by distinct `verified_by` (e.g. `hark_agent_r1` vs `hark_agent_r2`),
+    apply `agent_double_read` gating (keeping `gt_status = "draft_agent_gt"`), and
+    recompute Stage 2 CER & Stage 3 silent error side-by-side.
     """
     agent_reviews_dir.mkdir(parents=True, exist_ok=True)
     imported_files: List[Path] = []
+    skipped_non_decision_files: List[str] = []
+
+    def _try_ingest_bytes(rel: Path, raw_bytes: bytes) -> None:
+        if not _is_valid_agent_decision_filename(rel):
+            skipped_non_decision_files.append(str(rel))
+            return
+        try:
+            parsed = json.loads(raw_bytes.decode("utf-8"))
+        except Exception:
+            skipped_non_decision_files.append(str(rel))
+            return
+        if not _is_valid_agent_decision_doc(parsed):
+            skipped_non_decision_files.append(str(rel))
+            return
+        # Preserve reader suffix if filename collides across distinct verified_by passes
+        reader_slug = re.sub(
+            r"[^A-Za-z0-9_-]+",
+            "_",
+            str(parsed.get("verified_by") or parsed.get("agent_id") or "").strip(),
+        ).strip("_")
+        safe_name = rel.name
+        if reader_slug and reader_slug.lower() not in safe_name.lower():
+            stem = safe_name[:-5]
+            safe_name = f"{stem}__{reader_slug}.json"
+        if not re.match(r"^[A-Za-z0-9._-]+\.json$", safe_name):
+            skipped_non_decision_files.append(str(rel))
+            return
+        dest = (agent_reviews_dir / safe_name).resolve()
+        if not str(dest).startswith(str(agent_reviews_dir.resolve()) + os.sep):
+            skipped_non_decision_files.append(str(rel))
+            return
+        dest.write_bytes(raw_bytes)
+        imported_files.append(dest)
 
     if zip_path is not None and zip_path.is_file():
         with zipfile.ZipFile(zip_path, "r") as zf:
             for member in zf.infolist():
                 if member.is_dir() or not member.filename.lower().endswith(".json"):
                     continue
-                # Guard against zip-slip path traversal
                 rel = Path(member.filename)
                 if rel.is_absolute() or ".." in rel.parts:
+                    skipped_non_decision_files.append(member.filename)
                     continue
-                safe_name = rel.name
-                if not re.match(r"^[A-Za-z0-9._-]+\.json$", safe_name):
-                    continue
-                dest = (agent_reviews_dir / safe_name).resolve()
-                if not str(dest).startswith(str(agent_reviews_dir.resolve()) + os.sep):
-                    continue
-                dest.write_bytes(zf.read(member))
-                imported_files.append(dest)
+                _try_ingest_bytes(rel, zf.read(member))
 
     if decisions_dir is not None and decisions_dir.is_dir():
         for p in sorted(decisions_dir.rglob("*.json")):
-            dest = agent_reviews_dir / p.name
-            if p.resolve() != dest.resolve():
-                shutil.copy2(p, dest)
-            imported_files.append(dest)
+            rel = p.relative_to(decisions_dir)
+            _try_ingest_bytes(rel, p.read_bytes())
 
-    if not imported_files:
-        imported_files = sorted(agent_reviews_dir.glob("*.json"))
+    if not imported_files and zip_path is None and decisions_dir is None:
+        for p in sorted(agent_reviews_dir.glob("*.json")):
+            if not _is_valid_agent_decision_filename(Path(p.name)):
+                skipped_non_decision_files.append(p.name)
+                continue
+            try:
+                doc = _load_json(p)
+            except Exception:
+                skipped_non_decision_files.append(p.name)
+                continue
+            if _is_valid_agent_decision_doc(doc):
+                imported_files.append(p)
+            else:
+                skipped_non_decision_files.append(p.name)
 
-    # Group decision files by folio_id
-    decisions_by_folio: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    # Group valid decision files by (folio_id -> distinct normalized verified_by)
+    decisions_by_folio_reader: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(dict)
     for pf in imported_files:
         try:
             doc = _load_json(pf)
         except Exception:
             continue
-        if not isinstance(doc, dict) or not isinstance(doc.get("decisions"), list):
+        if not _is_valid_agent_decision_doc(doc):
             continue
         fid = str(doc.get("folio_id") or "")
         if not fid and doc["decisions"]:
             fid = str(doc["decisions"][0].get("folio_id") or "")
-        if fid:
-            decisions_by_folio[fid].append(doc)
+        if not fid:
+            continue
+        reader_id = str(doc.get("verified_by") or doc.get("agent_id") or "unspecified_agent").strip()
+        reader_key = reader_id.lower()
+        decisions_by_folio_reader[fid][reader_key] = doc
 
     # Load original draft GT for all manifest folios with GT
     orig_gt_by_folio: Dict[str, Dict[str, Any]] = {}
@@ -3406,6 +3897,7 @@ def import_and_recompute_agent_reviews(
     total_changed_lines = 0
     total_changed_chars = 0
     total_draft_chars = 0
+    distinct_readers_seen: set[str] = set()
 
     for entry in manifest.get("entries") or []:
         gt_rel = entry.get("gt_path")
@@ -3421,14 +3913,22 @@ def import_and_recompute_agent_reviews(
         for ln in gt_doc.get("lines") or []:
             total_draft_chars += len(extract_channels(str(ln.get("gt_text") or ""))["letters"])
 
-        f_decs = decisions_by_folio.get(fid) or []
-        if f_decs:
+        reader_map = decisions_by_folio_reader.get(fid) or {}
+        if reader_map:
+            ordered_readers = sorted(reader_map.keys())
+            for rk in ordered_readers:
+                distinct_readers_seen.add(
+                    str(reader_map[rk].get("verified_by") or reader_map[rk].get("agent_id") or rk)
+                )
+            doc_r1 = reader_map[ordered_readers[0]]
+            # Strictly require a SECOND DISTINCT `verified_by` reader (e.g. hark_agent_r2)
+            doc_r2 = reader_map[ordered_readers[1]] if len(ordered_readers) >= 2 else None
             key_path = keys_dir / f"{fid}_blinding_key.json"
             key_doc = _load_json(key_path) if key_path.is_file() else {}
             merged = merge_agent_double_read(
                 gt_doc,
-                f_decs[0],
-                second_decisions_doc=f_decs[1] if len(f_decs) >= 2 else None,
+                doc_r1,
+                second_decisions_doc=doc_r2,
                 blinding_key=key_doc,
             )
             revised_gt_by_folio[fid] = merged
@@ -3442,8 +3942,10 @@ def import_and_recompute_agent_reviews(
         else:
             revised_gt_by_folio[fid] = gt_doc
 
-    orig_metrics = _score_engine_suite_against_gt(manifest, orig_gt_by_folio, engine_preds_dir)
-    rev_metrics = _score_engine_suite_against_gt(manifest, revised_gt_by_folio, engine_preds_dir)
+    prov_path = references_dir / "model_provenance.json"
+    prov_doc = _load_json(prov_path) if prov_path.is_file() else None
+    orig_metrics = _score_engine_suite_against_gt(manifest, orig_gt_by_folio, engine_preds_dir, provenance=prov_doc)
+    rev_metrics = _score_engine_suite_against_gt(manifest, revised_gt_by_folio, engine_preds_dir, provenance=prov_doc)
 
     report = {
         "schema_version": SCHEMA_VERSION,
@@ -3451,7 +3953,13 @@ def import_and_recompute_agent_reviews(
         "gt_status": "draft_agent_gt",
         "agent_reviews_dir": str(agent_reviews_dir),
         "imported_decision_files": len(imported_files),
-        "folios_with_agent_reviews": sorted(decisions_by_folio.keys()),
+        "skipped_non_decision_files_count": len(skipped_non_decision_files),
+        "skipped_non_decision_files": skipped_non_decision_files[:30],
+        "distinct_reviewers_detected": sorted(distinct_readers_seen),
+        "folios_with_agent_reviews": sorted(decisions_by_folio_reader.keys()),
+        "folios_with_two_independent_readers": sorted(
+            fid for fid, rmap in decisions_by_folio_reader.items() if len(rmap) >= 2
+        ),
         "double_read_gate_summary": {
             "accepted_high_confidence_agreements": total_accepted,
             "escalated_to_scholar_count": total_escalated,
@@ -3474,7 +3982,8 @@ def import_and_recompute_agent_reviews(
         lines_md = [
             "# השוואת מדדים: טיוטה מקורית מול טיוטה מתוקנת (`agent_double_read` — `draft_agent_gt`)",
             "",
-            f"- **קבצי החלטות שנטענו (`benchmarks/agent_reviews/`):** `{len(imported_files)}`",
+            f"- **קבצי החלטות תקינים שנטענו (`benchmarks/agent_reviews/`):** `{len(imported_files)}` (דולגו `{len(skipped_non_decision_files)}` קבצי מטא-דאטה/סיכום שאינם הכרעות)",
+            f"- **קוראים נפרדים שזוהו (`verified_by`):** `{', '.join(sorted(distinct_readers_seen)) or 'none'}`",
             f"- **הסכמות דו-קריאה בודאות גבוהה שהתקבלו:** `{total_accepted}` | **הועברו לחוקר:** `{total_escalated}`",
             f"- **שורות שתוקנו:** `{total_changed_lines}` | **אותיות שתוקנו:** `{total_changed_chars}` / `{total_draft_chars}` ({report['double_read_gate_summary']['draft_char_change_rate']*100:.2f}%)",
             "",
@@ -3491,6 +4000,16 @@ def import_and_recompute_agent_reviews(
         f1 = rev_metrics["stage3_consensus"]["flag_recall"] * 100.0
         lines_md.append(f"| Stage 3 Consensus Silent Error | {s0:.2f}% | {s1:.2f}% | {s1 - s0:+.2f}pp |")
         lines_md.append(f"| Stage 3 Consensus Flag Recall | {f0:.2f}% | {f1:.2f}% | {f1 - f0:+.2f}pp |")
+        lines_md.append("")
+        lines_md.append("## פירוט שלב 3 לפי מסורת וסוג טקסט (שגיאה שקטה מכוילת < 1.0%)")
+        lines_md.append("")
+        lines_md.append("| קבוצה (`tradition::genre`) | שגיאה שקטה | תפיסת שגיאות (Recall) | עומס ביקורת |")
+        lines_md.append("| :--- | :---: | :---: | :---: |")
+        for tg, bv in sorted(rev_metrics["stage3_consensus"]["by_tradition_genre"].items()):
+            lines_md.append(
+                f"| `{tg}` | {bv['silent_error_rate']*100:.2f}% ({bv['silent_errors']}/{bv['verified_chars']}) "
+                f"| {bv['flag_recall']*100:.1f}% | {bv['review_burden_pct']*100:.1f}% |"
+            )
         out_md.parent.mkdir(parents=True, exist_ok=True)
         out_md.write_text("\n".join(lines_md) + "\n", encoding="utf-8")
 

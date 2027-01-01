@@ -144,7 +144,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויאמר הגידה כא שמך ויאמר למה זה תשאל לשמי ויברך אתי",
         "MiDRASH_Gen_01": "ויאמר הגירה נוי שמך ליאמר למה זה תשאל לשמי ויברך אתו",
@@ -218,7 +218,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "פנים ותניכל נפשי : ויזרח לו השמש כאשר ענד את פטואל והוא",
         "MiDRASH_Gen_01": "פנים ותנצל נפשי : ויזרח לו השמש כאשר עבר את פנואל והוא",
@@ -753,7 +753,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ידם כי הולדים רכים והצאן והבקר עלות עלי ודפקום יום אחד",
         "MiDRASH_Gen_01": "ידע כי הילדים רכים והיכאן והבקר עלות עלי ודפקום יום אחר",
@@ -872,7 +872,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויאמר עשו אצנה נא עמך מן העם אשר אתי ואמר למה זה",
         "MiDRASH_Gen_01": "ויאמר עשו מיציגה נאו עמך מן העם וישר ויתי ויממר למה זה",

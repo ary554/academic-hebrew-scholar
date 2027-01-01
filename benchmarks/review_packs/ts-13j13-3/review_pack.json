@@ -30,7 +30,15 @@
       "line_in_column": 13,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L014",
-      "next_line_start": "מ א נחתה",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 5353
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,5353,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -63,7 +71,15 @@
       "line_in_column": 16,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L017",
-      "next_line_start": "אסל תפ א",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 6198
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,6198,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -96,7 +112,15 @@
       "line_in_column": 8,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L009",
-      "next_line_start": "משפח מעל ל",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 3944
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,3944,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -129,7 +153,15 @@
       "line_in_column": 2,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L003",
-      "next_line_start": "ושמחות וגילה מדו",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 2254
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,2254,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -162,7 +194,15 @@
       "line_in_column": 1,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L002",
-      "next_line_start": "תחינה ותפילה ורוח",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 1973
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,1973,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -195,7 +235,15 @@
       "line_in_column": 3,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L004",
-      "next_line_start": "מול אל נתנאל",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 2536
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,2536,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -228,7 +276,15 @@
       "line_in_column": 7,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L008",
-      "next_line_start": "עלי אל ושם",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 3663
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,3663,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -261,7 +317,15 @@
       "line_in_column": 11,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L012",
-      "next_line_start": "ורצון על מחילה",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 4789
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,4789,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -294,7 +358,15 @@
       "line_in_column": 17,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L018",
-      "next_line_start": "א מ תסן",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 6479
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,6479,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -327,7 +399,15 @@
       "line_in_column": 9,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L010",
-      "next_line_start": "המודה חסדו המתמיד",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 4226
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,4226,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -391,7 +471,15 @@
       "line_in_column": 14,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L015",
-      "next_line_start": "לא תת תורתת",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 5634
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,5634,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -424,7 +512,15 @@
       "line_in_column": 15,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L016",
-      "next_line_start": "מליצת עבד אל",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 5916
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,5916,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -457,7 +553,15 @@
       "line_in_column": 5,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L006",
-      "next_line_start": "מן שמיא וארעא",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 3099
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,3099,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -490,7 +594,15 @@
       "line_in_column": 12,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L013",
-      "next_line_start": "ואאות העתות טובה",
+      "next_line_start_crop_region": {
+        "h": 355,
+        "img_h": 7688,
+        "img_w": 4988,
+        "w": 2033,
+        "x": 2162,
+        "y": 5071
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-00013-J-00013-00003-000-00001.jp2/2162,5071,2033,355/2000,/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",

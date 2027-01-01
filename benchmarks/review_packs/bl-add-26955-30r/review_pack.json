@@ -30,7 +30,15 @@
       "line_in_column": 9,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
       "next_line_id": "L010",
-      "next_line_start": "קומתננא ותבר לבנא",
+      "next_line_start_crop_region": {
+        "h": 284,
+        "img_h": 6088,
+        "img_w": 4443,
+        "w": 1881,
+        "x": 2373,
+        "y": 2609
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26955%2Fdata%2Fmaster%2F12918_0060.jpg#xywh=2373,2609,1881,284",
       "options": [
         {
           "option_id": "opt_a",
@@ -63,7 +71,15 @@
       "line_in_column": 10,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
       "next_line_id": "L011",
-      "next_line_start": "בנא ואי בדינא",
+      "next_line_start_crop_region": {
+        "h": 284,
+        "img_h": 6088,
+        "img_w": 4443,
+        "w": 1881,
+        "x": 2373,
+        "y": 2835
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26955%2Fdata%2Fmaster%2F12918_0060.jpg#xywh=2373,2835,1881,284",
       "options": [
         {
           "option_id": "opt_a",
@@ -96,7 +112,15 @@
       "line_in_column": 8,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_26955/data/master/12918_0060.jpg",
       "next_line_id": "L009",
-      "next_line_start": "מרנא למפתח ספרנא",
+      "next_line_start_crop_region": {
+        "h": 284,
+        "img_h": 6088,
+        "img_w": 4443,
+        "w": 1881,
+        "x": 2373,
+        "y": 2383
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_26955%2Fdata%2Fmaster%2F12918_0060.jpg#xywh=2373,2383,1881,284",
       "options": [
         {
           "option_id": "opt_a",

@@ -314,7 +314,7 @@
           "rediscover_codex_biblia_ft": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש׳]"
         },
         "opt_c": {
-          "draft_agent_gt": "ביומא שביעאה ויצבע לבושוהי ויסחי ב ~"
+          "draft_agent_gt": "ביומא שביעאה ויצבע לבושוהי ויסחי ⟦ב⟧"
         }
       },
       "option_sources": {
@@ -329,11 +329,11 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש׳]",
         "MiDRASH_Gen_01": "ביומא שביעאה ויצבע לבושוה י ויחסי ⟦ש⟧",
-        "draft_agent_gt": "ביומא שביעאה ויצבע לבושוהי ויסחי ב ~",
+        "draft_agent_gt": "ביומא שביעאה ויצבע לבושוהי ויסחי ⟦ב⟧",
         "rediscover_codex_biblia_ft": "ביומא שביעאה ויצבע לבושוהי ויחסי [ש׳]"
       },
       "review_mode": "full_line_audit_with_disagreement"
@@ -462,7 +462,7 @@
           "rediscover_codex_biblia_ft": "טמא הוא וגבר ריסתאב ולא ידי עלוהי [ויש׳]"
         },
         "opt_b": {
-          "draft_agent_gt": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ויש ~"
+          "draft_agent_gt": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ⟦ויש⟧"
         },
         "opt_c": {
           "BiblIA_01": "טמא הוא וגבר דיסתאם ולא ידי עלוהי [ויש׳]"
@@ -489,7 +489,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "טמא הוא וגבר דיסתאם ולא ידי עלוהי [ויש׳]",
         "MiDRASH_Gen_01": "טמא הוא וגבר דיסתאב ולא ידי עלוהי ⟦ויש׳⟧",
-        "draft_agent_gt": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ויש ~",
+        "draft_agent_gt": "טמא הוא וגבר דיסתאב ולא אידי עלוהי ⟦ויש⟧",
         "rediscover_codex_biblia_ft": "טמא הוא וגבר ריסתאב ולא ידי עלוהי [ויש׳]"
       },
       "review_mode": "disagreement_only"
@@ -503,7 +503,7 @@
           "MiDRASH_Gen_01": "וישתיצי אנשא ההוא מגו קה לא אריית ⟦/⟧"
         },
         "opt_b": {
-          "draft_agent_gt": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ ~"
+          "draft_agent_gt": "וישתיצי אנשא ההוא מגו קהלא ארי ית ⟦מ⟧"
         },
         "opt_c": {
           "BiblIA_01": "וישתיצי אנשא ההוא מגו קהלא אריית []"
@@ -530,7 +530,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וישתיצי אנשא ההוא מגו קהלא אריית []",
         "MiDRASH_Gen_01": "וישתיצי אנשא ההוא מגו קה לא אריית ⟦/⟧",
-        "draft_agent_gt": "וישתיצי אנשא ההוא מגו קהלא ארי ית מ ~",
+        "draft_agent_gt": "וישתיצי אנשא ההוא מגו קהלא ארי ית ⟦מ⟧",
         "rediscover_codex_biblia_ft": "וישתיצי אנשא ההוא מגו קהלא ארי [ית [/]"
       },
       "review_mode": "disagreement_only"
@@ -541,10 +541,10 @@
       "line_id": "L016",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "מקדשא דיי סאיב מי אדיותא לא אזדריקו"
+          "MiDRASH_Gen_01": "מקדשא דיוי סאיב מן אריותא לא אזדריקו"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "מקדשא דיוי סאיב מן אריותא לא אזדריקו"
+          "draft_agent_gt": "מקדשא ד[שם:יוי] סאיב מי אדיותא לא אזדריקו"
         },
         "opt_c": {
           "BiblIA_01": "מקרשא דיוי טאיב מי אדיותא לא אזרריקו"
@@ -555,10 +555,10 @@
       },
       "option_sources": {
         "opt_a": [
-          "draft_agent_gt"
+          "MiDRASH_Gen_01"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01"
+          "draft_agent_gt"
         ],
         "opt_c": [
           "BiblIA_01"
@@ -571,7 +571,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מקרשא דיוי טאיב מי אדיותא לא אזרריקו",
         "MiDRASH_Gen_01": "מקדשא דיוי סאיב מן אריותא לא אזדריקו",
-        "draft_agent_gt": "מקדשא דיי סאיב מי אדיותא לא אזדריקו",
+        "draft_agent_gt": "מקדשא ד[שם:יוי] סאיב מי אדיותא לא אזדריקו",
         "rediscover_codex_biblia_ft": "מקדשא ריוי סאיב מי אדיותא לא אזרריקו"
       },
       "review_mode": "disagreement_only"
@@ -706,7 +706,7 @@
           "BiblIA_01": "מי אדיו[ונא יצבע לב ושוהיודיקרב במי [א/]"
         },
         "opt_d": {
-          "draft_agent_gt": "מי אדיותא יצבע לבושוהי ודיקרב במי א ~"
+          "draft_agent_gt": "מי אדיותא יצבע לבושוהי ודיקרב במי ⟦א⟧"
         }
       },
       "option_sources": {
@@ -727,7 +727,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מי אדיו[ונא יצבע לב ושוהיודיקרב במי [א/]",
         "MiDRASH_Gen_01": "מי אריותא יצבע לבושוה יודיק רב במי אש",
-        "draft_agent_gt": "מי אדיותא יצבע לבושוהי ודיקרב במי א ~",
+        "draft_agent_gt": "מי אדיותא יצבע לבושוהי ודיקרב במי ⟦א⟧",
         "rediscover_codex_biblia_ft": "מי אדיוותא יצבע לבושוה יודיקרב במי [א/]"
       },
       "review_mode": "disagreement_only"
@@ -812,7 +812,7 @@
       "line_id": "L023",
       "option_diplomatic_readings": {
         "opt_a": {
-          "draft_agent_gt": "עד הערב וכל דיקרב ביה מסאבא יהי מס ~"
+          "draft_agent_gt": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מס⟧"
         },
         "opt_b": {
           "BiblIA_01": "עד הערב וכל ריקרב ביה מסאבא יהי [מש׳]",
@@ -834,7 +834,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "עד הערב וכל ריקרב ביה מסאבא יהי [מש׳]",
         "MiDRASH_Gen_01": "עד הערב וכל ריקרב ביה מסאבא יהי ⟦מש׳⟧",
-        "draft_agent_gt": "עד הערב וכל דיקרב ביה מסאבא יהי מס ~",
+        "draft_agent_gt": "עד הערב וכל דיקרב ביה מסאבא יהי ⟦מס⟧",
         "rediscover_codex_biblia_ft": "עד הערב וכל ריקרב ביה מסאבא יהי [מש׳]"
       },
       "review_mode": "disagreement_only"
@@ -1082,7 +1082,7 @@
           "BiblIA_01": "ויקהלו על משה ועל אהרן ולא הו מיא [לש]"
         },
         "opt_b": {
-          "draft_agent_gt": "ויקהלו על משה ועל אהרן ולא הוו מיא לכ ~"
+          "draft_agent_gt": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לכ⟧"
         },
         "opt_c": {
           "MiDRASH_Gen_01": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לש⟧"
@@ -1109,7 +1109,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויקהלו על משה ועל אהרן ולא הו מיא [לש]",
         "MiDRASH_Gen_01": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לש⟧",
-        "draft_agent_gt": "ויקהלו על משה ועל אהרן ולא הוו מיא לכ ~",
+        "draft_agent_gt": "ויקהלו על משה ועל אהרן ולא הוו מיא ⟦לכ⟧",
         "rediscover_codex_biblia_ft": "ויקהלו על משה ועל אהרן ולא הו היא [לש׳]"
       },
       "review_mode": "disagreement_only"
@@ -1244,7 +1244,7 @@
           "rediscover_codex_biblia_ft": "קדם יוי ולמה הבאתם את קרל יהוה אלה/]"
         },
         "opt_d": {
-          "draft_agent_gt": "קדם יי ולמה הבאתם את קהל יהוה אל ה ~"
+          "draft_agent_gt": "קדם [שם:יי] ולמה הבאתם את קהל יהוה אל ⟦ה⟧"
         }
       },
       "option_sources": {
@@ -1265,7 +1265,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קדם יוי ולמה הבאתם את קדל יהוה אלה/]",
         "MiDRASH_Gen_01": "קדם יוי ולמה הבאתם את קהל יהוה אלה ⟦ש⟧",
-        "draft_agent_gt": "קדם יי ולמה הבאתם את קהל יהוה אל ה ~",
+        "draft_agent_gt": "קדם [שם:יי] ולמה הבאתם את קהל יהוה אל ⟦ה⟧",
         "rediscover_codex_biblia_ft": "קדם יוי ולמה הבאתם את קרל יהוה אלה/]"
       },
       "review_mode": "disagreement_only"
@@ -1318,7 +1318,7 @@
           "MiDRASH_Gen_01": "לא אתיתון יתקה לא ריון למרבלא הדין ⟦לש⟧"
         },
         "opt_d": {
-          "draft_agent_gt": "{לא} אתיתון ית קהלא דיי למדברא הדין לי ~"
+          "draft_agent_gt": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦לי⟧"
         }
       },
       "option_sources": {
@@ -1335,11 +1335,11 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לא אתיתין ית קהלא דיוי למרברא הדין [לש]",
         "MiDRASH_Gen_01": "לא אתיתון יתקה לא ריון למרבלא הדין ⟦לש⟧",
-        "draft_agent_gt": "{לא} אתיתון ית קהלא דיי למדברא הדין לי ~",
+        "draft_agent_gt": "{לא} אתיתון ית קהלא ד[שם:יוי] למדברא הדין ⟦לי⟧",
         "rediscover_codex_biblia_ft": "לא אתיתון ית קהלא ריוו למדברא הורין [לש]"
       },
       "review_mode": "disagreement_only"
@@ -1577,7 +1577,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "לבית ז]דע ואף לא תינין ומפנין ירמונין ומיא",
         "MiDRASH_Gen_01": "לבית זרע ואף לא תינין ומפנין ורמונין ומיא",
@@ -1742,8 +1742,10 @@
           "rediscover_codex_biblia_ft": "אפיהון ואתגלי יקרא ריו להון"
         },
         "opt_c": {
-          "BiblIA_01": "אפיהון ואתגלי יקרא דיי להון :",
-          "draft_agent_gt": "אפיהון ואתגלי יקרא דיי להון"
+          "BiblIA_01": "אפיהון ואתגלי יקרא דיי להון :"
+        },
+        "opt_d": {
+          "draft_agent_gt": "אפיהון ואתגלי יקרא ד[שם:יוי] להון"
         }
       },
       "option_sources": {
@@ -1754,7 +1756,9 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_c": [
-          "BiblIA_01",
+          "BiblIA_01"
+        ],
+        "opt_d": [
           "draft_agent_gt"
         ]
       },
@@ -1762,7 +1766,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אפיהון ואתגלי יקרא דיי להון :",
         "MiDRASH_Gen_01": "אפיהון ואתגלי יקרא ריוו להון",
-        "draft_agent_gt": "אפיהון ואתגלי יקרא דיי להון",
+        "draft_agent_gt": "אפיהון ואתגלי יקרא ד[שם:יוי] להון",
         "rediscover_codex_biblia_ft": "אפיהון ואתגלי יקרא ריו להון"
       },
       "review_mode": "disagreement_only"
@@ -1773,37 +1777,37 @@
       "line_id": "L049",
       "option_diplomatic_readings": {
         "opt_a": {
-          "MiDRASH_Gen_01": "וידבר יהוה אל קשה לאמר ומלל קה את"
-        },
-        "opt_b": {
           "rediscover_codex_biblia_ft": "וידבר יתוה אל חשה לאמר : ומלל קה את"
         },
+        "opt_b": {
+          "BiblIA_01": "וידבר יהוה אל קשה לאמר : ומלל קח את"
+        },
         "opt_c": {
-          "draft_agent_gt": "וידבר יהוה אל משה לאמר ומליל׳ קח את"
+          "draft_agent_gt": "וידבר יהוה אל משה לאמר ומלל׳ קח את"
         },
         "opt_d": {
-          "BiblIA_01": "וידבר יהוה אל קשה לאמר : ומלל קח את"
+          "MiDRASH_Gen_01": "וידבר יהוה אל קשה לאמר ומלל קה את"
         }
       },
       "option_sources": {
         "opt_a": [
-          "MiDRASH_Gen_01"
+          "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "rediscover_codex_biblia_ft"
+          "BiblIA_01"
         ],
         "opt_c": [
           "draft_agent_gt"
         ],
         "opt_d": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01"
         ]
       },
       "plene_defective_disagreement": false,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וידבר יהוה אל קשה לאמר : ומלל קח את",
         "MiDRASH_Gen_01": "וידבר יהוה אל קשה לאמר ומלל קה את",
-        "draft_agent_gt": "וידבר יהוה אל משה לאמר ומליל׳ קח את",
+        "draft_agent_gt": "וידבר יהוה אל משה לאמר ומלל׳ קח את",
         "rediscover_codex_biblia_ft": "וידבר יתוה אל חשה לאמר : ומלל קה את"
       },
       "review_mode": "disagreement_only"
@@ -1817,11 +1821,11 @@
           "rediscover_codex_biblia_ft": "המטה והקהל את העדה אתה ואהלן אהיף"
         },
         "opt_b": {
-          "MiDRASH_Gen_01": "המטה והקהל את העדה אתה ואהרן אחיך",
-          "draft_agent_gt": "המטה והקהל את העדה אתה ואהרן אחיך"
+          "BiblIA_01": "המטה והקהל את העדה אתה ואהלן אהיך"
         },
         "opt_c": {
-          "BiblIA_01": "המטה והקהל את העדה אתה ואהלן אהיך"
+          "MiDRASH_Gen_01": "המטה והקהל את העדה אתה ואהרן אחיך",
+          "draft_agent_gt": "המטה והקהל את העדה אתה ואהרן אחיך"
         }
       },
       "option_sources": {
@@ -1829,11 +1833,11 @@
           "rediscover_codex_biblia_ft"
         ],
         "opt_b": [
-          "MiDRASH_Gen_01",
-          "draft_agent_gt"
+          "BiblIA_01"
         ],
         "opt_c": [
-          "BiblIA_01"
+          "MiDRASH_Gen_01",
+          "draft_agent_gt"
         ]
       },
       "plene_defective_disagreement": false,
@@ -1856,7 +1860,7 @@
         "opt_b": {
           "BiblIA_01": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו ]",
           "MiDRASH_Gen_01": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ⟦/⟧",
-          "draft_agent_gt": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ~"
+          "draft_agent_gt": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧"
         }
       },
       "option_sources": {
@@ -1873,7 +1877,7 @@
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו ]",
         "MiDRASH_Gen_01": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ⟦/⟧",
-        "draft_agent_gt": "ודברתם אל הסלע לעיניהם ונתן מימיו והו ~",
+        "draft_agent_gt": "ודברתם אל הסלע לעיניהם ונתן מימיו ⟦והו⟧",
         "rediscover_codex_biblia_ft": "ודברתם אל הסלע לעיניהם ונתן מימיו [והו[צ]"
       },
       "review_mode": "disagreement_only"

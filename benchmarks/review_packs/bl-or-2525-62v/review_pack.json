@@ -30,7 +30,15 @@
       "line_in_column": 13,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L014",
-      "next_line_start": "אנואע כתירה מן",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 3708
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,3708,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -63,7 +71,15 @@
       "line_in_column": 16,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L017",
-      "next_line_start": "מא חד בה",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 4458
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,4458,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -96,7 +112,15 @@
       "line_in_column": 12,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L013",
-      "next_line_start": "באן אן ערבי",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 3458
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,3458,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -129,7 +153,15 @@
       "line_in_column": 10,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L011",
-      "next_line_start": "ואן קולתך למעלה",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 2958
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,2958,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -162,7 +194,15 @@
       "line_in_column": 17,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L018",
-      "next_line_start": "יכון אשיא ואמא",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 4708
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,4708,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -195,7 +235,15 @@
       "line_in_column": 2,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L003",
-      "next_line_start": "ינועה פי קולה",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 958
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,958,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -228,7 +276,15 @@
       "line_in_column": 14,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L015",
-      "next_line_start": "עץ ליס הו",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 3958
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,3958,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -261,7 +317,15 @@
       "line_in_column": 7,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L008",
-      "next_line_start": "ואיצא פי פרי",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 2208
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,2208,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -325,7 +389,15 @@
       "line_in_column": 3,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L004",
-      "next_line_start": "ענהאן וקאל אן",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 1208
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,1208,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -358,7 +430,15 @@
       "line_in_column": 1,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L002",
-      "next_line_start": "עבת ואמא אלאס",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 708
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,708,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -391,7 +471,15 @@
       "line_in_column": 6,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L007",
-      "next_line_start": "וגירהם קאל אנה",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 1958
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,1958,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -424,7 +512,15 @@
       "line_in_column": 11,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L012",
-      "next_line_start": "תמרים ועץ עבת",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 3208
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,3208,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -457,7 +553,15 @@
       "line_in_column": 9,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L010",
-      "next_line_start": "ואמא כפת פאנה",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 2708
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,2708,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -490,7 +594,15 @@
       "line_in_column": 5,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L006",
-      "next_line_start": "קאל מנה אלא",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 1708
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,1708,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -523,7 +635,15 @@
       "line_in_column": 15,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L016",
-      "next_line_start": "ואלאס ועץ שמן",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 4208
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,4208,2161,314",
       "options": [
         {
           "option_id": "opt_a",
@@ -556,7 +676,15 @@
       "line_in_column": 8,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2525/data/master/13238_0129.jpg",
       "next_line_id": "L009",
-      "next_line_start": "עריש רבץ אן",
+      "next_line_start_crop_region": {
+        "h": 314,
+        "img_h": 6076,
+        "img_w": 4584,
+        "w": 2161,
+        "x": 2113,
+        "y": 2458
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2525%2Fdata%2Fmaster%2F13238_0129.jpg#xywh=2113,2458,2161,314",
       "options": [
         {
           "option_id": "opt_a",

@@ -15,7 +15,7 @@
     6912
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 48,
   "lines": [
     {
@@ -104,9 +104,11 @@
       "column": 1,
       "line_in_column": 10,
       "region_type": "Main",
-      "gt_text": "עליהון אמר יי אלהים ויקבלון חוביהון",
-      "letters_len": 35,
-      "diplomatic_marks": []
+      "gt_text": "עליהון אמר [שם:יי] אלהים ויקבלון חוביהון",
+      "letters_len": 32,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 11,
@@ -302,9 +304,11 @@
       "column": 2,
       "line_in_column": 8,
       "region_type": "Main",
-      "gt_text": "יי אלהים המה יבאו אל מקדשי והמה",
-      "letters_len": 31,
-      "diplomatic_marks": []
+      "gt_text": "[שם:יי] אלהים המה יבאו אל מקדשי והמה",
+      "letters_len": 28,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 33,

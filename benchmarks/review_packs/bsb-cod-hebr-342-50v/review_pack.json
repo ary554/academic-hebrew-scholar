@@ -30,7 +30,15 @@
       "line_in_column": 8,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
       "next_line_id": "L009",
-      "next_line_start": "הדיעות אמר השיני",
+      "next_line_start_crop_region": {
+        "h": 162,
+        "img_h": 4317,
+        "img_w": 3322,
+        "w": 1254,
+        "x": 1495,
+        "y": 1483
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/1495,1483,1254,162/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -63,7 +71,15 @@
       "line_in_column": 3,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
       "next_line_id": "L004",
-      "next_line_start": "חלאה וכשתהיינה זכות",
+      "next_line_start_crop_region": {
+        "h": 162,
+        "img_h": 4317,
+        "img_w": 3322,
+        "w": 1254,
+        "x": 1495,
+        "y": 839
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/1495,839,1254,162/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -96,7 +112,15 @@
       "line_in_column": 1,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
       "next_line_id": "L002",
-      "next_line_start": "הרוחני ויעלו במלכות",
+      "next_line_start_crop_region": {
+        "h": 162,
+        "img_h": 4317,
+        "img_w": 3322,
+        "w": 1254,
+        "x": 1495,
+        "y": 582
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/1495,582,1254,162/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -129,7 +153,15 @@
       "line_in_column": 16,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
       "next_line_id": "L017",
-      "next_line_start": "יסודיהם אמר השלישי",
+      "next_line_start_crop_region": {
+        "h": 162,
+        "img_h": 4317,
+        "img_w": 3322,
+        "w": 1254,
+        "x": 1495,
+        "y": 2512
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/1495,2512,1254,162/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -162,7 +194,15 @@
       "line_in_column": 17,
       "master_image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/full/full/0/default.jpg",
       "next_line_id": "L018",
-      "next_line_start": "יביאו הרעיונים בשאון",
+      "next_line_start_crop_region": {
+        "h": 162,
+        "img_h": 4317,
+        "img_w": 3322,
+        "w": 1254,
+        "x": 1495,
+        "y": 2641
+      },
+      "next_line_start_crop_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00117580_00101/1495,2641,1254,162/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",

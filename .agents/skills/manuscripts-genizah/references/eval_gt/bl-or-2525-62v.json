@@ -20,7 +20,7 @@
   "verified_date": null,
   "review_minutes": null,
   "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 18,
   "lines": [
     {
@@ -38,7 +38,8 @@
       "letters_len": 36,
       "diplomatic_marks": [
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 2,
@@ -57,7 +58,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 3,
@@ -78,7 +80,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 4,
@@ -93,7 +96,8 @@
       ],
       "gt_text": "ענהאן וקאל אן פרי עץ הדר תמר שגר בהי",
       "letters_len": 36,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 5,
@@ -112,7 +116,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 6,
@@ -130,7 +135,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 7,
@@ -148,7 +154,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 8,
@@ -168,7 +175,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 9,
@@ -187,7 +195,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 10,
@@ -206,7 +215,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 11,
@@ -226,7 +236,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 12,
@@ -244,7 +255,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 13,
@@ -262,7 +274,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 14,
@@ -280,7 +293,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 15,
@@ -298,7 +312,8 @@
       "diplomatic_marks": [
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 16,
@@ -317,7 +332,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 17,
@@ -336,7 +352,8 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 18,
@@ -355,7 +372,10 @@
         "UNCERTAIN",
         "UNCERTAIN",
         "UNCERTAIN"
-      ]
+      ],
+      "layout_status": "estimated"
     }
-  ]
+  ],
+  "layout_status": "estimated",
+  "bbox_source": "estimated_column_grid_for_review_crops_only"
 }

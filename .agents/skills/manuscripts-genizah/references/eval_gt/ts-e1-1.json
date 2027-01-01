@@ -20,7 +20,7 @@
   "verified_date": null,
   "review_minutes": null,
   "verification_method": "visual_line_by_line_master_crop_inspection_anti_normalization",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 15,
   "lines": [
     {
@@ -36,7 +36,8 @@
       ],
       "gt_text": "מ[ס]כת ברכות",
       "letters_len": 10,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 2,
@@ -53,7 +54,8 @@
       "letters_len": 26,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 3,
@@ -68,7 +70,8 @@
       ],
       "gt_text": "משעה שהכהנים נכנסין לאכל",
       "letters_len": 24,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 4,
@@ -85,7 +88,8 @@
       "letters_len": 22,
       "diplomatic_marks": [
         "ANTICIPATION"
-      ]
+      ],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 5,
@@ -100,7 +104,8 @@
       ],
       "gt_text": "הראשנה דברי רבי אליעזר וחכמים",
       "letters_len": 29,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 6,
@@ -115,7 +120,8 @@
       ],
       "gt_text": "אומרין עד חצות [ר]בן גמל[יא]ל אומר",
       "letters_len": 28,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 7,
@@ -130,7 +136,8 @@
       ],
       "gt_text": "עד שיעלה עמוד השחר",
       "letters_len": 18,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 8,
@@ -145,7 +152,8 @@
       ],
       "gt_text": "מעשה שבאו בניו מבית המשתה",
       "letters_len": 25,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 9,
@@ -160,7 +168,8 @@
       ],
       "gt_text": "ואמרו לו לא קרינו את שמע אמר להם",
       "letters_len": 32,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 10,
@@ -175,7 +184,8 @@
       ],
       "gt_text": "אם לא עלה עמוד השחר מותרין אתם",
       "letters_len": 30,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 11,
@@ -190,7 +200,8 @@
       ],
       "gt_text": "לקרות ולא זו בלבד אלא כל שאמרו",
       "letters_len": 30,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 12,
@@ -205,7 +216,8 @@
       ],
       "gt_text": "חכמים עד חצות מצותן עד שיעלה",
       "letters_len": 28,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 13,
@@ -220,7 +232,8 @@
       ],
       "gt_text": "עמוד השחר הקטר חלבים ואברין מצותן",
       "letters_len": 33,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 14,
@@ -235,7 +248,8 @@
       ],
       "gt_text": "עד שיעלה עמוד השחר כל הנאכלין ליום",
       "letters_len": 34,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     },
     {
       "reading_order": 15,
@@ -250,7 +264,10 @@
       ],
       "gt_text": "אחד מצותן עד",
       "letters_len": 12,
-      "diplomatic_marks": []
+      "diplomatic_marks": [],
+      "layout_status": "estimated"
     }
-  ]
+  ],
+  "layout_status": "estimated",
+  "bbox_source": "estimated_column_grid_for_review_crops_only"
 }

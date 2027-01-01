@@ -211,21 +211,33 @@
     background: #f5efe4;
     border: 1px solid #dfd6c7;
     border-radius: 6px;
-    padding: 7px 12px;
+    padding: 8px 12px;
     margin-bottom: 14px;
     font-family: system-ui, sans-serif;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: #463f35;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: baseline;
+    flex-direction: column;
+    gap: 6px;
   }
-  .next-line-preview .next-hebrew {
-    font-family: "David Libre", "Frank Ruhl Libre", "Times New Roman", serif;
-    font-size: 1.25rem;
-    color: var(--ink);
-    font-weight: 600;
+  .next-line-crop-frame {
+    background: #1a1917;
+    border-radius: 5px;
+    padding: 6px;
+    min-height: 44px;
+    max-height: 140px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .next-line-crop-frame img,
+  .next-line-crop-frame canvas {
+    max-height: 112px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
   }
   .flag-bar {
     display: flex;
@@ -384,7 +396,7 @@
   </div>
 </main>
 
-<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "diplomatic_markup_stripped": true, "seed": 42, "audit_rate": 0.1, "total_input_lines": 46, "total_review_items": 5, "disagreement_only_items": 0, "full_line_audit_with_disagreement_items": 0, "full_line_audit_only_items": 5, "disagreement_items_total": 0, "full_line_audit_items": 5, "items": [{"review_id": "rev_00018", "folio_id": "bl-or-2626-94r", "line_id": "L019", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=2843,4191,1554,476", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "לו לכפר עליו ושחט את בן"}], "column": 1, "line_in_column": 19, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 2843, "y": 4191, "w": 1554, "h": 476, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3655, "target_h_rel": 0.2689}, "target_rel": {"y": 0.3655, "h": 0.2689}, "next_line_start": "הבקר לפני יהוה", "next_line_id": "L020"}, {"review_id": "rev_00028", "folio_id": "bl-or-2626-94r", "line_id": "L029", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1901,1566,460", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "אשר על האש אשר על המזבח"}], "column": 2, "line_in_column": 8, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 1042, "y": 1901, "w": 1566, "h": 460, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3609, "target_h_rel": 0.2783}, "target_rel": {"y": 0.3609, "h": 0.2783}, "next_line_start": "וקרבו וכרעיו ירחץ", "next_line_id": "L030"}, {"review_id": "rev_00021", "folio_id": "bl-or-2626-94r", "line_id": "L022", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1055,1566,319", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "את הדם על המזבח סביב אשר"}], "column": 2, "line_in_column": 1, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 1042, "y": 1055, "w": 1566, "h": 319, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.0784, "target_h_rel": 0.4013}, "target_rel": {"y": 0.0784, "h": 0.4013}, "next_line_start": "פתח אהל מועד", "next_line_id": "L023"}, {"review_id": "rev_00023", "folio_id": "bl-or-2626-94r", "line_id": "L024", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1196,1566,460", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "העלה ונתח אתה לנתחיה ונתנו"}], "column": 2, "line_in_column": 3, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 1042, "y": 1196, "w": 1566, "h": 460, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3609, "target_h_rel": 0.2783}, "target_rel": {"y": 0.3609, "h": 0.2783}, "next_line_start": "בני אהרן הכהן", "next_line_id": "L025"}, {"review_id": "rev_00010", "folio_id": "bl-or-2626-94r", "line_id": "L011", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=2843,2999,1554,476", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "בני ישראל ואמרת אלהם אדם"}], "column": 1, "line_in_column": 11, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 2843, "y": 2999, "w": 1554, "h": 476, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3655, "target_h_rel": 0.2689}, "target_rel": {"y": 0.3655, "h": 0.2689}, "next_line_start": "כי יקריב מכם", "next_line_id": "L012"}], "folio_id": "bl-or-2626-94r", "shelfmark": "BL Or. 2626 f. 94r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_delivery_mode": "openn_master_crop", "engines_count": 0};</script>
+<script>window.__EMBEDDED_REVIEW_PACK__ = {"schema_version": "5.1", "blinded": true, "source_labels_exposed": false, "diplomatic_markup_stripped": true, "seed": 42, "audit_rate": 0.1, "total_input_lines": 46, "total_review_items": 5, "disagreement_only_items": 0, "full_line_audit_with_disagreement_items": 0, "full_line_audit_only_items": 5, "disagreement_items_total": 0, "full_line_audit_items": 5, "items": [{"review_id": "rev_00018", "folio_id": "bl-or-2626-94r", "line_id": "L019", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=2843,4191,1554,476", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "לו לכפר עליו ושחט את בן"}], "column": 1, "line_in_column": 19, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 2843, "y": 4191, "w": 1554, "h": 476, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3655, "target_h_rel": 0.2689}, "target_rel": {"y": 0.3655, "h": 0.2689}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=3591,4482,806,192", "next_line_start_crop_region": {"x": 3591, "y": 4482, "w": 806, "h": 192, "img_w": 5128, "img_h": 6289}, "next_line_id": "L020"}, {"review_id": "rev_00028", "folio_id": "bl-or-2626-94r", "line_id": "L029", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1901,1566,460", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "אשר על האש אשר על המזבח"}], "column": 2, "line_in_column": 8, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 1042, "y": 1901, "w": 1566, "h": 460, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3609, "target_h_rel": 0.2783}, "target_rel": {"y": 0.3609, "h": 0.2783}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1796,2176,812,192", "next_line_start_crop_region": {"x": 1796, "y": 2176, "w": 812, "h": 192, "img_w": 5128, "img_h": 6289}, "next_line_id": "L030"}, {"review_id": "rev_00021", "folio_id": "bl-or-2626-94r", "line_id": "L022", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1055,1566,319", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "את הדם על המזבח סביב אשר"}], "column": 2, "line_in_column": 1, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 1042, "y": 1055, "w": 1566, "h": 319, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.0784, "target_h_rel": 0.4013}, "target_rel": {"y": 0.0784, "h": 0.4013}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1796,1189,812,192", "next_line_start_crop_region": {"x": 1796, "y": 1189, "w": 812, "h": 192, "img_w": 5128, "img_h": 6289}, "next_line_id": "L023"}, {"review_id": "rev_00023", "folio_id": "bl-or-2626-94r", "line_id": "L024", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1042,1196,1566,460", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "העלה ונתח אתה לנתחיה ונתנו"}], "column": 2, "line_in_column": 3, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 1042, "y": 1196, "w": 1566, "h": 460, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3609, "target_h_rel": 0.2783}, "target_rel": {"y": 0.3609, "h": 0.2783}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1796,1471,812,192", "next_line_start_crop_region": {"x": 1796, "y": 1471, "w": 812, "h": 192, "img_w": 5128, "img_h": 6289}, "next_line_id": "L025"}, {"review_id": "rev_00010", "folio_id": "bl-or-2626-94r", "line_id": "L011", "tradition": "sephardi", "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=2843,2999,1554,476", "review_mode": "full_line_audit", "options": [{"option_id": "opt_a", "text": "בני ישראל ואמרת אלהם אדם"}], "column": 1, "line_in_column": 11, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_region": {"x": 2843, "y": 2999, "w": 1554, "h": 476, "img_w": 5128, "img_h": 6289, "target_y_rel": 0.3655, "target_h_rel": 0.2689}, "target_rel": {"y": 0.3655, "h": 0.2689}, "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=3591,3290,806,192", "next_line_start_crop_region": {"x": 3591, "y": 3290, "w": 806, "h": 192, "img_w": 5128, "img_h": 6289}, "next_line_id": "L012"}], "folio_id": "bl-or-2626-94r", "shelfmark": "BL Or. 2626 f. 94r", "gt_status": "draft_agent_gt", "verified_by": null, "verified_date": null, "review_minutes": null, "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg", "crop_delivery_mode": "openn_master_crop", "engines_count": 0};</script>
 <script>
 (function () {
   "use strict";
@@ -747,6 +759,75 @@
       ")</span>";
   }
 
+  function mountNextLineStartCrop(item, filterCss) {
+    const frame = document.getElementById("nextLineCropFrame");
+    if (!frame) return;
+
+    const cropUrl = String(item.next_line_start_crop_url || "");
+    const region = item.next_line_start_crop_region || null;
+    const masterUrl = String(item.master_image_url || (state.pack && state.pack.master_image_url) || "");
+
+    if ((cropUrl.startsWith("https://") || isLocalCropPath(cropUrl)) && isSafeImageSrc(cropUrl)) {
+      frame.innerHTML =
+        '<img src="' +
+        escapeHtml(cropUrl) +
+        '" alt="חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט)" style="filter:' +
+        filterCss +
+        ';" />';
+      return;
+    }
+
+    if (region && region.w > 0 && region.h > 0) {
+      const isHttpServed = window.location && window.location.protocol && window.location.protocol.startsWith("http");
+      const proxyUrl =
+        state.localMasterUrl ||
+        (isHttpServed && masterUrl.startsWith("https://")
+          ? "/api/v5/image-proxy?url=" + encodeURIComponent(masterUrl)
+          : "");
+      if (proxyUrl && isSafeImageSrc(proxyUrl)) {
+        frame.innerHTML = '<span class="crop-placeholder">טוען חיתוך תחילת השורה הבאה...</span>';
+        const expectedReviewId = item.review_id;
+        loadImageCached(proxyUrl)
+          .then((img) => {
+            if (!state.pack || state.pack.items[state.index].review_id !== expectedReviewId) return;
+            const natW = img.naturalWidth || region.img_w;
+            const natH = img.naturalHeight || region.img_h;
+            const sx = natW / Math.max(1, region.img_w);
+            const sy = natH / Math.max(1, region.img_h);
+            const rx = Math.max(0, Math.round(region.x * sx));
+            const ry = Math.max(0, Math.round(region.y * sy));
+            const rw = Math.min(natW - rx, Math.max(1, Math.round(region.w * sx)));
+            const rh = Math.min(natH - ry, Math.max(1, Math.round(region.h * sy)));
+            const outW = Math.min(1200, Math.max(Math.round(rw * 2), 600));
+            const outH = Math.max(48, Math.round((rh / Math.max(1, rw)) * outW));
+            const canvas = document.createElement("canvas");
+            canvas.width = outW;
+            canvas.height = outH;
+            canvas.style.filter = filterCss;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, rx, ry, rw, rh, 0, 0, outW, outH);
+            frame.innerHTML = "";
+            frame.appendChild(canvas);
+          })
+          .catch(() => {
+            if (isSafeImageSrc(masterUrl)) {
+              renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+            } else {
+              frame.innerHTML = '<span class="crop-placeholder">לא ניתן לטעון חיתוך של תחילת השורה הבאה.</span>';
+            }
+          });
+        return;
+      }
+      if (isSafeImageSrc(masterUrl)) {
+        renderCssFallbackCrop(frame, masterUrl, region, null, filterCss);
+        return;
+      }
+    }
+    frame.innerHTML = '<span class="crop-placeholder">אין חיתוך תמונה לתחילת השורה הבאה.</span>';
+  }
+
   function renderCurrent() {
     updateHeader();
     if (!state.pack || !state.pack.items.length) {
@@ -801,10 +882,11 @@
       .join("");
 
     const curFlags = (dec && Array.isArray(dec.diplomatic_flags)) ? dec.diplomatic_flags : [];
-    const nextLineHtml = item.next_line_start
-      ? '<div class="next-line-preview"><span>תחילת השורה הבאה (לזיהוי ראשית מילה בסוף שורה):</span><span class="next-hebrew">«' +
-        escapeHtml(item.next_line_start) +
-        "»</span></div>"
+    const hasNextCrop = Boolean(item.next_line_start_crop_url || item.next_line_start_crop_region);
+    const nextLineHtml = hasNextCrop
+      ? '<div class="next-line-preview"><span>חיתוך תחילת השורה הבאה (תמונה בלבד ללא טקסט — לזיהוי ראשית מילה ⟦⟧ בסוף שורה' +
+        (item.next_line_id ? " · " + escapeHtml(item.next_line_id) : "") +
+        '):</span><div id="nextLineCropFrame" class="next-line-crop-frame"></div></div>'
       : "";
 
     elStage.innerHTML =
@@ -874,6 +956,7 @@
       '<div class="shortcuts">קיצורי מקלדת: 1–9 בחירת אפשרות עיוורת · Enter אישור ומעבר · חצים שמאלה/ימינה לניווט</div>';
 
     mountCropView(item, filterCss);
+    mountNextLineStartCrop(item, filterCss);
 
     document.getElementById("btnZoomIn").onclick = () => {
       state.zoom = Math.min(4.0, +(state.zoom + 0.25).toFixed(2));

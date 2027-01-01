@@ -181,7 +181,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "מיד כל חיה אררשנו ונייד הארם מיל איש",
         "MiDRASH_Gen_01": "מיד כל חיה אררשנו וגייד האדם מיל איש",
@@ -386,7 +386,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ואנ׳ הנו ˙ מקים את בייתי אתכם ואת ורעכנםה",
         "MiDRASH_Gen_01": "ואני הנני מקים את כריתי אתכם ואת ורעכם",
@@ -501,7 +501,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יעאי ההכה לכל חית הארץ : והקמת : את",
         "MiDRASH_Gen_01": "יצא . התכה לכל חית הארץ והקנית . את",

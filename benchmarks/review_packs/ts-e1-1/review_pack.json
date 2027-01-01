@@ -30,7 +30,15 @@
       "line_in_column": 14,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L015",
-      "next_line_start": "אחד מצותן עד",
+      "next_line_start_crop_region": {
+        "h": 337,
+        "img_h": 6195,
+        "img_w": 4517,
+        "w": 1484,
+        "x": 2072,
+        "y": 4444
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/2072,4444,1484,337/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",
@@ -63,7 +71,15 @@
       "line_in_column": 9,
       "master_image_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/full/full/0/default.jpg",
       "next_line_id": "L010",
-      "next_line_start": "אם לא עלה",
+      "next_line_start_crop_region": {
+        "h": 337,
+        "img_h": 6195,
+        "img_w": 4517,
+        "w": 1484,
+        "x": 2072,
+        "y": 3119
+      },
+      "next_line_start_crop_url": "https://images.lib.cam.ac.uk/iiif/MS-TS-E-00001-00001-000-00001.jp2/2072,3119,1484,337/full/0/default.jpg",
       "options": [
         {
           "option_id": "opt_a",

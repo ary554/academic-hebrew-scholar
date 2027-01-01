@@ -30,7 +30,15 @@
       "line_in_column": 19,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
       "next_line_id": "L020",
-      "next_line_start": "הבקר לפני יהוה",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6289,
+        "img_w": 5128,
+        "w": 806,
+        "x": 3591,
+        "y": 4482
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=3591,4482,806,192",
       "options": [
         {
           "option_id": "opt_a",
@@ -63,7 +71,15 @@
       "line_in_column": 8,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
       "next_line_id": "L030",
-      "next_line_start": "וקרבו וכרעיו ירחץ",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6289,
+        "img_w": 5128,
+        "w": 812,
+        "x": 1796,
+        "y": 2176
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1796,2176,812,192",
       "options": [
         {
           "option_id": "opt_a",
@@ -96,7 +112,15 @@
       "line_in_column": 1,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
       "next_line_id": "L023",
-      "next_line_start": "פתח אהל מועד",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6289,
+        "img_w": 5128,
+        "w": 812,
+        "x": 1796,
+        "y": 1189
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1796,1189,812,192",
       "options": [
         {
           "option_id": "opt_a",
@@ -129,7 +153,15 @@
       "line_in_column": 3,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
       "next_line_id": "L025",
-      "next_line_start": "בני אהרן הכהן",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6289,
+        "img_w": 5128,
+        "w": 812,
+        "x": 1796,
+        "y": 1471
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=1796,1471,812,192",
       "options": [
         {
           "option_id": "opt_a",
@@ -162,7 +194,15 @@
       "line_in_column": 11,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2626/data/master/13270_0192.jpg",
       "next_line_id": "L012",
-      "next_line_start": "כי יקריב מכם",
+      "next_line_start_crop_region": {
+        "h": 192,
+        "img_h": 6289,
+        "img_w": 5128,
+        "w": 806,
+        "x": 3591,
+        "y": 3290
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2626%2Fdata%2Fmaster%2F13270_0192.jpg#xywh=3591,3290,806,192",
       "options": [
         {
           "option_id": "opt_a",

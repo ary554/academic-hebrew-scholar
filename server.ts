@@ -1352,19 +1352,44 @@ async function createServer() {
     }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30_000);
+    const fetchOpts: RequestInit = {
+      method: 'GET',
+      redirect: 'manual',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; academic-hebrew-scholar/5.1)',
+        Accept: 'image/jpeg,image/png,image/webp,image/*;q=0.8',
+      },
+    };
     try {
-      const upstream = await fetch(parsed.toString(), {
-        method: 'GET',
-        redirect: 'manual',
-        signal: controller.signal,
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; academic-hebrew-scholar/5.1)',
-          Accept: 'image/jpeg,image/png,image/webp,image/*;q=0.8',
-        },
-      });
+      let upstream = await fetch(parsed.toString(), fetchOpts);
       if (upstream.status >= 300 && upstream.status < 400) {
-        res.status(502).json({ error: 'Upstream redirects are not permitted on manuscript image proxy.' });
-        return;
+        const location = upstream.headers.get('location');
+        if (!location) {
+          res.status(502).json({ error: 'Upstream redirect missing Location header.' });
+          return;
+        }
+        let nextUrl: URL;
+        try {
+          nextUrl = new URL(location, parsed);
+        } catch {
+          res.status(502).json({ error: 'Malformed upstream redirect URL.' });
+          return;
+        }
+        // Permit at most ONE redirect and ONLY to the exact same allowlisted HTTPS host (e.g. BSB IIIF 301 -> /full/)
+        if (
+          nextUrl.protocol !== 'https:' ||
+          nextUrl.hostname.toLowerCase() !== parsed.hostname.toLowerCase() ||
+          !ALLOWED_MANUSCRIPT_IMAGE_HOSTS.has(nextUrl.hostname.toLowerCase())
+        ) {
+          res.status(502).json({ error: 'Cross-host or non-HTTPS redirects are not permitted on manuscript image proxy.' });
+          return;
+        }
+        upstream = await fetch(nextUrl.toString(), fetchOpts);
+        if (upstream.status >= 300 && upstream.status < 400) {
+          res.status(502).json({ error: 'Multiple upstream redirects are not permitted on manuscript image proxy.' });
+          return;
+        }
       }
       if (!upstream.ok) {
         res.status(upstream.status).json({ error: `Upstream image server returned ${upstream.status}.` });

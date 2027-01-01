@@ -15,7 +15,7 @@
     6560
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 90,
   "lines": [
     {
@@ -32,11 +32,13 @@
       "column": 1,
       "line_in_column": 2,
       "region_type": "Main",
-      "gt_text": "וסמיכיהון תלתא ול ~",
-      "letters_len": 17,
+      "gt_text": "וסמכיהון תלתא ⟦ול⟧",
+      "letters_len": 13,
       "diplomatic_marks": [
-        "LINEFILLER"
-      ]
+        "ANTICIPATION"
+      ],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: וסמיכיהון תלתא ול ~)"
     },
     {
       "reading_order": 3,
@@ -137,18 +139,22 @@
       "column": 1,
       "line_in_column": 13,
       "region_type": "Main",
-      "gt_text": "ארבעה וסמיכיהון ארב׳",
-      "letters_len": 19,
-      "diplomatic_marks": []
+      "gt_text": "ארבעה וסמכיהון ארב׳",
+      "letters_len": 18,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: ארבעה וסמיכיהון ארב׳)"
     },
     {
       "reading_order": 14,
       "column": 1,
       "line_in_column": 14,
       "region_type": "Main",
-      "gt_text": "כל עמודי החצר סביב",
-      "letters_len": 18,
-      "diplomatic_marks": []
+      "gt_text": "כל עמדי החצר סביב",
+      "letters_len": 17,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: כל עמודי החצר סביב)"
     },
     {
       "reading_order": 15,
@@ -182,9 +188,11 @@
       "column": 1,
       "line_in_column": 18,
       "region_type": "Main",
-      "gt_text": "מיכבשין כסף וויהון",
-      "letters_len": 18,
-      "diplomatic_marks": []
+      "gt_text": "מכבשין כסף וויהון",
+      "letters_len": 17,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: מיכבשין כסף וויהון)"
     },
     {
       "reading_order": 19,
@@ -263,30 +271,34 @@
       "column": 1,
       "line_in_column": 27,
       "region_type": "Main",
-      "gt_text": "ורומא חמיש אמין ~",
-      "letters_len": 15,
+      "gt_text": "ורומא חמש אמין ~",
+      "letters_len": 14,
       "diplomatic_marks": [
         "LINEFILLER"
-      ]
+      ],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: ורומא חמיש אמין ~)"
     },
     {
       "reading_order": 28,
       "column": 1,
       "line_in_column": 28,
       "region_type": "Main",
-      "gt_text": "דבוץ שזיר וסמיכיהון",
-      "letters_len": 19,
-      "diplomatic_marks": []
+      "gt_text": "דבוץ שזיר וסמכיהון",
+      "letters_len": 18,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: דבוץ שזיר וסמיכיהון)"
     },
     {
       "reading_order": 29,
       "column": 1,
       "line_in_column": 29,
       "region_type": "Main",
-      "gt_text": "דנחשא לכל כלי המ ~",
-      "letters_len": 16,
+      "gt_text": "דנחשא לכל כלי ⟦המ⟧",
+      "letters_len": 13,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -321,9 +333,11 @@
       "column": 2,
       "line_in_column": 3,
       "region_type": "Main",
-      "gt_text": "מישכנא בכל פלחניה",
-      "letters_len": 17,
-      "diplomatic_marks": []
+      "gt_text": "משכנא בכל פלחניה",
+      "letters_len": 16,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: מישכנא בכל פלחניה)"
     },
     {
       "reading_order": 34,
@@ -357,10 +371,10 @@
       "column": 2,
       "line_in_column": 7,
       "region_type": "Main",
-      "gt_text": "בני יש ~",
-      "letters_len": 6,
+      "gt_text": "בני ⟦יש⟧",
+      "letters_len": 3,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -416,10 +430,10 @@
       "column": 2,
       "line_in_column": 13,
       "region_type": "Main",
-      "gt_text": "כתישא לאנהרא לאד ~",
-      "letters_len": 16,
+      "gt_text": "כתישא לאנהרא ⟦לאד⟧",
+      "letters_len": 12,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -526,9 +540,11 @@
       "column": 2,
       "line_in_column": 25,
       "region_type": "Main",
-      "gt_text": "ועד צפרא ק׳ יי קים",
-      "letters_len": 17,
-      "diplomatic_marks": []
+      "gt_text": "ועד צפרא ק׳ [שם:יי] קים",
+      "letters_len": 14,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 56,
@@ -699,9 +715,11 @@
       "column": 3,
       "line_in_column": 14,
       "region_type": "Main",
-      "gt_text": "מילאתיו רוח חכמה ועשו",
-      "letters_len": 21,
-      "diplomatic_marks": []
+      "gt_text": "מלאתיו רוח חכמה ועשו",
+      "letters_len": 20,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: מילאתיו רוח חכמה ועשו)"
     },
     {
       "reading_order": 75,
@@ -726,10 +744,10 @@
       "column": 3,
       "line_in_column": 17,
       "region_type": "Main",
-      "gt_text": "עם כל חכימי לבא דאש ~",
-      "letters_len": 19,
+      "gt_text": "עם כל חכימי לבא ⟦דאש⟧",
+      "letters_len": 15,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -791,11 +809,13 @@
       "column": 3,
       "line_in_column": 24,
       "region_type": "Main",
-      "gt_text": "מיצנפת ואבנט ועשו ~",
-      "letters_len": 17,
+      "gt_text": "מצנפת ואבנט ועשו ~",
+      "letters_len": 16,
       "diplomatic_marks": [
         "LINEFILLER"
-      ]
+      ],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: מיצנפת ואבנט ועשו ~)"
     },
     {
       "reading_order": 85,
@@ -838,9 +858,11 @@
       "column": 3,
       "line_in_column": 29,
       "region_type": "Main",
-      "gt_text": "מירמצן מיצנפן והמינין",
-      "letters_len": 21,
-      "diplomatic_marks": []
+      "gt_text": "מירמצן מצנפן והמינין",
+      "letters_len": 20,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: מירמצן מיצנפן והמינין)"
     },
     {
       "reading_order": 90,

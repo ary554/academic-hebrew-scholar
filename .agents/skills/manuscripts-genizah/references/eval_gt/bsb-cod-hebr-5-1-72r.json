@@ -15,7 +15,7 @@
     6516
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 126,
   "lines": [
     {
@@ -32,10 +32,10 @@
       "column": 1,
       "line_in_column": 2,
       "region_type": "Main",
-      "gt_text": "דקין וקוצצין מהן פתילים וטו ~",
-      "letters_len": 27,
+      "gt_text": "דקין וקוצצין מהן פתילים ⟦וטו⟧",
+      "letters_len": 23,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -54,10 +54,10 @@
       "column": 1,
       "line_in_column": 4,
       "region_type": "Main",
-      "gt_text": "חוטין של תכלת וחוט של זה ~",
-      "letters_len": 24,
+      "gt_text": "חוטין של תכלת וחוט של ⟦זה⟧",
+      "letters_len": 21,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -76,10 +76,10 @@
       "column": 1,
       "line_in_column": 6,
       "region_type": "Main",
-      "gt_text": "ארגמן וכן בתולעת שני וע ~",
-      "letters_len": 23,
+      "gt_text": "ארגמן וכן בתולעת שני ⟦וע⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -123,10 +123,10 @@
       "column": 1,
       "line_in_column": 11,
       "region_type": "Main",
-      "gt_text": "פחי הזהב וקצץ פתילים לע ~",
-      "letters_len": 23,
+      "gt_text": "פחי הזהב וקצץ פתילים ⟦לע⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -134,10 +134,10 @@
       "column": 1,
       "line_in_column": 12,
       "region_type": "Main",
-      "gt_text": "לעשות את פתילי הזהב בתו ~",
-      "letters_len": 23,
+      "gt_text": "לעשות את פתילי הזהב ⟦בתו⟧",
+      "letters_len": 19,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -154,10 +154,10 @@
       "column": 1,
       "line_in_column": 14,
       "region_type": "Main",
-      "gt_text": "וג׳ למדנו שחוט של זהב שו ~",
-      "letters_len": 23,
+      "gt_text": "וג׳ למדנו שחוט של זהב ⟦שו⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -183,10 +183,10 @@
       "column": 1,
       "line_in_column": 17,
       "region_type": "Main",
-      "gt_text": "אריגת שתי קירות שאין צו ~",
-      "letters_len": 23,
+      "gt_text": "אריגת שתי קירות שאין ⟦צו⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -230,10 +230,10 @@
       "column": 1,
       "line_in_column": 22,
       "region_type": "Main",
-      "gt_text": "צמודה לו מלמעלה דוגמת סי ~",
-      "letters_len": 24,
+      "gt_text": "צמודה לו מלמעלה דוגמת ⟦סי⟧",
+      "letters_len": 21,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -250,10 +250,10 @@
       "column": 1,
       "line_in_column": 24,
       "region_type": "Main",
-      "gt_text": "כהן היו מחוברות בחשב שת ~",
-      "letters_len": 23,
+      "gt_text": "כהן היו מחוברות בחשב ⟦שת⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -261,10 +261,10 @@
       "column": 1,
       "line_in_column": 25,
       "region_type": "Main",
-      "gt_text": "שתי חתיכות כמין שתי רצו ~",
-      "letters_len": 23,
+      "gt_text": "שתי חתיכות כמין שתי ⟦רצו⟧",
+      "letters_len": 19,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -299,19 +299,21 @@
       "column": 1,
       "line_in_column": 29,
       "region_type": "Main",
-      "gt_text": "כנגד החזה ועל ידי חיברן",
-      "letters_len": 23,
-      "diplomatic_marks": []
+      "gt_text": "כנגד החזה ועל ידי חיבורן",
+      "letters_len": 24,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: כנגד החזה ועל ידי חיברן)"
     },
     {
       "reading_order": 30,
       "column": 1,
       "line_in_column": 30,
       "region_type": "Main",
-      "gt_text": "לטבעות החשן נאחזין מלפ ~",
-      "letters_len": 22,
+      "gt_text": "לטבעות החשן נאחזין ⟦מלפ⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -328,10 +330,10 @@
       "column": 1,
       "line_in_column": 32,
       "region_type": "Main",
-      "gt_text": "כמו שמפורש בעינין היו זק ~",
-      "letters_len": 24,
+      "gt_text": "כמו שמפורש בעינין היו ⟦זק⟧",
+      "letters_len": 21,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -348,10 +350,10 @@
       "column": 1,
       "line_in_column": 34,
       "region_type": "Main",
-      "gt_text": "ושתי אבני השהם קבועות בה ~",
-      "letters_len": 24,
+      "gt_text": "ושתי אבני השהם קבועות ⟦בה⟧",
+      "letters_len": 21,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -368,10 +370,10 @@
       "column": 1,
       "line_in_column": 36,
       "region_type": "Main",
-      "gt_text": "אל שתי קצותי ~",
-      "letters_len": 12,
+      "gt_text": "אל שתי ⟦קצותי⟧",
+      "letters_len": 6,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -379,10 +381,10 @@
       "column": 1,
       "line_in_column": 37,
       "region_type": "Main",
-      "gt_text": "קצותיו אל שתי קצ ~",
-      "letters_len": 16,
+      "gt_text": "קצותיו אל שתי ⟦קצ⟧",
+      "letters_len": 13,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -408,10 +410,10 @@
       "column": 1,
       "line_in_column": 40,
       "region_type": "Main",
-      "gt_text": "כהן וגובהן עד כנגד האצילי ~",
-      "letters_len": 25,
+      "gt_text": "כהן וגובהן עד כנגד ⟦האצילי⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -439,10 +441,10 @@
       "column": 2,
       "line_in_column": 1,
       "region_type": "Main",
-      "gt_text": "במקום זיעה לא למעלה מאצ ~",
-      "letters_len": 23,
+      "gt_text": "במקום זיעה לא למעלה ⟦מאצ⟧",
+      "letters_len": 19,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -450,10 +452,10 @@
       "column": 2,
       "line_in_column": 2,
       "region_type": "Main",
-      "gt_text": "מאציליהם ולא למטה ממתנ ~",
-      "letters_len": 22,
+      "gt_text": "מאציליהם ולא למטה ⟦ממתנ⟧",
+      "letters_len": 17,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -488,9 +490,11 @@
       "column": 2,
       "line_in_column": 6,
       "region_type": "Main",
-      "gt_text": "כתפות וחובר זו לזו במחט",
-      "letters_len": 23,
-      "diplomatic_marks": []
+      "gt_text": "כתיפות וחובר זו לזו במחט",
+      "letters_len": 24,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: כתפות וחובר זו לזו במחט)"
     },
     {
       "reading_order": 49,
@@ -517,10 +521,10 @@
       "column": 2,
       "line_in_column": 9,
       "region_type": "Main",
-      "gt_text": "לבד ואחר כך מחברם וחש ~",
-      "letters_len": 21,
+      "gt_text": "לבד ואחר כך מחברם ⟦וחש⟧",
+      "letters_len": 17,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -573,10 +577,10 @@
       "column": 2,
       "line_in_column": 15,
       "region_type": "Main",
-      "gt_text": "מעשה חשב ומחמשת מינ ~",
-      "letters_len": 19,
+      "gt_text": "מעשה חשב ומחמשת ⟦מינ⟧",
+      "letters_len": 15,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -593,12 +597,12 @@
       "column": 2,
       "line_in_column": 17,
       "region_type": "Main",
-      "gt_text": "ארוג ולא יארגנו {ול} לבד ויח ~",
-      "letters_len": 26,
+      "gt_text": "ארוג ולא יארגנו {ול} לבד ⟦ויח⟧",
+      "letters_len": 22,
       "diplomatic_marks": [
         "DEL_OPEN",
         "DEL_CLOSE",
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -615,10 +619,10 @@
       "column": 2,
       "line_in_column": 19,
       "region_type": "Main",
-      "gt_text": "שנולדו ראובן שמעון לוי ויה ~",
-      "letters_len": 26,
+      "gt_text": "שנולדו ראובן שמעון לוי ⟦ויה⟧",
+      "letters_len": 22,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -644,10 +648,10 @@
       "column": 2,
       "line_in_column": 22,
       "region_type": "Main",
-      "gt_text": "זבולון יוסף ובנימין מלא שכ ~",
-      "letters_len": 26,
+      "gt_text": "זבולון יוסף ובנימין מלא ⟦שכ⟧",
+      "letters_len": 23,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -655,10 +659,10 @@
       "column": 2,
       "line_in_column": 23,
       "region_type": "Main",
-      "gt_text": "שכך הוא כתוב במקום תול ~",
-      "letters_len": 22,
+      "gt_text": "שכך הוא כתוב במקום ⟦תול⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -666,10 +670,10 @@
       "column": 2,
       "line_in_column": 24,
       "region_type": "Main",
-      "gt_text": "תולדתו עשרים וחמשה או ~",
-      "letters_len": 21,
+      "gt_text": "תולדתו עשרים וחמשה ⟦או⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -749,10 +753,10 @@
       "column": 2,
       "line_in_column": 33,
       "region_type": "Main",
-      "gt_text": "של עצים וכן חרש ברזל מע ~",
-      "letters_len": 23,
+      "gt_text": "של עצים וכן חרש ברזל ⟦מע⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -760,10 +764,10 @@
       "column": 2,
       "line_in_column": 34,
       "region_type": "Main",
-      "gt_text": "מעצד כל אלה דבוקים ופתו ~",
-      "letters_len": 23,
+      "gt_text": "מעצד כל אלה דבוקים ⟦ופתו⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -771,10 +775,10 @@
       "column": 2,
       "line_in_column": 35,
       "region_type": "Main",
-      "gt_text": "ופתוחים פתוחי חותם כתר ~",
-      "letters_len": 22,
+      "gt_text": "ופתוחים פתוחי חותם ⟦כתר⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -802,10 +806,10 @@
       "column": 2,
       "line_in_column": 38,
       "region_type": "Main",
-      "gt_text": "בתוכן כמו שחורצין חותמי ט ~",
-      "letters_len": 25,
+      "gt_text": "בתוכן כמו שחורצין חותמי ⟦ט⟧",
+      "letters_len": 23,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -813,9 +817,11 @@
       "column": 2,
       "line_in_column": 39,
       "region_type": "Main",
-      "gt_text": "טבעת שהן לחתום איגרות",
-      "letters_len": 21,
-      "diplomatic_marks": []
+      "gt_text": "טבעות שהן לחתום איגרות",
+      "letters_len": 22,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: טבעת שהן לחתום איגרות)"
     },
     {
       "reading_order": 82,
@@ -842,10 +848,10 @@
       "column": 3,
       "line_in_column": 1,
       "region_type": "Main",
-      "gt_text": "משבצות זהב מוקפות במשב ~",
-      "letters_len": 22,
+      "gt_text": "משבצות זהב מוקפות ⟦במשב⟧",
+      "letters_len": 17,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -853,10 +859,10 @@
       "column": 3,
       "line_in_column": 2,
       "region_type": "Main",
-      "gt_text": "במשבצת זהב שעושה מוש ~",
-      "letters_len": 20,
+      "gt_text": "במשבצת זהב שעושה ⟦מוש⟧",
+      "letters_len": 16,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -873,10 +879,10 @@
       "column": 3,
       "line_in_column": 4,
       "region_type": "Main",
-      "gt_text": "למדת האבן ומשקעה במש ~",
-      "letters_len": 20,
+      "gt_text": "למדת האבן ומשקעה ⟦במש⟧",
+      "letters_len": 16,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -940,10 +946,10 @@
       "column": 3,
       "line_in_column": 11,
       "region_type": "Main",
-      "gt_text": "שתים ולא פירש לך עתה בפ ~",
-      "letters_len": 23,
+      "gt_text": "שתים ולא פירש לך עתה ⟦בפ⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -960,10 +966,10 @@
       "column": 3,
       "line_in_column": 13,
       "region_type": "Main",
-      "gt_text": "ובפרשת החשן גומר לך פירו ~",
-      "letters_len": 24,
+      "gt_text": "ובפרשת החשן גומר לך ⟦פירו⟧",
+      "letters_len": 19,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -971,10 +977,10 @@
       "column": 3,
       "line_in_column": 14,
       "region_type": "Main",
-      "gt_text": "פירושן שרשרות זהב שוש ~",
-      "letters_len": 21,
+      "gt_text": "פירושן שרשרות זהב ⟦שוש⟧",
+      "letters_len": 17,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -993,10 +999,10 @@
       "column": 3,
       "line_in_column": 16,
       "region_type": "Main",
-      "gt_text": "גבול החשן תעשה אותם מע ~",
-      "letters_len": 22,
+      "gt_text": "גבול החשן תעשה אותם ⟦מע⟧",
+      "letters_len": 19,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1013,10 +1019,10 @@
       "column": 3,
       "line_in_column": 18,
       "region_type": "Main",
-      "gt_text": "חוטין ולא מעשה נקבים וכפ ~",
-      "letters_len": 24,
+      "gt_text": "חוטין ולא מעשה נקבים ⟦וכפ⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1024,10 +1030,10 @@
       "column": 3,
       "line_in_column": 19,
       "region_type": "Main",
-      "gt_text": "וכפילים כאותן שעושין לבו ~",
-      "letters_len": 24,
+      "gt_text": "וכפילים כאותן שעושין ⟦לבו⟧",
+      "letters_len": 20,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1046,10 +1052,10 @@
       "column": 3,
       "line_in_column": 21,
       "region_type": "Main",
-      "gt_text": "לערקסייות שקורין אינצ ~",
-      "letters_len": 21,
+      "gt_text": "לערקסייות שקורין ⟦אינצ⟧",
+      "letters_len": 16,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1068,10 +1074,10 @@
       "column": 3,
       "line_in_column": 23,
       "region_type": "Main",
-      "gt_text": "ונתת את שרשרות של עבת ~",
-      "letters_len": 21,
+      "gt_text": "ונתת את שרשרות של ⟦עבת⟧",
+      "letters_len": 17,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1142,10 +1148,10 @@
       "column": 3,
       "line_in_column": 31,
       "region_type": "Main",
-      "gt_text": "כי בפרשת החשן חוזר ומצ ~",
-      "letters_len": 22,
+      "gt_text": "כי בפרשת החשן חוזר ⟦ומצ⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1153,10 +1159,10 @@
       "column": 3,
       "line_in_column": 32,
       "region_type": "Main",
-      "gt_text": "ומצוה על עשיתן ועל קביע ~",
-      "letters_len": 23,
+      "gt_text": "ומצוה על עשיתן ועל ⟦קביע⟧",
+      "letters_len": 18,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1173,10 +1179,10 @@
       "column": 3,
       "line_in_column": 34,
       "region_type": "Main",
-      "gt_text": "להודיע מקצת צורך המש ~",
-      "letters_len": 20,
+      "gt_text": "להודיע מקצת צורך ⟦המש⟧",
+      "letters_len": 16,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1211,10 +1217,10 @@
       "column": 3,
       "line_in_column": 38,
       "region_type": "Main",
-      "gt_text": "לך לכשתעשה שרשרות מו ~",
-      "letters_len": 20,
+      "gt_text": "לך לכשתעשה שרשרות ⟦מו⟧",
+      "letters_len": 17,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -1231,10 +1237,10 @@
       "column": 3,
       "line_in_column": 40,
       "region_type": "Main",
-      "gt_text": "שני משבצות הללו חשן מש ~",
-      "letters_len": 22,
+      "gt_text": "שני משבצות הללו חשן ⟦מש⟧",
+      "letters_len": 19,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {

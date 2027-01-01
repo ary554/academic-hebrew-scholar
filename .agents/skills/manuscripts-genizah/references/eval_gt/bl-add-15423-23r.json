@@ -15,7 +15,7 @@
     6911
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 27,
   "lines": [
     {
@@ -113,9 +113,11 @@
       "column": 1,
       "line_in_column": 11,
       "region_type": "Main",
-      "gt_text": "אשר טמאו אחותם את צאנם ואת בקרם ואת חמריהם ואת אשר",
-      "letters_len": 50,
-      "diplomatic_marks": []
+      "gt_text": "אשר טמאו אחתם את צאנם ואת בקרם ואת חמריהם ואת אשר",
+      "letters_len": 49,
+      "diplomatic_marks": [],
+      "anti_normalization_flagged": true,
+      "anti_normalization_note": "De-normalized against engine/audit evidence (was: אשר טמאו אחותם את צאנם ואת בקרם ואת חמריהם ואת אשר)"
     },
     {
       "reading_order": 12,

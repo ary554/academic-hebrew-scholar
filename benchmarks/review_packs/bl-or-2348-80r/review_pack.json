@@ -30,7 +30,15 @@
       "line_in_column": 22,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
       "next_line_id": "L023",
-      "next_line_start": "והכה ומת אין",
+      "next_line_start_crop_region": {
+        "h": 254,
+        "img_h": 7120,
+        "img_w": 4763,
+        "w": 873,
+        "x": 3569,
+        "y": 5401
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=3569,5401,873,254",
       "options": [
         {
           "option_id": "opt_a",
@@ -63,7 +71,15 @@
       "line_in_column": 6,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
       "next_line_id": "L031",
-      "next_line_start": "שלם ישלם המבער",
+      "next_line_start_crop_region": {
+        "h": 254,
+        "img_h": 7120,
+        "img_w": 4763,
+        "w": 941,
+        "x": 1646,
+        "y": 2022
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=1646,2022,941,254",
       "options": [
         {
           "option_id": "opt_a",
@@ -127,7 +143,15 @@
       "line_in_column": 1,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
       "next_line_id": "L026",
-      "next_line_start": "עד שה חיים",
+      "next_line_start_crop_region": {
+        "h": 254,
+        "img_h": 7120,
+        "img_w": 4763,
+        "w": 941,
+        "x": 1646,
+        "y": 1027
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=1646,1027,941,254",
       "options": [
         {
           "option_id": "opt_a",
@@ -160,7 +184,15 @@
       "line_in_column": 11,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/or_2348/data/master/13058_0162.jpg",
       "next_line_id": "L012",
-      "next_line_start": "וכי יפתח איש",
+      "next_line_start_crop_region": {
+        "h": 254,
+        "img_h": 7120,
+        "img_w": 4763,
+        "w": 873,
+        "x": 3569,
+        "y": 3234
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2For_2348%2Fdata%2Fmaster%2F13058_0162.jpg#xywh=3569,3234,873,254",
       "options": [
         {
           "option_id": "opt_a",

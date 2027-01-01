@@ -15,7 +15,7 @@
     5685
   ],
   "verification_method": "visual_line_by_line_master_crop_inspection",
-  "conventions_version": "5.1",
+  "conventions_version": "5.1.1",
   "verified_gt_lines": 13,
   "lines": [
     {
@@ -23,28 +23,33 @@
       "column": 1,
       "line_in_column": 1,
       "region_type": "Main",
-      "gt_text": "יי חזק ויאמץ לבך וקוה אל יי",
-      "letters_len": 27,
-      "diplomatic_marks": []
+      "gt_text": "[שם:יי] חזק ויאמץ לבך וקוה אל [שם:יי]",
+      "letters_len": 21,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי",
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 2,
       "column": 1,
       "line_in_column": 2,
       "region_type": "Main",
-      "gt_text": "לדוד אליך יי אקרא צורי",
-      "letters_len": 22,
-      "diplomatic_marks": []
+      "gt_text": "לדוד אליך [שם:יי] אקרא צורי",
+      "letters_len": 19,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 3,
       "column": 1,
       "line_in_column": 3,
       "region_type": "Main",
-      "gt_text": "אל תחרש ממני פן תחשה ממני ונמשל ~",
-      "letters_len": 31,
+      "gt_text": "אל תחרש ממני פן תחשה ממני ⟦ונמשל⟧",
+      "letters_len": 25,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -52,10 +57,10 @@
       "column": 1,
       "line_in_column": 4,
       "region_type": "Main",
-      "gt_text": "ונמשלתי עם יורדי בור שמע קול תחנו ~",
-      "letters_len": 33,
+      "gt_text": "ונמשלתי עם יורדי בור שמע קול ⟦תחנו⟧",
+      "letters_len": 28,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -72,10 +77,10 @@
       "column": 1,
       "line_in_column": 6,
       "region_type": "Main",
-      "gt_text": "קדשך אל תמשכני עם רשעים ועם פ ~",
-      "letters_len": 29,
+      "gt_text": "קדשך אל תמשכני עם רשעים ועם ⟦פ⟧",
+      "letters_len": 27,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -92,10 +97,10 @@
       "column": 1,
       "line_in_column": 8,
       "region_type": "Main",
-      "gt_text": "בלבבם תן להם כפעולם וכרוע מע ~",
-      "letters_len": 28,
+      "gt_text": "בלבבם תן להם כפעולם וכרוע ⟦מע⟧",
+      "letters_len": 25,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -103,10 +108,10 @@
       "column": 1,
       "line_in_column": 9,
       "region_type": "Main",
-      "gt_text": "מעלליהם כמעשה ידיהם תן להם הש ~",
-      "letters_len": 29,
+      "gt_text": "מעלליהם כמעשה ידיהם תן להם ⟦הש⟧",
+      "letters_len": 26,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -114,10 +119,10 @@
       "column": 1,
       "line_in_column": 10,
       "region_type": "Main",
-      "gt_text": "השב גמולם להם כי לא יבינו אל פ ~",
-      "letters_len": 30,
+      "gt_text": "השב גמולם להם כי לא יבינו אל ⟦פ⟧",
+      "letters_len": 28,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "ANTICIPATION"
       ]
     },
     {
@@ -125,10 +130,11 @@
       "column": 1,
       "line_in_column": 11,
       "region_type": "Main",
-      "gt_text": "פעלת יי ואל מעשה ידיו יהרסם ולא י ~",
-      "letters_len": 33,
+      "gt_text": "פעלת [שם:יי] ואל מעשה ידיו יהרסם ולא ⟦י⟧",
+      "letters_len": 28,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "DIVINE_NAME:יי",
+        "ANTICIPATION"
       ]
     },
     {
@@ -136,19 +142,22 @@
       "column": 1,
       "line_in_column": 12,
       "region_type": "Main",
-      "gt_text": "יבנם ברוך יי כי שמע קול תחנוני",
-      "letters_len": 30,
-      "diplomatic_marks": []
+      "gt_text": "יבנם ברוך [שם:יי] כי שמע קול תחנוני",
+      "letters_len": 27,
+      "diplomatic_marks": [
+        "DIVINE_NAME:יי"
+      ]
     },
     {
       "reading_order": 13,
       "column": 1,
       "line_in_column": 13,
       "region_type": "Main",
-      "gt_text": "יי עזי ומגני בו בטח לבי ונעזרתי ויעל ~",
-      "letters_len": 36,
+      "gt_text": "[שם:יי] עזי ומגני בו בטח לבי ונעזרתי ⟦ויעל⟧",
+      "letters_len": 28,
       "diplomatic_marks": [
-        "LINEFILLER"
+        "DIVINE_NAME:יי",
+        "ANTICIPATION"
       ]
     }
   ],

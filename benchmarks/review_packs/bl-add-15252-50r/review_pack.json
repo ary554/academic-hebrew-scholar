@@ -3,8 +3,8 @@
   "blinded": true,
   "crop_delivery_mode": "openn_master_crop",
   "diplomatic_markup_stripped": true,
-  "disagreement_items_total": 30,
-  "disagreement_only_items": 27,
+  "disagreement_items_total": 32,
+  "disagreement_only_items": 29,
   "engines_count": 3,
   "folio_id": "bl-add-15252-50r",
   "full_line_audit_items": 6,
@@ -13,203 +13,47 @@
   "gt_status": "draft_agent_gt",
   "items": [
     {
-      "column": 1,
-      "crop_region": {
-        "h": 596,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3188,
-        "target_y_rel": 0.3557,
-        "w": 1518,
-        "x": 2939,
-        "y": 2683
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2683,1518,596",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L015",
-      "line_in_column": 15,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L016",
-      "next_line_start": "ועזים וערת אילם",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אתו תכלת וארגמן ותולעת שני ושש"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אתו תבלת וארגנין ותולעת שני ושש"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "אתו תבלת וארגמן ותולעת שני ושש"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "אתו תבלת וארגמין ותולעת שני ושש"
-        }
-      ],
-      "review_id": "rev_00014",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3188,
-        "y": 0.3557
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 594,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3502,
-        "target_y_rel": 0.3401,
-        "w": 1513,
-        "x": 2939,
-        "y": 2380
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2380,1513,594",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L013",
-      "line_in_column": 13,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L014",
-      "next_line_start": "זהב ליהוה וכל",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "כלי זהב וכל איש אשר הניף תנופת"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "כלי זהב יוכל איש אשר הניף תנופת"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "בלי זהב וכל איש אשר הנית תנופת"
-        }
-      ],
-      "review_id": "rev_00012",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3502,
-        "y": 0.3401
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 565,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3133,
-        "target_y_rel": 0.3186,
-        "w": 1518,
-        "x": 2925,
-        "y": 3150
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2925,3150,1518,565",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L018",
-      "line_in_column": 18,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L019",
-      "next_line_start": "וכל אשר נמצא",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "כסף ונחשת הביאו את תרומת יהוה"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "כסף ונהשת הביאו את תרומת יהוה"
-        }
-      ],
-      "review_id": "rev_00017",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3133,
-        "y": 0.3186
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 560,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3161,
-        "target_y_rel": 0.3536,
-        "w": 1507,
-        "x": 2935,
-        "y": 3745
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2935,3745,1507,560",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L022",
-      "line_in_column": 22,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L023",
-      "next_line_start": "את תולעת השני",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "המטוה את התבלת ואת הארגמן"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "המטוה את התכלת ואת הארגמן"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "המטוה את התבלת ואת הארנמן"
-        }
-      ],
-      "review_id": "rev_00021",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3161,
-        "y": 0.3536
-      },
-      "tradition": "sephardi"
-    },
-    {
       "column": 2,
       "crop_region": {
-        "h": 597,
+        "h": 561,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3266,
-        "target_y_rel": 0.325,
-        "w": 1631,
-        "x": 1074,
-        "y": 3123
+        "target_h_rel": 0.3476,
+        "target_y_rel": 0.3298,
+        "w": 1610,
+        "x": 1062,
+        "y": 4620
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1074,3123,1631,597",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1062,4620,1610,561",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L048",
-      "line_in_column": 18,
+      "line_id": "L058",
+      "line_in_column": 28,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L049",
-      "next_line_start": "בהמה לדעת לעשת",
+      "next_line_id": "L059",
+      "next_line_start_crop_region": {
+        "h": 265,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 815,
+        "x": 1856,
+        "y": 4911
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1856,4911,815,265",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "חכם לב אשר נתן יהוה חכמה ותבונה"
+          "text": "אליו עזד נדבה בבקר בבקר ויבא ובל"
         },
         {
           "option_id": "opt_b",
-          "text": "חכם לב אשר נתן יהוה חבמה ותבונה"
+          "text": "אליו עוד נדבה בבקר בבקר ויבאו כל"
         }
       ],
-      "review_id": "rev_00047",
+      "review_id": "rev_00057",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3266,
-        "y": 0.325
+        "h": 0.3476,
+        "y": 0.3298
       },
       "tradition": "sephardi"
     },
@@ -231,7 +75,15 @@
       "line_in_column": 25,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L056",
-      "next_line_start": "אשר הביאו בני",
+      "next_line_start_crop_region": {
+        "h": 291,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 820,
+        "x": 1847,
+        "y": 4453
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1847,4453,820,291",
       "options": [
         {
           "option_id": "opt_a",
@@ -249,82 +101,53 @@
     {
       "column": 2,
       "crop_region": {
-        "h": 591,
+        "h": 588,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3147,
-        "target_y_rel": 0.3553,
-        "w": 1633,
-        "x": 1071,
-        "y": 1324
+        "target_h_rel": 0.3316,
+        "target_y_rel": 0.3146,
+        "w": 1638,
+        "x": 1062,
+        "y": 2383
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1071,1324,1633,591",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1062,2383,1638,588",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L036",
-      "line_in_column": 6,
+      "line_id": "L043",
+      "line_in_column": 13,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L037",
-      "next_line_start": "רוח אלהים בחכמה",
+      "next_line_id": "L044",
+      "next_line_start_crop_region": {
+        "h": 319,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 846,
+        "x": 1846,
+        "y": 2656
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1846,2656,846,319",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "בן חוד למטה יהודה וימלא אתו"
+          "text": "למטה דן מלא אתם הבמת לב"
         },
         {
           "option_id": "opt_b",
-          "text": "בןחוד למטה יהודה וימלא אתו"
+          "text": "למטהדן מלא אתם הבמת לם"
         },
         {
           "option_id": "opt_c",
-          "text": "בן חור למטה יהודה וימלא אתו"
+          "text": "למטה חן מלא אתם חכמתה ולם"
         },
         {
           "option_id": "opt_d",
-          "text": "כן חור למטה יהודה וימלא אתו"
+          "text": "למטה דן מלא אתם חכמת לב"
         }
       ],
-      "review_id": "rev_00035",
+      "review_id": "rev_00042",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3147,
-        "y": 0.3553
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 614,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3469,
-        "target_y_rel": 0.316,
-        "w": 1677,
-        "x": 1024,
-        "y": 2515
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1024,2515,1677,614",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L044",
-      "line_in_column": 14,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L045",
-      "next_line_start": "בתכלת ובארגמן ובתולעת",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לעשות כל מלאכת חדש וחשב ורקם"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "לעשות כל מלאכת חרש וחשב ורקם"
-        }
-      ],
-      "review_id": "rev_00043",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3469,
-        "y": 0.316
+        "h": 0.3316,
+        "y": 0.3146
       },
       "tradition": "sephardi"
     },
@@ -346,11 +169,19 @@
       "line_in_column": 16,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L047",
-      "next_line_start": "ועשה בצלאל ואהליאב",
+      "next_line_start_crop_region": {
+        "h": 297,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 833,
+        "x": 1871,
+        "y": 3123
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1871,3123,833,297",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "וארג עשי כל מלאכה וחשבי מחשבת"
+          "text": "וארג עשי כל מלאכה וחשבי מחשכת"
         },
         {
           "option_id": "opt_b",
@@ -358,7 +189,7 @@
         },
         {
           "option_id": "opt_c",
-          "text": "וארג עשי כל מלאכה וחשבי מחשכת"
+          "text": "וארג עשי כל מלאכה וחשבי מחשבת"
         }
       ],
       "review_id": "rev_00045",
@@ -370,76 +201,145 @@
       "tradition": "sephardi"
     },
     {
-      "column": 2,
+      "column": 1,
       "crop_region": {
-        "h": 625,
+        "h": 583,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.312,
-        "target_y_rel": 0.3616,
-        "w": 1597,
-        "x": 1103,
-        "y": 1144
+        "target_h_rel": 0.3345,
+        "target_y_rel": 0.3019,
+        "w": 1513,
+        "x": 2939,
+        "y": 2256
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1103,1144,1597,625",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2256,1513,583",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L035",
-      "line_in_column": 5,
+      "line_id": "L012",
+      "line_in_column": 12,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L036",
-      "next_line_start": "בן חור למטה",
+      "next_line_id": "L013",
+      "next_line_start_crop_region": {
+        "h": 312,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 781,
+        "x": 3666,
+        "y": 2530
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3666,2530,781,312",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "קרא יהוה בשם פצלאל בן אורי"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "קרא יהוה בשם בצלאל בן אורי"
+          "text": "לב הביאו חח ונזם וטבעת וכומז כל"
         }
       ],
-      "review_id": "rev_00034",
-      "review_mode": "disagreement_only",
+      "review_id": "rev_00011",
+      "review_mode": "full_line_audit",
       "target_rel": {
-        "h": 0.312,
-        "y": 0.3616
+        "h": 0.3345,
+        "y": 0.3019
       },
       "tradition": "sephardi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 549,
+        "h": 621,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3151,
-        "target_y_rel": 0.3424,
-        "w": 1616,
-        "x": 1075,
-        "y": 3900
+        "target_h_rel": 0.3349,
+        "target_y_rel": 0.3398,
+        "w": 1672,
+        "x": 1022,
+        "y": 2657
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1075,3900,1616,549",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1022,2657,1672,621",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L053",
-      "line_in_column": 23,
+      "line_id": "L045",
+      "line_in_column": 15,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L054",
-      "next_line_start": "לקרבה אל המלאכה",
+      "next_line_id": "L046",
+      "next_line_start_crop_region": {
+        "h": 285,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 850,
+        "x": 1842,
+        "y": 2988
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1842,2988,850,285",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "חבמה בלבו כל אשר נשאו לבו"
+          "text": "בתבלת וכאר גמן זבתולעת השני ובשש"
         },
         {
           "option_id": "opt_b",
-          "text": "חכמה בלבו כל אשר נשאו לבו"
+          "text": "בתבלת ובארגמן ובתולעת השני ובשש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בתבלת ובאר גמן ובתולעת השני ובשש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "בתכלת ובארגמן ובתולעת השני ובשש"
         }
       ],
-      "review_id": "rev_00052",
+      "review_id": "rev_00044",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3151,
-        "y": 0.3424
+        "h": 0.3349,
+        "y": 0.3398
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 576,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3628,
+        "target_y_rel": 0.2951,
+        "w": 1494,
+        "x": 2935,
+        "y": 4172
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2935,4172,1494,576",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L025",
+      "line_in_column": 25,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L026",
+      "next_line_start_crop_region": {
+        "h": 300,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 759,
+        "x": 3664,
+        "y": 4446
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3664,4446,759,300",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "טוו את העזים והנשאם הביאו את"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "טוו את העזים והנשאם הביא ו את"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "טוו את העזים והנשאם הביאואת"
+        }
+      ],
+      "review_id": "rev_00024",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3628,
+        "y": 0.2951
       },
       "tradition": "sephardi"
     },
@@ -461,7 +361,15 @@
       "line_in_column": 21,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L022",
-      "next_line_start": "המטוה את התכלת",
+      "next_line_start_crop_region": {
+        "h": 265,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 772,
+        "x": 3670,
+        "y": 3899
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3670,3899,772,265",
       "options": [
         {
           "option_id": "opt_a",
@@ -494,15 +402,23 @@
       "line_in_column": 2,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L003",
-      "next_line_start": "ואת יתדת החצר",
+      "next_line_start_crop_region": {
+        "h": 319,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 747,
+        "x": 3675,
+        "y": 1050
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3675,1050,747,319",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "שער החצר את יתדת המשבן"
+          "text": "שער החצר את יתדת המשכן"
         },
         {
           "option_id": "opt_b",
-          "text": "שער החצר את יתדת המשכן"
+          "text": "שער החצר את יתדת המשבן"
         }
       ],
       "review_id": "rev_00001",
@@ -516,45 +432,376 @@
     {
       "column": 2,
       "crop_region": {
-        "h": 588,
+        "h": 583,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3316,
-        "target_y_rel": 0.3146,
-        "w": 1638,
-        "x": 1062,
-        "y": 2383
+        "target_h_rel": 0.3654,
+        "target_y_rel": 0.3019,
+        "w": 1622,
+        "x": 1070,
+        "y": 3590
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1062,2383,1638,588",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1070,3590,1622,583",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L043",
-      "line_in_column": 13,
+      "line_id": "L051",
+      "line_in_column": 21,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L044",
-      "next_line_start": "לעשות כל מלאכת",
+      "next_line_id": "L052",
+      "next_line_start_crop_region": {
+        "h": 265,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 831,
+        "x": 1860,
+        "y": 3899
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1860,3899,831,265",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "למטה דן מלא אתם חכמת לב"
+          "text": "ויקרא משה אל בצלאל ואל אהל י אב"
         },
         {
           "option_id": "opt_b",
-          "text": "למטהדן מלא אתם הבמת לם"
+          "text": "ויקרא משה אל בצלאל ואל אהליאב"
         },
         {
           "option_id": "opt_c",
-          "text": "למטה דן מלא אתם הבמת לב"
+          "text": "ויקרא משה אל כצלאל ואל אהל יאב"
         },
         {
           "option_id": "opt_d",
-          "text": "למטה חן מלא אתם חכמתה ולם"
+          "text": "ויקרא משה אל כצלאל ואל אהליאב"
         }
       ],
-      "review_id": "rev_00042",
+      "review_id": "rev_00050",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3316,
-        "y": 0.3146
+        "h": 0.3654,
+        "y": 0.3019
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 549,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3151,
+        "target_y_rel": 0.3424,
+        "w": 1616,
+        "x": 1075,
+        "y": 3900
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1075,3900,1616,549",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L053",
+      "line_in_column": 23,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L054",
+      "next_line_start_crop_region": {
+        "h": 285,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 831,
+        "x": 1846,
+        "y": 4168
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1846,4168,831,285",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חבמה בלבו כל אשר נשאו לבו"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "חכמה בלבו כל אשר נשאו לבו"
+        }
+      ],
+      "review_id": "rev_00052",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3151,
+        "y": 0.3424
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 622,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.336,
+        "target_y_rel": 0.3248,
+        "w": 1527,
+        "x": 2916,
+        "y": 1926
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2916,1926,1527,622",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L010",
+      "line_in_column": 10,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L011",
+      "next_line_start_crop_region": {
+        "h": 285,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 772,
+        "x": 3666,
+        "y": 2258
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3666,2258,772,285",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "אהל מועד וכל עבדתו ולבגדי הכדש"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אהל מועד ובל עבדתו ולבגדי הקדש"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "אהל מועד ולכל עבדתו ולבגדי הקדש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אהל מועד ובל עבדתו ולבגחי הקדש"
+        }
+      ],
+      "review_id": "rev_00009",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.336,
+        "y": 0.3248
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 601,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.2945,
+        "target_y_rel": 0.3444,
+        "w": 1651,
+        "x": 1042,
+        "y": 1771
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1042,1771,1651,601",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L039",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L040",
+      "next_line_start_crop_region": {
+        "h": 333,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 828,
+        "x": 1858,
+        "y": 2050
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1858,2050,828,333",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לעשת כזהב ובכסף ובנחשת ובחרשת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לעשת בזהב ובכסף ובנחשת ובחרשת"
+        }
+      ],
+      "review_id": "rev_00038",
+      "review_mode": "full_line_audit_with_disagreement",
+      "target_rel": {
+        "h": 0.2945,
+        "y": 0.3444
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 625,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.312,
+        "target_y_rel": 0.3616,
+        "w": 1597,
+        "x": 1103,
+        "y": 1144
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1103,1144,1597,625",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L035",
+      "line_in_column": 5,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L036",
+      "next_line_start_crop_region": {
+        "h": 278,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 828,
+        "x": 1872,
+        "y": 1488
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1872,1488,828,278",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "קרא יהוה בשם פצלאל בן אורי"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "קרא יהוה בשם בצלאל בן אורי"
+        }
+      ],
+      "review_id": "rev_00034",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.312,
+        "y": 0.3616
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 565,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3133,
+        "target_y_rel": 0.3186,
+        "w": 1518,
+        "x": 2925,
+        "y": 3150
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2925,3150,1518,565",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L018",
+      "line_in_column": 18,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L019",
+      "next_line_start_crop_region": {
+        "h": 265,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 766,
+        "x": 3671,
+        "y": 3450
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3671,3450,766,265",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כסף ונהשת הביאו את תרומת יהוה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כסף ונחשת הביאו את תרומת יהוה"
+        }
+      ],
+      "review_id": "rev_00017",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3133,
+        "y": 0.3186
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 601,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.2945,
+        "target_y_rel": 0.3228,
+        "w": 1617,
+        "x": 1063,
+        "y": 4761
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1063,4761,1617,601",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L059",
+      "line_in_column": 29,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L060",
+      "next_line_start_crop_region": {
+        "h": 339,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 828,
+        "x": 1853,
+        "y": 5035
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1853,5035,828,339",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "החכמים העשים את כל מלאכת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "החכמים העשים את כל מלאבת"
+        }
+      ],
+      "review_id": "rev_00058",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.2945,
+        "y": 0.3228
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 783,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3078,
+        "target_y_rel": 0.4304,
+        "w": 1420,
+        "x": 2992,
+        "y": 457
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2992,457,1420,783",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L001",
+      "line_in_column": 1,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L002",
+      "next_line_start_crop_region": {
+        "h": 326,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 716,
+        "x": 3695,
+        "y": 908
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3695,908,716,326",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "את עמדיו ואת אדניה ואת מסך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "אתעמדיו ואת אדניה ואת מסך"
+        }
+      ],
+      "review_id": "rev_00000",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3078,
+        "y": 0.4304
       },
       "tradition": "sephardi"
     },
@@ -578,19 +825,19 @@
       "options": [
         {
           "option_id": "opt_a",
-          "text": "אשר נרב לכם אתם להביא לכל"
-        },
-        {
-          "option_id": "opt_b",
           "text": "אשר גרב לכם אתם להביא לכל"
         },
         {
-          "option_id": "opt_c",
+          "option_id": "opt_b",
           "text": "אשר נרב לבם אתם להביא לכל"
         },
         {
-          "option_id": "opt_d",
+          "option_id": "opt_c",
           "text": "אשר נדב לבם אתם להביא לכל"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אשר נרב לכם אתם להביא לכל"
         }
       ],
       "review_id": "rev_00029",
@@ -602,41 +849,55 @@
       "tradition": "sephardi"
     },
     {
-      "column": 2,
+      "column": 1,
       "crop_region": {
-        "h": 738,
+        "h": 596,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3076,
-        "target_y_rel": 0.2615,
-        "w": 1597,
-        "x": 1084,
-        "y": 4898
+        "target_h_rel": 0.3188,
+        "target_y_rel": 0.3557,
+        "w": 1518,
+        "x": 2939,
+        "y": 2683
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1084,4898,1597,738",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2683,1518,596",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L060",
-      "line_in_column": 30,
+      "line_id": "L015",
+      "line_in_column": 15,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L016",
+      "next_line_start_crop_region": {
+        "h": 272,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 781,
+        "x": 3675,
+        "y": 3004
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3675,3004,781,272",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "הקדש איש איש ממלאכתו אשר"
+          "text": "אתו תבלת וארגמין ותולעת שני ושש"
         },
         {
           "option_id": "opt_b",
-          "text": "הקדש איש איש ממל אבתו אשר"
+          "text": "אתו תכלת וארגמן ותולעת שני ושש"
         },
         {
           "option_id": "opt_c",
-          "text": "הקדש איש איש ממלא בתו אשר"
+          "text": "אתו תבלת וארגמן ותולעת שני ושש"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "אתו תבלת וארגנין ותולעת שני ושש"
         }
       ],
-      "review_id": "rev_00059",
+      "review_id": "rev_00014",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3076,
-        "y": 0.2615
+        "h": 0.3188,
+        "y": 0.3557
       },
       "tradition": "sephardi"
     },
@@ -658,7 +919,15 @@
       "line_in_column": 27,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L028",
-      "next_line_start": "השמן למאור ולשמן",
+      "next_line_start_crop_region": {
+        "h": 278,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 754,
+        "x": 3664,
+        "y": 4754
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3664,4754,754,278",
       "options": [
         {
           "option_id": "opt_a",
@@ -674,166 +943,6 @@
       "target_rel": {
         "h": 0.339,
         "y": 0.3237
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 594,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3502,
-        "target_y_rel": 0.3013,
-        "w": 1637,
-        "x": 1069,
-        "y": 1482
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1069,1482,1637,594",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L037",
-      "line_in_column": 7,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L038",
-      "next_line_start": "ובכל מלאכה ולחשב",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "רוח אלהים בחכמה בתבונה ובדעת"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "רוח אלהים בחבמה בתבונה ובדעת"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "רוח אלהים בחכמה בתבזנה ובדעת"
-        }
-      ],
-      "review_id": "rev_00036",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3502,
-        "y": 0.3013
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 565,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3628,
-        "target_y_rel": 0.2903,
-        "w": 1509,
-        "x": 2934,
-        "y": 3892
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2934,3892,1509,565",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L023",
-      "line_in_column": 23,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L024",
-      "next_line_start": "הנשים אשר נשא",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "את תולעת השני ואת השש וכל"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "את תולעת השני ואת השש ובל"
-        }
-      ],
-      "review_id": "rev_00022",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3628,
-        "y": 0.2903
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 561,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3476,
-        "target_y_rel": 0.3298,
-        "w": 1610,
-        "x": 1062,
-        "y": 4620
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1062,4620,1610,561",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L058",
-      "line_in_column": 28,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L059",
-      "next_line_start": "החכמים העשים את",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אליו עוד נדבה בבקר בבקר ויבאו כל"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אליו עזד נדבה בבקר בבקר ויבא ובל"
-        }
-      ],
-      "review_id": "rev_00057",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3476,
-        "y": 0.3298
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 598,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3495,
-        "target_y_rel": 0.3445,
-        "w": 1660,
-        "x": 1044,
-        "y": 1609
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1044,1609,1660,598",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L038",
-      "line_in_column": 8,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L039",
-      "next_line_start": "לעשת בזהב ובכסף",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ובכל מלאבה ולחשב מחשכת לע"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ובכל מלאכה ולחשב מחשבת לש"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ובכל מלאבה ולחשב מחשבת לע"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ובכל מלאכה ולחשב מחשבת לע"
-        }
-      ],
-      "review_id": "rev_00037",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3495,
-        "y": 0.3445
       },
       "tradition": "sephardi"
     },
@@ -855,15 +964,23 @@
       "line_in_column": 24,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L025",
-      "next_line_start": "טוו את העזים",
+      "next_line_start_crop_region": {
+        "h": 313,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 775,
+        "x": 3654,
+        "y": 4290
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3654,4290,775,313",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "הנשים אשר נשא לבן אתנה בחבמה"
+          "text": "הנשים אשר נשא לבן אתנה בחכמה"
         },
         {
           "option_id": "opt_b",
-          "text": "הנשים אשר נשא לבן אתנה בחכמה"
+          "text": "הנשים אשר נשא לבן אתנה בחבמה"
         }
       ],
       "review_id": "rev_00023",
@@ -871,6 +988,51 @@
       "target_rel": {
         "h": 0.3101,
         "y": 0.3646
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 597,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3266,
+        "target_y_rel": 0.325,
+        "w": 1631,
+        "x": 1074,
+        "y": 3123
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1074,3123,1631,597",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L048",
+      "line_in_column": 18,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L049",
+      "next_line_start_crop_region": {
+        "h": 307,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 831,
+        "x": 1860,
+        "y": 3415
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1860,3415,831,307",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "חכם לב אשר נתן יהוה חבמה ותבונה"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "חכם לב אשר נתן יהוה חכמה ותבונה"
+        }
+      ],
+      "review_id": "rev_00047",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3266,
+        "y": 0.325
       },
       "tradition": "sephardi"
     },
@@ -892,7 +1054,15 @@
       "line_in_column": 12,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L043",
-      "next_line_start": "למטה דן מלא",
+      "next_line_start_crop_region": {
+        "h": 291,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 831,
+        "x": 1869,
+        "y": 2520
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1869,2520,831,291",
       "options": [
         {
           "option_id": "opt_a",
@@ -900,11 +1070,11 @@
         },
         {
           "option_id": "opt_b",
-          "text": "בלבו הוא ואחליאב כן אחיסמך"
+          "text": "בלבו הוא ואהליאב בן אחיסמך"
         },
         {
           "option_id": "opt_c",
-          "text": "בלבו הוא ואהליאב בן אחיסמך"
+          "text": "בלבו הוא ואחליאב כן אחיסמך"
         }
       ],
       "review_id": "rev_00041",
@@ -918,197 +1088,49 @@
     {
       "column": 1,
       "crop_region": {
-        "h": 583,
+        "h": 560,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3345,
-        "target_y_rel": 0.3019,
-        "w": 1513,
-        "x": 2939,
-        "y": 2256
+        "target_h_rel": 0.3161,
+        "target_y_rel": 0.3536,
+        "w": 1507,
+        "x": 2935,
+        "y": 3745
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2256,1513,583",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2935,3745,1507,560",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L012",
-      "line_in_column": 12,
+      "line_id": "L022",
+      "line_in_column": 22,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L013",
-      "next_line_start": "כלי זהב וכל",
+      "next_line_id": "L023",
+      "next_line_start_crop_region": {
+        "h": 307,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 777,
+        "x": 3656,
+        "y": 4005
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3656,4005,777,307",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "לב הביאו חח ונזם וטבעת וכומז כל"
-        }
-      ],
-      "review_id": "rev_00011",
-      "review_mode": "full_line_audit",
-      "target_rel": {
-        "h": 0.3345,
-        "y": 0.3019
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 601,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.2945,
-        "target_y_rel": 0.3444,
-        "w": 1651,
-        "x": 1042,
-        "y": 1771
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1042,1771,1651,601",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L039",
-      "line_in_column": 9,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L040",
-      "next_line_start": "אבן למלאת ובחרשת",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "לעשת כזהב ובכסף ובנחשת ובחרשת"
+          "text": "המטוה את התכלת ואת הארגמן"
         },
         {
           "option_id": "opt_b",
-          "text": "לעשת בזהב ובכסף ובנחשת ובחרשת"
-        }
-      ],
-      "review_id": "rev_00038",
-      "review_mode": "full_line_audit_with_disagreement",
-      "target_rel": {
-        "h": 0.2945,
-        "y": 0.3444
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 595,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.321,
-        "target_y_rel": 0.3782,
-        "w": 1534,
-        "x": 2917,
-        "y": 2080
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2917,2080,1534,595",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L011",
-      "line_in_column": 11,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L012",
-      "next_line_start": "לב הביאו חח",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויבאו האנשים על הנשים כל נדיב"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויבאו האנשים על הנשים כל נדיך"
-        }
-      ],
-      "review_id": "rev_00010",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.321,
-        "y": 0.3782
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 1,
-      "crop_region": {
-        "h": 622,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.336,
-        "target_y_rel": 0.3248,
-        "w": 1527,
-        "x": 2916,
-        "y": 1926
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2916,1926,1527,622",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L010",
-      "line_in_column": 10,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L011",
-      "next_line_start": "ויבאו האנשים על",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "אהל מועד ובל עבדתו ולבגחי הקדש"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "אהל מועד ולכל עבדתו ולבגדי הקדש"
+          "text": "המטוה את התבלת ואת הארנמן"
         },
         {
           "option_id": "opt_c",
-          "text": "אהל מועד וכל עבדתו ולבגדי הכדש"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "אהל מועד ובל עבדתו ולבגדי הקדש"
+          "text": "המטוה את התבלת ואת הארגמן"
         }
       ],
-      "review_id": "rev_00009",
+      "review_id": "rev_00021",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.336,
-        "y": 0.3248
-      },
-      "tradition": "sephardi"
-    },
-    {
-      "column": 2,
-      "crop_region": {
-        "h": 583,
-        "img_h": 6874,
-        "img_w": 4764,
-        "target_h_rel": 0.3654,
-        "target_y_rel": 0.3019,
-        "w": 1622,
-        "x": 1070,
-        "y": 3590
-      },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1070,3590,1622,583",
-      "folio_id": "bl-add-15252-50r",
-      "line_id": "L051",
-      "line_in_column": 21,
-      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L052",
-      "next_line_start": "ואל כל איש",
-      "options": [
-        {
-          "option_id": "opt_a",
-          "text": "ויקרא משה אל בצלאל ואל אהליאב"
-        },
-        {
-          "option_id": "opt_b",
-          "text": "ויקרא משה אל כצלאל ואל אהליאב"
-        },
-        {
-          "option_id": "opt_c",
-          "text": "ויקרא משה אל בצלאל ואל אהל י אב"
-        },
-        {
-          "option_id": "opt_d",
-          "text": "ויקרא משה אל כצלאל ואל אהל יאב"
-        }
-      ],
-      "review_id": "rev_00050",
-      "review_mode": "disagreement_only",
-      "target_rel": {
-        "h": 0.3654,
-        "y": 0.3019
+        "h": 0.3161,
+        "y": 0.3536
       },
       "tradition": "sephardi"
     },
@@ -1130,7 +1152,15 @@
       "line_in_column": 5,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L006",
-      "next_line_start": "בניו לכהן ויצאו",
+      "next_line_start_crop_region": {
+        "h": 297,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 772,
+        "x": 3675,
+        "y": 1503
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3675,1503,772,297",
       "options": [
         {
           "option_id": "opt_a",
@@ -1156,119 +1186,284 @@
     {
       "column": 2,
       "crop_region": {
-        "h": 621,
+        "h": 591,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3349,
-        "target_y_rel": 0.3398,
-        "w": 1672,
-        "x": 1022,
-        "y": 2657
+        "target_h_rel": 0.3147,
+        "target_y_rel": 0.3553,
+        "w": 1633,
+        "x": 1071,
+        "y": 1324
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1022,2657,1672,621",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1071,1324,1633,591",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L045",
-      "line_in_column": 15,
+      "line_id": "L036",
+      "line_in_column": 6,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L046",
-      "next_line_start": "וארג עשי כל",
+      "next_line_id": "L037",
+      "next_line_start_crop_region": {
+        "h": 312,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 848,
+        "x": 1857,
+        "y": 1609
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1857,1609,848,312",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "בתבלת ובאר גמן ובתולעת השני ובשש"
+          "text": "בן חור למטה יהודה וימלא אתו"
         },
         {
           "option_id": "opt_b",
-          "text": "בתכלת ובארגמן ובתולעת השני ובשש"
+          "text": "כן חור למטה יהודה וימלא אתו"
         },
         {
           "option_id": "opt_c",
-          "text": "בתבלת וכאר גמן זבתולעת השני ובשש"
+          "text": "בן חוד למטה יהודה וימלא אתו"
         },
         {
           "option_id": "opt_d",
-          "text": "בתבלת ובארגמן ובתולעת השני ובשש"
+          "text": "בןחוד למטה יהודה וימלא אתו"
         }
       ],
-      "review_id": "rev_00044",
+      "review_id": "rev_00035",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3349,
-        "y": 0.3398
+        "h": 0.3147,
+        "y": 0.3553
       },
       "tradition": "sephardi"
     },
     {
       "column": 1,
       "crop_region": {
-        "h": 612,
+        "h": 565,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.3562,
-        "target_y_rel": 0.3252,
-        "w": 1523,
-        "x": 2918,
-        "y": 1779
+        "target_h_rel": 0.3628,
+        "target_y_rel": 0.2903,
+        "w": 1509,
+        "x": 2934,
+        "y": 3892
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2918,1779,1523,612",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2934,3892,1509,565",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L009",
-      "line_in_column": 9,
+      "line_id": "L023",
+      "line_in_column": 23,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L010",
-      "next_line_start": "אהל מועד ולכל",
+      "next_line_id": "L024",
+      "next_line_start_crop_region": {
+        "h": 272,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 772,
+        "x": 3657,
+        "y": 4179
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3657,4179,772,272",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "הביאו את תרומת יהוה למלאכת"
+          "text": "את תולעת השני ואת השש וכל"
         },
         {
           "option_id": "opt_b",
-          "text": "הביאו את תרומת יהוה למלאבת"
+          "text": "את תולעת השני ואת השש ובל"
         }
       ],
-      "review_id": "rev_00008",
+      "review_id": "rev_00022",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.3562,
-        "y": 0.3252
+        "h": 0.3628,
+        "y": 0.2903
       },
       "tradition": "sephardi"
     },
     {
       "column": 2,
       "crop_region": {
-        "h": 601,
+        "h": 598,
         "img_h": 6874,
         "img_w": 4764,
-        "target_h_rel": 0.2945,
-        "target_y_rel": 0.3228,
-        "w": 1617,
-        "x": 1063,
-        "y": 4761
+        "target_h_rel": 0.3495,
+        "target_y_rel": 0.3445,
+        "w": 1660,
+        "x": 1044,
+        "y": 1609
       },
-      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1063,4761,1617,601",
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1044,1609,1660,598",
       "folio_id": "bl-add-15252-50r",
-      "line_id": "L059",
-      "line_in_column": 29,
+      "line_id": "L038",
+      "line_in_column": 8,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
-      "next_line_id": "L060",
-      "next_line_start": "הקדש איש איש",
+      "next_line_id": "L039",
+      "next_line_start_crop_region": {
+        "h": 265,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 856,
+        "x": 1837,
+        "y": 1934
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1837,1934,856,265",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "החכמים העשים את כל מלאבת"
+          "text": "ובכל מלאכה ולחשב מחשבת לע"
         },
         {
           "option_id": "opt_b",
-          "text": "החכמים העשים את כל מלאכת"
+          "text": "ובכל מלאבה ולחשב מחשבת לע"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "ובכל מלאבה ולחשב מחשכת לע"
+        },
+        {
+          "option_id": "opt_d",
+          "text": "ובכל מלאכה ולחשב מחשבת לש"
         }
       ],
-      "review_id": "rev_00058",
+      "review_id": "rev_00037",
       "review_mode": "disagreement_only",
       "target_rel": {
-        "h": 0.2945,
-        "y": 0.3228
+        "h": 0.3495,
+        "y": 0.3445
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 614,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3469,
+        "target_y_rel": 0.316,
+        "w": 1677,
+        "x": 1024,
+        "y": 2515
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1024,2515,1677,614",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L044",
+      "line_in_column": 14,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L045",
+      "next_line_start_crop_region": {
+        "h": 312,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 866,
+        "x": 1827,
+        "y": 2816
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1827,2816,866,312",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "לעשות כל מלאכת חדש וחשב ורקם"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "לעשות כל מלאכת חרש וחשב ורקם"
+        }
+      ],
+      "review_id": "rev_00043",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3469,
+        "y": 0.316
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 738,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3076,
+        "target_y_rel": 0.2615,
+        "w": 1597,
+        "x": 1084,
+        "y": 4898
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1084,4898,1597,738",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L060",
+      "line_in_column": 30,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הקדש איש איש ממל אבתו אשר"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "הקדש איש איש ממלא בתו אשר"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "הקדש איש איש ממלאכתו אשר"
+        }
+      ],
+      "review_id": "rev_00059",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3076,
+        "y": 0.2615
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 2,
+      "crop_region": {
+        "h": 594,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3502,
+        "target_y_rel": 0.3013,
+        "w": 1637,
+        "x": 1069,
+        "y": 1482
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1069,1482,1637,594",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L037",
+      "line_in_column": 7,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L038",
+      "next_line_start_crop_region": {
+        "h": 313,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 826,
+        "x": 1865,
+        "y": 1763
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=1865,1763,826,313",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "רוח אלהים בחכמה בתבזנה ובדעת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "רוח אלהים בחכמה בתבונה ובדעת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "רוח אלהים בחבמה בתבונה ובדעת"
+        }
+      ],
+      "review_id": "rev_00036",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3502,
+        "y": 0.3013
       },
       "tradition": "sephardi"
     },
@@ -1290,19 +1485,27 @@
       "line_in_column": 17,
       "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
       "next_line_id": "L018",
-      "next_line_start": "כסף ונחשת הביאו",
+      "next_line_start_crop_region": {
+        "h": 265,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 787,
+        "x": 3656,
+        "y": 3286
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3656,3286,787,265",
       "options": [
         {
           "option_id": "opt_a",
-          "text": "תחשים הביאו בלמדים תרומת"
-        },
-        {
-          "option_id": "opt_b",
           "text": "תחשים הביאו כלמדים תרומת"
         },
         {
-          "option_id": "opt_c",
+          "option_id": "opt_b",
           "text": "תחשים הביאו כל מרים תרומת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "תחשים הביאו בלמדים תרומת"
         }
       ],
       "review_id": "rev_00016",
@@ -1310,6 +1513,145 @@
       "target_rel": {
         "h": 0.3309,
         "y": 0.3473
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 594,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3502,
+        "target_y_rel": 0.3401,
+        "w": 1513,
+        "x": 2939,
+        "y": 2380
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2939,2380,1513,594",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L013",
+      "line_in_column": 13,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L014",
+      "next_line_start_crop_region": {
+        "h": 285,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 766,
+        "x": 3680,
+        "y": 2684
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3680,2684,766,285",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "כלי זהב יוכל איש אשר הניף תנופת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "כלי זהב וכל איש אשר הניף תנופת"
+        },
+        {
+          "option_id": "opt_c",
+          "text": "בלי זהב וכל איש אשר הנית תנופת"
+        }
+      ],
+      "review_id": "rev_00012",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3502,
+        "y": 0.3401
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 612,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.3562,
+        "target_y_rel": 0.3252,
+        "w": 1523,
+        "x": 2918,
+        "y": 1779
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2918,1779,1523,612",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L009",
+      "line_in_column": 9,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L010",
+      "next_line_start_crop_region": {
+        "h": 313,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 787,
+        "x": 3647,
+        "y": 2076
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3647,2076,787,313",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "הביאו את תרומת יהוה למלאכת"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "הביאו את תרומת יהוה למלאבת"
+        }
+      ],
+      "review_id": "rev_00008",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.3562,
+        "y": 0.3252
+      },
+      "tradition": "sephardi"
+    },
+    {
+      "column": 1,
+      "crop_region": {
+        "h": 595,
+        "img_h": 6874,
+        "img_w": 4764,
+        "target_h_rel": 0.321,
+        "target_y_rel": 0.3782,
+        "w": 1534,
+        "x": 2917,
+        "y": 2080
+      },
+      "crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=2917,2080,1534,595",
+      "folio_id": "bl-add-15252-50r",
+      "line_id": "L011",
+      "line_in_column": 11,
+      "master_image_url": "https://openn.library.upenn.edu/Data/0047/add_ms_15252/data/master/9952_0104.jpg",
+      "next_line_id": "L012",
+      "next_line_start_crop_region": {
+        "h": 291,
+        "img_h": 6874,
+        "img_w": 4764,
+        "w": 785,
+        "x": 3667,
+        "y": 2384
+      },
+      "next_line_start_crop_url": "/api/v5/image-proxy?url=https%3A%2F%2Fopenn.library.upenn.edu%2FData%2F0047%2Fadd_ms_15252%2Fdata%2Fmaster%2F9952_0104.jpg#xywh=3667,2384,785,291",
+      "options": [
+        {
+          "option_id": "opt_a",
+          "text": "ויבאו האנשים על הנשים כל נדיך"
+        },
+        {
+          "option_id": "opt_b",
+          "text": "ויבאו האנשים על הנשים כל נדיב"
+        }
+      ],
+      "review_id": "rev_00010",
+      "review_mode": "disagreement_only",
+      "target_rel": {
+        "h": 0.321,
+        "y": 0.3782
       },
       "tradition": "sephardi"
     }
@@ -1321,7 +1663,7 @@
   "shelfmark": "BL Add MS 15252 f. 50r",
   "source_labels_exposed": false,
   "total_input_lines": 60,
-  "total_review_items": 33,
+  "total_review_items": 35,
   "verified_by": null,
   "verified_date": null
 }

@@ -33,7 +33,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "חטאתו כי דלקת אחדי : כי מששת את כל כוי מה : מימאת מכל הלי ביהו",
         "MiDRASH_Gen_01": "חטאתי פי דלקת אחרי : כי משנית את כל כלי מה מימות מכל כלי ביתך",
@@ -156,7 +156,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אנכי אחטנה מידי תבקטנה גנבתי יום וגנבתי לילה : הייתו באם מכלי",
         "MiDRASH_Gen_01": "ותכי אחטנה מירי תבקשנה פנבתי יום וככתי לילה : הייתו ביום מכלט",
@@ -230,7 +230,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ארבע עשרה שנה בשתי בנתך ושש שעם בצונך ותחלף את",
         "MiDRASH_Gen_01": "ארבע עשרה שנה בשתי בנתיך ושש שנים בצאנך ותחלף את",
@@ -271,7 +271,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "משסרתי עשרת מנים : לללי אלהי אבי אלהי אברהם ופחד יצחק היה",
         "MiDRASH_Gen_01": "משכרתו עשרת מנים : לולי אלהי אבי מלהי אברהם ופחד יצחק הוה",
@@ -353,7 +353,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אמש : ויען לבן ויאמר אל יעקב הבמת בנתי והבנים בני והצאן צאני",
         "MiDRASH_Gen_01": "ימש : ויען לבו ויאמר מל יעקב הבנות בנתו והבניס בני והיכאן יכאני",
@@ -505,7 +505,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "אבנים ויעשו גל ויאכלו שם על הגל : ויקרא לו לבן יגר שהרותוא ויעקב",
         "MiDRASH_Gen_01": "מבנים ויעשו גר ויאכלו שם על הגל : ויקרא לו לבן יגר טהרותא ויעקב",
@@ -546,7 +546,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "קרא לו גלעד : ויאמר לכן הגל הזה ער ביני ובינך היום על כן קרא שמי",
         "MiDRASH_Gen_01": "קראי לו גלער : ואומר לכן רגל הזה עד ביני ובינך היום על כן קרור . שמו",
@@ -587,7 +587,7 @@
           "MiDRASH_Gen_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "גלעד : והמצפה אשר אמר יכף יהוה ביני ובינך כי נסתר איש מרעהו :",
         "MiDRASH_Gen_01": "פלעך : והמצפה אשר אמר יצף יהוה ביני וכינך כי נסתר מיש מרעהו :",
@@ -665,7 +665,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ער בינ ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המצכה אשר",
         "MiDRASH_Gen_01": "עד ביני ובינך : ויאמר לבן ליעקב הנה הגל הזה והנה המיכבה אשר",
@@ -706,7 +706,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וריתי ביני ובצך : עד הגל הזה ועדה המצכה אם אני לא מעכר אליך",
         "MiDRASH_Gen_01": "יריתי ביני ובינך : על הגל הזה ועדה המצבה מם אני לא אעבר אליך",
@@ -825,7 +825,7 @@
           "rediscover_codex_biblia_ft"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זכח בהר ייקרא לאחיו לאכל לחם",
         "MiDRASH_Gen_01": "יעקב בפחר מביו יצחק : ויזבח יעקב זבח בהר ויקרמ למחיו למכל לחם",
@@ -866,7 +866,7 @@
           "draft_agent_gt"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "ויאמו לחם מלצו בהר : וישכם לבן בבקר ויינשק לבניו ולבנותיו ויברך",
         "MiDRASH_Gen_01": "ויאכלו לחם וילצו בהר : וישכם לבן בבקר מנשק לבניו ולבנותיו ויברך",
@@ -981,7 +981,7 @@
           "BiblIA_01"
         ]
       },
-      "plene_defective_disagreement": false,
+      "plene_defective_disagreement": true,
       "raw_diplomatic_by_source": {
         "BiblIA_01": "וושלה ך מחדם חבר ול כסו חמו מר שה ששיר",
         "MiDRASH_Gen_01": "בשלה ]מר מתוים ובו מרלכסי מנה מרשה ססר",
